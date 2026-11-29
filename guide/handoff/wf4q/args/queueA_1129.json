@@ -1,0 +1,400 @@
+{
+ "steps": [
+  {
+   "label": "OPATH 정리본(26 BX REQ IMM OPMD INFX SOFT BNT ODT · 25 이어서 MUC1 MUC2 INF GCL CYS PIG)",
+   "kind": "notes3",
+   "args": {
+    "subjects": [
+     {
+      "sid": "OPATH",
+      "dir": "opath",
+      "ko": "구강병리학",
+      "v2": true,
+      "nomat": [
+       "HEMA",
+       "TRF",
+       "CHEM"
+      ],
+      "nomat_written": true,
+      "lecs": [
+       {
+        "key": "BX",
+        "br": "다",
+        "aux": "BX5",
+        "cmp": "26 40쪽 중 같은 4 · 바뀜 2 · 새 34 · 빠진 25 41(25 44쪽)",
+        "cur": "지금 tools/opath/lec_BX.txt·parts 조각 = 25 임시본(검토 1회 — 사본 work/OPATH/upd26/BX_before.txt · work/OPATH/upd26/pre_apply/) — 26 기준으로 통째로 새로 씀(#LEC 키 그대로 · 교수·연도·파일·쪽 수 칸은 26으로 · 25 임시 머리 줄 지움) · annot = 26 쪽 기준으로 다시 씀(JB 답 글자 불변 · K·A 정답 요지 = 카드 앞면 답 · 옛 블록의 JB 해설은 26으로 확인해 이어 씀) · tables = 26 구성으로 · pred 옛 블록은 지우지 않음(유지/개선 oid=/보관 x=1 — RULES 11).",
+        "note": "윤혜정(같은 교수) · 26 260904 Biopsy & Diagnostic Procedures · 임상증례토의 CC1·CC2·CC3는 26 자료 확인 뒤(이 run 밖 — 자리 표시 그대로)"
+       },
+       {
+        "key": "REQ",
+        "br": "다",
+        "aux": "REQ5",
+        "cmp": "26 29쪽 중 같은 0 · 바뀜 0 · 새 29 · 빠진 25 40(25 40쪽)",
+        "cur": "지금 tools/opath/lec_REQ.txt·parts 조각 = 25 임시본(검토 1회 — 사본 work/OPATH/upd26/REQ_before.txt · work/OPATH/upd26/pre_apply/) — 26 기준으로 통째로 새로 씀(#LEC 키 그대로 · 교수·연도·파일·쪽 수 칸은 26으로 · 25 임시 머리 줄 지움) · annot = 26 쪽 기준으로 다시 씀(JB 답 글자 불변 · K·A 정답 요지 = 카드 앞면 답 · 옛 블록의 JB 해설은 26으로 확인해 이어 씀) · tables = 26 구성으로 · pred 옛 블록은 지우지 않음(유지/개선 oid=/보관 x=1 — RULES 11).",
+        "note": "26 오규영 \"구강병리검사의뢰서\"(260911) — 25 이삭 실습 \"Tissue Examination Request Form & Oral Pathology Report\"(REQ5) · 교수 변경 · 실습 강의(의뢰서 꼴)면 그 꼴 그대로 카드"
+       },
+       {
+        "key": "IMM",
+        "br": "다",
+        "aux": "IMM5",
+        "cmp": "26 45쪽 중 같은 6 · 바뀜 4 · 새 35 · 빠진 25 40(25 45쪽)",
+        "cur": "지금 tools/opath/lec_IMM.txt·parts 조각 = 25 임시본(검토 0회 초안 — 사본 work/OPATH/upd26/IMM_before.txt · work/OPATH/upd26/pre_apply/) — 26 기준으로 통째로 새로 씀(#LEC 키 그대로 · 교수·연도·파일·쪽 수 칸은 26으로 · 25 임시 머리 줄 지움) · annot = 26 쪽 기준으로 다시 씀(JB 답 글자 불변 · K·A 정답 요지 = 카드 앞면 답 · 옛 블록의 JB 해설은 26으로 확인해 이어 씀) · tables = 26 구성으로 · pred 옛 블록은 지우지 않음(유지/개선 oid=/보관 x=1 — RULES 11).",
+        "note": "오규영(같은 교수) · 26 260918 면역매개점막질환"
+       },
+       {
+        "key": "OPMD",
+        "br": "다",
+        "aux": "OPMD5",
+        "cmp": "26 31쪽 중 같은 0 · 바뀜 4 · 새 27 · 빠진 25 27(25 31쪽)",
+        "cur": "지금 tools/opath/lec_OPMD.txt·parts 조각 = 25 임시본(검토 0회 초안 — 사본 work/OPATH/upd26/OPMD_before.txt · work/OPATH/upd26/pre_apply/) — 26 기준으로 통째로 새로 씀(#LEC 키 그대로 · 교수·연도·파일·쪽 수 칸은 26으로 · 25 임시 머리 줄 지움) · annot = 26 쪽 기준으로 다시 씀(JB 답 글자 불변 · K·A 정답 요지 = 카드 앞면 답 · 옛 블록의 JB 해설은 26으로 확인해 이어 씀) · tables = 26 구성으로 · pred 옛 블록은 지우지 않음(유지/개선 oid=/보관 x=1 — RULES 11).",
+        "note": "윤혜정(같은 교수) · 26 261002 Oral Potentially Malignant Disorder"
+       },
+       {
+        "key": "INFX",
+        "br": "가",
+        "aux": "",
+        "cur": "지금 tools/opath/lec_INFX.txt = '올해 강의 없음' 안내 카드(JB 기출 참고 — 이제 26 강의가 생김) — 통째로 새 정리본(#LEC 이름·교수·연도·파일·쪽 수 칸을 26으로 · 안내 카드 없앰) · parts annot 조각 = 안내 카드 때 블록(v=na — 26 쪽 근거로 다시 씀 · JB 답 글자 불변) · tables·pred 조각은 새로.",
+        "note": "26 오규영 \"감염성 구강점막질환\"(261016) — 옛 \"올해 강의 없음\" 키(X01~X03 · 11-29 tier C → A) · 25 4Q 파일 없음 · 20년 오규영 감염성질환 강의가 있던 주제(JB 기출 있음) → \"26 새 강의\" 머리 아님 · B2Q (가) @UPD 꼴(25 쪽 대조 대신 \"25 4Q 강의 없음\" 한 줄) · 다른 강의(25 이재일 MUC2 헤르페스 등)의 JB 문항 중 이 26 강의가 다루는 것은 보고 \"다른 강의 몫\"(옮기지 않음 — 메인 판단 · 짧은 관련 ⭐ 줄은 됨)"
+       },
+       {
+        "key": "SOFT",
+        "br": "가",
+        "aux": "",
+        "cur": "지금 tools/opath/lec_SOFT.txt = '올해 강의 없음' 안내 카드(JB 기출 참고 — 이제 26 강의가 생김) — 통째로 새 정리본(#LEC 이름·교수·연도·파일·쪽 수 칸을 26으로 · 안내 카드 없앰) · parts annot 조각 = 안내 카드 때 블록(v=na — 26 쪽 근거로 다시 씀 · JB 답 글자 불변) · tables·pred 조각은 새로.",
+        "note": "26 오규영 \"구강점막의 종창성 병소\"(261021) — 옛 윤혜정 Intraoral soft tissue swelling 키(S01~S05 · 11-29 tier C → A) · 25 4Q 파일 없음 · 24년까지 윤혜정 강의 주제(JB 기출 있음) → \"26 새 강의\" 머리 아님 · B2Q (가) @UPD 꼴(교수 변경 윤혜정 → 오규영 한 줄) · 다른 강의의 JB 문항 중 이 강의가 다루는 것은 보고 \"다른 강의 몫\""
+       },
+       {
+        "key": "BNT",
+        "br": "다",
+        "aux": "BNT5",
+        "cmp": "26 21쪽 중 같은 0 · 바뀜 0 · 새 21 · 빠진 25 51(25 51쪽)",
+        "cur": "지금 tools/opath/lec_BNT.txt·parts 조각 = 25 임시본(검토 0회 초안 — 사본 work/OPATH/upd26/BNT_before.txt · work/OPATH/upd26/pre_apply/) — 26 기준으로 통째로 새로 씀(#LEC 키 그대로 · 교수·연도·파일·쪽 수 칸은 26으로 · 25 임시 머리 줄 지움) · annot = 26 쪽 기준으로 다시 씀(JB 답 글자 불변 · K·A 정답 요지 = 카드 앞면 답 · 옛 블록의 JB 해설은 26으로 확인해 이어 씀) · tables = 26 구성으로 · pred 옛 블록은 지우지 않음(유지/개선 oid=/보관 x=1 — RULES 11).",
+        "note": "26 오규영 \"비치성 악골종양\"(261023) — 25 이재일 Benign Nonodontogenic Tumors of the Jaws(BNT5) · 교수 변경 · JB 기출 = 이재일 출제 · GCL·CYS(25 홍성두)와 겹치는 주제(cherubism·SBC/ABC 등)는 주 카드 이 강의 · 관련 ⭐만"
+       },
+       {
+        "key": "ODT",
+        "br": "다",
+        "aux": "ODT5",
+        "cmp": "26 24쪽 중 같은 0 · 바뀜 1 · 새 23 · 빠진 25 64(25 65쪽)",
+        "cur": "지금 tools/opath/lec_ODT.txt·parts 조각 = 25 임시본(검토 0회 초안 — 사본 work/OPATH/upd26/ODT_before.txt · work/OPATH/upd26/pre_apply/) — 26 기준으로 통째로 새로 씀(#LEC 키 그대로 · 교수·연도·파일·쪽 수 칸은 26으로 · 25 임시 머리 줄 지움) · annot = 26 쪽 기준으로 다시 씀(JB 답 글자 불변 · K·A 정답 요지 = 카드 앞면 답 · 옛 블록의 JB 해설은 26으로 확인해 이어 씀) · tables = 26 구성으로 · pred 옛 블록은 지우지 않음(유지/개선 oid=/보관 x=1 — RULES 11).",
+        "note": "26 오규영 \"odontogenic tumor 수정본\"(261113) — 25 이삭 Odontogenic tumor(ODT5) · 교수 변경 · JB 치성종양 기출 = 홍성두 출제(21·22·24) · 26 표지·쪽 연락처 확인(25 표지 이삭 전자우편 = NOIMG_PAGES ODT5 p.1 — F:·글 옮기지 않음)"
+       },
+       {
+        "aux": "",
+        "br": "나",
+        "key": "MUC1",
+        "note": "(11-29) 26 자료 아직 없음 — 25 임시본 이어서(작성 끝 · 이번 run 검토 1회차부터 · 같은 과목 26 강의 8개가 나란히 다시 쓰임 — 그 강의 파일은 손대지 않음) · 이재일 구강점막질환(1)(25) — 26 자료 아직 없음 · 25 임시본",
+        "written": true
+       },
+       {
+        "aux": "",
+        "br": "나",
+        "key": "MUC2",
+        "note": "(11-29) 26 자료 아직 없음 — 25 임시본 이어서(작성 끝 · 이번 run 검토 1회차부터 · 같은 과목 26 강의 8개가 나란히 다시 쓰임 — 그 강의 파일은 손대지 않음) · 이재일 구강점막질환(2)(25) — 26 자료 아직 없음 · 25 임시본",
+        "written": true
+       },
+       {
+        "aux": "",
+        "br": "나",
+        "key": "INF",
+        "note": "(11-29) 26 자료 아직 없음 — 25 임시본 이어서(작성 끝 · 이번 run 검토 1회차부터 · 같은 과목 26 강의 8개가 나란히 다시 쓰임 — 그 강의 파일은 손대지 않음) · 이재일 Inflammation of Jaw(25) — 26 자료 아직 없음 · 25 임시본",
+        "written": true
+       },
+       {
+        "aux": "",
+        "br": "나",
+        "key": "GCL",
+        "note": "(11-29) 26 자료 아직 없음 — 25 임시본 이어서(작성 끝 · 이번 run 검토 1회차부터 · 같은 과목 26 강의 8개가 나란히 다시 쓰임 — 그 강의 파일은 손대지 않음) · 홍성두 Giant cell lesion(25) — 26 자료 아직 없음 · 25 임시본",
+        "written": true
+       },
+       {
+        "aux": "",
+        "br": "나",
+        "key": "CYS",
+        "note": "(11-29) 26 자료 아직 없음 — 25 임시본 이어서(작성 끝 · 이번 run 검토 1회차부터 · 같은 과목 26 강의 8개가 나란히 다시 쓰임 — 그 강의 파일은 손대지 않음) · 홍성두 Cystic lesions in jaw and soft tissue(25) — 26 자료 아직 없음 · 25 임시본",
+        "written": true
+       },
+       {
+        "aux": "",
+        "br": "나",
+        "key": "PIG",
+        "note": "(11-29) 26 자료 아직 없음 — 25 임시본 이어서(작성 끝 · 이번 run 검토 1회차부터 · 같은 과목 26 강의 8개가 나란히 다시 쓰임 — 그 강의 파일은 손대지 않음) · 윤혜정 Pigmented lesions(25) — 26 자료 아직 없음 · 25 임시본",
+        "written": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "OPATH 예상",
+   "kind": "pred",
+   "args": {
+    "subjects": [
+     {
+      "sid": "OPATH",
+      "dir": "opath",
+      "ko": "구강병리학",
+      "groups": [
+       [
+        "BX",
+        "REQ"
+       ],
+       [
+        "IMM",
+        "OPMD"
+       ],
+       [
+        "INFX",
+        "SOFT"
+       ],
+       [
+        "BNT",
+        "ODT"
+       ],
+       [
+        "MUC1",
+        "MUC2"
+       ],
+       [
+        "INF",
+        "GCL"
+       ],
+       [
+        "CYS",
+        "PIG"
+       ],
+       [
+        "HEMA",
+        "TRF",
+        "CHEM"
+       ]
+      ],
+      "note": "(11-29 사용자 \"26년도 자료(방금 준 26 자료들까지 다 포함해서) 다 작업\") OPATH 첫 예상 단계 · 26 강의 BX·REQ·IMM·OPMD·INFX·SOFT·BNT·ODT(26 정리본 방금 끝) · 25 임시본 MUC1·MUC2·INF·GCL·CYS·PIG · 기출 참고 키 HEMA·TRF·CHEM(의대 교수 — JB 짤 변형만) · CC1~3은 자리 표시(묶음에서 뺌) · 정리본 run의 link △(미출제 예상의 b= 연결)·HANDOFF_after.md 예상 몫 먼저"
+     }
+    ]
+   }
+  },
+  {
+   "label": "ESTH4 정리본(26 CER MCP RBR LAM)",
+   "kind": "notes3",
+   "args": {
+    "subjects": [
+     {
+      "sid": "ESTH4",
+      "dir": "esth4",
+      "ko": "심미치과학",
+      "v2": true,
+      "nomat": [],
+      "nomat_written": true,
+      "lecs": [
+       {
+        "key": "CER",
+        "br": "다",
+        "aux": "CER5",
+        "cmp": "26 50쪽 중 같은 9 · 바뀜 30 · 새 11 · 빠진 25 11(25 50쪽)",
+        "cur": "지금 tools/esth4/lec_CER.txt·parts 조각 = 25 임시본(검토 3회·F·QA 거쳐 배포됨 — 사본 work/ESTH4/upd26/CER_before.txt · work/ESTH4/upd26/pre_apply/) — 26 기준으로 통째로 새로 씀(#LEC 키 그대로 · 교수·연도·파일·쪽 수 칸은 26으로 · 25 임시 머리 줄 지움) · annot = 26 쪽 기준으로 다시 씀(JB 답 글자 불변 · K·A 정답 요지 = 카드 앞면 답 · 옛 블록의 JB 해설은 26으로 확인해 이어 씀) · tables = 26 구성으로 · pred 옛 블록은 지우지 않음(유지/개선 oid=/보관 x=1 — RULES 11).",
+        "note": "조준호(같은 교수) · 26 261106 심미수복재료-도재 · 같은 과목 CAD·DIG·RPD·PER·SMI(25 임시본 — 끝남)는 손대지 않음"
+       },
+       {
+        "key": "MCP",
+        "br": "가",
+        "aux": "",
+        "note": "26 새 강의(여인성 · 261113(1) 금속-도재 보철수복을 위한 지대치 형성) — 25 4Q에 없던 주제 → C안 @UPD 26 새 강의 · JB 기출 0(CER의 metal-ceramic 문항 C01·C02·C04 = 조준호 출제 — CER 몫 그대로 · 이 강의 내용과 겹치면 보고 \"다른 강의 몫\" · 짧은 관련 ⭐ 줄은 됨)"
+       },
+       {
+        "key": "RBR",
+        "br": "다",
+        "mode": "갱신",
+        "grade": "경미",
+        "aux": "RBR5",
+        "cmp": "26 30쪽 중 같은 29 · 바뀜 1 · 새 0 · 빠진 25 0(25 30쪽)",
+        "cur": "지금 tools/esth4/lec_RBR.txt·parts 조각 = 25 임시본(검토 3회·F·QA 거쳐 배포됨 — 사본 work/ESTH4/upd26/RBR_before.txt · work/ESTH4/upd26/pre_apply/) — 통째로 다시 쓰지 않고 위 (다·갱신) 줄대로 고쳐 씀(#LEC 교수·연도·파일·쪽 수 칸은 26으로).",
+        "note": "여인성(같은 교수) · 26 261113(2) Resin Bonded Restoration — 25와 거의 같은 덱"
+       },
+       {
+        "key": "LAM",
+        "br": "가",
+        "aux": "",
+        "cur": "지금 tools/esth4/lec_LAM.txt = '올해 강의 없음' 안내 카드(JB 기출 참고 — 이제 26 강의가 생김) — 통째로 새 정리본(#LEC 이름·교수·연도·파일·쪽 수 칸을 26으로 · 안내 카드 없앰) · parts annot 조각 = 안내 카드 때 블록(v=na — 26 쪽 근거로 다시 씀 · JB 답 글자 불변) · tables·pred 조각은 새로.",
+        "note": "26 여인성 \"Porcelain laminate veneers\"(261116(3)) — 옛 이창하 Laminate 키(22 출제 L01·L02·L03 · 11-29 tier C → A) · 25 4Q 파일 없음 · 22·23 이창하 강의 주제라 \"26 새 강의\" 머리 아님 → @UPD 26 담당 변경 꼴(옛 슬라이드 없음 — \"22·23 이창하 강의 · 24·25 4Q 강의 없음 · 26 여인성\" 한 줄)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "ESTH4 예상",
+   "kind": "pred",
+   "args": {
+    "subjects": [
+     {
+      "sid": "ESTH4",
+      "dir": "esth4",
+      "ko": "심미치과학",
+      "groups": [
+       [
+        "CER",
+        "MCP"
+       ],
+       [
+        "RBR",
+        "LAM"
+       ]
+      ],
+      "note": "(11-29 사용자 \"26년도 자료(방금 준 26 자료들까지 다 포함해서) 다 작업\") 26 정리본 방금 끝난 CER·MCP·RBR·LAM만(CAD·DIG·RPD·PER·SMI = 4차 배포 때 끝남 — 그 강의 블록은 건드리지 않음) · LAM 옛 예상(이창하 22 기출 꼴)은 26 여인성 자료로 판정"
+     }
+    ]
+   }
+  },
+  {
+   "label": "GERI4 예상(26 SYS·PER)",
+   "kind": "pred",
+   "args": {
+    "subjects": [
+     {
+      "sid": "GERI4",
+      "dir": "geri4",
+      "ko": "노인치과학",
+      "groups": [
+       [
+        "SYS"
+       ],
+       [
+        "PER"
+       ]
+      ],
+      "note": "SYS(조영단)·PER(이용무) = 26 강의 · 이번 run = 26 자료 강의와 기출 참고 키만(사용자 11-29 \"26년도 자료가 있는 과목이나 강의를 먼저\") — 같은 과목의 25 자료 강의는 사용자가 26 자료를 확인한 뒤 정리본 → 그때 예상(이 run에서 그 강의 블록은 건드리지 않음)"
+     }
+    ]
+   }
+  },
+  {
+   "label": "CONS4 정리본(26 SFB TEMS)",
+   "kind": "notes3",
+   "args": {
+    "subjects": [
+     {
+      "sid": "CONS4",
+      "dir": "cons4",
+      "ko": "임상치과보존학",
+      "v2": true,
+      "nomat": [],
+      "nomat_written": true,
+      "lecs": [
+       {
+        "key": "SFB",
+        "br": "가",
+        "aux": "SFB5",
+        "note": "이우철(같은 교수) · 26 261117 \"근관치료와 치근단 수술의 치유에 영향을 주는 요인\"(SFA 26 Part1에 이어지는 강의) — 25 \"요인 2\"(SFB5) · 같은 과목 IRR·SFA(26 끝남)·EMS·REP·VPT·IMP(25만 — 자리 표시)는 손대지 않음 · 25↔26: 26 146쪽 중 같은 0 · 바뀜 0 · 새 146 · 빠진 25 94(25 94쪽)"
+       },
+       {
+        "key": "TEMS",
+        "br": "가",
+        "aux": "TEMS5",
+        "note": "금기연(같은 교수) · 26 261124 TEMS · 25↔26: 26 56쪽 중 같은 0 · 바뀜 28 · 새 28 · 빠진 25 34(25 62쪽)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "CONS4 예상",
+   "kind": "pred",
+   "args": {
+    "subjects": [
+     {
+      "sid": "CONS4",
+      "dir": "cons4",
+      "ko": "임상치과보존학",
+      "groups": [
+       [
+        "IRR",
+        "TEMS"
+       ],
+       [
+        "SFA",
+        "SFB"
+       ]
+      ],
+      "note": "(11-29 사용자 \"26년도 자료(방금 준 26 자료들까지 다 포함해서) 다 작업\") IRR(손원준)·SFA(이우철) = 앞서 끝난 26 강의 · SFB·TEMS = 26 정리본 방금 끝 · 25만 있는 EMS·REP·VPT·IMP는 자리 표시 — 묶음에서 뺌(그 블록은 건드리지 않음)"
+     }
+    ]
+   }
+  },
+  {
+   "label": "IMPL4 정리본(26 COMP)",
+   "kind": "notes3",
+   "args": {
+    "subjects": [
+     {
+      "sid": "IMPL4",
+      "dir": "impl4",
+      "ko": "치과임플란트학",
+      "v2": true,
+      "nomat": [],
+      "nomat_written": true,
+      "lecs": [
+       {
+        "key": "COMP",
+        "br": "가",
+        "aux": "COMP5",
+        "note": "서미현(같은 교수) · 26 261110 임플란트 식립의 합병증과 대책 · 같은 과목 AUG(26 끝남)·PAST·EDEN·SOFT·PERI·PROG·SURG(25만 — 자리 표시)는 손대지 않음 · 25↔26: 26 53쪽 중 같은 36 · 바뀜 16 · 새 1 · 빠진 25 1(25 53쪽)"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "label": "IMPL4 예상",
+   "kind": "pred",
+   "args": {
+    "subjects": [
+     {
+      "sid": "IMPL4",
+      "dir": "impl4",
+      "ko": "치과임플란트학",
+      "groups": [
+       [
+        "AUG",
+        "PAST"
+       ],
+       [
+        "COMP"
+       ]
+      ],
+      "note": "(11-29 사용자 \"26년도 자료(방금 준 26 자료들까지 다 포함해서) 다 작업\") AUG = 26 강의 · PAST = 옛 교수 기출 참고 키 · A01 = 수업 예고 문항(kind=예고 — 출제 아님) · COMP = 26 정리본 방금 끝 · 25만 있는 EDEN·SOFT·PERI·PROG·SURG는 자리 표시 — 묶음에서 뺌"
+     }
+    ]
+   }
+  },
+  {
+   "label": "ANAT4 예상",
+   "kind": "pred",
+   "args": {
+    "subjects": [
+     {
+      "sid": "ANAT4",
+      "dir": "anat4",
+      "ko": "임상두경부해부학",
+      "groups": [
+       [
+        "HN"
+       ],
+       [
+        "MH",
+        "LL",
+        "UL",
+        "SPL"
+       ]
+      ],
+      "note": "HN = 교과서(머리 및 목 해부학 7판 · PDF 쪽 = 책 쪽 + 23) 문제 뱅크 정리본 — 예상은 뱅크·기출 꼴 · LL·UL·SPL = 범위 안내(기출 0 — 예상 없음이 기본, 넣으면 교과서 글 근거만) · MH = 기출 참고 키(JB 짤 변형만) · 최근 해 23"
+     }
+    ]
+   }
+  }
+ ]
+}

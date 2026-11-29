@@ -6,38 +6,38 @@ BUILT = '2026-11-16'
 # 키: (쪽 이미지 폴더 work/OPATH/lec/<폴더> — tools/matx.py SRC, 강의 이름) · 26 자료가 아직 없음 → 모든 강의 = 25 파일 임시본('(25)' — RULES 14 b)
 # 올해(25) 강의·자료가 없는 JB 주제 = 폴더 None('— 올해 강의 없음(기출 참고)' · tier C) — 연조직 종창·구강 감염성 질환·진단혈액·혈액형/수혈·임상화학검사
 #   (상악동 질환 2문항은 25 Cystic lesions p.44-52에 내용이 있어 CYS에 tier C · melanoma ABCDE는 25 pigmented lesions p.3에 있어 PIG에 tier C)
-LECMAP = {'BX': ('BXi', 'Biopsy & Diagnostic Procedures(25)'),
-          'REQ': ('REQi', 'Tissue Examination Request Form & Oral Pathology Report(구강병리검사의뢰서 실습)(25)'),
-          'IMM': ('IMMi', 'Immune-mediated oral mucosal diseases(25)'),
-          'OPMD': ('OPMDi', 'Oral Potentially Malignant Disorders(25)'),
+LECMAP = {'BX': ('BXi', 'Biopsy & Diagnostic Procedures(26)'), 'BX5': ('BX5i', 'Biopsy & Diagnostic Procedures(25)'),
+          'REQ': ('REQi', '구강병리검사의뢰서(26)'), 'REQ5': ('REQ5i', 'Tissue Examination Request Form & Oral Pathology Report(구강병리검사의뢰서 실습)(25)'),
+          'IMM': ('IMMi', '면역매개점막질환(26)'), 'IMM5': ('IMM5i', 'Immune-mediated oral mucosal diseases(25)'),
+          'OPMD': ('OPMDi', 'Oral Potentially Malignant Disorder(26)'), 'OPMD5': ('OPMD5i', 'Oral Potentially Malignant Disorders(25)'),
           'MUC1': ('MUC1i', '구강점막질환(1)(25)'), 'MUC2': ('MUC2i', '구강점막질환(2)(25)'),
           'INF': ('INFi', 'Inflammation of Jaw(25)'),
-          'BNT': ('BNTi', 'Benign Nonodontogenic Tumors of the Jaws(25)'),
+          'BNT': ('BNTi', '비치성 악골종양(26)'), 'BNT5': ('BNT5i', 'Benign Nonodontogenic Tumors of the Jaws(25)'),
           'GCL': ('GCLi', 'Giant cell lesion(25)'),
           'CYS': ('CYSi', 'Cystic lesions in jaw and soft tissue(25)'),
-          'ODT': ('ODTi', 'Odontogenic tumor(25)'),
+          'ODT': ('ODTi', 'Odontogenic tumor(26)'), 'ODT5': ('ODT5i', 'Odontogenic tumor(25)'),
           'PIG': ('PIGi', 'Pigmented lesions(25)'),
           'CC1': ('CC1i', '임상증례토의 1(25)'), 'CC2': ('CC2i', '임상증례토의 2(25)'), 'CC3': ('CC3i', '임상증례토의 3(25)'),
-          'SOFT': (None, 'Intraoral soft tissue swelling(연조직 종창) — 올해 강의 없음(기출 참고)'),
-          'INFX': (None, '구강 감염성 질환 — 올해 강의 없음(기출 참고)'),
+          'SOFT': ('SOFTi', '구강점막의 종창성 병소(26)'),
+          'INFX': ('INFXi', '감염성 구강점막질환(26)'),
           'HEMA': (None, '진단혈액 — 올해 강의 없음(기출 참고)'),
           'TRF': (None, '혈액형, 헌혈과 수혈 — 올해 강의 없음(기출 참고)'),
           'CHEM': (None, '임상화학검사 — 올해 강의 없음(기출 참고)')}
-LEC_ORDER = ['BX', 'REQ', 'IMM', 'OPMD', 'MUC1', 'MUC2', 'INF', 'BNT', 'GCL', 'CYS', 'ODT', 'PIG', 'CC1', 'CC2', 'CC3',
-             'SOFT', 'INFX', 'HEMA', 'TRF', 'CHEM']   # 25 수업 차례(25판 수업 표 · 26 자료 없음) → 올해 강의 없는 주제는 뒤(옛 수업 차례)
+LEC_ORDER = ['BX', 'REQ', 'IMM', 'OPMD', 'MUC1', 'INFX', 'MUC2', 'INF', 'SOFT', 'BNT', 'GCL', 'ODT', 'CYS', 'PIG', 'CC1', 'CC2', 'CC3',
+             'HEMA', 'TRF', 'CHEM']   # 11-29 26 수업 차례(260904 BX · 260911 REQ · 260918 IMM · 261002 OPMD · 261016 INFX · 261021 SOFT · 261023 BNT · 261113 ODT) — 26이 아직 없는 강의는 25 날짜 자리 → 올해 강의 없는 주제는 뒤
 LEC_IMG_ROOT = J.work('OPATH', 'lec') + '/'
 def lec_img_path(k, p):
     d = LECMAP[k][0]
     return f'{LEC_IMG_ROOT}{d}/{p}.jpg' if d else None
 FORCE_PAGES = {}
 PAGE_LABEL = {}
-IMG_ALIAS = {}   # 25 보조 키 → 26 키(26 자료가 오면 <KEY>5 — RULES 14 b) · 지금은 25가 본문이라 없음
-PROF_LEC = {'윤혜정': ['BX', 'OPMD', 'PIG', 'CC1', 'CC3', 'SOFT'], '이삭': ['REQ', 'ODT', 'CC2'], '오규영': ['IMM', 'INFX'],
+IMG_ALIAS = {'BX5': 'BX', 'REQ5': 'REQ', 'IMM5': 'IMM', 'OPMD5': 'OPMD', 'BNT5': 'BNT', 'ODT5': 'ODT'}   # 25 보조 키 → 26 키(RULES 14 b) · 11-29 26 자료 도착 강의만 — 4Q는 25 쪽을 기출 근거 ⭐ 줄(📜)에서만
+PROF_LEC = {'윤혜정': ['BX', 'OPMD', 'PIG', 'CC1', 'CC3', 'SOFT'], '이삭': ['REQ', 'ODT', 'CC2'], '오규영': ['REQ', 'IMM', 'INFX', 'SOFT', 'BNT', 'ODT'],
             '이재일': ['MUC1', 'MUC2', 'INF', 'BNT'], '홍성두': ['GCL', 'CYS', 'ODT'],
             '황상미': ['HEMA'], '김형석': ['TRF'], '이경훈': ['CHEM']}   # ODT: 25 이삭 강의 · JB 치성종양 기출(21·22·24)은 홍성두 출제라 홍성두에도
 PROF_ORDER = ['윤혜정', '이삭', '오규영', '이재일', '홍성두', '황상미', '김형석', '이경훈']
 COVER = {'윤혜정': 16, '이재일': 16, '홍성두': 16, '오규영': 20, '이삭': 24, '황상미': 22, '김형석': 21, '이경훈': 23}   # JB 괄호 연도가 16년까지 → 기준선 16 · 이삭 = 24 의뢰서 실습·25 치성종양 새 담당(그 전 치성종양 짤 = 교수 바뀜) · 의대 교수(tier C — 경향 집계 밖) = 근거 있는 첫 해
-TIERS = {'A': '현 강의 파트(이전 담당 교수 출제 포함 — 치성종양 21·22·24 홍성두 출제 → 25 이삭 강의)', 'B': '(해당 없음)',
+TIERS = {'A': '현 강의 파트(이전 담당 교수 출제 포함 — 치성종양 21·22·24 홍성두 출제 → 25 이삭 → 26 오규영 · 11-29 26: 의뢰서 이삭 → 오규영 · 비치성 악골종양 이재일 → 오규영 · 연조직 종창(옛 윤혜정)·감염성 질환 = 26 오규영 강의)', 'B': '(해당 없음)',
          'C': '올해(25) 강의가 없는 주제(연조직 종창·구강 감염성 질환·진단혈액·혈액형/수혈·임상화학검사·상악동 질환·melanoma ABCDE) · 구강병리검사의뢰서(25 필기 "오늘 강의는 시험에 안 나온다") · 출제 교수·강의가 불분명한 복원(골 악성종양 · 궤양 사진+경부 림프절)'}
 PROF_NOTE = {'이재일': '구강점막질환(25부터 (1)·(2)) · Inflammation of Jaw · Benign Nonodontogenic Tumors(24 수업 표에 없음 — 25년 멘트 "작년에는 이재일 교수님의 몇몇 강의가 없었던 걸로") · 노인치과학 "노화의 생물학"(24 출제)',
              '홍성두': 'Giant cell lesion · Cystic lesions 23~25 · Odontogenic tumor 출제 21·22·24(24는 강의 없이 출제 — 25판 해설) · 25부터 치성종양 강의 = 이삭',
@@ -65,7 +65,8 @@ MENT_ALL = ('22년 멘트: "2019년까지 있던 윤혜정 교수님의 상악�
             '24년 멘트: "전통적으로 4큐에만 기말고사를 보았던 과목이었고 전반적으로 짤 경향이 강합니다" · "의대 내과 교수님들이 했던 강의들이 올해 강의계획 목록에는 증례 토의로 써져 있어" / '
             '25년 멘트: "수업 구성이 작년과는 꽤나 달라졌습니다" · "전반적으로 복원 상태가 좋지 않고 미복원 문제가 많은 것으로 추정됩니다. 따라서 번호 순서대로 복원하는 것은 의미가 없다고 판단, 수업별로 문제를 묶어서 정리했습니다" · '
             '"이외 교수님들도 과거 기출에서 종종 출제하는 것으로 파악되어 과거 기출까지 남겨두었습니다"')
-NOIMG_PAGES = {'ODT': [1]}   # 교수님 본인 연락처 쪽(RULES 8) — 25 Odontogenic tumor 표지에 이삭 교수님 전자우편 주소(글·OCR 검색 '@'·전화·Tel·010 — 다른 쪽 없음) · 공개 여부는 사용자 확인
+NOIMG_PAGES = {'ODT5': [1]}   # 11-29 ODT = 26 파일 → 25 표지는 ODT5 p.1(26 표지는 작성 담당이 다시 확인)
+#   # 교수님 본인 연락처 쪽(RULES 8) — 25 Odontogenic tumor 표지에 이삭 교수님 전자우편 주소(글·OCR 검색 '@'·전화·Tel·010 — 다른 쪽 없음) · 공개 여부는 사용자 확인
 # 11-16 출제 연도별 출제 교수(그 해 그 강의 문항을 낸 교수 — guide/handoff/YEARPROF_BRIEF.md · 근거만 · 근거 없는 해는 뺌 → 강의 연결 교수로 보임 · '-' = 근거 없음, 강의 연결 교수가 분명히 아님)
 #  근거: 25판 2024 칸 강의 머리('[5. Inflammation of Jaw : 이재일]' 등) + 24판 수업 표(2024) · 25판 2023 칸 머리 + 23판 수업 표(2023) · 2022 = 23판 2022 칸 머리(23년 담당 — '이경훈 (작년 송정한)')와 참고 파일 이름
 #  (220902 윤혜정 Biopsy · 220923 윤혜정 Oral Mucosal White Lesions · 221014 이재일 구강점막질환 · 221021 이재일 Inflammation·Benign · 221111 황상미 진단혈액 · 221118 송정한 임상화학 · 221202·221209 홍성두) ·

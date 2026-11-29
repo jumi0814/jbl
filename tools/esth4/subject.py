@@ -5,34 +5,35 @@ import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.dir
 SID, TITLE, EN, COLOR = 'ESTH4', '심미치과학', '', '#2F7A3E'
 PROFS = '조준호 · 여인성 · 윤형인 · 최순영 · 곽재영 · 이용무 · 백승학'
 BUILT = '2026-11-16'
-LECMAP = {'CER': ('CERi', '심미수복재료 – 도재(25)'),
-          'RBR': ('RBRi', 'Resin Bonded Restoration(25)'),
+LECMAP = {'CER': ('CERi', '심미수복재료 – 도재(26)'), 'CER5': ('CER5i', '심미수복재료 – 도재(25)'),
+          'RBR': ('RBRi', 'Resin Bonded Restoration(26)'), 'RBR5': ('RBR5i', 'Resin Bonded Restoration(25)'),
           'CAD': ('CADi', 'CAD, CAM(25)'),
           'DIG': ('DIGi', '심미치과영역에서의 디지털 기술의 활용(25)'),
           'RPD': ('RPDi', '가철성 보철물을 이용한 심미개선(25)'),
           'PER': ('PERi', '심미적 치주치료(25)'),
           'SMI': ('SMIi', 'Esthetic smile(25)'),
-          # 올해(25) 4Q 강의·자료가 없는 JB 주제 = 폴더 None(tier C) — 이창하 2023 4Q 1번 강의(231103) · 2022 시험 3문항(23판에만 · 24·25판에서 빠짐)
-          'LAM': (None, 'Laminate를 이용한 전치부 심미수복 — 올해 강의 없음(기출 참고)')}   # 키: (쪽 이미지 폴더 work/ESTH4/lec/<폴더> — tools/matx.py SRC, 강의 이름)
-LEC_ORDER = ['CER', 'RBR', 'CAD', 'DIG', 'RPD', 'PER', 'SMI', 'LAM']   # 25 수업 차례(25판 p.2 수업 표 1~7) + 올해 강의 없음
+          # LAM = 22·23 이창하 Laminate 강의(231103 · 2022 시험 3문항 — 23판에만) → 11-29 26 여인성 Porcelain laminate veneers(tier C → A) · MCP = 26 새 강의(여인성 — 25에 없던 주제)
+          'LAM': ('LAMi', 'Porcelain laminate veneers(26)'),
+          'MCP': ('MCPi', '금속-도재 보철수복을 위한 지대치 형성(26)')}   # 키: (쪽 이미지 폴더 work/ESTH4/lec/<폴더> — tools/matx.py SRC, 강의 이름)
+LEC_ORDER = ['CER', 'MCP', 'RBR', 'LAM', 'CAD', 'DIG', 'RPD', 'PER', 'SMI']   # 11-29 26 수업 차례(261106 CER · 261113(1) MCP · 261113(2) RBR · 261116(3) LAM) → 26이 아직 없는 강의는 25 차례(CAD·DIG·RPD·PER·SMI)
 LEC_IMG_ROOT = J.work('ESTH4', 'lec') + '/'
 def lec_img_path(k, p):
     d = LECMAP[k][0]
     return f'{LEC_IMG_ROOT}{d}/{p}.jpg' if d else None
 FORCE_PAGES = {}
 PAGE_LABEL = {}
-IMG_ALIAS = {}   # 25 보조 키 → 26 키(26 자료가 오면 <KEY>5 — RULES 14 b) · 지금은 25가 본문이라 없음
-PROF_LEC = {'조준호': ['CER'], '여인성': ['RBR'], '윤형인': ['CAD'], '최순영': ['DIG'], '곽재영': ['RPD'], '이용무': ['PER'], '백승학': ['SMI'],
+IMG_ALIAS = {'CER5': 'CER', 'RBR5': 'RBR'}   # 25 보조 키 → 26 키(RULES 14 b) · 11-29 26 자료 도착 강의만 — 4Q는 25 쪽을 기출 근거 ⭐ 줄(📜)에서만
+PROF_LEC = {'조준호': ['CER'], '여인성': ['MCP', 'RBR', 'LAM'], '윤형인': ['CAD'], '최순영': ['DIG'], '곽재영': ['RPD'], '이용무': ['PER'], '백승학': ['SMI'],
             '이창하': ['LAM'], '한중석': [], '이재현': []}
 PROF_ORDER = ['조준호', '여인성', '윤형인', '최순영', '곽재영', '이용무', '백승학']   # 25 수업 차례
 COVER = {p_: 20 for p_ in ('조준호', '여인성', '윤형인', '최순영', '곽재영', '이용무', '백승학', '이창하', '한중석', '이재현')}   # JB 칸이 2020년부터(23판 2020-4Q) → 2020이 기준선
-TIERS = {'A': '현 강의 파트(이전 담당 교수 출제 포함 — 도재 21·22 한중석 → 23~ 조준호 · Resin bonded 23·24 이재현 → 25 여인성 · 21 한중석 CAD/CAM 삭제량 → 25 윤형인 CAD,CAM p.24)',
+TIERS = {'A': '현 강의 파트(이전 담당 교수 출제 포함 — 도재 21·22 한중석 → 23~ 조준호 · Resin bonded 23·24 이재현 → 25 여인성 · Laminate 22 이창하 → 26 여인성 · 21 한중석 CAD/CAM 삭제량 → 25 윤형인 CAD,CAM p.24)',
          'B': '(해당 없음)',
          'C': '참고용 — 이창하 Laminate를 이용한 전치부 심미수복(2022 출제 · 2023까지 4Q 강의 — 24·25 4Q 수업 표에 없음 · 24·25판에서 빠짐)'}
 PROF_NOTE = {'조준호': '23년부터 도재 강의(23판 멘트 "조준호 선생님께서 처음으로 들어오셨습니다") — 23·24 강의명 "금속도재관 및 전부도재관을 이용한 심미수복" → 25 "심미수복재료(도재)"(25 자료 p.1 필기 "작년과 내용과 구성이 달라졌어요") · 21·22 한중석 문항을 변형·재출제(24판 멘트)',
              '한중석': '22년까지 도재 강의("221111 New zirconia esthetic vs function vs longevity 1·2" — JB 참고 줄) · 21·22 출제 · 23년부터 조준호',
              '이재현': 'Resin bonded fixed dental prostheses(24 수업 표 241122) · 23 수업 표 "CAD/CAM을 활용한 치관 및 고정성보철물"(231117) · 23·24 출제 → 25 여인성',
-             '여인성': '25 Resin Bonded Restoration(251114 — 25판 멘트 "이재현 교수님 대신 여인성 교수님께서") · 4Q 출제 기록 없음 · 3Q 심미치과학 21·20 출제(같은 강의 이름)',
+             '여인성': '26: 금속-도재 지대치 형성(261113(1) 새 강의) · Resin Bonded Restoration(261113(2)) · Porcelain laminate veneers(261116(3) — 22·23 이창하 Laminate 자리) · 25 Resin Bonded Restoration(251114 — 25판 멘트 "이재현 교수님 대신 여인성 교수님께서") · 4Q 출제 기록 없음 · 3Q 심미치과학 21·20 출제(같은 강의 이름)',
              '윤형인': '25 새 강의 CAD,CAM(251121 — 25판 멘트 "윤형인 교수님의 CAD CAM 강의가 새로 생겼습니다") · 출제 기록 없음',
              '최순영': '23·24 "심미치과영역에서의 CAD/CAM의 활용" → 25 "심미치과영역에서의 디지털 기술의 활용"(25판 멘트 "작년과 비교해 올해 강의록이 많이 바뀌었으므로") · 25 자료 p.2 필기 "고정성치과보철학 3판 교과서 내용 기반"',
              '곽재영': '가철성보철물을 이용한 심미개선(21·23·24·25 강의 파일 · 수업 표) · 25 자료 p.18 필기 "시험 문제!!! … Staubi의 6가지 분류"',

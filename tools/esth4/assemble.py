@@ -53,7 +53,7 @@ def find(ed, sec, num):
 def secyear(sec): m = re.match(r'(20\d\d)', sec or ''); return int(m.group(1)) % 100 if m else None
 
 # ---------- 2. canonical questions ----------
-LK_PROF = {'CER': '조준호', 'RBR': '여인성', 'CAD': '윤형인', 'DIG': '최순영', 'RPD': '곽재영', 'PER': '이용무', 'SMI': '백승학', 'LAM': '이창하'}   # 25 담당(26 자료 없음) — 출제 해 교수는 subject.YEAR_PROF
+LK_PROF = {'CER': '조준호', 'RBR': '여인성', 'CAD': '윤형인', 'DIG': '최순영', 'RPD': '곽재영', 'PER': '이용무', 'SMI': '백승학', 'LAM': '여인성', 'MCP': '여인성'}   # 26 담당(26 자료가 없는 강의는 25 담당 · 11-29 LAM 이창하 → 26 여인성 · MCP 새 강의) — 출제 해 교수는 subject.YEAR_PROF
 G = [
     # ---- C 심미수복재료–도재(CER · 25 조준호 · 23·24 조준호 · 21·22 한중석 '221111 New zirconia esthetic vs function vs longevity 1·2')
     ('C01', 'CER', 'A', ['25|2024|1']),                                     # Metal ceramic system의 한계 서술(9점)
@@ -110,9 +110,9 @@ G = [
     # ---- S Esthetic smile(SMI · 백승학 — 25판 멘트 '매년 같은 짤 한 문제')
     ('S01', 'SMI', 'A', ['25|2024|18', '25|2023|14', '24|2023|14', '23|2020|4']),   # ★ Components of aesthetic smile 8가지 (24,23,22) · 2020 ★4 'Components of esthetic profile'(같은 답)
     # ---- L Laminate를 이용한 전치부 심미수복(LAM · 이창하 2022 출제 · 2023 4Q 강의 → 24·25 4Q 없음 · 24·25판에서 빠짐) — 참고
-    ('L01', 'LAM', 'C', ['23|2022|4']),                                     # 그림의 기구 — depth guide bur
-    ('L02', 'LAM', 'C', ['23|2022|11']),                                    # 라미네이트 절삭 분류 세 개(그림) — Butt joint·Palatal chamfer·Feather edge
-    ('L03', 'LAM', 'C', ['23|2022|12']),                                    # PLV 금기증
+    ('L01', 'LAM', 'A', ['23|2022|4']),                                     # 그림의 기구 — depth guide bur
+    ('L02', 'LAM', 'A', ['23|2022|11']),                                    # 라미네이트 절삭 분류 세 개(그림) — Butt joint·Palatal chamfer·Feather edge
+    ('L03', 'LAM', 'A', ['23|2022|12']),                                    # PLV 금기증
     # ---- Z 미복원 자리(build4 _HIDE가 숨김 — 기출 대장 '미복원')
     ('Z01', '', 'A', ['25|2024|12']),
     ('Z02', '', 'A', ['25|2024|16-17']),
