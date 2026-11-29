@@ -1,0 +1,7 @@
+Classification과 달리 object detection에서는 TN을 정의하지 않음
+예측 box와 정답 box의 IoU를 기준값과 비교 → 기준을 충족하면 TP, 충족하지 못하
+면 FP
+탐지되지 않은 실제 객체는 FN → 단순히 IoU＝0일 때만을 의미하지 않음
+Recall = TP / (TP＋FN), Precision = TP / (TP＋FP)
+AP: Precision–Recall 곡선으로 평가한 각 class의 성능 → 여러 class의 AP를 평균
+한 것이 mAP

@@ -1,0 +1,5 @@
+IoU: 예측과 정답의 교집합 / 합집합 = TP / (TP＋FP＋FN) → TN 제외
+DSC(Dice): 교집합의 2배 / 예측과 정답 영역 크기의 합 = 2TP / (2TP＋FP＋FN) → TN 제외, F1 score와 동일
+Precision(정밀도): 양성으로 예측한 것 중 실제 양성의 비율 = TP / (TP＋FP)
+Recall(재현율): 실제 양성 중 양성으로 예측한 비율 = TP / (TP＋FN)
+Precision과 recall의 조화평균 → F1 = 2 × precision × recall / (precision＋recall)

@@ -1,0 +1,3 @@
+상악·하악 등을 자동 segmentation → 양악수술의 가상 절골·수술계획에 활용
+금속 인공음영이 있는 CT에서도 좋은 분할 성능을 보임
+DSC(＝F1), IoU(＝Jaccard index), precision, recall로 평가

@@ -1,0 +1,9 @@
+Modified YOLOv3: 파노라마에서 악골 낭·종양의 위치를 탐지하고 종류를 분류하는 네트워크 → 이 
+슬라이드는 segmentation이 아닌 detection＋classification
+	
+•	
+대상: 함치성낭, 치근단낭, 치성각화낭, 법랑모세포종
+	
+•	
+Skip connection으로 공간정보 손실 완화, multi-scale prediction으로 작은 병소 탐지 성
+능 향상

@@ -1,0 +1,11 @@
+다층 퍼셉트론(MLP): 입력층과 출력층 사이에 hidden layer를 추가하고, sigmoid 같은 비선형 활성화 함수 사용
+Backpropagation learning(역전파): 예측과 정답의 차이로 오차를 구하고, 출력층 → 은닉층 방향으로 전달하면서 각 weight의 기울기
+를 계산.
+Gradient descent optimization(경사하강법): 공이 경사를 따라 내려가면서 결국 가장 낮은 점에 도달하듯, 오차가 감소하는 방향으로 모
+든 weight를 반복 조정
+	
+•	
+weight 자체가 가장 작아지는 것이 아니라, 오차가 최소가 되는 weight를 찾는 것.
+	
+•	
+왼쪽에서는 기울기가 음수 → weight 증가 / 오른쪽에서는 양수 → weight 감소 → 그림의 최저점에 접근.

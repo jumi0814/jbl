@@ -1,0 +1,8 @@
+CNN: convolution(합성곱) 연산으로 영상의 특징을 추출하는 신경망.
+	
+•	
+Sparse connection: 각 뉴런이 입력의 국소 영역에만 연결됨.
+	
+•	
+Convolution＋ReLU → Pooling을 반복하여 특징 학습.
+마지막에 Flatten → Fully connected → Softmax를 거쳐 분류

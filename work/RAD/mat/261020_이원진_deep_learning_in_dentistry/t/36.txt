@@ -1,0 +1,8 @@
+R-CNN 계열: 객체의 종류와 위치를 탐지
+Mask R-CNN: detection에 객체별 영역 분할을 추가 → instance segmentation 수행
+성능은 좋지만 처리 속도가 느림
+이에 더 빠른 객체 탐지를 위해 YOLO가 발전함
+	
+•	
+YOLO(You Only Look Once): 영상을 한 번에 처리하여 객체의 종류와 위치
+(bounding box)를 예측하는 객체 탐지 모델

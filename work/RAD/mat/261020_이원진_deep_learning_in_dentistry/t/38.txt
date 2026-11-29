@@ -1,0 +1,10 @@
+Segmentation 성능을 평가하는 pixel accuracy: 전체 픽셀 중 정확히 분류한 픽셀의 비율
+	
+•	
+Accuracy = (TP＋TN) / (TP＋TN＋FP＋FN)
+	
+•	
+TP: 진양성, TN: 진음성, FP: 위양성, FN: 위음성
+배경이 95%이면 객체를 하나도 찾지 못하고 전부 배경으로 예측해도 accuracy 95%
+Class imbalance로 TN이 대부분을 차지하면 accuracy가 높게 나옴 → TN 자체가 무의미한 것이 
+아니라, accuracy만으로 객체 분할 성능을 평가하기 어려운 것

@@ -1,0 +1,6 @@
+U-Net 이후 다양한 구조가 등장 → Dense U-Net, EfficientNet 등
+Dense U-Net: 여러 층을 조밀하게 연결하고, 특징맵을 채널 방향으로 결합
+(concatenation)
+EfficientNet: 깊이(layer 수)·너비(channel 수)·입력 해상도를 균형 있게 조절
+Layer가 많다고 항상 성능이 좋아지는 것은 아님 → 데이터에 맞는 네트워크 구조가 필요
+NAS(Neural Architecture Search): 적합한 네트워크 구조를 자동으로 탐색

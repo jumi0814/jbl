@@ -1,0 +1,25 @@
+1) McCulloch–Pitts 뉴런(1943)
+	
+•	
+입력에 가중치를 곱해 합산한 뒤, 임계값을 넘으면 신호를 출력함 → threshold step function 사용.
+	
+•	
+Hebbian learning(1949): 함께 활성화되는 뉴런 사이의 연결이 강화됨 → 비지도학습 규칙.
+2) Perceptron — Rosenblatt(1957)
+	
+•	
+입력의 가중합에 bias를 더한 값으로 출력 결정.
+	
+•	
+가중치와 bias를 학습시켜 목표 출력과 실제 출력의 차이를 줄임.
+	
+•	
+AND, OR function은 하나의 직선으로 분리할 수 있어 학습 가능.
+	
+•	
+XOR(exclusive OR)은 하나의 직선으로 분리할 수 없어 단층 퍼셉트론으로 학습 불가능 → 그림처럼 두 개의 경계가 필요함.
+	
+•	
+이러한 한계가 신경망 연구 침체와 초기 AI winter의 한 배경이 됨.
+- 인공신경망(ANN)을 이용한 기계학습의 기초를 마련한 공로로 Hopfield와 Hinton이 2024년 노벨물리학상 수상.
+- 생물학적 뉴런은 서로 연결되어 있으며, action potential과 시냅스를 통해 신호를 전달함

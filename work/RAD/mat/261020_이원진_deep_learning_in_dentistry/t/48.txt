@@ -1,0 +1,6 @@
+예측 confidence의 기준값을 바꾸면서 민감도와 특이도를 계산 → ROC curve 작성
+세로축: 민감도(TPR), 가로축: 1−특이도(FPR)
+Detection은 Precision–Recall curve, classification은 ROC curve로 성능 평가
+Data augmentation 적용 후 평균 AP가 0.79 → 0.88로 향상, classification의 평균 AUC는 
+0.94
+Dentigerous cyst(함치성낭), periapical cyst(치근단낭), OKC, 법랑모세포종 분류

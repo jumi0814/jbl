@@ -1,0 +1,9 @@
+Instance segmentation: object detection과 semantic segmentation을 결합하여 개별 객체마다 영역을 
+구분
+	
+•	
+먼저 객체의 종류와 위치를 bounding box로 탐지 → 각 객체의 영역을 픽셀 단위로 분할
+	
+•	
+Semantic segmentation은 같은 종류를 같은 class로 분류하고, instance segmentation은 같은 
+종류라도 개별 객체를 구별

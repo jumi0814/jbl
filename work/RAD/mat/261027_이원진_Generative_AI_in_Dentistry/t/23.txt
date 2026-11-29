@@ -1,0 +1,11 @@
+transformer
+논문제목이 attention is all you need이다
+이 프로그램은 자연어처리를 위해서 개발이 된 것
+그러나 나중에 영상처리를 할 수 있게 됨
+QKV의 dot-product 이게 어마어마한 능력을 가짐
+참고) QKV의 dot product는 Transformer의 attention에서 Query와 Key의 유사도를 계산하는 과정이에요.
+- Q(Query): 지금 어떤 정보를 찾는지 나타냄
+- K(Key): 각 단어·토큰이 가진 정보의 특징
+- V(Value): 실제로 전달할 정보
+각 Query와 Key를 **내적(dot product)**해 관련성이 얼마나 높은지 점수화하고, 점수를 softmax로 바꿔 가중치를 만
+듭니다. 그 가중치를 Value에 적용해 합치면, 현재 토큰이 참고할 정보가 결정돼요.

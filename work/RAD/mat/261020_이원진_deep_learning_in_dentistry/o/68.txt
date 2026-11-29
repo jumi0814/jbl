@@ -1,0 +1,46 @@
+해  Comparison of 2D, 2.5D, and 3D landmark localization networks for
+3D cephalometry in CT images, 2026
+
+BD cepahlost= 것
+
+2.5D multi-view network
+
+3D cephalometric landmark                                                                Multi-view heatmap ensemble
+
+ㆍ Axial, sagittal, and coronal 2D
+networks
+
+이 U-Net with an EfficientNet-B3
+backbone
+
+* Direction-specific 2D heatmaps
+stacked into 3D heatmaps
+
+* Soft voting integrates multi-view
+probability maps
+
+* Global-to-local loss addresses
+foreground-background imbalance
+
+* Best performance: MRE 1.19 mm, SDR
+86.46% at 2mm
+
+ORAL AND MAXILLOFA     \     )
+     :                                                                                                SNU
+SEOUL }  …ㅜ ㅋㅋ and 3D landmark localization networks for 3D —  va images. BMC 이  callmaging 78
+사아 | ee
+
+ㆍ Ac   ite lan   rk         is
+essential for reliable 3D cephalometry
+
+* Manual localization is
+and time-consuming
+
+¢ 2D networks lack volur
+
+* 3D networks require sub
+computational resources
+
+* An efficient balance between accuracy
+and computational load is needed
+

@@ -1,0 +1,11 @@
+U-Net: 의료영상의 semantic segmentation에 널리 사용되는 네트워크
+	
+•	
+Skip connection: 앞쪽 encoder의 특징맵을 뒤쪽 decoder에 직접 연결 → 세밀
+한 위치·경계 정보를 전달하여 분할 성능 향상
+	
+•	
+Crop and copy: 특징맵 크기를 맞춰 자른 뒤 복사하여 decoder의 특징맵과 결합
+깊은 네트워크에서 기울기가 작아지는 vanishing gradient 문제 발생 → skip connection이 
+기울기 전달 경로를 짧게 하여 완화하고 학습을 도움
+Crop 자체가 기울기 소실을 해결하는 것은 아니며, 핵심은 층을 건너뛰는 연결

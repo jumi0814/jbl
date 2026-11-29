@@ -1,0 +1,14 @@
+	
+•	
+입력 영상과 kernel(필터)의 대응하는 값을 각각 곱한 뒤 모두 더함 → feature map의 한 값 생성
+	
+•	
+Kernel을 옆으로, 다음 줄로 이동하며 같은 연산을 반복 → 전체 feature map 생성
+	
+•	
+Stride: kernel이 한 번에 이동하는 간격. 그림은 stride 1로, 5×5 입력에 3×3 kernel을 적용하여 3×3 feature map 생성.
+	
+•	
+Max pooling: 영역별 최댓값만 가져와 특징맵 크기를 줄임 → 작은 위치 변화에 덜 민감하지만 잡음의 영향을 완전히 없애지는 못함
+Convolution 후 크기 감소 여부는 kernel·stride·padding에 따라 달라짐
+ReLU: sigmoid 대신 사용하는 활성화 함수 → max(x,0), 음수는 0으로 만들고 양수는 그대로 출력

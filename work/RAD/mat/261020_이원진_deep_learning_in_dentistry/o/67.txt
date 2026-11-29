@@ -1,0 +1,43 @@
+= Automatic Reproduction of Natural Head Position in
+Wt Orthognathic Surgery Using a Geometric Deep Learning Network
+
+eta 계획을 위해 자연두부위치(빠를 자동으로 재현
+HP-NetO| 비교 모델 중 가장 작은 회전 오차를 보임 + 1.918° + 1.099°
+1S 정렬로 수술계획 시간과 작업 부담을 줄이고 재현성 향상
+
+Ground Truth = NHP-Net        PointNet        DGCNN      FTransformer
+
+:                                              Clinical Applications and Significance
+&                                              * Highly reproducible, objective results across
+
+different patients and clinical settings
+
+18    NHP-Net:                               Streamlined Clinical Workflow: network can be
+2)                                                    the lowest rotation error of           seamlessly integrated into standard hospital
+E    1.918° + 1.099°                      imaging systems, enabling automated NHP
+
+alignment immediately after CT acquisition
+
+k           ;                                  Reduced planning time, lower clinician workload,
+더                                               and more efficient surgical workflows
+E                                                      Improved Reproducibility and Standardization:
+
+manual methods subject to inter- and intra-
+Surface distance errors between 3D skull meshes by
+
+1                                                                    observer variability and inconsistencies due to
+ground truth and NHP reproduced by different deep                                                                patient posture or landmark interpretation            따기
+
+learning models                                                                                                        * Potential for Broader Surgical Applications:
+Roll (°)             Pitch (°)            Yaw (°)          Rotation Error (°)                 NHP-Net also benefit maxillofacial trauma,
+
+PointNet          0825 + 0.583* 18751480" 0.715 + 0.677        2.432 + 1.305*                  systems where accurate head orientation is
+1565+ 1.081 — 0.805 + 0.679         2.295 + 1.036*                    critical
+
+|
+NHP-Net          0.665+0.530 1.246+1.155 0.810 + 0.786          1.918 + 1.099                    cranial surgery, and 3D treatment simulation        |
+1.61440.793t 0.867 + 0.792         2.238 + 0.855 +                                                                                                            )
+
+im to evaluate
+
+A) TASMAN an

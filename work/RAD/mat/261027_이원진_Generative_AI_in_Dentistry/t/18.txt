@@ -1,0 +1,7 @@
+<GAN>
+앞 시간에서 배운 CNN의 일종
+본래 CNN는 generative가 없었는데 generator라는 것이 생김
+여기서 정상적인 데이터를 통과하면 그걸 학습하면서 동영상을 생성해내서 fake 
+currency를 만들어냄
+그리고 그 생성된 동영상과 실제 영상을 다시 시스템에 집어넣어서 뭐가 진짜인지 구
+분하는 discriminator를 거치게 함 = adversarial learning (그걸 통해 학습하는 것)

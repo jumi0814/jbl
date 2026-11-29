@@ -1,0 +1,52 @@
+(1000 A Deep Multi-scale Attention Network for Virtual Osteotomy of
+© Maxillofacial Bones in CT Images Containing Metal Artifacts, 2024
+
+is        등을 tS segmentation > 양악수술의 가상 절골-수술계획에 활용
+이 있는 07에서도 좋은 분할 성능을 보임
+MAFNet            ISC(= F1), loU(= Jaccard index), precision, recall 평가.
+
+= Multi-scale encoders and skip-connection * Multi-layer deep supervision
+
+Virtual osteotomy in orthognathic surgery                                                                        fis         1       MAFNet
+— To mitigate spatial information loss by       — To improve training stability
+pooling layers                                              and bone segmentation
+* Osteotomies for virtual surgical                                                                     performance                     ㆍ Multi-scale encoder and
+planning in orthognathic surgery                                                                                                                                            ASPP.
+
+ㆍ Multi-scale attention:
+distinguishes the spatial
+relationship between
+maxillofacial bone and         |
+background (e.g. metal       |
+artifacts and soft tissue)
+
+* Deep supervision: improves
+segmentation performance
+
+= To train te focus on                                     * Overcoming Metal Artifacts
+target structures from                   Pootag (ASP)              in CT Imaging: from
+morphological variatid                                          orthodontic appliances and
+
+restorations
+
+* Advanced Virtual Surgical Planning
+for Orthognathic Surgery
+
+* To automatically segment the
+mandible, maxilla, skull, and
+osteotomy line in CT images,
+enabling accurate and efficient
+virtual Le Fort | osteotomy
+
+19 module (ASPP)
+
+— To effectively enlarge the receptive field
+of convolution filters
+
+ie
+Netwoi   ‘for Virtual Osteotomy of Maxillofacial Bones in CT Images Containing Metal Artifacts,
+
+11089109 55.
+
+QUEL innate ee
+

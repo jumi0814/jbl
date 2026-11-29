@@ -1,0 +1,4 @@
+Maxilla 자체가 아니라 상악동과 내부 병소를 segmentation
+3D는 영상 부피가 커서 GPU 메모리가 많이 필요 → 동일한 메모리 제한에서 2D·2.5D·3D 비교
+2.5D: axial·sagittal·coronal의 2D 결과를 결합
+이 연구에서는 2.5D majority ensemble의 성능이 가장 좋음 → DSC 상악동 0.973, 병소 0.875
