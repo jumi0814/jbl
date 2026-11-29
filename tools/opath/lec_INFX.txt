@@ -1,18 +1,536 @@
-#LEC INFX | 구강 감염성 질환 — 올해 강의 없음(기출 참고) | 오규영 | 25 | (2021년부터 강의 없음 — 201218 오규영 감염성질환 자료 없음 · JB 23·24판 기출 참고) | 0
-@MAP 구강 감염성 질환(오규영) — 올해 4Q 강의·자료 없음 · JB 기출 3문항(참고)
-@TIP 참고 기출 — 20년 한 해 강의의 3문항 · JB 답만 훑기: 허치슨 절치·멀버리 몰러 = Treponema pallidum · candidiasis 이름들 · HHV-3 원발성 Varicella ↔ 재발성 Herpes Zoster
-! 자료: 4Q 강의자료 없음 — JB 칸만(23판 과거 통합 '[4] 구강 감염성 질환' · 24판 16쪽 머리 없는 조각 — 같은 글 · 25판엔 이 칸 없음) / JB 참고 줄의 강의록('201218_오규영_감염성질환' · '210924_임상구강악안면병리학_오규영_바이러스감염')은 받은 자료에 없음 · 정리본 없음
-! 학습부 멘트: 23판 칸 머리 "20년도에 추가되어 21년도에 바이러스감염으로 대체된 범위입니다." · "22 학습부: 올해는 이 강의가 빠지고 'Color changes of oral mucosa' 강의가 신설되었습니다." / 22년 멘트 "작년 오규영 선생님의 '감염성질환' 강의가 사라졌습니다."
-! JB 출제 경향: 3문항 · 모두 20년(오규영) · 고르기 2({jb:X01} 균 · {jb:X02} candidiasis — 사진 문항이나 JB에 사진 없음) · 단답 1({jb:X03} — 해설 "21 년도 범위에 포함되는 바이러스 감염 내용") · 다시 나온 문항 0
-! 같은 과목 다른 강의: {jb:X02} 해설 "Hyperplastic candidiasis 는 윤혜정 교수님 범위에서 다뤄진 바 있습니다." → Oral Potentially Malignant Disorders 강의 백색 병소 감별(candida infection → Hyperplastic candidiasis {jb:O02})
-@G ① 기출 참고
-## Past exams only | 올해 강의 없음 — 기출로 공부 | 0 | 기출 참고 | jb=X01,X02,X03
-> 정리본 없음 — 기출 탭에서 JB 답·해설로 공부
-= 20년 한 해 강의 — 23판 칸 머리 "20년도에 추가되어 21년도에 바이러스감염으로 대체된 범위입니다." / 22 학습부 "올해는 이 강의가 빠지고 'Color changes of oral mucosa' 강의가 신설되었습니다."
-E: X01 | 20년 고르기 "허치슨 절치, 멀버리 몰러 주고 이에 해당하는 균 고르기" → Treponema pallidum — 학습부 해설 "21 년도 범위 미포함입니다."
-E: X02 | 20년 고르기(사진) "의치착용환자. PAS 염색결과 꼬불꼬불 Candida 보이는 사진. Candidiasis 와 관련된 질환 모두 고르기" → Pseudomembranous candidiasis, erythematous candidiasis(atrophic candidiasis, central papillary atrophy/median rhomboid glossitis, multifocal candidiasis, angular cheilitis, denture stomatitis), hyperplastic candidiasis — 학습부 해설 "21 년도 범위 미포함입니다(Hyperplastic candidiasis 는 윤혜정 교수님 범위에서 다뤄진 바 있습니다.)" · 문제가 말하는 사진은 JB에 없음
-E: X03 | 20년 단답 "HHV-3 가 일으키는 질병과, 재발시 질병은?" → Varicella(원발성), Herpes Zoster(재발성) — 학습부 해설 "HHV-3 는 다른 말로 Varicella-Zoster Virus(VZV)라고 일컫습니다. 어린아이에 감염되면 수두를 일으키고, 이후 dorsal root ganglion 에 잠복해 있다가 성인이 되어 dermatome 을 따라 피부병변과 통증을 일으킵니다."
-M: 허치슨 절치 · 멀버리 몰러의 균 = {r:Treponema pallidum}
-M: Candidiasis 관련 질환(20년 답): ① {r:Pseudomembranous} candidiasis ② {r:erythematous} candidiasis ③ {r:hyperplastic} candidiasis
-M: Erythematous candidiasis 괄호 안: ① atrophic candidiasis ② central papillary atrophy/median rhomboid glossitis ③ multifocal candidiasis ④ angular cheilitis ⑤ denture stomatitis
-M: HHV-3(VZV): 원발성 = {r:Varicella} · 어린아이 수두 / 재발성 = {r:Herpes Zoster} · dorsal root ganglion 잠복 → 성인이 되어 dermatome 따라 피부병변·통증 / HHV-3 = Varicella-Zoster Virus
+#LEC INFX | Infectious oral mucosal diseases(감염성 구강점막질환) | 오규영 | 26 | 261016_오규영_감염성 구강점막질환 (26년도, 36쪽) | 36
+@TIP 기출 3문항(20년 · 같은 오규영 교수) 축 먼저 — 허친슨 삼징후의 균 · 칸디다증 세 형태 · HHV-3 원발·재발 → 26 수업이 짚은 허친슨 삼징후('시험에 많이 나옴')·HIV 구강증상 그룹 1('적어도 알아야') → 바이러스마다 원발·재발·잠복 신경절은 표로 → 조직 소견·염색은 ⚡ 빈칸
+! 자료: 26년도 오규영 교수님 PDF(261016 · 36쪽 · 학습부 필기본 — 쪽마다 빨간 글 상자 필기 · ✍) · 표지 소속 '서울대학교 치의학대학원 구강병리학교실 · 서울대학교 치과병원 구강병리과' · p.4·22·29 = 갈래 간지(바이러스 · 세균 · 진균) · p.36 = 맺음. 25 4Q엔 이 강의가 없음 — 이 주제는 20년 오규영 '감염성질환'(201218) · 21년 '바이러스감염'(210924) 강의 뒤 22~25년 강의가 없었고(JB 학습부 멘트), 그 옛 자료는 받은 자료에 없음 → 26 자료만으로 씀.
+! 26 수업 진행(필기): p.1 "감염성 구강점막질환에 대해서는 병리과에서는 오늘이 처음이자 마지막으로 배울 시간입니다." · p.3 "(학습부)1학기때 권익재 교수님 수업시간에 배웠던걸 기억하시면 될 것 같습니다." · p.15 "(학습부)이번학기 김우진 교수님 통증시간에 배운 내용입니다." · p.33 "Pf: 구강내과에서 많이 배우셨죠?" · p.5 "아래 3줄 읽으셨습니다." · p.15 "Ramsay-Hunt syndrome내용 읽으셨습니다." · p.24·33 "페이지 자체는 읽으셨습니다."
+! 26 범위 안내(필기 — 내용은 카드에 다 남김): p.4 "이번 시간에는 HPV에 대해서는 다루지 않을 것입니다." · p.23 "노란박스 친 친구는 오늘 배우진 않을거지만 앞으로 공부를 하면 좋다.(방선균증)"
+! 26 수업 강조(필기): {e:p.28 "시험에 많이 나오는 내용은 선천 매독의 허친슨 삼징후"} · {e:p.19 "적어도 빨간 박스에 들어있는 내용은 알아야합니다."}(HIV 구강증상 그룹 1) · {e:p.8 "이 친구는 발생위치가 중요"}(원발성 헤르페스 — 각화 또는 비각화 구강점막). 25 강의가 없어 '25년에도 강조'인지는 알 수 없음.
+! 출제 경향 — 짤/탈: 이 주제 JB 기출 = 20년 오규영 '감염성질환' 3문항({jb:X01} 허친슨 전치·상실형 대구치의 균 · {jb:X02} Candidiasis 관련 질환 모두 · {jb:X03} HHV-3 원발·재발 질병) — 20년 = 이 교수 기준선(짤/탈 판정 없음) · 21~25년은 강의가 없어 기출 없음 · 다시 나온 문항 0. 같은 교수 면역매개점막질환 강의: 23년 탈 4/4 → 24년 3문항 중 2개가 23년 문항 그대로 · 학습부 "홍성두, 오규영 교수님을 제외하면 반짤반탈 성향이 강하니"(25년 멘트) = 짤 쪽.
+! 출제 경향 — 형식: 20년 = 고르기 2({jb:X01} 균 고르기 · {jb:X02} 사진 주고 모두 고르기 — JB에 사진 없음) · 단답 1({jb:X03}) · 같은 교수 면역매개점막질환 23·24년 = 서술 1 + 단답·빈칸 2~3(24년 단답 2개는 보기에서 고르는 꼴) · 그림 0. 탈 성격(면역매개점막질환): 직전 해 기출 쪽의 옆 쪽.
+! 공부 전략: ① 20년 기출 3축 먼저 — 허친슨 삼징후 → Treponema pallidum(p.23·27·28) · 칸디다증 세 형태와 위축성 셋(p.31-34) · HHV-3 = VZV → 수두·대상포진(p.6·12) ② 26 수업이 짚은 곳 — 허친슨 삼징후(p.28) · HIV 구강증상 그룹 1(p.19) ③ 기출 쪽 옆 — 매독 세 단계(p.27-28) · 대상포진·람세이-헌트(p.14-15) · 칸디다증 조직·PAS(p.35) ④ 바이러스마다 원발 ↔ 재발 · 잠복 신경절 · 호발 부위를 표로 ⑤ 조직 소견(봉입체·다핵 · 건락괴사 육아종·랑그한스세포 · 균사·PAS)과 염색은 다른 강의 기출 축과 겹침 ⑥ 기출이 20년 한 해 3문항뿐이라 불확실.
+! 같은 과목 다른 강의 기출(이 강의엔 짧은 ⭐만 — 문항은 그 강의 몫): 구강점막질환(2) 원발성 헤르페스 치은구내염 {jb:N01} · 궤양 + 경부림프절 감별 {jb:N04} / Oral Potentially Malignant Disorders 백색 병소 감별의 Hyperplastic candidiasis {jb:O02} / Biopsy & Diagnostic Procedures 특수염색 PAS · AFB {jb:B01} {jb:B03} / Giant cell lesion 결핵의 Langhans giant cell {jb:G03}.
+! JB 학습부 멘트: 23판 칸 머리 "20년도에 추가되어 21년도에 바이러스감염으로 대체된 범위입니다." · "22 학습부: 올해는 이 강의가 빠지고 'Color changes of oral mucosa' 강의가 신설되었습니다." / 22년 멘트 "작년 오규영 선생님의 '감염성질환' 강의가 사라졌습니다" / 해설 "21 년도 범위 미포함입니다."({jb:X01} {jb:X02}) · "21 년도 범위에 포함되는 바이러스 감염 내용입니다."({jb:X03})
+@UPD 25 4Q 강의 없음 — 25 ↔ 26 쪽 대조 불가(이 주제는 20년 '감염성질환' · 21년 '바이러스감염' 뒤 22~25년 강의 없음 · 26 오규영 새 PPT 36쪽 · 26 수업 강조만 표시)
+@UPD 26 수업 강조: p.28 허친슨 삼징후 '시험에 많이 나옴' · p.19 HIV 구강증상 그룹 1 '적어도 알아야' · p.8 원발성 헤르페스 발생위치 '중요' [[INFX:28]] [[INFX:19]] [[INFX:8]]
+@MAP 구강점막질환 분류 6 · 감염원 분류(바이러스 · 세균 · 진균) → 헤르페스(HSV 잠복 → 원발 · 재발 · 표저 · 조직 / VZV 수두 → 대상포진 · EBV) → 콕사키(헤르판지나 vs 수족구병) → 레트로(HIV — 구강증상 그룹 1 · 털백반증 · 카포시 육종) → 세균(성홍열 · 결핵 · 매독 — 허친슨 삼징후) → 진균(효모·균사 → 칸디다증 세 형태 · 조직 PAS)
+
+@G ① 서론 — 구강점막질환 분류 · 감염원 분류
+## Introduction — Categories of Infectious Agents | 감염성 구강점막질환 — 점막질환 분류 6 · 감염원 분류 | 1-3 | 도입 · 감염원 6 · 오늘 = 바이러스·세균·진균
+> 구강점막질환 6 갈래 중 '감염성' 하나 — 감염원은 크기·증식 자리로 6 갈래, 그중 바이러스·세균·진균을 다룸
+= 점막질환 분류 6: ① Developmental ② Inflammatory ③ Reactive ④ {r:Infectious}(e.g., {r:candidiasis}) ⑤ Neoplastic ⑥ Immunologic
+= 감염원 6: Prions · {r:Viruses} · {r:Bacteria} · {r:Fungi} · Protozoa · Helminths — {n:크게 virus, bacteria, fungi에 의한 감염성 질환으로 나뉨}
+# 강의
+- 임상구강악안면병리학 — **Infectious oral mucosal diseases 감염성 구강점막질환** · 오규영(서울대학교 치의학대학원 구강병리학교실 · 서울대학교 치과병원 구강병리과).
+- {n:감염성 구강점막질환은 병리과에서는 오늘이 처음이자 마지막으로 배울 시간}.
+# Categories of oral mucosal diseases(분류 6 · 사진 6)
+| 분류(슬라이드) | 예(e.g.) |
+| Developmental | leukoedema |
+| Inflammatory | traumatic ulcer |
+| Reactive | linea alba |
+| **Infectious** | {r:candidiasis} |
+| Neoplastic | SCC |
+| Immunologic | lichen planus |
+- {n:오늘은 감염성 질환을 다룸}.
+F: 2
+# Categories of Infectious Agents(감염원 분류표)
+| Taxonomic Category | Size | Propagation Site(s) | Example(s) | Disease(s) |
+| Prions | <20 nm | Intracellular | Prion protein | Creutzfeldt-Jacob disease |
+| **Viruses** | {r:20–300 nm} | {r:Obligate intracellular} | Poliovirus | Poliomyelitis |
+| **Bacteria** | {r:0.2–15 μm} | Obligate intracellular / Extracellular / Facultative intracellular | Chlamydia trachomatis / Streptococcus pneumoniae / Mycobacterium tuberculosis | Trachoma, urethritis / Pneumonia / Tuberculosis |
+| **Fungi** | {r:2–200 μm} | Extracellular / Facultative intracellular | {r:Candida albicans} / Histoplasma capsulatum | {r:Thrush} / Histoplasmosis |
+| Protozoa | 1–50 μm | Extracellular / Facultative intracellular / Obligate intracellular | Trypanosoma gambiense / Trypanosoma cruzi / Leishmania donovani | Sleeping sickness / Chagas disease / Kala-azar |
+| Helminths | 3 mm–10 m | Extracellular / Intracellular | Wuchereria bancrofti / Trichinella spiralis | Filariasis / Trichinosis |
+- 낱말 풀이(슬라이드 오른쪽 위): **Obligate** = 절대, 편성 · **Facultative** = 조건, 통성.
+- 슬라이드 파란 상자 = Viruses · Bacteria · Fungi 세 줄 — {n:1학기 권익재 교수님 수업 때 배운 것 · 크게 virus, bacteria, fungi에 의한 감염성 질환으로 나뉨}.
+F: 3
+M: 점막질환 분류 6: ① Developmental(leukoedema) ② Inflammatory(traumatic ulcer) ③ Reactive(linea alba) ④ {r:Infectious}({r:candidiasis}) ⑤ Neoplastic(SCC) ⑥ Immunologic(lichen planus)
+M: 감염원 6: ① Prions ② {r:Viruses} ③ {r:Bacteria} ④ {r:Fungi} ⑤ Protozoa ⑥ Helminths
+M: 크기: Viruses {r:20–300 nm} · Bacteria {r:0.2–15 μm} · Fungi {r:2–200 μm}
+M: 증식 자리: Viruses = {r:Obligate intracellular} / Bacteria = Obligate intracellular · Extracellular · Facultative intracellular / Fungi = Extracellular · Facultative intracellular
+M: 예와 질환: {r:Candida albicans} → {r:Thrush} / Mycobacterium tuberculosis → Tuberculosis / Poliovirus → Poliomyelitis
+
+@G ② 바이러스 감염 — 헤르페스 · 콕사키 · 레트로(HIV)
+## Viral Infections — Virus & Human Herpesvirus | 바이러스 감염 4 · 바이러스 구조·친화성 · 인간 헤르페스바이러스 | 4-6 | HHV 1~8 · 향신경성 vs 향림프구성
+> 가장 작고 단순한 미생물 — 수용체가 맞는 세포에만 붙고(친화성), 헤르페스는 신경 또는 림프구를 좋아함
+= 바이러스 감염 4: ① Human herpesvirus ② Coxsackie virus ③ Retrovirus ④ Human papillomavirus({n:이번 시간에 안 다룸})
+= HHV-1~3 = {r:향신경성(neurotropic)} / HHV-4~8 = {r:향림프구성(lymphotropic)}
+# 바이러스 감염(Viral infections)
+- ① **Human herpesvirus** 인간헤르페스바이러스 ② **Coxsackie virus** 콕사키바이러스 ③ **Retrovirus** 레트로바이러스 ④ Human papillomavirus 사람 유두종 바이러스(슬라이드 회색 글자)
+- {n:Herpes virus가 종류가 가장 많음 · 이번 시간에는 HPV에 대해서는 다루지 않음}.
+# Virus — 정의 · 구조
+- 사람에게 감염을 일으키는 {r:가장 단순하고 작은} 미생물 — {n:크기가 작고 host cell 내부로 들어가서 증식}.
+- 구조 3:
+  - 핵산(nucleic acid) : {r:DNA 또는 RNA}
+  - 캡시드(capsid) : 핵산을 둘러싸는 {r:단백질 막}
+  - 피막(envelope) : 제일 바깥쪽 단백질로 {r:리간드(ligand)} 포함
+# 친화성(tropism)
+- **친화성(tropism)**이 있는 특정 세포와 결합:
+  - 바이러스의 {r:리간드}와 숙주세포 표면에 있는 특정 {r:바이러스 수용체(viral receptor)} 간의 결합
+  - **조직과 생물 종에 대한 특이성**을 가짐
+- {n:아래 3줄(친화성)은 읽으심}.
+- 그림: 숙주세포(host cell)와 바이러스(virus) — 캡시드(capsid) · DNA 또는 RNA · 리간드(ligands) · 피막(envelope) · 바이러스 수용체(viral receptor) · 형질막(plasma membrane).
+F: 5
+# Human herpesvirus 인간 헤르페스바이러스
+| HHV | 바이러스 | 우리말(슬라이드) | 친화성 |
+| HHV-1 & HHV-2 | herpes simplex virus (HSV-1 & HSV-2) | 단순 헤르페스바이러스 | 향신경성 |
+| **HHV-3** | {r:varicella-zoster virus (VZV)} | 바리셀라-조스터 바이러스 | 향신경성 |
+| HHV-4 | {r:Epstein-Barr virus (EBV)} | 엡스타인-바 바이러스 | 향림프구성 |
+| HHV-5 | cytomegalovirus (CMV) | 거대세포바이러스 | 향림프구성 |
+| HHV-8 | {r:Kaposi sarcoma-associated herpesvirus (KSHV)} | — | 향림프구성 |
+- HHV-1 ~ HHV-3 = **향신경성(neurotropic)** / HHV-4 ~ HHV-8 = **향림프구성(lymphotropic)**
+- {n:HHV type 1,2,3,4,5,8의 이름은 위 표와 같음 · 신경세포에 감염(Tropism이 있다는 뜻)하는 것이 neurotropic · lymphotropic도 같은 맥락}.
+E: X03 | 20년 단답 "HHV-3가 일으키는 질병과, 재발시 질병은?" → Varicella(원발성), Herpes Zoster(재발성) — p.6 HHV-3: varicella-zoster virus (VZV) · 원발·재발 = 아래 Varicella-Zoster Virus 카드(p.12)
+M: 바이러스 감염 4: ① Human herpesvirus ② Coxsackie virus ③ Retrovirus ④ Human papillomavirus({n:이번 시간 안 다룸})
+M: 바이러스 구조 3: ① 핵산(nucleic acid) — {r:DNA 또는 RNA} ② 캡시드(capsid) — 핵산을 둘러싸는 {r:단백질 막} ③ 피막(envelope) — 제일 바깥쪽 단백질 · {r:리간드(ligand)} 포함
+M: 친화성(tropism): 바이러스 {r:리간드} ↔ 숙주세포 표면 {r:바이러스 수용체(viral receptor)} 결합 / 조직과 생물 종에 대한 {r:특이성}
+M: HHV 이름: HHV-1·2 = {r:HSV-1·2} / HHV-3 = {r:VZV} / HHV-4 = {r:EBV} / HHV-5 = {r:CMV} / HHV-8 = {r:KSHV}
+M: 친화성 짝: HHV-1~3 = {r:향신경성(neurotropic)} / HHV-4~8 = {r:향림프구성(lymphotropic)}
+
+## Herpes Simplex Virus — Replication & Latency | 단순 헤르페스바이러스 — HSV-1 vs HSV-2 · 복제 → 용해 → 잠복 → 재활성 | 7 | 허리 위 vs 아래 · 신경절 잠복
+> 상피에서 늘고 터뜨린 뒤 신경절에 숨어 있다가, 면역이 떨어지면 신경을 타고 다시 상피로
+= HSV-1 = {r:허리 위쪽} 병소 / HSV-2 = {r:허리 아래쪽} 병소
+= 상피세포 복제 → {r:용해(lysis)} → 상피 내 수포 · 신경절(ganglion)에 {r:잠복(latency)} → 활성화되면 {r:신경축삭}을 따라 표면 상피로
+# HSV-1 vs HSV-2
+- HSV-1 (HHV-1) : {r:허리 위쪽}에 병소 — {n:두경부 영역은 주로 HSV-1}.
+- HSV-2 (HHV-2) : {r:허리 아래쪽}에 병소 — {n:Genital과 같은 영역은 HSV-2}.
+# 복제·용해
+- 상피세포에서 {r:복제(replication)} 후 상피세포 {r:용해(lysis)}:
+  - 상피 내 **수포(vesicles)** 형성
+# 잠복(latency)·활성화
+- 신경세포에 **잠복(latency)**:
+  - 말초신경 감염 후 {r:신경절(ganglion)}로 이동하여 잠복
+  - 숙주세포 내에 존재하지만 {r:검출되지는 않는} 상태
+  - **활성화**되면 {r:신경축삭을 따라} 표면 상피로 이동
+- {n:상피세포 내로 invasion → replication → lysis → 방출된 바이러스가 신경세포로 찾아 들어가 잠복}.
+- {n:Latency 상태에서는 특별한 임상증상이 없음 · 체내 면역기능이 떨어지면 activation → 각 ganglion이 관할하는 상피 영역으로 다시 퍼짐}.
+- 그림(헤르페스 바이러스 감염 herpes virus infection):
+  - 상피세포 쪽: 부착(binding) → 내포작용(endocytosis) → 복제(replication) → 상피세포(용해)[keratinocyte(lytic)]
+  - 신경 쪽: 탈외피(uncoating) → 신경절(잠복)[neuron(latency)] · 잠복 바이러스 DNA(latent viral DNA) · 축삭(axon)
+F: 7
+M: HSV 짝: HSV-1(HHV-1) = {r:허리 위쪽} / HSV-2(HHV-2) = {r:허리 아래쪽}
+M: 감염 순서: ① 상피세포 {r:복제(replication)} ② 상피세포 {r:용해(lysis)} → 상피 내 {r:수포(vesicles)} ③ 말초신경 → {r:신경절(ganglion)}에 {r:잠복(latency)} ④ {r:활성화} → 신경축삭 따라 표면 상피로
+M: 잠복: 숙주세포 내에 존재하지만 {r:검출되지는 않는} 상태 / {n:특별한 임상증상 없음 · 면역기능이 떨어지면 activation}
+
+## Acute Primary Herpetic Gingivostomatitis | 급성 원발성 헤르페스 치은구내염 | 8 | 대부분 무증상 · 1% · 어린아이 · 다른 강의 기출 24
+> 첫 감염은 대부분 조용히 지나가고 1%만 앓는다 — 어린아이는 잇몸·입안, 성인은 인두·편도
+= 일차감염 {r:대부분 임상증상 없음} · {r:1%} 급성증상 / 주로 {r:어린아이} · 성인 = {r:인두편도염} / 다발성 소포 → {r:다발성 궤양} · 전신증상 {r:2~10일}
+# 원발 vs 재발
+- {n:Acute(원발성) · recurrent 2가지 상태 — 대부분 보게 되는 병소는 recurrent · recurrent 전에 Acute(원발성) 감염이 있어야 하는데 그것이 이 경우}.
+# 빈도
+- **대부분**의 HSV 일차감염은 {r:임상증상이 없음}:
+  - 일차 구강감염의 {r:1% 정도}에서 급성증상 나타남
+# 연령
+- 일차감염은 {r:주로 어린아이}에서 발생.
+- 성인의 경우 치은구내염(gingivostomatitis)보다는 **인두편도염(pharyngotonsillitis)** 형태.
+# 병소·전신증상
+- 다발성 **소포(vesicles)** → {r:다발성 궤양}:
+  - {r:각화 또는 비각화} 구강점막에서 관찰 — {e:{n:이때까지 배운 것처럼 이 병소는 발생위치가 중요}}
+- {n:보통은 vesicle 형태로 관찰하기 어렵고 터져서 작은 다발성 궤양 형태로 관찰}.
+- {r:발열}, {r:림프절병증(lymphadenopathy)}, 근육통 등 전신증상 동반:
+  - {r:2~10일} 정도 지속(건강한 경우 {r:2~4일} 정도 지속)
+E: N01 | 24년 객관식 "급성 원발성 헤르페스 치은구내염(Primary herpetic Gingivostomatitis)에 대해 옳은 것" → 3 — 구강점막질환(2) 강의 기출 · 보기 3) "발열, 림프절 종대 등의 전신증상이 동반될 수 있다" · 26 p.8 같은 축: 일차 구강감염의 1% · 주로 어린아이 · 다발성 궤양 · 발열·림프절병증 2~10일
+F: 8=파란 별표 물집이 남아 있는 것
+M: 빈도: 일차감염 {r:대부분 임상증상 없음} / 일차 구강감염의 {r:1%}에서 급성증상
+M: 연령: 일차감염 = {r:주로 어린아이} / 성인 = 치은구내염보다 {r:인두편도염(pharyngotonsillitis)}
+M: 병소: 다발성 소포(vesicles) → {r:다발성 궤양} · {e:{r:각화 또는 비각화} 구강점막}
+M: 전신증상: {r:발열} · {r:림프절병증} · 근육통 / {r:2~10일} 지속(건강하면 {r:2~4일})
+
+## Recurrent Herpes Simplex & Herpetic Whitlow | 재발성 단순 헤르페스 감염 · 헤르페스 표저 | 9-10 | 구순 = 가장 흔함 · 구내 = 대구개공 주변 · 손가락
+> 삼차신경절에 숨은 HSV가 깨어나면 입술(cold sore)·구개에, 활성 병소를 맨손으로 만지면 손끝에
+= 재발 = {r:삼차신경절} 잠복 HSV 재활성화 / 구순 헤르페스 = {r:가장 흔한} 형태 · {r:cold sore} / 구내 헤르페스 = 치과치료·국소마취 후 · {r:대구개공 주변 구개부}
+# ② Recurrent herpetic simplex infection 재발성 단순 헤르페스 감염
+- {r:삼차신경절}에 존재하는 잠복성 HSV의 {r:재활성화} — {n:면역이 떨어질 때(피로할 때 등) 재발}.
+# Recurrent herpes labialis 재발성 구순 헤르페스
+- {r:가장 흔한} 형태의 재발성 단순 헤르페스 감염.
+- 스트레스, 외상, 발열 등에 의해 촉발.
+- {r:상기도 바이러스 감염} 후 흔히 발병하여 **"cold sore"**라고 부르기도 함 — {n:감기 걸리면 체내 면역이 떨어지니까 발생}.
+# Recurrent intraoral herpes 재발성 구내 헤르페스
+- 상대적으로 {r:흔치 않음}.
+- {r:치과치료나 국소마취} 후 해당 부위에서 발생.
+- 호발 부위 : {r:대구개공(greater palatine foramen)} 주변 구개부.
+F: 9
+# ③ Herpetic whitlow 헤르페스 표저/생인손/손끝염
+- {r:손이나 손가락}에 국한된 원발 또는 이차 단순 헤르페스 감염.
+- 활성 병소와의 {r:직접적인 접촉}으로 발생:
+  - 구내 병소와의 접촉(과거 {r:치과 의료인}에 흔함)
+  - 구강이나 생식기 병소의 {r:자가감염}
+- {n:요즘에는 거의 발생하지 않음 · Herpes가 활성화되어 있는 부위를 맨손으로 만지면 걸림}.
+F: 10
+# 재발·이차 감염 비교
+| 병소 | 위치 | 빈도 | 촉발·경로 |
+| 재발성 구순 헤르페스 | 입술 | 가장 흔한 형태 | 스트레스 · 외상 · 발열 · 상기도 바이러스 감염 후(cold sore) |
+| 재발성 구내 헤르페스 | 대구개공 주변 구개부 | 상대적으로 흔치 않음 | 치과치료나 국소마취 후 해당 부위 |
+| 헤르페스 표저 | 손이나 손가락 | {n:요즘 거의 발생하지 않음} | 활성 병소와 직접 접촉(과거 치과 의료인) · 구강·생식기 병소 자가감염 |
+M: 재발 기전: {r:삼차신경절} 잠복 HSV의 {r:재활성화}
+M: 구순 vs 구내: 구순 헤르페스 = {r:가장 흔한} 형태 · 스트레스·외상·발열 · {r:cold sore} / 구내 헤르페스 = {r:흔치 않음} · 치과치료·국소마취 후 · {r:대구개공} 주변 구개부
+M: 헤르페스 표저(whitlow): 손·손가락 원발 또는 이차 감염 / 활성 병소 {r:직접 접촉}(과거 {r:치과 의료인}) · 구강·생식기 병소 자가감염
+
+## Herpes Simplex Virus — Histopathology | 헤르페스 조직 소견 — 상피 내 수포 · 풍선확장 변성 · 봉입체 · 다핵 거대세포 | 11 | 조직 4 · VZV도 같음
+> 상피세포가 부풀고(풍선) 안에 봉입체가 생기고 서로 붙어 다핵 — 점막의 수포는 쉽게 터져 미란으로
+= 조직 4: ① 상피 내 {r:수포(Vesicles)} ② {r:풍선확장 변성(Ballooning degeneration)} ③ 호산성 {r:봉입체(inclusion bodies)} ④ {r:다핵 상피거대세포}
+# 조직병리 소견
+- 세포가 용해되면서 상피조직 내 **수포(Vesicles)** 발생:
+  - cf. 점막은 피부에 비하여 상피층이 약하여 수포가 쉽게 파열 → 점상의 {r:미란성 병소(erosive lesions)}로 관찰
+- **풍선확장 변성(Ballooning degeneration)** : 개개의 상피세포에 {r:수분이 축적}되어 팽창되고 세포질이 {r:공포화된(vacuolated)} 모습 — {n:상피가 빵빵하게 커져 있는 것}.
+- 핵/세포질 내 {r:호산성}의 **봉입체(inclusion bodies)** 관찰 — {n:HSV에 감염된 상피세포에서 볼 수 있는 것(노란 화살표)}.
+- 세포가 {r:융합}되어 **다핵** 상피거대세포(Multinucleated epithelial giant cells) 형성.
+- 사진 표지: V · AK · B · M · L · 노란 화살표 — 본문 글머리 V(Vesicles) · B(Ballooning) · M(Multinucleated) · 화살표(inclusion bodies)가 검게 강조(AK · L은 풀이 없음).
+F: 11=위 사진 상피 내 vesicle · 노란 화살표 inclusion bodies
+M: 조직 4: ① 상피 내 {r:수포(Vesicles)} ② {r:풍선확장 변성} ③ 호산성 {r:봉입체} ④ {r:다핵} 상피거대세포
+M: 풍선확장 변성(Ballooning degeneration): 상피세포에 {r:수분 축적} → 팽창 · 세포질 {r:공포화(vacuolated)}
+M: 점막 수포: 피부보다 상피층이 약함 → 쉽게 파열 → 점상의 {r:미란성 병소(erosive lesions)}
+M: VZV 조직: HSV와 {r:동일} — 풍선확장 변성 · 봉입체 · 상피세포의 다핵화(p.15)
+
+## Varicella-Zoster Virus — Varicella | 바리셀라-조스터 바이러스 · 원발 수두 → 잠복 → 대상포진 | 12-13 | 기출 20 · 후척수 신경절 · 피부분절 | jb=X03
+> 어려서 수두로 한 번 앓고 등 쪽 신경절에 숨었다가, 면역이 떨어지면 피부분절을 따라 대상포진으로
+= VZV(HHV-3): 원발성 {r:수두(varicella)} / 재발성 {r:대상포진(herpes zoster)}
+= 수두 → 잠복 {r:후척수 신경절(dorsal root ganglion)} → 면역체계 약화 → {r:피부분절(dermatome)} 따라 대상포진
+# 원발 vs 재발
+- 원발성 감염 = **수두**({r:varicella} 또는 chicken pox).
+- 재발성 병소 = **대상포진**({r:herpes zoster} 또는 shingles).
+- 일차감염(수두) → **잠복** : {r:후척수 신경절(dorsal root ganglion)} → 재발(대상포진) : 면역체계 약화되면 {r:특정 피부분절(dermatome)을 따라} 병소 형성.
+- {n:감염이 일어난 ganglion이 관할하는 dermatome에서 재발 · 편측성으로 증상이 나타나는 것이 특징}.
+- 그림: VZV → 비면역 환자(주로 어린이) → 수두 → 후척수 신경절 내 바이러스(잠복기) → 바이러스 재활성화 → 대상포진 → 피부분절 말초신경.
+E: X03 | 20년 단답 "HHV-3가 일으키는 질병과, 재발시 질병은?" → Varicella(원발성), Herpes Zoster(재발성) — p.12 원발성 감염 = 수두(varicella 또는 chicken pox) · 재발성 병소 = 대상포진(herpes zoster 또는 shingles) · p.6 HHV-3: varicella-zoster virus (VZV) · JB 해설의 dorsal root ganglion 잠복 · dermatome도 p.12 같은 글
+F: 12
+# ① Varicella; chicken pox 수두
+- {r:소아}에 발생.
+- HSV와 달리 {r:원발성 감염에서도 증상} : 발열, 두통, 권태감, 인후통 등.
+- 피부 발진(rash) → 수포/농포(pustule) → 딱지(crust).
+- 구강 내 {r:소수의} 수포 → 조기 파열되어 작은 궤양성 병소 형성.
+- {n:돌파감염 = 백신 접종을 했음에도 불구하고 감염된 것 · 보통은 안 걸리지만 드물게 돌파감염 · 증상은 경미한 편}.
+- 그림(수두): 고열 · 두통 · 피로감 · 반점이 가슴, 얼굴, 등에 먼저 나타남 · 식욕감소 · 반점이 가려운 물집으로 변함.
+F: 13
+M: VZV(HHV-3): 원발성 = {r:수두(varicella · chicken pox)} / 재발성 = {r:대상포진(herpes zoster · shingles)}
+M: 경로: 수두 → 잠복 {r:후척수 신경절(dorsal root ganglion)} → 면역체계 약화 → {r:피부분절(dermatome)} 따라 대상포진
+M: 수두 특징: ① {r:소아} ② HSV와 달리 {r:원발성 감염에서도 증상}(발열 · 두통 · 권태감 · 인후통) ③ 발진(rash) → 수포/농포 → {r:딱지(crust)} ④ 구강 내 {r:소수의} 수포 → 작은 궤양성 병소
+M: 돌파감염: {n:백신 접종을 했는데도 감염 · 드묾 · 증상 경미}
+
+## Herpes Zoster (Shingles) | 대상포진 — 편측성 · 삼차신경 · 포진후 신경통 · 람세이-헌트 증후군 | 14-15 | 편측성 · T3~L3 · V1·V2·V3
+> 수두의 재발 — 고령·면역결핍에서 한쪽 피부분절을 따라 아프게, 삼차신경이면 얼굴·입안 한쪽에
+= 대상포진 = VZV-특이 {r:T세포 매개 면역반응 감소} · {r:고령자·면역결핍} / {r:편측성} 선상 수포성 발진 · {r:T3~L3} / 삼차신경 → 눈({r:V1}) · 상악({r:V2}) · 하악({r:V3})
+= 포진후 신경통 = 아문 후 {r:한 달 이상} 통증 / 람세이-헌트 = {r:무릎신경절(CN VII)} → 동측 안면마비 · 외이도 병소 · 혀 전방 {r:2/3} 미각소실
+# 원인·호발
+- 수두의 재발성 병소({r:VZV-특이 T세포 매개 면역반응 감소}로 인해).
+- {r:고령자} 또는 {r:면역결핍}(HIV 감염, 항암치료, 스테로이드 장기 복용 등) 환자에 호발.
+# 피부 병소
+- 피부에 **편측성** 선상의 수포성 발진 발생:
+  - 호발 부위 : {r:T3~L3}까지의 피부분절 부위
+  - 수포가 융합되면서 빠르게 딱지 형성
+# 삼차신경절(trigeminal nerve) 침범
+- **삼차신경절(trigeminal nerve)** 침범 → **편측성(매우 뚜렷)** 안면 및 구강병소:
+  - 눈({r:V1}), 상악({r:V2}), 하악({r:V3}) 신경 따라서 발생
+- {n:오른쪽 사진처럼 편측성 병소 · 두경부 쪽에 흔하게 일어나지는 않지만 삼차신경절에 잠복하면 두경부에도 발생 가능}.
+F: 14=오른쪽 사진 편측성 병소
+# 통증
+- 피부 및 구강 병소 모두 **통증** 동반:
+  - 수포 발현 {r:수일 전부터} 통증, 지각둔화, 이상감각
+  - 수포 발현하면 {r:찌르는 듯한} 통증 발생
+# 포진후 신경통(postherpetic neuralgia)
+- {r:나이 든 환자}에서 병소가 아문 후에도 {r:한 달 이상}(수 개월~수 년까지) 통증 지속되는 경우 — {n:이번 학기 김우진 교수님 통증 시간에 배운 내용}.
+# 람세이-헌트 증후군(Ramsay-Hunt syndrome)
+- {r:무릎신경절(geniculate ganglion; CN VII)} VZV의 재활성화.
+- 동측 {r:안면마비}, {r:외이도} 병소, 혀의 전방 {r:2/3} 미각소실 동반.
+- 그림: 귀에 생긴 대상포진 · 안면신경마비 · 미각소실(혀의 앞 2/3의 마비) — {n:Ramsay-Hunt syndrome 내용은 읽으심}.
+# 조직병리 소견
+- **HSV와 동일** : 풍선확장 변성, 봉입체(→), 상피세포의 다핵화 — 조직 사진 M 표지 · 노란 화살표.
+F: 15
+# 신경절 ↔ 병소
+| 구분 | 신경절 | 임상 |
+| 대상포진(피부) | 후척수 신경절(dorsal root ganglion) | 편측성 선상의 수포성 발진 · T3~L3 피부분절 |
+| 삼차신경 침범 | 삼차신경절(trigeminal nerve) | 편측성(매우 뚜렷) 안면 및 구강병소 · V1 · V2 · V3 |
+| 람세이-헌트 증후군 | 무릎신경절(geniculate ganglion; CN VII) | 동측 안면마비 · 외이도 병소 · 혀의 전방 2/3 미각소실 |
+M: 원인·호발: 수두의 재발 — VZV-특이 {r:T세포 매개 면역반응 감소} / {r:고령자} 또는 {r:면역결핍}(HIV 감염 · 항암치료 · 스테로이드 장기 복용)
+M: 피부 병소: {r:편측성} 선상의 수포성 발진 · 호발 {r:T3~L3} 피부분절 · 수포 융합 → 빠르게 딱지
+M: 삼차신경 침범: {r:편측성(매우 뚜렷)} 안면 및 구강병소 / 눈({r:V1}) · 상악({r:V2}) · 하악({r:V3}) 신경 따라
+M: 통증: 수포 {r:수일 전부터} 통증 · 지각둔화 · 이상감각 / 수포 발현하면 {r:찌르는 듯한} 통증
+M: 포진후 신경통: 나이 든 환자 · 병소가 아문 후 {r:한 달 이상}(수 개월~수 년) 통증
+M: 람세이-헌트 증후군: {r:무릎신경절(geniculate ganglion; CN VII)} VZV 재활성화 / 동측 {r:안면마비} · {r:외이도} 병소 · 혀의 전방 {r:2/3} 미각소실
+
+## Epstein-Barr Virus | 엡스타인-바 바이러스 — B림프구 친화성 · 연관 질환 4 · 전염성 단핵구증 | 16 | 키스병 · 연구개 점상출혈
+> 침으로 옮는 B림프구 바이러스 — 젊은 사람의 첫 감염은 감기 같은 '키스병', 입안엔 연구개 점상출혈
+= EBV = {r:B림프구} 친화성 · {r:타액} → 구인두·비인두 상피 / 연관 질환 4: 전염성 단핵구증 · 버킷 림프종 · 비인두 암종 · {r:털백반증}
+# 친화성·침입
+- 사람의 {r:B림프구}에 친화성.
+- {r:타액}을 통해 사람의 구인두나 비인두의 상피세포로 침입.
+# EBV와 연관 있는 질환 4
+- ① {r:전염성 단핵구증(infectious mononucleosis)} ② 버킷 림프종(Burkitt lymphoma)(cf. 혈액질환 제12장 참고) ③ 비인두 암종(nasopharyngeal carcinoma) ④ {r:털백반증(hairy leukoplakia)}(cf. 감염질환 제7장 중 HIV 참고)
+# 전염성 단핵구증(=키스병 kissing disease)
+- EBV 일차감염이 {r:청소년이나 젊은 성인}에서 발생한 경우.
+- 림프절병증, 권태감, 인두염, 발열 등.
+- {r:연구개} 부위의 다발성 {r:점상출혈}.
+- {n:보통 젊은 연령에서 발생 · 증상은 감기 느낌 · 구강 내 병소는 petechiae 정도}.
+- 그림: 타액 접촉 → 구인두 → B림프구(CD21 수용체) · EBV DNA 잠복감염 · B림프구의 다클론성 증식 · 세포독성 T림프구 · IgM · 용해감염 · 혀.
+F: 16
+M: EBV: {r:B림프구} 친화성 / {r:타액} → 구인두나 비인두의 상피세포로 침입
+M: EBV 연관 질환 4: ① {r:전염성 단핵구증} ② {r:버킷 림프종} ③ {r:비인두 암종} ④ {r:털백반증(hairy leukoplakia)}
+M: 전염성 단핵구증(키스병): {r:청소년·젊은 성인}의 EBV 일차감염 / 림프절병증 · 권태감 · 인두염 · 발열 / {r:연구개} 다발성 {r:점상출혈}
+
+## Coxsackie Virus — Herpangina vs Hand-Foot-and-Mouth Disease | 콕사키바이러스 — 헤르판지나 vs 수족구병 | 17 | 연구개(목젖 근처) vs 손·발·구강 전방
+> 둘 다 아이들의 작은 수포 — 헤르판지나는 목젖 근처 연구개(뒤쪽), 수족구병은 손·발바닥·입 앞쪽
+= 헤르판지나 = {r:학령기 소아} · {r:목젖 근처의 연구개} · {r:1주일 이내} / 수족구병 = {r:1~5세} · 전염성 매우 강함 · 손·발바닥·구강({r:전방부}) · {r:1~2주}
+# 헤르판지나 vs 수족구병(슬라이드 두 묶음)
+| 콕사키바이러스 | 헤르판지나(herpangina) | 수족구병(hand-foot-and-mouth disease) |
+| 나이 | {r:학령기 소아}에서 자주 발생 | {r:1~5세} 아동에서 주로 발생 |
+| 전염성 | — | {r:전염성이 매우 강함} |
+| 증상 | 경미한 증상(인후통, 연하장애, 미열, 권태감) | 경미한 증상(권태감, 미열, 오심) |
+| 지속 | 짧은 지속시간({r:1주일 이내}) | {r:1~2주}간 지속 |
+| 병소 | 작은 수포성 병소가 {r:목젖 근처의 연구개 부위}에서 관찰 | 작은 수포 : {r:손, 발바닥, 구강(전방부)} |
+| 필기 | {n:수족구병보다 구강 내 후방부에 더 많이 생김} | {n:구강 전방부에 작은 수포 형태로 많이 생김} |
+F: 17
+M: 헤르판지나(herpangina): {r:학령기 소아} · 경미(인후통 · 연하장애 · 미열 · 권태감) · {r:1주일 이내} / 작은 수포성 병소 = {r:목젖 근처의 연구개}
+M: 수족구병: {r:전염성 매우 강함} · {r:1~5세} · 경미(권태감 · 미열 · 오심) · {r:1~2주} / 작은 수포 = {r:손 · 발바닥 · 구강(전방부)}
+M: 위치 짝: 헤르판지나 = {r:목젖 근처의 연구개} {n:(구강 내 후방부)} / 수족구병 = 구강({r:전방부})
+
+## Retrovirus & HIV — Oral Manifestations | 레트로바이러스 · HIV · HIV 구강증상 분류(그룹 1·2·3) | 18-19 | CD4 200개/μl 이하 = AIDS · 그룹 1
+> 역전사효소로 숙주 유전체에 끼어드는 바이러스 — HIV는 CD4 보조 T림프구를 노리고, 구강증상은 연관 강도에 따라 세 그룹
+= 레트로바이러스 = {r:역전사효소(reverse transcriptase)} · RNA → DNA → 숙주 {r:핵 유전체에 삽입} / HIV = {r:CD4} 보조 T림프구 친화성 · CD4 {r:200개/μl 이하} = {r:AIDS}
+= HIV 구강증상 그룹 1(강한 연관): {r:칸디다증} · {r:털 백반증} · {r:카포시 육종} · {r:비호지킨 림프종} · {r:치주질환}
+# Retrovirus 레트로바이러스
+- **역전사효소(reverse transcriptase)**를 사용하여 바이러스 RNA에서 DNA 가닥 형성 → 숙주의 {r:핵 유전체에 삽입} → 바이러스 RNA로 전사.
+# Human immunodeficiency virus (HIV) 사람 면역결핍 바이러스
+- 세포 표면에 {r:CD4 수용체}를 갖는 {r:보조 T림프구(helper T-cells)}에 친화성 — {n:HIV가 가장 대표적 · lymphocyte를 보통 공격 · 특히 helper T-cell을 많이 죽임}.
+- CD4 림프구 수 감소({r:200개/μl 이하}) = **AIDS** (Acquired immunodeficiency syndrome).
+- 그림 2(노란 상자 = 역전사효소 · CD4):
+  - HIV 구조: gp120 · gp41 · p17–p18 · p24 · 핵(core) · 역전사효소(reverse transcriptase) · RNA · p9–p7
+  - 생활사: CCR5 · CD4 · 역전사효소 · 바이러스 RNA · 비삽입 선상 DNA · 바이러스 mRNA · 바이러스 단백 · 성숙 HIV 비리온 · 출아(budding)
+F: 18
+# 상자 7-1. HIV 질환의 구강증상에 대한 유럽공동체 의학정보기관 분류
+| 그룹 | 질환 |
+| **그룹 1: 강한 연관 질환** | {r:칸디다증}: 홍반성, 위막성, 구석 입술염 / {r:털 백반증} / {r:카포시 육종} / {r:비호지킨 림프종} / {r:치주질환}: 선상 치은홍반, 괴사성 치은염, 괴사성 치주염 |
+| 그룹 2: HIV 감염과 연관된 덜 흔한 질환 | 세균감염: Mycobacterium avium-intracellulare, M. tuberculosis / 멜라닌 과다침착 / 괴사성 궤양성 구내염 / 타액선 질환: 구강건조증, 편측 또는 양측 대타액선 종창 / 혈소판 감소성 자반증 / 비특이 구강궤양 / 바이러스 감염: HSV, HPV, VZV |
+| 그룹 3: HIV 감염에서 볼 수 있는 질환 | 세균감염: Actinomyces israelii, Escherichia coli, Klebsiella pneumonia / 묘소병(Cat-scratch disease: Bartonella henselae) / 유상피(간균성) 혈관종증[Epithelioid (bacillay) angiomatosis: Bartonella henselae] / 약물반응: 궤양성, 다형홍반, 태선양, 독성 표피융해증 / 칸디다증 이외 진균감염: Cryptococcus neoformans, Geotrichum candidum, Histoplasma capsulatum, Mucoraceae(mucormycosis/zygomycosis), Aspergillus flavus / 신경장애: 안면신경 마비, 삼차신경통 / 재발성 아프타성 구내염 / 바이러스 감염: CMV, 전염성 연속종(molluscum Contagiosum) |
+- 그룹 1 = 슬라이드 빨간 상자 — {e:{n:적어도 빨간 박스에 들어 있는 내용은 알아야 함}}.
+F: 19=빨간 박스 적어도 알아야 할 내용
+M: 레트로바이러스: {r:역전사효소(reverse transcriptase)}로 바이러스 RNA → DNA 가닥 → 숙주 {r:핵 유전체에 삽입} → 바이러스 RNA로 전사
+M: HIV: {r:CD4 수용체}를 갖는 보조 T림프구(helper T-cells) 친화성 / CD4 림프구 {r:200개/μl 이하} = {r:AIDS}
+M: {e:HIV 구강증상 그룹 1(강한 연관): ① {r:칸디다증}(홍반성 · 위막성 · 구석 입술염) ② {r:털 백반증} ③ {r:카포시 육종} ④ {r:비호지킨 림프종} ⑤ {r:치주질환}(선상 치은홍반 · 괴사성 치은염 · 괴사성 치주염)}
+
+## HIV — Hairy Leukoplakia & Kaposi Sarcoma | HIV 구강병소 — 털백반증(EBV) · 카포시 육종(HHV-8) | 20-21 | 혀 측면 백색반 · 경구개·연구개 혈관종양
+> HIV로 면역이 떨어지면 다른 헤르페스가 기회를 잡는다 — 혀 옆의 하얀 털백반증(EBV)과 구개의 붉은 카포시 육종(HHV-8)
+= 털백반증 = {r:혀의 측면 변연부} 백색반 · HIV 감염 잠복기 말기 · {r:EBV 양성} / 카포시 육종 = {r:HHV-8} 연관 {r:혈관종양} · {r:경구개 & 연구개}
+# Hairy leukoplakia 털백반증
+- 주로 {r:혀의 측면 변연부}, 때때로 인접 협점막.
+- {r:백색반(white patch)}.
+- HIV 감염 {r:잠복기 말기}에 발생.
+- 조직병리 소견 : {r:과부전각화증(hyperparakeratosis)}, {r:극세포증(acanthosis)}, 유극층(spinous layer) 상방에서 크기가 커진 세포 관찰(**EBV 양성**).
+- {n:White patch 형태로 lateral tongue 부위에 병소가 나타나면 hairy leukoplakia를 우선 의심}.
+- {n:Hyperparakeratosis · acanthosis로 인해 하얗게 보임 · HIV에 의해 체내면역이 떨어지면 EBV에 의한 기회감염이 일어나서 발생}.
+F: 20
+# Kaposi sarcoma 카포시 육종
+- 점막 또는 피부에 단독 또는 다발성으로 발생하는 반점 또는 결절 모양의 **혈관종양** — {n:혈관기원 sarcoma · 붉은색의 nodule이 multiple하게 발생하는 것이 특징}.
+- HIV 양성 남성 환자의 {r:10~20%}에서 발생.
+- **HHV-8** (Kaposi sarcoma-associated herpesvirus) 연관.
+- 구강 내 호발부위 : {r:경구개 & 연구개}.
+- 조직병리 소견 : {r:과염색상의 내피세포}가 불규칙한 혈관 형태로 배열 — {n:흩어져 있는 RBC들과 pleomorphism을 통해 확인}.
+F: 21=조직 사진 흩어져 있는 RBC들과 pleomorphism
+# 털백반증 vs 카포시 육종
+| HIV 구강병소 | 털백반증(Hairy leukoplakia) | 카포시 육종(Kaposi sarcoma) |
+| 연관 바이러스 | {r:EBV} 양성 | {r:HHV-8}(Kaposi sarcoma-associated herpesvirus) |
+| 부위 | 주로 혀의 측면 변연부 · 때때로 인접 협점막 | 구강 내 경구개 & 연구개 |
+| 모양 | 백색반(white patch) | 단독 또는 다발성 반점 또는 결절 모양의 혈관종양 |
+| 시기·빈도 | HIV 감염 잠복기 말기 | HIV 양성 남성 환자의 10~20% |
+| 조직 | 과부전각화증 · 극세포증 · 유극층 상방 커진 세포 | 과염색상의 내피세포가 불규칙한 혈관 형태로 배열 |
+M: 털백반증: 주로 {r:혀의 측면 변연부}(때때로 인접 협점막) · {r:백색반(white patch)} · HIV 감염 {r:잠복기 말기}
+M: 털백반증 조직: ① {r:과부전각화증(hyperparakeratosis)} ② {r:극세포증(acanthosis)} ③ 유극층 상방 크기가 커진 세포({r:EBV 양성})
+M: 카포시 육종: {r:HHV-8} 연관 · 반점 또는 결절 모양 {r:혈관종양} · HIV 양성 남성 환자의 {r:10~20%} / 구강 호발 = {r:경구개 & 연구개}
+M: 카포시 육종 조직: {r:과염색상의 내피세포}가 불규칙한 혈관 형태로 배열
+
+@G ③ 세균 감염 — 성홍열 · 결핵 · 매독
+## Bacterial Infections — Bacteria | 세균 감염 3 · 세균 분류표 | 22-23 | 원핵생물 · 상자 = 오늘 다룰 균
+> 핵이 막에 싸여 있지 않은 원핵생물 — 분류표에서 오늘 볼 셋: 연쇄상구균(성홍열) · 매독균 · 결핵균
+= 세균 감염 3: ① Scarlet fever 성홍열 ② Tuberculosis 결핵 ③ Syphilis 매독
+= 균 → 질환: {r:Streptococcus pyogenes} → scarlet fever / {r:Treponema pallidum} → Syphilis / {r:Mycobacterium tuberculosis} → Tuberculosis
+# Bacteria
+- {r:원핵생물(prokaryote)}.
+- 핵 및 기타 막으로 둘러싸인 {r:세포소기관 없음}.
+# 세균 분류표
+| Clinical/Microbiologic Category | Species | Frequent Disease Presentation(s) |
+| Infections by pyogenic cocci | Staphylococcus aureus, Staphylococcus epidermidis | Abscess, cellulitis, pneumonia, sepsis |
+| Infections by pyogenic cocci | **{r:Streptococcus pyogenes}** | Pharyngitis, erysipelas, **scarlet fever** |
+| Infections by pyogenic cocci | Streptococcus pneumoniae (pneumococcus) | Lobar pneumonia, meningitis |
+| Infections by pyogenic cocci | Neisseria meningitidis (meningococcus) | Meningitis |
+| Infections by pyogenic cocci | Neisseria gonorrhoeae (gonococcus) | Gonorrhea |
+| Treponemal infections | **{r:Treponema pallidum}** | **Syphilis** |
+| Mycobacterial infections | **{r:Mycobacterium tuberculosis}**, M. bovis | **Tuberculosis** |
+| Mycobacterial infections | Mycobacterium leprae | Leprosy |
+| Mycobacterial infections | Mycobacterium kansasii,* Mycobacterium avium complex* | Atypical mycobacterial infections |
+| Actinomycetal infections | Nocardia asteroides* | Nocardiosis |
+| Actinomycetal infections | Actinomyces israelii | Actinomycosis |
+- 슬라이드 상자: 빨간 상자 = Streptococcus pyogenes · Treponema pallidum · Mycobacterium tuberculosis / 파란 상자 = scarlet fever · Syphilis · Tuberculosis / 노란 상자 = Actinomyces israelii → Actinomycosis.
+- {n:박스 친 균이 오늘 볼 것 · 노란 박스(방선균증)는 오늘 배우지 않지만 앞으로 공부하면 좋음}.
+F: 23=박스 오늘 볼 균 · 노란 박스 방선균증 오늘 안 배움
+M: 세균: {r:원핵생물(prokaryote)} · 핵 및 기타 막으로 둘러싸인 {r:세포소기관 없음}
+M: 오늘 세균 3: ① {r:Streptococcus pyogenes} → scarlet fever(성홍열) ② {r:Treponema pallidum} → Syphilis(매독) ③ {r:Mycobacterium tuberculosis} → Tuberculosis(결핵)
+M: 표의 그 밖: Actinomyces israelii → Actinomycosis({n:방선균증 — 오늘 안 배움}) · Mycobacterium leprae → Leprosy
+
+## Scarlet Fever | 성홍열 — 베타 용혈성 연쇄상구균 · 딸기혀 · 류마티스열 | 24 | 딸기혀 · 예방적 항생제
+> 목·편도에서 시작한 연쇄상구균이 독소로 온몸에 발진 — 입에선 딸기혀, 뒤에 심장판막을 다칠 수 있음
+= **S** {r:베타 용혈성 연쇄상구균} → 인두염·편도염 → {r:발적독소} → 전신 발진 / 구강 = {r:딸기혀} / 합병증 = {r:급성 사구체신염} · {r:류마티스열}
+# 원인·경과
+- **S** {r:베타 용혈성 연쇄상구균}(사슬알균) — {n:Streptococcus pyogenes}.
+- 인두염과 편도염으로 시작 → {r:발적독소(erythrogenic toxin)} 방출되면서 발진이 {r:전신적}으로 확산.
+# 구강 병소
+- **딸기혀(strawberry tongue)** : {r:버섯유두(fungiform papillae)}가 빨갛게 커진 형태.
+# 합병증
+- ① {r:급성 사구체신염} ② {r:류마티스열(rheumatic fever)} → 심장판막 손상 초래
+- cf. {r:아급성 세균성 심내막염(subacute bacterial endocarditis)} : 류마티스열로 손상된 {r:승모판}이 세균혈증 시 재발성으로 감염되는 만성 상태 → **관혈적 치과진료 전 예방적 항생제** 투여.
+- 그림: 인두염과 편도염 · 베타 용혈성 사슬알균 · 림프절 · B림프구 · 베타 용혈성 사슬알균 항체 · 교차반응 항체 축적 → 급성 류마티스성 심장질환 → 판막 손상 · 섬유소성 심낭염 · 심근 Aschoff body.
+- {n:페이지 자체는 읽으심}.
+F: 24
+M: 원인: {r:S 베타 용혈성 연쇄상구균}(사슬알균 · Streptococcus pyogenes) → 인두염·편도염 → {r:발적독소(erythrogenic toxin)} → 발진 전신 확산
+M: 구강 병소: {r:딸기혀(strawberry tongue)} = {r:버섯유두(fungiform papillae)}가 빨갛게 커진 형태
+M: 합병증: ① {r:급성 사구체신염} ② {r:류마티스열(rheumatic fever)} → 심장판막 손상
+M: 아급성 세균성 심내막염: 류마티스열로 손상된 {r:승모판} · 세균혈증 시 재발성 감염 / {r:관혈적 치과진료 전} {r:예방적 항생제} 투여
+
+## Tuberculosis | 결핵 — 원발·이차·파종성 · 구강병소 · 건락괴사 육아종 · 항산성 염색 | 25-26 | 석회화 잠복 · 랑그한스세포 · Ziehl-Neelsen
+> 폐에서 석회화 결절로 숨었다가 면역이 떨어지면 다시 — 입에는 대부분 폐에서 옮아 온 만성 궤양, 조직은 가운데가 치즈처럼 썩은 육아종
+= {r:Mycobacterium tuberculosis} = {r:호기성 간균} / 원발(폐 · 비말 · {r:5~10%}만 활동성) → 이차(재활성화 · 면역손상) → {r:파종성(miliary)}(혈관 → 전신)
+= 조직 = 유상피세포 + {r:랑그한스세포}로 둘러싸인 중앙 {r:건락괴사} {r:육아종} / {r:항산성 염색} = 빨간색 간균({r:Ziehl-Neelsen})
+# 원인균
+- Mycobacterium tuberculosis: {r:호기성 간균}.
+# 원발/일차 결핵(primary tuberculosis)
+- 주로 {r:폐} 침범.
+- 활동성 결핵 환자의 {r:비말}을 통해 감염.
+- {r:5~10%}에서만 활동성(대부분 처음 침범한 부위에 국소화된 {r:석회화 결절}).
+- {n:보통 calcified된 형태로 잠복 → Chest PA를 촬영하면 확인}.
+# 이차 결핵(secondary tuberculosis)
+- 기존 감염된 환자에서 {r:재활성화}.
+- {r:면역손상}과 연관.
+# 파종성 결핵(miliary tuberculosis)
+- {r:혈관}을 통한 전신 확산.
+- 그림: 원발 또는 일차 결핵 → >90% 치유, 석회화 → 재활성화 → 이차 결핵 → 파종성 결핵 / <10% 진행성 일차 결핵(어린이 · 면역억제 환자).
+F: 25
+# 구강병소
+- {r:대부분} 폐 결핵 병소로부터 {r:이차감염}으로 나타남.
+- {r:만성 궤양}, {r:발치 후 치유 지연}, {r:만성 골수염}, {r:경부림프절 종창} 형태로 나타남.
+E: N04 | 20년 단답(사진) "구강점막궤양사진 + 경부림프절 부어잇는 사진 주고 1.감별해야하는 질병? 2.악성인 경우 질병?" → 1. 매독, 헤르페스, 결핵, lymphoma, SCC(???) 2. lymphoma, SCC(???) — 구강점막질환(2) 강의 참고 기출(JB 참고 '201218_오규영_감염성질환 전반') · 26 결핵 구강병소 = 만성 궤양 · 경부림프절 종창(p.26) · 매독 p.27-28 · 헤르페스 p.8-9
+# 조직병리 소견 : 구강병소 = 폐병소
+- 단핵 {r:유상피세포(Epithelioid cells)}와 다핵 {r:랑그한스세포(Langhans cells)}로 둘러싸인 중앙 {r:건락괴사(Caseous necrosis)}를 갖는 **육아종(granuloma)** — {n:조직학적 소견은 육아종성 염증 · Caseous necrosis = 액체와 치즈 중간 느낌의 괴사}.
+- 림프구와 섬유조직이 육아종을 둘러싸고 있음.
+- **항산성 염색(acid-fast stain)** : {r:빨간색 간균} 관찰 = {r:Ziehl-Neelsen} 염색.
+- 모식도: 유상피세포 · 랑그한스 거대세포 · 림프구 · 육아종 · 건락괴사.
+- 조직 사진 표지 L · C · E — 본문 글머리 E(Epithelioid) · L(Langhans) · C(Caseous)가 검게 강조.
+E: G03 | 20년 단답(그림) "조직슬라이드를 보고, 질환명과 giant cell 이름" → 2) Tuberculosis – Langhans giant cell — Giant cell lesion 강의 기출 · 26 p.26 다핵 랑그한스세포(Langhans cells)
+E: B03 | 23년 단답 "특수염색 중 아는 것을 하나 적고, 특별히 무엇을 보고자 하는 염색법인지" → 4. AFB(Acid-fast Bacillus - 결핵균 관찰 위한 염색법) — Biopsy & Diagnostic Procedures 강의 기출(넷 중 하나) · 26 p.26 항산성 염색(acid-fast stain) = 빨간색 간균 · Ziehl-Neelsen 염색
+F: 26=오른쪽 사진 acid-fast stain
+M: 원인균: {r:Mycobacterium tuberculosis} = {r:호기성 간균}
+M: 결핵 3 단계: ① 원발/일차 — 주로 {r:폐} · {r:비말} 감염 · {r:5~10%}만 활동성(대부분 국소화된 {r:석회화 결절}) ② 이차 — 기존 감염 환자 {r:재활성화} · {r:면역손상} ③ 파종성(miliary) — {r:혈관}을 통한 전신 확산
+M: 구강병소: {r:대부분} 폐 결핵 병소로부터 {r:이차감염} / ① {r:만성 궤양} ② {r:발치 후 치유 지연} ③ {r:만성 골수염} ④ {r:경부림프절 종창}
+M: 조직(구강병소 = 폐병소): 단핵 유상피세포 + 다핵 {r:랑그한스세포(Langhans cells)} → 중앙 {r:건락괴사(Caseous necrosis)} {r:육아종} · 림프구·섬유조직이 둘러쌈
+M: 항산성 염색(acid-fast stain): {r:빨간색} 간균 관찰 · {r:Ziehl-Neelsen} 염색
+
+## Syphilis | 매독 — 트레포네마 · 일기·이기·삼기 · 선천 매독 허친슨 삼징후 | 27-28 | 기출 20 · 시험에 많이 나옴 | jb=X01
+> 성접촉으로 옮는 나선균 — 하감 → 점막반 → 고무종으로 단계가 바뀌고, 태반으로 옮으면 허친슨 삼징후
+= {r:T}(Treponema pallidum) 스피로헤타(나선형) · 성접촉 / 세 단계: 일기 {r:굳은 궤양(chancre; 하감)} → 이기 {r:점막반(mucous patch)} → 삼기 {r:고무종(gumma)}
+= {e:선천 매독 허친슨 삼징후}: ① {r:실명} ② {r:청각장애} ③ 치아이상 — {r:허친슨 전치(Hutchinson incisor)} · {r:상실형 대구치(mulberry molar)}
+# 원인·감염
+- **T** 스피로헤타(spirochetes; {r:나선형}) — {n:Treponema pallidum}.
+- {r:성접촉}에 의한 국소 및 전신 감염.
+# 1. 일기 매독(primary syphilis)
+- **굳은 궤양(chancre; 하감)** : {r:접촉부위에 국한된} 병소.
+- 주로 {r:생식기}에 발생({r:구강 병소는 드묾}).
+- 빠르게 증식하여 {r:림프계와 혈류}로.
+# 2. 이기 매독(secondary syphilis)
+- 일기 매독을 {r:치료하지 않는} 경우.
+- 피부와 점막에 다양한 형태의 병소 : **점막반(mucous patch)** 등.
+F: 27
+# 3. 삼기 매독(tertiary syphilis)
+- 주로 {r:중추신경계와 심혈관계}에 발생.
+- **고무종(gumma)** : 코, 구개, 혀 파괴하는 {r:육아종성 염증}.
+# 선천 매독(congenital syphilis)
+- 태아 발생 중 {r:태반}을 통한 매독균 감염.
+- 허친슨 삼징후(Hutchinson triad): ① {r:실명} ② {r:청각장애} ③ 치아이상 : **허친슨 전치**(Hutchinson incisor), **상실형 대구치**(mulberry molar)
+- {e:{n:시험에 많이 나오는 내용은 선천 매독의 허친슨 삼징후}}.
+- 사진: 구개 천공(고무종) · 허친슨 전치 · 상실형 대구치 · 오디(mulberry).
+E: X01 | 20년 고르기 "허치슨 절치, 멀버리 몰러 주고 이에 해당하는 균 고르기" → Treponema pallidum — p.28 선천 매독 허친슨 삼징후 ③ 치아이상 = 허친슨 전치(Hutchinson incisor) · 상실형 대구치(mulberry molar) · p.27 T 스피로헤타 · p.23 표 Treponemal infections: Treponema pallidum → Syphilis · JB 낱말 '허치슨 절치·멀버리 몰러' = 슬라이드 '허친슨 전치·상실형 대구치'
+F: 28
+M: 원인: {r:T(Treponema pallidum)} 스피로헤타(spirochetes; {r:나선형}) · {r:성접촉}에 의한 국소 및 전신 감염
+M: 매독 3 단계: ① 일기 — {r:굳은 궤양(chancre; 하감)} · 접촉부위 국한 · 주로 생식기(구강 드묾) ② 이기 — 일기 매독을 치료하지 않는 경우 · 피부와 점막 {r:점막반(mucous patch)} 등 ③ 삼기 — {r:중추신경계와 심혈관계} · {r:고무종(gumma)}(코·구개·혀 파괴 육아종성 염증)
+M: {e:허친슨 삼징후(Hutchinson triad): ① {r:실명} ② {r:청각장애} ③ 치아이상 — {r:허친슨 전치(Hutchinson incisor)} · {r:상실형 대구치(mulberry molar)}}
+M: 선천 매독: 태아 발생 중 {r:태반}을 통한 매독균 감염
+
+@G ④ 진균 감염 — 칸디다증
+## Fungal Infections — Fungus | 진균 감염 · 진균 — 진핵생물 · 효모·위균사·균사 · 기회 진균 | 29-30 | 진균증 · 형태 3
+> 핵이 있는 진핵생물 — 동그란 효모, 이어진 위균사, 길게 가지 치는 균사; 칸디다는 면역이 약할 때 기회를 잡는 진균
+= 진균 = {r:진핵생물(eukaryote)} · Mycosis 진균증
+= 형태 3: ① {r:효모(yeast)} ② {r:위균사(pseudohyphae)} 형태의 효모 ③ {r:균사(hyphae)}
+# 진균 감염(Fungal infections)
+- 다룰 것: **Candidiasis 칸디다증**.
+# Fungus
+- **Mycosis** 진균증.
+- {r:진핵생물(eukaryote)}.
+- 형태:
+  - {r:효모(yeast)}
+  - {r:위균사(pseudohyphae)} 형태의 효모
+  - {r:균사(hyphae)} : 길게 가지 내는 형태
+- 사진·그림: Yeast · Pseudohyphae · Hyphae.
+# Endemic vs opportunistic fungi(슬라이드 영문 인용)
+- **Endemic fungi** "are invasive species that are limited to particular geographic regions":
+  - e.g., Coccidioides in the southwestern United States, Histoplasma in the Ohio River Valley
+- By contrast, **opportunistic fungi** "are ubiquitous organisms that either colonize individuals or are encountered from environmental sources":
+  - e.g., {r:Candida}, Aspergillus, Mucor, Cryptococcus
+- "In immunodeficient individuals, opportunistic fungi give rise to life-threatening invasive"(슬라이드에서 문장이 여기서 잘림).
+- 슬라이드 표시: 노란 형광 = Endemic fungi · opportunistic fungi / 빨간 밑줄 = Candida, Aspergillus, Mucor.
+F: 30
+M: 진균: {r:진핵생물(eukaryote)} · Mycosis = 진균증
+M: 진균 형태 3: ① {r:효모(yeast)} ② {r:위균사(pseudohyphae)} 형태의 효모 ③ {r:균사(hyphae)} — 길게 가지 내는 형태
+M: Endemic vs opportunistic: Endemic fungi = invasive · limited to particular geographic regions(Coccidioides · Histoplasma) / opportunistic fungi = ubiquitous({r:Candida} · Aspergillus · Mucor · Cryptococcus) · immunodeficient → life-threatening invasive
+
+## Candidiasis — Clinical Forms | 칸디다증 — 기회감염 · 원인 · 임상 형태 3 | 31-34 | 기출 20 · 위막성 · 위축성 · 증식성 | jb=X02
+> 평소 입안에 사는 Candida albicans가 면역이 떨어지면 기회감염 — 닦이는 흰 반점(위막성) · 붉고 매끈한 점막(위축성) · 생검이 필요한 흰 판(증식성)
+= {r:Candida albicans} — 공생체 → 숙주 면역 저하 → {r:기회감염} · 진균의 기회감염 중 {r:가장 먼저 & 가장 흔하게} · {r:Superficial} infection
+= 임상 형태 3: ① {r:급성 위막성}(Thrush 아구창) ② {r:위축성(홍반성)} ③ {r:만성 증식성}(칸디다 백반증)
+# 칸디다증 — 기회감염(Candida albicans)
+- 평소에 {r:공생체}로 있다가 숙주 면역이 저하되면 **기회감염(opportunistic infection)**:
+  - 칸디다증 : 진균의 기회감염 중 {r:가장 먼저} & {r:가장 흔하게} 발생
+- 원인 : ① {r:항생제 장기 복용} ② {r:전신 스테로이드 사용} ③ {r:HIV 감염} ④ 항암치료 ⑤ 만성 구강건조증 ⑥ 쇼그렌 증후군 ⑦ 당뇨병 ⑧ {r:야간 의치사용} 등
+- **Superficial** infection.
+- 여러 종류의 임상 형태: 1) 급성 위막성 2) 위축성(홍반성) 3) 만성 증식성.
+# 1) Acute pseudomembranous candidiasis 급성 위막성 칸디다증 = Thrush 아구창
+- C.albicans 감염 중 {r:가장 흔하고 대표적인} 임상 유형.
+- 구강 내 여러 부위에 {r:백색의 크림 또는 우유 찌꺼기} 같은 반점 관찰:
+  - {r:쉽게 제거}
+  - 하방에서 {r:홍반성 점막} 관찰
+F: 32
+# 2) Atrophic candidiasis 위축성 칸디다증 = Erythematous candidiasis 홍반성 칸디다증
+- {r:붉고 매끄러운} 구강점막.
+- **의치구내염(denture stomatitis; denture sore mouth)** : {r:잘 맞지 않는 상악 의치} 하방에서 주로 발견.
+- **구석 입술염/구각염(angular cheilitis)** : {r:양쪽 입꼬리}의 만성 감염으로 인한 열구 · {r:수직고경이 낮아진} 환자에서 흔하게 발생.
+- **정중마름모꼴설염(median rhomboid glossitis)** : {r:혀 등쪽 정중부}에 위치한 만성 칸디다증 · 치료하지 않으면 {r:홍반성 결절}로 증식.
+- {n:구강내과에서 많이 배운 내용 · 페이지 자체는 읽으심}.
+F: 33
+# 3) Chronic hyperplastic candidiasis 만성 증식성 칸디다증 = 칸디다 백반증(candidal leukoplakia)
+- {r:백색 판(plaque)}이나 구진(papule) 모양.
+- 호발 부위 : {r:교합선 부위 협점막}.
+- 임상적으로 {r:전암병소와 유사}하므로 {r:생검} 필요.
+F: 34
+E: X02 | 20년 고르기(사진) "의치착용환자. PAS 염색결과 꼬불꼬불 Candida 보이는 사진. Candidiasis와 관련된 질환 모두 고르기" → Pseudomembranous candidiasis, erythematous candidiasis(atrophic candidiasis, central papillary atrophy/median rhomboid glossitis, multifocal candidiasis, angular cheilitis, denture stomatitis), hyperplastic candidiasis — p.31 임상 형태 3 · p.32 급성 위막성 · p.33 위축성 = 홍반성(의치구내염 · 구각염 · 정중마름모꼴설염) · p.34 만성 증식성 · p.35 PAS 염색 = 균사 자홍색 ⚠ 함정: 'central papillary atrophy'·'multifocal candidiasis' 두 이름은 26 자료에 없음(JB 답만) · 문제의 사진은 JB에 없음
+E: O02 | 24·21·20·19년 빈칸 "Candidal infection → ( 3 )" → 3-Hyperplastic candidiasis — Oral Potentially Malignant Disorders 강의 기출(백색 병소 감별 다섯 칸 중 하나) · 26 p.34 만성 증식성 칸디다증 = 칸디다 백반증 · 백색 판이나 구진 · 전암병소와 유사 → 생검
+# 세 형태 비교
+| 칸디다증 임상 형태 | 1) 급성 위막성 | 2) 위축성(홍반성) | 3) 만성 증식성 |
+| 다른 이름 | {r:Thrush 아구창} | Erythematous candidiasis 홍반성 칸디다증 | {r:칸디다 백반증(candidal leukoplakia)} |
+| 모양 | 백색의 크림 또는 우유 찌꺼기 같은 반점 | 붉고 매끄러운 구강점막 | 백색 판(plaque)이나 구진(papule) |
+| 특징 | {r:쉽게 제거} · 하방 홍반성 점막 | 의치구내염 · 구석 입술염/구각염 · 정중마름모꼴설염 | {r:전암병소와 유사} → {r:생검} 필요 |
+| 호발·빈도 | C.albicans 감염 중 {r:가장 흔하고 대표적} | 상악 의치 하방 · 양쪽 입꼬리 · 혀 등쪽 정중부 | {r:교합선 부위 협점막} |
+M: 칸디다증: {r:Candida albicans} · 공생체 → 숙주 면역 저하 → {r:기회감염} / 진균의 기회감염 중 {r:가장 먼저 & 가장 흔하게} · {r:Superficial} infection
+M: 칸디다증 원인: ① 항생제 장기 복용 ② 전신 스테로이드 사용 ③ HIV 감염 ④ 항암치료 ⑤ 만성 구강건조증 ⑥ 쇼그렌 증후군 ⑦ 당뇨병 ⑧ {r:야간 의치사용}
+M: 임상 형태 3: ① {r:급성 위막성}(Thrush 아구창) ② {r:위축성(홍반성)} ③ {r:만성 증식성}(칸디다 백반증)
+M: 급성 위막성: C.albicans 감염 중 {r:가장 흔하고 대표적} / 백색 크림·우유 찌꺼기 같은 반점 · {r:쉽게 제거} · 하방 {r:홍반성 점막}
+M: 위축성(홍반성) 3: ① {r:의치구내염}(denture stomatitis — 잘 맞지 않는 상악 의치 하방) ② {r:구석 입술염/구각염}(angular cheilitis — 양쪽 입꼬리 열구 · 수직고경 낮아진 환자) ③ {r:정중마름모꼴설염}(median rhomboid glossitis — 혀 등쪽 정중부 · 치료 안 하면 홍반성 결절)
+M: 만성 증식성(칸디다 백반증): 백색 판이나 구진 · {r:교합선 부위 협점막} / {r:전암병소와 유사} → {r:생검} 필요
+
+## Candidiasis — Histopathology | 칸디다증 조직 소견 — 부전각화층 균사 · 만성 염증세포 · PAS 자홍색 | 35-36 | H&E vs PAS · 맺음
+> 균사가 부전각화층에 박혀 있고 그 아래엔 만성 염증 — PAS로 물들이면 균사가 자홍색
+= 조직 3: ① 다수의 균사(hyphae)가 {r:부전각화층(parakeratin layer)}에 침입 ② 상피 하방 결합조직 {r:만성 염증세포}(림프구와 형질세포) ③ PAS 염색 → 균사 {r:자홍색(magenta)}
+# 조직병리 소견
+- 다수의 **균사(hyphae)**가 {r:부전각화층(parakeratin layer)}에 침입한 소견.
+- 상피 하방 결합조직에 {r:만성 염증세포}(림프구와 형질세포) 침윤 — {n:상피 하방 결합조직에 염증세포가 침윤한 것이 특징}.
+- **PAS(periodic acid-Schiff)** 염색 : 균사가 {r:자홍색(magenta)}으로 관찰됨.
+- 사진 2: Hematoxylin & Eosin (H&E) stain · PAS stain.
+E: B01 | 24년 단답 "1) glycogen, candidal hyphae 염색법은?" → 1) PAS(Periodic acid-Schiff) — Biopsy & Diagnostic Procedures 강의 기출 · 26 p.35 PAS(periodic acid-Schiff) 염색 = 균사가 자홍색(magenta)
+F: 35
+# 맺음
+- p.36 "Thank you for your attention!"
+M: 칸디다증 조직 3: ① 다수의 {r:균사(hyphae)} → {r:부전각화층(parakeratin layer)}에 침입 ② 상피 하방 결합조직 {r:만성 염증세포}(림프구와 형질세포) ③ {r:PAS} 염색 → 균사 {r:자홍색(magenta)}
+M: 사진 2: Hematoxylin & Eosin (H&E) stain / PAS stain — 균사 자홍색
+M: 염색 짝: 결핵 = {r:항산성 염색(acid-fast stain)} · 빨간색 간균(Ziehl-Neelsen) / 칸디다증 = {r:PAS} 염색 · 균사 {r:자홍색}
