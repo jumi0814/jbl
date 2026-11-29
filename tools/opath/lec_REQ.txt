@@ -88,9 +88,9 @@ P: {e:{n:p.7 "Incisional, Excisional biopsy 두 가지 구분할 수 있어야 �
 U: 뭘 좀 알아야 수술명을 쓸 수 있겠죠?(26 필기 p.7)
 F: 7
 M: 수술명 3갈래: ① {r:생검} ② {r:수술적 제거} ③ {r:근치적 절제술}
-M: 생검: {r:Incisional biopsy}(절개생검) · {r:Excisional biopsy}(절제생검) · Core needle biopsy
+M: 생검: {r:Incisional biopsy}(절개생검) · {r:Excisional biopsy}(절제생검) · {u:Core needle biopsy}
 M: Incisional vs Excisional: {e:{n:Incisional = 병소 일부}} / {e:{n:Excisional = 병소 전체를 절제}}
-M: 수술적 제거: Extraction · Curettage · Enucleation · Mass excision · Contouring surgery · Apicoectomy · Gingivectomy · Parotidectomy · Condylectomy
+M: 수술적 제거: Extraction · Curettage · Enucleation · Mass excision · Contouring surgery · Apicoectomy · {u:Gingivectomy · Parotidectomy · Condylectomy}
 M: 근치적 절제술: Partial glossectomy · Partial maxillectomy/mandibulectomy · Neck dissection / {n:Malignancy의 경우 radical하게 절제}
 
 ## Surgical Findings | 3. 수술소견 — 수술 당시 본 병소 | 8 | 수술소견 3 · 골내 병소 내부
@@ -102,7 +102,7 @@ M: 근치적 절제술: Partial glossectomy · Partial maxillectomy/mandibulecto
 - ③ {r:방사선투과성}을 보이는 골내 병소: 내부가 {r:비어} 있었는지 혹은 {r:액체}(삼출액, 혈액, 액화성 괴사), {r:치즈양 물질}(각질) 등으로 차 있었는지 기술.
 U: 페이지 그냥 읽으심(26 필기 p.8).
 F: 8
-M: 수술소견 3: ① 수술 당시 관찰되는 {r:병소의 특징} ② 주변 {r:신경·혈관·인접골}과의 관계 ③ {r:방사선투과성} 골내 병소의 내부
+M: 수술소견 3: ① {u:수술 당시 관찰되는 {r:병소의 특징}} ② 주변 {r:신경·혈관·인접골}과의 관계 ③ {r:방사선투과성} 골내 병소의 내부
 M: 골내 병소 내부: {r:비어} 있었는지 / {r:액체}(삼출액 · 혈액 · 액화성 괴사)로 차 있었는지 / {r:치즈양 물질}(각질)로 차 있었는지
 
 ## History & Clinical Findings | 4. 병력 및 임상소견 — 병력·병소의 임상적 특징 | 9-10 | 병력 3 · 점막 병소 용어
@@ -151,8 +151,8 @@ M: 예시의 임상진단 칸: r/o) mucositis · metastatic lymph node · r/o or
 | p.13 | tongue, lateral, Right · incisional biopsy | 빈칸 · 빈칸 | r/o) mucositis | 수술소견 · 병력 · 임상소견 |
 | p.14 | left level III · core needle biopsy (2회) | 빈칸 · 빈칸 | metastatic lymph node | {r:과거조직검사여부} · 수술소견 · 병력 · 임상소견 |
 | p.15 | tongue ventrum(right) · punch biopsy | 5mm punch biopsy 시행함 · both buccal mucosa and tongue ventrum - erythema with reticulation | r/o oral lichen planus · PAS 같이 의뢰드립니다 | {r:과거조직검사여부} · 병력 |
-| p.16 | Interdental papilla area (buccal)·(lingual) between #34 and #35 · Excisional Bx. | Massive한 bleeding 양상은 없었음 · 주위 조직으로부터 쉽게 분리되는 양상 / 1년 전부터 인지하여 계속 커짐 · 2달 전부터 pain 발생 · movable한 mass(판독 불확실) | R/O Pyogenic granuloma | {r:과거조직검사여부} — 이외 작성 내용 우수 |
-| p.17 | #22 apex 상방으로 분리된 lesion · Enucleation of cyst-like lesion | cystic wall같은 조직은 보이지 않고, lingual periosteum과 연결된 fibrous tissue만 제거됨 / endo 한 후 재발하여 apico한 적 있음 · lesion size가 줄어들지 않아서 재수술함 | R/O fibrous tissue | {r:과거조직검사번호}(과거조직검사여부는 '유'에 표시) — 이외 작성 내용 우수 |
+| p.16 | Interdental papilla area (buccal)·(lingual) between #34 and #35 · Excisional Bx. | Massive한 bleeding 양상은 없었음 · 주위 조직으로부터 쉽게 분리되는 양상 / 1년 전부터 인지하여 계속 커짐을 느낌 · 원래는 통증이 없었으나, 2달 전부터 pain 발생 · 최근에 구개측('구계측'으로도 보임 · 판독 불확실) mass도 인지 · 양배추(판독 불확실) 모양의 약간의 movable한 mass(협설측으로 존재하였으며, 협측이 좀 더 비대) | R/O Pyogenic granuloma | {r:과거조직검사여부} — 이외 작성 내용 우수 |
+| p.17 | #22 apex 상방으로 분리된 lesion · Enucleation of cyst-like lesion | apex는 건전해서 b으로 덮여서 보이지 않음(판독 불확실) · cystic wall같은 조직은 보이지 않고, lingual periosteum과 연결된 fibrous tissue만 제거됨 / 2008년 7월 endo 한 후 재발하여 2000. 3(판독 불확실) apico한 적 있음 · periodic x-ray 관찰만 하고 있었으나 lesion size가 줄어들지 않아서 재수술함 · Palatal groove는 probing시에 3 mm이상 들어가지 않음(관련이 없는 것으로 판단됨) · B bone은 거의 회복이 되었고, p b은 없었음(p fenestation)(판독 불확실) | R/O fibrous tissue | {r:과거조직검사번호}(과거조직검사여부는 '유'에 표시) — 이외 작성 내용 우수 |
 F: 13, 14, 15
 F: 16, 17
 U: 여기까지 별말 하지 않으셨습니다(26 필기 p.17).
@@ -182,7 +182,7 @@ F: 19
 - 진단: Labial mucosa, left, punch biopsy; {r:Oral candidiasis}.
 - 참조) PAS: {r:fungal hyphae (+)}.
 E: B01 | 24년 단답 "1) glycogen, candidal hyphae 염색법은? 2) mucin 염색법은?" → 1) PAS(Periodic acid-Schiff), 2) mucicarmine — p.20 보고서 검사 칸 1PAS · 참조) PAS: fungal hyphae (+) · 주 카드는 Biopsy 강의 특수염색
-E: B03 | 23년 단답 "특수염색 중 아는 것을 하나 적고, 특별히 무엇을 보고자 하는 염색법인지" → 1. PAS 염색법 (hyphae 관찰하여 candidiasis 진단 위한 염색법) 2. Mucicarmine (mucin 성분 확인하기 위한 염색법) 3. GMS (fungal hyphae 보기 위한 염색법) 4. AFB(Acid-fast Bacillus - 결핵균 관찰 위한 염색법) 중 하나 — p.20 진단 Oral candidiasis · 참조) PAS: fungal hyphae (+) · 주 카드는 Biopsy 강의 특수염색
+E: B03 | 23년 서술([서술형] 칸) "특수염색 중 아는 것을 하나 적고, 특별히 무엇을 보고자 하는 염색법인지 쓰시오." → 아래 네 가지 중 하나 쓰시면 될 것 같습니다! 1. PAS 염색법 (hyphae 관찰하여 candidiasis 진단 위한 염색법) 2. Mucicarmine (mucin 성분 확인하기 위한 염색법) 3. GMS (fungal hyphae 보기 위한 염색법) 4. AFB(Acid-fast Bacillus - 결핵균 관찰 위한 염색법) — p.20 검사 1PAS → 진단 Oral candidiasis · 참조) PAS: fungal hyphae (+) · 주 카드는 Biopsy 강의 특수염색
 F: 20
 M: 보고서 본문 칸 차례: 임상 진단명 → 육안소견 → {r:검사} → {r:진단} → 참조
 M: 진단 칸 꼴(세 예 모두): 부위, 수술(생검) 이름; {r:진단명} — 예 Labial mucosa, left, punch biopsy; Oral candidiasis
@@ -196,7 +196,7 @@ M: 아래 줄 칸: 자문병리의 · 육안검사의 · 담당의 · 최종보�
 # 하악 SCC 보고서 — 육안소견·검사·진단
 - 임상 진단명: SCC(M/58 · 구강악안면외과 · 입원).
 - 육안소견: 받은 조직은 신선상태임. 고정.
-  - 1. 크기 AP 6.0, SI 5.0, ML 3.0cm의 right marginal mandibulectomy 검체 · 치아 후방의 alveolar mucosa에서 크기 AP 2.5, ML 2.0cm 가량의 ulcerative lesion이 관찰됨.
+  - 1. 크기 AP 6.0, SI 5.0, ML 3.0cm의 right marginal mandibulectomy 검체로, 전방부(판독 불확실)에 2개의 단근치를 포함하고 있음 · 치아 후방의 alveolar mucosa에서 크기 AP 2.5, ML 2.0cm 가량의 ulcerative lesion이 관찰됨.
   - A~D = 병소와 margin과의 관계: A lateral(green) · 포매(A1-2) / B medial(balck)(B1: 포매, B2: 탈회) / C anterior(yellow) · 포매 / D posterior(blue) · 탈회(D1-2).
   - 경부 연조직으로부터 림프절 박리하여 고정 후 포매: level Ia LN1 · level Ib LN2-3 · level IIa LN4 · level IIb LN5 · level III LN6.
   - 2. 크기 0.7x0.4x0.4cm의 붉은색 연조직임. 포매.(E)
