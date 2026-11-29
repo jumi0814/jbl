@@ -3,6 +3,7 @@
 (11-04 정체성 블록 Q가 syncPull 지역 배열 Q에 가려 받은 기록을 모두 버리던 것 — q_isolation은 '분리'만 봐서 못 잡음 → 이 시험)
 GitHub API는 가짜(page.route — 목록·내용·POST·PATCH · 네트워크에 나가지 않음)."""
 import json, datetime
+_GT0 = datetime.datetime.utcnow().replace(microsecond=0)   # 11-29 가짜 Gist 시각 = 지금(옛: 고정 날짜 → 21일이 지나자 허브가 '21일 넘게 쉰 기기'(SYNC_OLD)로 빼서 ② 실패)
 from qsite import *
 from playwright.sync_api import sync_playwright
 TOK = 'ghp_TESTTOKEN0123456789abcdefABCDEF'
@@ -10,7 +11,7 @@ rel = build(); base = serve()
 for q, r in rel.items():
     U = url(base, r); I = QS.QS[q]['ident']; N = I['ns']; G = {}; CLK = [0]; CNT = [0]; MODE = ['']; LOG = []; SJ = (QS.sids(q) or ['X'])[0]
     def now_iso():
-        CLK[0] += 1; return (datetime.datetime(2026, 11, 4) + datetime.timedelta(seconds=CLK[0])).strftime('%Y-%m-%dT%H:%M:%SZ')
+        CLK[0] += 1; return (_GT0 + datetime.timedelta(seconds=CLK[0])).strftime('%Y-%m-%dT%H:%M:%SZ')
     def gh(route, tag=''):
         rq = route.request; m = rq.method; path = rq.url.split('api.github.com', 1)[1]
         H = {'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Authorization, Content-Type, Accept', 'Access-Control-Allow-Methods': 'GET, POST, PATCH, DELETE, OPTIONS', 'Content-Type': 'application/json'}

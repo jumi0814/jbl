@@ -6,11 +6,12 @@ GitHub Gist API를 가짜 서버(page.route — 목록 since·updated_at·내용
  ⑧ 바뀐 과목 묶음만 보냄 · 바뀐 게 없으면 목록 1번만(내용 받기 0) ⑨ 토큰이 백업·Gist에 없음 ⑩ 틀린 토큰 ⑪ 끊으면 더는 안 보냄 · 페이지 오류 0"""
 import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))); import jblpaths as J
 import asyncio, json, datetime
+_GT0 = datetime.datetime.utcnow().replace(microsecond=0)   # 11-29 가짜 Gist 시각 = 지금(옛: 고정 날짜 → 21일이 지나자 허브가 '21일 넘게 쉰 기기'(SYNC_OLD)로 빼서 ② 실패)
 from playwright.async_api import async_playwright
 U = J.HUB_URL; fails = []; TOK = 'ghp_TESTTOKEN0123456789abcdefABCDEF'; NS = 'jblhub.v1.'
 G = {}; CLK = [0]; LOG = []   # 가짜 Gist {id: {description, files, updated_at}} · 서버 시계 · 요청 기록
 def now_iso():
-    CLK[0] += 1; return (datetime.datetime(2026, 10, 24) + datetime.timedelta(seconds=CLK[0])).strftime('%Y-%m-%dT%H:%M:%SZ')
+    CLK[0] += 1; return (_GT0 + datetime.timedelta(seconds=CLK[0])).strftime('%Y-%m-%dT%H:%M:%SZ')
 def ok(c, m):
     print(('  OK   ' if c else '  FAIL ') + m)
     if not c: fails.append(m)

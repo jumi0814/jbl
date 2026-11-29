@@ -2,11 +2,12 @@
 목록 since·updated_at·내용 없는 목록·POST·PATCH(파일 지움 null)·DELETE·토큰 검사 — 실제 GitHub과 같은 꼴.
 10-26 실제처럼(REAL): 1MB(바이트) 넘는 파일은 잘라 주고 truncated·raw_url(gist.githubusercontent.com — 따로 받음) · 크기만큼 늦게 응답 · FAIL[묶음] = 그 묶음 받기를 n번 502로 · gist_all(기기) = 그 기기 모든 묶음"""
 import json, datetime, base64, gzip
+_GT0 = datetime.datetime.utcnow().replace(microsecond=0)   # 11-29 가짜 Gist 시각 = 지금(옛: 고정 날짜 → 21일이 지나자 허브가 '21일 넘게 쉰 기기'(SYNC_OLD)로 빼서 ② 실패)
 TOK = 'ghp_TESTTOKEN0123456789abcdefABCDEF'; NS = 'jblhub.v1.'
 G = {}; CLK = [0]; LOG = []; REAL = [False]; FAIL = {}; FAILTAG = ['ph']; RAW = []
 CORS = {'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Authorization, Content-Type, Accept', 'Access-Control-Allow-Methods': 'GET, POST, PATCH, DELETE, OPTIONS', 'Content-Type': 'application/json'}
 def now_iso():
-    CLK[0] += 1; return (datetime.datetime(2026, 10, 25) + datetime.timedelta(seconds=CLK[0])).strftime('%Y-%m-%dT%H:%M:%SZ')
+    CLK[0] += 1; return (_GT0 + datetime.timedelta(seconds=CLK[0])).strftime('%Y-%m-%dT%H:%M:%SZ')
 async def raw(route):   # 잘린 파일 따로 받기(실제 gist.githubusercontent.com — CORS 열림)
     gid, name = route.request.url.split('/raw/', 1)[0].rsplit('/', 1)[1], route.request.url.split('/raw/', 1)[1]
     RAW.append(name)
