@@ -10,12 +10,12 @@ BUILT = '2026-11-16'
 #     24판 14번 '25년도 수업시간에 출제 예고한 슬라이드'(Submandibular triangle — 교과서로는 목)가 12/10 전 강의(Face·Infratemporal region)에서 나옴 → 강의 이름으로 나누면 어긋날 수 있음)
 #   3Q 명훈 Neck dissection 기출(23판 끝 첨부) = MH(4Q 강의·교과서에 없음 — 폴더 None · 기출 참고)
 # 쪽 이미지 폴더(work/ANAT4/lec/<폴더> → ../mat/<파일id>/i) — 키마다 폴더 하나(같은 책을 여러 키가 씀) · 카드 쪽 번호 = PDF 쪽(책 쪽 + 오프셋 — 보고 2절 장 → 쪽 범위 표)
-LECMAP = {'LL': ('LLi', 'Lower limb — 교과서(치의학도를 위한 사람해부학)'),
-          'UL': ('ULi', 'Upper limb — 교과서(치의학도를 위한 사람해부학)'),
-          'SPL': ('SPLi', 'Splanchnology — 교과서(치의학도를 위한 사람해부학)'),
-          'HN': ('HNi', '두경부 문제 뱅크(Face·Infratemporal region·Maxillary sinus·Neck) — 교과서(머리 및 목 해부학 7판)'),
+LECMAP = {'LL': ('LLi', 'Lower limb(교과서)'),
+          'UL': ('ULi', 'Upper limb(교과서)'),
+          'SPL': ('SPLi', 'Splanchnology(교과서)'),
+          'HN': ('HNi', '두경부 문제 뱅크(교과서)'),
           'MH': (None, 'Neck dissection(3Q 명훈) — 4Q 강의 없음(기출 참고)')}
-LEC_ORDER = ['LL', 'UL', 'SPL', 'HN', 'MH']   # 25 수업 차례(26 수업 표 없음) · HN = 4~7강 · 다른 쿼터 참고 기출은 끝
+LEC_ORDER = ['LL', 'UL', 'SPL', 'HN', 'MH']   # 11-29 LECMAP 이름 = 쪽 칩 글자(build4 LECNAME) — 짧게(q_crawl 1280px 가로 넘침 · QA L2) · 책 이름은 #LEC 줄   # 25 수업 차례(26 수업 표 없음) · HN = 4~7강 · 다른 쿼터 참고 기출은 끝
 LEC_IMG_ROOT = J.work('ANAT4', 'lec') + '/'
 def lec_img_path(k, p):
     d = LECMAP[k][0]
