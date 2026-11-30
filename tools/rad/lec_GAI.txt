@@ -21,7 +21,7 @@
 = 포함 관계 = AI ⊃ Machine Learning ⊃ Deep Learning ⊃ {r:Generative AI} / Hype Cycle 2023 = Generative AI {r:Peak of Inflated Expectations}
 # 간지 — IV. Generative AI in Dentistry
 - {u:SECTION IV. Generative AI in Dentistry — "How to evaluate whether AI actually improves dental decisions."}
-- {n:지난번 강의(Deep learning)를 이어서 하심}.
+- {n:지난번 강의를 이어서 하심}.
 F: 1
 # Generative AI ⊂ Deep learning
 - 동심원: Artificial Intelligence ⊃ Machine Learning ⊃ Deep Learning ⊃ **{r:Generative AI}**.
@@ -39,7 +39,8 @@ F: 2
   - 바닥·Slope: Deep Learning · Autonomous Vehicles · Intelligent Applications · Data Labeling and Annotation · Computer Vision.
 - 2023 곡선의 다른 이름(그림 자리 순):
   - 오르막: Automatic Systems · First-Principles AI · Multiagent Systems · Neuro-Symbolic AI · Causal AI · AI Simulation · AI Engineering · Data-Centric AI · Composite AI.
-  - 정점 앞: Operational AI Systems · AI TRiSM · Decision Intelligence · Artificial General Intelligence / Prompt Engineering · Neuromorphic Computing · Responsible AI · Smart Robots.
+  - 정점 앞: Operational AI Systems · AI TRiSM · Decision Intelligence · Artificial General Intelligence.
+  - 정점 바로 아래: Prompt Engineering · Neuromorphic Computing · Responsible AI · Smart Robots.
   - 정점·내리막: Generative AI · Foundation Models · Synthetic Data · ModelOps · EdgeAI · Knowledge Graphs.
   - 바닥·Slope: AI Maker and Teaching Kits · Autonomous Vehicles · Intelligent Applications · Cloud AI Services · Data Labeling and Annotation · Computer Vision.
 - {n:모든 신기술은 발전하다가 peak에 도달하고, Trough of Disillusionment을 거쳐 다시 발전하는 과정을 거침}.
@@ -60,7 +61,7 @@ M: 포함 관계: Artificial Intelligence ⊃ Machine Learning ⊃ Deep Learning
 M: Hype Cycle 5단계: ① Innovation Trigger ② {r:Peak of Inflated Expectations} ③ {r:Trough of Disillusionment} ④ Slope of Enlightenment ⑤ Plateau of Productivity
 M: Hype Cycle 2022 vs 2023: Generative AI = 2022 오르막 · 2023 {r:Peak} / Deep Learning ? = 2022 {r:Trough} 바닥 · 2023 이름 없는 빈 동그라미
 M: iPhone moment of AI: ChatGPT {r:2022. 12} · TIME February 2023 / Generative AI battles = Microsoft · Google · Meta
-M: Face generation: 2014 흐린 흑백 → 2023 · {n:지금은 사람과 구분할 수 없을 정도}
+M: Face generation: 2014 흐린 흑백 → 2023 · {n:지금은 구분할 수 없을 정도}
 
 ## What's Generative AI? | 생성 모델 p(x) vs 판별 모델 p(y/x) | 6 | 정의 · label 없음
 > 사람이 만든 것 같은 새 콘텐츠를 만든다 — label 없이 x의 확률 p(x)를 배우는 생성 모델 vs label y를 맞히는 판별 모델 p(y/x)
@@ -198,6 +199,7 @@ F: 13
   - 골드러시 Prompt: Historical footage of California during the gold rush.
 - First EVER Music Video using Sora by OpenAI, 2024 May:
   - "The Hardest Part" by Washed Out · First collaboration between a major music artist and filmmaker using OpenAI's Sora {r:text-to-video} technology.
+  - {n:sora가 만든 뮤직비디오}.
 - {n:단순 이미지뿐 아니라 동영상도 만들 수 있게 됨}.
 F: 14, 15, 16
 M: 연표: DALL-E 2021 → IMAGEN · Stable Diffusion · Flamingo {r:2022} → DreamBooth · GPT-4 {r:2023} → Sora {r:2024 Feb} → Sora 뮤직비디오 2024 May
@@ -240,7 +242,11 @@ M: 26 필기(p.17): 치아 보철물·수복물 생성 · synthetic data generat
 - {n:생성한 것과 실제 영상을 다시 시스템에 넣어 뭐가 진짜인지 구분하는 discriminator를 거치게 함 = adversarial learning}.
 # GAN의 쓰임
 - Celebrities, 2017(합성 얼굴) · CycleGAN, 2017, {r:Unpaired Image-to-Image Translation}.
+  - CycleGAN 그림 위 라벨(작은 글씨 — 판독 불확실): Monet ⇄ Photos · Zebras ⇄ Horses · Summer ⇄ Winter.
+  - CycleGAN 그림 아래 라벨(판독 불확실): Monet→photo · zebra→horse · summer→winter · photo→Monet · horse→zebra · winter→summer.
+  - CycleGAN 맨 아래 줄: Photograph → Monet · Van Gogh · Cezanne · Ukiyo-e.
 - GAN, medical imaging: ① {r:low dose CT denoising} ② {r:Cross modality transfer (MR → CT)} ③ Vessel to fundus image ④ Skin lesion synthesis ⑤ Organ segmentation(IoU lungs 91.4% · heart 88.9%) ⑥ Domain adaptation.
+  - (f) Domain adaptation 그림 열(작은 글씨 — 판독 불확실): Train on S (All Seq.) · Train S (No GE/SWI) · Train S, D A to T (ours) · Manual.
 F: 18
 # GAN, Image(text)-to-Image Translation
 | 모델 | 연도 | 그림 예 |
@@ -249,6 +255,11 @@ F: 18
 | StyleGAN, {r:Style-Based GAN} | 2018 | 사람 얼굴 |
 | SRGAN ({r:Super Resolution GAN}) | 2019 | 256x256 to 1024x1024 · 128x128 to 512x512(사진에서 일부 가려짐) |
 | StackGAN, {r:Text to Photo-Realistic Image Synthesis} | 2016 | Text description → 새 그림(64x64 GAN-INT-CLS · 128x128 GAWWN · 256x256 StackGAN-v1 · v2) |
+- StackGAN 그림의 Text description 7(작은 글씨 — 판독 불확실):
+  - This bird is red and brown in color, with a stubby beak · The bird is short and stubby with yellow on its body.
+  - A bird with a medium orange bill white body gray wings and webbed feet · This small black bird has a short, slightly curved bill and long legs.
+  - A small bird with varying shades of brown with white under the eyes · A small yellow bird with a black crown and a short black pointed beak.
+  - This small bird has a white breast, light grey head, and black wings and tail.
 F: 19
 M: GAN 정의(2014): {r:Adversarial Learning} — Image generation {r:without explicitly modelling the probability density function}
 M: GAN 짝: {r:Generator} = counterfeiters → fake currency / {r:Discriminator} = police → Real · Fake
@@ -291,7 +302,7 @@ F: 21=검은색 CT 기준 · 녹색 한 번 보정 · 빨간색 한 번 더 보�
 | **CycleGAN** | two set of generator and discriminator | {r:distortion in generated images} due to {r:cycle consistency loss} |
 | **Patchwise contrastive learning GAN** | maximizing the {r:mutual information} between input patches and corresponding output patches | {r:preserves the anatomical structures} → Generation of CT-like Images with Preserved Anatomical Structures |
 - 그림: Contrastive Learning GAN(Reconstructed CBCT image · CBCT image · Generated CT-like image · CT dataset · D → Real/Fake) · Input CBCT image ↔ Generated CT-like image.
-- 논문: Structure-preserving quality improvement of cone beam CT images using contrastive learning. Comput Biol Med. 158:106803.
+- 논문: Structure-preserving quality improvement of cone beam CT images using contrastive learning. Comput Biol Med. 20…(가려짐) May;158:106803.
 - {n:그 과정에서 해부학적 구조도 보존하는 장치가 되어 있음}.
 F: 22
 M: QCBCT-NET 필요성: CBCT = {r:lower contrast} than CT · HU by {r:non-uniformity and nonlinearity} → not accurate BMD
@@ -371,15 +382,17 @@ F: 27=Ground Truth 사람이 만든 정확도 판단 기준
   - ④ Apply {r:geometric and physical constraints} for collision-free, arch-consistent alignment.
   - ⑤ Generate a deterministic post-treatment dentition.
 - 그림: Local Teeth · Global Centers · Malocclusion Dental Model → Predicted Normal Occlusion Teeth / Generated Normal Occlusion Gingiva · Estimated Indicator Grid ↔ Ground Truth Indicator Grid.
+  - 그 밖의 라벨(작은 글씨 — 판독 불확실): Malocclusion Teeth · Malocclusion Gingiva · Voxelization · Normal Dental Model · Normal Occlusion Gingiva · MC.
+  - 범례(흐림 — 판독 불확실): Cross-attention Transformer · Self-attention Transformer · Matching Cost · Concatenate · Skip Connection.
 - 논문: OrthoMorphNet: Alignment-Guided Hierarchical Morphological Synthesis of Post-Orthodontic Dentition and Gingiva. MICCA…(오른쪽 가려짐).
 - {n:투명교정장치를 만들려면 단계마다 치아가 어떻게 이동할지 prediction을 해야 함}.
 F: 28
 # {u:OrthoMorphNet 결과 — Table 1 · Clinical Applications and Significance}
-- 그림 열: Malocclusion Teeth · TAlignNet · TANet · OrthoMorphNet(점선 상자) · Normal Occlusion Teeth(색 막대).
+- 그림 열: Malocclusion Teeth · TAligNet · TANet · OrthoMorphNet(점선 상자) · Normal Occlusion Teeth(색 막대).
 - Table 1. Quantitative comparison of tooth alignment performance:
-  - Our method achieves superior rotation accuracy (Δθavg) and competitive translation and ADD metrics compared to TAlignNet and TANet.
+  - Our method achieves superior rotation accuracy (Δθavg) and competitive translation and ADD metrics compared to TAligNet and TANet.
 | Method | ΔTavg (mm)↓ | Δθavg (°)↓ | ADD (mm)↓ |
-| TAlignNet | 1.178 ± 0.602 | 12.717 ± 4.535 | 1.264 ± 0.615 |
+| TAligNet | 1.178 ± 0.602 | 12.717 ± 4.535 | 1.264 ± 0.615 |
 | TANet | **{r:0.754 ± 0.174}** | 14.452 ± 2.737 | 0.664 ± 0.242 |
 | Ours(OrthoMorphNet) | 0.868 ± 0.380 | **{r:10.803 ± 3.591}** | **{r:0.628 ± 0.371}** |
 - ADD: {r:average distance of model points}.
@@ -635,13 +648,14 @@ M: 핵심: {n:LLM이 action하고 추론하는 과정을 반복 — planning →
 > {u:여러 전문 에이전트가 판독·진단·수술 계획·가이드·생체역학을 나눠 맡고 Orchestrator가 하나의 결과로 묶는다}
 = {u:DenAI Version 2.0 = {r:LLM-based dental multi-agents system}} / {u:{r:Orchestrator Agent} = selects agents · execution order · combines outputs}
 # {u:DenAI – PACS/EHR Compatible Report}
+- p.45-53 쪽 머리 작은 글 = HEALTHCARE.
 - Diagnostic Report(Generated by AI · Edit):
   - <reading> * {r:generalized alveolar bone loss} — stage one: #11,13,15,16,17,23,24,25,26,27,33,35,36,43,44,45,46 · stage two: #12,14,21,22,31,32,34,41,42,47 · * {r:caries}: #25,36 </reading>(작은 글씨 — 치아 번호 판독 불확실).
   - <conclusion> {r:r/o) periodontitis} · {r:r/o) dental caries} </conclusion>.
 - p.46 = p.45와 같은 화면(다시 찍은 사진).
 F: 45, 46
 # {u:DenAI Version 2.0 – LLM-based dental multi-agents system}
-- DENAI CLINICAL AGENT SYSTEM — "{r:One coordinated intelligence system} for modern dental care."
+- DENAI CLINICAL AGENT SYSTEM — "{r:One coordinated intelligence system} for modern dental care." · 오른쪽 위 단추 'Enter To DenAI(Ctrl + Click)'.
 - A layered clinical architecture:
   - keeps {r:patient context, reasoning, specialty expertise, digital engineering, and continuity of care} clearly separated while working as one system.
 - 층 5: ① Core Intelligence and Governance ② Clinical Reasoning ③ Specialty Clinical Agents ④ Digital Design and Engineering ⑤ Clinical Operations and Continuity.
@@ -658,6 +672,7 @@ F: 47
 | **Implant Surgical Planning & Guide Agent** | Transfers an approved implant position into a {r:safe, manufacturable surgical guide}. | Implant position transfer · Sleeve and guide geometry · Tooth-, mucosa-, or bone-supported guide design · Drill trajectory and access checks · Manufacturing validation |
 | **Biomechanical Simulation Agent** | Uses {r:PINN and FEM} methods internally to evaluate biomechanical behavior and clinical feasibility. | Stress and strain analysis · Bone and implant biomechanics · Orthodontic force simulation · Surgical stability analysis · Device and prosthesis evaluation |
 - 그림: Annotated panoramic sample(p.49) · Pre- and postoperative skeletal comparison(p.50 · p.51 = 같은 화면) · Implant surgical guide sample(p.52) · Biomechanical simulation sample(p.53).
+- 01.01~01.04 상자마다 오른쪽 위 작은 글 = BACKGROUND · p.48-53 오른쪽 위 쪽 번호 = 15.
 - {n:치과의사가 AI를 사용할 수 있는 다양한 틀을 소개해 주심}.
 F: 48, 49, 50, 51, 52, 53
 M: {u:DenAI Version 2.0: {r:LLM-based dental multi-agents system} — One coordinated intelligence system for modern dental care}
@@ -676,7 +691,7 @@ M: {u:DenAI 판독 보고서: reading = generalized alveolar bone loss(stage one
 | **A** | {r:Autonomous end-to-end digital workflow} | Coordinates specialized agents for data interpretation, diagnosis, segmentation, registration, treatment planning, device design, and monitoring |
 | **R** | {r:Reliable, evidence-based clinical decision support} | Uses knowledge graphs, retrieval, clinical guidelines, and safety rules to provide evidence-based and clinically consistent recommendations |
 | **T** | {r:Tailored treatment and transparent control} | Generates patient-specific treatment plans while preserving a transparent control of data sources, AI reasoning, clinical review, and treatment decisions |
-- 쪽 아래 작은 한글 한 줄: '대한…학회 창립 80주년 국제학술대회'(판독 불확실).
+- 쪽 아래 작은 한글 한 줄: '대한의학회 창립 80주년 국제학술대회'('대한…학회'로도 보임 · 판독 불확실).
 - {n:AI가 의료기록도 자동으로 해 줌 · multi-agent가 되면 협력하는 시스템이 된다는 것}.
 F: 54
 # {u:TAKE-HOME — Dental AI multi-agents are making dental care coordinated, evidence-grounded and patient-centered}
@@ -684,6 +699,7 @@ F: 54
 - 왼쪽 그림 속 작은 글(판독 불확실):
   - 위 = "Artificial intelligence will not replace dentists, but dentists who effectively use artificial intelligence will replace those who do not."
   - 아래 두 사람 = 인공지능을 활용하지 않는 치과의사(Dentist Without AI) ↔ 인공지능을 잘 활용하는 치과의사(Dentist Who Uses AI).
+  - 오른쪽 작은 상자 셋 = 정밀 진단(Precision Diagnosis) · 맞춤 치료계획(Personalized Treatment) · AI 아이콘 상자(글자 판독 안 됨) — 판독 불확실.
 | 번호 | 제목 | 슬라이드 글 |
 | 01 | {r:Seamless, automated workflow} | Agents integrate images, scans and EMR and automate diagnosis → planning → design → CAD/CAM; less workload and chair time |
 | 02 | {r:Multidisciplinary, personalized care} | Specialized agents cross-check findings; an orchestrator merges them into one coordinated, patient-specific plan |

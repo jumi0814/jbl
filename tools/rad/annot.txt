@@ -244,7 +244,7 @@ M: 변형 대비: 과두 위치 판독 순서(26 증례 3) = 파노라마(관절
 N: 연도 — 21년(2021 단답형 칸 20-2번 · 23판 2021 단답 22-2번) · 출제 교수 강주희 · JB 앞면 = 24판 2021 단답 20-2번(가장 최신 판 — 25판엔 2021 칸 없음) · JB 참고 = 221117 64-74p.
 @C07 | v=ok | lec=CTMR:3
 K: 정답: {r:MRI} — CT에서 경계 불명확한 방사선불투과 병소 = 악성종양 · 골수염 → Gadolinium MR(T1WI · T2WI)로 staging(25 강주희 p.41 도표 · JB 해설).
-K: 이해: 26 증례에서도 악성은 CT 다음 MRI — 증례 1 {u:2025.04.08 Panorama, CT · 2025.05.08 MRI, PET-CT}(p.3) · 증례 3 {u:조영증강 CT · 조영증강 MR}(p.27) · 증례 4 {u:FS T2 · T1 · CE T1}(p.36) · 증례 5 {n:Enhanced CT} → MRI(p.42-43).
+K: 이해: 26 증례에서도 악성은 CT 다음 MRI — 증례 1 {u:2025.04.08 Panorama, CT · 2025.05.08 MRI, PET-CT}(p.3) · 증례 3 {u:조영증강 CT · 조영증강 MR}(p.27) · 증례 4 {u:FS T2 · T1 · CE T1}(p.36) · 증례 5 {n:Enhanced CT → MRI}(p.42-43).
 A: 일치 — 25 강주희 p.41 도표 "Radiopaque lesion → Conventional tomography, high resolution CT → {r:Ill-defined} → {r:Malignant tumor osteomyelitis} → {r:Gadolinium MR} T1WI and T2WI for staging of lesion" / 25 필기 "radiopaque한게 만들어지면서 경계가 불분명한것은 거의 악성종양이거나 심한 osteomyelitis임. 그러면 CT에 추가로 MR을 찍는 걸로 권고됨" — JB 해설과 같은 뜻(JB 참고 221117 29p). [[CTMR5:41]]
 A: 보강 — 26 p.3 증례 1 "2025.04.08 Panorama, CT / 2025.05.08 {r:MRI}, PET-CT" → p.14 볼·폐 "Adenocarcinoma, NOS, either metastatic or primary" — 파노라마 → CT → MRI 순서 그대로. [[CTMR:3]]
 A: 보강 — 26 p.7 필기 "T1 Enhance: 조영제 넣었을 때 → 물혹인지 종양인지 판단할 수 있게 해줌". [[CTMR:7]]
@@ -263,7 +263,7 @@ A: 보강 — JB 참고 쪽(25 덱 p.29 'U-Net for semantic image segmentation, 
 M: 슬라이드 34: U-Net (2015) "{r:Pixel-level context information} · Highly detailed segmentation · Skip connections: alleviate the vanishing gradient problem in deep networks" · Encoder · Decoder · "Skip connections (Crop and Copy)". [[DL:34]]
 M: 슬라이드 33(26 새 쪽): "{u:Skip connections enable {r:feature reusability} and {r:stabilize training and convergence}}" — (a) without skip connections ↔ (b) with skip connections. [[DL:33]]
 M: 26 필기(p.31): "Crop and copy: 특징맵 크기를 맞춰 자른 뒤 복사하여 decoder의 특징맵과 결합 … Crop 자체가 기울기 소실을 해결하는 것은 아니며, 핵심은 층을 건너뛰는 연결". [[DL:31]]
-M: 변형 대비: 같은 긴 지문 꼴로 바꿔 낼 칸 — vanishing gradient 정의(loss of feature identities · diminishing gradients) · Encoder ↔ Decoder · max pool 2x2 ↔ up-conv 2x2 · Pixel-level context information · skip connection 효과(feature reusability · stabilize training and convergence). [[DL:31]]
+M: 변형 대비: 같은 긴 지문 꼴로 바꿔 낼 칸 — vanishing gradient 정의(loss of feature identities · diminishing gradients) · Encoder ↔ Decoder · max pool 2x2 ↔ up-conv 2x2 · Pixel-level context information · skip connection 효과({u:feature reusability · stabilize training and convergence}). [[DL:31]]
 N: 연도 — 24년(2024년 칸 27번 · JB 괄호 없음 · JB 표기 (탈)) · 출제 교수 이원진 · JB 앞면 = 25판 2024 칸 27번(이 문항이 실린 판은 25판뿐) · JB 참고 = 251023 Deep Learning 29p(25 덱).
 @I01 | v=part | lec=IMP:13
 K: 정답: {r:T} — 상악 전치부엔 {r:nasopalatine canal}이 있어 협설측으로 쓸 수 있는 뼈가 줄어듦(24년 문장의 'duct cyst'·'골이 얇다'는 슬라이드 낱말이 아님).
@@ -287,7 +287,7 @@ M: 변형 대비: '같은 연령'을 '정상치'로 바꾸면 슬라이드 그�
 N: 연도 — 24년(2024년 칸 2번 · JB 괄호 없음 · JB 표기 (탈)) · JB 앞면 = 25판 2024 칸 2번(이 문항이 실린 판은 25판뿐) · JB 참고 = 250918_이삼선_임플란트방사선학 35p(26 같은 쪽).
 @I03 | v=ok | lec=IMP:59
 K: 정답: {r:F} — 식립 후 추적검사는 {r:파노라마방사선검사} + {r:구내방사선검사}(권고 1) · CBCT는 임플란트·보철물 {r:빔 산란} 때문에 사용이 제한되고 일상적인 프로토콜로 쓸 수 없음.
-K: 이해: 26 필기 'CBCT는 osteointegration을 볼 수 없음 — fixture에 의해서 artifact' · 수업에서 'osteointegration은 파노/PA, 감각이상은 CT'를 다섯 번쯤 반복(p.1).
+K: 이해: {n:26 필기 'CBCT는 osteointegration을 볼 수 없음 — fixture에 의해서 artifact'} · {e:{n:수업에서 'osteointegration은 파노/PA, 감각이상은 CT'를 다섯 번쯤 반복(p.1)}}.
 A: 일치 — F: p.5·59 권고 1 "식립한 임플란트의 배치와 골유합, 그리고 임플란트 주변의 뼈 수준을 평가하고 추적검사 하기 위하여 {r:파노라마방사선검사}와 {r:구내방사선검사}를 권고한다." [[IMP:59]]
 A: 일치 — F: p.5·59 Remark 2 "임플란트와 보철물로 인한 {r:빔 산란}으로 인해 임플란트 식립 후 추적검사의 평가를 위한 CBCT 이미징의 사용이 심각하게 제한되므로 추적검사를 위하여 {r:CBCT의 사용은 제한}되고 일상적인 프로토콜로 사용될 수 없다." [[IMP:5]]
 A: 일치 — 26 필기(p.5) "추적검사를 위하여 CBCT는 제한됨: CBCT는 osteointegration을 볼 수 없음 · ?왜냐? fixture에 의해서 artifact가 생기기 때문에" / 26 필기(p.1) "4. osteointegration은 파노/PA, 감각이상은 CT · 4번은 한 5번 정도 반복하셨습니다". [[IMP:5]] [[IMP:1]]
@@ -378,7 +378,7 @@ M: 변형 대비: 같은 서술 꼴 — 감각이상 때 찍을 사진과 이유
 N: 연도 — 20·18·14년(2020 서술형 칸 32번 · JB 괄호 (14,18,20)) · JB 앞면 = 23판 2020 서술형 32번(이 문항이 실린 판은 23판뿐) · JB 참고 = 교과서 652p.
 @I14 | v=ok | lec=IMP:60
 K: 정답: {r:단면 영상 (CBCT)} — 이유: 감각이상 환자에게 임플란트와 주변 구조물의 {r:위치}를 확인하고 임플란트 {r:제거 여부}를 결정하기 위해(KQ 2 권고 1).
-K: 이해: 26 필기 '감각이상이 있다면 CBCT, 임플란트 성공은 PA와 pano'(p.60) · 수업에서 다섯 번쯤 반복한 요약 4번.
+K: 이해: {n:26 필기 '감각이상이 있다면 CBCT, 임플란트 성공은 PA와 pano'(p.60)} · {e:{n:수업에서 다섯 번쯤 반복한 요약 4번(p.1)}}.
 A: 일치 — p.6·60 KQ 2 권고 1 "임플란트를 심은 후 {r:감각이상}이 있는 환자에게 임플란트 위치를 확인하고 환자의 임플란트 {r:제거 여부}를 결정하기 위하여 {r:CBCT}를 권고한다. (권고등급A, 근거수준 II)" [[IMP:60]]
 A: 보강 — p.84 시술 후 CT로 확인이 필요한 경우 "신경성 이상 증상을 보일 경우: 신경조직의 {r:직접적인손상}과 간접적인 손상을 감별하고자 할 경우". [[IMP:84]]
 M: 26 필기(p.6): "그러나 osteointegration이 아니라 식립 후 부었거나 증상이 있으면, 임플란트의 성공실패를 평가하기 위한 것이 아니기 때문에 CBCT 찍어도 됨 · 임플란트와 다른 구조물의 위치를 평가하기 위해 찍는 것". [[IMP:6]]
@@ -578,7 +578,7 @@ M: 변형 대비: 같은 묶음 다른 행 — Papillon-Lefevre(5세·20세 탈�
 N: 연도 — 24년(2024년 칸 11번 · JB 괄호 없음 · JB 표기 (짤) — 같은 문제 카드 없음) · JB 앞면 = 25판 2024 칸 11번 · JB 참고 = 250904 73p(26 같은 쪽).
 @P06 | v=ok | lec=PER:67
 K: 정답: 3) {r:저인산효소증} — 전신질환과 치주질환 b(백악질저형성증 · 치조골 파괴와 유치 조기 탈락 · 유치만 이환).
-K: ⚠ 함정: 4) 부갑상선기능'저하증' — 슬라이드는 부갑상선기능'항진증'(치조백선 소실) · 상악동염·석회화·섬유이형성증은 목록에 없음.
+K: ⚠ 함정: 4) 부갑상선기능'저하증' — 슬라이드는 부갑상선기능'항진증'(치조백선 소실) · 상악동염·석화화·섬유이형성증은 목록에 없음.
 A: 일치 — 3) ○: p.67 "b. 저인산효소증 / {r:백악질저형성증} / 치조골의 파괴와 유치의 조기 탈락 / {r:유치만 이환}". [[PER:67]]
 A: 일치 — 4) ×: p.71 "d. 부갑상선기능{r:항진증} / 치조백선의 소실 / 악골의 골소주가 희미해지고 흑화도 증가" — 보기의 '저하증'이 틀림. [[PER:71]]
 A: 일치 — 1)·2)·5) ×: p.65·67·69·71·73 전신질환 목록 = Papillon-Lefevre증후군 · 저인산효소증 · 진행성전신경화증 · 부갑상선기능항진증 · 당뇨병 — 상악동염·석화화·섬유이형성증 없음. [[PER:65]]
@@ -695,7 +695,7 @@ N: 연도 — 20·14·13·12년(2020 객관식 칸 17번 · JB 괄호 (12,13,14,
 K: 정답: 치주낭 깊이 빼고 나머지 — 구내방사선으로 못 보는 것 = {r:연조직}(치주낭 깊이).
 A: 일치 — 알 수 있는 것: p.22 관찰목록 "1. 잔존 치조골의 양 2. 치조정의 상태 3. 이개부의 골결손 4. 치주인대강/치조백선 상태 5. 국소적 원인 요소 6. 치석 7. 불량 수복물 8. 치근의 길이, 형태, crown/root ratio … 15.치근 흡수". [[PER:22]]
 A: 일치 — 치주낭 깊이 ×: p.23 한계 ③ "{u:치은과 치주낭 등 연조직의 상태를 직접 평가하기 어렵다}" / JB 해설 "연조직인 치주낭의 깊이를 직접적으로 보여주지 못한다". [[PER:23]]
-M: 슬라이드 23: 한계 "② 실제보다 적은 골 파괴상을 보여준다" · ① 협설측 골이 겹쳐 골 결손 관찰 어려움. [[PER:23]]
+M: 슬라이드 23: 한계 "② 실제보다 적은 골 파괴상을 보여준다" · ① {u:협설측 골이 겹쳐 골 결손 관찰 어려움}. [[PER:23]]
 M: 변형 대비: 관찰목록 15에서 '아닌 것' 고르기 · 한계 3을 쓰라는 꼴. [[PER:22]]
 N: 연도 — 20·12년(2020 객관식 칸 18번 · JB 괄호 (12,20) · 보기 미복원 · 2020 출제 교수 근거 없음) · JB 참고 = 220901 18-19p · 교과서 339-340p.
 @P22 | v=part | lec=PER:23
@@ -742,7 +742,7 @@ M: 변형 대비: 같은 caries 축 = 20년 땡시 '#37 distal caries'(판독문
 N: 연도 — 23년(2023년 칸 7번 · JB 괄호 없음) · 출제 교수 김조은 · JB 앞면 = 25판 2023 칸 7번(가장 최신 판) · 24판 2023 칸 7번 같은 답(해설만 다름 — 답 아래 📜 이전 답).
 @K02 | v=ok | lec=PTL:28
 K: 정답: #28 치관 주위로 생긴 {r:dentigerous cyst} — 치관 주위 치성 낭.
-K: 외울 것: 치관 주위 Pathology = ① Inflammation – pericoronitis ② Odontogenic cysts and tumors – {r:Dentigerous cyst} · Odontogenic keratocyst · Ameloblastoma · Ameloblastic fibroma ③ malignancy.
+K: 외울 것: 치관 주위 Pathology(파란 상자) = ① Inflammation – pericoronitis ② Odontogenic cysts and tumors – {r:Dentigerous cyst} · Odontogenic keratocyst · Ameloblastoma · Ameloblastic fibroma · etc. – malignancy.
 A: 일치 — p.28 파노라마 26 필기 "dentigerous cyst" — 필기 상자 자리 = 좌측 상악 제3대구치(#28) 쪽(쪽 이미지). [[PTL:28]]
 A: 일치 — p.2 Pathology 치관 주위(파란 상자) "Odontogenic cysts and tumors - {r:Dentigerous cyst}, Odontogenic keratocyst, Ameloblastoma, Ameloblastic fibroma, etc.," [[PTL:2]]
 M: 변형 대비: 같은 치관 주위 투과상 = pericoronitis(p.26 오른쪽 구내 · p.27 파노라마) · 치관 주위 낭·종양 목록의 다른 이름(Odontogenic keratocyst · Ameloblastoma). [[PTL:26]] [[PTL:27]]
@@ -869,7 +869,7 @@ K: 짝: 같은 상악동 사진 축(21 땡시 'POMC') = 우측 retention pseudoc
 A: 부분 일치 — 25 자료 p.15 필기 "Tip: 상악동저를 어떻게 변화시키는지 관찰! #16 apex 주변에 rarefaction이 있고 상악동저를 들어올리고 있으며 mucosal thickening도 관찰" — 26 자료에 없어 25 근거. [[PTO5:15]]
 A: 보강 — 같은 상악동 사진 축의 다른 병소: p.2 목록 "{r:retention pseudocyst}" / 26 필기(p.47) "상악동에서 점액이 차오르면 antral pseudocyst · 정상이고 문제없고 괜찮음". [[PTO:2]] [[PTO:47]]
 M: 슬라이드 48: 양쪽 상악동에 빨간 동그라미를 친 파노라마(필기 없음 — 진단명 근거 없음). [[PTO:48]]
-M: 변형 대비: 상악동 사진 = 우측 retention pseudocyst(정상 · 처치 없음) ↔ 좌측 periapical cyst(치근단 병소가 상악동저를 들어올림) / 상악동저의 다른 불투과상 = sinus floor exostoses(p.45-46). [[PTO:45]]
+M: 변형 대비: 상악동 사진 = 우측 retention pseudocyst(정상 · 처치 없음) ↔ 좌측 periapical cyst(치근단 병소가 상악동저를 들어올림) / 상악동저의 다른 불투과상 = sinus floor exostoses(p.45-46) / 좌측 periapical cyst 판단 = 투과성 병소 강의 26 필기 "pdl과 연결되어있고 치근단의 pdl이 없음"(↔ NPC). [[PTO:45]] [[PTL:7]]
 N: 연도 — 22년(2022 땡시 칸 13번 · JB 괄호 없음 · 문제 앞 '김조은교수님)') · 출제 교수 김조은 · JB 앞면 = 24판 2022 땡시 13번(가장 최신 판 · 해설 "우측은 retention pseudocyst, 좌측은 periapical cyst" · 참고 241121 46p) · 23판 2022 땡시 17번 = 같은 답(참고 231019 72p) — 답 아래 📜 이전 답 · 같은 사진 축 2021 땡시 14번(POMC).
 @K13 | v=part | lec=PTO:47
 K: 정답: 우측 상악동 : {r:retention pseudocyst} / 좌측 상악동 : {r:periapical cyst} — 문제 글은 'POMC'뿐(복원 부실) · JB 해설 "수업 시간에 매년 땡시에 출제하는 사진".
@@ -877,14 +877,14 @@ K: 구별: 우측 = {n:상악동에서 점액이 차오르면 antral pseudocyst 
 A: 부분 일치 — 우측: p.2 목록 "{r:retention pseudocyst}"(unrelated to tooth ⑦) / 26 필기(p.47) "상악동에서 점액이 차오르면 antral pseudocyst · 정상이고 문제없고 괜찮음" — 필기 이름은 antral pseudocyst(목록 차례상 같은 자리). [[PTO:2]] [[PTO:47]]
 A: 부분 일치 — 좌측: 26 자료에 periapical cyst 없음 — 25 자료 p.15 필기 "#16 apex 주변에 rarefaction이 있고 상악동저를 들어올리고 있으며 mucosal thickening도 관찰". [[PTO5:15]]
 M: 슬라이드 48: 양쪽 상악동에 빨간 동그라미를 친 파노라마(필기 없음 — 진단명 근거 없음). [[PTO:48]]
-M: 변형 대비: 2022 땡시 13번 '좌측 상악동저 밀고있는 낭성 병소 → periapical cyst'(같은 사진 축) · 상악동저 exostoses(p.45-46). [[PTO:45]]
+M: 변형 대비: 2022 땡시 13번 '좌측 상악동저 밀고있는 낭성 병소 → periapical cyst'(같은 사진 축) · 상악동저 exostoses(p.45-46) / 좌측 periapical cyst 판단 = 투과성 병소 강의 26 필기 "pdl과 연결되어있고 치근단의 pdl이 없음"(↔ NPC). [[PTO:45]] [[PTL:7]]
 N: 연도 — 21년(2021 땡시 칸 14번 · JB 괄호 없음 · 해설 "POMC라고만 복원이 되어 있는데 순서상 김조은 교수님으로 추측") · 출제 교수 김조은 · JB 앞면 = 24판 2021 땡시 14번(가장 최신 판) · 23판 2021 땡시 14번 같은 답 · JB 참고 = 221013 46p(이 강의 옛 판) · JB 답 글 '좌측 상 악동'의 띄어쓰기는 PDF 줄바꿈.
 @K14 | v=part | lec=PTO:17
 K: 정답: POD or {r:Osteosclerosis} — 시간이 지나도 없어지지 않는 radiopaque homogenous 병소.
-K: 이해: 26 이름 = {r:osteosclerosis}(p.2 unrelated to tooth ④) · 치근단 이형성은 {r:mature periapical cemento-osseous dysplasia}(p.2 true ⑤) · {n:COD}(p.21-23) — JB 답의 'POD' 약어는 26 자료에 없음.
+K: 이해: 26 이름 = {r:osteosclerosis}(p.2 unrelated to tooth ④) · 치근단 이형성은 {r:mature periapical cemento-osseous dysplasia}(p.2 true ⑤) · {n:COD}(p.21-23) — JB 답의 'POD' 약어는 26 자료에 없음(25 필기 풀이름 = {n:periapical osseous dysplasia}).
 K: 구별: osteosclerosis {n:CT 팽창 없음 · PDL·lamina dura 남음} ↔ COD {n:불투과상 투과상 혼재 · vitality 무관}.
-A: 부분 일치 — Osteosclerosis: p.2 목록 "{r:osteosclerosis}" / 26 필기(p.17) "같은 환자임, 44번 보면 · 왼쪽: 불투과상을 보일 때 (사랑니 뽑은 후) · 오른쪽: 투과상을 보일 때 (사랑니 뽑기 전) · 둘다 osteosclerosis 임". [[PTO:2]] [[PTO:17]]
-A: 부분 일치 — POD: 26 슬라이드 이름은 "mature periapical {r:cemento-osseous dysplasia}"(p.2) / 26 필기 "COD (cemento-osseous dysplasia)"(p.21) — 'POD' 글자는 없음. [[PTO:2]] [[PTO:21]]
+A: 부분 일치 — Osteosclerosis: p.2 목록 "{r:osteosclerosis}" / 26 필기(p.17) "같은 환자임, 44번 보면 · 왼쪽: 불투과상을 보일 때 (사랑니 뽑은 후) · 오른쪽: 투과상을 보일 때 (사랑니 뽑기 전) · 둘다 osteosclerosis 임" / 25 필기(p.39 — 26 p.17과 같은 사진) "#44 치근단에 있지만 치아와 상관없이 경계 명확한 homogeneous radiopacity = osteosclerosis" · "fibrous한 portion 내부에 osseous dysplasia와 헷갈림" — 문제의 'homogenous'를 가르는 말은 26 자료에 없어 25 근거. [[PTO:2]] [[PTO:17]] [[PTO5:39]]
+A: 부분 일치 — POD: 26 슬라이드 이름은 "mature periapical {r:cemento-osseous dysplasia}"(p.2) / 26 필기 "COD (cemento-osseous dysplasia)"(p.21) — 'POD' 글자는 없음 / 25 필기(p.42 — 26 p.21과 같은 사진) 오른쪽 "periapical osseous dysplasia 소견" · 왼쪽 "얘는 osteosclerosis WHY? - radiolucent rim이 없는 homogeneous 한 방사선불투과상" — 'POD'의 풀이름. [[PTO:2]] [[PTO:21]] [[PTO5:42]]
 M: 26 필기(p.4·19): "osteosclerosis → CT에서는 전혀 팽창 없음" · "CT를 찍어보면 팽창성이 없는 Osteosclerosis임". [[PTO:4]] [[PTO:19]]
 M: 26 필기(p.23): "37,47번: COD (치아의 vitality와 아무 관계없고 아무 처치 필요없음. 양측에 생기는 것으로 보니 endo를 안해도 될 가능성이 높음)". [[PTO:23]]
 M: 슬라이드 27: 모식도 라벨 "{u:Idiopathic Osteosclerosis}" · "{u:Cemento-osseous Dysplasia}". [[PTO:27]]
@@ -900,7 +900,7 @@ M: 변형 대비: 같은 묶음 넷 = AOT(p.32) · AFO(p.35) · CEOT · COC(풀�
 N: 연도 — 21년(2021 땡시 칸 16번 · 문제 글 '답만 복원') · 출제 교수 김조은 · JB 앞면 = 24판 2021 땡시 16번(가장 최신 판) · 23판 2021 땡시 16번 같은 답 · JB 참고 = 221013 72,73p(이 강의 옛 판).
 @K19 | v=ok | lec=PTO:41
 K: 정답: {r:torus mandibularis}? — 전치부 아래 커다란 방사선불투과상(화살표) · JB 답의 '?'는 복원 불확실 표시.
-K: 이해: 26 p.41 하악 전치·소구치부 구내 두 장의 빨간 타원 = {n:하악 torus} · p.2 '{r:mandibular torus and exostoses}'.
+K: 이해: 26 p.41 하악 구내 두 장 중 왼쪽(전치부) 사진의 빨간 타원 = {n:하악 torus} · p.2 '{r:mandibular torus and exostoses}'.
 A: 일치 — p.2 목록 "{r:mandibular torus} and exostoses"(unrelated to tooth ⑤) / 26 필기(p.41) "하악 torus". [[PTO:2]] [[PTO:41]]
 M: 26 필기(p.42): "상악 torus (소구치 주위로 많이 생기기도 하고, palatal에 많이 생기기도 함)". [[PTO:42]]
 M: 26 필기(p.44·45): "16,17번 상방에 bone 자체가 큰, exostoses" · "이것도 sinus floor에 exostoses". [[PTO:44]] [[PTO:45]]

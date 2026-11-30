@@ -131,7 +131,7 @@ R: **1 · 82/F** | {u:2주 넘게 오른쪽 볼이 부어있다 · 이비인후�
 R: **2 · 58/M** | {u:지난주 금요일부터 아래 턱이 붓기 시작 · #47, 46 부위 저작 시 통증 & {r:pus discharge}} | 파노라마 → {u:조영증강 전 · 후 (1분) · 후 (3분)} → coronal | 화살표 부분이 다 pus · 하악 밑에 pus · 원인은 아마 #6의 periodontitis | {u:{r:Abscess} (origin – r/o #46 periodontal abscess) → {r:Extra oral I&D}} | —
 R: **3 · 83/M** | {u:오른쪽 턱이 아프다 · 입이 안 벌어진다 · 치아끼리 잘 안 맞물린다 · 한의원 침술 치료 이후 통증 완화} | 파노라마 · ceph → TMJ 파노라마 → CBCT → 조영증강 CT · MR → PET-CT → 초음파 | 과두가 와 앞으로 빠져있음 · 우측은 닫았을 때 안 들어감 · 하악과두 뒤 공간이 넓음 · 별표 = mass | {u:Core needle bx. {r:Positive for malignancy}, {r:metastatic squamous cell carcinoma} → Pre-CCRTx · Post-CCRTx} | {jb:C05} {jb:C06} {jb:C01}
 R: **4** | {u:왼쪽 턱관절 통증(3주) · 숨쉬기가 힘듦 · 왼쪽 귀안쪽이 터질 것 같음 · 혀끝과 왼쪽 얼굴 마비감 · NRS 9 -> 8 · Trauma hx (-)} | 파노라마 → {u:CBCT · CT (bone) · CT (soft tissue)} → {u:FS T2 · T1 · CE T1} | 파노라마에서 이상 없음 · CT에서 좌측 Mass · 기도가 한쪽으로 밀림 · Medial pterygoid m.의 기원 | {u:Retromolar trigone, left, core needle biopsy ; {r:Rhabdomyosarcoma}, embryonal type.} | {jb:C04} {jb:C01} {jb:C03}
-R: **5** | {u:턱관절 관련(작년 5월부터 개구 제한 · 소리 — 미국 치과 · 연세대학교 치과병원 구강내과) · 우측 안면통증 관련(올해 5월부터 — 관자놀이 · 귀 속 · 눈 꼬리 · 머리 뒤쪽)} | 파노라마 · TMJ 파노라마 → CT → PET-CT → Enhanced CT → MRI | 우측 상악동 후벽 아래 · pterygoid process 깨지고 녹음 · 연구개부터 cranial base까지 · 구강점막은 완전 괜찮음 | {u:Palate, right, posterior, incisional biopsy : {r:Squamous cell carcinoma} · 강한 {r:p16} 양성 → {r:HPV-associated} 가능성} | 변형 대비 {jb:C07}
+R: **5** | {u:턱관절 관련(작년 5월부터 개구 제한 · 소리 — 미국 치과 · 연세대학교 치과병원 구강내과) · 우측 안면통증 관련(올해 5월부터 — 관자놀이 · 귀 속 · 눈 꼬리 · 머리 뒤쪽)} | 파노라마 · TMJ 파노라마 → CT → PET-CT → {n:Enhanced CT → MRI} | 우측 상악동 후벽 아래 · pterygoid process 깨지고 녹음 · 연구개부터 cranial base까지 · 구강점막은 완전 괜찮음 | {u:Palate, right, posterior, incisional biopsy : {r:Squamous cell carcinoma} · 강한 {r:p16} 양성 → {r:HPV-associated} 가능성} | 변형 대비 {jb:C07}
 N: 공통 흐름: 파노라마(로컬 영상)에서 단서 → CT · MRI · PET-CT(의뢰) — 26 필기 p.44 "파노라마랑 CBCT로 알아보는 방법 그리고 의뢰하는 그런 치과의사가 되세요". [[CTMR:44]]
 N: 변형 대비: '파노라마에서 무엇이 이상한가'(증례 1 우측 coronoid process · 증례 3 과두와 관절와 · 증례 5 우측 상악동 후벽 아래 · 증례 4 이상 없음) · 증례 5의 HPV 연관 = 강한 p16 양성(슬라이드 NOTE). [[CTMR:2]] [[CTMR:38]]
 
@@ -184,7 +184,7 @@ N: 변형 대비: 해 ↔ 사람 ↔ 이름을 어느 칸으로 물어도 — �
 #TBL CNN 구성 요소 — convolution · stride · pooling · activation · dropout | k=DL | src=[[DL:15]] [[DL:20]] [[DL:21]] [[DL:22]] [[DL:23]]
 H: 구성 | 슬라이드 정의 | 식 · 예 | 하는 일 | 기출
 R: **Convolution (Filtering)** | Convolution (Filtering) · 경계 필터 2(얼굴 사진) / {n:여러 필터로 방향별 경계와 영상의 특징을 추출} | f(x) * g(x) = ∫ f(a)g(x−a)da · {u:s(t) = Σa I(a)·K(t−a)} | {u:{r:Element-wise product} → {r:Sum up} → Feature map}(5×5 input · 3×3 kernel → 3×3) | —
-R: {u:**Stride**} | {u:{r:distance between two successive kernel positions}} | {u:그림 stride 1} | {n:convolution 뒤 크기 감소 여부 = kernel·stride·padding에 따라} | —
+R: {u:**Stride**} | {u:{r:distance between two successive kernel positions}} | {u:5×5 input tensor · 3×3 kernel → 3×3 feature map} / {n:그림 = stride 1} | {n:convolution 뒤 크기 감소 여부 = kernel·stride·padding에 따라} | —
 R: **Pooling** | {r:Reduces the resolution of the features} · reduce connections of neurons | 4×4(21 8 8 12; 12 19 9 7; 8 10 4 3; 18 12 9 10) → Max {r:21 12; 18 10} · Average 15 9; 12 7 | Neurons sparse connections; features robust against noise and distortion | {jb:L01}
 R: **Activation** | Sigmoid σ(x) = 1/(1+e^−x) · tanh · {r:ReLU} = Rectified linear unit | ReLU y = max(x,0) | AlexNet: ReLU better regularization | —
 R: **Dropout neurons** | {r:Better regularization} · Neurons drop out in random: {r:independence of neuron} | y = a((R * Wx)) · Accumulation (average) of trained weights | {r:Ensembling of networks}: training multiple possible configurations | —
@@ -217,7 +217,7 @@ R: **IoU (Jaccard Index)** | area of overlap … divided by {r:area of union} | 
 R: **DSC (Dice · F1 Score)** | area of overlap divided by the {r:total number of pixels in both images} | {r:2TP/(2TP + FP + FN)} = F1 | 빠짐 | segmentation(DSC 47.5%)
 R: **Precision · Recall · F1** | Precision = TP/# predictions · Recall = TP/# ground truths | TP/(TP+FP) · TP/(TP+FN) · 2 × precision × recall/(precision + recall) | — | detection · segmentation 표
 R: **Detection 판정** | Prediction TP, if IoU > threshold · FP, if IoU < threshold · FN, if IoU = 0 | Example Threshold 0.5(TP IoU 0.8 · FP IoU 0.1) | {r:TN, not defined} | detection → AP · {r:mAP}(Precision-Recall curve)
-R: **Confusion matrix · ROC · AUC** | Sensitivity, Specificity · ROC curve by varying confidence as threshold | TPR × FPR · 곡선 아래 면적 = AUC | 들어감 | classification(다중 class AB · DC · OKC · PC · Normal)
+R: **Confusion matrix · ROC · AUC** | Sensitivity, Specificity · ROC curve by varying confidence as threshold | TPR × FPR · 곡선 아래 면적 = AUC / 다중 class(AB 기준 점선) TP = AB 행·AB 열 / FN = AB 행 나머지 / FP = AB 열 나머지 / TN = 그 밖 | 들어감 | classification(다중 class AB · DC · OKC · PC · Normal)
 N: 변형 대비: 배 예 — Segmentation accuracy 95% by class imbalance · Mean IoU = (Ships + Background)/2 = (0% + 95%)/2 = 47.5% · DSC 같은 47.5%. [[DL:39]]
 N: {n:탐지되지 않은 실제 객체는 FN → 단순히 IoU = 0일 때만을 뜻하지 않음}(26 필기 p.40).
 
@@ -237,7 +237,7 @@ H: 네트워크(해) | 영상 | 과제 | 핵심 부품 | 결과
 R: Canal-Net (2022) | CBCT | 하악관 3D segmentation | {r:convLSTM} · {r:Multi-planar projection losses (MPL)} | 하악관 전반 높은 DSC
 R: YOLOv3 modified (2020) | 파노라마 | 낭·종양 detection + classification(DC · PC · OKC · AB) | Skip connection · Multi-scale prediction | Mean AP 0.79 → 0.88 · AUC 0.94
 R: MAFNet (2024) | CT(metal artifacts) | 악골·osteotomy line segmentation → Le Fort I | skip-connection · {r:ASPP} · deep supervision · 2D attention | 표 MANet Maxilla JI 0.767 · F1 0.836 / Mandible JI 0.913 · F1 0.951(Maxilla RC만 DANet 0.866이 더 높음)
-R: 후상치조동맥 | CBCT | 혈관 3D detection | 3D U-Net MSDS | MAE 0.696 · MRE 1.101(가장 작음)
+R: 후상치조동맥 | CBCT | 혈관 3D detection | 3D U-Net MSDS | MAE(Mean absolute error) 0.696 · MRE(mean radial error) 1.101(가장 작음)
 R: CACSNet (2024) | 파노라마 | 경동맥 석회화 classification → segmentation | {r:Cascaded} · GAP | AUC {r:0.996} · Accuracy 0.985 · Dice 0.722
 R: 상악동·병소 (2023) | CBCT | MS · MSL segmentation | 2D · 2.5D · 3D(같은 메모리) · MSL = MS − MSA | {r:2.5D majority ensemble} DSC 0.973 · 0.875
 R: 하악관 (2025) | CBCT | MC segmentation | 2D · 2.5D · 3D · cropping · multi-planar Dice loss | {r:3D-UNet} best
@@ -351,10 +351,10 @@ N: 변형 대비: LLM 한계 4 ↔ RAG 장점 4 짝(Static knowledge ↔ up-to-d
 
 #TBL 전체정리표 임플란트를 위한 영상진단 ① 식립 전 — 권고·확인 목록·골 형태·인접 구조물 | k=IMP | sum=1 | src=[[IMP:1]] [[IMP:2]] [[IMP:3]] [[IMP:4]] [[IMP:9]] [[IMP:10]] [[IMP:12]] [[IMP:13]] [[IMP:15]] [[IMP:19]] [[IMP:20]] [[IMP:22]] [[IMP:24]] [[IMP:25]] [[IMP:26]] [[IMP:27]] [[IMP:30]] [[IMP:32]]
 H: 항목 | 핵심(슬라이드) | 외울 목록·수치 | 함정·구별 | ★ 시험
-R: **학습목표·수업 요약** | ① 방사선사진에서 확인하여야 할 목록들 ② 골밀도 방사선검사 ③ 병적상황 MRONJ 확인 ④ 임플란트시술 후의 방사선검사 | {n:심기 전 pano·PA 필수 · CT 선택 / bone 모양 · 상악동·하악관·신경/혈관·병소·MRONJ 조심 / osteointegration 파노/PA · 감각이상 CT} | {e:{n:4번(osteointegration은 파노/PA, 감각이상은 CT)은 한 5번 정도 반복}} | —
+R: **학습목표·수업 요약** | ① 방사선사진에서 확인하여야 할 목록들 ② 골밀도 방사선검사 ③ 병적상황 MRONJ 확인 ④ 임플란트시술 후의 방사선검사 | {n:심기 전 pano·PA 필수 · CT 선택} / {n:bone 모양 · 상악동·하악관·신경/혈관·병소·MRONJ 조심} / {n:osteointegration 파노/PA · 감각이상 CT} | {e:{n:4번(osteointegration은 파노/PA, 감각이상은 CT)은 한 5번 정도 반복}} | —
 R: **식립 전 권고(KQ)** | 2-1 구강 내 이상 없으면 {r:파노라마방사선검사} + 식립할 치조골부위 {r:치근단방사선검사} / 2-2 판독 후 단면영상이 필요한 개별환자에게 {r:이차적}으로 CBCT / 2-3 악골·상악동 {r:병적 이상} 의심 → CBCT {r:일차검사} | 권고등급 2-1 {r:A} · 2-2 {r:B} · 2-3 B / 근거수준 모두 II | {n:A = 해라 · B = 해도 되고 안해도 된다} · 근거요약 = 양·질·형태 · 해부학적 구조와의 관계 · 병변의 유무 | —
 R: **확인 목록 5** | ① 골의 양(높이와 폭) ② 인접 해부학적 구조물 ③ 골의 형태 ④ 골밀도 ⑤ 병적소견의 유무 · cf: correct sagital plane | 하악 4 = mandibular canal · mental foramen · incisive canal · lingual vascular canal / 상악 3 = nasopalatine canal · posterior superior alveolar canal · maxillary sinus / 형태 = axis of alveolar bone · lingual depression / 밀도 = sclerotic area · {r:osteopenic bone pattern} | 병적소견 = 여러병적상황 · MRONJ | {jb:I08}(골밀도 행 — 근거 일부)
-R: **Correct sagittal plane** | 파노라마 측정 + CT 단면(9.54 mm) — 정확한 단면에서 뼈 두께 | {n:촉진으로 못 보는 것 = 상악동·하악관 위치 / 단면을 찍는 이유 = 상악동 위치 불명확 · 골밀도가 떨어져 보임 · 뼈 모양을 모름} | {n:어떤 각도로 어디를 자른 단면인지 알고 잼 · 예전엔 denture에 node} | {jb:I04} {jb:I06} {jb:I07} {jb:I12}(파노라마 협설 위치·상층 — 26 PPT에 없음 · JB 답)
+R: **Correct sagittal plane** | 파노라마 측정 + CT 단면(9.54 mm) — 정확한 단면에서 뼈 두께 | {n:촉진으로 못 보는 것 = 상악동·하악관 위치} / {n:단면을 찍는 이유 = 상악동 위치 불명확 · 골밀도가 떨어져 보임 · 뼈 모양을 모름} | {n:어떤 각도로 어디를 자른 단면인지 알고 잼 · 예전엔 denture에 node} | {jb:I04} {jb:I06} {jb:I07} {jb:I12}(파노라마 협설 위치·상층 — 26 PPT에 없음 · JB 답)
 R: **골의 형태** | Bone morphology — 치축 vs {r:alveolar bone} 각도 · 상악 전치부 {r:nasopalatine canal}, foramen | {n:특히 전치부·소구치부 → buccal로 뚫림} | {n:canal 자리엔 뼈가 없어 osteointegration 안 됨} | {jb:I01} T/F 24·21·20
 R: **하악 설측·천공** | Mandible lingual concavity — {r:lingual undercut}·{r:lingual perforation}(cross-sectional analysis · virtual implant planning) / perforation above the mylohyoid m. → Damage to {r:lingual n.} · below → {r:sublingual/submental a.} | submental artery 가지가 mylohyoid muscle을 뚫고 floor of the mouth에 | {n:딱딱한 뼈 = 하악관 골벽이 아니라 lingual cortical bone일 때가 많음} | —
 R: **상악 구조물** | Sinus · Sinus {r:septum}, {r:recess} · {r:NPC} · {r:PSAA} / Obturation for the ostium during sinus floor elevation → decreased ventiliation → {r:sinusitis} | 6 alveolar antral artery · 7 posterior superior alveolar artery and nerve · 8 infraorbital artery branch / PSAA–IOA 골내 문합 = alveolar ridge에서 {r:18.9 to 19.6 mm} | {n:septum = bone graft 두 번 · 심한 상악동염은 먼저 해결 · recess = CT로 모양 보고 Lifting} | {jb:I01}(NPC)
@@ -390,7 +390,7 @@ N: 변형 대비: 같은 '언제 무엇을 찍나' 축 — 식립 후 골유착 
 H: 구조물 | 슬라이드 | 위험·수치 | 26 필기 | 기출
 R: 상악 — Sinus | 상악동 · 파노라마 + 두부 방사선사진(p.21) | Obturation for the ostium during sinus floor elevation(bone filler) → decreased ventiliation → {r:sinusitis} · The Ostiometal unit | 심한 상악동염은 먼저 해결 · mucosal thickening 정도는 괜찮음 · ostium까지 막히면 이비인후과 | —
 R: 상악 — Sinus septum, recess | {r:Sinus septum}, {r:recess}(CT 재구성·단면) | — | septum = bone graft 두 번 · recess = 올록볼록 → CT로 Lifting 자리 결정 | —
-R: 상악 — NPC | {r:Nasopalatine canal}, foramen(전치부 CT 단면) | 치축과 치조골 각도 차이(전치부·소구치부) | canal이 있다는 것을 알고 있어라 · 뼈가 없어 osteointegration 안 됨 | {jb:I01}
+R: 상악 — NPC | {r:Nasopalatine canal}, foramen(전치부 CT 단면) | {n:치축과 치조골 각도 차이(전치부·소구치부)} | canal이 있다는 것을 알고 있어라 · 뼈가 없어 osteointegration 안 됨 | {jb:I01}
 R: 상악 — PSAA | posterior superior alveolar artery and nerve · alveolar antral artery · infraorbital artery branch | PSAA–IOA intraosseous vascular anastomosis — alveolar ridge에서 {r:18.9 to 19.6 mm} · lateral antral wall 창(sinus floor elevation) | artery와 nerve를 조심해라 | —
 R: 하악 — mandibular canal | mandibular canal({r:inferior alveolar nerve}) | two mandibular canals · 소구치 사이 bifurcation(buccal exit + 작고 낮은 lingual exit) | 지배 부위가 넓어 손상되면 바로 증상 | —
 R: 하악 — mental foramen | mental foramen(mental nerve) · {r:Accessory mental foramen} | AMF = lingual cortical bone에(3D) | 가끔 nerve가 두 개인 사람도 | —
@@ -416,7 +416,7 @@ R: ③ fixture 파절 | {r:Fracture of fixture}(p.74 글자층) | p.72-74 | fixt
 R: ④ 치조정 골소실 | {r:Loss of crestal bone} at the implant site | p.75-77 | bone loss
 R: ⑤ 근단 투과상 | {r:Apical radiolucency} | p.78 | —
 R: 판독 습관 | Compare with previous exam.(글자층) | p.79 · 그 밖 증례 p.80-83 | 상악동에 염증이 생긴 모습(p.80)
-N: 기출 없음(이삼선 기출 14문항은 권고·골밀도·파노라마 상 축) — 학습목표 ④ 시술 후 검사의 목록이라 예상 근거.
+N: 기출 없음(이삼선 기출 14문항은 권고·골밀도·파노라마 상·nasopalatine canal·평행촬영 축) — 학습목표 ④ 시술 후 검사의 목록이라 예상 근거.
 
 #TBL MRONJ 병기 — AAOMS 2007 · 2009 · 2014 | k=IMP | src=[[IMP:47]] [[IMP:48]] [[IMP:49]] [[IMP:52]]
 H: 병기 | 2007 AAOMS | 2009 AAOMS | 2014 AAOMS(변경점)
@@ -431,28 +431,29 @@ N: Definition(AAOMS 2014) = antiresorptive or antiangiogenic agents · exposed b
 H: 항목 | 핵심(슬라이드) | 외울 목록·수치 | 함정·구별 | ★ 시험
 R: **안전관리책임자 교육** | 선임교육 = 선임된 날부터 {r:1년 이내} 처음 / 보수교육 = 선임교육 이수 후 {r:3년} 주기 | 치과 교육기관 = {r:대한영상치의학회} / 이 강의 = 3교시 정당성 확보 · 4교시 최적화 방안 | 교육 구분을 잘못 이수하면 {r:인정되지 않음} | —
 R: **방호의 원칙 3** | ① {r:정당화}(justification) ② {r:최적화}(optimization) ③ {r:선량제한}(dose limits) | 선량제한 → 진단과 치료를 위해 의료방사선을 사용하는 {r:환자에게는 해당되지 않음} | {e:{n:시험에서는 3개를 적으시면 됩니다}} / '최대화'라는 원칙은 없음 | {jb:J04}
-R: **정당화** | {r:Benefit /risk balance} must be carefully considered / Dentist needs to decide … likely to benefit | 치과의사 판단 5 = 촬영여부 · 촬영술식 · 촬영부위 · 촬영횟수 · 촬영주기 | Routine panoramic order(임상검사 전 · 일률적 6개월) = Not recommended / 정당화 3단계(일반적 · 범용적 · 개별적)는 JB 답 | {jb:J02} {jb:J01}
-R: **가이드라인 — 3A · 8단계** | 정당화 액션 플랜(3A) = {r:인지}(awareness) · {r:적정성}(appropriateness) · {r:감사}(audit) / 위해(Harm) 보다 이득(Benefit) | 개발 8단계 = 1 {r:핵심질문 선정} … 6 권고문 합의 및 권고등급 결정 … 8 외부 검토 · 임상진료지침 승인 / 질병청 12개 분과 · 231개 핵심질문 · 403개 권고문 | 3A ↔ 정당화 3단계 ↔ 방호 원칙 3 구별 | {jb:J02}
+R: **정당화** | {r:Benefit /risk balance} must be carefully considered / Dentist needs to decide … likely to benefit | 치과의사 판단 5 = 촬영여부 · 촬영술식 · 촬영부위 · 촬영횟수 · 촬영주기 | {u:Routine panoramic order(임상검사 전 · 일률적 6개월) = Not recommended} / 정당화 3단계(일반적 · 범용적 · 개별적)는 JB 답 | {jb:J02} {jb:J01}
+R: **가이드라인 — 3A · 8단계** | 정당화 액션 플랜(3A) = {r:인지}(awareness) · {r:적정성}(appropriateness) · {r:감사}(audit) / 위해(Harm) 보다 이득(Benefit) | 개발 8단계 = 1 {r:핵심질문 선정}({e:{n:제일 중요}}) … 6 권고문 합의 및 권고등급 결정 … 8 외부 검토 · 임상진료지침 승인 / {u:질병청 12개 분과 · 231개 핵심질문 · 403개 권고문} | 3A ↔ 정당화 3단계 ↔ 방호 원칙 3 구별 | {jb:J02}
 R: **2017·2018·2022 가이드라인 표** | 소아 우식 = {r:교익}(A) / 임플란트 계획 = 파노라마 + 치근단(A) → 조정 가능한 시야 CBCT(B) / 임플란트 후 추적 = 파노라마 + 구내(A) · 감각이상 = {r:CBCT}(A) | 우식 촬영주기 = 고위험군 6 · 중위험군 6~12 · 저위험군 12~24(2017) · 12~18(2022) 개월 | 타액선염 = 근거 불충분(I) / 수직치근파절 = 수평각을 달리한 2장 이상 구내 | —
 R: **증례 1 상악 매복 제3대구치** | 일차 {r:파노라마} → 상악동저·제2대구치 근접 의심 + 발거 결정 → {r:좁은 범위 CBCT} | 발치 후 합병증 = 인접치 치근흡수 · 구강 상악동 누공 / CBCT로 제2대구치도 함께 발거 = 약 10% | — | —
 R: **증례 2 맹출장애 혼합치열기** | 권고 1 = {r:파노라마}(결손 여부 · 병적 소견) / 권고 2 = 평가 어려우면 {r:CBCT} | 소아 = 방사선 노출 {r:고위험군} | {n:유치 5번 · 영구치 6번 기준으로 치식 세기} | —
-R: **증례 3 성인 치아우식** | 교익 또는 치근단(A,II) / {r:CBCT는 적절하지 않다}(C,III) | 교익 = 인접면 우식 {r:2-8배} / CBCT = 인접면 차이 없음 · 교합면 민감도 높음 · 특이도 낮음 | {n:수복물 artifact} | —
+R: **증례 3 성인 치아우식** | 교익 또는 치근단(A,II) / {r:CBCT는 적절하지 않다}(C,III) | {u:교익 = 인접면 우식 {r:2-8배}} / CBCT = 인접면 차이 없음 · 교합면 민감도 높음 · 특이도 낮음 | {n:수복물 artifact} | —
 R: **증례 4 임플란트 추적** | 추적 = 파노라마 + 구내 / CBCT = Fixture와 상부 보철물 {r:인공음영} → 사용할 수 없음 | 예외 = 식립 후 {r:감각이상} → fixture 제거 여부 결정 | 결론 = 대한영상치의학회 누리집 가이드라인 | —
 R: **최적화 — ALARA · ALADA** | ALARA = as low as {r:reasonably achievable} / ALADA = as low as {r:diagnostically acceptable} | properly performed 3 = 최소한의 방사선 노출 · {r:재검사(재촬영) 방지} · {r:보호장구 착용} / 최적화 3 = 장치 관리 · 영상화질관리 · 환자조사선량관리 | 정당화가 확보된 후 최적화 / 높은 선량 ≠ 훌륭한 영상 | {jb:J05} {jb:J04}
 R: **방사선발생장치 관리** | 정기검사 {r:3년} · 관전압 ±10% · 관전류 ±15% | 반가층 60kV 1.5mmAl · 80kV 2.3mmAl / 재현성 변동계수 0.05 · 외장누설전류 0.1mA(거치형) | 회전 일시멈춤 = 과노출 · CBCT 장비 이상 = 정보소실 / {n:biteblock 잘못 물림 → mirror 허상} | —
-R: **진단참고수준(DRL)** | 분포의 {r:3사분위 값(75%)} · 단위 {r:mGy·cm²} | {u:상위 1/4 저감 노력 · 통상 5년 재설정} / 성인 파노라마 2019 227 → 2024 {r:354} | 평균 아님 · mSv 아님 · 이하라고 안전 아님 / {e:{n:문제내기 좋겠죠?}}(25년도에도 강조함) | {jb:J03} {jb:J04}
-R: **노출조건** | 소아 285 vs 성인 570 · 작은 FOV 570 vs 큰 FOV 2089(mGy·cm²) | 콘빔CT 권고 7 — 최소한의 FOV · 가장 큰 체적소 … / X-ray beam = 피부 표면 직경 {r:7 cm} 이하 | {e:원형보다 {r:직사각형} 콜리메이터} | —
+R: **진단참고수준(DRL)** | 분포의 {r:3사분위 값(75%)} · 단위 {r:mGy·cm²} | {u:상위 1/4 저감 노력 · 통상 5년 재설정} / 성인 파노라마 {u:2019 227} → 2024 {r:354} | 평균 아님 · mSv 아님 · 이하라고 안전 아님 / {e:{n:문제내기 좋겠죠?}}(25년도에도 강조함) | {jb:J03} {jb:J04}
+R: **노출조건** | 소아 285 vs 성인 570 · 작은 FOV 570 vs 큰 FOV 2089(mGy·cm²) | 콘빔CT 권고 7 — 최소한의 FOV · {u:가장 큰 체적소} … / {u:X-ray beam = 피부 표면 직경 {r:7 cm} 이하} | {e:원형보다 {r:직사각형} 콜리메이터} | —
 R: **방어용기구** | 환자 방어앞치마 = 모든 장비 권장 / 갑상선보호대(환자) = 파노라마 · 두부규격 · CBCT {r:사용불가} | 포터블 = 술자 앞치마 {r:필수} · 방어 칸막이 {r:필수} | AAOMR — not recommended · 전제 = standard dose reduction efforts | —
-R: **종사자 방어** | 포터블 = {r:후방 산란선 차폐체} · 초첨-피부거리 {r:20cm 이상} · 차폐된 공간 또는 X선 방어 칸막이 | 개인피폭선량 {r:3개월} 주기 / 분기당 {r:5mSv} 초과 통보 · {r:20mSv} 초과 현장조사 | 선량계 = 허리와 목 사이(가슴) · 납가운 안쪽 / {e:{n:시험에 내기 좋다}} | —
+R: **종사자 방어** | {u:포터블 = {r:후방 산란선 차폐체} · 초첨-피부거리 {r:20cm 이상} · 차폐된 공간 또는 X선 방어 칸막이} | {u:개인피폭선량 {r:3개월} 주기} / {u:분기당 {r:5mSv} 초과 통보 · {r:20mSv} 초과 현장조사} | {u:선량계 = 허리와 목 사이(가슴) · 납가운 안쪽} / {e:{n:시험에 내기 좋다}} | —
 N: 시험 열 = 강의 기출 5문항 전부(정당화 정의 · 정당화 3단계 · 진단참고수준 빈칸 · 객관식 '옳은 것' · ALARA). [[JUS:68]]
 N: 25 자료 = 기출 근거 — 정당화 행의 '정당화 3단계' 문항은 25 강주희 자료(1단계 일반적 · 2단계 범용적(가이드라인) · 3단계 개별적 정당화)가 근거. [[JUS5:30]]
 
 #TBL 방호의 원칙 3 — 정당화 · 최적화 · 선량제한 | k=JUS | src=[[JUS:8]] [[JUS:9]] [[JUS:10]] [[JUS:14]] [[JUS:56]] [[JUS:57]] [[JUS:60]] [[JUS:61]] [[JUS:62]] [[JUS:101]]
 H: 원칙 | 슬라이드 정의 | 치과에서 | 실행 방법 | 함정·구별 | 기출
-R: **정당화**(justification) | {r:Benefit /risk balance} must be carefully considered / 위해(Harm) 보다 이득(Benefit)이 커야 함 · 반드시 필요한 검사만 | Dentist needs to decide … / 치과의사 판단 = 촬영여부 · 촬영술식 · 촬영부위 · 촬영횟수 · 촬영주기 | 3A = 인지 · 적정성(가이드라인 개발 및 적용) · 감사 | Routine panoramic order = Not recommended / 정당화 3단계 = 일반적 · 범용적 · 개별적(JB 답) | {jb:J02} {jb:J01} {jb:J04}
-R: **최적화**(optimization of protection) | ALARA = as low as {r:reasonably achievable} — ICRP 방사선 방어의 기본 개념 · 사회 경제적인 요소를 감안 | ALADA = sufficient diagnostic quality · as low as {r:diagnostically acceptable} | properly performed = 최소한의 노출 · 재검사(재촬영) 방지 · 보호장구 / 장치 관리 · 영상화질관리 · 환자조사선량관리(DRL · 노출조건) | 정당화가 확보된 후 실시 / 선량과 임상 정보가 조화되는 수준 | {jb:J05} {jb:J04}
-R: **선량제한**(dose limits · application of dose limits) | — | 진단과 치료를 위해 의료방사선을 사용하는 {r:환자에게는 해당되지 않음} | 종사자 = 3개월 주기 개인피폭선량 · 분기당 5mSv 초과 통보 · 20mSv 초과 현장조사 | {n:진단에 필요한 노출이면 선량제한 없음 — 1·2번 충족 때} | —
+R: **정당화**(justification) | {r:Benefit /risk balance} must be carefully considered / 위해(Harm) 보다 이득(Benefit)이 커야 함 · 반드시 필요한 검사만 | Dentist needs to decide … / 치과의사 판단 = 촬영여부 · 촬영술식 · 촬영부위 · 촬영횟수 · 촬영주기 | 3A = 인지 · 적정성(가이드라인 개발 및 적용) · 감사 | {u:Routine panoramic order = Not recommended} / 정당화 3단계 = 일반적 · 범용적 · 개별적(JB 답) | {jb:J02} {jb:J01} {jb:J04}
+R: **최적화**(optimization of protection) | ALARA = as low as {r:reasonably achievable} — ICRP 방사선 방어의 기본 개념 · 사회 경제적인 요소를 감안 | ALADA = sufficient diagnostic quality · as low as {r:diagnostically acceptable} | properly performed = 최소한의 노출 · 재검사(재촬영) 방지 · 보호장구 / 장치 관리 · 영상화질관리 · 환자조사선량관리(DRL · 노출조건) | 정당화가 확보된 후 실시 / {u:선량과 임상 정보가 조화되는 수준} | {jb:J05} {jb:J04}
+R: **선량제한**(dose limits · application of dose limits) | — | 진단과 치료를 위해 의료방사선을 사용하는 {r:환자에게는 해당되지 않음} | {u:종사자 = 3개월 주기 개인피폭선량 · 분기당 5mSv 초과 통보 · 20mSv 초과 현장조사} | {n:진단에 필요한 노출이면 선량제한 없음 — 1·2번 충족 때} | —
 N: 변형 대비: 세 원칙 이름 나열(26 예고 '시험에서는 3개를 적으시면 됩니다') · 정의 ↔ 용어 맞바꿈(benefit > risk = 정당화 · ALARA = 최적화) · '최대화'는 없는 원칙. [[JUS:8]]
+N: 25 자료 = 기출 근거 — 정당화 행 '정당화 3단계'(24년 서술 JB 답)는 26 PPT에 없고 25 강주희 자료 '정당화 3단계 과정'이 근거. [[JUS5:30]]
 
 #TBL 가이드라인 — 상황별 영상검사 | k=JUS | src=[[JUS:17]] [[JUS:18]] [[JUS:19]] [[JUS:21]] [[JUS:28]] [[JUS:37]] [[JUS:46]] [[JUS:51]]
 H: 상황 | 일차 검사 | CBCT를 고려하는 조건 | 권고등급·근거수준 | 함정·덧말
@@ -475,10 +476,10 @@ H: 항목 | 내용 | 수치 | 함정 | 기출
 R: 정의 | 전국 의료기관 진단영상검사별 환자 피폭선량 분포의 {r:3사분위 값} | {r:75%} | 평균 아님 | {jb:J03} {jb:J04}
 R: 운영 | {u:상위 1/4의 선량 보이는 의료기관은 선량 저감화를 위해 노력 · 일정 기간이 지난 후 DRL 재설정} | {u:1/4 · 통상 5년} | DRL 이하라고 안전하다고 할 수 없음(JB 해설) | {jb:J04}
 R: 단위 | 면적선량(DAP · area dose product) | {r:mGy·cm²} | mSv 아님 | {jb:J04}
-R: 성인 파노라마 | 2009 → 2014 → 2019 → 2024 | 110.9 → 151 → {r:227} → {r:354} | 해외 미국 100 · 영국 81 · 일본 134 — {n:파노·CBCT 겸용 기계가 많아져서라는 이야기} | —
-R: 구내(하악 대구치) | 2024 성인 · 소아 / 2019 성인 · 12세 · 6세(PED 1.5 · 1.2 · 1.0) | 48 · 31 / 46.0 · 37.1 · 29.9 | 2009 성인 87.4 | —
-R: 소아 파노라마 | 2024 소아 / 2019 12세 · 6세 / 2014 10세 · 5세 | 224 / 175 · 163 / 105 · 97 | — | —
-R: 콘빔 CT | 성인 = 상악 제1대구치 임플란트 진단용 · 소아 = 상악 전치부 과잉치 위치 평가용(2019 = 12세 매복 상악 정중과잉치나 견치) | 2024 1856 · 1350 / 2019 2,060 · 1,208 | — | —
+R: 성인 파노라마 | {u:2009 → 2014 → 2019} → 2024 | {u:110.9 → 151 → {r:227}} → {r:354} | {u:해외 미국 100 · 영국 81 · 일본 134} — {n:파노·CBCT 겸용 기계가 많아져서라는 이야기} | —
+R: 구내(하악 대구치) | 2024 성인 · 소아 / {u:2019 성인 · 12세 · 6세(PED 1.5 · 1.2 · 1.0)} | 48 · 31 / {u:46.0 · 37.1 · 29.9} | {u:2009 성인 87.4} | —
+R: 소아 파노라마 | 2024 소아 / {u:2019 12세 · 6세} / {u:2014 10세 · 5세} | 224 / {u:175 · 163} / {u:105 · 97} | — | —
+R: 콘빔 CT | 성인 = 상악 제1대구치 임플란트 진단용 · 소아 = 상악 전치부 과잉치 위치 평가용(2019 = 12세 매복 상악 정중과잉치나 견치) | 2024 1856 · 1350 / {u:2019 2,060 · 1,208} | — | —
 R: 내 기관 선량 확인 | 장비 화면 · 팍스 DAP · DICOM 0.018.115E area dose product | CS 9300 성인 570 · 소아 285 · 큰 FOV 2089 | {n:업체에 맡기면 25-35만원 → 보건소 제출} | —
 N: 변형 대비: 빈칸 자리 — ( 3사분위 · 75% ) · 상위 ( 1/4 ) · 통상 ( 5 )년 · 단위 ( mGy·cm² ) · 26 예고 {e:{n:문제내기 좋겠죠?}}(25년도에도 강조함). [[JUS:69]]
 
@@ -487,8 +488,8 @@ H: 장비 | 방어앞치마(환자 · 술자) | 갑상선보호대(환자 · 술
 R: 포터블 구내방사선촬영장치 | 권장 · {r:필수} | 권장 · 권장 | 권장 | {r:필수}
 R: 구내방사선촬영장치 | 권장 · * | 권장 · * | 해당없음 | 해당없음
 R: 파노라마 · 두부규격화 · CBCT | 권장 · 해당없음 | {r:사용불가} · 해당없음 | 해당없음 | 해당없음
-N: 포터블 종사자 방어 3 = ① 후방 산란선 차폐체가 있는 장비 ② 초첨-피부거리가 긴(20cm 이상) 장비 ③ 차폐된 공간에서 사용 · 아닌 경우는 X선 방어 칸막이 설치 — 26 예고 '시험에 내기 좋다'. [[JUS:98]]
-N: 종사자 = 3개월 주기(분기별) 개인피폭선량 측정 · 선량계는 허리와 목 사이(가슴) · 납가운이면 안쪽 / 분기당 5mSv 초과 → 해당기관 통보 · 20mSv 초과 → 현장조사 → 수정선량. [[JUS:102]]
+N: 포터블 종사자 방어 3 = ① {u:후방 산란선 차폐체가 있는 장비} ② {u:초첨-피부거리가 긴(20cm 이상) 장비} ③ {u:차폐된 공간에서 사용 · 아닌 경우는 X선 방어 칸막이 설치} — 26 예고 '시험에 내기 좋다'. [[JUS:98]]
+N: {u:종사자 = 3개월 주기(분기별) 개인피폭선량 측정 · 선량계는 허리와 목 사이(가슴) · 납가운이면 안쪽} / {u:분기당 5mSv 초과 → 해당기관 통보 · 20mSv 초과 → 현장조사 → 수정선량}. [[JUS:102]]
 N: AAOMR — Leaded aprons and thyroid shields are not recommended for x-rays of the teeth and jaws · 전제 = standard dose reduction efforts(appropriate radiologic prescription · optimal exposure settings · beam collimation · fast receptors). [[JUS:95]]
 N: 다른 강의 기출 축 — 법규 강의 24년 '포터블 촬영 시 환자술자 보호 권고 2가지 이상'(답 = 방어앞치마 · 이동형 방어 칸막이)이 이 표 포터블 행과 같은 내용. [[JUS:91]]
 
@@ -514,7 +515,7 @@ R: **multiple miliary osteoma cutis**(p.15) | 뺨에 multiple calcification · h
 R: **phlebolith**(p.16-17) | 동심원 형태 · 여러 개 | 정맥 저류에 의해서 혈액이 고이고 석회화 = {r:phlebolith}(현상) · 진단명 venous malformation | {e:{n:땡시 빈출}}(25년도에도 강조함) · 동심원 여러 개 '?' 문항 | {jb:M01} 23·22 · {jb:M06} 22
 R: **tonsillolith**(p.18-19) | ramus에 multiple 불투과상 · 확대 · 흐림 | {r:tonsilolith} — 상층에서 멀리 떨어져 확대·흐림 · CT상 목 앞 편도결석 | 증상 보통 없음 → 증상이 나타나면 수술 | {jb:M03} 23
 R: **골수염 — sclerosis · 부골**(p.20-21) | 한쪽 전체적으로 high density의 sclerosis · #47 안 불투과상 | 부골 = 혈류공급 부족으로 썩어가는 뼈 → 절제해야 healing | 좌우 비교(정상 trabecular bone) | —
-R: **골수염 — 시간 경과**(p.22-25) | 투과상 + 주위 sclerosis → sclerosis 증가 · 하연과 합쳐짐 → 파괴양상 + sclerotic change | 원인(교정 와이어 · 발치)을 빨리 제거 | — | —
+R: **골수염 — 시간 경과**(p.22-25) | 교정 와이어 증례: 투과상 + 주위 sclerosis → sclerosis 증가 · 하연과 합쳐짐 / 발치 증례(1~4번 사진): 점점 파괴양상 + sclerotic change | 시간이 지나면서 빠르게 변하는 골수염 · 원인(교정 와이어 · 아마 발치)을 빨리 제거 | p.22 '뒷사진과 비교해보자' · 두 증례는 다른 환자 | —
 R: **골수염 — 방사선 치료 · mixed lesion · pa · 양파껍질**(p.26-30) | 하악 pdl space 다 widening · 파괴 + sclerotic change · 하악하연 양파껍질 | 영상소견에 {r:mixed lesion} · pa = 중첩 없음 · 파노와 90도 → 상호보완 | 방사선 치료 history | —
 R: **체루비즘**(p.31) | 하악 양측 multilocular · 팽창 · ramus 앞쪽 | 진단명 체루비즘 · 하악 양측성이 흔함 | {e:{n:땡시 빈출}}(25년도에도 강조함) · 상악·편측성도 · benign tumor에서는 이런 septa가 보이지 않음 | —
 R: **FD**(p.32-34) | 골이 팽창하면서 뚱뚱 · CT 여러 곳 · 하악하연 너무 뚜렷 | {r:fibrous dysplasia} = mixed lesion의 가장 대표주자 · 악골 쪽 craniofacial / 한 골 monostotic · mature stage | nerve를 누르면 감각 소실 | {jb:M07} 21
@@ -674,7 +675,7 @@ N: 변형 대비: 행마다 '소견 → 질환' 단답(24년 꼴) · 'PDL 확대
 
 #TBL 전체정리표 치아 주위 방사선투과성 병소 | k=PTL | sum=1 | src=[[PTL:1]] [[PTL:2]] [[PTL:4]] [[PTL:6]] [[PTL:7]] [[PTL:9]] [[PTL:10]] [[PTL:12]] [[PTL:13]] [[PTL:14]] [[PTL:15]] [[PTL:17]] [[PTL:18]] [[PTL:19]] [[PTL:22]] [[PTL:24]] [[PTL:25]] [[PTL:26]] [[PTL:28]]
 H: 항목 | 슬라이드 | 26 필기 판단 | 함정·구별 | ★ 시험
-R: **투과상 지도** | 치아와 무관 정상 구조물 {r:8}(Marrow space · Maxillary sinus · Incisive foramen and canal · Lateral fossa · Labial depression · Mental foramen · {r:Mental fossa} · Tooth crypt of another tooth) / 병적 투과상 {r:3}(Nasopalatine canal cyst · {r:Simple bone cyst} · Various cysts and tumors) / 치근 주위 = {r:Periapical lesion}(abscess, granuloma, periapical cyst) · periodontitis · Surgical defect or scar · Periapical osseous dysplasia · Odontogenic cyst and tumors / 치관 주위 = {r:pericoronitis} · Odontogenic cysts and tumors · malignancy | — | {n:두 강의를 연달아 — 뒷강의(이 강의)를 엄청 빨리 넘어가심} | {jb:K23}
+R: **투과상 지도** | 치아와 무관 정상 구조물 {r:8}(Marrow space · Maxillary sinus · Incisive foramen and canal · Lateral fossa · Labial depression · Mental foramen · {r:Mental fossa} · Tooth crypt of another tooth) / 병적 투과상 {r:3}(Nasopalatine canal cyst · {r:Simple bone cyst} · Various cysts and tumors) / 치근 주위 = {r:Periapical lesion}(abscess, granuloma, periapical cyst) · periodontitis · Surgical defect or scar · Periapical osseous dysplasia · Odontogenic cyst and tumors / 치관 주위 = Inflammation – {r:pericoronitis} · Odontogenic cysts and tumors(– malignancy까지) | — | {n:두 강의를 연달아 — 뒷강의(이 강의)를 엄청 빨리 넘어가심} | {jb:K23}
 R: **정상 구조물 가려내기** | — | margin이 두꺼움 → 정상 · mental fossa 부분이 얇아 radiolucent line · 8번 치배 = 주위 margin 두툼 / margin이 안 보임 → CT 팽창소견(lingual cortical bone 흡수) | {n:병소가 있다면 trabecular pattern이 깨짐} | —
 R: **치근단낭 vs 비구개관낭** | 병적 투과상 Nasopalatine canal cyst · 치근 주위 periapical cyst | periapical cyst = pdl과 연결 · 치근단 pdl 없음 / NPC = pdl과 연결 X · 치근단 PDL 보임 → 치근단 유래 아님 / 11번 치근단 radiolucency · trabecular pattern ↓·뭉개짐 → periapical abscess | {n:p.10 같은 사진을 김조은 교수님은 NPC 가능성이 높다고 설명} | {jb:K18}
 R: **증례 #25(r/o OKC → septa)** | {u:27/F · #25 apex 지름 {r:2.5cm} lesion · 1~2개월 전부터 약간 불편} | 파노라마 치근단 pdl 보임 → r/o OKC → IO lamina dura 살아있음 → CT 그냥 septa · 정상 | {n:파노라마만으로 진단하지 않음 — 구내 → CT} | {jb:K23} {jb:K11} {jb:K10} {jb:K13}
@@ -683,7 +684,7 @@ R: **소아·미성숙 치아** | — | 정상 = dental papilla 형성중(36번)
 R: **치내치·치외치** | — | 주변 약한 sclerotic change → 치내치가 생기면서/치외치가 깨지면서 문제 / dens invaginatus → 염증 | {n:정상 치아(p.16 왼쪽)와 나란히} | {jb:K20}
 R: **수술 자국·치주·염증** | 치근 주위 {r:Surgical defect} or scar · periodontitis | post op. defect = radiolucency 강함 · sharp margin 없음 · 모양 제멋대로 / 치주환자 = Apical involvement + 주변 sclerotic change / lamina dura 사라짐 + 주변 sclerotic margin = 염증성 변화 | {n:lamina dura 깨끗(정상) ↔ 사라짐(염증)} | {jb:K12}
 R: **추적 판독(POC)** | — | #47 apex radiolucent · apex가 중심 아니고 걸쳐있음 · margin 약함 → cyst? → f/u → POC(Periapical Condensing Osteitis) | {n:처음 사진만 보고 cyst로 단정하지 않음} | {jb:K05}
-R: **증례 #43(바로 엔도 X)** | 47/F · O) #43: per(-), mob(-), {r:EPT(+, 44/80)}, pal(-) · 평소 불편감 없음 | 43번 주위 margin이 뚜렷하지 않음 → 바로 엔도하지 말고 추가적인 검사 → CT = 그렇게 radiolucent하지 않음 → radiopaque한 물질이 생겨나는 중 | {n:생활치(EPT +)의 치근단 투과상} | —
+R: **증례 #43(바로 엔도 X)** | 47/F · O) #43: per(-), mob(-), {r:EPT(+, 44/80)}, pal(-) · 평소 불편감 없음 | 43번 주위 margin이 뚜렷하지 않음 → 바로 엔도하지 말고 추가적인 검사 → CT = 그렇게 radiolucent하지 않음 → radiopaque한 물질이 생겨나는 중 | EPT(+)인데 치근단 투과상 — {n:바로 엔도 X} | —
 R: **ameloblastoma vs malignancy** | 치관 주위 {r:Ameloblastoma} · {r:malignancy} | ameloblastoma = root를 다 잘라먹음(benign tumor) / malignancy = 치수염 vs malignancy → 주위 sclerotic change 없음 | {n:치근흡수 ↔ 주위 sclerotic change 없음} | {jb:K07} {jb:K22} {jb:K04} {jb:K18} {jb:R10} {jb:R11} {jb:R17}
 R: **치관 주위 — pericoronitis** | Inflammation – {r:pericoronitis} | 구내 오른쪽 사진 · 파노라마 = pericoronitis(구내 왼쪽 사진은 26 필기 없음) | 기출 판독문 #38 follicular space 확장 · #37 distal caries(caries 쪽 없음 — 근거 없음) | {jb:K17} {jb:K16} {jb:K01} {jb:K21}
 R: **dentigerous cyst** | Odontogenic cysts and tumors – {r:Dentigerous cyst} | 파노라마 = dentigerous cyst(필기 상자 = #28 자리) | {n:같은 치관 주위 = pericoronitis와 구별} | {jb:K02}
@@ -711,7 +712,7 @@ R: **좌측 하악 소아 파노라마** | 정상 구조물 위치상 8번 치�
 R: **하악 구치부 구내 + CT** | margin이 보이지 않음 | {n:팽창성 병소} | {n:CT → 팽창소견(lingual cortical bone 흡수)}
 R: **증례 #25** | 치근단 pdl 보임(r/o OKC) · IO lamina dura 살아있음 | {n:septa(정상)} | {n:파노라마 → IO → CT}
 R: **증례 #43** | 43번 주위 margin 뚜렷하지 않음 · CT 그렇게 radiolucent하지 않음 | {n:radiopaque한 물질이 생겨나는 중} | {n:바로 엔도하지 말고 추가적인 검사(CT)}
-N: 변형 대비: 같은 쪽 다른 칸 — '정상' 판단의 근거(두꺼운 margin · 치배 margin · lamina dura) ↔ '추가 검사' 판단(margin 소실 · 신경 쓰이는 선 · 생활치의 불분명한 margin). [[PTL:6]] [[PTL:23]]
+N: 변형 대비: 같은 쪽 다른 칸 — '정상' 판단의 근거(두꺼운 margin · 치배 margin · lamina dura) ↔ '추가 검사' 판단(margin 소실 · 신경 쓰이는 선 · EPT(+) #43의 뚜렷하지 않은 margin). [[PTL:6]] [[PTL:23]]
 
 #TBL 얌전한 병소 vs 공격적 병소 vs 악성 — 치근흡수와 주위 sclerotic change | k=PTL | src=[[PTL:11]] [[PTL:12]] [[PTL:13]] [[PTL:25]]
 H: 진단 | 26 필기 크기·피질골 | 26 필기 경계·치근 | 26 필기 주변 | ★ 시험
@@ -747,6 +748,7 @@ R: **Cemento-osseous dysplasia** | {u:Cemento-osseous Dysplasia} = {n:불투과�
 R: **Cementoblastoma** | {n:Radiolucent rim → cystic tumor라고 생각} · {n:하악관을 누르고 있음} | {u:Cementoblastoma} = {n:치근이 잘려있어 보임} · {n:hypercementosis처럼 cementum 기원} | ↔ osteosclerosis {n:PDL, lamina dura가 남아있음}(p.26) | —
 R: **모식도 5(p.27)** | {u:Cemento-osseous Dysplasia · Condensing Osteitis · Idiopathic Osteosclerosis · Hypercementosis · Cementoblastoma} | {n:COD 불투과상 투과상 혼재 · Condensing osteitis 골염, PA lesion · osteosclerosis 치근과 붙어있을 수도 아닐 수도 · hypercementosis PDL 있고 치근 두꺼움 · Cementoblastoma 치근이 잘려 보임} | 그림 출처 {u:Radiodontics.com} · 다섯 구별 = 비교표 '치근 주위 불투과상 5가지' | 변형 대비 {jb:K14}
 N: 시험 열 = 이 표 3문항 + ② 표 6문항 — 이 강의 기출 9문항 전부(osteosclerosis·COD 문항은 두 칸). [[PTO:20]]
+N: 25 자료 = 기출 근거 — '시간이 지나도 남는 radiopaque homogenous 병소'(21 땡시)의 답 POD or Osteosclerosis는 25 필기 {n:"경계 명확한 homogeneous radiopacity = osteosclerosis"} · {n:"osseous dysplasia와 헷갈림"} · {n:"periapical osseous dysplasia 소견"}이 근거(26 p.17 · p.21과 같은 사진). [[PTO5:39]] [[PTO5:42]]
 
 #TBL 전체정리표 치아 주위 방사선불투과성 병소 ② 과잉치·석회화 종양·치아와 관련 없는 불투과상 | k=PTO | sum=1 | src=[[PTO:28]] [[PTO:30]] [[PTO:31]] [[PTO:32]] [[PTO:35]] [[PTO:37]] [[PTO:38]] [[PTO:41]] [[PTO:42]] [[PTO:44]] [[PTO:45]] [[PTO:47]] [[PTO:49]] [[PTO:50]]
 H: 항목 | 핵심(슬라이드·필기) | 외울 것 | 함정·구별 | ★ 시험
@@ -795,7 +797,7 @@ N: p.2 묶음 — 과잉치·odontoma = unrelated to tooth ③ · COC·CEOT·AOT
 
 #TBL 치아와 관련 없는 불투과상 — torus·exostoses·pseudocyst·타석·혀·골이식재 | k=PTO | src=[[PTO:2]] [[PTO:20]] [[PTO:41]] [[PTO:42]] [[PTO:44]] [[PTO:45]] [[PTO:47]] [[PTO:49]] [[PTO:50]]
 H: 이름(p.2) | 이 강의 사진 | 소견(필기) | 의미·처치(필기) | ★ 시험
-R: **{r:mandibular torus} and exostoses** — 하악 torus | p.41 | 하악 torus(구내 두 장 빨간 타원) | — | {jb:K19}
+R: **{r:mandibular torus} and exostoses** — 하악 torus | p.41 | 하악 torus(구내 두 장 중 왼쪽 전치부 사진 빨간 타원) | — | {jb:K19}
 R: 같은 칸 — 상악 torus | p.42-43 | 상악 torus · 소구치 주위로 많이 · palatal에 많이 | — | —
 R: 같은 칸 — exostoses | p.44 | 16,17번 상방에 bone 자체가 큰 exostoses | — | —
 R: **{r:antral exostosis}** | p.45-46 | 이것도 sinus floor에 exostoses | — | —
