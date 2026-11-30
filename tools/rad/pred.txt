@@ -111,7 +111,7 @@ Q: PET-CT에서 빨갛게 보이는 부위가 뜻하는 것을 쓰고, 종양이
 A: {n:포도당을 많이 사용하는 부위 · 비정상 조직들이 포도당을 쓰고 있으면 종양} [[CTMR:13]] / {n:방광 · brain(뇌에서 제일 빨갛다)} [[CTMR:28]]
 @CTMR | t=26 새 증례 · 단답(나열) | pr=중 | b=C06,C05 | why=21 과두 탈구 단답 축 · 26 증례 3 '우측 턱관절 탈구?'
 Q: '우측 턱관절 탈구?'가 의심된 83세 환자에서 과두의 위치를 보려고 찍은 영상 2가지를 쓰고, 연조직이 보이지 않는 영상에서 '이상하다'고 본 소견을 쓰시오. 원판(disc)이나 탈구 양상을 볼 때 권하는 영상은?
-A: TMJ 파노라마({u:폐구 · 개구}) [[CTMR:24]] / CBCT [[CTMR:25]] / CBCT 소견 = {n:하악과두 뒤에 공간이 좀 넓음 → 이상하다} → {u:조영증강 CT · 조영증강 MR}에서 mass [[CTMR:27]] / 원판·탈구 양상 = MRI(21년 기출 답 · 25 근거 '정상 TMJ ligament' MRI) [[CTMR5:112]]
+A: TMJ 파노라마({u:폐구 · 개구}) [[CTMR:24]] / CBCT [[CTMR:25]] / 그 앞 파노라마(p.20)는 {n:하악과두의 위치가 이상한 것으로 보여짐} [[CTMR:20]] / CBCT 소견 = {n:하악과두 뒤에 공간이 좀 넓음 → 이상하다} → {u:조영증강 CT · 조영증강 MR}에서 mass [[CTMR:27]] / 원판·탈구 양상 = MRI(21년 기출 답 · 25 근거 '정상 TMJ ligament' MRI) [[CTMR5:112]]
 @CTMR | t=26 바뀐 쪽 · 단답(나열) | pr=상 | b=C04 | why=26 바뀐 쪽 사진 목록 4 · 조영제 기출 축 옆(21·22)
 Q: 조영 CT를 찍기 위해 준비하는 것 4가지(사진)를 쓰고, 정맥 라인이 잘 잡혔는지 확인하는 방법을 쓰시오.
 A: {u:울트라비스트 370}(조영제) [[CTMR:9]] / {u:BD IV Catheter 18GA} / {u:생리식염 주사액} / 주사기 / 확인 = {n:손등에 보이는 정맥에 카테터로 뚫고 혈액을 잡고 시린지에 saline을 연결해서 혈관이 잘 잡혔는지 확인} [[CTMR:10]]
@@ -175,9 +175,15 @@ A: 2) / 1) × · Pooling — 해상도를 줄이는 쪽(loss를 만드는 쪽) �
 @DL | t=네트워크 ↔ 과제 · 짝짓기 | pr=하 | b= | why=치과 응용 논문 쪽(p.45-70) · 수업 '뒷부분 슥슥' · 네트워크 이름 짝
 Q: 네트워크와 하는 일을 짝지으시오. (1) Canal-Net (2) MAFNet (3) YOLOv3 modified (4) CACSNet (5) SinusC-Net (6) NHP-Net (7) ForensicNet — 보기: 파노라마 경동맥 석회화 분류·분할 · CBCT 하악관 3D 분할 · 파노라마 성별·나이 추정 · 금속 인공음영 CT의 악골·절골선 분할 · 상악동저 거상 수술 계획 분류 · 파노라마 낭·종양 탐지·분류 · CT 자연두부위치 재현
 A: (1) CBCT 하악관 3D 분할 — convLSTM · Multi-planar projection losses [[DL:45]] / (2) 금속 인공음영 CT의 악골·절골선 분할 — virtual Le Fort I osteotomy [[DL:49]] / (3) 파노라마 낭·종양 탐지·분류 — DC · PC · OKC · AB [[DL:47]] / (4) 파노라마 경동맥 석회화 분류·분할 — Cascaded [[DL:52]] / (5) 상악동저 거상 수술 계획 분류 — ABC 5 [[DL:64]] / (6) CT 자연두부위치 재현 — 3D skull point clouds [[DL:66]] / (7) 파노라마 성별·나이 추정 — MAE 2.93 years · 99.2% [[DL:69]]
-@DL | t=26 새 쪽 · 단답(나열) | pr=중 | b= | why=26 새 쪽 2026 논문 2편(p.63·68) · 수업 '뒷부분 슥슥'이라 중
+@DL | t=26 새 쪽 · 단답(나열) | pr=상 | b= | why=26 새 쪽 목록(p.63·68) · c⑥ 1 ⓐ — 수업 신호보다 우선
 Q: (1) 사랑니(M3)와 하악관(MC) 관계를 5형으로 자동 분류한 M3CNet의 두 네트워크 이름과, 둘 사이에 만드는 지도(map)를 쓰시오. (2) 3D cephalometry 계측점 찾기에서 가장 좋았던 2.5D multi-view network가 합치는 세 방향을 쓰시오.
 A: (1) {u:mAttUNet}(simultaneous segmentation of M3 and MC) → {u:signed distance map} → {u:DenseAttNet}(combines CBCT anatomy and distance information) — five M3–MC relationship types [[DL:63]] / (2) {u:Axial, sagittal, and coronal 2D networks} — Soft voting integrates multi-view probability maps · Best performance: MRE 1.19 mm, SDR 86.46% at 2 mm [[DL:68]]
+@DL | t=26 새 쪽 · 빈칸(정의 문장) · 나열 | pr=상 | b= | why=26 새 쪽 목록(p.28) · 3 pathways · 동물 모델 한계
+Q: 빈칸을 채우시오. (1) Three pathways of the brain–gut axis: ( ① ) · ( ② ) · ( ③ ) (2) Organ-on-a-chip platforms provide approach for disease treatment and personalized research by replicating brain and gut ecosystems ( ④ ) (3) Animal models: difficult to study disease mechanisms due to inherent ( ⑤ ), poor reproducibility of experiments because of individual animal variations
+A: ① {u:Neuronal} / ② {u:Endocrine} / ③ {u:Immune} — Cell Prolif. 2024 [[DL:28]] / ④ {u:in vitro} / ⑤ {u:species differences} — p.28 'Gut-brain axis organ-on-chip'
+@DL | t=26 바뀐 쪽 · 빈칸(정의 문장) | pr=중 | b= | why=26 바뀐 쪽 새 문장(p.69 loss) · 논문 쪽
+Q: ForensicNet에 대한 설명이다. 빈칸을 채우시오. "Multi-task attention network: ( ① ) backbone with separate sex and age attention branches · ( ② ) combines channel and spatial attention to identify relevant anatomical features · Weighted ( ③ ) loss jointly optimizes age regression and sex classification · Achieved age-estimation MAE of ( ④ ) years and sex-classification accuracy of 99.2%"
+A: ① EfficientNet-B3 / ② CBAM(CAM + SAM) [[DL:69]] / ③ {u:multi-task} — {u:Weighted multi-task loss jointly optimizes age regression and sex classification} / ④ 2.93 — Clinical Applications and Significance [[DL:70]]
 @GAI | t=정의 문단 빈칸 | pr=중 | b= | why=강의 앞부분 정의 쪽 · 이원진 정의 빈칸 꼴
 Q: What's Generative AI? — Generate new and original content, such as images, music, video, text and synthetic data that are similar to ( ① ). A generative model trained to model the probability of observation x ( ② ) = ( ③ ), while a discriminative model trained to model the probability of a label y given some observation x = ( ④ ). 빈칸을 채우시오.
 A: ① human-made content [[GAI:6]] / ② without label / ③ p(x) — Generated samples = Not exist in the original dataset / ④ p(y/x) — Labeled dataset · Prediction 0.83 likely to be a Van Gogh / ⚠ 함정: label이 필요 없는 쪽 = generative model(p(x)) · label y를 맞히는 쪽 = discriminative model(p(y/x))
@@ -214,6 +220,12 @@ A: ① Denoising Diffusion Probabilistic Models(DDPM) [[GAI:32]] / ② mandibula
 @GAI | t=26 새 쪽 · 빈칸(수치·용어) | pr=상 | b= | why=26 새 쪽 · 수치 빈칸(기출에 없던 꼴 한 개)
 Q: Anomaly Localization and Classification of Jaw Cysts and Tumors using ( ① )-Conditioned Diffusion on Panoramic Radiographs — Jaw Lesion Localization: IoU of ( ② ) and AP of ( ③ ). The diffusion backbone and ACN are trained using ( ④ ) panoramic radiographs only, without pathological images. 빈칸을 채우시오.
 A: ① {u:Anatomy} [[GAI:34]] / ② {u:0.65} / ③ {u:0.70} / ④ {u:normal} / 의의 = {u:lesion-focused decision-support cues for clinician review rather than stand-alone diagnosis}
+@GAI | t=26 새 쪽 · 빈칸(정의·연도) | pr=상 | b= | why=26 새 쪽 LLM 정의 문장 · 연도 목록
+Q: Large Language Models (LLM) — Type of AI networks to understand and generate ( ① ) text by learning from ( ② ) datasets. LLM PIPELINE: TRAINING DATA → ( ③ ) → CHAT · IMAGE. EVOLUTION OF LLMS: TEXT ( ④ ) → VOICE 2021 → CODE 2023 → IMAGE ( ⑤ ). 빈칸을 채우시오.
+A: ① {u:human-like} [[GAI:35]] / ② {u:vast} / ③ {u:NEURAL NET} / ④ {u:2020} / ⑤ {u:2025} / Top 5 Language Models of 2025 = {u:GPT-5 · Gemini 2 · Claude 3 · LLaMA 3 · Mistral}
+@GAI | t=26 새 쪽 · 빈칸(정의 문단) | pr=상 | b= | why=26 새 쪽 6상자 정의 문장 · 정의 빈칸 꼴
+Q: From language generation to multimodal multi-agent system — Reasoning LLM: text-to-image generation, text-to-video generation, ( ① ) reasoning, integrated vision-language tasks. Agentic RAG: Plans and validates the acquisition of ( ② ) evidence. Autonomous agent: Pursues ( ③ ) through planning, tools, memory, and feedback. Multi-agent system: Coordinates specialized roles and ( ④ ) expertise. 빈칸을 채우시오.
+A: ① {u:multimodal} [[GAI:43]] / ② {u:external} / ③ {u:goals} / ④ {u:distributed} / Agentic AI ecosystem = {u:Combines models, protocols, data, tools, safety, and evaluation} / LLM 상자 = Natural language understanding · Human-like text generation · Machine translation · Conversational AI · Code generation
 @GAI | t=26 새 쪽 · 빈칸(순서) | pr=상 | b= | why=26 새 쪽 8단계 목록 · 순서 칸
 Q: Evolution of Artificial intelligence — TRADITIONAL AI → DEEP LEARNING → ( ① ) → LARGE LANGUAGE MODELS → ( ② ) → AUTONOMOUS AI AGENTS → ( ③ ) → ( ④ ). 빈칸을 채우시오.
 A: ① {u:FOUNDATION MODELS} [[GAI:37]] / ② {u:REASONING LLMS} / ③ {u:MULTI-AGENT SYSTEMS} / ④ {u:AGENTIC AI}
@@ -266,7 +278,7 @@ A: ① A radiolucent rim around the implant body [[IMP:67]] / ② Radiolucent ga
 Q: 그림은 하악 구치부 임플란트 부위의 치근단방사선사진이다. 이 사진에서 보이는 임플란트 실패 징후(Sign of failure)를 쓰시오.
 A: Fracture of fixture — Sign of failure 목록의 하나 [[IMP:74]] / ① (가림 — 필기) {n:fixture가 부러진 모습}
 @IMP | t=그림빵 · 그림 보고(CBCT 판정) · 짤 변형 | pr=상 | b=I03,I11 | why=6회 짤 축(골유착은 CT ✗) · 사진 판정 꼴 · 26 강조 | f=IMP:61 | m=66.8,79.5,95.5,85.8
-Q: 그림은 하악 구치부 임플란트 식립 후의 파노라마와 CBCT 단면이다. CBCT에서 임플란트 주위가 검게 보이는 것만으로 골유착(osseointegration) 실패라고 판정할 수 있는지 쓰고, 식립 후 골유착을 평가하는 데 권고되는 영상검사를 쓰시오.
+Q: 그림은 하악 구치부 임플란트 식립 후의 파노라마와 CBCT 단면이다. CBCT에서 골유착(osseointegration)이 안 된 것처럼 보이는 것만으로 골유착 실패라고 판정할 수 있는지 쓰고, 식립 후 골유착을 평가하는 데 권고되는 영상검사를 쓰시오.
 A: 판정할 수 없음 — Remark 2: 임플란트와 보철물로 인한 빔 산란으로 CBCT 사용은 제한되고 일상적인 프로토콜로 사용될 수 없음 [[IMP:5]] / 권고 = 파노라마방사선검사 + 구내방사선검사(골유착 확인 = Periapical projection · Long cone paralleling technique) [[IMP:63]] / ① (가림 — 필기) {n:여기서 보기에는 osteointegreation이 안되어있는 것처럼 보이지만 사실은 그렇지 않다는 것!} [[IMP:61]]
 @IMP | t=미출제 · 교수 형식(T/F) | pr=상 | b= | why=학습목표 ③ MRONJ 기출 0 단원 · 정의·명칭·초기 소견
 Q: T/F 5개 — (1) AAOMS(2014) MRONJ 정의에는 노출골(또는 누공으로 probing되는 골)이 8주보다 오래 지속되는 것이 포함된다. (2) 턱뼈에 방사선 치료를 받은 병력이 있어도 MRONJ로 정의할 수 있다. (3) 2014년 AAOMS는 antiresorptive와 antiangiogenic therapies의 위험을 반영하려고 BRONJ를 MRONJ로 바꾸었다. (4) MRONJ의 초기 방사선 소견은 해면골 밀도 감소(decreased cancellous bone density)로 보인다. (5) 2014 AAOMS 병기에서 Stage 0은 괴사골의 임상 증거 없이 비특이적인 임상 소견과 증상이 있는 경우이다.
@@ -318,19 +330,19 @@ Q: 정당화가 확보된 후 실시하는 최적화를 위해 관리해야 할 
 A: ① 방사선발생장치 관리 [[JUS:62]] / ② 영상화질관리 / ③ 환자조사선량관리 — DRL, 방사선노출조건 / 정당화 쪽 = 인지 (Awareness) · 적정성 (Appropriateness) · 감사 (Audit)
 @JUS | t=26 새 표 · 수치 단답 | pr=상 | b=J03 | why=26 새 표 수치 칸 · DRL 짤 축 · 26 예고 p.68-69
 Q: 2024년 치과방사선촬영 진단참고수준에서 성인 파노라마촬영 값(DAP, mGy·cm²)은? 2019년 값과 비교한 변화와, 해외(미국 · 영국 · 일본) 성인 파노라마 진단참고수준과 비교한 결과를 쓰시오.
-A: 2024 성인 파노라마 = {u:354} [[JUS:73]] / 2019 = {u:227} → 증가 [[JUS:71]] / 해외 = {u:미국 100 · 영국 81 · 일본 134} — 우리나라가 높음 [[JUS:76]] / 같은 표 = 구내(하악 대구치) 성인 48 · 소아 31 · 파노라마 소아 224 · 콘빔 CT 성인 1856 · 소아 1350
+A: 2024 성인 파노라마 = 354 [[JUS:73]] / 2019 = {u:227} → 증가 [[JUS:71]] / 해외 = {u:미국 100 · 영국 81 · 일본 134} — 우리나라가 높음 [[JUS:76]] / 같은 표 = 구내(하악 대구치) 성인 48 · 소아 31 · 파노라마 소아 224 · 콘빔 CT 성인 1856 · 소아 1350
 @JUS | t=짤 변형 · 객관식(옳지 않은 것) | pr=상 | b=J04 | why=22 객관식 꼴 그대로 · '옳은 것' → '옳지 않은 것' 판
 Q: 다음 중 옳지 않은 것은? ① 진단참고수준은 진단영상검사별 환자의 피폭선량 분포의 3사분위 값(75%)으로 설정한 값이다 ② 진단참고수준의 단위는 mGy·cm²이다 ③ ALARA는 영상 최적화 개념이다 ④ 선량제한은 진단과 치료를 위해 의료방사선을 사용하는 환자에게도 적용된다 ⑤ "방사선 때문에 받는 위험보다 방사선 촬영을 통한 이득이 더 커야 한다"는 정당화 개념이다
 A: ④ × · 선량제한 — 보기의 「환자에게도 적용」이 틀림 → 진단과 치료를 위해 의료방사선을 사용하는 환자에게는 해당되지 않음 [[JUS:8]] / ① ○ · 진단참고수준 정의 — 분포의 3사분위 값(75%) [[JUS:68]] / ② ○ · 단위 — mGy·cm² [[JUS:69]] / ③ ○ · 최적화 — ALARA(as low as reasonably achievable) [[JUS:57]] / ⑤ ○ · 정당화 — Benefit /risk balance [[JUS:9]]
 @JUS | t=26 새 증례 · 객관식(옳은 것) | pr=상 | b=I03,I09 | why=26 새 목록 · 임플란트 강의 6회 축(추적에 CT ×)
 Q: 치과 영상진단 가이드라인의 권고로 옳은 것은? ① 성인의 치아우식평가를 위한 검사로 CBCT가 적절하다 ② 임플란트를 심은 후 일반적인 추적검사에는 CBCT를 권고한다 ③ 상악의 제3대구치 위치와 상태 확인을 위하여 일차적으로 파노라마 방사선검사가 적절하다 ④ 영구치 맹출장애가 관찰되는 혼합치열기 환자는 일차로 CBCT를 시행한다 ⑤ 씹을 때 통증으로 수직치근파절이 의심되면 일차로 CBCT를 권고한다
-A: ③ ○ · 상악 매복 제3대구치 — {u:일차적으로 파노라마 방사선검사가 적절하다} [[JUS:21]] / ① × · 성인 치아우식 — {u:CBCT는 적절하지 않다(C,III)} · 교익 또는 치근단(A,II) [[JUS:37]] / ② × · 임플란트 추적 — 파노라마방사선검사와 구내방사선검사(A) · {u:CBCT는 인공음영으로 일반적인 추적검사에 사용할 수 없음} [[JUS:46]] / ④ × · 맹출장애 — {u:일차 = 파노라마방사선검사} · 평가가 어려우면 CBCT [[JUS:28]] / ⑤ × · 수직치근파절 — 수평각을 달리한 2장 이상의 구내방사선검사(A) → 부족하면 CBCT(B) [[JUS:18]]
+A: ③ ○ · 상악 매복 제3대구치 — {u:일차적으로 파노라마 방사선검사가 적절하다} [[JUS:21]] / ① × · 성인 치아우식 — CBCT는 적절하지 않다(C,III) · 교익 또는 치근단(A,II) [[JUS:37]] / ② × · 임플란트 추적 — 파노라마방사선검사와 구내방사선검사(A) · {u:CBCT는 인공음영으로 일반적인 추적검사에 사용할 수 없음} [[JUS:46]] / ④ × · 맹출장애 — {u:일차 = 파노라마방사선검사} · 평가가 어려우면 CBCT [[JUS:28]] / ⑤ × · 수직치근파절 — 수평각을 달리한 2장 이상의 구내방사선검사(A) → 부족하면 CBCT(B) [[JUS:18]]
 @JUS | t=다른 강의 축 · 서술(이유) | pr=상 | b=I03,I14,I11 | why=다른 강의 축 · 임플란트 T/F 6회 · 감각이상 서술(20)
 Q: 임플란트를 심은 후 일반적인 추적검사에 CBCT를 사용하지 않는 이유를 쓰고, 예외적으로 CBCT를 촬영하는 경우와 그 목적을 쓰시오.
 A: 이유 = {u:Fixture와 상부 보철물로 인한 인공음영으로 영상 평가에 심각한 간섭을 일으킴 → 식립 후 일반적인 추적검사에 사용할 수 없음} [[JUS:46]] / 추적검사 = 식립한 임플란트의 배치와 골유합, 그리고 임플란트 주변의 뼈 수준 → 파노라마방사선검사와 구내방사선검사(A) [[JUS:18]] / 예외 = {u:식립 후 감각이상이 있는 경우 fixture 제거 여부를 결정하기 위하여 촬영} [[JUS:51]] / 2018 KQ2 = 임플란트와 주변 구조물과의 위치를 확인하고 임플란트 제거여부를 결정하기 위하여 CBCT(A)
-@JUS | t=26 새 증례 · 단답(권고·등급) | pr=상 | b= | why=26 새 목록 · 권고문 2개와 등급 칸
+@JUS | t=26 새 증례 · 단답(권고·등급) | pr=상 | b= | why=26 새 쪽 2-8배 · 권고문 2개와 등급 칸
 Q: 성인의 치아우식평가에 적절한 영상검사 2가지와 그 권고등급·근거수준, 적절하지 않은 검사를 쓰시오. 또 임상검사에 비해 교익방사선영상검사가 인접면 우식을 몇 배 더 확인할 수 있는가?
-A: 적절 = {u:교익방사선영상검사나 치근단방사선검사 (A,II)} [[JUS:37]] / 적절하지 않음 = {u:CBCT (C,III)} / 교익 = {u:인접면 우식을 2-8배 더 확인} [[JUS:38]] / CBCT = 인접면우식 진단능은 구내와 유의한 차이 없음 · 교합면우식은 민감도가 높으나 특이도가 낮다 [[JUS:41]]
+A: 적절 = 교익방사선영상검사나 치근단방사선검사 (A,II) [[JUS:37]] / 적절하지 않음 = CBCT (C,III) / 교익 = {u:인접면 우식을 2-8배 더 확인} [[JUS:38]] / CBCT = 인접면우식 진단능은 구내와 유의한 차이 없음 · 교합면우식은 민감도가 높으나 특이도가 낮다 [[JUS:41]]
 @JUS | t=26 새 증례 · 서술 | pr=중 | b= | why=26 새 목록 · 권고 2문장 · 합병증 2
 Q: 상악의 매복 제3대구치를 평가할 때 일차 영상검사와 CBCT를 고려할 수 있는 조건을 쓰고, 매복 상악 제3대구치 발치 후 합병증 2가지를 쓰시오.
 A: 일차 = {u:상악의 제3대구치 위치와 상태 확인을 위하여 파노라마 방사선검사} [[JUS:21]] / CBCT 조건 = {u:일반방사선영상에서 상악동저 혹은 상악 제2대구치와 근접하고 있는 것이 의심되며 외과적 치아발거술이 결정되었을 경우 좁은 범위의 CBCT} / 합병증 = {u:인접치 치근흡수 · 발치 후 구강 상악동 누공 형성} [[JUS:22]]
@@ -361,22 +373,22 @@ A: ① {u:우식 위험도} [[JUS:19]] / 고위험군 {u:6개월} / 중위험군
 @JUS | t=T/F · 기출에 없던 꼴 | pr=중 | b=J05,J04 | why=최적화 기출 축 문장 뒤집기 · 강주희 T/F 0 · 다른 교수 꼴
 Q: 다음 문장의 T/F를 쓰시오. (1) 높은 선량으로 촬영된 영상이 곧 훌륭한 영상이다 (2) 최적화는 정당화가 확보된 후 실시한다 (3) 다목적 치과용 콘빔CT는 수용가능한 진단 정확성 한도내에서 가장 작은 체적소를 사용해야 한다 (4) 의료방사선에서 환자에게 선량제한은 해당되지 않는다
 A: (1) F — 높은 선량으로 촬영된 영상이 곧 훌륭한 영상은 아니다!(90 kVp, 14 mA vs 70 kVp, 10 mA) [[JUS:58]] / (2) T — 정당화가 확보된 후 최적화를 실시 [[JUS:61]] / (3) F — {u:가장 큰 체적소(가장 낮은 선량)를 사용해야 한다} [[JUS:84]] / (4) T — 의료방사선에서 환자에게 선량제한은 해당되지 않음 [[JUS:56]]
-@JUS | t=26 새 쪽 · 단답 | pr=중 | b= | why=26 새 목록 · 같은 장비 선량 비교 · FOV 권고
+@JUS | t=노출조건 수치 · 단답 | pr=중 | b= | why=같은 장비 선량 비교 · FOV 권고 · 기출 없음
 Q: 같은 치과용 콘빔CT에서 성인과 소아 설정, 작은 FOV와 큰 FOV의 선량(mGy·cm²)을 비교하고, 다목적 치과용 콘빔CT장비의 FOV에 대한 권고를 쓰시오.
-A: 소아 {u:285} vs 성인 {u:570}(80 kV · 8.00 s · 4.0 mA vs 8.0 mA) [[JUS:82]] / 작은 FOV {u:570} vs 큰 FOV {u:2089} [[JUS:85]] / 권고 = {u:다목적 치과용 콘빔CT장비는 여러 크기의 FOV를 제공할 수 있어야 하며, 그것이 환자 선량을 더 낮춘다면 영상 검사는 임상 상황에 맞는 최소한의 FOV로 시행되어야 한다} [[JUS:84]]
-@MIX | t=그림빵·그림 보고·짤 변형 | pr=상 | b=M01,M06 | why=23·22 phlebolith 축 · 기출 예상사진(p.16) 옆 쪽 다른 사진 | f=MIX:17 | m=39.7,61.3,56.1,65.5
-Q: 다음 파노라마 사진의 impression을 쓰시오.
+A: 소아 285 vs 성인 570(80 kV · 8.00 s · 4.0 mA vs 8.0 mA) [[JUS:82]] / 작은 FOV 570 vs 큰 FOV 2089 [[JUS:85]] / 권고 = 다목적 치과용 콘빔CT장비는 여러 크기의 FOV를 제공할 수 있어야 하며, 그것이 환자 선량을 더 낮춘다면 영상 검사는 임상 상황에 맞는 최소한의 FOV로 시행되어야 한다 [[JUS:84]]
+@MIX | t=그림빵·그림 보고·짤 변형 | pr=상 | b=M01,M06 | why=23·22 phlebolith 축 · 기출 사진(p.16) 옆 쪽 | f=MIX:17 | oid=RAD:P:다음파노라마사진의impression을쓰시오_83d9b2 | m=39.7,61.3,56.1,65.5
+Q: 다음 파노라마 사진에서 하악 부위에 여러 개 보이는 불투과상의 impression을 쓰시오.
 A: phlebolith [[MIX:17]] / ① (가림 — 필기) {n:이것도 똑같이 phlebolith · 오래되어 악골 변화까지 생긴 것으로 보인다} / ⚠ 함정: phlebolith는 현상 이름 · 진단명은 venous malformation [[MIX:16]] / {e:{n:26 수업: 땡시 빈출}}(25년도에도 강조함)
 @MIX | t=단답(현상 ↔ 진단명) | pr=중 | b=M01 | why=23·22 짤 축 문장 · 26 필기 '현상이고 진단명은'
 Q: 동심원 형태로 여러 개 보이며 정맥 저류에 의해서 혈액이 고이고 석회화된 연조직 석회화를 무엇이라 하는가? 또 그 진단명은?
-A: 현상 = phlebolith / 진단명 = venous malformation [[MIX:16]] / ⚠ 함정: 기출 답(Phlebolith)은 현상 이름 · 진단명과 바꿔 쓰지 않기
-@MIX | t=그림빵·그림 보고·감별 짝 | pr=상 | b=M02 | why=23·22 FOD 축 · 'FOD랑 감별해야하는 것' 짝 사진 | f=MIX:36 | m=35.6,21.6,62.0,32.8
+A: 현상 = {n:phlebolith} / 진단명 = {n:venous malformation} [[MIX:16]] / ⚠ 함정: 기출 답(Phlebolith)은 현상 이름 · 진단명과 바꿔 쓰지 않기
+@MIX | t=그림빵·그림 보고·감별 짝 | pr=상 | b=M02,K15 | why=23·22 FOD 축 짝 사진 · COF 기출(21 다른 강의) | f=MIX:36 | m=35.6,21.6,62.0,32.8
 Q: 다음 파노라마 사진의 impression을 쓰고, FOD와 구별되는 영상 소견을 쓰시오.
 A: ossifying fibroma [[MIX:36]] / ① (가림 — 필기) {n:이것도 일종의 mixed lesion · FOD랑 감별해야하는 것 · 진단명: ossifiying fibroma · 팽창하는 모습이 특징적 · 국소적이고 tumor같음, 가운데를 중심으로 사방으로 팽창하는 그런 소견 · 이거는 tumor로 구분되기도 함} / FOD와 구별 = {n:국소적 · 가운데를 중심으로 사방으로 팽창 · 내부에 불투과상 물질} ↔ FOD = {n:하악에 굉장히 전형적인 mixed(상악에도)} [[MIX:35]]
 @MIX | t=단답(설명 → 약어 · 기출 꼴 바꿈) | pr=상 | b=M02 | why=23·22 FOD 2회 축 · 사진 대신 설명 · 풀이 두 가지
 Q: 치아와 관련이 없는 mixed lesion으로, 하악에 굉장히 전형적으로(상악에도) 나타나며 Periapical Cemento-Osseous Dysplasia가 굉장히 심화된 모습으로 보는 병소의 약어를 쓰시오.
 A: FOD [[MIX:35]] / ⚠ 함정: 약어 풀이 — JB 해설 Florid osseous dysplasia(상하악 동시에 광범위 · Mixed lesion) ↔ 26 필기 {n:fibrous osseous dysplasia}
-@MIX | t=그림빵·그림 보고·감별 짝 | pr=상 | b=M05,M06 | why=22 과두 앞 multiple 기출(p.42) 짝 사진 · '감별할 줄 알아야함' | f=MIX:41 | m=19.7,25.9,36.8,31.7
+@MIX | t=그림빵·그림 보고·감별 짝 | pr=상 | b=M05,M06 | why=22 과두 앞 multiple 기출(p.42)의 짝 사진 | f=MIX:41 | m=19.7,25.9,36.8,31.7
 Q: 다음 파노라마 사진에서 우측 과두 앞 불투과상의 impression을 쓰고, 양측 과두 앞에 multiple하게 보이는 병소와 구별되는 점을 쓰시오.
 A: osteochondroma [[MIX:41]] / ① (가림 — 필기) {n:우측 condyle 앞에 osteochondroma · 이렇게 TMJ 앞에 뾰족 튀어나옴 · multiple 하게 나타나지 않음} / 구별 = {n:뾰족 · multiple 하게 나타나지 않음} ↔ synovial chondromatosis = {n:양측성으로 과두 앞쪽 multiple · condyle capsule 앞쪽에 분리 · 젊은 나이에서는 안보임} [[MIX:42]] / ⚠ 함정: 22년 기출(강의 그림 — 양측 과두 앞)의 JB 답은 osteochondromatosis
 @MIX | t=서술(감별 — 그 교수 기출에 없던 꼴) | pr=중 | b=M05 | why=22 기출 쪽 짝 · 26 필기 '감별할 줄 알아야함' · 서술 꼴
@@ -385,22 +397,22 @@ A: osteochondroma = {n:우측 condyle 앞 · TMJ 앞에 뾰족 튀어나옴 · m
 @MIX | t=그림빵·그림 보고·짤 변형 | pr=상 | b=M04 | why=22 osteopetrosis 축 · JB엔 사진 없음 → 26 사진 | f=MIX:40 | m=39.1,10.9,65.2,20.7
 Q: 다음 파노라마 사진의 impression을 쓰고, 이 환자에게 잘 생기는 병을 쓰시오.
 A: osteopetrosis [[MIX:40]] / ① (가림 — 필기) {n:모든 뼈가 치밀골에 해당되는 것 · 뼈 전체가 아주 하얗게 보이는 특징 · 환자 스스로가 본인 병을 알고 있음 · density가 이렇기 때문에 골수염에 매우 취약함 · 하악관이 작음} / 잘 생기는 병 = {n:골수염(매우 취약)} / ⚠ 함정: 22년 문제 단서 '하악관이 두드러져' ↔ 26 필기 '하악관이 작음'
-@MIX | t=그림빵·그림 보고·짤 변형 | pr=상 | b=M07 | why=21 FD 축(2~4년 전 1회) · 26 사진 하악 국한 mature stage | f=MIX:34 | m=60.0,79.6,90.8,88.1
-Q: 다음 파노라마 사진의 impression을 쓰고, 이 병소가 여러 골에 이환되어 악골 쪽에 나타날 때와 한 골에만 집중될 때의 이름을 쓰시오.
-A: fibrous dysplasia(하악에 국한된 FD · mature stage) [[MIX:34]] / ① (가림 — 필기) {n:하악에 국한된 FD라고 볼 수 있음 · 하악하연은 그냥 보이는 구조는 아니고 찾아야 보이는 구조임 → 그러나 여기는 너무 뚜렷하게 보인다 → 즉 주변에 radiopacity가 올라가 있는 것 · mature stage의 FD임} / 여러 골 · 악골 쪽 = {n:craniofacial} / 한 골에만 = {n:monostotic} [[MIX:32]]
+@MIX | t=그림빵·그림 보고·짤 변형 | pr=상 | b=M07 | why=21 FD 축(2~4년 전 1회) · 하악 국한 mature FD | f=MIX:34 | oid=RAD:P:다음파노라마사진의impression을쓰고이병_ba267b | m=60.0,79.6,90.8,88.1
+Q: 다음 파노라마 사진의 impression을 쓰고, 이 병소가 한 골에만 집중된 경우와 악골 쪽에 나타나는 경우를 각각 무엇이라 하는지 쓰시오.
+A: fibrous dysplasia(하악에 국한된 FD · mature stage) [[MIX:34]] / ① (가림 — 필기) {n:하악에 국한된 FD라고 볼 수 있음 · 하악하연은 그냥 보이는 구조는 아니고 찾아야 보이는 구조임 → 그러나 여기는 너무 뚜렷하게 보인다 → 즉 주변에 radiopacity가 올라가 있는 것 · mature stage의 FD임} / 한 골에만 집중 → {n:monostotic} / 악골 쪽 → {n:craniofacial} [[MIX:32]]
 @MIX | t=그림빵·그림 보고·다른 강의 축 | pr=상 | b=K03,K09 | why=타석 기출(23·22 다른 강의) · 연조직 석회화 행 · 하연 분리 | f=MIX:10 | m=71.6,52.2,97.0,63.6
 Q: 다음 파노라마 사진에서 하악 하연 근처 둥근 불투과상의 impression을 쓰고, 확진에 도움이 되는 방법을 쓰시오.
 A: 타석 [[MIX:10]] / ① (가림 — 필기) {n:density를 가만히 보면 골과 비슷하긴 하지만 골 내에 있지는 않다 · 만약 하악하연에 있는 거라면, 하연과 연결되어있어야한다 → 그러나 지금 보면 완전히 분리되어있다 · 즉, 타석!} / 확인 = {n:파노라마를 하나 더 찍었을 때 위치가 변하면 거의 100% 타석} / 하악골과 연결되어 있으면 = osteosclerosis({n:CT상에서 cortical bone이 뭉쳐져 있는 것 확인}) [[MIX:12]]
-@MIX | t=그림빵·그림 보고·짤 변형 | pr=중 | b=M08 | why=20 stylohyoid 기출 축 · JB엔 사진 없음 → 26 사진 | f=MIX:13 | m=36.2,11.2,63.4,16.5
+@MIX | t=그림빵·그림 보고·짤 변형 | pr=상 | b=M08 | why=탈 자리 연조직 석회화 다른 행 · 20 stylohyoid 축 | f=MIX:13 | m=36.2,11.2,63.4,16.5
 Q: 다음 파노라마 사진에서 양쪽 표시 부위의 소견을 쓰고, 어떤 임상증상이 함께 있을 때 진단명을 붙일 수 있는지 쓰시오.
 A: stylohyoid ligament의 calcification → eagle syndrome [[MIX:13]] / ① (가림 — 필기) {n:stylohyoid ligament의 calcification이 보인 것 = eagle syndrome · 임상증상: 고개를 돌릴 때 소리가 나고, 목이 뻣뻣하다 · 임상증상을 동반한 영상소견이 있다면 석회화로 볼 수 있음} / 임상증상 = {n:고개를 돌릴 때 소리가 나고 목이 뻣뻣}
-@MIX | t=그림빵·그림 보고·짤 변형 | pr=중 | b=M09 | why=20 lymph node 기출 축 · 26 같은 쪽 사진 | f=MIX:14 | m=58.2,69.3,81.0,77.8
+@MIX | t=그림빵·그림 보고·짤 변형 | pr=상 | b=M09 | why=탈 자리 연조직 석회화 다른 행 · 20 lymph node 축 | f=MIX:14 | m=58.2,69.3,81.0,77.8
 Q: 다음 파노라마 사진에서 하악각 부근 여러 개의 불투과상의 impression을 쓰고, 그렇게 판단한 형태 특징을 쓰시오.
 A: lymph node(calcification) [[MIX:14]] / ① (가림 — 필기) {n:multiple하게 무정형으로 생긴 것 · 가장 대표적인 것: lymph node · 위치는 다양한 곳에 여기저기 나타날 수 있는데, 형태가 불규칙한 것이 특징임 · 형태만으로 lymph node라고 예상가능함}
-@MIX | t=그림빵·그림 보고·다른 강의 축 | pr=중 | b=K08 | why=osteoma 기출(22·21 다른 강의) · 연조직 석회화 행 | f=MIX:15 | m=30.4,7.5,75.8,15.7
+@MIX | t=그림빵·그림 보고·다른 강의 축 | pr=상 | b=K08 | why=기출 쪽(p.16) 옆 쪽 · osteoma 기출(22·21 다른 강의) | f=MIX:15 | m=30.4,7.5,75.8,15.7
 Q: 다음 파노라마 사진에서 양쪽 뺨 부위(원 표시)의 소견과 진단명을 쓰시오.
 A: multiple miliary osteoma cutis [[MIX:15]] / ① (가림 — 필기) {n:이거 잘 안보일 것임 · 뺨 부위에 multiple하게 생긴 calcification이 관찰되는 것 · 뺨이므로 연조직만 있어야하는데, 불투과상이 있음 · homogenous함, 지저분하게 있기도 함 · multiple miliary osteoma cutis: 피부의 진피나 피하조직에 작고 단단한 뼛조각(이소성 골 형성)이 여러개 생기는 질환}
-@MIX | t=그림빵·그림 보고·짤 변형 | pr=상 | b=M03 | why=23 tonsillolith 축 · 기출 예상사진(p.18)의 CT 쪽 · 확대·흐림 이유 | f=MIX:19 | m=69.6,35.0,83.4,37.5;25.6,56.9,44.9,61.0
+@MIX | t=그림빵·그림 보고·짤 변형 | pr=상 | b=M03 | why=23 tonsillolith 축 · 기출 사진(p.18)의 CT 쪽 | f=MIX:19 | m=69.6,35.0,83.4,37.5;25.6,56.9,44.9,61.0
 Q: 같은 환자의 파노라마와 CT axial 사진이다. ramus에 겹쳐 보이는 불투과상의 impression을 쓰고, 파노라마에서 이 상이 확대되고 흐리게 보이는 이유를 쓰시오.
 A: tonsillolith(편도결석) [[MIX:19]] / ① (가림 — 필기) {n:CT 상에서 목 앞에 위치한 편도결석} / ② (가림 — 필기) {n:파노라마를 촬영하는 상층에서 멀리 떨어져있으므로 상이 확대되어 보이고 흐리게 나타남} / 임상 = {n:보통 증상 없음 — 증상이 나타나면 수술} [[MIX:18]]
 @MIX | t=그림빵·그림 보고·26 강조 | pr=중 | b= | why=26·25 필기 '땡시 빈출' 별표 · 이 과목 기출 없음(수업 신호) | f=MIX:31 | m=36.7,12.1,57.8,27.6
@@ -409,10 +421,10 @@ A: 체루비즘 [[MIX:31]] / ① (가림 — 필기) {n:땡시 빈출 · 하악�
 @MIX | t=그림빵·그림 보고·다른 강의 축 | pr=상 | b=R04 | why=골수염 기출(23 다른 강의) · 치과에서 제일 많이 진단되는 병 | f=MIX:20 | m=29.2,21.9,61.8,31.7
 Q: 다음 파노라마 사진에서 좌우를 비교하여 우측 하악의 소견과 impression을 쓰고, #47 부위 불투과상의 정체와 처치를 쓰시오.
 A: 골수염 [[MIX:20]] / ① (가림 — 필기) {n:치과에서 제일 많이 진단되는 병 · 양쪽을 비교해보면 좌측은 정상적인 trabecular bone의 형태 · 우측은 전체적으로 high density의 sclerosis → 골수염 · 원인: #47 안에 불투과상 (부골!) → 이것을 몸은 외부물질이라 인식하기 때문에 염증 발생 → 없애야지만 healing가능} / #47 불투과상 = 부골({n:혈류공급 부족으로 썩어가는 뼈 → 절제해야함}) [[MIX:21]]
-@MIX | t=나열(mixed lesion — 그 교수 기출에 없던 꼴) | pr=중 | b=M02,M07 | why=강의 제목 축 'mixed' · FOD(23·22)·FD(21) 기출 묶음 · 나열 꼴
+@MIX | t=나열(mixed lesion — 그 교수 기출에 없던 꼴) | pr=중 | b=M02,M07 | why=강의 제목 'mixed' · FOD(23·22)·FD(21) 묶음 나열
 Q: 치아와 관련이 없는 병소 중 영상소견에서 mixed lesion으로 표현하는 것 네 가지를 쓰시오.
 A: ① 골수염 — {n:중간에 파괴 양상 + 주변에 sclerotic change → 영상소견을 작성할 때 mixed lesion라고 표현함} [[MIX:27]] / ② fibrous dysplasia — {n:mixed lesion의 가장 대표주자} [[MIX:32]] / ③ FOD — {n:굉장히 전형적인 mixed} [[MIX:35]] / ④ ossifying fibroma — {n:이것도 일종의 mixed lesion · FOD랑 감별해야하는 것} [[MIX:36]]
-@MIX | t=나열(허상 — 강의 앞부분 단답 자리) | pr=중 | b= | why=기출 0인 강의 앞부분(p.2) · 증례(p.48)에서도 허상 · 4가지 목록
+@MIX | t=나열(허상 — 강의 앞부분 단답 자리) | pr=중 | b= | why=기출 0인 강의 앞부분(p.2) · 증례(p.48)도 허상
 Q: 파노라마에서 귀걸이처럼 한쪽에 있는 물체가 만드는 ghost image(허상)의 특징 네 가지를 쓰시오.
 A: ① 물체의 반대편에서 나타남 ② 모양은 그대로 보임 ③ 다만 blurring이 되어서 형태가 뚜렷하지 않음 ④ 확대됨(26 필기 p.2) [[MIX:2]] / 이중상 = {n:인체 중심의 구조는 양쪽에 데칼코마니처럼 나타남(원래 위치인 가운데에도)} [[MIX:3]]
 @MIX | t=그림빵·그림 보고·증례 | pr=하 | b= | why=26 증례 글 · 허상 + odontoma(기출 없음) | f=MIX:48 | m=57.6,72.1,78.9,84.8
@@ -466,7 +478,7 @@ A: 1) / 1) ○ · 치주농양 — 치주낭에서 발생 · 치주낭 입구가
 @PER | t=기출 쪽 다른 칸 · 교수 형식(단답) | pr=상 | b=P10 | why=23 탈 기출 쪽(p.52) 다른 칸 · 슬라이드 문장 그대로 | f=PER:52
 Q: 다근치 분지부 골결손의 초기 방사선 소견은 무엇이며, 상악과 하악 중 관찰이 어려운 부위는?
 A: 초기 — 분지부의 치주인대강이 확대된 상 / 관찰이 어려운 부위 — 상악 구치부 [[PER:52]] / cf. 치조열개 — 협측이나 설측으로 방사선불투과성선 [[PER:55]]
-@PER | t=미출제 · 짝 뒤집기(T/F) | pr=중 | b=P24 | why=기출 없는 중증 평가 축(활성도) · 짝 뒤집기 | f=PER:51
+@PER | t=기출 쪽 옆 칸 · 짝 뒤집기(T/F) | pr=중 | b=P24,P18 | why=기출 쪽(p.48·42) 옆 칸 활성도(p.51) · 짝 뒤집기 | f=PER:51
 Q: T/F — (1) 활성적 골파괴는 평활한 치조골 파괴와 골경화를 보인다. (2) 비활성적 골파괴는 평활한 치조골 파괴와 골경화를 보인다. (3) 골 파괴의 방향은 수평적, 수직적 두 가지이다. (4) 국소적인 골파괴는 전신질환과의 연관성을 먼저 확인한다.
 A: (1) F · 활성적 — 불규칙한 치조골 파괴, 골경화 없음 → 보기의 「평활·골경화」가 틀림 [[PER:51]] / (2) T · 비활성적 — 평활한 치조골 파괴, 골경화 / (3) T · 골 파괴의 방향 — 수평적, 수직적 [[PER:48]] / (4) F · 골파괴의 위치 — 국소적은 국소인자확인 · 전반적이 전신질환과의 연관성 확인 → 국소·전반을 바꿈 [[PER:42]]
 @PER | t=미출제 · 26 강조 표 · 빈칸(수치) | pr=중 | why=26·25 수업 강조 표 · 기출 0(강조만 — 중) · 수치 빈칸 | f=PER:4
@@ -484,7 +496,7 @@ A: 주변 sclerotic change의 유무 — {n:치주염은 염증이기 때문에 
 @PER | t=짤 변형(꼴 바꿈) · 아닌 것 | pr=중 | b=P21 | why=20·12 축 '알 수 있는 것' → '아닌 것' · 관찰목록 15 | f=PER:22
 Q: 치주질환평가를 위한 방사선영상의 관찰목록에 해당하지 않는 것은? 1) 잔존 치조골의 양 2) 이개부의 골결손 3) 치주낭의 깊이 4) 치근의 길이, 형태, crown/root ratio 5) 치조골 파괴와 상악동저와의 관계
 A: 3) / 3) × · 방사선사진의 한계 ③ — 치은과 치주낭 등 연조직의 상태를 직접 평가하기 어렵다 [[PER:23]] / 1)·2)·4)·5) ○ · 관찰목록 15 — 1. 잔존 치조골의 양 · 3. 이개부의 골결손 · 8. 치근의 길이, 형태, crown/root ratio · 10. 치조골 파괴와 상악동저와의 관계 [[PER:22]]
-@PTL | t=그림빵 · 그림 보고 진단(옛 교수 꼴) | pr=상 | b=K06 | why=단순골낭 기출 22·21 · 26 새 사진 같은 진단 | f=PTL:12 | m=30.7,56.5,56.0,63.0
+@PTL | t=그림빵 · 그림 보고 진단(옛 교수 꼴) | pr=상 | b=K06,R14 | why=단순골낭 기출 22·21 · 26 새 사진 같은 진단 | f=PTL:12 | m=30.7,56.5,56.0,63.0
 Q: 하악 구치부 구내방사선사진과 파노라마다. 병소의 impression(진단명)을 쓰고, 그렇게 판단한 까닭을 병소의 크기와 피질골로 쓰시오.
 A: 진단 = simple bone cyst [[PTL:12]] / ① (가림 — 필기) {n:크기가 무조건 침범했어야하는 사이즈 → 병소가 굉장히 얌전한 양상 · 진단) simple bone cyst(보통 물로 차있음)} / 까닭(p.11) = {n:buccal·lingual cortical bone을 모두 침범하지 않아서 trabecular pattern이 보임} [[PTL:11]] / 슬라이드 목록 = 치아와 무관한 병적 투과상(Pathologic radiolucency: unrelated to the tooth)의 Simple bone cyst [[PTL:1]]
 @PTL | t=그림빵 · 그림 보고 진단(감별 짝) | pr=상 | b=K06,K07 | why=기출 두 진단(단순골낭·치근흡수 종양)이 한 쪽에 | f=PTL:13 | m=44.8,78.8,76.0,88.6
@@ -493,13 +505,16 @@ A: 왼쪽 = simple bone cyst [[PTL:13]] / 오른쪽 = benign tumor / 가른 소�
 @PTL | t=그림빵 · 그림 보고 진단(옛 교수 꼴) | pr=상 | b=K07,K04,K22 | why=기출 ameloblastoma(22·21·20)·malignancy(23) | f=PTL:25 | m=35.4,29.1,67.7,35.5
 Q: 구내방사선사진 두 장이다. 왼쪽과 오른쪽의 impression을 쓰고, 각각의 판단 근거를 한 가지씩 쓰시오.
 A: 왼쪽 = ameloblastoma(benign tumor) [[PTL:25]] / 오른쪽 = malignancy / ① (가림 — 필기) {n:왼쪽: root를 다 잘라먹은 것으로 보이니 benign tumor 중 ameloblastoma / 오른쪽: 치수염 vs malignancy → 이 환자는 주위 sclerotic change가 없으므로 malignancy임} / ⚠ 함정: 오른쪽은 치수염처럼 보이지만 주위 sclerotic change가 '없어서' 악성
+@PTL | t=그림빵 · 그림 보고 고르기·단답(새 교수 꼴 — 허민석 22 땡시) | pr=상 | b=R10,R11,K04 | why=허민석 22·21 감별점 기출 꼴 · 26 p.25 같은 감별 | f=PTL:25 | m=35.4,29.1,67.7,35.5
+Q: 구내방사선사진 두 장이다. (1) 왼쪽 사진의 진단명을 고르시오(양성, 악성, 감염성, 섬유성) (2) 오른쪽 사진의 진단명을 고르시오(양성, 악성, 감염성, 섬유성) (3) 두 병소의 감별 포인트를 쓰시오.
+A: (1) 양성 — benign tumor 중 ameloblastoma [[PTL:25]] / (2) 악성 — malignancy / (3) 감별 포인트 = 치근흡수 여부(왼쪽 root를 다 잘라먹음) · 오른쪽은 주위 sclerotic change 없음(치수염과 감별) / ① (가림 — 필기) {n:왼쪽: root를 다 잘라먹은 것으로 보이니 benign tumor 중 ameloblastoma / 오른쪽: 치수염 vs malignancy → 이 환자는 주위 sclerotic change가 없으므로 malignancy임} / 같은 감별 = p.13 {n:병소가 상당히 공격적이어서 치근흡수 나타남 → benign tumor} [[PTL:13]]
 @PTL | t=그림빵 · 그림 보고 진단(옛 교수 꼴) | pr=상 | b=K02 | why=23 기출 #28 dentigerous cyst · 26 새 사진 | f=PTL:28 | m=73.3,33.7,81.9,37.0
 Q: 파노라마 사진이다. 좌측 상악 제3대구치(#28) 치관 주위 병소의 impression을 쓰고, 치관 주위 투과상 Pathology 세 갈래를 쓰시오.
 A: impression = dentigerous cyst [[PTL:28]] / ① (가림 — 필기) {n:dentigerous cyst} / 치관 주위 Pathology 세 갈래 = Inflammation – pericoronitis · Odontogenic cysts and tumors – Dentigerous cyst, Odontogenic keratocyst, Ameloblastoma, Ameloblastic fibroma, etc. · malignancy [[PTL:2]]
-@PTL | t=그림빵 · 그림 보고 진단(감별 짝) | pr=상 | b=K18 | why=26 새 쪽 감별 짝 · 치조백선 이어진 단방성 투과상 기출(20) | f=PTL:7 | m=30.2,11.0,68.7,20.9
+@PTL | t=그림빵 · 그림 보고 진단(감별 짝) | pr=상 | b=K18,R02,I01 | why=NPC 축 기출 24·23·22(다른 강의) · 26 새 쪽 감별 짝 | f=PTL:7 | m=30.2,11.0,68.7,20.9
 Q: 상악 전치부 구내방사선사진 두 장이다. 왼쪽과 오른쪽의 진단을 쓰고, 둘을 가르는 소견을 PDL로 쓰시오.
 A: 왼쪽 = periapical cyst [[PTL:7]] / 오른쪽 = NPC(Nasopalatine canal cyst) / ① (가림 — 필기) {n:왼쪽: periapcial cyst · pdl과 연결되어있고 치근단의 pdl이 없음 / 오른쪽: NPC · Pdl과 연결되어있지 않고 치근단의 PDL이 보임 → 치근단에서 유래한 cyst가 아님을 알 수 있음} / 슬라이드 목록 = Nasopalatine canal cyst는 치아와 무관한 병적 투과상 [[PTL:1]]
-@PTL | t=단답(증례 · 촬영 순서) | pr=상 | b=K23,K11 | why=26 새 증례 글 · 허민석 22 촬영법 꼴 · OKC 기출(20) | f=PTL:8 | m=54.0,22.8,78.5,27.5
+@PTL | t=단답(증례 · 촬영 순서) | pr=상 | b=K23,K11,R15 | why=26 새 증례 글 · 허민석 22 촬영법 꼴 · OKC 기출(20) | f=PTL:8 | m=54.0,22.8,78.5,27.5
 Q: 27/F, L/C의뢰) #25 apex 부위에 지름 2.5cm 정도의 lesion이 방사선상에서 관찰됨. S) 1~2개월 전부터 그쪽이 약간 신경 쓰이게 불편합니다. — 파노라마에서 periapical cyst보다 다른 병소를 의심(r/o)한 소견과 그 진단, 이어서 찍은 촬영 두 가지와 최종 결론을 쓰시오.
 A: 의심 소견 = 치근단에 pdl이 보임 [[PTL:8]] / r/o = OKC / ① (가림 — 필기) {n:25번의 치근단 양상을 보니까 periapical cyst일 가능성이 높지만 치근단에 pdl이 보임 → r/o) OKC} / 촬영 = IO(구내 — {n:lamina dura가 살아있음}) → CT [[PTL:9]] / 결론 = {n:그냥 septa였음 — 정상}
 @PTL | t=단답(나열) · 26 바뀐 쪽 | pr=상 | b=K18,K02,K07 | why=26 바뀐 쪽 목록 · 기출 진단 5개가 든 분류 | f=PTL:2
@@ -531,7 +546,7 @@ Q: 47/F, L/C에서 아래 앞니 병소 있다고 큰 병원에 가보라고 했
 A: 까닭 = margin이 뚜렷하지 않음 [[PTL:23]] / ① (가림 — 필기) {n:43번 주위 · Margin이 뚜렷하지 않음 → 바로 엔도하지 말고 추가적인 검사를 해라} / 증례 = #43 EPT(+, 44/80) · per(-) · mob(-) · pal(-) / CT = {n:그렇게 radiolucent하지 않음 → radiopaque한 물질이 생겨나는 중} [[PTL:24]]
 @PTL | t=그림빵 · 그림 보고 진단(옛 교수 꼴) | pr=중 | b=K17,K16 | why=#37·38 판독문 기출(20·21) · 26 새 사진 | f=PTL:27 | m=82.7,62.3,89.5,65.7
 Q: 파노라마 사진이다. 하악 제3대구치 치관 주위 투과상의 impression을 쓰고, 치관 주위 Pathology 중 염증에 해당하는 것을 쓰시오.
-A: impression = pericoronitis [[PTL:27]] / ① (가림 — 필기) {n:pericoronitis} / 치관 주위 염증 = Inflammation – pericoronitis [[PTL:2]] / 같은 사진 꼴 = p.26 구내 두 장 pericoronitis [[PTL:26]]
+A: impression = pericoronitis [[PTL:27]] / ① (가림 — 필기) {n:pericoronitis} / 치관 주위 염증 = Inflammation – pericoronitis [[PTL:2]] / 같은 진단의 구내 사진 = p.26 오른쪽(왼쪽 사진은 26 필기 없음) [[PTL:26]]
 @PTO | t=그림빵 · 26 새 쪽 모식도 라벨 | pr=상 | b=K14 | why=26 새 슬라이드 라벨 5 · osteosclerosis·COD 기출(21) 축 | f=PTO:27 | m=16.2,16.1,34.9,24.4;31.7,23.5,44.3,31.7;42.7,13.8,58.2,22.2;55.6,25.2,74.5,29.6;64.2,17.9,84.6,21.8;60.3,1.5,87.0,13.6
 Q: 그림은 치근 주위 방사선불투과상 다섯 가지를 그린 모식도(Radiodontics.com)다. 가린 ①~⑤의 이름을 쓰고, 다섯을 구별하는 점을 한 가지씩 쓰시오.
 A: {u:① Cemento-osseous Dysplasia} [[PTO:27]] / {u:② Condensing Osteitis} / {u:③ Idiopathic Osteosclerosis} / {u:④ Hypercementosis} / {u:⑤ Cementoblastoma} / ⑥ (가림 — 필기) 구별 = {n:COD 불투과상 투과상 혼재 · Condensing osteitis 골염, PA lesion이 있음 · osteosclerosis 치근과 붙어있을 수도 아닐 수도 · hypercementosis PDL은 있지만 치근이 두꺼워짐 · Cementoblastoma 치근이 잘려있어 보임}
@@ -580,3 +595,9 @@ A: ④ × · 목록 두 칸 — sialolith는 「Peri-tooth radiopacities (unrela
 @PTO | t=서술(감별) | pr=중 | b=K14 | why=osteosclerosis 기출(21) 축 · 이 강의 사진 8쪽에 나옴
 Q: osteosclerosis를 hypercementosis · cementoblastoma · COD와 구별하는 단서를 이 강의 사진 필기에서 세 가지 이상 쓰시오.
 A: {n:CT에서는 전혀 팽창 없음}(p.4 · 19) [[PTO:4]] / {n:PDL, lamina dura가 그래도 남아있음}(p.26 — 옆 cementoblastoma는 rim이 보임) [[PTO:26]] / {n:pdl, 치근 멀쩡}(p.11 — 옆 hypercementosis는 치아의 구조 중 일부) [[PTO:11]] / 모식도 {u:Idiopathic Osteosclerosis} = {n:치근과 붙어있을 수도 아닐 수도} · COD = {n:불투과상 투과상 혼재} [[PTO:27]] / {n:같은 환자 — 투과상을 보일 때도 불투과상을 보일 때도 둘다 osteosclerosis · endo가 필요없었을 것}(p.17)
+@PTO | t=그림빵 · 그림 보고 감별(좌우 판정) | pr=중 | b=K14 | why=true ② 예상 0 · osteosclerosis 기출(21) 짝 | f=PTO:11 | m=37.0,13.5,61.8,20.6
+Q: 상악 구내방사선사진 두 장이다. 왼쪽과 오른쪽 불투과상의 진단명을 각각 쓰고, 구별한 근거를 하나씩 쓰시오.
+A: 왼쪽 = hypercementosis [[PTO:11]] / 오른쪽 = osteosclerosis / ① (가림 — 필기) {n:왼쪽 치아의 구조 중 일부임 · 오른쪽 pdl, 치근 멀쩡} / 모식도 {u:Hypercementosis} = {n:PDL은 있지만 치근이 두꺼워져있음} [[PTO:27]] / p.2 칸 = hypercementosis → Peri-tooth true radiopacities · osteosclerosis → Peri-tooth radiopacities (unrelated to tooth) [[PTO:2]]
+@PTO | t=그림빵 · 그림 보고 소견(원인 차례) | pr=상 | b=K14 | why=osteosclerosis 기출 쪽 p.17 바로 앞 쪽 · true ④ | f=PTO:16 | m=36.5,4.5,68.0,19.5
+Q: 하악 구치부 구내방사선사진 두 장이다(오른쪽 빨간 동그라미 2). 왼쪽 사진을 어떻게 보는지 쓰고, 오른쪽 사진의 소견을 원인부터 차례로 쓰시오.
+A: 왼쪽 = 정상 [[PTO:16]] / ① (가림 — 필기) 오른쪽 = {n:inlay distal 부분의 아래로 secondary caries가 있고, mesial root 끝에 PA lesion이 있음 · 염증 주위로 sclerotic change가 있음} / 모식도 {u:Condensing Osteitis} = {n:골염, PA lesion이 있음} [[PTO:27]] / p.2 Peri-tooth true radiopacities = sclerosing osteitis [[PTO:2]]

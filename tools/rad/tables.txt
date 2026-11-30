@@ -161,7 +161,7 @@ R: **해부 구조 분할** | Canal-Net(하악관 — {r:convLSTM} · {r:MPL}) �
 R: **병소 탐지·분류** | YOLOv3 modified = {r:detection + classification}(DC · PC · OKC · AB) · CACSNet = {r:Cascaded} classification → segmentation | YOLOv3 Mean AP 0.79 → 0.88 · AUC 0.94 / CACSNet AUC {r:0.996} · Dice 0.722 | {n:YOLOv3는 segmentation이 아닌 detection + classification} | {jb:L01}
 R: **2D · 2.5D · 3D 비교** | 상악동·병소 = {r:2.5D majority ensemble}(DSC 0.973 · 0.875) · 하악관 = {r:3D-UNet} · 부비동 = {r:Hybrid networks}(Swin UNETR · CoTr) | same constraint of memory capacity · MSL = MS − MSA | — | —
 R: **치주 · 사랑니–하악관** | Deep Learning Hybrid = {r:Mask R-CNN} + Percentage rate analysis → stage · M3–MC = {r:signed distance map (SDM)} → buccal · lingual | ICC Automatic–Professor 0.86 · CBCT + SDM 100% · IAN injury 0.35–8.4% / {u:M3CNet 5-class(mAttUNet → SDM → DenseAttNet)} | RBL if CAL not available | —
-R: **수술 계획 · 법의학** | SinusC-Net = {r:D-Net}(3D heatmap) + {r:C-Net}(3D distance-guided) → ABC 5 · NHP-Net = 3D skull point clouds · ForensicNet = EfficientNet-B3 + {u:CBAM} | SinusC-Net 97% · AUC 0.95 / NHP {r:1.918° ± 1.099°} / {u:3D cephalometry MRE 1.19 mm · SDR 86.46% at 2 mm} / ForensicNet MAE {r:2.93 years} · 99.2% | crestal vs lateral ← residual bone height (RBH) | —
+R: **수술 계획 · 법의학** | SinusC-Net = {r:D-Net}(3D heatmap) + {r:C-Net}(3D distance-guided) → ABC 5 · NHP-Net = 3D skull point clouds · ForensicNet = EfficientNet-B3 + CBAM · {u:weighted multi-task loss} | SinusC-Net 97% · AUC 0.95 / NHP {r:1.918° ± 1.099°} / {u:3D cephalometry MRE 1.19 mm · SDR 86.46% at 2 mm} / ForensicNet MAE {r:2.93 years} · 99.2% | crestal vs lateral ← residual bone height (RBH) | —
 N: 이 강의 기출 = 24년 1문항(U-Net 긴 지문 A pooling · B skip connection) — 시험 열의 {jb:L01}은 답이 걸린 행(CNN 구성 pooling · U-Net · MAFNet·YOLOv3의 skip connection 문장).
 
 #TBL 인공신경망의 역사 — 사람 · 해 · 한 일 | k=DL | src=[[DL:2]] [[DL:10]] [[DL:11]] [[DL:12]] [[DL:13]] [[DL:14]] [[DL:15]] [[DL:17]] [[DL:18]]
@@ -183,7 +183,7 @@ N: 변형 대비: 해 ↔ 사람 ↔ 이름을 어느 칸으로 물어도 — �
 
 #TBL CNN 구성 요소 — convolution · stride · pooling · activation · dropout | k=DL | src=[[DL:15]] [[DL:20]] [[DL:21]] [[DL:22]] [[DL:23]]
 H: 구성 | 슬라이드 정의 | 식 · 예 | 하는 일 | 기출
-R: **Convolution (Filtering)** | 필터로 영상 특징 추출(경계 필터 2) | f(x) * g(x) = ∫ f(a)g(x−a)da · {u:s(t) = Σa I(a)·K(t−a)} | {u:{r:Element-wise product} → {r:Sum up} → Feature map}(5×5 input · 3×3 kernel → 3×3) | —
+R: **Convolution (Filtering)** | Convolution (Filtering) · 경계 필터 2(얼굴 사진) / {n:여러 필터로 방향별 경계와 영상의 특징을 추출} | f(x) * g(x) = ∫ f(a)g(x−a)da · {u:s(t) = Σa I(a)·K(t−a)} | {u:{r:Element-wise product} → {r:Sum up} → Feature map}(5×5 input · 3×3 kernel → 3×3) | —
 R: {u:**Stride**} | {u:{r:distance between two successive kernel positions}} | {u:그림 stride 1} | {n:convolution 뒤 크기 감소 여부 = kernel·stride·padding에 따라} | —
 R: **Pooling** | {r:Reduces the resolution of the features} · reduce connections of neurons | 4×4(21 8 8 12; 12 19 9 7; 8 10 4 3; 18 12 9 10) → Max {r:21 12; 18 10} · Average 15 9; 12 7 | Neurons sparse connections; features robust against noise and distortion | {jb:L01}
 R: **Activation** | Sigmoid σ(x) = 1/(1+e^−x) · tanh · {r:ReLU} = Rectified linear unit | ReLU y = max(x,0) | AlexNet: ReLU better regularization | —
@@ -236,8 +236,8 @@ N: 변형 대비: 24년 긴 지문의 두 칸(pooling ↔ skip connection) 말�
 H: 네트워크(해) | 영상 | 과제 | 핵심 부품 | 결과
 R: Canal-Net (2022) | CBCT | 하악관 3D segmentation | {r:convLSTM} · {r:Multi-planar projection losses (MPL)} | 하악관 전반 높은 DSC
 R: YOLOv3 modified (2020) | 파노라마 | 낭·종양 detection + classification(DC · PC · OKC · AB) | Skip connection · Multi-scale prediction | Mean AP 0.79 → 0.88 · AUC 0.94
-R: MAFNet (2024) | CT(metal artifacts) | 악골·osteotomy line segmentation → Le Fort I | skip-connection · {r:ASPP} · deep supervision · 2D attention | JI · F1 · PR · RC 표
-R: 후상치조동맥(2024) | CBCT | 혈관 3D detection | 3D U-Net MSDS | MAE 0.696 · MRE 1.101(가장 작음)
+R: MAFNet (2024) | CT(metal artifacts) | 악골·osteotomy line segmentation → Le Fort I | skip-connection · {r:ASPP} · deep supervision · 2D attention | 표 MANet Maxilla JI 0.767 · F1 0.836 / Mandible JI 0.913 · F1 0.951(Maxilla RC만 DANet 0.866이 더 높음)
+R: 후상치조동맥 | CBCT | 혈관 3D detection | 3D U-Net MSDS | MAE 0.696 · MRE 1.101(가장 작음)
 R: CACSNet (2024) | 파노라마 | 경동맥 석회화 classification → segmentation | {r:Cascaded} · GAP | AUC {r:0.996} · Accuracy 0.985 · Dice 0.722
 R: 상악동·병소 (2023) | CBCT | MS · MSL segmentation | 2D · 2.5D · 3D(같은 메모리) · MSL = MS − MSA | {r:2.5D majority ensemble} DSC 0.973 · 0.875
 R: 하악관 (2025) | CBCT | MC segmentation | 2D · 2.5D · 3D · cropping · multi-planar Dice loss | {r:3D-UNet} best
@@ -248,7 +248,7 @@ R: {u:M3CNet (2026)} | {u:CBCT} | {u:5-class(Type 1~5)} | {u:mAttUNet · SDM · 
 R: SinusC-Net (2023) | CBCT | 상악동저 거상 계획 ABC 5 | {r:D-Net}(3D heatmap) · {r:C-Net}(distance-guided) | 97% · AUC 0.95 · MRE 0.87
 R: NHP-Net (2024) | CT | natural head position | Geometric deep learning · 3D skull point clouds | rotation error {r:1.918° ± 1.099°}
 R: {u:3D cephalometry (2026)} | {u:CT} | {u:landmark localization} | {u:2.5D multi-view heatmap ensemble · EfficientNet-B3 · soft voting} | {u:MRE 1.19 mm · SDR 86.46% at 2 mm}
-R: ForensicNet (2024) | 파노라마 | sex · age estimation | EfficientNet-B3 · {u:CBAM(CAM + SAM)} · {u:weighted multi-task loss} | MAE {r:2.93 years} · 99.2%
+R: ForensicNet (2024) | 파노라마 | sex · age estimation | EfficientNet-B3 · CBAM(CAM + SAM) · {u:weighted multi-task loss} | MAE {r:2.93 years} · 99.2%
 N: 변형 대비: 네트워크 이름 ↔ 과제 ↔ 영상 짝을 어느 칸으로 물어도 — 2D·2.5D·3D 결과는 대상마다 다름(상악동 2.5D · 하악관 3D · 부비동 Hybrid).
 
 #TBL 전체정리표 Generative AI in Dentistry | k=GAI | sum=1 | src=[[GAI:2]] [[GAI:6]] [[GAI:7]] [[GAI:8]] [[GAI:14]] [[GAI:17]] [[GAI:18]] [[GAI:20]] [[GAI:22]] [[GAI:23]] [[GAI:26]] [[GAI:28]] [[GAI:30]] [[GAI:32]] [[GAI:34]] [[GAI:35]] [[GAI:38]] [[GAI:41]] [[GAI:44]] [[GAI:47]] [[GAI:54]]
@@ -258,12 +258,12 @@ R: **What's Generative AI?** | generate {r:new and original content}(images · m
 R: **Types of Generative AI** | GAN (2014) by {r:Ian Goodfellow} · Diffusion Model (2020) · Transformer (2017) | GAN = Adversarial training / VAE = maximize {r:variational lower bound} / Diffusion = Gradually add Gaussian noise and then reverse | 빨간 제목은 셋(GAN · Diffusion · Transformer) — VAE는 그림 줄 / 연도 순 GAN → Transformer → Diffusion | —
 R: **Text-to-Image** | DALL-E(OpenAI 2021 · {r:Transformer}) · IMAGEN(Google 2022 · Diffusion) · Stable Diffusion(Stability AI 2022 · {r:LDMs}) | DALL.E 2 = Text encoder → {r:Prior} → Decoder / IMAGEN = 64 X 64 → {r:1024 X 1024} | LDMs = Diffusion Model within {r:autoencoder} rather than the image itself | —
 R: **이해 · 맞춤 · 동영상** | Flamingo(DeepMind 2022 · {r:VLMs}) · DreamBooth(Google 2023 · {r:subject-driven generation}) · GPT-4(OpenAI 2023 · ViT + Flamingo) · Sora(OpenAI 2024 Feb · {r:Diffusion Transformer}) | Sora = videos up to {r:one minute} · world simulators / First EVER Music Video using Sora 2024 May | GPT-4 = Similar to KOSMOS-1 / DreamBooth = Fine Tuning · reference set | —
-R: **치과 응용 · 장점** | "Generative AI is a {r:game-changer} for both dentists and patients alike" | Applications 8 · Advantages 8(Reconstruction · Prosthesis Design · Synthetic Data · Orthodontic Simulation · Anomaly Detection …) | 26 필기 4 = 보철물·수복물 생성 · synthetic data generation · 교정 시뮬레이션 · anomaly detection | —
+R: **치과 응용 · 장점** | "Generative AI is a {r:game-changer} for both dentists and patients alike" | Applications 8 · Advantages 8(Reconstruction · Prosthesis Design · Synthetic Data · Orthodontic Simulation · Anomaly Detection …) | {n:26 필기 4 = 보철물·수복물 생성 · synthetic data generation · 교정 시뮬레이션 · anomaly detection} | —
 R: **GAN** | {r:Adversarial Learning} — Generator(counterfeiters) vs Discriminator(police) | The goal of the generator is to {r:deceive the discriminator} / without explicitly modelling the probability density function | StackGAN 2016 · CycleGAN 2017 Unpaired · Pix2pix 2017 Conditional · StyleGAN 2018 · SRGAN 2019 | —
 R: **QCBCT-NET(2023)** | {r:Cycle-GAN} of unpaired images with {r:multi-channel U-Net} → quantitative CBCT | CBCT = lower contrast than CT · HU by non-uniformity and nonlinearity / BMD = bone quality · primary stability · osseointegration | Accurate, linear, and uniform BMD across the entire field of view (FOV) | —
 R: **Contrastive learning GAN(2023)** | Generate CT-like image from CBCT while preserving anatomical structures | {r:maximizing the mutual information} between input patches and corresponding output patches | CycleGAN = two set of generator and discriminator → distortion due to {r:cycle consistency loss} | —
 R: **Transformer · ViT** | Only {r:attention-mechanisms} without recurrence and convolutions · Encoder and Decoder · Positional encoding | {u:Attention(Q, K, V) = softmax(QKᵀ/√d_k)V}(Scaled Dot-Product) / ViT 2020 = {r:grid of patches} · Swin 2021 = Shifted windows | CNN = local receptive fields ↔ Transformer = {r:global context} | —
-R: **DCrownFormer(MICCAI 2024)** | Point-to-mesh generation transformer — personalized crown meshes from 3D scans of preparation and antagonist teeth | Curvature-penalty loss · Mesh reconstruction loss / MCAM = opposing and adjacent teeth | grooves and cusps · avoids over-smoothing / Ground Truth = 비교 기준 | —
+R: **DCrownFormer(MICCAI 2024)** | Point-to-mesh generation transformer — personalized crown meshes from 3D scans of preparation and antagonist teeth | Curvature-penalty loss · Mesh reconstruction loss / MCAM = opposing and adjacent teeth | grooves and cusps · avoids over-smoothing / Ground Truth = {n:정확도 판단의 기준(사람이 만든 데이터)} | —
 R: **OrthoMorphNet(2026)** | {u:local tooth geometry + global arch context → {r:cross-attention transformer}} | {u:per-tooth 3D translation and quaternion rotation · geometric and physical constraints} | {u:lowest rotation error and ADD · translation error는 TANet보다 slightly higher} | —
 R: **Diffusion Models** | {r:Fixed forward} + {r:learnable reverse} diffusion process | Forward = Gaussian noise until white noise / maximizing log of likelihood → {r:L2 loss} | DDPM 2020 slow · DDIM 2021 faster(Markovian -> non-Markovian) · Stable Diffusion 2022 cross attention | —
 R: **Anatomy-guided LDM(2024)** | DDPM으로 anatomical synthetic panoramic radiograph → data augmentation | DSC up to {r:16.6%} · Real + Synthetic NA = 3,600 DSC 0.686 | mandibular canal segmentation · without requiring manual annotation | —
@@ -388,7 +388,7 @@ N: 변형 대비: 같은 '언제 무엇을 찍나' 축 — 식립 후 골유착 
 
 #TBL 임플란트 인접 해부학적 구조물 — 상악 · 하악 | k=IMP | src=[[IMP:9]] [[IMP:13]] [[IMP:19]] [[IMP:20]] [[IMP:22]] [[IMP:23]] [[IMP:24]] [[IMP:25]] [[IMP:26]] [[IMP:27]] [[IMP:29]] [[IMP:30]] [[IMP:31]] [[IMP:32]]
 H: 구조물 | 슬라이드 | 위험·수치 | 26 필기 | 기출
-R: 상악 — Sinus | 상악동 · 파노라마 + Waters | Obturation for the ostium during sinus floor elevation(bone filler) → decreased ventiliation → {r:sinusitis} · The Ostiometal unit | 심한 상악동염은 먼저 해결 · mucosal thickening 정도는 괜찮음 · ostium까지 막히면 이비인후과 | —
+R: 상악 — Sinus | 상악동 · 파노라마 + 두부 방사선사진(p.21) | Obturation for the ostium during sinus floor elevation(bone filler) → decreased ventiliation → {r:sinusitis} · The Ostiometal unit | 심한 상악동염은 먼저 해결 · mucosal thickening 정도는 괜찮음 · ostium까지 막히면 이비인후과 | —
 R: 상악 — Sinus septum, recess | {r:Sinus septum}, {r:recess}(CT 재구성·단면) | — | septum = bone graft 두 번 · recess = 올록볼록 → CT로 Lifting 자리 결정 | —
 R: 상악 — NPC | {r:Nasopalatine canal}, foramen(전치부 CT 단면) | 치축과 치조골 각도 차이(전치부·소구치부) | canal이 있다는 것을 알고 있어라 · 뼈가 없어 osteointegration 안 됨 | {jb:I01}
 R: 상악 — PSAA | posterior superior alveolar artery and nerve · alveolar antral artery · infraorbital artery branch | PSAA–IOA intraosseous vascular anastomosis — alveolar ridge에서 {r:18.9 to 19.6 mm} · lateral antral wall 창(sinus floor elevation) | artery와 nerve를 조심해라 | —
@@ -412,7 +412,7 @@ N: 변형 대비: '같은 연령과 비교해 -2.5 이하' = F(Z이므로) · '-
 H: 징후 | 슬라이드 글 | 증례 쪽 | 26 필기
 R: ① 방사선투과 테두리 | A {r:radiolucent rim} around the implant body | p.67(PA 2장) · Ill defined radiolucency p.68-70 | —
 R: ② 보철–fixture 틈 | {r:Radiolucent gap} between prosthodontics and fixtures | p.71 | —
-R: ③ fixture 파절 | {r:Fracture of fixture} | p.72-74 | fixture 파절 · fixture가 부러진 모습
+R: ③ fixture 파절 | {r:Fracture of fixture}(p.74 글자층) | p.72-74 | fixture 파절 · fixture가 부러진 모습
 R: ④ 치조정 골소실 | {r:Loss of crestal bone} at the implant site | p.75-77 | bone loss
 R: ⑤ 근단 투과상 | {r:Apical radiolucency} | p.78 | —
 R: 판독 습관 | Compare with previous exam.(글자층) | p.79 · 그 밖 증례 p.80-83 | 상악동에 염증이 생긴 모습(p.80)
@@ -524,7 +524,7 @@ R: **osteochondroma ↔ synovial chondromatosis**(p.41-42) | 우측 condyle 앞 
 R: **상악동염**(p.43-45) | 좌측 상악동 내로 뭔가 가득 · 무명선·후벽 두꺼움 | 정상(우측)과 비교 → 굉장히 오래된 상악동염 | p.43은 수업에서 넘어감 | —
 R: **osteosarcoma 증례**(p.46-47) | #47 쪽 하얗게 · sigmoid notch 쪽 뭔가 · 양측 density 다름 | 꼭 CT → osteosarcoma의 아주 전형적인 소견(sigmoid notch 골 형성) | 증례 글: Gingival hyperplasia·fibroma로 보고 치료 시도 | —
 R: **증례 26/M**(p.48-50) | 상악 양측 소구치 상방 과잉치 의심 · 하악 좌측 불투과상 | 과잉치 아니라 허상(상층이 조금 잘못 세팅) · 하악 complex odontoma | CT 확인 시 없었음 | —
-N: 시험 열 = 이 강의 기출 9문항 전부(사진 판독 땡시 — 23년 3 · 22년 5 · 21년 1 · 20년 2) · 25 자료로만 남긴 행 없음(답이 모두 26 같은 쪽 필기에 있음).
+N: 시험 열 = 이 강의 기출 9문항 전부(사진 판독 단답 — 23년 3 · 22년 5(땡시) · 21년 1(땡시) · 20년 2(땡시)) · 25 자료로만 남긴 행 없음(근거 사진·필기가 모두 26 같은 쪽에 있음 — 22년 강의 그림·동심원 문항은 JB 답과 26 필기 이름이 달라 ⚠).
 N: 변형 대비: 기출은 사진 한 장 → impression 단답 — 같은 묶음 다른 행(연조직 석회화 6 · mixed lesion 4)의 사진으로 바꿔 낼 수 있음.
 
 #TBL 연조직 석회화 감별 — 하악골 밖의 불투과상 | k=MIX | src=[[MIX:9]] [[MIX:10]] [[MIX:11]] [[MIX:13]] [[MIX:14]] [[MIX:15]] [[MIX:16]] [[MIX:18]] [[MIX:19]]
@@ -543,7 +543,7 @@ N: 변형 대비: 사진 꼴 → 답 — 동심원 = phlebolith · 무정형 다
 H: 병소 | 쪽 | 범위·자리(26 필기) | 영상 꼴(26 필기) | 그 밖(26 필기) | 기출
 R: **골수염** | p.20-30 | 한쪽 하악(부골 · 원인 치아 주변) | 중간에 파괴 양상 + 주변 sclerotic change = 영상소견에 mixed lesion · 양파껍질 | 부골 → 절제 · 시간이 지나며 빠르게 변함 · 방사선 치료 뒤 파괴 | —
 R: **체루비즘** | p.31 | 하악 · 양측성이 흔함(상악 · 편측성도) | multilocular · 팽창 · ramus 앞쪽으로 | septa — benign tumor에서는 이런 septa가 보이지 않음 | —
-R: **fibrous dysplasia** | p.32-34 | 여러 골(악골 쪽 craniofacial) · 한 골(monostotic) · 하악 국한 | mixed lesion의 가장 대표주자 · 골이 팽창하면서 뚱뚱해짐 | 하악하연이 너무 뚜렷 = mature stage · nerve를 누르면 감각 소실 · CT상 안면 쪽 aggressive | {jb:M07}
+R: **fibrous dysplasia** | p.32-34 | 여러 골에 이환(이 증례) · 한 골에만 집중 → monostotic · 악골 쪽 → craniofacial · 하악 국한 | mixed lesion의 가장 대표주자 · 골이 팽창하면서 뚱뚱해짐 | 하악하연이 너무 뚜렷 = mature stage · nerve를 누르면 감각 소실 · CT상 안면 쪽 aggressive | {jb:M07}
 R: **FOD** | p.35 | 하악에 굉장히 전형적(상악에도) | 굉장히 전형적인 mixed | Periapical Cemento-Osseous Dysplasia가 굉장히 심화된 모습 | {jb:M02}
 R: **ossifying fibroma** | p.36-39 | 국소적 · 딱 국한 | 가운데를 중심으로 사방으로 팽창 · 내부 불투과상 물질 | tumor로 구분되기도 · OF말고는 답이 없는 것(p.38) · oblique lateral view도 같은 소견 | —
 R: **osteopetrosis** | p.40 | 모든 뼈 | 뼈 전체가 아주 하얗게(모든 뼈가 치밀골) | 골수염에 매우 취약 · 하악관이 작음 · 환자 스스로 본인 병을 앎 | {jb:M04}
@@ -593,7 +593,7 @@ R: **관찰목록 15** | 잔존 치조골의 양 · 치조정의 상태 · 이�
 R: **방사선사진의 한계 3** | ① {u:2차원 영상에서는 협설측 골이 겹쳐 보여 골 결손을 정확히 관찰하기 어렵다} ② {r:실제보다 적은} 골 파괴상 ③ {u:치은과 치주낭 등 연조직의 상태를 직접 평가하기 어렵다} | 3가지 | 치주낭 깊이는 못 봄 · 골파괴는 '확대' 아님 | {jb:P21} · {jb:P22} 객 20 · {jb:P17} 객 20 · {jb:P07}(6))
 R: **판독 → 치료계획** | — | {n:furcation·apical involvement를 적는 이유 = 치료계획 / 한 군데 국소 bone loss → VRF or TFO(더 많은 것은 TFO)} | — | {jb:P18}(국소 — p.42)
 R: **정상 치조골** | 정상 치조정 모식도 3(p.27) | {n:사선이면 CEJ 연결선과 평행한지 / 인접 치아 lamina dura가 치근 따라 올라와 치조골과 깨끗하게 연결} | JB 해설(교과서): 전치부 {r:뾰족} · CEJ 연결선에서 {r:1-1.5 mm} 하방 | {jb:P02} 객 24·22·21·20·18·14·12
-N: 시험 열 = 이 표 10문항(P01·P02·P07·P12·P16·P17·P18·P21·P22 + P07 보기) + ② 표 — 강의 기출 27문항 전부. [[PER:23]]
+N: 시험 열 = 이 표 9문항 + ② 표 22문항(두 표에 걸친 4문항은 한 번만) — 강의 기출 27문항 전부. [[PER:23]]
 N: 변형 대비: 정상 치조정 수치·모양은 슬라이드에 없음 — JB 해설(교과서 340p)로만 외움(전치부 뾰족 · CEJ 연결선에서 1-1.5 mm 하방).
 
 #TBL 전체정리표 치주질환의 영상진단 ② 치주염 단계·골파괴 평가·특수형·전신질환 | k=PER | sum=1 | src=[[PER:34]] [[PER:38]] [[PER:39]] [[PER:42]] [[PER:43]] [[PER:44]] [[PER:48]] [[PER:51]] [[PER:52]] [[PER:55]] [[PER:57]] [[PER:60]] [[PER:61]] [[PER:63]] [[PER:65]] [[PER:67]] [[PER:69]] [[PER:71]] [[PER:73]] [[PER:75]]
@@ -610,7 +610,7 @@ R: **외상성 교합** | 일차적 = 정상지지 조직 + 과도한 힘 · 이
 R: **악습관** | Clenching = 치근단부과 치경부에 치주인대강의 확대 · Bruxism = 교합면의 마모 · 치조백선의 비후 · 비정상적으로 치밀한 골조직상 | — | {n:생리적 현상 · 치주염이 있으면 급격히} | —
 R: **전신질환 5** | Papillon-Lefevre(과각화 · 유치 5세·영구치 20세 이전 탈락) · 저인산효소증(백악질저형성증 · {r:유치만 이환}) · 진행성전신경화증(PDL 비정상적 확대) · 부갑상선기능항진증({r:치조백선의 소실} · 흑화도 증가) · 당뇨병({r:200mg/dl} · 미만성 골경화) | 5가지 | '부갑상선기능저하증' 함정 | {jb:P05} 단 24 · {jb:P06} 객 24·22·20 · {jb:P27} 땡시 20
 R: **DDx. 악성종양** | DDx. 파노라마 · 전악 IO | {n:치주염 = 염증 → 주변 sclerotic change · 악성종양 = 치조골이 다 파괴 · 그렇게 보이지 않음} | {n:IO에서 악성종양은 정말 치주염처럼 보임} | {jb:P18}(2) ×)
-N: 시험 열 = 이 표 17문항(P03~P11·P13~P15·P19·P20·P23~P27) — ① 표와 합쳐 27문항 전부. [[PER:34]]
+N: 시험 열 = 이 표 22문항 — ① 표(9문항 · 겹침 4)와 합쳐 강의 기출 27문항 전부. [[PER:34]]
 N: 변형 대비: 단계 고르기(20년 4문항)는 아래 '치주염 단계별 방사선 소견' 표 한 줄씩 — 소견을 주고 단계 고르기 · 단계를 주고 소견 고르기 두 꼴.
 
 #TBL 치주질환 영상검사 비교 — 평행·등각·교익·파노라마·전악 | k=PER | src=[[PER:7]] [[PER:8]] [[PER:9]] [[PER:10]] [[PER:12]] [[PER:13]] [[PER:14]] [[PER:15]]
@@ -677,17 +677,17 @@ H: 항목 | 슬라이드 | 26 필기 판단 | 함정·구별 | ★ 시험
 R: **투과상 지도** | 치아와 무관 정상 구조물 {r:8}(Marrow space · Maxillary sinus · Incisive foramen and canal · Lateral fossa · Labial depression · Mental foramen · {r:Mental fossa} · Tooth crypt of another tooth) / 병적 투과상 {r:3}(Nasopalatine canal cyst · {r:Simple bone cyst} · Various cysts and tumors) / 치근 주위 = {r:Periapical lesion}(abscess, granuloma, periapical cyst) · periodontitis · Surgical defect or scar · Periapical osseous dysplasia · Odontogenic cyst and tumors / 치관 주위 = {r:pericoronitis} · Odontogenic cysts and tumors · malignancy | — | {n:두 강의를 연달아 — 뒷강의(이 강의)를 엄청 빨리 넘어가심} | {jb:K23}
 R: **정상 구조물 가려내기** | — | margin이 두꺼움 → 정상 · mental fossa 부분이 얇아 radiolucent line · 8번 치배 = 주위 margin 두툼 / margin이 안 보임 → CT 팽창소견(lingual cortical bone 흡수) | {n:병소가 있다면 trabecular pattern이 깨짐} | —
 R: **치근단낭 vs 비구개관낭** | 병적 투과상 Nasopalatine canal cyst · 치근 주위 periapical cyst | periapical cyst = pdl과 연결 · 치근단 pdl 없음 / NPC = pdl과 연결 X · 치근단 PDL 보임 → 치근단 유래 아님 / 11번 치근단 radiolucency · trabecular pattern ↓·뭉개짐 → periapical abscess | {n:p.10 같은 사진을 김조은 교수님은 NPC 가능성이 높다고 설명} | {jb:K18}
-R: **증례 #25(r/o OKC → septa)** | {u:27/F · #25 apex 지름 {r:2.5cm} lesion · 1~2개월 전부터 약간 불편} | 파노라마 치근단 pdl 보임 → r/o OKC → IO lamina dura 살아있음 → CT 그냥 septa · 정상 | {n:파노라마만으로 진단하지 않음 — 구내 → CT} | {jb:K23} {jb:K11}
+R: **증례 #25(r/o OKC → septa)** | {u:27/F · #25 apex 지름 {r:2.5cm} lesion · 1~2개월 전부터 약간 불편} | 파노라마 치근단 pdl 보임 → r/o OKC → IO lamina dura 살아있음 → CT 그냥 septa · 정상 | {n:파노라마만으로 진단하지 않음 — 구내 → CT} | {jb:K23} {jb:K11} {jb:K10} {jb:K13}
 R: **단순골낭 vs 양성종양** | 병적 투과상 {r:Simple bone cyst} | simple bone cyst = 침범했어야 할 크기인데 cortical bone 침범 X · trabecular pattern 보임 · 흐리멍텅한 margin · 경계가 치근단에 의해 올록볼록 · 보통 물로 차있음 / benign tumor = 상당히 공격적 → 치근흡수 | {n:얌전 ↔ 공격적 = 치근흡수 유무} | {jb:K06} {jb:K07}
 R: **소아·미성숙 치아** | — | 정상 = dental papilla 형성중(36번) / 병소 = 소아 periapical lesion은 분지부 · 치배 margin 안 보이고 sclerotic change · 46번 모양 이상 → cystic change | {n:dental papilla(정상)를 병소로 읽지 않기} | {jb:K12}
 R: **치내치·치외치** | — | 주변 약한 sclerotic change → 치내치가 생기면서/치외치가 깨지면서 문제 / dens invaginatus → 염증 | {n:정상 치아(p.16 왼쪽)와 나란히} | {jb:K20}
 R: **수술 자국·치주·염증** | 치근 주위 {r:Surgical defect} or scar · periodontitis | post op. defect = radiolucency 강함 · sharp margin 없음 · 모양 제멋대로 / 치주환자 = Apical involvement + 주변 sclerotic change / lamina dura 사라짐 + 주변 sclerotic margin = 염증성 변화 | {n:lamina dura 깨끗(정상) ↔ 사라짐(염증)} | {jb:K12}
 R: **추적 판독(POC)** | — | #47 apex radiolucent · apex가 중심 아니고 걸쳐있음 · margin 약함 → cyst? → f/u → POC(Periapical Condensing Osteitis) | {n:처음 사진만 보고 cyst로 단정하지 않음} | {jb:K05}
 R: **증례 #43(바로 엔도 X)** | 47/F · O) #43: per(-), mob(-), {r:EPT(+, 44/80)}, pal(-) · 평소 불편감 없음 | 43번 주위 margin이 뚜렷하지 않음 → 바로 엔도하지 말고 추가적인 검사 → CT = 그렇게 radiolucent하지 않음 → radiopaque한 물질이 생겨나는 중 | {n:생활치(EPT +)의 치근단 투과상} | —
-R: **ameloblastoma vs malignancy** | 치관 주위 {r:Ameloblastoma} · {r:malignancy} | ameloblastoma = root를 다 잘라먹음(benign tumor) / malignancy = 치수염 vs malignancy → 주위 sclerotic change 없음 | {n:치근흡수 ↔ 주위 sclerotic change 없음} | {jb:K07} {jb:K22} {jb:K04} {jb:K18}
-R: **치관 주위 — pericoronitis** | Inflammation – {r:pericoronitis} | 구내 두 사진 · 파노라마 = pericoronitis | 기출 판독문 #38 follicular space 확장 · #37 distal caries(caries 쪽 없음 — 근거 없음) | {jb:K17} {jb:K16} {jb:K01} {jb:K21}
+R: **ameloblastoma vs malignancy** | 치관 주위 {r:Ameloblastoma} · {r:malignancy} | ameloblastoma = root를 다 잘라먹음(benign tumor) / malignancy = 치수염 vs malignancy → 주위 sclerotic change 없음 | {n:치근흡수 ↔ 주위 sclerotic change 없음} | {jb:K07} {jb:K22} {jb:K04} {jb:K18} {jb:R10} {jb:R11} {jb:R17}
+R: **치관 주위 — pericoronitis** | Inflammation – {r:pericoronitis} | 구내 오른쪽 사진 · 파노라마 = pericoronitis(구내 왼쪽 사진은 26 필기 없음) | 기출 판독문 #38 follicular space 확장 · #37 distal caries(caries 쪽 없음 — 근거 없음) | {jb:K17} {jb:K16} {jb:K01} {jb:K21}
 R: **dentigerous cyst** | Odontogenic cysts and tumors – {r:Dentigerous cyst} | 파노라마 = dentigerous cyst(필기 상자 = #28 자리) | {n:같은 치관 주위 = pericoronitis와 구별} | {jb:K02}
-N: 시험 열 = 강의 기출 15문항 전부(김조은 14 + 허민석 22년 땡시 1). [[PTL:25]]
+N: 시험 열 = 강의 기출 15문항 전부(김조은 14 + 허민석 22년 땡시 1) + 다른 강의 기출 5(짧은 ⭐ — 좌측 상악 periapical cyst 22·21 김조은 · 양성 vs 악성 감별점·ameloblastoma 22·21 허민석). [[PTL:25]]
 N: 25 자료 = 기출 근거 — pericoronitis 행 #38 follicular space 확장(25 김조은 자료 필기 '치관 주위 follicular space가 linear하고 follicular cortex가 intact하면 정상 · 염증소견이면 pericoronitis'). [[PTL5:25]]
 
 #TBL 치근단 투과상 감별 — 치근단에서 온 병소인가 | k=PTL | src=[[PTL:7]] [[PTL:10]] [[PTL:12]] [[PTL:17]] [[PTL:18]] [[PTL:19]] [[PTL:21]] [[PTL:22]]
@@ -700,7 +700,7 @@ R: **post op. defect** | — | radiolucency 너무 강해 trabecular pattern 안
 R: **치주환자** | Apical involvement | — | 주변 sclerotic change | —
 R: **염증성 변화** | lamina dura 사라짐 | — | 주변 sclerotic margin | {jb:K12}
 R: **POC(f/u)** | 처음 = 치근단과 연결되었지만 apex가 중심이 아니고 걸쳐있음 | 처음 = margin 약함 → cyst? | f/u → Periapical Condensing Osteitis | {jb:K05}
-N: 변형 대비: 같은 '치근단 투과상'을 치근단 PDL(낭 vs NPC) · trabecular pattern(abscess) · margin(SBC · 수술 자국) · 주변 sclerotic change(치주 · 염증) · 추적(POC) 중 무엇으로 가르는지 — 기출 '치근단 치조백선과 이어지는 단방성 투과상 → periapical cyst'(20) · '치조백선 정상, 치근단 투과상 → simple bone cyst'(22·21). [[PTL:7]] [[PTL:13]]
+N: 변형 대비: 같은 '치근단 투과상'을 치근단 PDL(낭 vs NPC) · trabecular pattern(abscess) · margin(simple bone cyst · 수술 자국) · 주변 sclerotic change(치주 · 염증) · 추적(POC) 중 무엇으로 가르는지 — 기출 '치근단 치조백선과 이어지는 단방성 투과상 → periapical cyst'(20) · '치조백선 정상, 치근단 투과상 → simple bone cyst'(22·21). [[PTL:7]] [[PTL:13]]
 
 #TBL 정상 구조물 vs 병소 — 투과상이 보일 때 다음 단계 | k=PTL | src=[[PTL:3]] [[PTL:4]] [[PTL:5]] [[PTL:6]] [[PTL:9]] [[PTL:23]] [[PTL:24]]
 H: 사진 | 26 필기 소견 | 판단 | 다음 검사
@@ -716,10 +716,11 @@ N: 변형 대비: 같은 쪽 다른 칸 — '정상' 판단의 근거(두꺼운 
 #TBL 얌전한 병소 vs 공격적 병소 vs 악성 — 치근흡수와 주위 sclerotic change | k=PTL | src=[[PTL:11]] [[PTL:12]] [[PTL:13]] [[PTL:25]]
 H: 진단 | 26 필기 크기·피질골 | 26 필기 경계·치근 | 26 필기 주변 | ★ 시험
 R: **simple bone cyst** | 크기가 무조건 침범했어야 하는 사이즈인데 buccal·lingual cortical bone 침범 X → trabecular pattern 보임 | 흐리멍텅한 margin · 경계가 치근단에 의해서 올록볼록 | 얌전(공격적이지 않음) · 보통 물로 차있음 | {jb:K06}
-R: **benign tumor** | — | 상당히 공격적 → 치근흡수 | — | {jb:K07}
-R: **ameloblastoma** | — | root를 다 잘라먹음 | benign tumor 중 | {jb:K07} {jb:K22} {jb:K18}
-R: **malignancy** | — | — | 치수염 vs malignancy → 주위 sclerotic change 없음 | {jb:K04}
+R: **benign tumor** | — | 상당히 공격적 → 치근흡수 | — | {jb:K07} {jb:R10} {jb:R11}
+R: **ameloblastoma** | — | root를 다 잘라먹음 | benign tumor 중 | {jb:K07} {jb:K22} {jb:K18} {jb:R17}
+R: **malignancy** | — | — | 치수염 vs malignancy → 주위 sclerotic change 없음 | {jb:K04} {jb:R10}
 N: 변형 대비: 기출 '다방성 + 치근 흡수 → ameloblastoma'(22·21)의 반대편 = 치근을 건드리지 않는 simple bone cyst · 같은 쪽 다른 사진 = malignancy(23 기출) — 진단 셋을 치근흡수 · 주위 sclerotic change 두 칸으로 가름. [[PTL:13]] [[PTL:25]]
+N: 26 교수 허민석 기출(치아와 관련없는 투과성 병소 강의 22·21 땡시) = 두 사진 '양성 · 악성' 고르기 + 감별점 '치근흡수 여부' — 이 표 benign tumor ↔ malignancy 행과 같은 감별. [[PTL:25]]
 
 #TBL 소아 치아 · 치아 모양 이상 — dental papilla인가 병소인가 | k=PTL | src=[[PTL:14]] [[PTL:15]] [[PTL:16]] [[PTL:20]]
 H: 사진 | 26 필기 | 판단 | ★ 시험
@@ -744,7 +745,7 @@ R: **Osteosclerosis** | {n:CT에서는 전혀 팽창 없음} · {n:PDL, lamina d
 R: **Sialolith** | {n:다른 시기에 찍어보니 불투과성 병소가 치근과 위치관계가 바뀜 = 악골 밖에 있는 병소} | {n:악하선에서 혀 밑으로 나오는 duct에서 나옴(하악 바깥)} · {n:CT로 악하선 타석} | 'impression' · '두 장 — 이동' 꼴 | {jb:K03} {jb:K09}
 R: **Cemento-osseous dysplasia** | {u:Cemento-osseous Dysplasia} = {n:불투과상 투과상 혼재} · p.2 이름 = mature periapical cemento-osseous dysplasia | {n:치아의 vitality와 아무 관계없고 아무 처치 필요없음} · {n:양측이면 endo를 안해도 될 가능성이 높음} | {n:p.21 · p.23 한 사진에 osteosclerosis와 함께} | 변형 대비 {jb:K14}
 R: **Cementoblastoma** | {n:Radiolucent rim → cystic tumor라고 생각} · {n:하악관을 누르고 있음} | {u:Cementoblastoma} = {n:치근이 잘려있어 보임} · {n:hypercementosis처럼 cementum 기원} | ↔ osteosclerosis {n:PDL, lamina dura가 남아있음}(p.26) | —
-R: **모식도 5(p.27)** | {u:Cemento-osseous Dysplasia · Condensing Osteitis · Idiopathic Osteosclerosis · Hypercementosis · Cementoblastoma} | 5 | {u:Radiodontics.com} 그림 | 변형 대비 {jb:K14}
+R: **모식도 5(p.27)** | {u:Cemento-osseous Dysplasia · Condensing Osteitis · Idiopathic Osteosclerosis · Hypercementosis · Cementoblastoma} | {n:COD 불투과상 투과상 혼재 · Condensing osteitis 골염, PA lesion · osteosclerosis 치근과 붙어있을 수도 아닐 수도 · hypercementosis PDL 있고 치근 두꺼움 · Cementoblastoma 치근이 잘려 보임} | 그림 출처 {u:Radiodontics.com} · 다섯 구별 = 비교표 '치근 주위 불투과상 5가지' | 변형 대비 {jb:K14}
 N: 시험 열 = 이 표 3문항 + ② 표 6문항 — 이 강의 기출 9문항 전부(osteosclerosis·COD 문항은 두 칸). [[PTO:20]]
 
 #TBL 전체정리표 치아 주위 방사선불투과성 병소 ② 과잉치·석회화 종양·치아와 관련 없는 불투과상 | k=PTO | sum=1 | src=[[PTO:28]] [[PTO:30]] [[PTO:31]] [[PTO:32]] [[PTO:35]] [[PTO:37]] [[PTO:38]] [[PTO:41]] [[PTO:42]] [[PTO:44]] [[PTO:45]] [[PTO:47]] [[PTO:49]] [[PTO:50]]

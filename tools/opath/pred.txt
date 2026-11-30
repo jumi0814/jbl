@@ -114,7 +114,7 @@ Q: 생검 조직의 고정과 처치에 대한 설명으로 옳지 않은 것은
 A: ② × · FNAB 고정 — 보기의 「10% 포르말린」이 틀림 → 95% ethyl alcohol fixation [[BX:19]] / ① ○ · 표본의 처치 — 채취 즉시 혈액을 제거하고 표본의 약 10배 이상의 10% 포르말린에 완전히 잠기도록 [[BX:16]] / ③ ○ · 조직의 취급 — 표본이 눌려서 손상되면 정확한 진단을 할 수 없음 [[BX:16]] / ④ ○ · 변연부의 표시 — 봉합사 · 조직의 위치 [[BX:16]] / ⑤ ○ · 변연부의 표시 — 잔존 병소가 존재한다면 차후 치료에 참고 가능 [[BX:16]]
 @BX | t=짤 변형 · 교수 형식(객관식 옳은 것) | pr=상 | b=B02 | why=옳지 않은 것 짤의 옳은 것 판 · 고정·염색(p.15·16·19) | oid=OPATH:P:생검검체의처치로옳은것은일반생검조직은95eth_17f26c
 Q: 생검 검체의 처치로 옳은 것은? ① 일반 생검 조직은 95% ethyl alcohol에 고정한다. ② 표본은 표본과 같은 양의 10% 포르말린에 담근다. ③ FNAB 검체는 95% ethyl alcohol로 고정하고 Papanicolaou stains로 염색한다. ④ 표본은 혈액을 그대로 둔 채 고정액에 담근다. ⑤ 절개에 전기수술기구를 쓰면 표본 조직의 변형이 줄어든다.
-A: ③ ○ · FNAB 고정·염색 — 95% ethyl alcohol fixation · Papanicolaou stains [[BX:19]] / ① × · 일반 조직 고정 — 보기의 「95% ethyl alcohol」이 틀림 → 10% 포르말린(95% ethyl alcohol은 FNAB) [[BX:16]] / ② × · 표본의 처치 — 보기의 「같은 양」이 틀림 → 표본의 약 10배 이상 [[BX:16]] / ④ × · 표본의 처치 — 보기의 「혈액을 그대로 둔 채」가 틀림 → {u:채취 즉시 혈액을 제거하고} [[BX:16]] / ⑤ × · 절개 — 보기의 「변형이 줄어든다」가 틀림 → 전기수술기구는 표본의 조직에 변형을 줄 수 있음(수술칼을 이용) [[BX:15]]
+A: ③ ○ · FNAB 고정·염색 — 95% ethyl alcohol fixation · Papanicolaou stains [[BX:19]] / ① × · 일반 조직 고정 — 보기의 「95% ethyl alcohol」이 틀림 → 10% 포르말린(95% ethyl alcohol은 FNAB) [[BX:16]] / ② × · 표본의 처치 — 보기의 「같은 양」이 틀림 → 표본의 약 10배 이상 [[BX:16]] / ④ × · 표본의 처치 — 보기의 「혈액을 그대로 둔 채」가 틀림 → 채취 즉시 {u:혈액을 제거하고} [[BX:16]] / ⑤ × · 절개 — 보기의 「변형이 줄어든다」가 틀림 → 전기수술기구는 표본의 조직에 변형을 줄 수 있음(수술칼을 이용) [[BX:15]]
 @BX | t=짤 변형 · 빈칸(수치) | pr=상 | b=B02 | why=4년 짤 문장 · 26 바뀐 문장 빈칸(p.16·19) | oid=OPATH:P:빈칸을채우시오절개생검후표본은1표본의약2배이상_80ecbe
 Q: 빈칸을 채우시오. 절개생검 후 표본은 ( 1 ) ( 2 )을 제거하고 표본의 약 ( 3 )배 이상의 ( 4 ) 포르말린에 완전히 잠기도록 한다. 단, Fine Needle Aspiration Biopsy(FNAB)는 ( 5 ) fixation을 쓴다.
 A: (1) 채취 즉시 / (2) {u:혈액} / (3) 10 / (4) 10% [[BX:16]] / (5) 95% ethyl alcohol [[BX:19]]
@@ -190,21 +190,27 @@ A: ① Patient demographic data ② Previous biopsy number ③ The site of the b
 @BX | t=미출제 · 교수 형식(서술 — 정의) | pr=중 | why=정의 쪽 · 같은 교수 정의 서술 꼴(OPMD 5년)
 Q: Biopsy의 정의를 영어로 쓰고, 유용성 3가지를 쓰시오.
 A: Collecting a representative sample from the lesion to enable histopathological examination and definite diagnosis [[BX:2]] / 진단 — to establish the histological characteristics of lesions, their differentiation, extent or spread / 치료 — to adopt an adequate treatment strategy / 기록 — to document healing or relapse
+@BX | t=미출제 · 교수 형식(나열) | pr=중 | why=기출 0 구역 목록(p.26-30·35) · 26 바뀐 제목 '(3) 판독'
+Q: 구강병리과에서 하는 일을 순서대로 쓰고, (1) 육안검사의 육안관찰 기록 3가지와 (2) 슬라이드 제작 과정을 쓰시오.
+A: (1) 육안검사(Gross examination) → (2) 슬라이드 제작 → (3) {u:판독} [[BX:35]] / 육안관찰 기록 — 사진촬영 · Gross finding 기술: 윤곽, 표면특성, 색, 경도 · 조직 절편 처리: 고정, 절제, 탈회 [[BX:27]] / 슬라이드 제작 — 수세 · 파라핀 포매 및 파라핀 블록 제작 [[BX:28]] · 조직 절편 제작 [[BX:29]] · 염색(Hematoxylin & Eosin; H&E; HE stain) · 봉입(Mounting) [[BX:30]]
 @CYS | t=그림빵·그림 보고 · 짤 변형(Case 영상 → 감별 n가지) | pr=상 | b=C04 | why=20 Case 감별 꼴 · 같은 꼴 다른 Case p.14 | f=CYS:14 | m=17.5,61.0,47.5,81.8;71.4,13.5,96.1,30.1
 Q: 다음 환자(8/F)의 C.C: swelling in Lt. Mx. anterior area. 파노라마에서 radiopaque area를 가진 unilocular well-defined lesion이 보인다. 감별진단 네 가지를 쓰시오(①② = 답이 적힌 슬라이드 글 · 필기라 가림).
 A: 1) AOT 2) Odontoma 3) CEOT 4) Ameloblastic fibrom-odontoma(슬라이드 철자) — Case "Unilocular well-defined lesion with radiopaque area" [[CYS:14]] / ① (가림 — 슬라이드 빨간 글 D. Dx = 위 1)~4)) / ② (가림 — 필기 상자)
 @CYS | t=그림빵·그림 보고 · 짤 변형(Case 영상 → 감별 · 단원) | pr=상 | b=C04,C03 | why=20 Case 감별 꼴 다른 Case · 20 보기 병소 단원 | f=CYS:22 | m=17.0,56.0,37.2,68.7;61.4,4.2,89.7,18.2
 Q: 다음 환자(20/M)의 C.C: swelling in anterior palatal area, #11 #21 pain. 파노라마에서 unilocular well-defined radiolucency가 보인다. 감별진단 두 가지를 쓰고, 이 증례가 실린 단원의 비치성낭 이름을 쓰시오(①② = 답이 적힌 슬라이드 글 · 필기라 가림).
 A: 감별 — 1) Periapical cyst 2) Median palatal cyst [[CYS:22]] / 단원 — Nasopalatine duct cyst: Derived from epithelial remnants of the nasopalatine duct · Palatal swelling; common [[CYS:21]] / ① (가림 — 슬라이드 빨간 글 D. Dx = 위 감별) / ② (가림 — 필기 상자)
+@CYS | t=그림빵·그림 보고 · 탈 대비(Case 영상 → 감별 · 진단 방법) | pr=상 | b=C04,D01,C02 | why=기출 꼴(Case 영상 → 감별) 다른 Case · OKC 단원 p.9 | f=CYS:9 | m=11.8,3.9,40.6,15.4
+Q: 다음 환자(38/M)의 C.C: pain and swelling in Lt. Mn. posterior area. 파노라마에서 well-defined radiolucency with scalloped margins가 보인다. 방사선학적으로 감별해야 할 병소 두 가지와 최종 진단 방법을 쓰시오(① = 답이 적힌 필기라 가림).
+A: 감별 — {n:필기 "방사선학적으로는 OKC 혹은 Ameloblastoma 등의 병소의 가능성이 있고, 따라서 감별해야함"} [[CYS:9]] / 최종 진단 — Diagnosis: based on histopathological features [[CYS:11]] / 이 단원 감별 목록 — 감별진단 (OKC) 매복치와 연관 · 무연관 [[CYS:10]] / ① (가림 — 필기 상자)
 @CYS | t=짤 변형 · 나열(감별 목록 통째 — 그림 감별 기출 축) | pr=상 | b=C01,D01 | why=파노라마 감별 기출 축(19~24) · p.10 목록 통째
 Q: OKC의 감별진단을 매복치와 연관된 병소와 무연관 병소로 나누어 모두 쓰시오.
 A: 매복치와 연관 — ① Dentigerous cyst ② ameloblastoma ③ odontogenic myxoma ④ AOT ⑤ ameloblastic fibroma [[CYS:10]] / 무연관 — ① Cental giant cell granuloma(슬라이드 철자) ② traumatic bone cyst ③ aneurysmal bone cyst ④ ameloblastoma [[CYS:10]] / 함정 — ameloblastoma는 두 칸 모두
 @CYS | t=그림빵·그림 보고 · 탈 대비(조직 사진 → 진단명 — 21·18 꼴) | pr=상 | b=C02,G01,T06 | why=조직 사진 → 진단명 꼴 다른 사진 · G01 9) 칸 | f=CYS:30 | m=23.3,1.9,44.5,15.9;24.5,86.2,77.3,94.8
 Q: 생검 사진이 아래와 같다면 진단명은? 사진에서 보이는 거대세포의 종류도 쓰시오(①② = 답이 적힌 필기 · 사진 설명 글이라 가림).
-A: Aneurysmal bone cyst — Blood-filled space surrounded by fibroblastic connective tissue · Sctttered multinucleated giant cells [[CYS:30]] / Histology — fibrous stroma with multinucleated giant cell, sinusoid, and new bone formation (osteoid) [[CYS:28]] / 거대세포 — {n:필기 "osteoclastic type giant cell이 관찰되기도"}(Giant cell lesion 강의 matching 답 Osteoclast) [[CYS:30]] / ① (가림 — 필기 상자) / ② (가림 — 사진 설명 글)
+A: Aneurysmal bone cyst — Blood-filled space surrounded by fibroblastic connective tissue · Scttered multinucleated giant cells [[CYS:30]] / Histology — fibrous stroma with multinucleated giant cell, sinusoid, and new bone formation (osteoid) [[CYS:28]] / 거대세포 — {n:필기 "osteoclastic type giant cell이 관찰되기도"}(Giant cell lesion 강의 matching 답 Osteoclast) [[CYS:30]] / ① (가림 — 필기 상자) / ② (가림 — 사진 설명 글)
 @CYS | t=그림빵·그림 보고 · 탈 대비(조직 사진 → 진단명 — 21·18 꼴) | pr=상 | b=C02 | why=조직 사진 → 진단명 꼴 · 같은 Quiz 다른 사진 p.6 | f=CYS:6 | m=64.9,3.7,89.5,19.9;55.5,20.3,66.7,23.8;79.3,40.5,92.3,51.9;74.8,71.0,91.0,82.4
 Q: 생검 사진이 아래와 같다면 진단명은? 진단의 근거가 되는 조직 소견 두 가지를 쓰시오(①~④ = 답이 적힌 필기 · 표지라 가림).
-A: Calcifying odontogenic cyst(COC) — 같은 사진 p.15 "Ghost cells; reverse polarity" [[CYS:15]] / 소견 — Ghost cells · reverse polarity [[CYS:15]] / ⚠ 함정 — {n:필기 "reverse polarity는 Ameloblastoma에서도 흔함 → Ghost cell이 존재해서 COC로 판단"} [[CYS:15]] / ① (가림 — 필기 상자 COC) / ② (가림 — 표지 ghost cell) / ③ (가림 — 필기 참고 상자) / ④ (가림 — 필기 상자 palisading · reverse polarity)
+A: Calcifying odontogenic cyst(COC) — 같은 사진 p.15 "Ghost cells; reverse polarity" [[CYS:15]] / 소견 — Ghost cells · reverse polarity [[CYS:15]] / ⚠ 함정 — reverse polarity는 {n:필기 "Amelobastoma에서도 흔히 나타나는 양상이다 → Ghost cell이 존재해서 COC로 판단"} [[CYS:15]] / ① (가림 — 필기 상자 COC) / ② (가림 — 표지 ghost cell) / ③ (가림 — 필기 참고 상자) / ④ (가림 — 필기 상자 palisading · reverse polarity)
 @CYS | t=그림빵·그림 보고 · 짤 변형(조직 사진 → 진단명 — GOC 축) | pr=상 | b=C01,C02 | why=#48 기출 답 GOC의 조직 · 21·18 사진 꼴 | f=CYS:7 | m=59.5,6.6,86.6,15.2;77.0,46.5,93.6,50.1;77.6,57.5,85.5,60.9
 Q: 생검 사진이 아래와 같다면 진단명은? 사진에서 보이는 특징적인 세포 두 가지를 쓰시오(①~③ = 답이 적힌 필기 · 표지라 가림).
 A: Glandular (odontogenic) cyst — 같은 사진 p.19 Glandular Odontogenic Cyst 쪽 · Tx: Cyst enucleation follow-up (d/t high recurrence rate) [[CYS:19]] / 필수 — {n:필기 "mucin 이 차있는 goblet cell 존재 · ciliated 상피 · 도관 상피내에 duct 들을 형성"} [[CYS:7]] / ① (가림 — 필기 상자 Glandular cyst) / ② (가림 — 표지 goblet cell) / ③ (가림 — 표지 ciliated 상피)
@@ -230,8 +236,8 @@ A: Nasopalatine duct cyst — Derived from epithelial remnants of the nasopalati
 Q: 빈칸을 채우시오. OKC는 jaw cysts의 ( 1 )이고 most often in ( 2 )에 생긴다. Calcifying odontogenic cyst는 unerupted tooth와 ( 3 )에서 연관된다. Glandular odontogenic cyst는 more recently described ( 4 ) cases이며 Mandible ( 5 )에 생긴다.
 A: (1) 11% / (2) Mn. ramus and angle [[CYS:8]] / (3) 1/3 [[CYS:12]] / (4) 45 / (5) 87% [[CYS:16]]
 @CYS | t=탈 대비 · 단답(기출 0 행 — 다른 이름 · 조직 · 부위) | pr=중 | why=기출 0 행 p.12·15 · Quiz 2 병소
-Q: Calcifying odontogenic cyst의 다른 이름 두 가지(슬라이드)와 조직 특징 두 가지, 호발 부위를 쓰시오.
-A: 다른 이름 — Calcifying cystic odontogenic tumor · Dentinogenic ghost cell tumor [[CYS:12]] / 조직 — Ghost cells · reverse polarity [[CYS:15]] / 부위 — Most often in incisor and canine area · Association with unerupted tooth; 1/3 [[CYS:12]]
+Q: Calcifying odontogenic cyst 슬라이드에 함께 적힌 종양 이름 두 가지와 조직 특징 두 가지, 호발 부위를 쓰시오.
+A: 종양 이름 — Calcifying cystic odontogenic tumor · Dentinogenic ghost cell tumor [[CYS:12]] / 필수 — {n:필기 "2005년도에는 이 둘을 분리해서 Odontogenic tumor에 따로 분류 … cystic form은 CCOT, Neoplastic form은 DGCT"} [[CYS:12]] / 조직 — Ghost cells · reverse polarity [[CYS:15]] / 부위 — Most often in incisor and canine area · Association with unerupted tooth; 1/3 [[CYS:12]]
 @CYS | t=탈 대비 · 단답(증례 설명 → 이름 — 가성낭) | pr=중 | b=C03 | why=20 분류 '가성' 칸 병소 · 증례 → 이름 꼴
 Q: 58세 남자의 routine check-up에서 mandibular canal 아래 small, circular, corticated radiolucency가 발견되었다. 진단명과 그 성격 · 조직 소견 · 치료를 쓰시오.
 A: Stafne bone cyst [[CYS:32]] / 성격 — Submandibular salivary gland depression · Incidental finding, not a true cyst [[CYS:31]] / 조직 — Histology – normal salivary tissue [[CYS:31]] / 치료 — Treatment – routine follow up [[CYS:31]]
@@ -339,8 +345,8 @@ Q: 다음 설명에 해당하는 질환을 보기에서 고르시오. 1) 피부�
 A: 1) Erythema multiforme [[IMM:37]] / 2) Behçet syndrome [[IMM:12]] / 3) Pemphigus vulgaris [[IMM:25]] [[IMM:27]] / 4) Benign migratory glossitis [[IMM:39]]
 @IMM | t=짤 변형 · 교수 형식(단답 — 칸 나눔) | pr=상 | b=I01 | why=직전 해 탈 쪽과 바로 뒤 쪽(p.36-38)
 Q: 다형홍반(erythema multiforme)에 대해 답하시오. 1) 촉발인자 중 감염 2가지 2) 피부병소의 전형적인 형태 3) 구강병소의 특징 4) 치료의 시작
-A: 1) herpes virus · Mycoplasma pneumoniae [[IMM:36]] / 2) 표적 또는 과녁병소(target lesion) · 황소 눈(bull's eye) [[IMM:37]] / 3) 주로 입술에 출혈성 가피가 있는 수포 및 궤양 · 치은 침범 거의 없음 / 4) 촉발인자(개시인자) 제거부터 시작 [[IMM:38]] / ⚠ 함정: 헤르페스와 '감별'하는 것은 헤르페스모양 아프타성 궤양 [[IMM:10]]
-@IMM | t=미출제 · 빈칸(수치 — 기출에 없던 꼴) | pr=중 | b=I01 | why=기출 쪽 같은 칸 수치 · 26 필기 '임상유형 출제 X'(p.36)
+A: 1) herpes virus · mycoplasma pneumoniae [[IMM:36]](상자 8-2 감염 = 단순 헤르페스 · 마이코플라스마성 폐렴 · 히스토플라스마증) / 2) 표적 또는 과녁병소(target lesion) · 황소 눈(bull's eye) [[IMM:37]] / 3) 주로 입술에 출혈성 가피가 있는 수포 및 궤양 · 치은 침범 거의 없음 / 4) 촉발인자(개시인자) 제거부터 시작 [[IMM:38]] / ⚠ 함정: 헤르페스와 '감별'하는 것은 헤르페스모양 아프타성 궤양 [[IMM:10]]
+@IMM | t=짤 변형 · 빈칸(수치 — 기출 쪽 같은 쪽 다른 칸 · 기출에 없던 꼴) | pr=중 | b=I01 | why=기출 쪽 같은 칸 수치 · 26 필기 '임상유형 출제 X'(p.36)
 Q: 다형홍반의 임상유형이다. 빈칸을 채우시오. Erythema multiforme minor는 주로 피부 + ( 1 )(25% 정도), Erythema multiforme major는 피부 + ( 2 ) 이상의 점막(주로 구강 & 안구)에 발생한다. Stevens-Johnson syndrome은 광범위한 상피탈락이 전체 피부면적 ( 3 ), Toxic epidermal necrolysis는 전체 피부면적 ( 4 )이다.
 A: (1) 구강점막 / (2) 두 개 / (3) 10% 미만 / (4) 30% 이상 [[IMM:36]]
 @IMM | t=짤 변형 · 교수 형식(단답 — 설명 → 질병 · 칸 바꿈) | pr=상 | b=I05,I03,N03 | why=23 기출 꼴 그대로 · 표적 다른 칸(p.24·25·32·33)
@@ -355,13 +361,13 @@ A: ① Lichen planus ② Mucous membrane pemphigoid ③ Pemphigus vulgaris / ④
 @IMM | t=그림빵 · 라벨 빈칸(표적 → 질환) | pr=중 | b=I05 | why=23 기출 축(자가항체 표적)의 그림판(p.24) | f=IMM:24 | m=65.2,33.8,83.6,43.0;65.2,60.4,88.0,68.8;65.2,69.2,88.0,78.4;16.0,8.0,52.0,12.2;41.5,89.4,92.5,96.6
 Q: 그림 [[IMM:24]]은 상피 부착 구조(Epithelial Attachment Apparatus)이다. ①~③에 그 구조를 표적으로 하는 면역매개 질환과 표적을 쓰시오(④⑤는 필기 가림).
 A: ① Pemphigus (desmoglein 3 of desmosome) ② Pemphigoid (various components of BMZ or hemidesmosome) ③ Epidermolysis bullosa acquisita (type VII collagen of anchoring fibrils) / ④⑤ (가림) [[IMM:24]]
-@IMM | t=미출제 · 교수 형식(단답 — 다른 강의 기출 축) | pr=상 | b=N03,B04 | why=다른 강의 기출 축(천포창 — MUC2·BX) · p.25-28
+@IMM | t=다른 강의 기출 축 · 교수 형식(단답) | pr=상 | b=N03,B04 | why=다른 강의 기출 축(천포창 — MUC2·BX) · p.25-28
 Q: 보통 천포창(pemphigus vulgaris)에 대해 답하시오. 1) 조직병리 소견 2가지 2) 진단에 가장 유용한 검사와 그 소견 3) 정상처럼 보이는 점막을 뭉툭한 기구나 거즈로 문질렀을 때 1~2분 내에 수포가 생기는 징후 4) 치료하지 않을 경우 치사율과 치료
 A: 1) 극세포분리증(acantholysis) — 기저세포 위층에서 세포들이 분리 · Tzanck 세포 — 둥근 모양, 핵 주위 세포질이 적게 보임 [[IMM:27]] / 2) 면역형광검사 — IgG 항체가 극세포층(가시층) 부분에서 어망 형태(fishnet pattern) [[IMM:28]] / 3) 니콜스키 징후(Nikolsky sign) 양성 [[IMM:26]] / 4) 치사율 60~90% · 고용량 스테로이드 사용 [[IMM:28]]
-@IMM | t=미출제 · 빈칸(다른 강의 기출 축) | pr=상 | b=O02 | why=다른 강의 4회 축(O02 편평태선 칸) · p.17
+@IMM | t=다른 강의 기출 축 · 빈칸 | pr=상 | b=O02 | why=다른 강의 4회 축(OPMD 백색 병소 감별 편평태선 칸) · p.17
 Q: 편평태선 망상형의 조직병리 소견이다. 빈칸을 채우시오. 국소 상피 과증식: 과각화증 및 ( 1 ) · 짧고 끝이 뾰족한 상피돌기(( 2 )) · ( 3 )가 상피 하방 결합조직에 띠 모양(( 4 ))으로 침윤 · ( 5 ): (난)원형의 무정형 호산성 구조(= 괴사된 상피세포 성분)
 A: (1) 극세포증(acanthosis) / (2) "saw-tooth" rete pegs / (3) 림프구 / (4) band-like / (5) 시바트 소체(Civatte body) [[IMM:17]] / 미란형 추가: 상피 위축 · 기저막의 액화(liquefaction) · 기저세포의 공포화(vacuolation) [[IMM:18]]
-@IMM | t=미출제 · 교수 형식(나열 — 비교) | pr=중 | b=N01 | why=감별 4 목록 · 다른 강의 헤르페스 축(p.10)
+@IMM | t=다른 강의 기출 축 · 교수 형식(나열 — 비교) | pr=중 | b=N01 | why=감별 4 목록 · 다른 강의 헤르페스 축(p.10)
 Q: 헤르페스모양 아프타성 궤양(herpetiform aphthous ulceration)은 일차 단순 헤르페스 감염으로 오진할 수 있다. 헤르페스모양 아프타성 궤양의 특징 4가지를 단순 헤르페스와 비교해 쓰시오.
 A: ① 10대 후반 발병(vs. 단순 헤르페스: 주로 아동기) / ② 비각화점막(vs. 단순 헤르페스: 각화점막 표면에도 발생) / ③ 궤양 부위의 극심한 통증 / ④ 수포 형성 없음 [[IMM:10]]
 @IMM | t=미출제 · 빈칸(수치) | pr=중 | why=기출 0 구역의 수치 축 · 강의 앞부분(p.8-10)
@@ -379,13 +385,13 @@ A: (1) 과부전각화증(hyperparakeratosis) / (2) 먼로 미세농양(Munro mi
 @IMM | t=미출제 · 교수 형식(단답) | pr=중 | why=기출 0 구역의 정의·위험 목록(p.42)
 Q: 이식편대숙주질환(graft-versus-host disease, GVHD)에 대해 답하시오. 1) 주로 발생하는 이식 2) 발생 기전 3) 구강소견과 호발부위 4) 골수이식 환자에서 발생 위험도가 증가하는 구강 병소 2가지
 A: 1) 동종(allogeneic) 골수이식 — 백혈병 · 림프종 · 다발성골수종 · 재생불량성빈혈과 같은 혈액질환 치료 목적 / 2) 공여자(donor)의 HLA가 정확하게 일치하기 어려움 → 이식된 조혈줄기세포가 환자의 조직을 이물로 인식하여 공격 / 3) 대부분 미세한 망상형의 백색 선조(편평태선과 유사) · 혀 · 구순점막 · 협점막 / 4) 상피형성이상(epithelial dysplasia) · 편평세포암종(squamous cell carcinoma) [[IMM:42]]
-@IMM | t=미출제 · 객관식(기출에 없던 꼴) | pr=중 | b=I05,I03 | why=기출 축 묶음(자가면역 4) · 객관식 한 개(p.25-34)
+@IMM | t=짤 변형 · 객관식(기출 축 묶음 — 기출에 없던 꼴) | pr=중 | b=I05,I03 | why=기출 축 묶음(자가면역 4) · 객관식 한 개(p.25-34)
 Q: 자가면역 수포성 질환에 대한 설명으로 옳지 않은 것은? ① 보통 천포창은 자가항체가 부착반(desmosome)을 공격하여 기저세포위 수포(suprabasilar bulla)를 형성한다. ② 점막 유천포창은 면역형광검사에서 IgG 항체와 C3가 기저막을 따라 매끈한 선상 침착을 보인다. ③ 후천성 수포성 표피박리증은 선천적인 상피부착 구조의 결함으로 소아에서 발생한다. ④ 만성 궤양성 구내염은 상피 기저층과 부기저층의 핵에 IgG 항체가 침착한다. ⑤ 보통 천포창의 면역형광검사에서 IgG 항체는 극세포층에서 어망 형태(fishnet pattern)를 보인다.
 A: ③ × · 후천성 수포성 표피박리증 — 보기의 「선천적인 상피부착 구조의 결함 · 소아」가 틀림 → 제7형 교원질에 대한 자가항체 · 성인에서 발생(선천적 결함 · 소아 = 유전성 수포성 표피박리증) [[IMM:32]] / ① ○ · 보통 천포창 기전 — 부착반(desmosome) 공격 → 기저세포위 수포 [[IMM:25]] / ② ○ · 점막 유천포창 면역형광 — IgG 항체와 C3 · 매끈한 선상 침착 [[IMM:30]] / ④ ○ · 만성 궤양성 구내염 면역형광 — 기저층과 부기저층의 핵에 IgG [[IMM:34]] / ⑤ ○ · 보통 천포창 면역형광 — 극세포층 어망 형태 [[IMM:28]]
 @IMM | t=미출제 · 교수 형식(단답) | pr=하 | why=26 필기 '나중에 참고' · 키워드 목록(p.43)
 Q: 다음 키워드에 해당하는 면역매개 질환을 쓰시오. 1) antinuclear antibodies (ANAs), butterfly rash 2) collagen deposition, microstomia 3) IgE-mediated hypersensitivity (Type I; allergy) 4) granulomatous inflammation, gastrointestinal tract (ileum, colon) 5) systemic vasculitis, strawberry gingivitis
 A: 1) Systemic lupus erythematosus / 2) Systemic sclerosis / 3) Angioedema / 4) Crohn disease / 5) Wegener granulomatosis (Granulomatosis with polyangiitis) [[IMM:43]]
-@IMM | t=미출제 · 교수 형식(단답 — 강의 요약 목록) | pr=중 | b=I02,I01 | why=요약 쪽에 기출 두 질환 · 목록(p.44)
+@IMM | t=짤 변형 · 교수 형식(단답 — 강의 요약 목록 · 기출 두 질환) | pr=중 | b=I02,I01 | why=요약 쪽에 기출 두 질환 · 목록(p.44)
 Q: 면역매개 구강점막질환의 진단(SUMMARY)에서 다음 임상 정보로 떠올리는 질환을 쓰시오. 1) Course of the disease 2) Past medical history 3) Past dental history 또 4) 특징적인 조직 소견은 없지만 다른 질환을 배제하기 위해 조직검사를 하는 질환
 A: 1) recurrent aphthous stomatitis · benign migratory glossitis / 2) paraneoplastic pemphigus · erythema multiforme · GVHD / 3) lichenoid contact reaction / 4) erythema multiforme — To rule out other diseases (although nonspecific itself) [[IMM:44]]
 @IMM | t=미출제 · 교수 형식(나열) | pr=상 | why=26 바뀐 칸 Neoplastic(SCC) · 도입 목록(p.2·4)
@@ -475,10 +481,13 @@ A: 가레 골수염(Garré osteomyelitis) — chronic osteomyelitis with prolife
 @INF | t=탈 대비 · 교수 형식(객관식 옳지 않은 것 — 기출 쪽 바로 앞 쪽) | pr=상 | b=J03 | why=24 BRONJ 기출 쪽 바로 앞 p.37-38 · 기출 0
 Q: MRONJ와 "Phossy Jaw"에 대한 설명으로 옳지 않은 것은? ① 2014년 미국 구강 악안면 외과 학회(AAORS)가 BRONJ에서 MRONJ로의 명칭 변경을 제안하였다. ② 명칭 변경은 다른 항 흡수제(denosumab) 및 항 혈관 형성 요법과 관련하여 증가하는 악골 괴사 증례를 수용하기 위함이다. ③ Phossy jaw는 인산 광부와 성냥 제조공(phosphate miners and match makers)에게서 발견되었다. ④ Phossy jaw는 인산 증기(phosphate vapors)를 흡입하여 생겼으며 1800년대에 처음 보고되었다. ⑤ BIONJ는 2014년에 처음 보고되었으며 alendronate와 주로 관련된다.
 A: ⑤ × · BIONJ — 보기의 「2014년 · alendronate」가 틀림 → First reported in 2002 · Associated with Pamidronate or Zoledronate ( Zometa and Novartis) [[INF:38]] / ① ○ · MRONJ 명칭 — 2014 AAORS [[INF:37]] / ② ○ · 명칭 변경 까닭 — 다른 항 흡수제(denosumab) 및 항 혈관 형성 요법 [[INF:37]] / ③ ○ · Phossy Jaw — Found in phosphate miners and match makers [[INF:38]] / ④ ○ · Phossy Jaw — Due to phosphate vapors inhaled · First reported in 1800's [[INF:38]]
+@INF | t=짤 변형 · 교수 형식(객관식 옳지 않은 것 — 기출 꼴 그대로 · 미복원 4)·5) 칸을 같은 쪽 수치로) | pr=상 | b=J03 | why=24 기출 문항 꼴 그대로 · 미복원 칸 = 같은 쪽 p.40-41
+Q: BRONJ에 대해 옳지 않은 것은? ① 최근 발치시 많이 생긴다. ② 상악보다 하악에 많다. ③ 종양환자에게 높은 유병율을 보인다. ④ 종양 진단(Oncologic Diagnosis) 환자는 모두 IV bisphosphonate를 1년 이상 받았다. ⑤ 골다공증(Osteoporosis) 환자도 모두 IV bisphosphonate(Aredia or Zometa)를 받았다.
+A: ⑤ × · Ruggiero 2004 골다공증 — 보기의 「IV(Aredia or Zometa)」가 틀림 → 7 (11%): Osteoporosis — All received oral Bisphosphonate (Fosamax or Actonel) [[INF:40]] / ① ○ · Etiology — 86% recent extraction [[INF:41]] / ② ○ · Region of exposed bone — 63% mandible · 38% maxilla [[INF:41]] / ③ ○ · 56 (89%): Oncologic Diagnosis [[INF:40]] / ④ ○ · Oncologic Diagnosis — All received IV Bisphosphonate for at least 1 year (Aredia or Zometa) [[INF:40]]
 @INF | t=짤 변형 · 빈칸(수치 — 기출에 없던 꼴) | pr=상 | b=J03 | why=24 보기 수치 축 p.40-41 · 수치 빈칸 새 꼴
 Q: 빈칸을 채우시오. Ruggiero 등(2004)이 검토한 bisphosphonate 관련 악골 괴사 ( 1 )례 중 ( 2 )%는 종양 진단(Oncologic Diagnosis) 환자로 모두 ( 3 ) bisphosphonate를 1년 이상 받았고, 11%는 골다공증 환자로 모두 ( 4 ) bisphosphonate를 받았다. 노출된 골 부위는 하악 ( 5 )% · 상악 38%였고, 원인은 최근 발치(recent extraction)가 ( 6 )%였다.
 A: (1) 63 / (2) 89 — 56 (89%) / (3) IV(Aredia or Zometa) [[INF:40]] / (4) oral(Fosamax or Actonel) [[INF:40]] / (5) 63 — 63% mandible / (6) 86 — 14% no history of trauma [[INF:41]]
-@INF | t=탈 대비 · 교수 형식(객관식 옳은 것 — 강의 끝 비교 쪽) | pr=중 | b=J03 | why=기출 0 강의 끝 쪽 p.42-43 · 비교 그림 축마다
+@INF | t=탈 대비 · 교수 형식(객관식 옳은 것 — 강의 끝 비교 쪽) | pr=상 | b=J03 | why=24 BRONJ 기출 쪽 p.40-41 바로 뒤 p.42-43 · 수치 축
 Q: bisphosphonate 관련 논문 쪽에 대한 설명으로 옳은 것은? ① Marx 등(2005)에서 bisphosphonate 치료 적응증으로 가장 많은 것은 골다공증(osteoporosis)이었다. ② Marx 등(2005)에서 가장 많이 쓰인 약물은 alendronate (Fosamax)였다. ③ 조직 비교에서 osteomyelitis와 osteoradionecrosis는 뚜렷한 reversal line을 보였지만 MRONJ는 reversal line이 불분명했다. ④ MRONJ의 골수강(marrow space)에서는 다수의 염증세포가 확인되었다. ⑤ 세 병소 중 MRONJ에서만 빈 골소강(empty osteocytic lacunae)의 괴사골이 보였다.
 A: ③ ○ · 조직 비교(Fig 4) — The osteomyelitis and osteoradionecrosis showed the distinct reversal line (arrowhead), but the MRONJ show unclear reversal line [[INF:43]] / ① × · Marx 2005 적응증 — 보기의 「골다공증이 가장 많음」이 틀림 → 52% multiple myeloma · 42% metastatic breast cancer · 3% metastatic prostate cancer · 3% osteoporosis [[INF:42]] / ② × · Marx 2005 약물 — 보기의 「alendronate」가 틀림 → 40% zoledronate (Zometa) · 30% pamidronate then zoledronate · 26% pamidronate (Aredia) · 3% alendronate (Fosamax) [[INF:42]] / ④ × · 골수강 염증세포 — 보기의 「MRONJ에서 다수」가 틀림 → many inflammatory cells in the marrow space was identified in osteomyelitis · no inflammatory cells are found in bone marrow of MRONJ [[INF:43]] / ⑤ × · 괴사골 — 보기의 「MRONJ에서만」이 틀림 → Necrotic bone … was seen all three specimen [[INF:43]]
 @MUC1 | t=짤 변형 · 교수 형식(객관식 옳은 것 — 24년 옳지 않은 것의 반대 판) | pr=상 | b=M04 | why=24 기출 쪽 p.7·9·10 · 옳지 않은 것 짤의 옳은 것 판
@@ -568,7 +577,7 @@ A: 풍선확장 변성(ballooning degeneration) [[MUC2:15]] / 다핵거대세포
 @MUC2 | t=미출제 · 교수 형식(객관식 옳지 않은 것) | pr=중 | b=N01 | why=헤르페스 단원 치료 쪽(p.17) · 24 객관식 꼴
 Q: HSV 감염의 치료에 대한 설명으로 옳지 않은 것은? ① 치료는 바이러스의 감염유형, 감염부위, 환자의 전신 상태에 따라 다르며 환자 면역체계의 기능 여부에 달린다. ② 면역결핍 환자에서 acyclovir, famciclovir (penciclovir), valacyclovir와 같은 항바이러스 약제를 쓴다. ③ Acyclovir는 원발성 또는 재발성의 구강병소 치료에 가장 효과적이다. ④ 원발성 구강병소의 일반적인 치료법은 대증요법이다. ⑤ 전신투여하는 항바이러스 약제 중에서 acyclovir와 famciclovir (penciclovir)만이 재발성 HSV에 약간의 효과가 있다.
 A: ③ × · Acyclovir — 보기의 「원발성 또는 재발성의 구강병소 치료에 가장 효과적」이 틀림 → 원발성 생식기 병소의 치료에 가장 효과적 · 재발성의 생식기 병소나 원발성 또는 재발성의 구강병소에는 별로 효과가 없다 [[MUC2:17]] / ① ○ · 치료 결정 요인 — 감염유형 · 감염부위 · 전신 상태 · 면역체계의 기능 여부 [[MUC2:17]] / ② ○ · 면역결핍 환자 항바이러스 약제 [[MUC2:17]] / ④ ○ · 원발성 구강병소 — 대증요법(구강세척제나 진통제, 이차감염을 막기 위해 항생제) [[MUC2:17]] / ⑤ ○ · 재발성 HSV — 초기 전구 증상기 국소도포 연구에서 1% penciclovir가 5% acyclovir에 비해 효과적 [[MUC2:17]]
-@MUC2 | t=미출제 · 나열(기출에 없던 꼴) | pr=중 | b=N01 | why=기출 단원 다음 행 목록(p.9) · 그 쪽 목록 통째 나열
+@MUC2 | t=미출제 · 나열(기출에 없던 꼴) | pr=상 | b=N01 | why=기출 단원 옆 쪽 목록(p.9 · 상 범위 p.8-17) · 통째 나열
 Q: 구순 헤르페스에서 삼차신경절에 존재하는 잠복성 HSV의 재활성화를 촉발하는 요인 6가지를 쓰시오.
 A: ① 장시간에 걸친 햇빛노출 ② 외상이나 입술에 대한 처치 ③ 발열 ④ 면역억제 ⑤ 생리 ⑥ 스트레스와 불안 [[MUC2:9]] / cold sore 구순 헤르페스가 상기도 바이러스 감염 후에 흔히 발병 [[MUC2:9]]
 @MUC2 | t=짤 변형 · 교수 형식(단답 — 설명 → 이름 · 단서 칸 바꿈) | pr=상 | b=N03 | why=20·19 2회 축 · 기출 꼴 그대로 + 단서 칸만 바꿈(p.20)
@@ -646,10 +655,10 @@ A: 1) β-catenin 유전자 돌연변이 흔함 — 낭성(cystic) 종양 [[ODT:1
 @ODT | t=서술(비교 — 오규영 서술 꼴) | pr=상 | b=D03 | why=26 새 쪽 표(p.17-19) · 20 전방부 단서 축
 Q: 복합 치아종(compound odontoma)과 복잡 치아종(complex odontoma)을 모양 · 호발 부위 · 영상 소견 · 조직병리 소견으로 비교하여 서술하시오.
 A: 모양 — 복합 = 치아 모양 · 복잡 = 불규칙한 형태(정상 치아와 닮은 정도에 따른 분류) [[ODT:17]] / 호발 부위 — 복합 = 주로 전방부 · 복잡 = 주로 구치부(전체 상악 > 하악) [[ODT:18]] / 영상 — 복합 = 다수의 작은 치아 모양의 구조물 · 복잡 = 방사선 불투과성 덩어리 [[ODT:18]] / 조직 — 복합 = 법랑질, 상아질, 치수조직의 일정한 배열 · 복잡 = 법랑질, 상아질, 치수조직이 불규칙하게 배열된 덩어리 [[ODT:19]] / {e:{n:26 강조: compound와 complex의 차이점을 약하게(?) 강조(p.17)}}
-@ODT | t=빈칸(수치·정의 — 26 새 쪽) | pr=중 | b=D03 | why=26 새 쪽 수치 빈칸(c⑥4) · 대표는 비교 서술
+@ODT | t=빈칸(수치·정의 — 26 새 쪽) | pr=상 | b=D03 | why=26 새 쪽 목록 다른 칸 · 수치 빈칸(c⑥1ⓐ·4)
 Q: 빈칸: Odontoma는 가장 흔한 치성종양(약 ( ① )%)이다. 정상 치아 발생 시기에 발생하고 일정 크기까지만 성장하므로 진성종양(true neoplasm)이 아닌 ( ② )으로 간주한다. 호발 연령은 대부분 ( ③ )세 사이이고, 정상 치아의 ( ④ )과 관련이 있다. 치료는 쉽게 적출하며 ( ⑤ ).
 A: ① 70 ② 과오종(hamartoma) [[ODT:17]] / ③ 0~20 ④ 맹출지연 [[ODT:18]] / ⑤ 재발 없음 [[ODT:19]] / Hamartoma — a benign, self-limiting growth made up of an abnormal mixture of cells and tissues normally found in the area of the body where the growth occurs ≒ Developmental anomaly(발생이상) [[ODT:17]]
-@ODT | t=단답(26 새 주제 — 연조직 · 경조직) | pr=중 | why=26 새 주제 소견 2줄 · 수업 신호 없음
+@ODT | t=단답(26 새 주제 — 연조직 · 경조직) | pr=상 | why=26 새 주제 목록(c⑥1ⓐ) · 수업 신호 없음
 Q: Ameloblastic fibro-odontoma(법랑모세포 섬유-치아종)의 조직병리 소견을 연조직과 경조직으로 나누어 쓰시오.
 A: 연조직 — 법랑모세포 섬유종 소견 [[ODT:21]] / 경조직 — 복잡치아종 소견 [[ODT:21]]
 @ODT | t=그림빵·그림 보고(영상 + 조직 → 진단 · 조직 소견 — 옛 기출 꼴) | pr=상 | b=D02,D01 | why=21·19·17 조직 사진 감별 답 · 26 강조 myxoid | f=ODT:22
@@ -691,7 +700,7 @@ A: ① site in the gingiva or edentulous alveolar mucosa ② no intraosseous com
 @ODT | t=단답(감별 차례) | pr=하 | b=G03 | why=p.65 필기 감별 차례 · 필기 '영상 없으면 내기 어렵다' | x=1
 Q: Osteoblastoma · Osteoid osteoma · Cementoblastoma가 비슷한 조직 소견을 보일 때 셋을 가르는 차례를 쓰시오.
 A: {n:먼저 치근에 방사선 불투과성 병소가 존재하는지 확인 → Cementoblastoma r/o · 이후 Osteoblastoma와 Osteoid osteoma는 NSAIDs 반응 여부로 구분 — Osteoid Osteoma만 NSAIDs에 반응} [[ODT5:65]]
-@OPMD | t=짤 변형 · 교수 형식(서술 — 22년 꼴) | pr=상 | b=O01 | why=5년 연속 짤 축 · 22년 꼴(정의 + 질환) 판 · p.2·4
+@OPMD | t=짤 변형 · 교수 형식(서술 — 22·21년 꼴) | pr=상 | b=O01 | why=5년 연속 짤 축 · 22·21년 꼴(정의 + 질환) 판 · p.2·4
 Q: OPMD(Oral potentially malignant disorders)의 WHO 정의를 쓰고, 'potentially malignant'의 의미를 설명하시오. 또 가장 흔한 OPMD(most common OPMD)를 쓰시오.
 A: 정의 — a heterogeneous group of clinically defined conditions associated with a variable risk of progression to oral squamous cell carcinoma [[OPMD:2]] / potentially malignant = the risk for cancer development is increased but not inevitable [[OPMD:2]] / most common OPMD = Leukoplakia [[OPMD:4]] / ⚠ 함정: 22 학습부 옛 답 'Oral submucosal fibrosis and leukoplakia'는 이 자료에 없음 — 이 자료는 Leukoplakia 하나
 @OPMD | t=짤 변형 · 빈칸(수치) | pr=상 | b=O01 | why=5년 짤 축 쪽 수치 · 기출에 없던 수치 빈칸 꼴(p.2·4)
@@ -721,7 +730,7 @@ A: ④ × · 발암 위험률이 높은 경우 — 보기의 「남성 환자·�
 @OPMD | t=짤 변형 · 교수 형식(객관식 옳지 않은 것) | pr=상 | b=O03 | why=23 옳은 것 탈의 옳지 않은 것 판 · p.10·12
 Q: 홍반증(Erythroplakia)에 대한 설명으로 옳지 않은 것은? ① a red patch that cannot be characterized clinically or pathologically as any other definable lesion이다. ② 조직학적으로 severe epithelial dysplasia, carcinoma in situ, OSCC로 나타난다. ③ Prevalence는 0.01-0.83%로 백반증보다 낮다. ④ greater risk for malignancy를 가진다. ⑤ carcinoma in situ로 진단되면 이미 기저막 아래로 invasion이 일어난 것이다.
 A: ⑤ × · Carcinoma in situ — 보기의 「invasion이 일어난 것」이 틀림 → entire thickness of dysplasia · but no invasion [[OPMD:10]] / ① ○ · 홍반증 정의 [[OPMD:12]] / ② ○ · 홍반증 조직 — severe epithelial dysplasia, carcinoma in situ, OSCC [[OPMD:12]] / ③ ○ · Prevalence: 0.01-0.83% ↔ Leukoplakia 4.1% [[OPMD:12]] [[OPMD:4]] / ④ ○ · greater risk for malignancy [[OPMD:12]]
-@OPMD | t=미출제 · 교수 형식(단답) | pr=상 | b=O03 | why=23 기출 보기 5 비교 축 · 수치 빨간 상자(p.15)
+@OPMD | t=미출제 · 교수 형식(단답) | pr=상 | b=O03 | why=23 기출 보기 5 비교 축 · 수치 up to 70%(p.15)
 Q: Proliferative verrucous leukoplakia(PVL)에 대해 답하시오. 1) Malignant potential 2) 임상적으로 감별이 어려운 악성 병소 3) Fig. 10.65의 임상 양상
 A: 1) Malignant potential : up to 70% [[OPMD:15]] · ex. PVL 44-100% [[OPMD:2]] / 2) Verrucous carcinoma [[OPMD:15]] / 3) Extensive white plaque with an irregular, rough surface on the mandibular facial gingiva and alveolar mucosa [[OPMD:15]]
 @OPMD | t=짤 변형 · 교수 형식(나열 — 옛 기출 개수 꼴) | pr=상 | b=O06 | why=19 8가지 축(옛 1회) · 26 강조 A~H(25에도) p.14 | oid=OPATH:P:dysplasticepithelialcell_b5d891
@@ -801,7 +810,7 @@ Q: 그림 [[PIG:33]]은 검은 착색 반점의 조직이다. 아말감 타투�
 A: ① Graphite tattoo(Cf. Graphite tattoo) [[PIG:33]] / 아말감 타투 = Encircling vascular channels: reticulin fibers [[PIG:32]] / {n:흑연 착색 — 혈관 주변 reticulin fiber의 착색이 보이지는 않는다} / ② (가림 — 필기 상자)
 @REQ | t=짤 변형 · 꼴 바꿈(나열 → 객관식 옳지 않은 것) | pr=중 | b=Q01 | why=19 참고 기출 축 · 다섯 칸 쓰는 법(p.5-11) — 불확실 | oid=OPATH:P:구강병리검사의뢰서의최종진단에필요한필수임상정보_20aea1
 Q: 구강병리검사 의뢰서의 '최종진단에 필요한 필수 임상 정보'에 대한 설명으로 옳지 않은 것은? ① 채취부위는 정확한 해부학적 용어를 사용하여 기술하고, 검체가 여러 개일 경우 각각의 부위를 의뢰서에 정확히 표기한다 ② 수술명 중 생검에는 Incisional biopsy(절개생검), Excisional biopsy(절제생검), Core needle biopsy 등이 있다 ③ 방사선투과성을 보이는 골내 병소는 내부가 비어 있었는지 혹은 액체, 치즈양 물질(각질) 등으로 차 있었는지 수술소견에 기술한다 ④ 생검을 1개 부위에서만 시행하였다면 동일한 양상의 병소가 구강 내 다른 부위에 있어도 따로 기술하지 않는다 ⑤ 임상진단에는 최종진단(final diagnosis)이 아닌 임상적 추정진단(impression)을 작성한다
-A: ④ × · 병소의 임상적 특징 — 보기의 「따로 기술하지 않는다」가 틀림 → "생검을 1개 부위에서만 시행하더라도, 동일한 양상의 병소가 구강 내 다른 부위에도 존재한다면 반드시 이를 명시" [[REQ:10]] / ① ○ · 채취부위 — "정확한 해부학적 용어를 사용하여 검체의 채취부위 기술" · "검체가 여러 개일 경우, 각각의 부위를 의뢰서에 정확히 표기" [[REQ:5]] / ② ○ · 수술명 — "생검: Incisional biopsy(절개생검), Excisional biopsy(절제생검), Core needle biopsy 등" [[REQ:7]] / ③ ○ · 수술소견 — "내부가 비어 있었는지 혹은 액체(삼출액, 혈액, 액화성 괴사), 치즈양 물질(각질) 등으로 차 있었는지 기술" [[REQ:8]] / ⑤ ○ · 임상진단 — "최종진단(final diagnosis)이 아닌 임상적 추정진단(impression) 작성" [[REQ:11]] / 필수 임상 정보 5 = 채취부위 · 수술명 · 수술소견 · 병력 및 임상소견 · 임상진단 [[REQ:4]]
+A: ④ × · 병소의 임상적 특징 — 보기의 「따로 기술하지 않는다」가 틀림 → "생검을 1개 부위에서만 시행하더라도, 동일한 양상의 병소가 구강 내 다른 부위에도 존재한다면 반드시 이를 명시" [[REQ:10]] / ① ○ · 채취부위 — "정확한 해부학적 용어를 사용하여 검체의 채취부위 기술" · "검체가 여러 개일 경우, 각각의 부위를 의뢰서에 정확히 표기" [[REQ:5]] / ② ○ · 수술명 — "생검: Incisional biopsy(절개생검), Excisional biopsy(절제생검), {u:Core needle biopsy} 등" [[REQ:7]] / ③ ○ · 수술소견 — "내부가 비어 있었는지 혹은 액체(삼출액, 혈액, 액화성 괴사), 치즈양 물질(각질) 등으로 차 있었는지 기술" [[REQ:8]] / ⑤ ○ · 임상진단 — "최종진단(final diagnosis)이 아닌 임상적 추정진단(impression) 작성" [[REQ:11]] / 필수 임상 정보 5 = 채취부위 · 수술명 · 수술소견 · 병력 및 임상소견 · 임상진단 [[REQ:4]]
 @REQ | t=짤 변형 · 옛 답 다른 칸(나열) | pr=하 | b=Q01 | why=19 기출 학습부 옛 답 끝 칸 · 25 필기 '시험 무관' — 불확실 | x=1
 Q: 구강병리검사 의뢰서에 적는 '부가적 임상정보' 두 가지를 쓰고, 그중 감염성 질환 이환 여부에 적는 항목을 슬라이드 차례대로 쓰시오.
 A: 부가적 임상정보 = ① 흡연/음주 정보 ② 감염성 질환 이환 여부 [[REQ5:14]] / 감염성 질환 이환 여부 = HIV · TB · HBV/HCV · VDRL(Venereal Disease Research Laboratory test) · CJD(Creutzfeldt-Jakob disease) · ETC [[REQ5:14]] / 수업 강조 = {n:특히 TB — AFB 염색은 매우 높은 배율로 봐야 해 TB 소견 없이 주면 병리과가 고생} / 19년 기출 학습부 옛 답 8가지의 끝 칸이 '감염성 질환 이환 여부'
@@ -835,7 +844,7 @@ A: 1) size of tumor: 3.4x2.9x1.4cm / 2) no metastasis in all 26 regional lymph n
 @REQ | t=미출제 · 용어 짝(영어 → 우리말 단답) | pr=하 | why=p.10 점막 병소 형태 용어 — 기출 0
 Q: 의뢰서의 병력 및 임상소견에 점막 병소의 형태를 기술할 때 쓰는 용어이다. 영어에 맞는 우리말을 쓰시오: vesicle · bulla · pustule · erosion · ulcer · macule · patch · papule · plaque · nodule
 A: vesicle = 소포 / bulla = 수포 / pustule = 농포 / erosion = 미란 / ulcer = 궤양 / macule = 반점 / patch = 반 / papule = 구진 / plaque = 판 / nodule = 결절 [[REQ:10]] / 촉진 = 유동성(가동성) · 경결감 · 파동성 · 맥동성 [[REQ:10]]
-@REQ | t=짤 변형 · 옛 답 다른 칸(양식 머리 칸·맨 아래 칸) | pr=하 | b=Q01 | why=19 기출 옛 학습부 답 세 칸(p.3 양식) — 불확실
+@REQ | t=짤 변형 · 옛 답 다른 칸(양식 머리 칸·맨 아래 칸) | pr=중 | b=Q01 | why=기출 쪽 바로 앞 p.3 · 예시 3장 여부 누락 — 불확실
 Q: 구강병리검사 의뢰서 양식에서 과거 조직검사에 관한 머리 칸 두 가지와 맨 아래 '감염성 질환 이환 여부' 칸에 표시하는 항목을 쓰시오.
 A: 머리 칸 = 과거조직검사여부(유/무) · 과거조직검사번호 [[REQ:3]] / 감염성 질환 이환 여부 = HIV · TB · HBV · HCV · VDRL · CJD · 기타 [[REQ:3]] / 19년 기출 학습부 옛 답 8가지 중 '과거검사유무' · '과거 검사 병리번호' · '감염성 질환 이환 여부'가 이 칸들
 @INFX | t=짤 변형 · 교수 형식(고르기 — 20년 꼴 그대로 · 소견 칸 바꿈) | pr=상 | b=X01 | why=20 기출 꼴 그대로 · 같은 분류표 다른 행(p.23-27)
@@ -907,6 +916,12 @@ A: 구조 — 핵산(nucleic acid) : DNA 또는 RNA · 캡시드(capsid) : 핵�
 @INFX | t=미출제 · 교수 형식(단답 — 기출 쪽 옆 칸) | pr=중 | b=X02 | why=기출 쪽 같은 쪽 원인 목록(p.30-31)
 Q: 칸디다증(candidiasis)이 기회감염(opportunistic infection)으로 생기는 원인을 쓰시오. 진균(fungus)의 형태 3가지도 쓰시오.
 A: 원인 — 항생제 장기 복용 · 전신 스테로이드 사용 · HIV 감염 · 항암치료 · 만성 구강건조증 · 쇼그렌 증후군 · 당뇨병 · 야간 의치사용 등 [[INFX:31]] / 기회감염 — Candida albicans가 평소에 공생체로 있다가 숙주 면역이 저하되면 / 진균 형태 — 효모(yeast) · 위균사(pseudohyphae) 형태의 효모 · 균사(hyphae) : 길게 가지 내는 형태 [[INFX:30]]
+@INFX | t=미출제 · 교수 형식(단답 — 강의 앞부분 분류표 행) | pr=중 | b= | why=강의 앞부분 분류표 행(p.3) · 파란 상자 세 줄
+Q: 감염원 분류표(Categories of Infectious Agents)에서 파란 상자로 묶인 세 갈래(Viruses · Bacteria · Fungi)의 크기(Size)와 증식 자리(Propagation Site)를 쓰시오. Obligate · Facultative의 뜻도 쓰시오.
+A: Viruses — 20–300 nm · Obligate intracellular(예 Poliovirus → Poliomyelitis) [[INFX:3]] / Bacteria — 0.2–15 μm · Obligate intracellular · Extracellular · Facultative intracellular(예 Mycobacterium tuberculosis → Tuberculosis) / Fungi — 2–200 μm · Extracellular · Facultative intracellular(예 Candida albicans → Thrush) / 낱말 — Obligate = 절대, 편성 · Facultative = 조건, 통성
+@INFX | t=미출제 · 고르기(모두 고르기 — 20년 꼴 · 기회 진균) | pr=중 | b=X02 | why=기출 칸디다증 쪽 바로 앞 쪽(p.30) · 형광·밑줄
+Q: 진균(fungus) 가운데 opportunistic fungi(기회 진균)의 예로 슬라이드에 든 것을 보기에서 모두 고르시오. (보기: Candida · Aspergillus · Mucor · Cryptococcus · Coccidioides · Histoplasma)
+A: Candida · Aspergillus · Mucor · Cryptococcus — "opportunistic fungi (e.g., Candida, Aspergillus, Mucor, Cryptococcus) are ubiquitous organisms that either colonize individuals or are encountered from environmental sources" [[INFX:30]] / Coccidioides · Histoplasma = Endemic fungi — "invasive species that are limited to particular geographic regions" / "In immunodeficient individuals, opportunistic fungi give rise to life-threatening invasive"
 @SOFT | t=짤 변형 · 옛 교수 형식(나열 — 개수 붙은) | pr=상 | b=S02 | why=4회 짤 축 · 26 쪽 4병소 조직 칸(p.8·10·12·18)
 Q: 국소적 치은 종창을 일으키는 질환 중 이번 강의에서 다룬 4가지를 쓰고, 각각의 조직병리 소견을 한 줄씩 쓰시오.
 A: Irritation fibroma — 상피 하방으로 성숙된 교원질로 구성된 치밀한 섬유성 결합조직 [[SOFT:8]] / Peripheral ossifying fibroma — 교원질 성분으로 구성된 결합조직 내에 유골(osteoid) 또는 골소주(bone trabeculae) [[SOFT:10]] / Peripheral giant cell granuloma — 적혈구 배경으로 단핵세포(=조직구) 및 다핵거대세포가 섞여 있는 섬유성 결합조직 [[SOFT:12]] / Pyogenic granuloma — 육아조직(적혈구로 채워진 다수의 혈관, 만성 염증세포 침윤) [[SOFT:18]] / 기출 답(JB 목록 11개 중 취사선택): parulis · juvenile localized spongiotic gingival hyperplasia · fibroma · pyogenic granuloma · epulis fissuratum · peripheral ossifying fibroma · peripheral giant cell granuloma · peripheral odontogenic tumors · eruption cyst · gingival cyst of the adult · Metastatic carcinoma
@@ -934,13 +949,13 @@ A: (1) Antoni A / (2) 베로케이 소체 / (3) Antoni B [[SOFT:24]]
 @SOFT | t=짤 변형 · 교수 형식(보기 + 꼬리 물음) | pr=상 | b=S04,T03,P04 | why=기출 축(혈관 병소 고르기) · 혈관 기형 쪽(p.20)
 Q: 다음 보기 중 '정상적인 내피세포를 가진 혈관구조의 기형'으로 푸른색 결절로 나타나는 병소를 고르고, 1) 환자 나이에 따른 병소 크기 변화 2) 조직병리 소견을 쓰시오. (보기: Pyogenic granuloma · Venous malformation · Lymphangioma · Peripheral giant cell granuloma · Leiomyoma)
 A: Venous malformation(정맥 기형) [[SOFT:20]] / 1) 환자 나이가 들어가면서 병소 크기도 증가 / 2) 확장된 정맥으로 구성 / ⚠ 함정: JB 해설의 hemangioma는 'true tumor · 치료하지 않아도 저절로 없어짐'(26 자료 밖) — 혈관 기형과 섞지 않기
-@SOFT | t=미출제 · 교수 형식(단답 — 칸 나눔) | pr=상 | b=S04,S03 | why=기출 쪽 사이 쪽 · 혀 등쪽 면 임상(p.22)
+@SOFT | t=짤 변형(기출 쪽 사이 쪽) · 교수 형식(단답 — 칸 나눔) | pr=상 | b=S04,S03 | why=기출 쪽 사이 쪽 · 혀 등쪽 면 임상(p.22)
 Q: 림프관종(Lymphangioma)에 대해 답하시오. 1) 혀의 등쪽 면에서 발생할 때의 특징적인 임상 모양 2) 조직병리 소견에서 림프관의 관벽과 내강 3) 림프관이 관찰되는 위치
 A: 1) 자갈 모양 또는 개구리알 모양 [[SOFT:22]] / 2) 관벽이 얇고, 내강에 호산성 림프액 포함 / 3) 점막 하방 상피돌기 사이
-@SOFT | t=미출제 · 교수 형식(단답 — 칸 나눔) | pr=중 | b=P04 | why=다른 강의 22 기출 축(푸른 병소) · p.16
+@SOFT | t=짤 변형(다른 강의 기출 축) · 교수 형식(단답 — 칸 나눔) | pr=중 | b=P04 | why=다른 강의 22 기출 축(푸른 병소) · p.16
 Q: 평활근종(Leiomyoma)에 대해 답하시오. 1) 구강 평활근종이 대부분 기원하는 곳 2) 혈관 기원일 때의 임상 색 3) 조직병리 소견의 세포 모양 4) Masson trichrome 염색에서 평활근세포의 색
 A: 1) 동맥과 세동맥을 둘러싸는 평활근 [[SOFT:16]] / 2) 푸른색(경계가 명확한 단단한 종양) / 3) 끝이 뭉툭한 시가(cigar) 모양의 긴 핵을 가진 방추형 세포가 평행한 다발 모양으로 배열 / 4) 붉은색
-@SOFT | t=미출제 · 교수 형식(단답 — 설명 → 이름) | pr=중 | b=S03 | why=조직 낱말 하나로 이름(p.14·16·24)
+@SOFT | t=짤 변형(기출 쪽 칸 섞기) · 교수 형식(단답 — 설명 → 이름) | pr=중 | b=S03 | why=조직 낱말 하나로 이름(p.14·16·24)
 Q: 다음 설명에 해당하는 양성종양의 이름을 쓰시오. 1) 촉진 시 부드러운 유동성의 점막하 결절 · 정상 지방과 동일한 성숙 지방조직 2) 끝이 뭉툭한 시가(cigar) 모양 긴 핵의 방추형 세포 · Masson trichrome 염색에서 붉은색 3) 울타리 배열된 핵과 중앙의 분홍색 무세포성 부위(베로케이 소체)
 A: 1) Lipoma(지방종) — 지방조직 기원의 양성종양 [[SOFT:14]] / 2) Leiomyoma(평활근종) — 평활근 기원의 양성종양 [[SOFT:16]] / 3) Schwannoma(신경초종) — 신경초세포(슈반세포) 기원의 양성종양 [[SOFT:24]]
 @SOFT | t=미출제 · 객관식(교수 기출에 없던 꼴) | pr=중 | b= | why=교수 꼴 밖 객관식 · 상피 양성·악성 짝(p.4·6)
@@ -952,7 +967,7 @@ A: 1) 다형선종 = 타액선 기원의 양성종양 [[SOFT:28]] · 선양낭�
 @SOFT | t=그림빵·그림 보고 답하기(교수 기출에 없던 꼴) | pr=중 | b= | why=교수 꼴 밖 그림 · 26 강조 쪽 옆(p.29-30) | f=SOFT:29 | m=61.0,75.8,90.3,82.6
 Q: 그림 [[SOFT:29]]는 한 타액선 종양의 임상 · 조직 사진이다. 1) 진단명 2) 조직 사진에 보이는 가장 전형적인 성장패턴의 이름과 모양 3) 임상적으로 재발 가능성이 높은 이유를 쓰시오.
 A: 1) Adenoid cystic carcinoma(선양낭성암종) — 타액선 기원의 악성종양 [[SOFT:30]] / 2) 체모양형(cribriform) — 다수의 미세낭 공간(스위스치즈/벌집 모양) / 3) 신경 주위로 침습하는 경향 / ① 가림 = 그 쪽 필기 "구멍이 펑펑 뚫려있는데, 이를 swiss cheese 형태라고 일컫습니다."
-@SOFT | t=미출제 · 교수 형식(단답 — 칸 나눔) | pr=중 | b=S03 | why=기출 쪽 바로 뒤 쪽(p.25-26)
+@SOFT | t=짤 변형(기출 쪽 옆 쪽) · 교수 형식(단답 — 칸 나눔) | pr=중 | b=S03 | why=기출 쪽 바로 뒤 쪽(p.25-26)
 Q: 괴사성 타액선 화생(Necrotizing sialometaplasia)에 대해 답하시오. 1) 호발 부위 2) 임상 경과 3) 조직병리 소견 2가지
 A: 1) 대부분 구개부(광범위한 괴사 · 정확한 원인이 밝혀지지 않음) [[SOFT:26]] / 2) 초기 무통성 종창으로 시작 → 점차 분화구 모양의 궤양 형성 / 3) ① 소타액선 소엽의 괴사(necrosis) ② 도관의 편평상피 화생(squamous metaplasia)
 @SOFT | t=미출제 · 옛 교수 형식(나열 — 강의 앞부분) | pr=중 | b= | why=강의 앞부분 목록(p.2)
