@@ -14,7 +14,7 @@
 
 @G ① 딥러닝의 등장 — AI ⊃ 머신러닝 ⊃ 딥러닝
 ## Deep Learning Revolution | 2024 노벨상 · AI 기대 곡선 · AI ⊃ 머신러닝 ⊃ 딥러닝 ⊃ 생성형 AI | 1-4 | 노벨 2024 · Hype Cycle · 포함 관계
-> 인공신경망 머신러닝이 2024 노벨 물리학상을 받았고, AI는 기대의 정점을 지나 생활 속으로 — 그 가운데가 딥러닝
+> 인공신경망 머신러닝이 2024 노벨 물리학상을 받았고, AI는 어디에나·누구나 쓰는 기술로(AI everywhere · democratization) — 그 가운데가 딥러닝
 = 2024 노벨 물리학상 = {r:John J. Hopfield} · {r:Geoffrey E. Hinton} — machine learning with artificial neural networks / 포함 관계 = AI ⊃ Machine learning ⊃ {r:Deep learning} ⊃ Generative AI
 # 표지
 - **Deep Learning in Dentistry** — Empowering Dentists and Transforming Clinical Practice / 서울대학교 치의학대학원 이원진 / Oral and Maxillofacial Radiology, Seoul National University · SNU Medical Imaging Innovation Laboratory.
@@ -370,7 +370,7 @@ M: {u:Skip connections 효과: enable {r:feature reusability} · {r:stabilize tr
 M: U-Net 뒤: Dense-Unet (2020) = Densely Connected Networks · {r:Channel-wise concatenation} / EfficientNet (2019) = balancing {r:depth, width, and resolution} · compound scaling / NAS = Neural Architecture Search
 
 ## Instance Segmentation · Object Detection | instance = detection + semantic · R-CNN 계열 · SSD · RetinaNet · EfficientDet | 35-37 | 정의 짝 · 모델 연도
-> 탐지(box + class)에 픽셀 분할을 더하면 instance segmentation — {n:R-CNN 계열은 성능은 좋지만 느리고}, single shot detector(SSD)는 더 빠르다
+> 탐지(box + class)에 픽셀 분할을 더하면 instance segmentation — {n:R-CNN 계열은 성능은 좋지만 느려 더 빠른 YOLO가 발전}, SSD는 그 YOLO(이전 single shot detector)보다 빠르다
 = Instance Segmentation = {r:Object Detection} + {r:Semantic Segmentation} / Detection = {r:bounding box} and {r:classification}
 # What's Instance Segmentation ?
 - **= Object Detection + Semantic Segmentation**.

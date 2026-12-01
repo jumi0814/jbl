@@ -75,6 +75,7 @@ M: 원칙: ① {r:정확한 해부학적 용어} ② 검체가 여러 개면 {r:
 M: 병소별 기준: 치아 관련 = {r:치아 기준} / 악골 = 골 명칭 + {r:좌·우/전·후} / 구조물·점막 = 해부학적 명칭 + {r:좌·우} / 치은 = {r:Gingiva} vs {r:Alveolar mucosa/ridge}(무치악) + {r:협·설}
 M: 치아·악골 예: Periapical area, tooth #14 · Pericoronal area, tooth #48 · Maxilla, anterior · Mandible, right, posterior
 M: 두경부 구조물: Maxillary sinus · Parotid gland · Submandibular gland · Tonsil · Lymph node
+M: 점막 병소: Tongue · Buccal mucosa · Labial mucosa · Palatal mucosa · {u:Vestibule}
 M: 점막·치은 예: Tongue, right, lateral · Buccal mucosa, left · Palatal gingiva, tooth #16 · Alveolar mucosa, upper, left, posterior
 
 ## Surgical Procedure Names | 2. 수술명 — 생검·수술적 제거·근치적 절제술 | 7 | 수술명 3갈래 · Incisional vs Excisional
@@ -132,7 +133,7 @@ M: 색깔: 정상 구강점막의 색과 비교 · {r:착색 병소}는 반드�
 M: 촉진 4: ① 유동성(가동성) ② {r:경결감} ③ {r:파동성} ④ 맥동성
 
 ## Clinical Diagnosis | 5. 임상진단 — 최종진단이 아닌 추정진단(impression) | 11 | 임상진단 · impression
-> 병리 최종진단 전에, 임상·영상으로 본 가장 그럴듯한 진단
+> 병리 최종진단 전에, 임상·영상으로 본 가능성이 높은 진단 · {n:추정진단은 가장 가능성이 높은 질환으로}
 = 임상진단 = 최종진단(final diagnosis)이 아닌 {r:임상적 추정진단(impression)} / {r:임상 및 영상소견}을 바탕으로 가능성이 높은 진단명 열거
 # 임상진단에 쓰는 것
 - **최종진단(final diagnosis)**이 아닌 **임상적 추정진단(impression)** 작성.
@@ -154,6 +155,7 @@ M: 예시의 임상진단 칸: r/o) mucositis · metastatic lymph node · r/o or
 | p.15 | tongue ventrum(right) · punch biopsy | 5mm punch biopsy 시행함 · both buccal mucosa and tongue ventrum - erythema with reticulation | r/o oral lichen planus · PAS 같이 의뢰드립니다 | {r:과거조직검사여부} · 병력 |
 | p.16 | Interdental papilla area (buccal)·(lingual) between #34 and #35 · Excisional Bx. | Massive한 bleeding 양상은 없었음 · 주위 조직으로부터 쉽게 분리되는 양상 / 1년 전부터 인지하여 계속 커짐을 느낌 · 원래는 통증이 없었으나, 2달 전부터 pain 발생 · 최근에 구개측('구계측'으로도 보임 · 판독 불확실) mass도 인지 · 양배추(판독 불확실) 모양의 약간의 movable한 mass(협설측으로 존재하였으며, 협측이 좀 더 비대) | R/O Pyogenic granuloma | {r:과거조직검사여부} — 이외 작성 내용 우수 |
 | p.17 | #22 apex 상방으로 분리된 lesion · Enucleation of cyst-like lesion | apex는 건전해서 b으로 덮여서 보이지 않음(판독 불확실) · cystic wall같은 조직은 보이지 않고, lingual periosteum과 연결된 fibrous tissue만 제거됨 / 2008년 7월 endo 한 후 재발하여 2000. 3(판독 불확실) apico한 적 있음 · periodic x-ray 관찰만 하고 있었으나 lesion size가 줄어들지 않아서 재수술함 · Palatal groove는 probing시에 3 mm이상 들어가지 않음(관련이 없는 것으로 판단됨) · B bone은 거의 회복이 되었고, p b은 없었음(p fenestation)(판독 불확실) | R/O fibrous tissue | {r:과거조직검사번호}(과거조직검사여부는 '유'에 표시) — 이외 작성 내용 우수 |
+- 예시 5장의 머리 칸(성별/나이 · 검사채취일): p.13 F/71세 · 2016년 11월 14일 / p.14 M/58세 · 2016년 11월 04일 / p.15 F/63세 · 2016년 11월 15일('16일'로도 보임 · 판독 불확실) / p.16 F/32세 · 2016년 11월 08일 / p.17 M/58세 · 2016년 11월 01일.
 F: 13, 14, 15
 F: 16, 17
 U: 여기까지 별말 하지 않으셨습니다(26 필기 p.17).
@@ -172,13 +174,13 @@ M: 작성 내용 우수: p.16 Excisional Bx. · R/O Pyogenic granuloma / p.17 En
 - 세 보고서(p.19-21)의 아래 줄: 육안검사의·담당의 오규영 / 구강병리진단의 홍성두(p.19·21) · 윤혜정(p.20) / 최종보고년월일 2016/11/28(p.19·21) · 2016/11/29(p.20).
 P: {e:{n:p.19 "여기 아래 칸의 내용이 더 중요하겠죠?"}} · {n:"위에는 여러가지 염색법들"}
 # 보고서 예 1 — Adenoid cystic carcinoma
-- 임상 진단명: salivary gland tumor, neurogenic tumor, malignancy(M/69 · 구강악안면외과 · 외래).
+- 임상 진단명: salivary gland tumor, neurogenic tumor, malignancy(M/69 · 구강악안면외과 · 외래 · 접수일자 2016/11/24).
 - 육안소견: 받은 조직은 포르말린에 고정된 상태이며, 크기 0.9x0.6x0.3cm인 점막임. 절제 후 전부 포매.
 - 검사: 1H&E, 1CK7, 1VMT, 1p63, 1SMA, 1S-100 & 1Ki-67.
 - 진단: Buccal space, right, posterior, biopsy; {r:Adenoid cystic carcinoma}. · 내부자문시행: 윤혜정.
 F: 19
 # 보고서 예 2 — Oral candidiasis
-- 임상 진단명: oral lichen planus(M/78 · 구강내과 · 외래).
+- 임상 진단명: oral lichen planus(M/78 · 구강내과 · 외래 · 접수일자 2016/11/23).
 - 육안소견: 받은 조직은 포르말린에 고정된 상태이며, 크기 0.4x0.4x0.3cm인 점막임. 절제 후 전부 포매.
 - 검사: 1H&E & 1{r:PAS} — {n:PAS 염색법 → candida의 hyphae 확인을 위해 사용}.
 - 진단: Labial mucosa, left, punch biopsy; {r:Oral candidiasis}.
@@ -196,7 +198,7 @@ M: 아래 줄 칸: 자문병리의 · 육안검사의 · 담당의 · 최종보�
 > 암 보고서 진단 칸 = 진단명(SCC, well-differentiated) + 1)~8) 항목 — size of tumor부터 Stage IVA까지 · {n:TNM staging을 위해 필요한 과정}
 = SCC 진단 8항목: ① {r:size of tumor} ② {r:regional lymph nodes} ③ {r:resection margins} ④ {r:underlying bone} ⑤ perineural invasion ⑥ vascular invasion ⑦ {r:pT4aN0cM0: Stage IVA} ⑧ no tumor.(E)
 # 하악 SCC 보고서 — 육안소견·검사·진단
-- 임상 진단명: SCC(M/58 · 구강악안면외과 · 입원).
+- 임상 진단명: SCC(M/58 · 구강악안면외과 · 입원 · 접수일자 2016/11/18).
 - 육안소견: 받은 조직은 신선상태임. 고정.
   - 1. 크기 AP 6.0, SI 5.0, ML 3.0cm의 right marginal mandibulectomy 검체로, 전방부(판독 불확실)에 2개의 단근치를 포함하고 있음 · 치아 후방의 alveolar mucosa에서 크기 AP 2.5, ML 2.0cm 가량의 ulcerative lesion이 관찰됨.
   - A~D = 병소와 margin과의 관계: A lateral(green) · 포매(A1-2) / B medial(balck)(B1: 포매, B2: 탈회) / C anterior(yellow) · 포매 / D posterior(blue) · 탈회(D1-2).
