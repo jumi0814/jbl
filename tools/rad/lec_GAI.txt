@@ -47,6 +47,13 @@ F: 2
 F: 3=신기술은 peak 뒤 Trough of Disillusionment을 거쳐 다시 발전
 # "We are at the iPhone moment of AI"
 - **ChatGPT {r:2022. 12}** · TIME February 2023 표지(ChatGPT 대화 화면 — "The AI Arms Race Is Changing Everything").
+- TIME 표지 속 ChatGPT 대화(작은 글씨 — 판독 불확실):
+  - Hi ChatGPT → Hello! How can I assist you today?
+  - 질문: What do you think of a TIME cover story with the title, "The AI Arms Race Is Changing Everything"?
+  - ChatGPT 답: As an AI language model, I don't have personal opinions or beliefs, but I can provide some context and information on the subject.
+  - "The AI Arms Race Is Changing Everything" could be an attention-grabbing and thought-provoking title for a cover story on AI.
+  - A cover story in a widely-read publication like TIME could help raise public awareness about the potential risks and benefits of this trend, and stimulate discussions on how to ensure that AI is developed and deployed in a responsible and ethical manner.
+  - It's important to note that the title of the story could also be interpreted as …(아래 흐림).
 - **Generative AI battles between Microsoft, Google, Meta** — 그림 두 편:
   - Microsoft 편 = GPT · PyTorch · Bing with ChatGPT · OpenAI · Microsoft.
   - Google 편 = LaMDA · TensorFlow · Google Bard · Alphabet · DeepMind · Google AI.
@@ -89,7 +96,7 @@ M: 판별 모델 예: {r:Labeled dataset} → Discriminative model → Predictio
 | **GAN** (2014) by {r:Ian Goodfellow} | GAN: {r:Adversarial training} | x′ · x → Discriminator D(x) → 0/1 · z → Generator G(z) → x′ |
 | **VAE** | VAE: maximize {r:variational lower bound} | x → Encoder qφ(z∣x) → z → Decoder pθ(x∣z) → x′ |
 | **Diffusion Model** (2020) | Diffusion models: {r:Gradually add Gaussian noise and then reverse} | x0 → x1 → x2 … → z(점선 화살표 = 거꾸로) |
-| **Transformer** (2017) | Transformer-based Models | Inputs → Input Embedding + Positional Encoding → Multi-Head Attention · Feed Forward(Nx) → Linear → Softmax → Output Probabilities |
+| **Transformer** (2017) | Transformer-based Models | 왼쪽(Nx) = Inputs → Input Embedding + Positional Encoding → Multi-Head Attention → Add & Norm → Feed Forward → Add & Norm / 오른쪽(Nx) = Outputs (shifted right) → Output Embedding + Positional Encoding → Masked Multi-Head Attention → Multi-Head Attention → Feed Forward → Linear → Softmax → Output Probabilities |
 - 슬라이드 빨간 제목은 셋(GAN (2014) by Ian Goodfellow · Diffusion Model (2020) · Transformer (2017)) — VAE는 GAN 제목 아래 그림 줄.
 - {n:지금의 생성형 AI는 3가지가 있음}.
 F: 7
@@ -149,9 +156,9 @@ M: Stable Diffusion 생성: Random noise → {r:Denoising UNet} + Text embedding
 - ① Generate {r:a stream of text and visual data}, text given.
 - ② {r:Visual language models (VLMs)} by DeepMind.
 - ③ {r:Image and video understanding}, conversational prompting, and visual dialogue.
-- Flamingo architecture: Vision encoder → Perceiver Resampler → GATED XATTN-DENSE + LM block → Output: text("a very serious cat").
+- Flamingo architecture: Vision encoder → Perceiver Resampler → 1st GATED XATTN-DENSE → 1st LM block → ⋮ n-th GATED XATTN-DENSE → n-th LM block → Output: text("a very serious cat").
   - Pretrained and frozen = Vision encoder · LM block / Trained from scratch during Flamingo training = Perceiver Resampler · GATED XATTN-DENSE.
-  - 그림 아래 글: Input: text and visual data interleaved("This is a very cute dog." + 그림) · Visual data processing · Processed text.
+  - 그림 아래 글: Input: text and visual data interleaved((개 그림) "This is a very cute dog." (고양이 그림) "This is") · Visual data processing · Processed text = "<image> This is a very cute dog. <image> This is".
 - 대화 예(Human ↔ Flamingo):
   - 동영상: "What happens to the man after hitting the ball? Answer:" → he falls down.
   - 달 위 테디베어 사진: This is a picture of two teddy bears on the moon / What are they doing? → They are having a conversation / What objects are they using? → It looks like a computer / Is this surprising? → Yes, it is surprising / Why is this picture surprising to you? → I think it is surprising because teddy bears are not usually found on the moon.
@@ -178,14 +185,18 @@ F: 12
 - ③ Similar to {r:KOSMOS-1} which trained on text and images.
 - 그림 Overview of METALM(Semi-Causal Language Model as a General-Purpose Interface):
   - Connector로 이어진 encoder 3: Pretrained Language Encoder / Pretrained Multimodal (e.g., Vision, Audio, and Vision-Language) Encoder / Pretrained Multilingual Language Encoder.
-- Examples generated from KOSMOS-1(질문 → 답):
+  - 그림 안 라벨(작은 글씨 — 판독 불확실): Positional Embedding 0~21 · <s> · 토큰 x1~x16 · \n / encoder 아래 입력 = x2 x3 x4 · (그림) x7 x8 · x12 x13 x14.
+- Examples generated from KOSMOS-1(질문 → 답 — 그림 줄 이름 Input Prompt · Completion · 칸 번호 (1)~(8)):
   - Explain why this photo is funny? → The cat is wearing a mask that gives the cat a smile / Why did the little boy cry? → Because his scooter broke.
   - What is the hairstyle of the blond called? → pony tail / When will the movie be released? → On June 27.
   - What is TorchScale? → A library that allows transformers to work efficiently and effectively at any scale.
   - The result is? → 5 + 4 = 9 / What is the heart rate in this picture? → 57 bpm / The time now is → 10:10 on a large clock.
 - "GPT-4 is able to answer"(그림 속 작은 글 — 판독 불확실):
   - What is unusual about this image?(택시 뒤 다림질 사진) → The unusual thing about th…(가려짐) a man is ironing clothes on an ironing board attached to the …(가려짐).
+  - 택시 사진 밑 출처 = Source: https://www.barnorama.com/wp-content/uploads/2016/12/03-Confusing-Pictures.jpg.
   - What is funny about this image? Describe it panel by panel.(케이블 포장·단자 사진 세 칸) → The image shows a package for a "Lightning Cable" adapter with three panels.
+  - 케이블 답 이어짐(왼쪽 줄 이름 User · GPT-4): Panel 1 = A smartphone with a VGA connector (a large, blue, 15-pin connector typically used for computer monitors) plugged into its charging port / Panel 2 = The package for the "Lightning Cable" adapter with a picture of a VGA connector on it.
+  - 그 아래(머리에 가려짐): Panel 3 = …the VGA connector with a small Lightning connector …(and other Apple devices) at the end / 끝 줄 = …from the absurdity of plugging a large … small modern smartphone charging port.
 - {n:영상을 만들고 이해할 뿐 아니라 논리적인 영상도 이해 — 뭐가 이상한지 설명해 줄 수도 있음}.
 F: 13
 # Sora by OpenAI, 2024 Feb · First EVER Music Video, 2024 May
@@ -219,7 +230,7 @@ M: Sora: OpenAI 2024 Feb · {r:Diffusion Transformer} · video from text instruc
 - ① 3D Tooth and Jaw {r:Reconstruction} ② Customized {r:Dental Prosthesis Design} ③ {r:Synthetic Data Generation} for AI Training ④ {r:Orthodontic Outcome Simulation} ⑤ Virtual Patient Modeling ⑥ Inpainting and Scan Completion ⑦ {r:Anomaly Detection} and Variation Modeling ⑧ Dental Articulation and Occlusion Simulation.
 # Advantages of Generative AI
 - ① {r:Automated 3D Model Generation} ② Custom Prosthetic and Restoration Design ③ Synthetic Data Creation ④ Treatment Simulation and Visualization ⑤ {r:Error Correction and Inpainting} ⑥ Accelerated R&D in Dental Materials and Tools ⑦ Support for AI-Based Diagnostics ⑧ Enhanced Education and Training.
-- 가운데 그림 = Generative AI in Dental Clinics — "Generative AI is a game-changer for both dentists and patients alike".
+- 가운데 그림 = Generative AI in Dental Clinics — "Generative AI is a game-changer for both dentists and patients alike" · 그림 속 화면 글 ARTIFICIAL INTELLIGENCE · 로봇 가슴 AI.
 # {n:26 필기 — 치과에서 생성형 AI}
 - 앞에서 본 CNN보다 조금 더 복잡한 것을 할 수 있음.
 - 치아 보철물·수복물 생성 · synthetic data generation · 교정 시뮬레이션 · anomaly detection(영상에서 정상적이지 않은 것을 알아냄).
@@ -280,10 +291,13 @@ M: GAN, medical imaging: ① {r:low dose CT denoising} ② {r:Cross modality tra
 - ③ Overcoming the Limitations of Conventional CBCT: not accurate BMD in CBCT.
 - ④ CBCT: {r:lower contrast} than CT, not correctly show HU by {r:non-uniformity and nonlinearity}.
 - ⑤ Quantitatively and directly measure BMD (HU) from CBCT images.
+- {n:치과에서 어떤 일을 할 수 있는가}.
 - {n:cone beam CT 영상은 CT보다 해상도가 좋지만 판독에는 안 좋음 — 대조도가 떨어지고 uniform하게 나오지 않아 골밀도를 정확히 평가하기 어려움}.
 - {n:그냥 CT에서처럼 골밀도를 calibration하면 정확하게 잴 수 있음 → cone beam CT를 CT의 대조도처럼 나오게 하는 AI}.
 # QCBCT-NET for BMD Measurement
 - 구조 그림: **Cycle-GAN**(CBCT ↔ CT) + **Multi-channel U-Net** → QCBCT.
+  - 구조도 라벨(작은 글씨 — 판독 불확실): 위 줄 = I_CBCT → G_CBCT→QCT → I_CYC_CBCT → G_QCT→CBCT → Reconstructed I_CBCT / 아래 줄 = I_QCT → G_QCT→CBCT → I_CYC_QCT → G_CBCT→QCT → Reconstructed I_QCT.
+  - 가운데 판별자 = D_CBCT(0: QCT · 1: CBCT) · D_QCT(0: CBCT · 1: QCT) / 오른쪽 = Multi-channel U-Net → I_QCBCT · 빨간 이름 U-Net · Cycle-GAN · 그림 아래 사진 이름 CBCT · CT(판독 불확실).
   - 그림 범례(작은 글씨 — 판독 불확실): Cycle-GAN = 3 × 3 Conv, BN, ReLU · 3 × 3 Conv, BN, ReLU, dropout · Residual block · 4 × 4 Conv, Leaky ReLU · 4 × 4 Conv, BN, Leaky ReLU / Multi-channel U-Net = 3 × 3 Conv, BN, ReLU · Max-pooling · 2 × 2 Transposed Conv · Skip-connection · Multi-channel input.
 - ① Converting CBCT image to {r:quantitative CBCT}: direct quantitative measurement of BMD from CBCT.
 - ② QCBCT-NET: {r:Cycle-GAN of unpaired images} with {r:multi-channel U-Net}.
@@ -341,7 +355,7 @@ F: 23
   - ViT 그림 라벨(작은 글씨 — 판독 불확실): Class(Bird · Ball · Car …) · * Extra learnable [class] embedding / 오른쪽 Transformer Encoder(L×) = Embedded Patches · Norm · Multi-Head Attention · Norm · MLP.
 - **Swin Transformer: Hierarchical Vision Transformer using Shifted Windows, 2021**:
   - ① {r:Hierarchical} Transformer ② Representation computed with {r:Shifted windows} ③ State-of-the-art performance for Image classification, object detection, semantic segmentation.
-  - Swin 그림 라벨(작은 글씨 — 판독 불확실): (a) Architecture = Images · Patch Partition · Linear Embedding · Swin Transformer Block · Patch Merging · Stage 1~4 / (b) Two Successive Swin Transformer Blocks = LN · W-MSA · MLP · SW-MSA.
+  - Swin 그림 라벨(작은 글씨 — 판독 불확실): (a) Architecture = Images · Patch Partition · Linear Embedding · Swin Transformer Block · Patch Merging · Stage 1~4(블록 ×2 · ×2 · ×6 · ×2) / (b) Two Successive Swin Transformer Blocks = LN · W-MSA · MLP · SW-MSA.
   - 아래 그림(판독 불확실): (a) Swin Transformer (ours) = 4× · 8× · 16× 층 · segmentation · detection … · classification / (b) ViT = 16× 층 · classification.
 - {n:Vision transformer = 이미지 전체를 쪼개 하나를 문장의 단어처럼 취급 → transformer가 단어들 사이의 관계를 학습}.
 F: 24
@@ -376,6 +390,8 @@ M: CNN vs Transformer: CNN = {r:local receptive fields} · does not encode relat
 - 그림: [Dental crown prosthesis design](Antagonist teeth · Preparation teeth · Dental crown) · Dental grooves · Dental cusps · Curvature map.
   - 가운데 구조도 라벨(작은 글씨 — 판독 불확실): 위 줄 = 3D teeth scan · Noise Input · MLP Block · Max-pooling · Expand / 왼쪽 = Inference stage(DPSR + Marching Cube) · Generated Crown Mesh · Points & Normals / 아래 줄 = Estimated Indicator Grid · Ground Truth Indicator Grid · Ground Truth Crown Mesh.
 - 논문(일부 가려짐): DCrownFormer: Morphology-aware Point-to-Mesh Generation Transformer for Dental Crown Prosthesis from 3D Scan Data of Antagonist and Preparation Teeth / MICCAI 2024.
+- 오른쪽 위 로고 = MICCAI 2024 Marrakesh MOROCCO.
+- {n:크라운 디자인이 가능}.
 - {n:지금은 CAD에서 손으로 다 디자인 → 이 네트워크를 쓰면 크라운 디자인이 순식간에 됨}.
 F: 26
 - 결과 비교(열): Prep. Tooth · PCN+SAP · GRNet+SAP · TopNet+SAP · PointTr+SAP · **DCrownFormer** · **Ground Truth** — 오차 색 막대 [mm] 0.03 ~ −0.03.
@@ -444,7 +460,11 @@ F: 30
 | **Denoising Diffusion Probabilistic Models(DDPM)** | 2020 | ① High quality image generation {r:without adversarial training} ② Create samples {r:step by step}, unlike VAEs and GANs generating at once ③ {r:Slow} sample generation: slower than GANs and VAEs |
 | **DENOISING DIFFUSION IMPLICIT MODELS (DDIM)** | 2021 | ① {r:Faster} image generation than DDPM ② Multiple-step process: inpainting or image-to-image generation, simply by exploiting the input noise ③ {r:Markovian -> non-Markovian} |
 | **Stable Diffusion**, New Paradigm in Generative AI | 2022 | ① {r:Latent Diffusion Models} ② To understand text and image ③ {r:Cross attention}: to selectively focus on certain text features or aspects |
+- DDPM 그림(작은 글씨 — 판독 불확실): x_T → ⋯ → x_t → x_{t−1} → ⋯ → x0 · 앞 화살표 pθ(x_{t−1}∣x_t) · 뒤 점선 q(x_t∣x_{t−1}) / 아래 얼굴 줄 = Source · Rec. · λ=0.1 ~ λ=0.9 · Rec. · Source.
+- DDIM 그림(작은 글씨 — 판독 불확실): 왼쪽 x3 → x2 → x1 → x0(pθ · 점선 q(x2∣x1)) / 오른쪽 x3 → x2 → x1 → x0(pθ · q(x3∣x2, x0) · q(x2∣x1, x0)).
 - 그림: Latent Space(Diffusion Process · Denoising U-Net) · Pixel Space · Conditioning(Semantic Map · Text · Representations · Images) / 범례 = denoising step · crossattention · switch · skip connection · concat / 예 = Midjourney · depth2image.
+  - Stable Diffusion 그림 기호(판독 불확실): Pixel Space x → ℰ → z → Diffusion Process → z_T / Denoising U-Net εθ 안 Q · KV 넷 · z_{T−1} → z → 𝒟 → x̃ / Conditioning → τθ.
+  - 범례 crossattention에 빨간 점선 동그라미(슬라이드 표시).
 - {n:variation이 엄청 많음 — DDPM은 다양하지만 속도가 너무 느림 → 속도가 조금 더 빨라진 것이 DDIM → 그다음은 stability를 높이고 싶어 함}.
 F: 31
 M: Diffusion 정의: {r:Fixed forward} diffusion process + {r:learnable reverse} diffusion process
@@ -468,7 +488,7 @@ M: Stable Diffusion (2022): {r:Latent Diffusion Models} · {r:Cross attention} =
 - ③ Enabling more accurate, efficient, and scalable development of diagnostic models for mandibular canal segmentation on panoramic radiographs.
 - 그림 "To generate anatomical synthetic panoramic radiograph using DDPM":
   - (Unlabeled Image Set + Anatomical Guide Set) → VAE Encoder → Anatomy-guided Sampling Process → VAE Decoder → Synthetic Labeled Dataset → Downstream Task.
-  - 그림 안 라벨(작은 글씨 — 판독 불확실): Panoramic Radiograph · Label Map · Latent Space · Background Source · Foreground Source · Blended Latent · Denoising U-Net · Denoised Latent · Down-sampled Label Map · Reconstructed Image / Downstream Task = Real · Synthetic · Canal segmentation · Test and Evaluation / 범례 = Selective Latent Blending Process · Pre-training Process.
+  - 그림 안 라벨(작은 글씨 — 판독 불확실): Panoramic Radiograph · Label Map · Latent Space · Similar Latent Selection · Background Source · Foreground Source · Blended Latent · Denoising U-Net(Encoder · Decoder) · Denoised Latent · Down-sampled Label Map · Dilated Label Map · Reconstructed Image / Downstream Task = Real · Synthetic → SegFormer → Canal segmentation → Test and Evaluation / 범례 = Multiplication with M… · Multiplication with Inverted M… · Selective Latent Blending Process · Pre-training Process.
   - 아래 사진 = Anatomical guide set · Unlabeled image · Synthetic image.
 - 논문: Anatomy-guided Latent Diffusion Model for Fine-grained Medical Image Synthetic Augmentation, Medical Imaging with … (MIDL), 2024(일부 가려짐).
 - {n:파노라마 두 장을 비교하면 하악관 위치가 다름 — 하악관 segmentation을 해 놓은 anatomical guide + 하악관이 없는 영상 → 두 영상을 섞어 새 파노라마를 만듦}.
@@ -476,6 +496,7 @@ M: Stable Diffusion (2022): {r:Latent Diffusion Models} · {r:Cross attention} =
 F: 32=anatomical guide와 하악관 없는 영상을 섞어 새 파노라마
 # Enhanced Performance in Segmentation — 결과 표
 - "Enhanced Performance in Segmentation: {r:DSC up to 16.6%} using synthetic augmented data" · 그림 Anatomical guide image · Unlabeled image · Synthetic image.
+- 표 머리 묶음: Training data composition = Latent selection · Real · Synthetic / Evaluation metrics = Precision · Recall · DSC.
 | Latent selection | Real | Synthetic | Precision | Recall | DSC |
 | N=180 W/O Augmentation | ✓ | — | 0.672 ± 0.158 | 0.519 ± 0.164 | 0.580 ± 0.159 |
 | Augmentation (NA = 180) | — | ✓ | 0.493 ± 0.176 | 0.271 ± 0.126 | 0.345 ± 0.143 |
@@ -551,7 +572,7 @@ M: {u:역할: lesion-focused decision-support cues for {r:clinician review} · r
 F: 35
 # {u:Evolution of Large Language Models — 2020 → 2025}
 - THE TRANSFORMER FAMILY TREE: EVOLUTION OF NLP — 뿌리 = 2017 ATTENTION IS ALL YOU NEED (The Transformer)(작은 글씨 — 판독 불확실):
-  - ① 'ENCODER-ONLY MODELS' — BERT(2018) · RoBERTa(2019) · ELECTRA → UNDERSTANDING(Classification · Sentiment Analysis · Evaluation · QA) ② 'ENCODER-DECODER MODELS' — T5(2019) · BART(2019) → TRANSLATION/SUMMARIZATION · UNIFIED TASKS(Text-to-Text) ③ 'DECODER-ONLY MODELS' — GPT-1(2018) · GPT-2(2019) · GPT-3(2020 · INSTRUCTION TUNING) → GENERATION(Creative Writing · Dialogue · Prompting · FEW-SHOT LEARNING).
+  - ① 'ENCODER-ONLY MODELS' — BERT(2018) · MLM · RoBERTa(2019) · ELECTRA → UNDERSTANDING(Classification · Sentiment Analysis · Evaluation · QA) ② 'ENCODER-DECODER MODELS' — T5(2019) · Unified · BART(2019) → TRANSLATION/SUMMARIZATION · UNIFIED TASKS(Text-to-Text) ③ 'DECODER-ONLY MODELS' — GPT-1(2018) · GPT-2(2019) · GPT-3(2020 · INSTRUCTION TUNING) → GENERATION(Creative Writing · Dialogue · Prompting · FEW-SHOT LEARNING).
 - Top AI Language Models(2025 — 회사별 가지): OpenAI · Google DeepMind · Anthropic · Meta AI · DeepSeek · Mistral AI · AI21 Labs · NVIDIA · xAI.
   - 모델 이름(작은 글씨 — 판독 불확실): OpenAI = GPT-4o · GPT-4o Mini · o3 · o4 Mini · GPT-4.1 Nano · GPT-4.1 Mini · GPT-4.1 · o3 Mini / Google DeepMind = Gemini 2.5 Pro · Gemini 2.0 Pro · Gemini 2.0 Flash · Gemini 2.5 Flash / Anthropic = Claude 3.7 Sonnet · Claude 3.5 Sonnet · Claude 3 Opus · Claude 3 Sonnet · Claude 3 Haiku / Meta AI = LLaMA 4 Behemoth · LLaMA 4 Maverick · LLaMA 4 Scout · LLaMA 3 / DeepSeek = Janus-Pro · DeepSeek-R1 · DeepSeek-Coder V2 · DeepSeek-V2 · DeepSeek-V3 / Mistral AI = Mistral 8x22B · Mistral 8x7B / AI21 Labs = Jurassic-2 Ultra · Jurassic-2 Mid · Jurassic-2 Light / NVIDIA = Nemotron-4 / xAI = Grok-4.
 - {n:2020년에 처음 시장에 상장됨}.
@@ -559,6 +580,7 @@ F: 36
 # {u:Evolution of Artificial intelligence — 8단계}
 - ① TRADITIONAL AI ② DEEP LEARNING ③ {r:FOUNDATION MODELS} ④ {r:LARGE LANGUAGE MODELS} ⑤ {r:REASONING LLMS} ⑥ {r:AUTONOMOUS AI AGENTS} ⑦ {r:MULTI-AGENT SYSTEMS} ⑧ {r:AGENTIC AI}.
 - 8 AGENTIC AI 옆 상자(작은 글씨 — 판독 불확실): Goal Alignment · Adaptation · Autonomy · Collaboration · Continuous Learning.
+- {n:이런 AI가 발전하는 양상을 보면}.
 - {n:foundation model = 다양한 대규모 데이터로 사전학습 → 여러 작업에 적용 가능한 범용 기반 모델}.
 F: 37
 M: {u:LLM 정의: Type of AI networks to {r:understand and generate human-like text} by learning from {r:vast datasets}}
@@ -687,7 +709,7 @@ F: 47
 | **Orthognathic Surgery Agent** | Plans approved skeletal movements and evaluates {r:surgical feasibility} in coordination with orthodontic care. | Skeletal deformity assessment · Surgical movement planning · Maxillary, mandibular, and genioplasty planning · Airway and symmetry considerations · Coordination with orthodontic treatment · Surgical feasibility assessment |
 | **Implant Surgical Planning & Guide Agent** | Transfers an approved implant position into a {r:safe, manufacturable surgical guide}. | Implant position transfer · Sleeve and guide geometry · Tooth-, mucosa-, or bone-supported guide design · Drill trajectory and access checks · Manufacturing validation |
 | **Biomechanical Simulation Agent** | Uses {r:PINN and FEM} methods internally to evaluate biomechanical behavior and clinical feasibility. | Stress and strain analysis · Bone and implant biomechanics · Orthodontic force simulation · Surgical stability analysis · Device and prosthesis evaluation |
-- 그림: Annotated panoramic sample(p.49) · Pre- and postoperative skeletal comparison(p.50 · p.51 = 같은 화면) · Implant surgical guide sample(p.52) · Biomechanical simulation sample(p.53).
+- 그림: Annotated panoramic sample(p.49 — 위 탭 첫 칸 Periodontal · 나머지 탭 글 판독 불확실) · Pre- and postoperative skeletal comparison(p.50 · p.51 = 같은 화면) · Implant surgical guide sample(p.52) · Biomechanical simulation sample(p.53).
 - 01.01~01.04 상자마다 오른쪽 위 작은 글 = BACKGROUND · p.48-53 오른쪽 위 쪽 번호 = 15.
 - {n:치과의사가 AI를 사용할 수 있는 다양한 틀을 소개해 주심}.
 F: 48, 49, 50, 51, 52, 53
@@ -707,6 +729,7 @@ M: {u:DenAI 판독 보고서: reading = {r:generalized alveolar bone loss}(stage
 | **A** | {r:Autonomous end-to-end digital workflow} | Coordinates specialized agents for data interpretation, diagnosis, segmentation, registration, treatment planning, device design, and monitoring |
 | **R** | {r:Reliable, evidence-based clinical decision support} | Uses knowledge graphs, retrieval, clinical guidelines, and safety rules to provide evidence-based and clinically consistent recommendations |
 | **T** | {r:Tailored treatment and transparent control} | Generates patient-specific treatment plans while preserving a transparent control of data sources, AI reasoning, clinical review, and treatment decisions |
+- 왼쪽 순환 그림: 가운데 = SMART Dentistry / 화살표 다섯 = S → M → A → R → T 차례로 돎(머리글자 빨강 — Tailored treatment and Transparent control은 T 둘).
 - 쪽 아래 작은 한글 한 줄: '대한의학회 창립 80주년 국제학술대회'('대한…학회'로도 보임 · 판독 불확실).
 - {n:AI가 의료기록도 자동으로 해 줌 · multi-agent가 되면 협력하는 시스템이 된다는 것}.
 F: 54

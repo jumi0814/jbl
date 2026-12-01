@@ -87,7 +87,7 @@ R: **증례 1 — 볼 부종 → 전이암** | {u:82/F} 2주 넘게 오른쪽 �
 R: **CT 뼈 창 ↔ 연조직 창** | 같은 CT 두 장씩(axial · coronal · sagittal) | {n:Window level/Window width 세팅 · F1, F2, F3 키보드} | {n:똑같은 영상 · 디스플레이 차이 — 왼쪽 뼈 · 오른쪽 연조직 · mass 때문에 뼈가 녹은 것} | 변형 대비 {jb:C04}
 R: **MRI 세 영상** | {u:{r:T2W FS} · {r:T1W} · {r:CE T1W FS}} | {n:T2 = 하얗게 나오는 것은 병소 · T1 = 해부학적 구조 · T1 Enhance = 물혹인지 종양인지} | 증례 4 이름 = {u:FS T2 · T1 · CE T1} | 변형 대비 {jb:C07}
 R: **PET-CT** | {u:PET-CT}(증례 1 · 3 · 5) | {n:포도당에 태그를 붙인 것 → 포도당을 많이 쓰는 부위가 빨갛게} | {n:뇌 · 방광은 종양 없이도 빨갛게} | —
-R: **조영 CT** | {u:{r:울트라비스트} 370 · BD IV Catheter {r:18GA} · 생리식염 주사액 · 주사기} · {n:auto injector} | {n:손등 정맥 카테터 → saline 연결해 혈관 확인 → CT실 auto injector} | {n:조영 후 = 혈관에 조영제가 찬 것} | {jb:C04}
+R: **조영 CT** | {u:{r:울트라비스트} 370 · BD IV Catheter {r:18GA} · 생리식염 주사액} · 주사기 · {n:auto injector} | {n:손등 정맥 카테터 → saline 연결해 혈관 확인 → CT실 auto injector} | {n:조영 후 = 혈관에 조영제가 찬 것} | {jb:C04}
 R: **증례 2 — 조영증강 전 · 후 pus** | {u:58/M · #47, 46 부위 저작 시 통증 & {r:pus discharge}} → {u:{r:조영증강 전} · {r:후 (1분)} · {r:후 (3분)}} | {u:{r:Abscess} (origin – r/o #46 periodontal abscess) → {r:Extra oral I&D}} | {n:조영제를 넣기 전에는 전혀 알 수 없음 · 화살표 부분이 다 pus} | —
 R: **증례 3 — 우측 턱관절 탈구?** | {u:83/M · 오른쪽 턱 통증 · 입이 안 벌어짐 · 치아끼리 잘 안 맞물림} → {u:{r:우측 턱관절 탈구?}} | 파노라마 → TMJ 파노라마({u:폐구 · 개구}) → CBCT | {n:우측은 닫았을 때 안 들어감 · CBCT에서 하악과두 뒤 공간이 넓음 → 이상하다} | {jb:C05} {jb:C06}
 R: **증례 3 — 조영 CT·MR → 전이 SCC** | {u:CBCT · 조영증강 CT · 조영증강 MR → PET-CT → 초음파 Core needle bx.} | {u:{r:Positive for malignancy}, {r:metastatic squamous cell carcinoma} · Pre-CCRTx → Post-CCRTx} | {n:별표 부분이 다 mass · 급격히 성장 · 수혈이 안 돼 수술 거부} | {jb:C01}
@@ -118,12 +118,12 @@ N: 변형 대비: '병소가 하얗게 보이는 영상' ↔ '해부학적 구�
 
 #TBL 조영 CT — 준비 · 라인 · 조영 전후 | k=CTMR | src=[[CTMR:9]] [[CTMR:10]] [[CTMR:11]] [[CTMR:12]] [[CTMR:17]]
 H: 단계 | 슬라이드(쪽) | 필기 풀이 | 기출
-R: **준비물** | {u:{r:울트라비스트} 370 · BD IV Catheter {r:18GA} 1.16IN · 1.3 x 30 mm · 생리식염 주사액 · 주사기}(p.9) | 울트라비스트 = 조영제 · 혈관 잡을 때 쓰는 니들 (18G) | —
+R: **준비물** | {u:{r:울트라비스트} 370 · BD IV Catheter {r:18GA} 1.16IN · 1.3 x 30 mm · 생리식염 주사액} · 주사기 (p.9) | 울트라비스트 = 조영제 · 혈관 잡을 때 쓰는 니들 (18G) | —
 R: **라인 잡기** | 손등 정맥 카테터 사진 4장(p.10) | 손등에 보이는 정맥에 카테터로 뚫고 혈액을 잡고 시린지에 saline을 연결해서 혈관이 잘 잡혔는지 확인 · 영상과 인턴 쌤들이 라인을 잡음 | —
-R: **촬영** | auto injector · CT 사진 4장(p.11) | 오른쪽이 CT · 왼쪽이 그 옆에 있는 auto injector — 조영제를 넣어서 CT를 찍음 | —
+R: **촬영** | 장치 · CT · 조종실 사진 4장(p.11) | 오른쪽이 CT · 왼쪽이 그 옆에 있는 auto injector — 조영제를 넣어서 CT를 찍음 | —
 R: **조영 전 vs 후** | CT axial 두 장(p.12) | 왼쪽 조영제 없이 · 오른쪽 조영제 넣고 · 혈관에 조영제가 찬 것 | {jb:C04}
 R: **조영증강 전 · 후 (1분) · 후 (3분)** | {u:{r:조영증강 전} · {r:조영증강 후 (1분)} · {r:조영증강 후 (3분)}}(p.17) | 화살표 부분이 다 pus · 조영제를 넣기 전에는 전혀 알 수 없음(만지면 딱딱하게 부은 정도) | 변형 대비 {jb:C04}
-N: 변형 대비: '조영 영상을 어떻게 아나' = 혈관에 조영제가 찬 것(p.13 필기) · '조영 뒤 시간' = 1분 · 3분(p.17) · '조영제 이름' = 울트라비스트(p.9). [[CTMR:13]]
+N: 변형 대비: '조영 영상을 어떻게 아나' = 혈관에 조영제가 찬 것(p.13 필기) · '조영 뒤 시간' = 1분 · 3분(p.17) · '조영제 이름' = 울트라비스트(p.9 필기). [[CTMR:13]]
 
 #TBL 증례 5개 — 주소 · 영상 순서 · 소견 · 진단 | k=CTMR | src=[[CTMR:3]] [[CTMR:14]] [[CTMR:16]] [[CTMR:18]] [[CTMR:21]] [[CTMR:29]] [[CTMR:32]] [[CTMR:36]] [[CTMR:37]] [[CTMR:43]]
 H: 증례 | 주소(슬라이드) | 영상 순서 | 소견(필기 풀이) | 진단·처치(슬라이드) | 기출
@@ -282,7 +282,7 @@ H: 종류 | 연도·사람 | 슬라이드 정의 | 그림 흐름 | 이 강의의
 R: **GAN** | {r:2014} · {r:Ian Goodfellow} | {r:Adversarial training} · Image generation without explicitly modelling the probability density function · goal of the generator = deceive the discriminator | z → Generator G(z) → x′ / x · x′ → Discriminator D(x) → 0/1 | StackGAN · CycleGAN · Pix2pix · StyleGAN · SRGAN / QCBCT-NET(Cycle-GAN) · Contrastive learning GAN
 R: **VAE** | — | maximize {r:variational lower bound} | x → Encoder qφ(z∣x) → z → Decoder pθ(x∣z) → x′ | Anatomy-guided LDM 그림의 VAE Encoder · VAE Decoder
 R: **Diffusion Model** | {r:2020} | Gradually add {r:Gaussian noise} and then reverse · Fixed forward + learnable reverse diffusion | x0 → x1 → x2 … → z(점선 = 거꾸로) | IMAGEN · Stable Diffusion · DreamBooth · Sora / Anatomy-guided LDM · DentalDiff+
-R: **Transformer** | {r:2017} · Attention Is All You Need | Only {r:attention-mechanisms} without recurrence and convolutions · Encoder and Decoder · Positional encoding | Input Embedding + Positional Encoding → Multi-Head Attention → Feed Forward(Nx) → Linear → Softmax | DALL-E · GPT-4(ViT) · Sora(Diffusion Transformer) / DCrownFormer · OrthoMorphNet
+R: **Transformer** | {r:2017} · Attention Is All You Need | Only {r:attention-mechanisms} without recurrence and convolutions · Encoder and Decoder · Positional encoding | Encoder(Nx) = Input Embedding + Positional Encoding → Multi-Head Attention → Feed Forward / Decoder(Nx) = Output Embedding → Masked Multi-Head Attention → Multi-Head Attention → Feed Forward → Linear → Softmax | DALL-E · GPT-4(ViT) · Sora(Diffusion Transformer) / DCrownFormer · OrthoMorphNet
 N: 변형 대비: '빨간 제목 셋 + 그림 VAE'(p.7) · 연도만 묻기(2014 · 2017 · 2020) · 정의 문장 → 종류 이름(Adversarial training = GAN · variational lower bound = VAE · Gaussian noise and then reverse = Diffusion). [[GAI:7]]
 N: {n:26 필기 '지금의 생성형 AI는 3가지가 있음'}. [[GAI:7]]
 
@@ -513,7 +513,7 @@ R: **타석 ↔ osteosclerosis**(p.10-12) | 하악 하연 근처 둥근 불투�
 R: **stylohyoid ligament calcification**(p.13) | stylohyoid ligament의 calcification(사진 양쪽 빨간 타원) | + 임상증상(고개를 돌릴 때 소리 · 목이 뻣뻣) = {r:eagle syndrome} | 영상만이면 추정 | {jb:M08} 20
 R: **lymph node**(p.14) | multiple하게 무정형 · 형태 불규칙 · 위치 여기저기 | 형태만으로 {r:lymph node} 예상 | — | {jb:M09} 20
 R: **multiple miliary osteoma cutis**(p.15) | 뺨에 multiple calcification · homogenous(지저분하게 있기도) | 뺨이므로 연조직만 있어야 하는데 불투과상 | {n:이거 잘 안보일 것임} | —
-R: **phlebolith**(p.16-17) | 동심원 형태 · 여러 개 | 정맥 저류에 의해서 혈액이 고이고 석회화 = {r:phlebolith}(현상) · 진단명 venous malformation | {e:{n:땡시 빈출}}(25년도에도 강조함) · 동심원 여러 개 '?' 문항 | {jb:M01} 23·22 · {jb:M06} 22
+R: **phlebolith**(p.16-17) | 동심원 형태(사진에 여러 개) | 정맥 저류에 의해서 혈액이 고이고 석회화 = {r:phlebolith}(현상) · 진단명 venous malformation | {e:{n:땡시 빈출}}(25년도에도 강조함) · 동심원 여러 개 '?' 문항 | {jb:M01} 23·22 · {jb:M06} 22
 R: **tonsillolith**(p.18-19) | ramus에 multiple 불투과상 · 확대 · 흐림 | {r:tonsilolith} — 상층에서 멀리 떨어져 확대·흐림 · CT상 목 앞 편도결석 | {n:증상 보통 없음 → 증상이 나타나면 수술} | {jb:M03} 23
 R: **골수염 — sclerosis · 부골**(p.20-21) | 한쪽 전체적으로 high density의 sclerosis · #47 안 불투과상 | 부골 = 혈류공급 부족으로 썩어가는 뼈 → 절제해야 healing | {n:좌우 비교(정상 trabecular bone)} | —
 R: **골수염 — 시간 경과**(p.22-25) | 교정 와이어 증례: 투과상 + 주위 sclerosis → sclerosis 증가 · 하연과 합쳐짐 / 발치 증례(1~4번 사진): 점점 파괴양상 + sclerotic change | 시간이 지나면서 빠르게 변하는 골수염 · 원인(교정 와이어 · 아마 발치)을 빨리 제거 | 두 증례는 다른 환자 · {n:p.22 '뒷사진과 비교해보자'} | —
@@ -525,7 +525,7 @@ R: **osteopetrosis**(p.40) | 뼈 전체가 아주 하얗게 | 모든 뼈가 치�
 R: **osteochondroma ↔ synovial chondromatosis**(p.41-42) | 우측 condyle 앞 뾰족 단발 / 양측 과두 앞 multiple | 감별할 줄 알아야함 · capsule 앞쪽 분리 · 젊은 나이에서는 안보임 = {r:synovial chondromatosis} | ⚠ JB 답 osteochondromatosis · 동심원 여러 개 'Chondromatosis ?' | {jb:M05} 22 · {jb:M06} 22
 R: **상악동염**(p.43-45) | 좌측 상악동 내로 뭔가 가득 · 무명선·후벽 두꺼움 | 정상(우측)과 비교 → 굉장히 오래된 상악동염 | {n:p.43은 수업에서 넘어감} | —
 R: **osteosarcoma 증례**(p.46-47) | #47 쪽 하얗게 · sigmoid notch 쪽 뭔가 · 양측 density 다름 | 꼭 CT → osteosarcoma의 아주 전형적인 소견(sigmoid notch 골 형성) | 증례 글: Gingival hyperplasia·fibroma로 보고 치료 시도 | —
-R: **증례 26/M**(p.48-50) | 상악 양측 소구치 상방 과잉치 의심 · 하악 좌측 불투과상 | 과잉치 아니라 허상(상층이 조금 잘못 세팅) · 하악 complex odontoma | CT 확인 시 없었음 | —
+R: **증례 26/M**(p.48-50) | 양쪽 위에 과잉치? → 위치도 이상 · 형태도 이상 / 아래에도 있음 | 과잉치 아니라 허상(상층이 조금 잘못 세팅) · CT를 찍어보니 상악동에는 과잉치 의심되는 것이 하나도 없음 · 하악은 odontoma | 증례 글: 26/M · 하악 좌측 종양 의심 · 상악 양측 소구치 상방 과잉치 의심 → CT 확인 시 없었음 → 하악 complex odontoma | —
 N: 시험 열 = 이 강의 기출 9문항 전부(사진 판독 단답 — 23년 3 · 22년 5(땡시) · 21년 1(땡시) · 20년 2(땡시)) · 25 자료로만 남긴 행 없음(근거 사진·필기가 모두 26 같은 쪽에 있음 — 22년 강의 그림·동심원 문항은 JB 답과 26 필기 이름이 달라 ⚠).
 N: 변형 대비: 기출은 사진 한 장 → impression 단답 — 같은 묶음 다른 행(연조직 석회화 6 · mixed lesion 4)의 사진으로 바꿔 낼 수 있음.
 
@@ -539,7 +539,7 @@ R: **lymph node** | p.14 | 위치는 다양한 곳에 여기저기 | multiple ·
 R: **multiple miliary osteoma cutis** | p.15 | 뺨 | multiple · homogenous(지저분하게 있기도) | 뺨이므로 연조직만 있어야하는데 불투과상 · 이거 잘 안보일 것임 | —
 R: **phlebolith** | p.16-17 | — | 동심원 형태 · 오래되면 악골 변화까지 | 정맥 저류에 의해서 혈액이 고이고 석회화 · 진단명 venous malformation | {jb:M01} · {jb:M06}
 R: **tonsillolith** | p.18-19 | ramus에 겹침 · CT상 목 앞 | multiple 불투과상 · 확대 · 흐림 | 상층에서 멀리 떨어져 있음 · 증상이 나타나면 수술 | {jb:M03}
-N: 변형 대비: 사진 꼴 → 답 — 동심원 = phlebolith · 무정형 다발 = lymph node · 뺨 = osteoma cutis · 하연과 분리된 둥근 상 = 타석(붙어 있으면 osteosclerosis) · ramus에 겹친 흐린 상 = tonsillolith · 양쪽 stylohyoid = eagle syndrome(임상증상 동반).
+N: 변형 대비: 사진 꼴 → 답 — {n:동심원 = phlebolith · 무정형 다발 = lymph node · 뺨 = osteoma cutis · 하연과 분리 = 타석(하악골과 연결되면 osteosclerosis) · ramus에서 multiple 불투과상(확대 · 흐림) = tonsillolith · stylohyoid ligament의 calcification + 임상증상 = eagle syndrome}
 
 #TBL mixed lesion · 팽창성 골병소 비교 | k=MIX | src=[[MIX:27]] [[MIX:31]] [[MIX:32]] [[MIX:34]] [[MIX:35]] [[MIX:36]] [[MIX:38]] [[MIX:40]]
 H: 병소 | 쪽 | 범위·자리(26 필기) | 영상 꼴(26 필기) | 그 밖(26 필기) | 기출
@@ -557,7 +557,7 @@ H: 짝 | 쪽 | 한쪽(26 필기) | 다른 쪽(26 필기) | 가르는 말(26 필�
 R: **타석 ↔ osteosclerosis** | p.10-12 | 타석 — 하연과 완전히 분리 · 골 내에 있지 않음 | osteosclerosis — 하악골과 연결 · CT상 cortical bone 뭉침 | 만약 하악하연에 있는 거라면, 하연과 연결되어있어야한다 | —
 R: **FOD ↔ ossifying fibroma** | p.35-38 | FOD — 하악에 굉장히 전형적인 mixed | OF — 국소적 · 사방으로 팽창 · 내부 불투과상 물질 | FOD랑 감별해야하는 것 | {jb:M02}
 R: **osteochondroma ↔ synovial chondromatosis** | p.41-42 | osteochondroma — 우측 condyle 앞 · 뾰족 튀어나옴 · multiple 하게 나타나지 않음 | synovial chondromatosis — 양측성 과두 앞쪽 multiple · condyle capsule 앞쪽에 분리 · 젊은 나이에서는 안보임 | 이 케이스와 앞의 케이스를 감별할 줄 알아야함 | {jb:M05} · {jb:M06}
-R: **허상 ↔ 실제 병소** | p.2 · p.48-50 | 허상 — 물체의 반대편 · blurring · 확대 / 과잉치 의심 = 위치도 이상 · 형태도 이상 | complex odontoma — CT에서도 보임 | 상층이 조금 잘못 세팅 → CT 확인 시 없었음 | —
+R: **허상 ↔ 실제 병소** | p.2 · p.48-50 | 허상 — 물체의 반대편 · blurring · 확대 / 양쪽 위 '과잉치' = 위치도 이상 · 형태도 이상 | 하악 odontoma — CT에서도 있음(증례 글: complex odontoma) | 상층이 조금 잘못 세팅 → CT를 찍어보니 과잉치 의심되는 것이 하나도 없음 | —
 N: 변형 대비: 기출은 짝의 한쪽(FOD · 양측 과두 앞 multiple)만 나옴 — 반대편 사진(OF p.36-38 · osteochondroma p.41)을 impression으로 낼 수 있음.
 
 #TBL 골수염 사진별 소견 | k=MIX | src=[[MIX:20]] [[MIX:21]] [[MIX:23]] [[MIX:24]] [[MIX:25]] [[MIX:26]] [[MIX:27]] [[MIX:28]] [[MIX:29]] [[MIX:30]]
@@ -569,11 +569,11 @@ R: p.25 | 수업 화면 사진 4장(1~4번) | 점점 파괴양상 + sclerotic ch
 R: p.26 | 파노라마 | 하악 pdl space 다 widening · 상악 멀쩡 · 좌측 하악 골수염 느낌 | 암 · 방사선 치료(요기 부위만 focusing)
 R: p.27-28 | 파노라마 · pa 사진 | 중간에 파괴 양상 + 주변 sclerotic change = mixed lesion · pa에서 좌측 하악각 radiopacity 증가 | 엔도를 하고 있는 치아가 문제?
 R: p.29-30 | 파노라마 · pa · CT | 좌측 하악하연 양파껍질 · CT 구멍 + 골이 바깥쪽으로 성장 | —
-N: pa 사진 = 하악에 중첩되는 구조가 없어 잘 보임 · 파노랑 서로 90도 관계 → 상호보완적(p.28).
+N: pa 사진(p.28) = {n:하악에 중첩되는 구조가 없어 잘 보임 · 파노랑 서로 90도 관계 → 상호보완적}
 
 #TBL 실제 병소가 아닌 불투과상 — 허상 · 이중상 · 이물 | k=MIX | src=[[MIX:2]] [[MIX:3]] [[MIX:4]] [[MIX:5]] [[MIX:6]] [[MIX:7]] [[MIX:8]] [[MIX:9]] [[MIX:48]]
 H: 종류 | 쪽 | 사진(26 필기) | 판단(26 필기)
-R: **Ghost image(허상)** | p.2 · p.48 | 귀걸이 → 반대편 · 상악 양측 소구치 상방 '과잉치' | ① 물체의 반대편 ② 모양은 그대로 ③ blurring ④ 확대 · 상층이 조금 잘못 세팅되어서
+R: **Ghost image(허상)** | p.2 · p.48 | 귀걸이 → 반대편 · 양쪽 위에 '과잉치'(p.48) | ① 물체의 반대편 ② 모양은 그대로 ③ blurring ④ 확대 · 상층이 조금 잘못 세팅되어서
 R: **이중상** | p.3 | 경추에 박은 cervical plate | 인체 중심의 구조는 양쪽에 데칼코마니처럼(원래 위치인 가운데에도)
 R: **sealer** | p.4 | #47 근관치료하다가 sealer가 하악관 안쪽으로 흘러들어간 것 | —
 R: **봉침** | p.5 | 얼굴 전체에 하얗고 구불구불한 선 분포 | metal은 아닌 봉침(한의원/피부과에서 통증제거/미용 목적)
@@ -581,7 +581,7 @@ R: **metal foreign body** | p.6 | 안면 부위에 많은 metal foreign body | �
 R: **부러진 포셉** | p.7 | 발치하다가 포셉이 부러져서 들어간 것 | 골조직보다 opaque → 메탈 성분
 R: **코 안 foreign body** | p.8 | 비석(코 안에 있는 돌)이라고 투고된 사진 | 너무 opaque → foreign body라고 볼 수 밖에 없다 · 코를 통해 들어간 것이라고 추정
 R: **stent** | p.9 | 경동맥 석회들 · 석회들 때문에 stent를 넣어놓은 것 | 간혹 이런 환자들이 보임
-N: 판단 기준 = 골조직보다 더 opaque하면 메탈 성분(이물) · 반대편에 흐리고 크게 보이면 허상.
+N: 판단 기준 = {n:골조직보다 더 opaque하면 메탈 성분(이물) · 반대편에 흐리고 크게 보이면 허상}
 
 #TBL 전체정리표 치주질환의 영상진단 ① 정상·분류·영상검사·판독의 틀 | k=PER | sum=1 | src=[[PER:1]] [[PER:4]] [[PER:5]] [[PER:6]] [[PER:7]] [[PER:8]] [[PER:10]] [[PER:12]] [[PER:13]] [[PER:15]] [[PER:16]] [[PER:22]] [[PER:23]] [[PER:25]] [[PER:27]] [[PER:28]]
 H: 항목 | 핵심(슬라이드) | 외울 목록·수치 | 함정·구별 | ★ 시험
@@ -617,7 +617,7 @@ N: 변형 대비: 단계 고르기(20년 4문항)는 아래 '치주염 단계별
 
 #TBL 치주질환 영상검사 비교 — 평행·등각·교익·파노라마·전악 | k=PER | src=[[PER:7]] [[PER:8]] [[PER:9]] [[PER:10]] [[PER:12]] [[PER:13]] [[PER:14]] [[PER:15]]
 H: 검사 | 슬라이드 | 필기 풀이 | 치주 진단에서 | 기출
-R: **평행촬영법** | 구내방사선영상 1) | bone level을 보이는 그대로 믿어도 됨 · 하악 구치부는 xcp 없어도 쉬움 · 위생사들도 xcp로 촬영하라고 하면 어려워함 | {n:선호(기준)} | {jb:P01}(2) 등각이 유리 ×)
+R: **평행촬영법** | 구내방사선영상 1) | bone level을 보이는 그대로 믿어도 됨 · 하악 구치부는 xcp 없어도 쉬움 · 위생사들도 xcp로 촬영하라고 하면 어려워함 | {n:선호} | {jb:P01}(2) 등각이 유리 ×)
 R: **등각촬영법** | 구내방사선영상 2) · p.43 등각 측정법(첫 소실점~최고점 거리 = 협설교두정간 거리) | bone level이 정확히 보이지 않음(buccal·palatal 둘 다) · zygomatic bone과 겹쳐 7번 치근단 안 보임 · 협설 교두 높이차 = 수직각 | {n:어려울 때만} · '골파괴를 관찰할 수 없다'는 JB 답 | {jb:P16} · {jb:P03} · {jb:P08} · {jb:P13} · {jb:P12}
 R: **교익(bitewing)** | 3) 교익방사선영상: 평행촬영, 상하악 동시 관찰 | 수직각 5-10도 → 평행촬영법으로 완벽 · alveolar crest가 잘 보임 | {n:시야가 좁아 주된 진단도구 불가 · 보조} | {jb:P01}(1) ×)
 R: **전악 구내(full mouth)** | 판독 예: generalized alveolar bone loss and calculi deposition · furcation involvement #36,46 · vertical bone loss #27 | 14장 + bitewing 4장 = 18장(미국 전치부 17장 → 21장) · DEJ·trabecular pattern 디테일 | {n:IO는 반복촬영·화질 문제로 지금은 파노라마 선호} | —
@@ -706,14 +706,14 @@ R: **POC(f/u)** | 처음 = 치근단과 연결되었지만 apex가 중심이 아
 N: 변형 대비: 같은 '치근단 투과상'을 치근단 PDL(낭 vs NPC) · trabecular pattern(abscess) · margin(simple bone cyst · 수술 자국) · 주변 sclerotic change(치주 · 염증) · 추적(POC) 중 무엇으로 가르는지 — 기출 '치근단 치조백선과 이어지는 단방성 투과상 → periapical cyst'(20) · '치조백선 정상, 치근단 투과상 → simple bone cyst'(22·21). [[PTL:7]] [[PTL:13]]
 
 #TBL 정상 구조물 vs 병소 — 투과상이 보일 때 다음 단계 | k=PTL | src=[[PTL:3]] [[PTL:4]] [[PTL:5]] [[PTL:6]] [[PTL:9]] [[PTL:23]] [[PTL:24]]
-H: 사진 | 26 필기 소견 | 판단 | 다음 검사
-R: **상악 전치부(왼쪽)** | margin이 두꺼움 | {n:정상} | —
+H: 사진 | 26 필기 소견 | 26 필기 판단 | 26 필기 다음 검사
+R: **상악 전치부(왼쪽)** | margin이 두꺼움 | 정상 | —
 R: **상악 전치부(오른쪽)** | sinus tract 등이 보이는 것 | — | —
-R: **하악 전치부 · 두부계측** | radiolucent한 line · mental fossa 부분이 얇음 | {n:정상(mental fossa) — 병소라면 trabecular pattern이 깨짐} | —
-R: **좌측 하악 소아 파노라마** | 정상 구조물 위치상 8번 치배 자리 · 주위 margin 두툼 | {n:치배(정상)} | —
-R: **하악 구치부 구내 + CT** | margin이 보이지 않음 | {n:팽창성 병소} | {n:CT → 팽창소견(lingual cortical bone 흡수)}
-R: **증례 #25** | 치근단 pdl 보임(r/o OKC) · IO lamina dura 살아있음 | {n:septa(정상)} | {n:파노라마 → IO → CT}
-R: **증례 #43** | 43번 주위 margin 뚜렷하지 않음 · CT 그렇게 radiolucent하지 않음 | {n:radiopaque한 물질이 생겨나는 중} | {n:바로 엔도하지 말고 추가적인 검사(CT)}
+R: **하악 전치부 · 두부계측** | radiolucent한 line · mental fossa 부분이 얇음 | 정상(mental fossa) — 병소라면 trabecular pattern이 깨짐 | —
+R: **좌측 하악 소아 파노라마** | 정상 구조물 위치상 8번 치배 자리 · 주위 margin 두툼 | 치배(정상) | —
+R: **하악 구치부 구내 + CT** | margin이 보이지 않음 | 팽창성 병소 | CT → 팽창소견(lingual cortical bone 흡수)
+R: **증례 #25** | 치근단 pdl 보임(r/o OKC) · IO lamina dura 살아있음 | septa(정상) | 파노라마 → IO → CT
+R: **증례 #43** | 43번 주위 margin 뚜렷하지 않음 · CT 그렇게 radiolucent하지 않음 | radiopaque한 물질이 생겨나는 중 | 바로 엔도하지 말고 추가적인 검사(CT)
 N: 변형 대비: 같은 쪽 다른 칸 — '정상' 판단의 근거(두꺼운 margin · 치배 margin · lamina dura) ↔ '추가 검사' 판단(margin 소실 · 신경 쓰이는 선 · EPT(+) #43의 뚜렷하지 않은 margin). [[PTL:6]] [[PTL:23]]
 
 #TBL 얌전한 병소 vs 공격적 병소 vs 악성 — 치근흡수와 주위 sclerotic change | k=PTL | src=[[PTL:11]] [[PTL:12]] [[PTL:13]] [[PTL:25]]
@@ -726,14 +726,14 @@ N: 변형 대비: 기출 '다방성 + 치근 흡수 → ameloblastoma'(22·21)�
 N: 26 교수 허민석 기출(치아와 관련없는 투과성 병소 강의 22·21 땡시) = 두 사진 '양성 · 악성' 고르기 + 감별점 '치근흡수 여부' — 이 표 benign tumor ↔ malignancy 행과 같은 감별. [[PTL:25]]
 
 #TBL 소아 치아 · 치아 모양 이상 — dental papilla인가 병소인가 | k=PTL | src=[[PTL:14]] [[PTL:15]] [[PTL:16]] [[PTL:20]]
-H: 사진 | 26 필기 | 판단 | ★ 시험
-R: **유구치(p.14 왼쪽)** | 소아의 경우는 periapical lesion이 분지부에 보임 | {n:병소(분지부)} | {jb:K12}
-R: **소아 치배(p.14 오른쪽)** | 치배의 margin이 잘 안보이고 sclerotic change가 보임 | {n:병소} | {jb:K12}
-R: **미성숙 치아(p.15 왼쪽)** | dental papilla가 형성중 | {n:정상} | {jb:K12}
-R: **36번(p.20)** | papilla 형성중 | {n:정상} | —
-R: **46번(p.20)** | 모양이 이상하게 생김 | {n:아마 cystic change} | —
-R: **치내치·치외치(p.15 오른쪽)** | 주변에 약하게 sclerotic change → 치내치가 생기면서/치외치가 깨지면서 문제가 생김 | {n:병소(치근단 염증)} | {jb:K20}
-R: **p.16 왼쪽 · 오른쪽** | 정상 / dens invaginatus가 생기면서 염증이 생긴 것 | {n:정상 ↔ 염증} | {jb:K20}
+H: 사진 | 26 필기 | 26 필기 판단 | ★ 시험
+R: **유구치(p.14 왼쪽)** | 소아의 경우는 periapical lesion이 분지부에 보임 | 병소(분지부) | {jb:K12}
+R: **소아 치배(p.14 오른쪽)** | 치배의 margin이 잘 안보이고 sclerotic change가 보임 | 병소 | {jb:K12}
+R: **미성숙 치아(p.15 왼쪽)** | dental papilla가 형성중 | 정상 | {jb:K12}
+R: **36번(p.20)** | papilla 형성중 | 정상 | —
+R: **46번(p.20)** | 모양이 이상하게 생김 | 아마 cystic change | —
+R: **치내치·치외치(p.15 오른쪽)** | 주변에 약하게 sclerotic change → 치내치가 생기면서/치외치가 깨지면서 문제가 생김 | 병소(치근단 염증) | {jb:K20}
+R: **p.16 왼쪽 · 오른쪽** | 정상 / dens invaginatus가 생기면서 염증이 생긴 것 | 정상 ↔ 염증 | {jb:K20}
 N: 변형 대비: 기출 '치근형성 다 안된 치아 — 치조백선 소실 유무'(21)의 반대 칸 = 정상 dental papilla(형성중) · 기출 'dens evaginatus fracture'(20)의 짝 = dens invaginatus 염증. [[PTL:15]] [[PTL:16]]
 
 #TBL 전체정리표 치아 주위 방사선불투과성 병소 ① 목록·겹침·치근 주위 불투과상 | k=PTO | sum=1 | src=[[PTO:2]] [[PTO:3]] [[PTO:4]] [[PTO:5]] [[PTO:7]] [[PTO:8]] [[PTO:10]] [[PTO:11]] [[PTO:13]] [[PTO:15]] [[PTO:16]] [[PTO:17]] [[PTO:19]] [[PTO:20]] [[PTO:21]] [[PTO:23]] [[PTO:24]] [[PTO:26]] [[PTO:27]]
@@ -761,7 +761,7 @@ R: **Torus · exostoses** | {r:mandibular torus} and exostoses · {r:antral exos
 R: **Antral pseudocyst** | p.2 {r:retention pseudocyst} · {n:상악동에서 점액이 차오르면 antral pseudocyst} | {n:정상이고 문제없고 괜찮음} | 같은 상악동 사진의 좌측 periapical cyst는 이 강의 26 자료에 없음(정리본 ⭐ 📜 줄) | {jb:K13} {jb:K10}
 R: **Tongue · bone graft** | {n:같은 환자 — 한 장에만 가로지르는 것 = tongue} · p.2 {r:bone graft} | {n:Bone graft material — 자세히 보면 particle처럼 보임} | tongue은 목록 밖 사진 | —
 N: 시험 열 = 이 표 6문항 + ① 표 3문항 — 이 강의 기출 9문항 전부. [[PTO:2]]
-N: 25 자료 = 기출 근거 — 상악동 사진 축의 좌측 periapical cyst(22·21 땡시)는 25 자료 필기 '상악동저를 들어올리는 #16 apex 주변 rarefaction'이 근거. [[PTO5:15]]
+N: 25 자료 = 기출 근거 — 상악동 사진 축의 좌측 periapical cyst(22·21 땡시)는 25 자료 필기 {n:'상악동저를 들어올리는 #16 apex 주변 rarefaction'}이 근거. [[PTO5:15]]
 
 #TBL 치근 주위 불투과상 5가지 — 모식도·필기·사진 | k=PTO | src=[[PTO:27]] [[PTO:11]] [[PTO:16]] [[PTO:17]] [[PTO:21]] [[PTO:23]] [[PTO:24]] [[PTO:26]]
 H: 모식도 라벨 | 필기 풀이(p.27) | 치근·PDL(필기) | 사진 소견(필기) | 처치(필기) | 이 강의 사진 | ★ 시험
@@ -770,7 +770,7 @@ R: {u:Condensing Osteitis} | 골염, PA lesion이 있음 | — | p.16 inlay dist
 R: {u:Idiopathic Osteosclerosis} | 치근과 붙어있을 수도 아닐 수도 | pdl, 치근 멀쩡 · PDL, lamina dura가 그래도 남아있음 · 치근 변위 없음 | CT에서는 전혀 팽창 없음 · 같은 환자 투과상일 때도 불투과상일 때도 | endo가 필요없었을 것 | p.3-4 · 10-11 · 17-19 · 21 · 23 · 26 | {jb:K14}
 R: {u:Hypercementosis} | PDL은 있지만 치근이 두꺼워져있음 | 치아의 구조 중 일부 | p.11 왼쪽 · p.12 양쪽 | — | p.11-12 | —
 R: {u:Cementoblastoma} | 치근이 잘려있어 보임 | 치근이 흡수되었다고 생각해도 됨 · hypercementosis처럼 cementum 기원 | Radiolucent rim → cystic tumor · 하악관을 누르고 있음 · rim이 보임 | — | p.24-26 | —
-N: 변형 대비: 한 쪽 두 사진 좌우 판정 — p.11 hypercementosis ↔ osteosclerosis · p.21 osteosclerosis ↔ COD · p.26 osteosclerosis ↔ cementoblastoma · p.23 한 파노라마 45번 osteosclerosis ↔ 37·47번 COD. [[PTO:11]] [[PTO:21]] [[PTO:26]] [[PTO:23]]
+N: 변형 대비: 한 쪽 두 사진 좌우 판정 — {n:p.11 hypercementosis ↔ osteosclerosis · p.21 osteosclerosis ↔ COD · p.26 osteosclerosis ↔ cementoblastoma · p.23 한 파노라마 45번 osteosclerosis ↔ 37·47번 COD}. [[PTO:11]] [[PTO:21]] [[PTO:26]] [[PTO:23]]
 N: 변형 대비: '시간이 지나도 남는 radiopaque homogenous 병소'(21 땡시)는 osteosclerosis(p.17 두 시기) · COD 두 행으로. [[PTO:17]]
 
 #TBL 다른 사진으로 판별 — CT·이전 사진·다른 시기 | k=PTO | src=[[PTO:3]] [[PTO:4]] [[PTO:8]] [[PTO:9]] [[PTO:14]] [[PTO:15]] [[PTO:17]] [[PTO:18]] [[PTO:19]] [[PTO:20]] [[PTO:28]] [[PTO:29]] [[PTO:49]]
@@ -783,7 +783,7 @@ R: **cemental tear** | 상악 전치 구내(p.14 — 필기 없음) | CBCT | 여
 R: **sialolith** | 파노라마 | 다른 시기 파노라마 · CT | 치근과 위치관계가 바뀜 = 악골 밖 · 악하선에서 생긴 타석 | p.20 | {jb:K03} {jb:K09}
 R: **과잉치 / odontoma** | 파노라마 — 21번 중앙 불투과상 | CT | 과잉치인지 odontoma인지, 이것이 막고 있음 | p.28-29 | —
 R: **tongue** | 같은 환자 구내 — 없음 | 같은 환자 구내 — 가로지르는 것 | 가로지르는 것 = tongue | p.49 | —
-N: 변형 대비: '같은 환자 두 시기 사진' 꼴 두 갈래 — osteosclerosis(p.17 투과상 → 불투과상 · 둘다 osteosclerosis) ↔ sialolith(p.20 치근과 위치관계가 바뀜 = 악골 밖). [[PTO:17]] [[PTO:20]]
+N: 변형 대비: '같은 환자 두 시기 사진' 꼴 두 갈래 — {n:osteosclerosis(p.17 투과상 → 불투과상 · 둘다 osteosclerosis) ↔ sialolith(p.20 치근과 위치관계가 바뀜 = 악골 밖)}. [[PTO:17]] [[PTO:20]]
 
 #TBL 미맹출 치아 주위 불투과상 — 과잉치·odontoma·AOT·CEOT·COC·AFO | k=PTO | src=[[PTO:2]] [[PTO:28]] [[PTO:30]] [[PTO:31]] [[PTO:32]] [[PTO:33]] [[PTO:35]] [[PTO:37]]
 H: 이름 | 풀이름(필기) | 이 강의 사진 | 소견(필기) | 가르는 점(필기) | ★ 시험
@@ -794,7 +794,7 @@ R: **CEOT** | calcifying epithelial odontogenic tumor | — | — | 고르기 �
 R: **COC** | calcifying odontogenic cyst | — | — | 고르기 보기(p.32·37) | —
 R: **{r:AFO}** | Ameloblastic fibro-odontoma | p.35-36 | 6,7번이 나지 않고 있고 위에 lesion과 내부 불투과상 · calcification의 정도는 다양 | 미맹출 치아 상방 · 둘러싼 병소 안 불투과상 | —
 R: **p.33·37 소아 증례** | — | p.33-34 · 37 | 36번 위로 큰 병소 · 6번이 미맹출되면서 막고 있음 · 내부에 불투과성 | 진단명 필기 없음 → AOT,CEOT,COC,AFO 중에서 고르면 됨 | —
-N: 변형 대비: 미맹출 치아 쪽 불투과상 — 하나면 과잉치 · 여러 개면 odontoma(p.30) · 둘러싼 병소 안 불투과상이면 AOT·CEOT·COC·AFO 중에서(p.37). [[PTO:30]] [[PTO:37]]
+N: 변형 대비: 미맹출 치아 쪽 불투과상 — {n:하나면 과잉치 · 여러 개면 odontoma(p.30) · 둘러싼 병소 안 불투과상이면 AOT·CEOT·COC·AFO 중에서(p.37)}. [[PTO:30]] [[PTO:37]]
 N: p.2 묶음 — 과잉치·odontoma = unrelated to tooth ③ · COC·CEOT·AOT·AFO = true radiopacities ⑥(various bone/cementum-forming tumor) · COF(21 땡시 답만 복원 {jb:K15})는 이 강의 26 자료에 없음. [[PTO:2]]
 
 #TBL 치아와 관련 없는 불투과상 — torus·exostoses·pseudocyst·타석·혀·골이식재 | k=PTO | src=[[PTO:2]] [[PTO:20]] [[PTO:41]] [[PTO:42]] [[PTO:44]] [[PTO:45]] [[PTO:47]] [[PTO:49]] [[PTO:50]]
@@ -807,5 +807,5 @@ R: **{r:retention pseudocyst}** | p.47-48 | 상악동에서 점액이 차오르�
 R: **{r:sialolith}** | p.20 | 다른 시기에 위치관계가 바뀜 = 악골 밖 · 악하선 타석 | 악하선에서 혀 밑으로 나오는 duct(하악 바깥) | {jb:K03} {jb:K09}
 R: **{r:bone graft}** | p.50 | Bone graft material · 자세히 보면 particle처럼 보임 | — | —
 R: (목록 밖) tongue | p.49 | 같은 환자 한 장에만 가로지르는 것 = tongue | — | —
-N: 변형 대비: 상악동 쪽 불투과상 = antral pseudocyst(점액 · 정상) ↔ sinus floor exostoses(bone) / 같은 상악동 사진의 좌측 periapical cyst는 이 강의 26 자료에 없음(정리본 ⭐ 📜 줄). [[PTO:45]] [[PTO:47]]
+N: 변형 대비: 상악동 쪽 불투과상 = {n:antral pseudocyst(점액 · 정상) ↔ sinus floor exostoses(bone)} / 같은 상악동 사진의 좌측 periapical cyst는 이 강의 26 자료에 없음(정리본 ⭐ 📜 줄). [[PTO:45]] [[PTO:47]]
 N: 소견·의미 열은 26 필기(✍) — antral exostosis 행은 p.2 목록 차례(⑤ 다음)와 p.45 필기 'sinus floor에 exostoses'를 맞댐. [[PTO:45]]

@@ -63,6 +63,7 @@ M: 이 강의 범위: 3교시 영상치의학검사의 {r:정당성 확보} · 4
 = 방호의 원칙 3: ① {r:정당화}(justification) ② {r:최적화}(optimization) ③ {r:선량제한}(dose limits) → 진단과 치료를 위해 의료방사선을 사용하는 {r:환자에게는 해당되지 않음}
 # 왜 원칙이 필요한가
 - "Inappropriate" or "Incorrect" use can lead to {r:unnecessary} or {r:unintended} radiation exposures and risks(부적절하거나 잘못 쓰면 불필요하거나 의도치 않은 피폭과 위험).
+  - 그림 = CAUTION · RADIATION HAZARD 표지.
 F: 6, 7
 # principles of radiological protection
 - ① **정당화(justification)** ② **최적화(optimization)** ③ **선량제한(dose limits)**.
@@ -148,7 +149,7 @@ F: 14
 P: {e:p.15 "제일 중요한 것은 1단계임. 핵심질문 선정"}
 F: 15
 # {u:질병관리청 '영상진단 정당성 가이드라인(2016년~2022년)'}
-- 의료인(의사)의 현명한 방사선검사 결정을 도와, 환자 검사시 {r:불필요한 방사선피폭}을 줄일 수 있도록 안내(작성일 2023-08-31 · 담당부서 의료방사선과).
+- 의료인(의사)의 현명한 방사선검사 결정을 도와, 환자 검사시 {r:불필요한 방사선피폭}을 줄일 수 있도록 안내(작성일 2023-08-31 · 최종수정일 2023-08-31 · 담당부서 의료방사선과 · 첨부파일 '영상진단 정당성 가이드라인.zip').
 - * 영상진단 정당성: 영상검사는 방사선에 의한 {r:위해보다 의료상 얻는 이득이 클 경우에만} 사용한다는 의료방사선 안전관리 원칙.
 - 가이드라인 구성: 의료분야 중 {r:12개} 분과의 {r:231개} 핵심질문에 대한 {r:403개} 권고문 — 신경두경부, 갑상선, 복부, 흉부, 소아, 치과, 근골격, 비뇨, 심장, 유방, 인터벤션, 핵의학.
 - {n:최종적으로 가이드라인이 만들어짐 · 질병관리청 의료방사선안전관리에서 찾을 수 있음}.
@@ -166,7 +167,7 @@ M: {u:진료지침 연표: 2012 진료지침위원회 신설 · 2016 25개 핵�
 # 2017 영상진단 가이드라인
 | 핵심질문 | 권고문 초안 | 권고등급 | 근거수준 | 방사선량 |
 | KQ 1. 유치열기의 소아환자에서 우식 진단을 위한 적절한 검사법은? | 권고 1-1. 임상검사 상 유치의 우식이 의심되거나, 우식 고위험군에 속하는 소아의 경우 {r:교익방사선영상검사}를 권고한다. | {r:A} | II | 교익방사선영상(1-8.3 μSv) 1 |
-| (KQ 1) | 권고 1-2. 방사선영상검사 주기를 결정하는 근거로서 {r:우식 위험도 평가}가 선행되어야 한다 · 우식 고위험군 - {r:6개월} · 우식 중위험군 - {r:6~12개월} · 우식 저위험군 - {r:12~24 개월} | B | II | (같음) |
+| (KQ 1) | 권고 1-2. 방사선영상검사 주기를 결정하는 근거로서 {r:우식 위험도 평가}가 선행되어야 한다 · 위험군에 따른 교익방사선영상검사 주기는 다음과 같이 권고한다 · 우식 고위험군 - {r:6개월} · 우식 중위험군 - {r:6~12개월} · 우식 저위험군 - {r:12~24 개월} | B | II | (같음) |
 | KQ 2. 임플란트 식립을 계획중인 환자에서 적절한 영상 검사법은 무엇인가? | 권고 2-1. 구강 내에 임상적으로 이상이 없을 경우에는 골 상태와 인접한 해부학적구조물의 형태를 진단하기 위하여 {r:파노라마방사선검사}와 식립할 치조골부위의 {r:치근단방사선검사}를 시행할 것을 권고한다. | A | II | 파노라마방사선영상(7.2 μSv) 1 |
 | (KQ 2) | 권고 2-2. 파노라마방사선검사와 구내방사선검사를 판독 후 단면영상이 필요하다고 판단된 개별환자에게 이차적으로 필요한 부위만 관찰할 수 있는 {r:조정 가능한 시야}를 가지는 CBCT 검사를 수행한다. | B | II | 치근단방사선영상(1-8.3 μSv) 1 |
 | (KQ 2) | 권고 2-3. CBCT 영상은 임상적으로 악골이나 상악동에 {r:병적 이상}이 의심되는 경우에는 {r:일차 검사}가 될 수 있다. | B | II | CBCT 검사(11-674 μSv) 1 |
@@ -186,8 +187,9 @@ F: 18
 | KQ 31. 구순구개열 환자를 진단하기 위한 적절한 영상검사는 무엇인가? | 권고 1. 구개열 환자의 결손부 주위 치아와 결손부에 대한 진단 및 치료계획 수립에 가능한 {r:작은 FOV의 CBCT}를 고려할 수 있다. | B | III | 두부 CBCT 2(46~1,073 uSv) |
 | KQ 32. 상악동염의 증상이 있을 때 치성 기원을 감별하기 위해 적절한 촬영법은 무엇인가? | 권고 1. 치성 기원을 감별하기 위해서는 {r:치근단방사선영상 또는 파노라마검사}가 적절하다. | A | II | 치근단방사선영상, 파노라마검사, 구외일반방사선영상 1(1mSv 이하) |
 | (KQ 32) | 권고 2. 병소가 큰 치성 기원의 병소가 확인되었거나 골변화를 동반한 그 밖의 질환이 의심되는 경우에는 상악동을 관찰할 수 있는 다른 구외일반방사선영상을 포함하여 CT, CBCT, MRI 등을 고려할 수 있다. | B | IV | CBCT, CT 2(1~5mSv) |
-| KQ 33. 유치열기의 치아우식증 진단을 위한 촬영주기는 어느 정도가 적절한가? | 권고 1. 방사선영상검사주기를 결정하는 근거로 우식 위험도 평가가 선행되어야 한다 · 우식 고위험군 - 6개월 · 우식 중위험군 - 6~12개월 · 우식 저위험군 - {r:12~18개월} | B | II | 교익방사선검사 1(1-8.3 uSv) |
+| KQ 33. 유치열기의 치아우식증 진단을 위한 촬영주기는 어느 정도가 적절한가? | 권고 1. 방사선영상검사주기를 결정하는 근거로 우식 위험도 평가가 선행되어야 한다 · 위험군에 따른 교익방사선검사 주기는 다음과 같이 고려할 수 있다 · 우식 고위험군 - 6개월 · 우식 중위험군 - 6~12개월 · 우식 저위험군 - {r:12~18개월} | B | II | 교익방사선검사 1(1-8.3 uSv) |
 - 소아 우식 촬영주기의 저위험군: 2017 권고 1-2 = 12~24 개월 ↔ 2022 KQ 33 = 12~18개월(고위험군 6개월 · 중위험군 6~12개월은 같음).
+  - 주기 문장: 2017 '다음과 같이 권고한다' ↔ 2022 '다음과 같이 고려할 수 있다'(둘 다 권고등급 B · 근거수준 II).
 F: 19
 M: 소아 우식: 권고 = {r:교익방사선영상검사}(A) / 주기는 {r:우식 위험도 평가} 먼저 → 고위험군 {r:6개월} · 중위험군 {r:6~12개월} · 저위험군 12~24 개월(2017) · {r:12~18개월}(2022)
 M: 임플란트 식립 계획: ① 파노라마 + 식립 부위 {r:치근단}(A) ② 필요 시 이차로 {r:조정 가능한 시야}의 CBCT(B) ③ 악골·상악동 병적 이상 의심 → CBCT가 {r:일차 검사}(B)
@@ -398,10 +400,18 @@ F: 71=2019년 성인 파노 227, 72, 73=5년 뒤 성인 파노 354로 증가, 76
 - 0.018.115E 에 {r:area dose product}가 있음(단위확인) — DICOM 머리 정보 창.
 - {u:Nationwide registry-based automated dose monitoring for dental CBCT: a feasibility study}(Oral Radiology 2026 · Gyu-Dong Jo 외):
   - 서지: Oral Radiology · https://doi.org/10.1007/s11282-026-00960-4 · RESEARCH · Gyu-Dong Jo · Jung Su Kim · Ah-Young Kwon · Ji Yun Lee · Yoon Joo Choi · Kug Jin Jeon · Sang-Sun Han · Chena Lee · Received: 26 June 2026 / Accepted: 11 August 2026.
+  - 저작권 줄: © The Author(s) under exclusive licence to Japanese Society for Oral and Maxillofacial Radiology 2026, modified publication 2026.
   - 초록 앞(오른쪽이 그림에 가려 끊김): Objectives "To develop and evaluate the feasi…" · Methods "…November 2025. Device-reported dose-area pr…" · "…median, 75th percentile, and maxim…".
+  - 초록 앞 나머지 조각(끊김): Objectives "dental cone-beam computed tomography (CBC…" · Methods "A CBCT dose monitoring system w…".
+  - 초록 Methods 나머지 조각(끊김): "Imaging and Communications in Medicine (D…" · "…tutions across the Republic of Korea, and dat…".
+  - 초록 Methods 이어서(끊김): "patient age group, and institution type. Categ…".
   - 초록 결과(끊김): Results "A total of 22,781 CBCT examination…" · "The 75th percentile DAP va…" · "…hospitals showed higher values than clinics.".
+  - 초록 결과 나머지 조각(끊김): "examinations were the most common (21,390…" · "…tions (53; 0.2%).".
+  - 초록 결과 나머지 조각 이어서(끊김): "FOV examinations, respectively. Age-specific a…" · "examinations showed lower 75th percentile DA…".
   - 초록 결론(끊김): Conclusions "This study demonstrates that nati…" · "routine DICOM data".
+  - 초록 결론 나머지 조각(끊김): "While providing initial…" / "validation, standardized metadata reporti…" / "…veillance and optimization.".
   - Fig 1: CBCT unit → Agent(Dose information parsing → FOV mapping) → Server(Data storage, DRL calculation → Dose report) → Feedback report.
+  - Fig 1 설명 앞(머리에 가려 끊김): "Fig. 1 Schematic workflow of the registry-based automated dose" / "…system. The local parsing agent extracted dose-related" / "…Digital Imaging and Communications in Medicine" / "…ticipating dental institutions and transmitted the data to the central storage server for aggregation and analysis.".
   - Fig 1 설명 끝 문장: "Quarterly institutional feedback reports were generated from the aggregated registry data and provided to participating institutions".
   - {n:지난달에 제가 쓴 논문 · 지금은 각 기관에 가서 선량값을 직접 측정하는데, 기계에 뜨는 값을 수집해서 과정을 간소화하자는 논문}.
 F: 77=DRL이 이렇게 뜸, 78, 79, 80
@@ -474,9 +484,10 @@ F: 91
 - {n:파노라마에 찍힌 갑상선보호대 그림자 — 따로 분리된 갑상선 보호대를 착용하면 파노라마는 밑에서 위로 찍으니 저렇게 나올 수 있음}.
 F: 92, 93=분리된 갑상선 보호대가 파노라마에 찍힘
 # Apron Shielding NOT NEEDED — AAOMR · American Dental Association
+- 안내지 머리: DENTAL PATIENTS · Apron Shielding — NOT NEEDED — / SHIELDING DURING X-RAYS OF THE TEETH AND JAWS / PRACTICAL ISSUES RELATED TO GONADAL AND FETAL SHIELDING DURING DENTOMAXILLOFACIAL IMAGING / AAOMR(AMERICAN ACADEMY OF ORAL AND MAXILLOFACIAL RADIOLOGY) 로고.
 - AAOMR: Added shielding during diagnostic dental imaging should be {r:discontinued as routine practice} · However, federal, state and local regulations should be followed until they are updated.
 - WHY? ① Does not reduce {r:internal scatter} ② May obscure anatomy requiring {r:retakes} which increases radiation dose.
-- PRACTICAL ISSUES(gonadal and fetal shielding): Leaded aprons provide no decrease in radiation absorbed by organs outside of the primary field(known as scattered radiation) · Patient doses to the gonads and in pregnant patients to the fetus … have reduced to {r:negligible levels} · Additionally, radiation-induced heritable disease is demonstrated in animal studies but there is no evidence of this occuring in humans.
+- PRACTICAL ISSUES(gonadal and fetal shielding): Leaded aprons provide no decrease in radiation absorbed by organs outside of the primary field(known as scattered radiation) · Patient doses to the gonads and in pregnant patients to the fetus, due to scattered radiation from dental diagnostic imaging, have reduced to {r:negligible levels} · Additionally, radiation-induced heritable disease is demonstrated in animal studies but there is no evidence of this occuring in humans.
 - RECOMMENDATION: Leaded aprons and thyroid shields are {r:not recommended} for x-rays of the teeth and jaws / For all recommendations, it is anticipated that {r:standard dose reduction efforts}, namely, appropriate radiologic prescription, optimal exposure settings, beam collimation, fast receptors, etc. will be applied(빨간 상자).
 - {u:THYROID Volume 34, Number 10, 2024 · © Mary Ann Liebert, Inc. · DOI: 10.1089/thy.2024.0274 · LETTERS TO THE EDITOR}:
   - {u:Reflections on the American Academy of Oral and Maxillofacial Radiology and the American Dental Association Guidelines for Patient Shielding During Dentomaxillofacial Radiography}.
@@ -491,7 +502,7 @@ M: Shielding 불필요(AAOMR): ① {r:internal scatter}를 못 줄임 ② 해부
 > 들고 찍는 포터블은 후방 산란선 차폐체 · 긴 거리 · 칸막이로 막고, 종사자는 3개월마다 개인피폭선량을 재며 분기 5mSv·20mSv를 넘으면 통보·현장조사
 = 포터블 종사자 방어 3: ① {u:{r:후방 산란선 차폐체}} ② {u:초첨-피부거리 {r:20cm 이상}} ③ {u:차폐된 공간 · 아니면 {r:X선 방어 칸막이}} / {u:개인피폭선량 {r:3개월} 주기 · 분기당 {r:5mSv} 초과 통보 · {r:20mSv} 초과 현장조사}
 # 포터블 X-ray
-- 포터블 X-ray(사진) · 표지 '치과용 포터블 엑스선 촬영장치의 안전한 사용에 관한 가이드라인'(식품의약품안전처 · 대한구강악안면방사선학회 — 로고 글자 흐림 · 판독 불확실).
+- 포터블 X-ray(사진 — 장치 글자 'Xcam') · 표지 '치과용 포터블 엑스선 촬영장치의 안전한 사용에 관한 가이드라인'(식품의약품안전처 · 대한구강악안면방사선학회 — 로고 글자 흐림 · 판독 불확실).
 F: 96, 97
 # 포터블 — 종사자 방어 3
 - ① {u:{r:후방 산란선 차폐체}가 있는 장비} ② {u:초첨-피부거리가 긴 ({r:20cm 이상}) 장비} ③ {u:차폐된 공간에서 사용, 아닌 경우는 {r:X선 방어 칸막이} 설치}.
