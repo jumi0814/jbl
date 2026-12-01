@@ -96,7 +96,7 @@ M: 판별 모델 예: {r:Labeled dataset} → Discriminative model → Predictio
 | **GAN** (2014) by {r:Ian Goodfellow} | GAN: {r:Adversarial training} | x′ · x → Discriminator D(x) → 0/1 · z → Generator G(z) → x′ |
 | **VAE** | VAE: maximize {r:variational lower bound} | x → Encoder qφ(z∣x) → z → Decoder pθ(x∣z) → x′ |
 | **Diffusion Model** (2020) | Diffusion models: {r:Gradually add Gaussian noise and then reverse} | x0 → x1 → x2 … → z(점선 화살표 = 거꾸로) |
-| **Transformer** (2017) | Transformer-based Models | 왼쪽(Nx) = Inputs → Input Embedding + Positional Encoding → Multi-Head Attention → Add & Norm → Feed Forward → Add & Norm / 오른쪽(Nx) = Outputs (shifted right) → Output Embedding + Positional Encoding → Masked Multi-Head Attention → Multi-Head Attention → Feed Forward → Linear → Softmax → Output Probabilities |
+| **Transformer** (2017) | Transformer-based Models | 왼쪽(Nx) = Inputs → Input Embedding + Positional Encoding → Multi-Head Attention → Add & Norm → Feed Forward → Add & Norm / 오른쪽(Nx) = Outputs (shifted right) → Output Embedding + Positional Encoding → Masked Multi-Head Attention → Add & Norm → Multi-Head Attention → Add & Norm → Feed Forward → Add & Norm → Linear → Softmax → Output Probabilities |
 - 슬라이드 빨간 제목은 셋(GAN (2014) by Ian Goodfellow · Diffusion Model (2020) · Transformer (2017)) — VAE는 GAN 제목 아래 그림 줄.
 - {n:지금의 생성형 AI는 3가지가 있음}.
 F: 7
@@ -253,7 +253,7 @@ M: 26 필기(p.17): 치아 보철물·수복물 생성 · synthetic data generat
 - 분포 그림: input distribution → function computed by the network → output distribution.
 - {n:앞 시간에 배운 CNN의 일종 — 본래 CNN에는 generative가 없었는데 generator가 생김}.
 - {n:정상적인 데이터를 통과하면 그걸 학습하면서 동영상을 생성해 내서 fake currency를 만들어 냄}.
-- {n:생성한 것과 실제 영상을 다시 시스템에 넣어 뭐가 진짜인지 구분하는 discriminator를 거치게 함 = adversarial learning}.
+- {n:생성한 것과 실제 영상을 다시 시스템에 넣어 뭐가 진짜인지 구분하는 discriminator를 거치게 함 = adversarial learning(그걸 통해 학습하는 것)}.
 # GAN의 쓰임
 - Celebrities, 2017(합성 얼굴) · CycleGAN, 2017, {r:Unpaired Image-to-Image Translation}.
   - CycleGAN 그림 위 라벨(작은 글씨 — 판독 불확실): Monet ⇄ Photos · Zebras ⇄ Horses · Summer ⇄ Winter.
@@ -342,7 +342,7 @@ M: Patchwise contrastive learning GAN: preserves anatomical structures by {r:max
 - ② {r:Encoder and Decoder}: sequence-to-sequence models, transforming one sequence into another one.
 - ③ {r:Positional encoding} of the different words — these positions are added to the embedded representation of each word.
 - 그림 Encoder: Inputs → Input Embedding + Positional Encoding → Multi-Head Attention → Add & Norm → Feed Forward → Add & Norm(Nx).
-- 그림 Decoder: Outputs (shifted right) → Output Embedding + Positional Encoding → Masked Multi-Head Attention → Multi-Head Attention → Feed Forward(Nx) → Linear → Softmax → Output Probabilities.
+- 그림 Decoder: Outputs (shifted right) → Output Embedding + Positional Encoding → Masked Multi-Head Attention → Add & Norm → Multi-Head Attention → Add & Norm → Feed Forward → Add & Norm(Nx) → Linear → Softmax → Output Probabilities.
 - {n:논문 제목이 Attention is all you need · 자연어처리를 위해 개발 → 나중에 영상처리도 · QKV의 dot-product가 어마어마한 능력을 가짐}.
 - {n:참고(학습부): QKV의 dot product = Transformer의 attention에서 Query와 Key의 유사도를 계산하는 과정}.
   - {n:Q(Query) = 지금 어떤 정보를 찾는지 · K(Key) = 각 단어·토큰이 가진 정보의 특징 · V(Value) = 실제로 전달할 정보}.
@@ -451,7 +451,7 @@ M: Ground truth: {n:사람이 만든 데이터 — 학습에 쓰지 않고 정�
 - ⑤ Training by maximizing {r:log of likelihood} becomes {r:L2 loss}.
 | 방향 | 그림 글 | 식 |
 | **Forward Diffusion** | Gradual addition of noise in the images to a {r:pure white noisy image (normal distribution)} | x0 → … → x_{t−1} → x_t → … → x_T · q(x_t∣x_{t−1}) |
-| **Backward Diffusion** | Gradual {r:denoising} of image to the original image | x_T → … → x_t → x_{t−1} → … → x0 · pθ(x_{t−1}∣x_t) |
+| **Backward Diffusion** | Gradual {r:denoising} of image to the original image | x_T → … → x_t → x_{t−1} → … → x0 · pθ(x_{t−1}∣x_t) · 점선 q(x_t∣x_{t−1}) |
 - Diffusion process: particles spread out due to {r:concentration gradient}(물컵 속 입자 그림).
 - {n:처음에는 완전 잡음 상태로 만들었다가 원하는 영상으로 변환 — 확산과 같음 · 수학적으로 적용한 것}.
 F: 30

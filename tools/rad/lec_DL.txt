@@ -386,7 +386,7 @@ F: 35
 | Fast R-CNN (2015) | End-to-end learning (except the region proposal) · CNN for feature extraction, and generating the feature maps for {r:RoI pooling} |
 | Faster R-CNN (2016) | {r:End-to-end deep learning} · CNN for feature maps of {r:region proposal network (RPN)} to generate region proposals, and for RoI pooling |
 | {r:Mask R-CNN (2017)} | Instance Segmentation = Object Detection + Semantic Segmentation · {r:Mask branch} to generate the Mask for Instance Segmentation · With the existing branch for classification and bounding box |
-- 그림 라벨(작은 글자 — 판독 불확실): R-CNN = warped region proposals · convolutional feature extraction · SVM classification · box regression / Fast R-CNN = RoIs from independent method · RoIPool layer · fixed size feature map · fully connected layers / Faster R-CNN = RPN · RoIPool layer / Mask R-CNN = RPN · RoIAlign layer · mask branch(head).
+- 그림 라벨(작은 글자 — 판독 불확실): R-CNN = warped region proposals · convolutional feature extraction · SVM classification · box regression / Fast R-CNN = RoIs from independent method · RoIPool layer · fixed size feature map · fully connected layers / Faster R-CNN = RPN · RoIPool layer / Mask R-CNN = RPN · RoIAlign layer · mask branch(head) / R-CNN box regression 옆 = class specific LSR / Fast·Faster·Mask R-CNN 공통 = convolutional backbone(CNN) → feature map.
 - {n:R-CNN 계열 = 객체의 종류와 위치를 탐지 · Mask R-CNN = detection에 객체별 영역 분할을 더해 instance segmentation · 성능은 좋지만 처리 속도가 느림} / {n:더 빠른 탐지를 위해 YOLO(You Only Look Once — 영상을 한 번에 처리해 객체의 종류와 위치(bounding box)를 예측)가 발전}.
 F: 36
 # SSD · RetinaNet · EfficientDet
@@ -482,6 +482,9 @@ M: Advantages of AI 9: ① {r:Improved} Diagnostic Accuracy ② {r:Faster} Diagn
   - Automated, accurate, and robust 3D segmentation of the MC in CBCT image by incorporating spatio-temporal features and structural continuity learning.
   - {r:Convolutional LSTM (convLSTM)}: to learn {r:3D local anatomical contextual information}.
   - Multi-task learning with {r:Multi-planar projection losses (MPL)}: to learn the {r:global canal continuity}(Projection maps).
+  - 그림(작은 글자 — 판독 불확실): Input volume · Multi-scale inputs · Output volume · Multi-planar projection outputs(빨간 점선 동그라미).
+  - 그림 범례(판독 불확실): TimeDistributed 3×3×3 Conv + BN + ReLU · Max pooling layer · 3×3×3 bidirectional ConvLSTM + BN + ReLU(빨간 점선 동그라미) · Upsampling layer.
+  - 그림 범례 나머지: Average layer · Sigmoid output layer · Skip connection · Side output layer.
 - 인용: Canal-Net: Automatic and Robust 3D Segmentation of Mandibular Canals in CBCT Images Using a Continuity-Aware Contextual Network, Sci Rep. 2022 Aug 5;12(1):13460.
 - {n:임플란트 식립·제3대구치 발치 때 안전을 위해 하악관의 정확한 위치가 필요 · 하악관은 연속된 구조 → 전체 경로를 입체적으로 구분하는 3D segmentation · CBCT는 낮은 대조도·불명확한 피질골 경계로 하악관이 잘 안 보일 수 있음}.
 - {n:Canal-Net = 주변의 3D 해부학적 정보와 하악관의 연속성을 학습하도록 설계 → 하악관 전체를 자동으로 분할}.
@@ -596,7 +599,7 @@ M: CACSNet (2024): 파노라마 CAC {r:Cascaded}(classification → segmentation
 M: CAC의 의미: stroke ← atherosclerosis of the carotid artery → PR = {r:dual-purpose tools}(dental + medical risk screening) / identify patients at high risk of {r:cerebrovascular events} · screening tool for {r:systemic vascular disease}
 
 ## 2D vs 2.5D vs 3D · CNN vs Transformer | 차원·구조 비교 연구 — 상악동·병소 · 하악관 · 부비동 | 54-57 | 무엇이 최고였나
-> 같은 메모리 안에서 2D·2.5D·3D 중 무엇이 나은가 — 상악동은 2.5D 앙상블, 하악관은 3D U-Net, 부비동은 CNN + Transformer hybrid
+> 2D·2.5D·3D 중, CNN·Vision Transformer 중 무엇이 나은가 — 상악동은 같은 메모리 제한 안에서 2.5D 앙상블, 하악관은 3D U-Net, 부비동은 CNN + Transformer hybrid
 = 상악동·병소 = {r:2.5D majority ensemble}(DSC 0.973 · 0.875) / 하악관 {r:3D-UNet} · 부비동 {r:Hybrid}(CNN + Vision Transformer)
 # 상악동·병소(2023) — 2D vs 2.5D vs 3D segmentation
 - **Maxillary Sinus Lesions**:
@@ -613,7 +616,7 @@ M: CAC의 의미: stroke ← atherosclerosis of the carotid artery → PR = {r:d
 - {n:Maxilla 자체가 아니라 상악동과 내부 병소를 segmentation · 3D는 영상 부피가 커서 GPU 메모리가 많이 필요 → 같은 메모리 제한에서 2D·2.5D·3D 비교 · 2.5D = axial·sagittal·coronal의 2D 결과를 결합}.
 F: 54
 - 결과: "2.5D model, highest performance with {r:majority ensemble} (DSC = {r:0.973} for MS, DSC = {r:0.875} for MSL)".
-  - 병소 분할 그림: (b) 2D U-net (c) 2D U-net++ (d) 2.5D U-net (e) 2.5D U-net++ (f) 3D U-net (g) 3D V-net(슬라이드 철자 'Ssegmentation results').
+  - 병소 분할 그림: (b) 2D U-net (c) 2D U-net++ (d) 2.5D U-net (e) {r:2.5D U-net++} (f) 3D U-net (g) 3D V-net(슬라이드 철자 'Ssegmentation results' · (e)만 빨간 글).
   - 그림 색: The ground truths of the MSL (yellow) (a) · The false negative (blue), false positive (red), and true positive (yellow) for the MSL.
   - 표: JC · DSC · PR · RC × MSA · MS · MSL × ResNet101 · DenseNet169 × Unanimous · Affirmative · Majority.
 - Clinical Applications and Significance:
@@ -626,6 +629,9 @@ F: 55
 # 하악관(2025) — 2D vs 2.5D vs 3D segmentation
 - Mandibular canals in CBCT images: Segmenting mandibular canals on the public and external CBCT datasets · Risk reduction: By improving visualization of the MC trajectory · Advancement in digital dentistry: Incorporating automated MC segmentation · Generalizability and robustness: demonstrating the potential for widespread applicability in real-world dental practice.
 - Comparison 1. 2D, 2.5D, and 3D networks · Comparison 2. Ablation studies for image cropping technique and multi-planar Dice loss.
+  - 그림 Comparison 1 네트워크(작은 글자 — 판독 불확실): 2D-ResUNet · 2D-AttUNet / 2.5D-ResUNet · 2.5D-AttUNet / 3D-UNet · 3D-Swin UNETR.
+  - 그림 Comparison 2: Image cropping (IC) technique · Multi-planar Dice loss (MDL).
+  - 셋째 그림 제목: Training, inference, and evaluation of segmentation networks / Network training(Public dataset · Preprocessing) → Network inference and evaluation(Public dataset · External dataset).
 - Clinical: {r:3D-UNet showed the best segmentation performance}, outperforming the 2D and 2.5D segmentation networks · Preoperative surgical planning: Accurate segmentation of the mandibular canal (MC) is crucial in dental implant placement and third molar extractions · Decision support in oral and maxillofacial surgery: Automated segmentation methods reduce the need for labor-intensive manual annotation, offering clinicians reliable anatomical references during CBCT analysis.
 - 인용: BMC Oral Health. 2025 Jul 8;25(1):1126.
 - {n:하악관에서는 3D U-Net이 2D·2.5D보다 좋은 성능}.
@@ -686,6 +692,7 @@ F: 60
 - Distance-aware deep learning network:
   - Segmentation: CBCT image → Automatic ROI cropping → Data augmentation → Input image → Output image.
   - Classification: CBCT image · Segmentation mask → Automatic ROI cropping → {r:Signed distance map} → Input volume → Buccal · Lingual.
+  - 그림 아래 사진 캡션: MC and M3 in CBCT · 그림의 Signed distance map 칸에 빨간 점선 동그라미.
 - **Cascaded Network with Distance-aware**: Cascaded stages of segmentation and classification · By a {r:signed distance map (SDM)} into a multi-channel 3D classification: both anatomical information and spatial-geometrical relationships between M3 and MC · Automated method to classify the buccal-lingual relationship: evaluate risk more accurately and objectively before treatment.
 - 인용: BMC Oral Health, 2023 Oct 25;23(1):794.
 - {n:사랑니와 하악관의 위치 협설관계를 detect해주는 네트워크}.

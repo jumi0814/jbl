@@ -133,7 +133,7 @@ R: **3 · 83/M** | {u:오른쪽 턱이 아프다 · 입이 안 벌어진다 · �
 R: **4** | {u:왼쪽 턱관절 통증(3주) · 숨쉬기가 힘듦 · 왼쪽 귀안쪽이 터질 것 같음 · 혀끝과 왼쪽 얼굴 마비감 · NRS 9 -> 8 · Trauma hx (-)} | 파노라마 → {u:CBCT · CT (bone) · CT (soft tissue)} → {u:FS T2 · T1 · CE T1} | 파노라마에서 이상 없음 · CT에서 좌측 Mass · 기도가 한쪽으로 밀림 · Medial pterygoid m.의 기원 | {u:Retromolar trigone, left, core needle biopsy ; {r:Rhabdomyosarcoma}, embryonal type.} | {jb:C04} {jb:C01} {jb:C03}
 R: **5** | {u:턱관절 관련(작년 5월부터 개구 제한 · 소리 — 미국 치과 · 연세대학교 치과병원 구강내과) · 우측 안면통증 관련(올해 5월부터 — 관자놀이 · 귀 속 · 눈 꼬리 · 머리 뒤쪽)} | 파노라마 · TMJ 파노라마 → CT → PET-CT → {n:Enhanced CT → MRI} | 우측 상악동 후벽 아래 · pterygoid process 깨지고 녹음 · 연구개부터 cranial base까지 · 구강점막은 완전 괜찮음 | {u:Palate, right, posterior, incisional biopsy : {r:Squamous cell carcinoma} · 강한 {r:p16} 양성 → {r:HPV-associated} 가능성} | 변형 대비 {jb:C07}
 N: 공통 흐름: 파노라마(로컬 영상)에서 단서 → CT · MRI · PET-CT(의뢰) — 26 필기 p.44 "파노라마랑 CBCT로 알아보는 방법 그리고 의뢰하는 그런 치과의사가 되세요". [[CTMR:44]]
-N: 변형 대비: '파노라마에서 무엇이 이상한가'(증례 1 우측 coronoid process · 증례 3 과두와 관절와 · 증례 5 우측 상악동 후벽 아래 · 증례 4 이상 없음) · 증례 5의 HPV 연관 = 강한 p16 양성(슬라이드 NOTE). [[CTMR:2]] [[CTMR:38]]
+N: 변형 대비: 증례 5의 HPV 연관 = 강한 p16 양성(슬라이드 NOTE) · '파노라마에서 무엇이 이상한가'({n:증례 1 우측 coronoid process · 증례 3 과두와 관절와 · 증례 5 우측 상악동 후벽 아래 · 증례 4 이상 없음}). [[CTMR:2]] [[CTMR:38]]
 
 #TBL MRI실 안전 · 금속장치 | k=CTMR | src=[[CTMR:44]]
 H: 물건 | 필기 풀이 | 결과(필기)
@@ -159,7 +159,7 @@ R: **성능 지표** | Pixel accuracy · {r:IoU} = TP/(TP+FP+FN) · {r:DSC} = 2T
 R: **치과 영상 AI 개관** | 2021 Cone-beam CT {r:14,663대} · Panorama {r:7,332대} | Applications of AI 9({u:첫 줄 AI for anatomical Segmentation, Detection and Classification}) · Advantages of AI 9 | {n:치과 AI가 가장 많이 쓰이는 분야 = 영상치의학} | —
 R: **해부 구조 분할** | Canal-Net(하악관 — {r:convLSTM} · {r:MPL}) · MAFNet(악골·절골선 — skip-connection · ASPP · deep supervision · 2D attention) · 후상치조동맥(3D U-Net MSDS) | CBCT low contrast · unclear cortical boundaries · Le Fort I virtual osteotomy · metal artifacts | MAFNet skip-connection = To mitigate spatial information loss by pooling layers | {jb:L01}
 R: **병소 탐지·분류** | YOLOv3 modified = {r:detection + classification}(DC · PC · OKC · AB) · CACSNet = {r:Cascaded} classification → segmentation | YOLOv3 Mean AP 0.79 → 0.88 · AUC 0.94 / CACSNet AUC {r:0.996} · Dice 0.722 | {n:YOLOv3는 segmentation이 아닌 detection + classification} | {jb:L01}
-R: **2D · 2.5D · 3D 비교** | 상악동·병소 = {r:2.5D majority ensemble}(DSC 0.973 · 0.875) · 하악관 = {r:3D-UNet} · 부비동 = {r:Hybrid networks}(Swin UNETR · CoTr) | same constraint of memory capacity · MSL = MS − MSA | — | —
+R: **2D · 2.5D · 3D 비교** | 상악동·병소 = {r:2.5D majority ensemble}(DSC 0.973 · 0.875) · 하악관 = {r:3D-UNet} · 부비동 = {r:Hybrid networks}(Swin UNETR · CoTr) | 상악동 연구: same constraint of memory capacity · MSL = MS − MSA | — | —
 R: **치주 · 사랑니–하악관** | Deep Learning Hybrid = {r:Mask R-CNN} + Percentage rate analysis → stage · M3–MC = {r:signed distance map (SDM)} → buccal · lingual | ICC Automatic–Professor 0.86 · CBCT + SDM 100% · IAN injury 0.35–8.4% / {u:M3CNet 5-class(mAttUNet → SDM → DenseAttNet)} | RBL if CAL not available | —
 R: **수술 계획 · 법의학** | SinusC-Net = {r:D-Net}(3D heatmap) + {r:C-Net}(3D distance-guided) → ABC 5 · NHP-Net = 3D skull point clouds · ForensicNet = EfficientNet-B3 + CBAM · {u:weighted multi-task loss} | SinusC-Net 97% · AUC 0.95 / NHP {r:1.918° ± 1.099°} / {u:3D cephalometry MRE 1.19 mm · SDR 86.46% at 2 mm} / ForensicNet MAE {r:2.93 years} · 99.2% | crestal vs lateral ← residual bone height (RBH) | —
 N: 이 강의 기출 = 24년 1문항(U-Net 긴 지문 A pooling · B skip connection) — 시험 열의 {jb:L01}은 답이 걸린 행(CNN 구성 pooling · U-Net · MAFNet·YOLOv3의 skip connection 문장).
@@ -458,7 +458,7 @@ N: 25 자료 = 기출 근거 — 정당화 행 '정당화 3단계'(24년 서술 
 
 #TBL 가이드라인 — 상황별 영상검사 | k=JUS | src=[[JUS:17]] [[JUS:18]] [[JUS:19]] [[JUS:21]] [[JUS:28]] [[JUS:37]] [[JUS:46]] [[JUS:51]]
 H: 상황 | 일차 검사 | CBCT를 고려하는 조건 | 권고등급·근거수준 | 함정·덧말
-R: 유치열기 소아 우식 | {r:교익방사선영상검사}(임상검사 상 유치 우식 의심 또는 고위험군) | — | A·II / 주기 B·II | 주기 = 우식 위험도 평가 먼저 · 고위험군 6 · 중위험군 6~12 · 저위험군 12~24(2017) · 12~18(2022) 개월
+R: 유치열기 소아 우식 | {r:교익방사선영상검사}(임상검사 상 유치 우식 의심 또는 고위험군) | — | A·II / 주기 B·II | 주기 = 우식 위험도 평가 먼저 · 고위험군 6 · 중위험군 6~12 · 저위험군 12~24(2017) · 12~18(2022) 개월 / 주기 문장 = 2017 '다음과 같이 권고한다' ↔ 2022 '다음과 같이 고려할 수 있다'
 R: 임플란트 식립 계획 | 파노라마 + 식립할 치조골부위 치근단 | 판독 후 단면영상이 필요한 개별환자 → 필요한 부위만 관찰할 수 있는 조정 가능한 시야의 CBCT / 악골·상악동 병적 이상 의심 → CBCT가 일차 검사 | A·II / B·II / B·II | CBCT 11-674 μSv · 파노라마 7.2 μSv
 R: 임플란트 식립 후 추적 | {r:파노라마 + 구내} | 식립 후 감각이상 → CBCT(위치 확인 · 제거여부 결정) | A·II / A·II | CBCT = Fixture와 상부 보철물 인공음영 → 일반 추적에 사용할 수 없음
 R: 수직치근파절 | 수평각을 달리한 {r:2장 이상} 구내 | 구내가 충분한 정보를 제공하지 못하면 CBCT | A·II / B·II | {n:GP cone artifact → CBCT에서 안 보임}
@@ -509,7 +509,7 @@ N: 변형 대비: 관전압 ±10% ↔ 관전류 ±15% 맞바꿈 · 반가층 1.5
 H: 항목 | 사진 소견(26 필기) | 판정·외울 것(26 필기) | 짝·함정 | ★ 시험
 R: **허상 · 이중상**(p.2-3) | 귀걸이 → 반대편 · 경추 cervical plate → 양쪽 | Ghost image = 물체의 반대편 · 모양은 그대로 · blurring · 확대 / 이중상 = 인체 중심의 구조가 양쪽에 데칼코마니처럼(가운데에도) | {n:과잉치 의심 증례(p.48)도 허상} | —
 R: **이물**(p.4-9) | #47 sealer(하악관 안쪽) · 봉침 · 안면 metal · 부러진 포셉 · 코 안 foreign body · 경동맥 석회로 넣은 stent | 골조직보다 더 opaque → 메탈 성분 | {n:봉침은 metal이 아님} | —
-R: **타석 ↔ osteosclerosis**(p.10-12) | 하악 하연 근처 둥근 불투과상 | 하연과 완전히 분리 = 타석(파노라마를 하나 더 찍어 위치가 변하면 거의 100%) / 하악골과 연결 = osteosclerosis(CT상 cortical bone이 뭉쳐짐) | {n:하악하연에 있는 거라면 하연과 연결되어 있어야} | —
+R: **타석 ↔ osteosclerosis**(p.10-12) | 하악 하연 근처 불투과상(사진에 둥근 상) | 하연과 완전히 분리 = 타석(파노라마를 하나 더 찍어 위치가 변하면 거의 100%) / 하악골과 연결 = osteosclerosis(CT상 cortical bone이 뭉쳐짐) | {n:하악하연에 있는 거라면 하연과 연결되어 있어야} | —
 R: **stylohyoid ligament calcification**(p.13) | stylohyoid ligament의 calcification(사진 양쪽 빨간 타원) | + 임상증상(고개를 돌릴 때 소리 · 목이 뻣뻣) = {r:eagle syndrome} | 영상만이면 추정 | {jb:M08} 20
 R: **lymph node**(p.14) | multiple하게 무정형 · 형태 불규칙 · 위치 여기저기 | 형태만으로 {r:lymph node} 예상 | — | {jb:M09} 20
 R: **multiple miliary osteoma cutis**(p.15) | 뺨에 multiple calcification · homogenous(지저분하게 있기도) | 뺨이므로 연조직만 있어야 하는데 불투과상 | {n:이거 잘 안보일 것임} | —
@@ -524,7 +524,7 @@ R: **FOD ↔ ossifying fibroma**(p.35-39) | FOD = 하악에 전형적인 mixed /
 R: **osteopetrosis**(p.40) | 뼈 전체가 아주 하얗게 | 모든 뼈가 치밀골 = {r:osteopetrosis} · 골수염에 매우 취약 · 하악관이 작음 | ⚠ 문제 단서 '하악관이 두드러져' | {jb:M04} 22
 R: **osteochondroma ↔ synovial chondromatosis**(p.41-42) | 우측 condyle 앞 뾰족 단발 / 양측 과두 앞 multiple | 감별할 줄 알아야함 · capsule 앞쪽 분리 · 젊은 나이에서는 안보임 = {r:synovial chondromatosis} | ⚠ JB 답 osteochondromatosis · 동심원 여러 개 'Chondromatosis ?' | {jb:M05} 22 · {jb:M06} 22
 R: **상악동염**(p.43-45) | 좌측 상악동 내로 뭔가 가득 · 무명선·후벽 두꺼움 | 정상(우측)과 비교 → 굉장히 오래된 상악동염 | {n:p.43은 수업에서 넘어감} | —
-R: **osteosarcoma 증례**(p.46-47) | #47 쪽 하얗게 · sigmoid notch 쪽 뭔가 · 양측 density 다름 | 꼭 CT → osteosarcoma의 아주 전형적인 소견(sigmoid notch 골 형성) | 증례 글: Gingival hyperplasia·fibroma로 보고 치료 시도 | —
+R: **osteosarcoma 증례**(p.46-47) | #47 쪽 하얗게 · sigmoid notch 쪽 뭔가 · 양측 density 다름 | 꼭 CT → osteosarcoma의 아주 전형적인 소견(sigmoid notch 골 형성) | 증례 글: 염증 · 항생제 복용 → Gingival hyperplasia로 보고 제거 시도 → 구강외과 fibroma로 보고 biopsy 시도 | —
 R: **증례 26/M**(p.48-50) | 양쪽 위에 과잉치? → 위치도 이상 · 형태도 이상 / 아래에도 있음 | 과잉치 아니라 허상(상층이 조금 잘못 세팅) · CT를 찍어보니 상악동에는 과잉치 의심되는 것이 하나도 없음 · 하악은 odontoma | 증례 글: 26/M · 하악 좌측 종양 의심 · 상악 양측 소구치 상방 과잉치 의심 → CT 확인 시 없었음 → 하악 complex odontoma | —
 N: 시험 열 = 이 강의 기출 9문항 전부(사진 판독 단답 — 23년 3 · 22년 5(땡시) · 21년 1(땡시) · 20년 2(땡시)) · 25 자료로만 남긴 행 없음(근거 사진·필기가 모두 26 같은 쪽에 있음 — 22년 강의 그림·동심원 문항은 JB 답과 26 필기 이름이 달라 ⚠).
 N: 변형 대비: 기출은 사진 한 장 → impression 단답 — 같은 묶음 다른 행(연조직 석회화 6 · mixed lesion 4)의 사진으로 바꿔 낼 수 있음.
@@ -549,7 +549,7 @@ R: **fibrous dysplasia** | p.32-34 | 여러 골에 이환(이 증례) · 한 골
 R: **FOD** | p.35 | 하악에 굉장히 전형적(상악에도) | 굉장히 전형적인 mixed | Periapical Cemento-Osseous Dysplasia가 굉장히 심화된 모습 | {jb:M02}
 R: **ossifying fibroma** | p.36-39 | 국소적 · 딱 국한 | 가운데를 중심으로 사방으로 팽창 · 내부 불투과상 물질 | tumor로 구분되기도 · OF말고는 답이 없는 것(p.38) · oblique lateral view도 같은 소견 | —
 R: **osteopetrosis** | p.40 | 모든 뼈 | 뼈 전체가 아주 하얗게(모든 뼈가 치밀골) | 골수염에 매우 취약 · 하악관이 작음 · 환자 스스로 본인 병을 앎 | {jb:M04}
-N: 변형 대비: 'FOD랑 감별해야하는 것'(p.36) — 넓게 전형적인 mixed = FOD · 국소 · 사방 팽창 = OF / 'mixed lesion의 가장 대표주자' = FD · 파괴 + sclerotic change = 골수염(영상소견 mixed lesion).
+N: 변형 대비: {n:'FOD랑 감별해야하는 것'(p.36) — 하악에 굉장히 전형적인 mixed(상악에도) = FOD · 국소 · 사방 팽창 = OF} / {n:'mixed lesion의 가장 대표주자' = FD · 파괴 + sclerotic change = 골수염(영상소견 mixed lesion)}.
 N: ⚠ FOD 풀이 — JB 해설 Florid osseous dysplasia ↔ 26 필기 fibrous osseous dysplasia.
 
 #TBL 감별 짝 — 둘을 가르는 소견 | k=MIX | src=[[MIX:2]] [[MIX:10]] [[MIX:11]] [[MIX:35]] [[MIX:36]] [[MIX:41]] [[MIX:42]] [[MIX:48]]
@@ -587,14 +587,14 @@ N: 판단 기준 = {n:골조직보다 더 opaque하면 메탈 성분(이물) · 
 H: 항목 | 핵심(슬라이드) | 외울 목록·수치 | 함정·구별 | ★ 시험
 R: **정상·목적** | 치주질환 방사선검사의 목적 = ① 치주질환의 진단 ② 치료계획의 수립 ③ 치주치료의 예후 판단 | {n:+ 환자의 연속적인 기록 · CEJ와 치조정의 높이차 인지} | {n:나이보다 관리 — 38/F 흡수 심함 · 83/F 깨끗} | {jb:P22}(2) 방사선 분석이 제일 효과적 — 판단 맡김)
 R: **2017 병기·등급(AAP·EFP)** | Stage 방사선 골소실 I {r:Coronal third (<15%)} · II {r:Coronal third (15% to 33%)} · III·IV {r:Extending to mid-third of root and beyond} / Grade A slow · B moderate · C rapid | Tooth loss III {r:≤4 teeth} · IV {r:≥5 teeth} / % bone loss/age {r:<0.25} · {r:0.25 to 1.0} · {r:>1.0} / HbA1c 7.0% · smoker 10 cigarettes/day | {e:{n:방사선 영상을 보면서 stage가 나뉘어진다}}(25년도에도 강조함) · Extent = localized(<30%) · generalized · molar/incisor pattern | —
-R: **평행 vs 등각** | 구내 = 1) 평행촬영법 2) 등각촬영법 3) 교익방사선영상(평행촬영, 상하악 동시 관찰) | {n:평행 = bone level 그대로 믿어도 됨 / 등각 = bone level 부정확(buccal·palatal 둘 다) · zygoma 겹쳐 7번 치근단 안 보임} | {n:교두 높이차 = 수직각 → 등각 · 교두높이 차 = alveolar bone 높이 차면 편측 소실 아님} | {jb:P01} 객 24 · {jb:P16} 객 20 · {jb:P12} 22
-R: **대조도** | — | {n:우식 = 대조도 살짝 높게 / 치조골 = 대조도 살짝 낮은 편 유리} | {e:{n:국시 단골 문제}}(25년도에도 강조함) | {jb:P01} 3) 저대조도 · {jb:P16} 2) 고대조도 ×
-R: **교익·full mouth·파노라마** | 판독 예: generalized alveolar bone loss and calculi deposition · furcation involvement #36,46 · vertical bone loss #27 → periodontitis | {n:full mouth 14장 + bitewing 4장 = 18장(미국 21장) · IO = DEJ·trabecular pattern 디테일} | {n:교익 = 수직각 5-10도 · 시야가 좁아 주된 진단도구 불가 / 파노라마 = 전반적인 bone level} | {jb:P07}(2) 파노라마 연속 관찰) · {jb:P01}(1) 교익 ×)
+R: **평행 vs 등각** | 구내 = 1) 평행촬영법 2) 등각촬영법 3) 교익방사선영상(평행촬영, 상하악 동시 관찰) | {n:평행 = bone level 그대로 믿어도 됨} / {n:등각 = bone level 부정확(buccal·palatal 둘 다) · zygoma 겹쳐 7번 치근단 안 보임} | {n:교두 높이차 = 수직각 → 등각 · 교두높이 차 = alveolar bone 높이 차면 편측 소실 아님} | {jb:P01} 객 24 · {jb:P16} 객 20 · {jb:P12} 22
+R: **대조도** | — | {n:우식 = 대조도 살짝 높게} / {n:치조골 = 대조도 살짝 낮은 편 유리} | {e:{n:국시 단골 문제}}(25년도에도 강조함) | {jb:P01} 3) 저대조도 · {jb:P16} 2) 고대조도 ×
+R: **교익·full mouth·파노라마** | 판독 예: generalized alveolar bone loss and calculi deposition · furcation involvement #36,46 · vertical bone loss #27 → periodontitis | {n:full mouth 14장 + bitewing 4장 = 18장(미국 21장) · IO = DEJ·trabecular pattern 디테일} | {n:교익 = 수직각 5-10도 · 시야가 좁아 주된 진단도구 불가} / {n:파노라마 = 전반적인 bone level} | {jb:P07}(2) 파노라마 연속 관찰) · {jb:P01}(1) 교익 ×)
 R: **디지털영상공제술(DSR)** | a. 시간에 따른 골밀도와 골량의 작은 변화를 인지 b. standardized radiographic image를 얻어야 함 c. 공제되어 남은 영상이 변화한 구조 | {n:같은 위치 두 장을 빼면 차이만 · 조영제 사진 − 일반 사진 → 조영제만} | {n:실험적 — 임상에서 쓰지 않음 · 두 사진이 많이 다르면 차이 보기 어려움 → 컴퓨터 보정} | —
 R: **관찰목록 15** | 잔존 치조골의 양 · 치조정의 상태 · 이개부의 골결손 · 치주인대강/치조백선 상태 · 국소적 원인 요소 · 치석 · 불량 수복물 · 치근의 길이·형태·crown/root ratio · 해부학적 요소 · 상악동저와의 관계 · 결손치·과잉치·매복치 · 병리학적 고려사항 · 치아우식증 · 치근단 병소 · 치근 흡수 | 15가지 | {n:골흡수 정도 · 전체적으로·급속도로 파괴되었는지} | {jb:P21} 객 20·12
 R: **방사선사진의 한계 3** | ① {u:2차원 영상에서는 협설측 골이 겹쳐 보여 골 결손을 정확히 관찰하기 어렵다} ② {r:실제보다 적은} 골 파괴상 ③ {u:치은과 치주낭 등 연조직의 상태를 직접 평가하기 어렵다} | 3가지 | 치주낭 깊이는 못 봄 · 골파괴는 '확대' 아님 | {jb:P21} · {jb:P22} 객 20 · {jb:P17} 객 20 · {jb:P07}(6))
-R: **판독 → 치료계획** | — | {n:furcation·apical involvement를 적는 이유 = 치료계획 / 한 군데 국소 bone loss → VRF or TFO(더 많은 것은 TFO)} | — | {jb:P18}(국소 — p.42)
-R: **정상 치조골** | 정상 치조정 모식도 3(p.27) | {n:사선이면 CEJ 연결선과 평행한지 / 인접 치아 lamina dura가 치근 따라 올라와 치조골과 깨끗하게 연결} | JB 해설(교과서): 전치부 {r:뾰족} · CEJ 연결선에서 {r:1-1.5 mm} 하방 | {jb:P02} 객 24·22·21·20·18·14·12
+R: **판독 → 치료계획** | — | {n:furcation·apical involvement를 적는 이유 = 치료계획} / {n:한 군데 국소 bone loss → VRF or TFO(더 많은 것은 TFO)} | — | {jb:P18}(국소 — p.42)
+R: **정상 치조골** | 정상 치조정 모식도 3(p.27) | {n:사선이면 CEJ 연결선과 평행한지} / {n:인접 치아 lamina dura가 치근 따라 올라와 치조골과 깨끗하게 연결} | JB 해설(교과서): 전치부 {r:뾰족} · CEJ 연결선에서 {r:1-1.5 mm} 하방 | {jb:P02} 객 24·22·21·20·18·14·12
 N: 시험 열 = 이 표 9문항 + ② 표 22문항(두 표에 걸친 4문항은 한 번만) — 강의 기출 27문항 전부. [[PER:23]]
 N: 변형 대비: 정상 치조정 수치·모양은 슬라이드에 없음 — JB 해설(교과서 340p)로만 외움(전치부 뾰족 · CEJ 연결선에서 1-1.5 mm 하방).
 
@@ -742,7 +742,7 @@ R: **두 목록(p.2)** | Peri-tooth {r:true radiopacities} 6 / Peri-tooth radiop
 R: **Enamel pearl · 겹침** | enamel pearl = {n:치아에 볼록하게 나와있는 것(치은에 붙어있는) · CT에서 enamel과 같은 불투명도} | 겹침 3 = {n:alveolar bone crest(10번대·40번대도) · cervical 수복물 · mental ridge(정상해부학적 구조물)} | {n:p.5 한 쪽에 왼쪽 alveolar bone crest 겹침 ↔ 오른쪽 enamel pearl} | —
 R: **Retained root(root rest)** | {n:45,46번 치근 사이 root rest — 하악 유구치 E번에서 흡수되지 않은 치근} | {n:그 전 사진(소아 파노라마)으로 확인} | {n:pulp 같은 것들이 보임 → root rest ↔ osteosclerosis}(p.10) | —
 R: **Hypercementosis** | {n:치아의 구조 중 일부} · {u:Hypercementosis} = {n:PDL은 있지만 치근이 두꺼워져있음} | p.11-12 사진 3 | ↔ osteosclerosis {n:pdl, 치근 멀쩡}(p.11) | —
-R: **Cemental tear** | {n:cementum이 껍질 벗겨지듯 벗겨진 것 → 염증이 생겨서 bone이 녹음 · 치조정은 멀쩡} | 치료 = {n:벗겨진 cementum도 다 제거해줘야지만 염증이 가라앉음} | {n:31,41(m)번} 구내 · CBCT {n:Cement tear 케이스}(p.15) | —
+R: **Cemental tear** | {n:cementum이 껍질 벗겨지듯 벗겨진 것 → 염증이 생겨서 bone이 녹음 · 치조정은 멀쩡} | 치료 = {n:벗겨진 cementum도 다 제거해줘야지만 염증이 가라앉음} | 구내 {n:31,41(m)번} · CBCT {n:Cement tear 케이스}(p.15) | —
 R: **Sclerosing osteitis** | {n:secondary caries · mesial root 끝 PA lesion · 염증 주위로 sclerotic change}(p.16) · {u:Condensing Osteitis} = {n:골염, PA lesion이 있음} | {n:순서 = caries → PA lesion → sclerotic change} | {n:p.16 왼쪽 = 정상} | —
 R: **Osteosclerosis** | {n:CT에서는 전혀 팽창 없음 · PDL, lamina dura가 그래도 남아있음} · {u:Idiopathic Osteosclerosis} = {n:치근과 붙어있을 수도 아닐 수도} | {n:같은 환자 — 투과상을 보일 때도 불투과상을 보일 때도 둘다 osteosclerosis · endo가 필요없었을 것}(p.17) | ↔ hypercementosis {n:치근이 두꺼워짐} ↔ cementoblastoma {n:rim이 보임} | {jb:K14}
 R: **Sialolith** | {n:다른 시기에 찍어보니 불투과성 병소가 치근과 위치관계가 바뀜 = 악골 밖에 있는 병소} | {n:악하선에서 혀 밑으로 나오는 duct에서 나옴(하악 바깥) · CT로 악하선 타석} | 'impression' · '두 장 — 이동' 꼴 | {jb:K03} {jb:K09}

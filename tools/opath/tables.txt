@@ -53,7 +53,7 @@ R: 영상 | 경계가 불분명한 광범위한 파괴성 병소(방사선불투
 R: 조직 | 악성 결합조직세포가 형성한 비정상적인 유골(osteoid) 또는 골조직 | {n:텅텅 빈 공간 = duct 혹은 혈관 · 여러 혈관이 문합(A)}
 R: 주의 | — | {u:동정맥기형: {r:심각한 출혈}로 사망할 수 있으므로 주의} · {e:{n:조직검사로 건드리기 전에 혈관기원 의심}}
 R: 기출 | {jb:T10} | 📜 {jb:T03}(25 이름 Central hemangioma)
-N: 26 강조(p.16) — {e:{n:흔하지는 않지만 중요한 이유: 골막반응만 보고 osteosarcoma라고 생각하면 안 된다}} · 변형 대비 — '햇살 모양 골막반응이 보이는 두 병소' · 파괴성·불투과 골형성 ↔ 다방성 투과 · 비정상적인 유골 ↔ 혈관 문합 [[BNT:16]]
+N: 변형 대비 — '햇살 모양 골막반응이 보이는 두 병소' · 파괴성·불투과 골형성 ↔ 다방성 투과 · 비정상적인 유골 ↔ 혈관 문합 · 26 강조(p.16) — {e:{n:흔하지는 않지만 중요한 이유: 골막반응만 보고 osteosarcoma라고 생각하면 안 된다}} [[BNT:16]]
 
 #TBL 전체정리표 Benign Nonodontogenic Tumors ① 골성 융기 · 골모세포 계열 · 혈관·신경·연골·조직구 | k=BNT | sum=1 | src=[[BNT5:3]] [[BNT5:4]] [[BNT5:5]] [[BNT5:6]] [[BNT5:10]] [[BNT5:13]] [[BNT5:20]] [[BNT5:21]]
 H: 항목 | 핵심(슬라이드) | 외울 목록·수치 | 함정·구별 | ★ 시험
@@ -180,7 +180,7 @@ N: 변형 대비 — '자가면역질환 감별 = 면역형광' · '특정 prote
 H: 염색 | 필기 풀이 | 사진(p.32) | JB 답(근거) | 기출
 R: **PAS** (Periodic acid-Schiff) | 당성분을 잘 염색시키는 방식 → 당단백질이 풍부하게 존재하는 candida hyphae를 확인할 때 많이 씀 | 우상 | glycogen, candidal hyphae · hyphae 관찰하여 candidiasis 진단(glycogen 낱말은 자료 글에 없음 · Candidiasis 'PAS 염색 : 균사가 자홍색(magenta)' = 감염성 구강점막질환 p.35) | {jb:B01} {jb:B03}
 R: **Mucicarmine** | Mucin 성분이 포함되었는지 보는 염색 | 좌하 | mucin · mucin 성분 확인 | {jb:B01} {jb:B03}
-R: **GMS** (Gomori Methenamin Silver) | Fungus ball 보기 좋은 방식 | 우하 | fungal hyphae 보기(26 글은 'Fungus ball') | {jb:B03}
+R: **GMS** (Gomori Methenamin Silver) | Fungus ball 보기 좋은 방식 | 우하 | fungal hyphae 보기(26 필기는 'Fungus ball') | {jb:B03}
 R: **AFB** (Acid-fast Bacillus) | — (슬라이드 제목에 이름만) | — | 결핵균 관찰(이 강의 글엔 없음 · 결핵 '항산성 염색(acid-fast stain) : 빨간색 간균 관찰' = 감염성 구강점막질환 p.26) | {jb:B03}
 R: **H&E**(비교) | — (1. 기본염색 — 같은 조직을 견줌) | 좌상 | — | —
 N: 24년(glycogen·candidal hyphae / mucin) · 23년(아는 것 하나와 목적) 모두 이 쪽 — 같은 쪽에서 꼴을 바꿔 해마다 나옴.
@@ -865,7 +865,7 @@ R: **임상형** | homogeneous leukoplakia ↔ non-homogeneous, granular leukopl
 R: **고위험 부위·시기·조직** | HIGH-RISK SITES {r:Floor > tongue > lip} > palate > buccal > vestibule > retromolar · 보통 백반증이 처음 발생한 후 {r:2-4년} 내 악성 전환 | epithelial dysplasia 동반한 경우 악성 전환 가능성 증가 · malignant transformation rate = {r:12%} (meta-analysis) | p.9 같은 임상 백반증의 조직 2 — Hyperkeratosis and acanthosis / Epithelial dysplasia, moderate | {jb:O05}
 R: **Epithelial dysplasia 등급** | mild · moderate · severe / Carcinoma in situ = {r:entire thickness} of dysplasia · but {r:no invasion} | {n:단계가 올라갈수록 malignant transformation 가능성 높아짐} | {n:요즘은 Carcinoma in situ 대신 severe epithelial dysplasia라는 용어를 쓰는 추세} · no invasion = CIS ↔ {n:invasion = SCC} | {jb:O03}
 R: **발암 위험률이 높은 백반증 5** | Leukoplakia 병소 중에서도 발암 위험률이 높은 경우: ① 수 년 이상 지속된 병소 ② {r:여성 환자} ③ {r:비흡연자} ④ 구강저 및 혀 ventral에서 발생한 병소 ⑤ nonhomogeneous type (erythroleukoplakia) | + p.8 epithelial dysplasia 동반 = 조건 하나 더 · {e:{n:26 필기 "이 항목들은 잘 기억하셔야 겠죠?"}} | JB 해설 "암이 남성과 흡연자에서 호발하기 때문에, 되레 여성환자와 비흡연자에서" 더 위험 · '남성·흡연자'로 바꾼 함정 | {jb:O04} {jb:O05}
-N: 출처 — 26 윤혜정 PDF(261002) p.1-11(25 자료와 같은 슬라이드) · 시험 열 = 이 구역 기출 {jb:O01}(24·23·22·21·20) · {jb:O04}(21·20) · {jb:O05}(20) · {jb:O03}(23 — 보기 4) CIS ↔ invasion · 주 행은 ②표 Erythroplakia) · ②표와 합쳐 이 강의 기출 6문항 전부.
+N: 출처 — 26 윤혜정 PDF(261002) p.1-11(25 자료와 같은 슬라이드) · 시험 열 = 이 구역 기출 {jb:O01}(24·23·22·21·20) · {jb:O04}(21·20) · {jb:O05}(20) · {jb:O03}(23 — 보기 4번 CIS ↔ invasion · 주 행은 ②표 Erythroplakia) · ②표와 합쳐 이 강의 기출 6문항 전부.
 N: 변형 대비 — 정의 문장 빈칸(variable risk · oral squamous cell carcinoma · not inevitable) · 수치 맞바꾸기(4.5% ↔ 4.1% · 8% ↔ 4-22% · 12%) · 고위험 부위 순서 · 발암 위험 조건 ↔ 병소(양쪽 방향) · '남성·흡연자'로 바꾼 함정.
 
 #TBL 전체정리표 Oral Potentially Malignant Disorders ② 고위험 병소·감별진단·치료 | k=OPMD | sum=1 | src=[[OPMD:12]] [[OPMD:13]] [[OPMD:14]] [[OPMD:15]] [[OPMD:17]] [[OPMD:18]] [[OPMD:19]] [[OPMD:20]] [[OPMD:21]] [[OPMD:22]] [[OPMD:25]] [[OPMD:26]] [[OPMD:29]] [[OPMD:30]] [[OPMD:31]]
@@ -885,7 +885,7 @@ N: 변형 대비 — 감별 표는 '단서 → 진단'·'진단 → 단서' 양�
 #TBL 하얗게 보이는 병소 감별 — 단서 → 진단(p.30 DDx 5 + 기출 두 칸) | k=OPMD | src=[[OPMD:30]] [[OPMD:17]] [[OPMD:18]] [[OPMD:20]] [[OPMD:25]] [[MUC1:14]] [[MUC1:20]]
 H: + 단서 | → 진단 | 확인·조직 단서(슬라이드) | 쪽 | 필기 풀이 | 기출
 R: + history of trauma/irritation | {r:Frictional keratosis} | Linea Alba = hyperkeratosis · keratinocyte edema / Alveolar ridge keratosis = No epithelial atypia | p.17-18 | Linea alba = 교합면으로 인한 외상의 결과 · Denture를 끼지 않고 씹는 부위(=무치악)에 보통 생김 | {jb:O02} 1칸
-R: + candida infection | {r:Hyperplastic candidiasis} | {r:PAS} → 상피 keratin층에 침습한 candidal hyphae | p.19-21 | 로컬에서 일단 candida 아니야? 하고 항진균 치료부터 하는 경향 — biopsy하는 게 좋음 | {jb:O02} 3칸
+R: + candida infection | {r:Hyperplastic candidiasis} | {r:PAS} → 상피 keratin층에 침습한 candidal hyphae | p.19-21 | 로컬에서 일단 candida 아니야? 하고 항진균 치료부터 하는 경향 — biopsy하는 게 좋음 · {e:PAS "국시에 잘 나오는 내용" · 증례 "꼭 biopsy를 하라고 강조"} | {jb:O02} 3칸
 R: + reticulation, band-like T cell infiltration | {r:Lichen planus} | hyperkeratosis · saw-toothed appearance of the rete peg · intense, band-like infiltration of the T lymphocytes · hydropic degeneration of the basal cell layer | p.22-25 | 치은 혹은 tongue 부위에 flat, whitish lesion이 생기면 leukoplakia가 아닐 가능성이 높음(=OLP) | {jb:O02} 4칸
 R: + no evidence for any other disease | {r:Leukoplakia} | a diagnosis of exclusion · hyperkeratosis and acanthosis | p.4-5 | 항상 다른 질환들을 전부 배제한 뒤에 사용할 수 있는 용어 | {jb:O01}
 R: + cellular atypia | {r:epithelial dysplasia} | Dysplastic epithelial cells a~h · mild · moderate · severe · Carcinoma in situ | p.10·14 | 단계가 올라갈수록 malignant transformation 가능성 높아짐 | {jb:O06}
