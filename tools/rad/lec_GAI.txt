@@ -1,5 +1,5 @@
 #LEC GAI | Generative AI in Dentistry | 이원진 | 26 | 261027_이원진_Generative AI in Dentistry (26년도, 56쪽) + 251120(2)_이원진_Generative AI (25년도, 39쪽, 보조 키 GAI5 — 쪽 대조만) | 56
-@TIP 기출 없는 덱 → 이원진 꼴(정의 문단 빈칸): 생성 p(x) vs 판별 p(y/x) · GAN 생성자 ↔ 판별자 · forward ↔ reverse 정의 먼저 → 26 새 목록(LLM 한계 4 · RAG · Agentic RAG 5단계 · SMART) → 모델·연도
+@TIP 기출 0 · 이원진 꼴(정의 문단 빈칸 · 새 강의 첫 해 긴 지문 칸) → 생성 p(x) ↔ 판별 p(y/x) · GAN · Diffusion 정의 먼저 → 26 새 목록(LLM 한계 4 · RAG · Agentic RAG 5단계 · SMART) ⚡ 빈칸으로
 ! 26년도 자료 = 261027 이원진 교수님 'Generative AI in Dentistry'(56쪽 — 수업 촬영 사진 · 파란 상자 빨간 글 = 26 학습부 필기). 슬라이드 글이 사진 속 글자라 56쪽 그림을 모두 직접 보고 옮김 — 작은 글씨·가려진 칸은 '(판독 불확실)'·'(가려짐)'.
 ! 26 구성: p.1 간지 'IV. Generative AI in Dentistry'(Deep learning 강의 마지막 쪽 p.71과 같은 간지 — 그 쪽 필기 "여기부터는 다음주에" [[DL:71]]) → 생성형 AI의 자리·정의·종류(p.2-7) → 모델 연표(p.8-16) → GAN · Transformer · Diffusion 치과 응용(p.17-34) → LLM → RAG → AI 에이전트(p.35-44) → DenAI · SMART digital dentistry(p.45-56).
 ! 25 자료(보조 키 GAI5 — 'Generative AI' 39쪽)는 쪽 대조에만 씀: 26 = 그 덱의 정의·종류·모델 연표·GAN·Transformer·Diffusion 쪽을 그대로 두고, 2026 논문(OrthoMorphNet · 악골 낭종·종양 anomaly)과 LLM · 에이전트 묶음(p.35-53)을 새로 넣고 SMART · take-home(p.54-55)을 새 글로 바꾼 판 · 이 강의는 JB 기출이 없어 25 전용 내용(📜 줄)은 없음.
@@ -143,9 +143,9 @@ F: 9
 - 예: "an insect robot preparing a delicious meal" · "a high tech solarpunk utopia in the Amazon rainforest" · "a small cabin on top of a snowy mountain in the style of Disney, artstation" · upscale samples from the base model · depth-guided stable diffusion model from SD 2.0-base.
 - {n:실제로 존재하지 않고 상상 속에만 등장하는 것들을 구현 · 3D도 가능}.
 F: 10
-M: DALL-E: OpenAI {r:2021} · text-to-Image based on {r:Transformer} · text → high-fidelity image without loss of information
+M: DALL-E (OpenAI {r:2021}): ① Multimodal learning — text-to-Image Generation based on {r:Transformer} ② Generating original images from {r:textual descriptions} ③ Automate tasks requiring {r:human creativity} and manual labor ④ text → {r:high-fidelity image} without loss of information
 M: DALL.E 2 (2022) 순서: ① Text encoder ② {r:Prior} ③ Decoder — Text embedding → Image embedding → Generated image
-M: IMAGEN: Google Brain {r:2022} · Photorealistic text-to-Image {r:Diffusion Model} / 64 X 64 → {r:1024 X 1024}(super resolution diffusion model 두 번)
+M: IMAGEN: Google Brain {r:2022} · Photorealistic text-to-Image {r:Diffusion Model} / Huge language model = text with more variations than just image captions / 64 X 64 → {r:1024 X 1024}(super resolution diffusion model 두 번)
 M: Stable Diffusion: Stability AI {r:2022} · Latent diffusion models({r:LDMs}) = Diffusion Model within {r:autoencoder} rather than the image itself
 M: Stable Diffusion 생성: Random noise → {r:Denoising UNet} + Text embedding → Decoder → Predicted image
 
@@ -217,8 +217,8 @@ F: 14, 15
   - {n:sora가 만든 뮤직비디오}.
 F: 16
 M: 연표: DALL-E 2021 → IMAGEN · Stable Diffusion · Flamingo {r:2022} → DreamBooth · GPT-4 {r:2023} → Sora {r:2024 Feb} → Sora 뮤직비디오 2024 May
-M: Flamingo: DeepMind 2022 · {r:Visual language models (VLMs)} · Image and video understanding, conversational prompting, visual dialogue
-M: DreamBooth: Google 2023 · {r:Fine Tuning} Text-to-Image Diffusion Models for {r:subject-driven generation} · reference set의 subject로 novel renditions
+M: Flamingo (DeepMind 2022): ① Generate {r:a stream of text and visual data}, text given ② {r:Visual language models (VLMs)} ③ {r:Image and video understanding}, conversational prompting, and visual dialogue
+M: DreamBooth: Google 2023 · {r:Fine Tuning} Text-to-Image Diffusion Models for {r:subject-driven generation} · reference set의 subject로 novel renditions / Faithfully preserving {r:subject identity} and essence
 M: GPT-4: OpenAI 2023 · Large multimodal(text · speech · image · video · gesture) · pre-trained {r:ViT} + {r:Flamingo} · Similar to KOSMOS-1
 M: Sora: OpenAI 2024 Feb · {r:Diffusion Transformer} · video from text instructions · up to {r:one minute} · world simulators
 
@@ -326,7 +326,7 @@ F: 21=검은색 CT 기준 · 녹색 한 번 보정 · 빨간색 한 번 더 보�
 - {n:그 과정에서 해부학적 구조도 보존하는 장치가 되어 있음}.
 F: 22
 M: QCBCT-NET 필요성: CBCT = {r:lower contrast} than CT · HU by {r:non-uniformity and nonlinearity} → not accurate BMD
-M: QCBCT-NET 구조: {r:Cycle-GAN} of {r:unpaired images} with {r:multi-channel U-Net} → quantitative CBCT
+M: QCBCT-NET 구조: {r:Cycle-GAN} of {r:unpaired images} with {r:multi-channel U-Net} → quantitative CBCT / Accurate, linear, and uniform BMD values across the entire field of view (FOV)
 M: BMD 의미: indicator for {r:bone quality} prior to implant surgery · {r:primary stability} / postoperative = indirect evaluation of {r:osseointegration}
 M: CycleGAN 한계: two set of generator and discriminator → {r:distortion} due to {r:cycle consistency loss}
 M: Patchwise contrastive learning GAN: preserves anatomical structures by {r:maximizing the mutual information} between input patches and output patches
@@ -369,7 +369,8 @@ F: 24
 - {n:CNN은 좁은 영역에 적용 · transformer는 전체를 다 쪼개서 봄}.
 F: 25
 M: Transformer (2017): {r:Attention Is All You Need} — {r:Only attention-mechanisms} without recurrence and convolutions
-M: Transformer 구성: ① {r:Encoder and Decoder} = sequence-to-sequence models ② {r:Positional encoding} = added to the embedded representation of each word
+M: Transformer 쓰임: Text LLM = {r:Natural Language Processing (NLP)} / Image LLM = {r:Computer Vision (CV)} / Audio LLM = speech interaction
+M: Transformer 구성: ① {r:Encoder and Decoder} = sequence-to-sequence models / ② {r:Positional encoding} = added to the embedded representation of each word
 M: {u:Scaled Dot-Product Attention: Attention(Q, K, V) = softmax({r:QKᵀ/√d_k})V}
 M: ViT (2020): image recognition as {r:sequence to sequence problem} · input image into {r:grid of patches} · capture global context
 M: Swin Transformer (2021): {r:Hierarchical} · {r:Shifted windows}
@@ -435,6 +436,7 @@ F: 29=Normal Occlusion Teeth가 ground truth
 M: DCrownFormer (MICCAI 2024): {r:Point-to-mesh generation transformer} — personalized crown meshes from 3D scans of {r:preparation and antagonist teeth}
 M: DCrownFormer loss 2: ① {r:Curvature-penalty loss} ② {r:Mesh reconstruction loss}
 M: MCAM: Morphology-aware Cross-Attention Module — anatomical relationships between {r:opposing and adjacent teeth} / crown에 {r:grooves and cusps} · avoids over-smoothing
+M: {u:OrthoMorphNet 필요성: {r:Virtual treatment planning} = accurate prediction of the post-treatment tooth arrangement / Manual dental setup = time-consuming · highly dependent on clinical expertise / main challenge = accurate tooth positioning while preventing {r:tooth collisions} and irregular arch spacing}
 M: {u:OrthoMorphNet (2026): ① Encode local tooth geometry and global arch context ② Fuse through {r:cross-attention transformer} ③ Predict per-tooth {r:3D translation and quaternion rotation} ④ geometric and physical constraints ⑤ deterministic post-treatment dentition}
 M: {u:OrthoMorphNet 결과: {r:lowest rotation error and ADD} · translation error는 TANet보다 slightly higher → best balanced alignment performance}
 M: Ground truth: {n:사람이 만든 데이터 — 학습에 쓰지 않고 정확도 판단의 기준}
@@ -467,7 +469,7 @@ F: 30
   - 범례 crossattention에 빨간 점선 동그라미(슬라이드 표시).
 - {n:variation이 엄청 많음 — DDPM은 다양하지만 속도가 너무 느림 → 속도가 조금 더 빨라진 것이 DDIM → 그다음은 stability를 높이고 싶어 함}.
 F: 31
-M: Diffusion 정의: {r:Fixed forward} diffusion process + {r:learnable reverse} diffusion process
+M: Diffusion 정의: {r:Fixed forward} diffusion process + {r:learnable reverse} diffusion process / Diffusion process = particles spread out due to {r:concentration gradient}
 M: Forward vs Reverse: Forward = gradually adds {r:Gaussian noise} until {r:white noise} / Reverse = multi-step · white noise back to an image
 M: 학습: maximizing {r:log of likelihood} → {r:L2 loss} · use many steps
 M: DDPM (2020): without {r:adversarial training} · step by step(VAEs · GANs = at once) · {r:slower} than GANs and VAEs
@@ -524,7 +526,7 @@ M: 의의 4: ① Enhanced Anatomical Segmentation ② Preservation of Anatomical
 
 ## Anomaly Localization of Jaw Cysts and Tumors | 정상 파노라마만 배워 악골 낭종·종양 찾기 — anatomy-conditioned diffusion | 34 | IoU 0.65 · AP 0.70 · DentalDiff+
 > {u:정상 파노라마로만 학습한 anatomy-conditioned diffusion으로 악골 낭종·종양 자리를 찾는다(IoU 0.65 · AP 0.70)} — {n:정상 영상을 만들어 입력과 다른 부분을 찾음}
-= {u:Anatomy-Conditioned Diffusion → Jaw Lesion Localization {r:IoU of 0.65} and {r:AP of 0.70}} / {u:trained using {r:normal panoramic radiographs only}}
+= {u:Anatomy-Conditioned Diffusion → Jaw Lesion Localization {r:IoU of 0.65} and {r:AP of 0.70}} / {u:diffusion backbone · ACN = trained using {r:normal panoramic radiographs only}}
 # {u:Anomaly Localization and Classification of Jaw Cysts and Tumors using Anatomy-Conditioned Diffusion on Panoramic Radiographs}
 - "Improved Reconstruction Fidelity and Jaw Lesion Localization: {r:IoU of 0.65} and {r:AP of 0.70}".
 - 그림: Input · Predict(열 지도) · GT(상자) · Input + Predict + GT(파노라마 4장).
@@ -586,7 +588,7 @@ F: 37
 M: {u:LLM 정의: Type of AI networks to {r:understand and generate human-like text} by learning from {r:vast datasets}}
 M: {u:LLM PIPELINE: TRAINING DATA → {r:NEURAL NET} → CHAT · IMAGE}
 M: {u:EVOLUTION OF LLMS: TEXT {r:2020} → VOICE {r:2021} → CODE {r:2023} → IMAGE {r:2025}}
-M: {u:Top 5 Language Models of 2025: ① GPT-5 ② Gemini 2 ③ Claude 3 ④ LLaMA 3 ⑤ Mistral}
+M: {u:Top 5 Language Models of 2025: ① GPT-5, ② Gemini 2, ③ Claude 3, ④ LLaMA 3, ⑤ Mistral}
 M: {u:AI 진화 8단계: ① Traditional AI ② Deep Learning ③ {r:Foundation Models} ④ Large Language Models ⑤ {r:Reasoning LLMs} ⑥ {r:Autonomous AI Agents} ⑦ {r:Multi-Agent Systems} ⑧ {r:Agentic AI}}
 M: Foundation model: {n:다양한 대규모 데이터로 사전학습 → 여러 작업에 적용 가능한 범용 기반 모델}
 
@@ -611,7 +613,8 @@ F: 38
 F: 39
 # {u:Conventional RAG has little autonomy in deciding}
 - Lacks autonomy because it uses a {r:fixed, one-shot retrieval process}:
-  - ① what information should be searched; {r:Single Query} ② how many retrieval steps are needed; {r:No Reflection, Fixed Steps}.
+  - ① what information should be searched — {r:Single Query}.
+  - ② how many retrieval steps are needed — {r:No Reflection, Fixed Steps}.
 - 그림: Question → Retrieval (Optional)(Storage · Retrieved Chunks) · Memory → Prompt → LLM → Answer.
 - {n:실제 증례에 개반한(필기 글자 그대로) 정보를 생성할 수 있게 된 것}.
 - {n:예전에는 맞는지 내부적으로 평가를 안 했음 → 이제는 함 = reflection(검색하고 맞는 말인지 판정 → 이상하면 다시 검색하는 프로토콜)}.
@@ -619,13 +622,14 @@ F: 40
 M: {u:LLM 한계 4: ① Static knowledge ② {r:Hallucination} ③ Lack of External Interaction ④ No persistent agency}
 M: {u:Static knowledge: rely entirely on {r:pre-training} 정보 · 새 지식 못 넣음 · training 뒤 발견 없음 · {r:real-time information} cannot be accessed}
 M: {u:Hallucination: responses {r:probabilistically} rather than explicit fact retrieval → fabricated facts · incorrect citations · nonexistent references · inconsistent reasoning}
+M: {u:한계 ③ · ④: Lack of External Interaction = lack the ability to directly interact with {r:external environments}(search databases · browse the web · call APIs) / No persistent agency = does not inherently maintain a {r:goal} across uncertain, {r:multi-step work}}
 M: {u:RAG 장점 4: ① {r:up-to-date information} ② reduced hallucination ③ evidence-based generation ④ improved factual consistency}
 M: {u:RAG 흐름: ① Question ② {r:Retrieval} ③ {r:Evidence context} ④ LLM answer(cited, current evidence)}
 M: {u:Conventional RAG 한계: {r:fixed, one-shot} retrieval · {r:Single Query} · {r:No Reflection, Fixed Steps}}
 
 ## Agentic RAG · Multi-agent System | 스스로 나눠 찾고 판단·되돌아보는 검색 — 여러 에이전트의 협력 | 41-43 | Decompose → Plan → Route → Judge → Reflect
 > {u:Agentic RAG는 검색을 고정된 한 단계에서 목표를 향해 되풀이하는 고리로 바꾸고 — 그 위에 역할을 나눈 여러 에이전트가 협력한다}
-= {u:Agentic RAG 5단계 = {r:Decompose} → {r:Plan} → {r:Route} → {r:Judge} → {r:Reflect}} / {u:fixed step → {r:iterative, goal-directed control loop}}
+= {u:Agentic RAG 5단계 = {r:Decompose} → {r:Plan} → {r:Route} → {r:Judge} → {r:Reflect}} / {u:검색 방식 = fixed step → {r:iterative, goal-directed control loop}}
 # {u:Agentic RAG adds adaptive information seeking}
 - "Conceptual transition from information retrieval toward {r:autonomous knowledge acquisition}".
 | 단계 | 슬라이드 글 |
@@ -666,8 +670,8 @@ M: multimodal vs multi-agent: {n:multimodal = 여러 종류의 데이터(텍스�
 # {u:What are LLM-based medical AI agents?}
 - "Combine clinical data, external tools, specialized roles, and multi-step reasoning to support {r:coordinated and adaptive decision-making} throughout patient care."
 - 그림 = Conceptual framework of LLM-based medical and dental agents(아래 글 일부 가려짐):
-  - External Capacity Enhancement = **Action**(External Knowledge & Tool Usage — Medical Databases · Knowledge Graphs · Medical Calculators) · **Perception**(EHRs, medical images · [Filtering]).
-  - Clinical Planning = a) {r:Single}(User — Instruction · Response — LLM — Agent) · Medical Tasks Decomposition · b) {r:Sequential Task Chain}(Triage → Consultation → Medical Imaging → Diagnosis → Treatment) · c) {r:Collaborative Experts} · d) {r:Iterative Evolution}(Medical Record · Practice · Feedback · Memory · Exp → Stronger!).
+  - External Capacity Enhancement: **Action**(External Knowledge & Tool Usage — Medical Databases · Knowledge Graphs · Medical Calculators) / **Perception**(EHRs, medical images · [Filtering]).
+  - Clinical Planning: a) {r:Single}(User — Instruction · Response — LLM — Agent) / Medical Tasks Decomposition / b) {r:Sequential Task Chain}(Triage → Consultation → Medical Imaging → Diagnosis → Treatment) / c) {r:Collaborative Experts} / d) {r:Iterative Evolution}(Medical Record · Practice · Feedback · Memory · Exp → Stronger!).
   - Profile = Functional Modularization · Role Specialization · Departmental Organization.
   - Medical Reasoning = Multi-step · Collaborative Group · {r:Reflection} · Memory Enhancement.
 - {n:여러 데이터(agent)를 모아 목적을 세운 다음 planning·reading → self evaluation·reflection → 사용자가 요구하는 것에 얼마나 걸맞는지 스스로 판단}.
