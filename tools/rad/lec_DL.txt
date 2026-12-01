@@ -1,5 +1,5 @@
 #LEC DL | Deep Learning in Dentistry | 이원진 | 26 | 261020_이원진_deep learning in dentistry (26년도, 71쪽) + 251023(2)_이원진_Deep learning (25년도, 208쪽, 보조 키 DL5 — 기출 근거로만) | 71
-@TIP 직전 2년 기출(24년 U-Net 긴 지문 — pooling ↔ skip connection) 먼저 → U-Net·CNN 카드의 정의 문장을 칸 채우기로(이원진 꼴 = 정의 문단 빈칸) → 지표 식(IoU·DSC·mAP·AUC) → 치과 응용 논문은 네트워크 이름 ↔ 과제 짝
+@TIP 직전 2년 기출(24년 U-Net 긴 지문 — pooling ↔ skip connection) 먼저 → U-Net·CNN 카드 정의 문장을 칸 채우기로(이원진 꼴 = 정의 문단 빈칸) → 지표 식(IoU·DSC·mAP·AUC) → 치과 논문은 네트워크 이름 ↔ 과제 짝
 ! 26년도 자료 = 261020 이원진 교수님 'Deep Learning in Dentistry — Empowering Dentists and Transforming Clinical Practice'(71쪽 — 수업 촬영 사진 · 파란 상자 빨간 글 = 26 학습부 필기). 슬라이드 글이 사진 속 글자라 71쪽 그림을 모두 직접 보고 옮김.
 ! 25 자료(보조 키 DL5 — 208쪽)는 같은 표지 제목의 덱 — 26은 그 슬라이드를 골라 71쪽으로 다시 짠 판(같은 슬라이드 59쪽 · 바뀜 4 · 새 8). 25 덱의 생성형 AI 쪽은 26에선 다음 주 'Generative AI in Dentistry' 강의로 감.
 ! 26 구성: 기초(p.2-42 — AI·머신러닝·딥러닝 → 신경망 역사 → CNN → 의료영상 분할·탐지 → 성능 지표) → II. Applications of Deep Learning in Dentistry(p.43-57) → III. From prediction to clinical decision support(p.58-70) → IV. Generative AI in Dentistry(p.71 간지만 — 26 필기 "여기부터는 다음주에") → 다음 강의 [[GAI:1]].
@@ -30,7 +30,7 @@ F: 2
   - Augmented Intelligence · Edge AI · Emotion AI · Explainable AI · Transfer Learning · Generative Adversarial Networks (GANs).
 - Gartner Hype Cycle for Artificial Intelligence 2020 — "2020 {r:Democratization and industrialization of AI}":
   - Edge AI · Deep Neural Networks · Neuromorphic Hardware · Artificial General Intelligence · Autonomous Vehicles.
-- 곡선 5단계: ① Innovation Trigger ② Peak of Inflated Expectations ③ Trough of Disillusionment ④ Slope of Enlightenment ⑤ Plateau of Productivity.
+- 곡선 5단계: ① {r:Innovation} Trigger ② Peak of {r:Inflated Expectations} ③ Trough of {r:Disillusionment} ④ Slope of {r:Enlightenment} ⑤ Plateau of {r:Productivity}.
 - {n:여러 분야에서 AI가 쓰이기 시작하면서 AI 기술에 접근하고 활용하기 쉬워짐 · 신기술이 등장하면 기대가 먼저 크게 높아지고, 현실적인 한계를 거쳐 활용 단계로 들어감 — 2019 → 2020 그림에서 AI 기술의 관심과 적용 범위가 커짐}.
 F: 3
 # AI ⊃ Machine learning ⊃ Deep learning ⊃ Generative AI
@@ -43,7 +43,7 @@ F: 3
 F: 4
 M: 2024 노벨상: 물리학 = {r:Hopfield} · {r:Hinton}(machine learning with artificial neural networks) / 화학 = Baker(computational protein design) · Hassabis · Jumper(protein structure prediction)
 M: Gartner Hype Cycle: 2019 = {r:AI first, AI everywhere} / 2020 = {r:Democratization and industrialization of AI}
-M: 곡선 5단계: ① Innovation Trigger ② Peak of Inflated Expectations ③ Trough of Disillusionment ④ Slope of Enlightenment ⑤ Plateau of Productivity
+M: 곡선 5단계: ① {r:Innovation} Trigger ② Peak of {r:Inflated Expectations} ③ Trough of {r:Disillusionment} ④ Slope of {r:Enlightenment} ⑤ Plateau of {r:Productivity}
 M: 포함 관계: ARTIFICIAL INTELLIGENCE ⊃ MACHINE LEARNING ⊃ {r:DEEP LEARNING} ⊃ GENERATIVE AI
 
 ## Machine Learning vs Deep Learning | 머신러닝 = mapping · 새 표현 · feature engineering / 딥러닝 = feature learning | 5-8 | ML 정의 · 지도/비지도 · ML vs DL
@@ -70,15 +70,15 @@ F: 7
 | 흐름 | Input → {r:Feature extraction} → {r:Classification} → Output | Input → {r:Feature extraction + Classification} → Output |
 | {n:누가 하나} | {n:사람이 feature를 설계하고 모델이 분류} | {n:feature 추출과 분류를 신경망이 함께 학습} |
 - **Deep Learning = Feature Learning** — Representation in a {r:self-taught manner}.
-- AlphaGo: trained on human professional games — Learn in a similar way to how a human learns(4:1 LEE SEDOL).
+- AlphaGo: {r:trained on human professional games} — Learn in a similar way to how a human learns(4:1 LEE SEDOL).
 - Just to use more data to improve DL performance — {r:DL scales effectively with data}(그래프 Deep Learning vs Traditional Machine Learning × Data).
 - {n:바둑판 19×19는 수의 조합이 매우 많아 모든 경우를 따지기 어려움 → AlphaGo는 프로 기보를 학습 · 체스는 경우의 수가 적어 컴퓨터가 인간을 이긴 지 오래}.
 F: 8
 M: 머신러닝 정의: Space X(objects) → {r:Mapping Y(X)} → Space Y(labels) / {r:Creating a new representation in feature spaces} · procedure for untangling links
 M: Feature Engineering 순서: Raw data → {r:Pre-processing} → Clean data → {r:Feature extraction} → Features → {r:Training} → Model → {r:Evaluation} → Results
 M: Supervised vs Unsupervised: Supervised(x → y) = Linear regression · Logistic regression · Random Forest · SVM / Unsupervised(x) = PCA · Factor analysis · Clustering · Outlier detection
-M: ML vs DL: ML = Feature extraction → Classification(따로) / DL = {r:Feature extraction + Classification} → {r:Feature Learning}(self-taught manner)
-M: DL과 데이터: {r:DL scales effectively with data} · AlphaGo = trained on human professional games(4:1)
+M: ML vs DL: ML = Feature extraction → Classification(따로) / DL = {r:Feature extraction + Classification} → {r:Feature Learning}({r:self-taught manner})
+M: DL과 데이터: {r:DL scales effectively with data} · AlphaGo = {r:trained on human professional games}(4:1)
 
 @G ② 인공신경망의 역사 — 뉴런 모방에서 AlexNet까지
 ## From Neuron to Perceptron | 생물 뉴런 → McCulloch-Pitts · Hebb · Rosenblatt 퍼셉트론 · XOR과 첫 AI winter | 9-10 | 역사 고유명사 · 1943 · 1949 · 1957
@@ -101,9 +101,9 @@ F: 9
 - {n:Hopfield와 Hinton — 인공신경망(ANN) 기계학습의 기초를 마련한 공로로 2024년 노벨물리학상 · 생물학적 뉴런은 action potential과 시냅스로 신호를 전달}.
 F: 10
 M: 생물 vs 인공 뉴런: 생물 = input signals reaches {r:threshold} → {r:triggered} / 인공 = final sum above threshold → {r:fires}
-M: McCulloch and Pitts (1943): 첫 neuron 계산 모델 · activation function = {r:threshold step function}
-M: Hebbian Learning (1949): neural pathways strengthen over each successive use · {r:unsupervised learning rule} · cells that fire together, wire together
-M: Perceptron (Rosenblatt 1957): neuron with the {r:bias b} · weights 'learnt' by minimizing difference between desired and actual output
+M: {r:McCulloch and Pitts} (1943): 첫 neuron 계산 모델 · activation function = {r:threshold step function}
+M: {r:Hebbian Learning} (1949): neural pathways strengthen over each successive use · {r:unsupervised learning rule} · cells that fire together, wire together
+M: Perceptron ({r:Rosenblatt} 1957): neuron with the {r:bias b} · weights 'learnt' by minimizing difference between desired and actual output
 M: Single Layer 한계: {r:linearly separable}만 · {r:exclusive-or} ✗ → the first "{r:AI winter}"
 
 ## Visual Cortex · MLP · LeNet | Hubel·Wiesel → Neocognitron · 다층 퍼셉트론·역전파·경사하강법 · LeNet과 기울기 소실 | 11-14 | 역사 고유명사 · 1962 · 1980 · 1986 · 1989
@@ -135,18 +135,18 @@ F: 13
 # LeNet — The first CNN with Backpropagation by Yann LeCun (1989)
 - LeNet: the first CNN (1989) — 그림의 층(Convolutions · Subsampling · Full connection · Gaussian connections):
   - INPUT 32x32 → C1 feature maps 6@28x28 → S2 6@14x14 → C3 16@10x10 → S4 16@5x5 → C5 120 → F6 84 → OUTPUT 10.
-- LeNet 슬라이드 4줄: ① {r:5 layers of 5*5 convolutions and 2*2 max pooling} ② Learning by error {r:back-propagation} ③ {r:No use of GPU} ④ {r:99.05} of classification accuracy in the MNIST dataset of handwritten digits.
+- LeNet 슬라이드 4줄: ① 5 layers of {r:5*5 convolutions} and {r:2*2 max pooling} ② Learning by error {r:back-propagation} ③ {r:No use of GPU} ④ {r:99.05} of classification accuracy in the MNIST dataset of handwritten digits.
 - {n:그림은 입력층 제외 7개 층 → 합성곱·축소를 거쳐 최종 분류 · 이후 층이 깊어지고 입력 영상도 커지면서 학습의 한계가 나타남}.
 # Gradient Vanishing/Exploding Problem in BP
 - **Gradient Vanishing/Exploding**: unable to successfully train {r:deeper networks}.
 - BP based on Gradient Descent algorithms -> {r:non-convex optimization problem}(그림 Initialized position · Local Minimum · 사슬 미분 식).
 - {n:gradient vanishing = 역전파에서 미분값이 반복 곱해져 기울기가 매우 작아짐 → 앞쪽 층 weight가 거의 갱신되지 않음 · exploding = 기울기가 지나치게 커져 학습이 불안정} / {n:'에러가 커지면 gradient가 안 생김'이 아니라 깊은 층을 거치며 gradient가 소실되는 것 · 비볼록 손실함수에선 경사하강법이 항상 전역 최솟값을 찾지는 않음}.
 F: 14
-M: Hubel and Wiesel (1962): {r:receptive field} · {r:simple cells}(line detectors) · {r:complex cells}(motion detectors) · 1981 Nobel · sparse interactions → CNN
+M: {r:Hubel and Wiesel} (1962): {r:receptive field} · {r:simple cells}(line detectors) · {r:complex cells}(motion detectors) · {r:1981} Nobel · sparse interactions → CNN
 M: Neocognitron (Fukushima 1980): {r:S-cells} = feature extraction / {r:C-cells} = combine and subsample({r:pooling}) / hierarchically organized · unsupervised
-M: MLP (Hinton 1986): hidden layer · {r:sigmoid}(nonlinear activation function) / {r:backpropagation} = back-propagating errors / {r:gradient descent} = 함수의 minimum 찾기
-M: LeNet (LeCun 1989): 첫 CNN · {r:5*5 convolutions} + {r:2*2 max pooling} 5 layers · back-propagation · No GPU · MNIST {r:99.05}
-M: 깊은 망의 벽: {r:Gradient Vanishing/Exploding} = unable to train deeper networks / BP = {r:non-convex} optimization problem
+M: MLP (Hinton 1986): hidden layer · {r:sigmoid}({r:nonlinear activation function}) / {r:backpropagation} = back-propagating errors / {r:gradient descent} = 함수의 minimum 찾기
+M: LeNet (LeCun 1989): 첫 CNN · {r:5*5 convolutions} + {r:2*2 max pooling} 5 layers · back-propagation · {r:No use of GPU} · MNIST {r:99.05}
+M: 깊은 망의 벽: {r:Gradient Vanishing/Exploding} = unable to train {r:deeper networks} / BP = {r:non-convex} optimization problem
 
 ## AlexNet and the Deep Learning Revolution | AlexNet 2012 · ImageNet 우승 모델 · 연표 · 신경망 지도 | 15-19 | 15.3% vs 26.2% · 층 수와 오류
 > 2012 AlexNet이 ImageNet 오류를 크게 줄이며 딥러닝 혁명의 문을 엶 — 그 뒤 층이 깊어질수록 오류가 급격히 떨어짐
@@ -157,7 +157,7 @@ M: 깊은 망의 벽: {r:Gradient Vanishing/Exploding} = unable to train deeper 
 - {r:Pooling}: reduce connections of neurons — 그림 Average Pooling · Max Pooling.
 - {r:Dropout neurons}: Better regularization.
 - {r:ReLU}: better regularization — y = max(x,0).
-- Neurons sparse connections; features robust against noise and distortion.
+- Neurons {r:sparse connections}; features robust against noise and distortion.
 - {n:AlexNet = 깊은 CNN도 효과적으로 학습할 수 있음을 보여줌 → 딥러닝 발전의 계기 · 입력층 포함 9개 층(학습층 = 합성곱 5개 + 완전연결 3개) · ImageNet 약 100만 장 이상을 1,000개 class로 분류 · 예측한 상위 5개 class에 정답이 없으면 오류(Top-5)}.
 - {n:Pooling = 특징맵 크기·연산량 감소 · Dropout = 일부 뉴런을 무작위로 제외 → 과적합 감소 · ReLU = 기울기 소실 완화·학습 속도 향상}.
 F: 15
@@ -212,14 +212,14 @@ F: 18
   - DCN · DN · DCIGN · GAN · LSM · ELM · ESN · Deep Residual Network (DRN) · DNC · NTM · Capsule Network · Kohonen Network · Attention Network.
 - 범례(cell 종류): Input Cell · Backfed Input Cell · Noisy Input Cell / Hidden Cell · Probabilistic Hidden Cell · Spiking Hidden Cell · Capsule Cell / Output Cell · Match Input Output Cell / Recurrent Cell · Memory Cell · Gated Memory Cell / Kernel · Convolution or Pool.
 F: 19
-M: AlexNet (2012): {r:15.3%} error(second-best {r:26.2%}) · Alex Krizhevsky with Geoffrey Hinton(University of Toronto)
+M: AlexNet (2012): {r:15.3%} error(second-best {r:26.2%}) · {r:Alex Krizhevsky} with {r:Geoffrey Hinton}(University of Toronto)
 M: AlexNet 기법 3: ① {r:Pooling}(reduce connections of neurons) ② {r:Dropout neurons}(better regularization) ③ {r:ReLU}(y = max(x,0))
 M: ImageNet 우승: ILSVRC'12 {r:AlexNet} 16.4(8 layers) → '14 VGG 7.3(19) · GoogleNet 6.7(22) → '15 {r:ResNet} {r:3.57}(152 layers)
 M: 연표 고유명사: 1943 Neural Nets(McCulloch & Pitt) · 1958 Perceptron(Rosenblatt) · 1969 {r:XOR problem}(Minsky & Papert) / 1974 Backpropagation(Werbos) · 1986 MLP(Rumelhart, Hinton & Williams) / 2012 {r:Dropout}(Hinton) · 2014 {r:GANs}(Goodfellow)
 
 @G ③ CNN과 딥러닝이 되는 이유
 ## Convolutional Neural Network | CNN 구성 — convolution · stride · pooling · activation · dropout | 20-23 | 구성 4 · pooling 계산 · 26 새 쪽 p.22
-> 국소 영역만 보는 convolution으로 특징을 뽑고, pooling으로 줄이고, ReLU로 거르고, dropout으로 과적합을 막는다
+> convolution(filtering)으로 특징을 뽑고 pooling으로 해상도를 줄이며, dropout으로 regularization — 뉴런끼리는 sparse connections
 = CNN = Convolution + {r:ReLU} · {r:Pooling} 반복 · Flatten · Fully connected · {r:Softmax} / Neurons {r:sparse connections} · features robust against noise and distortion
 # CNN 구조
 - "Neurons {r:sparse connections}; features robust against noise and distortion".
@@ -253,9 +253,9 @@ F: 22
 - {n:sparse connection은 convolution의 국소 연결에서 비롯 · pooling은 특징맵을 축소 · 비슷한 형태에는 비슷한 특징 반응이 나타나도록 학습됨}.
 F: 23
 M: CNN 흐름: [Convolution + {r:ReLU} → {r:Pooling}] 반복 = {r:Feature learning} / Flatten → Fully connected → {r:Softmax} = {r:Classification}
-M: Convolution: f*g = ∫f(a)g(x − a)da · 경계 필터 / {u:{r:Element-wise product} → {r:Sum up} → feature map} / {u:{r:Stride} = distance between two successive kernel positions}
+M: Convolution: f*g = ∫f(a)g(x − a)da · 경계 필터 / {u:{r:Element-wise product} → {r:Sum up} → feature map} / {u:{r:Stride} = distance between two successive {r:kernel} positions}
 M: Pooling: {r:Reduces the resolution of the features} · reduce connections of neurons / 4×4 예 → Max {r:21 12 18 10} · Average 15 9 12 7
-M: Dropout neurons: drop out in random → {r:independence of neuron} · {r:ensembling of networks} · accumulation (average) of trained weights → better regularization
+M: Dropout neurons: drop out in random → {r:independence of neuron} · {r:ensembling of networks} · {r:accumulation (average) of trained weights} → better regularization
 M: Activation function: Sigmoid · tanh · {r:ReLU}(Rectified linear unit — y = max(x,0))
 
 ## Why Deep Learning Works · Sparse Connections in the Brain | 분산 표현 · 계층 · 안장점 / 시냅스 가지치기 · microglia · 장-뇌 축 | 24-28 | 이유 3 · 뇌의 sparse connection · 26 새 쪽 p.28
@@ -277,10 +277,10 @@ F: 24
 F: 25
 # Microglia — synaptic pruning
 - Microglia play critical roles in synaptic maturation and brain wiring — Frontiers in Synaptic Neuroscience (2017):
-  - **Microglia, the immune cells of the CNS**.
-  - Developmentally regulate neuronal apoptosis, neurogenesis and {r:synaptic pruning}.
+  - **Microglia**, the {r:immune cells of the CNS}.
+  - Developmentally regulate {r:neuronal apoptosis}, {r:neurogenesis} and {r:synaptic pruning}.
   - Microglial dysfunction in early development leads to defective synaptic maturation and activity.
-- Bidirectional Microglia–Neuron, Frontiers in Cellular Neuroscience (2018): Microglia modulates neuronal activity and prune synaptic elements · Neurons contribute to immune modulation through microglial phagocytosis, motility and activation.
+- {r:Bidirectional} Microglia–Neuron, Frontiers in Cellular Neuroscience (2018): Microglia modulates neuronal activity and prune synaptic elements · Neurons contribute to immune modulation through microglial phagocytosis, motility and activation.
 - Four Levels of Microglia–Neuron Interactions, NEUROSCIENCE (2019): ① Level of subcellular domains ② Cellular level ③ Network level ④ Multi-cellular interactions.
 - 그림(2017): Early-life factors → Perturbed microglial activity → Increased vulnerability to:
   - environment: Pollution · Sensory deprivation · Stress · Diet · Bacterial and viral infections / genetics: Cell signaling · Growth factors · Complement system · Autophagy and phagocytosis.
@@ -289,16 +289,16 @@ F: 25
 F: 26
 # Gut microbiota — synaptic pruning
 - Dysregulation of synaptic pruning as link between intestinal microbiota dysbiosis and neuropsychiatric disorders.
-- J Neuro Res (2020): Microbiota influence on brain function via microglial-induced synaptic pruning · Microbiota-immune crosstalk represents a promising strategy for treating neuropsychiatric disorders · 그림 Gut microbiota dysbiosis.
+- J Neuro Res (2020): Microbiota influence on brain function via {r:microglial-induced synaptic pruning} · {r:Microbiota-immune crosstalk} represents a promising strategy for treating neuropsychiatric disorders · 그림 Gut microbiota dysbiosis.
   - 그림 칸: Lifespan phase(Prenatal · Infancy · Childhood · Adolescence · Old age) · Microbiome development · Synaptic pruning Process · Neuropsychiatric disorders(Autism · ADHD · Bipolar disorder · Schizophrenia — 작은 글자 · 판독 불확실).
-- Neu Regen Res (2022): The {r:microbiota-gut-brain axis} is disrupted in the context of many neurological disorders · Neurobiotics: targeting the gut microbiota as a strategy to promote neural repair and regeneration.
+- Neu Regen Res (2022): The {r:microbiota-gut-brain axis} is disrupted in the context of many neurological disorders · {r:Neurobiotics}: targeting the gut microbiota as a strategy to promote neural repair and regeneration.
   - 그림 글: Primary injury(Mechanical damage) → Neurotrauma & Neurodegeneration → Secondary injury(Gut permeability increases, leading to changes in microbial composition) / Dysbiosis → Increased permeability of BBB → Microglial activation and inflammation(CNS) / Heathier microbiota → Downplays effects of TBI → Inhibites neuropathology and inflammation / NEUROBIOTICS: Promote neural repair and regeneration through microbiota modulation.
 - {n:장내 미생물이 microglia와 시냅스 가지치기를 통해 뇌 기능에 영향 · 장내 미생물 불균형(dysbiosis)과 신경정신질환의 관련성 연구 → 미생물 조절을 통한 치료 가능성}.
 F: 27
 # {u:Gut-brain axis organ-on-chip}
-- Organ-on-a-chip platforms provide approach for disease treatment and personalized research by replicating brain and gut ecosystems in vitro.
-- Animal models: difficult to study disease mechanisms due to inherent species differences, poor reproducibility of experiments because of individual animal variations.
-- Three pathways of the brain–gut axis(Cell Prolif. 2024): ① Neuronal ② Endocrine ③ Immune.
+- {r:Organ-on-a-chip} platforms provide approach for disease treatment and personalized research by replicating brain and gut ecosystems {r:in vitro}.
+- Animal models: difficult to study disease mechanisms due to inherent {r:species differences}, {r:poor reproducibility of experiments} because of individual animal variations.
+- Three pathways of the brain–gut axis(Cell Prolif. 2024): ① {r:Neuronal} ② {r:Endocrine} ③ {r:Immune}.
   - 그림 글: Neuronal(vagal route · spinal route · enteric pathway) / Endocrine(stress · tension · HPA axis · 5HT · cytokine · catecholamine · inflammatory) / Immune(immune cells · CD4 T cell · IgA · B cell · cytokine).
 - 오른쪽 칩 그림 글(작은 글자 — 판독 불확실): Microbiota "on-a-chip" → Gut epithelium /Gut Barrier "on a chip" → Blood-Brain Barrier or Immune System "on a chip" → Brain "on a chip":
   - Fluid Flow Inlet → Fluid Flow Outlet · Channel connection carrying Metabolites · Osmotic pump for mimicking physiologic flow · Neuronal Differentiation.
@@ -308,8 +308,9 @@ F: 28
 M: Why DL works 3: ① {r:Distributed representation}(exponential regions · linear parameters → generalization) ② Bypassing the {r:curse of dimensionality}(multiple levels of representation) ③ {r:Saddle points}(unlike local minima, easily escapable)
 M: Local vs Distributed: Local = Tensorflow {1, 0, 0, 0} / Distributed = Tensorflow {0.7, 0.2}
 M: 뇌의 sparse connection: ASD = dendritic spine pruning deficits → oversensitivity to noise / {r:Neurons need to lose connections} → fine-tuned networks
-M: Microglia: the immune cells of the CNS · {r:synaptic pruning} 조절 / Four levels = subcellular domains · cellular · network · multi-cellular
-M: {u:Brain–gut axis 3 pathways: ① Neuronal ② Endocrine ③ Immune}
+M: Microglia: the {r:immune cells of the CNS} · {r:synaptic pruning} 조절 / Four levels = subcellular domains · cellular · network · multi-cellular
+M: Gut microbiota와 뇌: Microbiota influence on brain function via {r:microglial-induced synaptic pruning} / The {r:microbiota-gut-brain axis} is disrupted in the context of many neurological disorders / {r:Neurobiotics} = targeting the gut microbiota as a strategy to promote neural repair and regeneration
+M: {u:Brain–gut axis 3 pathways: ① {r:Neuronal} ② {r:Endocrine} ③ {r:Immune}}
 M: {u:Gut-brain axis organ-on-chip: Organ-on-a-chip = replicating brain and gut ecosystems {r:in vitro} / Animal models = difficult due to inherent {r:species differences} · poor reproducibility of experiments}
 
 @G ④ 의료영상 분석 — 분할 · 탐지 · 지표
@@ -369,7 +370,7 @@ M: {u:Skip connections 효과: enable {r:feature reusability} · {r:stabilize tr
 M: U-Net 뒤: Dense-Unet (2020) = Densely Connected Networks · {r:Channel-wise concatenation} / EfficientNet (2019) = balancing {r:depth, width, and resolution} · compound scaling / NAS = Neural Architecture Search
 
 ## Instance Segmentation · Object Detection | instance = detection + semantic · R-CNN 계열 · SSD · RetinaNet · EfficientDet | 35-37 | 정의 짝 · 모델 연도
-> 탐지(box + class)에 픽셀 분할을 더하면 instance segmentation — R-CNN 계열은 정확하지만 느리고, 한 번에 보는 detector가 빠르다
+> 탐지(box + class)에 픽셀 분할을 더하면 instance segmentation — {n:R-CNN 계열은 성능은 좋지만 느리고}, single shot detector(SSD)는 더 빠르다
 = Instance Segmentation = {r:Object Detection} + {r:Semantic Segmentation} / Detection = {r:bounding box} and {r:classification}
 # What's Instance Segmentation ?
 - **= Object Detection + Semantic Segmentation**.
@@ -441,14 +442,14 @@ F: 40
 F: 41
 M: Pixel Accuracy 함정: {r:class imbalance} — Segmentation accuracy {r:95%}(Ships 0%) / Mean IoU · DSC는 (0% + 95%)/2 = {r:47.5%}
 M: IoU vs DSC: IoU(Jaccard Index) = {r:TP/(TP + FP + FN)} / DSC(Dice · F1 Score) = {r:2TP/(2TP + FP + FN)}
-M: Precision · Recall · F1: Precision = TP/(TP + FP) / Recall = TP/(TP + FN) / F1 score = 2 × precision × recall/(precision + recall)
-M: Detection 판정: {r:TP} if IoU > threshold / {r:FP} if IoU < threshold / {r:FN} if IoU = 0 / {r:TN} not defined / {r:mAP} = Precision-Recall curve by IoU threshold
-M: Classification 지표: Confusion matrix(Sensitivity · Specificity) / {r:ROC} curve by varying confidence as threshold → {r:AUC}
+M: Precision · Recall · F1: Precision = {r:TP/(TP + FP)} / Recall = {r:TP/(TP + FN)} / F1 score = {r:2 × precision × recall/(precision + recall)}
+M: Detection 판정: {r:TP} if IoU > threshold / {r:FP} if IoU < threshold / {r:FN} if IoU = 0 / {r:TN} not defined / {r:mAP} = {r:Precision-Recall curve} by IoU threshold
+M: Classification 지표: Confusion matrix({r:Sensitivity} · {r:Specificity}) / {r:ROC} curve by varying {r:confidence as threshold} → {r:AUC}
 M: 다중 class confusion matrix(AB 기준): TP = AB 행·AB 열 / FN = AB 행 나머지 / FP = AB 열 나머지 / TN = 그 밖
 
 @G ⑤ II. Applications of Deep Learning in Dentistry — 치과 영상 AI
 ## Dental Imaging AI — Overview | 파노라마·CBCT 현황 · 치과 AI의 응용과 장점 | 42-44 | 2021 현황 · 목록 9 · 9 · 26 바뀐 쪽 p.44
-> 치과 AI가 가장 많이 쓰이는 곳은 영상치의학 — 파노라마·CBCT에서 분할·탐지·분류
+> {n:치과 AI가 가장 많이 쓰이는 곳은 영상치의학} — 파노라마·CBCT에서 분할·탐지·분류
 = 2021 현황 = Cone-beam CT {r:14,663대} · Panorama {r:7,332대} · 치과병원 238개소 · 치과의원 18,051개소 / Applications of AI 첫 줄 = {u:AI for anatomical Segmentation, Detection and Classification}
 # Dental Panorama and Cone-beam CT
 - Panorama(Panoramic radiograph) · Conebeam CT(Dental-mode · Implant-mode).
@@ -464,19 +465,19 @@ F: 43
 - AI, AR, Robot in Dental Clinics — "AI, AR and Robot make a whole new world of automation and exploration in dentistry".
 - {n:파노라마·CBCT에서 segmentation, detection, classification에 주로 활용}.
 F: 44
-M: 2021 현황: Cone-beam CT {r:14,663}대 · Panorama {r:7,332}대 / 치과병원 238개소 · 치과의원 18,051개소 / 바텍 = 치과용 CT 분야 미국 1위·세계 1위
-M: Applications of AI 9: ① {u:anatomical Segmentation, Detection and Classification} ② Early Detection of Oral Diseases ③ Diagnostic Imaging ④ Dental Treatment Planning ⑤ Personalized Treatments ⑥ Predictive Analytics ⑦ Virtual Dental Assistants ⑧ Digital Workflow ⑨ Dental Education and Training
-M: Advantages of AI 9: ① Improved Diagnostic Accuracy ② Faster Diagnosis and Treatment Planning ③ Consistency and Objectivity ④ Automation of Routine Tasks ⑤ Cost Efficiency ⑥ Enhanced Precision in Procedures ⑦ Predictive Capabilities ⑧ Enhanced Patient Outcomes ⑨ Improved Patient Experience
+M: 2021 현황: Cone-beam CT {r:14,663}대 · Panorama {r:7,332}대 / 치과병원 {r:238}개소 · 치과의원 {r:18,051}개소 / 바텍 = 치과용 CT 분야 미국 1위·세계 1위
+M: Applications of AI 9: ① {u:anatomical {r:Segmentation, Detection and Classification}} ② {r:Early Detection} of Oral Diseases ③ {r:Diagnostic Imaging} ④ Dental {r:Treatment Planning} ⑤ {r:Personalized} Treatments ⑥ {r:Predictive Analytics} ⑦ Virtual Dental {r:Assistants} ⑧ {r:Digital Workflow} ⑨ {r:Dental Education} and Training
+M: Advantages of AI 9: ① {r:Improved} Diagnostic Accuracy ② {r:Faster} Diagnosis and Treatment Planning ③ {r:Consistency and Objectivity} ④ {r:Automation} of Routine Tasks ⑤ Cost {r:Efficiency} ⑥ {r:Enhanced} Precision in Procedures ⑦ {r:Predictive} Capabilities ⑧ Enhanced {r:Patient Outcomes} ⑨ Improved {r:Patient Experience}
 
 ## Anatomical Segmentation | 해부 구조 자동 분할 — 하악관 Canal-Net · 악골 MAFNet · 후상치조동맥 | 45-46,49-51 | 네트워크 ↔ 과제 · skip connection 문장
 > 낮은 대조도·금속 인공음영 속에서도 하악관·악골·혈관을 3D로 따라가는 분할 네트워크
 = Canal-Net(하악관 3D 분할) = {r:convLSTM} · {r:Multi-planar projection losses} / MAFNet(금속 인공음영 CT의 악골 분할) = multi-scale encoders and {r:skip-connection} · {r:ASPP}
 # Canal-Net (2022) — 하악관 3D segmentation in CBCT
 - **Mandibular Canal in CBCT**:
-  - Exact localization of the MC in implant placement and third molar extraction.
+  - {r:Exact localization of the MC} in implant placement and third molar extraction.
   - Accurate Identification of the MC for Surgical Safety: preoperative planning for implant placement and third molar extraction.
   - Overcoming the Limitations of CBCT Imaging: inherent {r:low contrast} and {r:unclear cortical boundaries} in CBCT.
-  - High Clinical reliability: robust and consistent performance across the entire canal length overcoming ML.
+  - High Clinical reliability: robust and consistent performance {r:across the entire canal length} overcoming ML.
 - **Canal-Net** — Continuity-aware contextual network:
   - Automated, accurate, and robust 3D segmentation of the MC in CBCT image by incorporating spatio-temporal features and structural continuity learning.
   - {r:Convolutional LSTM (convLSTM)}: to learn {r:3D local anatomical contextual information}.
@@ -485,7 +486,7 @@ M: Advantages of AI 9: ① Improved Diagnostic Accuracy ② Faster Diagnosis and
 - {n:임플란트 식립·제3대구치 발치 때 안전을 위해 하악관의 정확한 위치가 필요 · 하악관은 연속된 구조 → 전체 경로를 입체적으로 구분하는 3D segmentation · CBCT는 낮은 대조도·불명확한 피질골 경계로 하악관이 잘 안 보일 수 있음}.
 - {n:Canal-Net = 주변의 3D 해부학적 정보와 하악관의 연속성을 학습하도록 설계 → 하악관 전체를 자동으로 분할}.
 F: 45
-- 결과: The 3D reconstructed whole canal from the ground truth and segmentation results — Ground truth · Canal-Net · ConvLSTM 3D U-Net · MPL 3D U-Net · 3D U-Net · SegNet · 2D U-Net / The line plots of DSC from the mental foramen to the mandibular foramen.
+- 결과: The 3D reconstructed whole canal from the ground truth and segmentation results — Ground truth · Canal-Net · ConvLSTM 3D U-Net · MPL 3D U-Net · 3D U-Net · SegNet · 2D U-Net / The line plots of {r:DSC} from the mental foramen to the mandibular foramen.
 - Clinical Applications and Significance: ① Automation to Reduce Clinician Workload and Inter-Observer Variability: significantly reducing diagnostic time and effort ② Evidence-based decision-making: Integration into Dental CBCT clinical software to provide real-time, AI-assisted analysis ③ Improving surgical safety, diagnostic consistency, and workflow efficiency, ultimately supporting better patient outcomes.
 - {n:Canal-Net은 뚜렷한 FP 없이 하악관의 연속성을 유지하며 잘 분할 · 다른 네트워크보다 하악관 전반에서 높은 DSC · 자동화로 작업 시간과 관찰자 간 차이를 줄이고 수술 안전성과 진단 일관성 향상에 도움}.
 F: 46
@@ -504,7 +505,7 @@ F: 46
 - {n:상악·하악 등을 자동 segmentation → 양악수술의 가상 절골·수술계획에 활용 · 금속 인공음영이 있는 CT에서도 좋은 분할 성능 · DSC(= F1), IoU(= Jaccard index), precision, recall로 평가}.
 E: L01 | 24년 긴 지문 칸 채우기 "u-net 관련 긴 지문 — A를 하면 데이터 loss, B로 하면 복구" → A : pooling · B : skip connection — p.49 "Multi-scale encoders and skip-connection – To mitigate spatial information loss by pooling layers"(U-Net 카드 ⭐)
 F: 49
-- 결과: Comparison of segmentation results produced by different methods · "Jaccard Index (JI)=Intersection Over Union (IoU), F1 Score=Dice Similarity Coefficient (DSC)".
+- 결과: Comparison of segmentation results produced by different methods · "{r:Jaccard Index (JI)}=Intersection Over Union (IoU), {r:F1 Score}=Dice Similarity Coefficient (DSC)".
 | Segmentation Accuracy | Maxilla JI · F1 · PR · RC | Mandible JI · F1 · PR · RC |
 | U-Net [27] | 0.717±0.277 · 0.793±0.265 · 0.811±0.254 · 0.825±0.271 | 0.877±0.146 · 0.925±0.122 · 0.921±0.122 · 0.939±0.124 |
 | SegNet [36] | 0.742±0.254 · 0.817±0.240 · 0.840±0.229 · 0.834±0.242 | 0.885±0.110 · 0.934±0.087 · 0.950±0.079 · 0.924±0.097 |
@@ -514,10 +515,10 @@ F: 49
 | DANet [38] | 0.693±0.281 · 0.774±0.271 · 0.752±0.285 · 0.866±0.221 | 0.849±0.143 · 0.910±0.112 · 0.922±0.115 · 0.910±0.119 |
 | MANet(표 글 그대로 · 슬라이드 제목은 MAFNet) | {r:0.767}±0.303 · {r:0.836}±0.229 · 0.853±0.224 · 0.862±0.226 | {r:0.913}±0.094 · {r:0.951}±0.060 · 0.963±0.069 · 0.945±0.076 |
 - 표에서 MANet 값이 가장 높음 — Maxilla RC만 DANet 0.866이 MANet 0.862보다 높음.
-- Clinical: Automated and Robust Segmentation of Complex Anatomies · Improved Surgical Precision and Clinical Workflow Efficiency: reduces clinician workload, shortens planning time, and improves inter-operator consistency in treatment planning · Integration into Clinical 3D Planning Systems: in cases complicated by metal-induced artifacts or anatomical irregularities such as malocclusions or missing teeth.
+- Clinical: Automated and Robust Segmentation of Complex Anatomies · Improved Surgical Precision and Clinical Workflow Efficiency: reduces clinician workload, shortens planning time, and improves inter-operator consistency in treatment planning · Integration into Clinical 3D Planning Systems: in cases complicated by {r:metal-induced artifacts} or anatomical irregularities such as malocclusions or missing teeth.
 F: 50
 # 후상치조동맥 — Detection of posterior superior alveolar artery in dental cone-beam CT images
-- 3D reconstruction: (A) The ground truth (B) 3D U-Net MSDS (C) 3D U-Net (D) 3D U-Net DS (E) 3D V-Net (F) 3D Dense U-Net (G) 3D Attention U-Net.
+- 3D reconstruction: (A) The ground truth (B) {r:3D U-Net MSDS} (C) 3D U-Net (D) 3D U-Net DS (E) 3D V-Net (F) 3D Dense U-Net (G) 3D Attention U-Net.
 - 표 제목: {r:Mean absolute error (MAE)} and {r:mean radial error (MRE)}.
 | 모델 | MAE (mm) | MRE (mm) |
 | 3D Attention U-Net | 1.012±1.248 | 1.559±1.819 |
@@ -533,7 +534,7 @@ M: Canal-Net (2022): 하악관 3D segmentation / {r:convLSTM} = 3D local anatomi
 M: CBCT 하악관의 어려움: inherent {r:low contrast} · {r:unclear cortical boundaries}
 M: MAFNet 부품 4: ① Multi-scale encoders and {r:skip-connection}(mitigate spatial information loss by pooling layers) ② Multi-layer {r:deep supervision}(training stability) ③ 2D {r:Attention module}(focus on target structures) ④ {r:ASPP}(enlarge the receptive field)
 M: MAFNet 대상: CT의 mandible · maxilla · skull · osteotomy line → virtual {r:Le Fort I osteotomy} · {r:metal artifacts} 극복
-M: 후상치조동맥 3D 탐지: MAE(Mean absolute error) · MRE(mean radial error) 비교 → {r:3D U-Net MSDS} 가장 작음(0.696 · 1.101) · help surgeons avoid vascular injury
+M: 후상치조동맥 3D 탐지: MAE({r:Mean absolute error}) · MRE({r:mean radial error}) 비교 → {r:3D U-Net MSDS} 가장 작음(0.696 · 1.101) · help surgeons {r:avoid vascular injury}
 
 ## Lesion Detection · Classification | 병소 탐지·분류 — 악골 낭·종양 YOLOv3 · 경동맥 석회화 CACSNet | 47-48,52-53 | 대상 4 · 지표 · skip connection 문장
 > 파노라마 한 장에서 낭·종양의 자리와 종류를, 경동맥 석회화의 유무와 모양을 — detection·classification·segmentation을 잇는 네트워크
@@ -543,9 +544,9 @@ M: 후상치조동맥 3D 탐지: MAE(Mean absolute error) · MRE(mean radial err
   - To automatically and precisely diagnose jaw multiple cysts and tumors ({r:DC, PC, OKC, AB}).
   - {r:Multiple diseases} of various sizes on both jaws.
   - {r:Superimposition} of the normal structures in the maxilla.
-  - Early and Accurate Diagnosis of Jaw Lesions: lead to earlier diagnosis and treatment planning, improving patient outcomes.
+  - {r:Early and Accurate Diagnosis} of Jaw Lesions: lead to earlier diagnosis and treatment planning, improving patient outcomes.
 - A framework for detection and classification of multiple diseases:
-  - Detection with data augmentation → Class 1 … Class N → Non maximum suppression → Classification → The highest confidence value.
+  - Detection with data augmentation → Class 1 … Class N → {r:Non maximum suppression} → Classification → The highest confidence value.
 - **YOLOv3 modified**:
   - Automatically {r:detecting and classifying} common odontogenic cysts and tumors on panoramic radiographs / 괄호 속 4: dentigerous cysts, periapical cysts, odontogenic keratocysts, and ameloblastomas.
   - YOLOv3: detection and classification.
@@ -572,9 +573,9 @@ F: 48
 # CACSNet (2024) — 파노라마의 경동맥 석회화 분류·분할
 - **Carotid Artery Calcification**:
   - {r:Stroke}: one of the major causes of death worldwide, and closely associated with {r:atherosclerosis of the carotid artery}.
-  - Carotid artery calcifcation (CAC) on Panoramic radiographs(슬라이드 철자 'calcifcation').
-  - Automatically and robustly classify and segment CACs with large variations in size, shape, and location, and overlapping with anatomical structures.
-  - Manual diagnosis of CAC on PR: subjective and expertise-dependent.
+  - {r:Carotid artery calcifcation (CAC)} on Panoramic radiographs(슬라이드 철자 'calcifcation').
+  - Automatically and robustly classify and segment CACs with {r:large variations in size, shape, and location}, and overlapping with anatomical structures.
+  - Manual diagnosis of CAC on PR: {r:subjective and expertise-dependent}.
 - CACSNet for classifcation and segmentation: Classification(Normal / Abnormal · {r:Global average pooling}) → Segmentation(Skip connection).
 - **CACSNet**: {r:Cascaded deep learning}: (classification + segmentation) by and CT-based annotation on PRs · In challenging imaging conditions suffering from anatomical overlaps, variability in CAC size and shape, and low contrast · Automatic identification and segmentation of CACs on PRs: allowing dental professionals to identify patients at high risk of {r:cerebrovascular events}.
 - 인용: Sci Rep. 2024 Jun 17;14(1):1389.
@@ -591,22 +592,22 @@ F: 53
 M: YOLOv3 modified (2020): {r:detection + classification} — dentigerous cysts · periapical cysts · odontogenic keratocysts · ameloblastomas(DC · PC · OKC · AB)
 M: YOLOv3 부품: {r:Skip connection}(mitigate spatial information loss by pooling layers) / {r:Multi-scale prediction}(detecting small lesions)
 M: YOLOv3 결과: Mean AP 0.79 → {r:0.88}(data augmentation) / classification Mean AUC {r:0.94} · AB sensitivity 71.7 가장 낮음
-M: CACSNet (2024): 파노라마 CAC {r:Cascaded}(classification → segmentation) · CT-based annotation / AUC {r:0.996} · Accuracy 0.985 · Dice 0.722
-M: CAC의 의미: stroke ← atherosclerosis of the carotid artery → PR = {r:dual-purpose tools}(dental + medical risk screening)
+M: CACSNet (2024): 파노라마 CAC {r:Cascaded}(classification → segmentation) · CT-based annotation / AUC {r:0.996} · Accuracy 0.985 · Dice {r:0.722}
+M: CAC의 의미: stroke ← atherosclerosis of the carotid artery → PR = {r:dual-purpose tools}(dental + medical risk screening) / identify patients at high risk of {r:cerebrovascular events} · screening tool for {r:systemic vascular disease}
 
 ## 2D vs 2.5D vs 3D · CNN vs Transformer | 차원·구조 비교 연구 — 상악동·병소 · 하악관 · 부비동 | 54-57 | 무엇이 최고였나
 > 같은 메모리 안에서 2D·2.5D·3D 중 무엇이 나은가 — 상악동은 2.5D 앙상블, 하악관은 3D U-Net, 부비동은 CNN + Transformer hybrid
 = 상악동·병소 = {r:2.5D majority ensemble}(DSC 0.973 · 0.875) / 하악관 {r:3D-UNet} · 부비동 {r:Hybrid}(CNN + Vision Transformer)
 # 상악동·병소(2023) — 2D vs 2.5D vs 3D segmentation
 - **Maxillary Sinus Lesions**:
-  - Lesions such as mucosal thickening, cysts, or other sinus pathologies: negatively impact maxillary sinus augmentation and implant placement.
+  - Lesions such as {r:mucosal thickening}, cysts, or other sinus pathologies: negatively impact maxillary sinus augmentation and implant placement.
   - Automatically detect and delineate both the {r:maxillary sinus (MS)} and {r:lesions (MSL)} in CBCT images.
-  - Supports risk assessment and safe treatment planning in posterior maxilla cases · Help avoid sinus perforation and implant failure.
+  - Supports risk assessment and safe treatment planning in posterior maxilla cases · Help avoid {r:sinus perforation and implant failure}.
 - 2D, 2.5D, and 3D segmentation networks:
   - Comprehensive and quantitative comparison of 2D, 2.5D, and 3D networks for the segmentation of the MS and MSL in CBCT images.
   - Under the same constraint of {r:memory capacity} for deep learning.
-  - {r:MSL by subtracting predictions of the maxillary sinus air region (MSA) from MS} to effectively segment MSLs with large variations in sizes, shapes, and locations.
-  - {r:2.5D networks} using {r:ensemble learning across orthogonal planes (axial, sagittal, coronal)}.
+  - MSL by {r:subtracting} predictions of the {r:maxillary sinus air region (MSA)} from MS to effectively segment MSLs with large variations in sizes, shapes, and locations.
+  - {r:2.5D networks} using {r:ensemble learning} across {r:orthogonal planes} (axial, sagittal, coronal).
 - 그림: (a) Axial 2D segmentation · (b) Axial · Sagittal · Coronal 2D → MS Ensemble · MSA Ensemble · (c) 3D segmentation / "Maxillary sinus, air region, and lesion in CBCT image".
 - 인용: BMC Oral Health. 2023 Nov 15;23(1):866.
 - {n:Maxilla 자체가 아니라 상악동과 내부 병소를 segmentation · 3D는 영상 부피가 커서 GPU 메모리가 많이 필요 → 같은 메모리 제한에서 2D·2.5D·3D 비교 · 2.5D = axial·sagittal·coronal의 2D 결과를 결합}.
@@ -616,7 +617,7 @@ F: 54
   - 그림 색: The ground truths of the MSL (yellow) (a) · The false negative (blue), false positive (red), and true positive (yellow) for the MSL.
   - 표: JC · DSC · PR · RC × MSA · MS · MSL × ResNet101 · DenseNet169 × Unanimous · Affirmative · Majority.
 - Clinical Applications and Significance:
-  - 2.5D networks using ensemble learning across orthogonal planes (axial, sagittal, coronal) show superior segmentation accuracy.
+  - 2.5D networks using ensemble learning across orthogonal planes (axial, sagittal, coronal) show {r:superior segmentation accuracy}.
   - Allow for automated, consistent segmentation, reducing workload and increasing reproducibility in diagnosis and treatment planning.
   - Making it feasible for clinical application replacing manual segmentation of sinus structures, time-consuming and subjective.
   - Enhances surgical safety, diagnostic efficiency, and treatment predictability in implant dentistry—especially in patients requiring {r:sinus lift} procedures.
@@ -641,8 +642,8 @@ F: 56
 - {n:CNN과 Vision Transformer를 결합한 hybrid network가 가장 정확하고 일관된 성능}.
 F: 57
 M: 2D vs 2.5D vs 3D: 상악동·병소(2023) = {r:2.5D majority ensemble}(DSC MS {r:0.973} · MSL {r:0.875}) / 하악관(2025) = {r:3D-UNet} best
-M: 상악동 연구 설계: same constraint of {r:memory capacity} / {r:2.5D} = ensemble across orthogonal planes(axial · sagittal · coronal) / MSL = MS 예측에서 MSA(maxillary sinus air region) 예측을 뺌
-M: 부비동 비교(2025): 대상 = FS · ES · SS · MS / 최고 = {r:Hybrid networks}(CNNs + Vision Transformers — {r:Swin UNETR} · {r:CoTr})
+M: 상악동 연구 설계: same constraint of {r:memory capacity} / {r:2.5D} = ensemble across orthogonal planes(axial · sagittal · coronal) / MSL = MS 예측에서 {r:MSA}(maxillary sinus air region) 예측을 뺌
+M: 부비동 비교(2025): 대상 = FS · ES · SS · MS / 최고 = {r:Hybrid networks}(combine {r:CNNs and Vision Transformers} — {r:Swin UNETR} · {r:CoTr})
 
 @G ⑥ III. From prediction to clinical decision support — 임상 결정 지원
 ## Periodontitis · Third Molar–Canal | 치주 골소실 단계 · 사랑니-하악관 협설·5형 관계 | 58-63 | 단계 판정 · SDM · 26 새 쪽 p.63
@@ -654,13 +655,13 @@ F: 58
 # Deep Learning Hybrid (2020) — 치주 골소실 자동 진단·단계
 - **Periodontitis**:
   - {r:Radiographic bone loss (RBL)} if {r:clinical attachment loss (CAL)} not available.
-  - Examiner independent periodontal evaluation: variability due to probing force, angulation, or operator experience.
+  - {r:Examiner independent} periodontal evaluation: variability due to probing force, angulation, or operator experience.
   - Automatic method for diagnosing and staging periodontitis on panoramic radiographs, {r:2017 World Workshop's staging criteria}.
   - Quantify or classify to stage the periodontitis.
 - A hybrid framework to detect and classify Periodontitis:
   - Detection: CNN × 3 → Boundary Detection · Boundary Detection · Principal Axis of Inertia → Periodontal bone level · CEJ level · Tooth long axis.
   - Classification: Tooth intersection length → {r:Percentage rate analysis}.
-- **Deep Learning Hybrid**: {r:Mask R-CNN}: detection and segmentation periodontal bone level and the CEJ level · A hybrid framework to detect and classify the periodontal bone loss of each individual tooth · Automated Diagnosis and Staging of Periodontitis: fully automated diagnosis of periodontal bone loss and staging of periodontitis.
+- **Deep Learning Hybrid**: {r:Mask R-CNN}: detection and segmentation periodontal bone level and the CEJ level · A {r:hybrid framework} to detect and classify the periodontal bone loss of each individual tooth · Automated Diagnosis and Staging of Periodontitis: fully automated diagnosis of periodontal bone loss and staging of periodontitis.
 - 인용: Deep Learning Hybrid Method to Automatically Diagnose Periodontal Bone Loss and Stage Periodontitis. Sci Rep. 2020 May 5;10(1):7531.
 - {n:치주염을 파노라마로 진단하고 단계까지 진단 · CEJ를 찾고 치아를 장축 방향으로 얼마나 내려갔는지를 detection하는 네트워크}.
 F: 59
@@ -679,8 +680,8 @@ F: 60
 # M3–MC 협설 관계(2023) — Distance-aware network
 - **3D relationship of third molar and inferior alveolar canal**:
   - Automatically classifying the {r:buccal-lingual relationship} of mandibular third molar (M3) to inferior alveolar canal (MC) in CBCT images.
-  - Prevention of Inferior Alveolar Nerve (IAN) Injury in M3 Extraction: relative position of M3 to MC, a key factor in assessing the risk of nerve damage.
-  - Manual identification and classification of the M3–MC relationship: labor-intensive, time-consuming, and prone to variability.
+  - Prevention of Inferior Alveolar Nerve (IAN) Injury in M3 Extraction: {r:relative position of M3 to MC}, a key factor in assessing the risk of nerve damage.
+  - Manual identification and classification of the M3–MC relationship: {r:labor-intensive, time-consuming, and prone to variability}.
   - Inferior alveolar nerve injury, occurs in about {r:0.35–8.4%} of impacted M3 extractions.
 - Distance-aware deep learning network:
   - Segmentation: CBCT image → Automatic ROI cropping → Data augmentation → Input image → Output image.
@@ -710,7 +711,7 @@ F: 62
   - {r:mAttUNet}: simultaneous segmentation of M3 and MC.
   - Generation of a {r:signed distance map} to encode geometric proximity.
   - {r:DenseAttNet}: combines CBCT anatomy and distance information.
-  - Dense attention and self-attention highlight critical interaction regions.
+  - Dense attention and self-attention highlight {r:critical interaction regions}.
   - Automatic classification into five M3–MC relationship types.
 - 인용: Automatic multi-class classification of 3D relationships between the mandibular third molar and canal on cone-beam computed tomography using a geometry-aware network / Dentomaxillofacial Radiology, Volume 55, Issue 5, July 2026(인용 글 일부가 가려짐 — 판독 불확실).
 F: 63
@@ -719,7 +720,7 @@ M: Deep Learning Hybrid (2020): {r:Mask R-CNN} = periodontal bone level · CEJ l
 M: 치주 결과: Dice PBL 0.93 · CEJ 0.91 · Teeth 0.91 / ICC Automatic–Professor {r:0.86} · Fellow 0.84 · Resident 0.82
 M: M3–MC 협설 (2023): segmentation → {r:signed distance map (SDM)} → buccal · lingual / CBCT + SDM = {r:100%} accuracy · sensitivity · specificity · AUC
 M: IAN injury: impacted M3 extractions의 {r:0.35–8.4%} / {u:파노라마 한계 = {r:superimposition and distortion}}
-M: {u:M3CNet (2026): two-stage geometry-aware 3D network — mAttUNet(M3 · MC segmentation) → signed distance map → DenseAttNet → 5-class(Type 1~5)}
+M: {u:M3CNet (2026): two-stage geometry-aware 3D network — {r:mAttUNet}(M3 · MC segmentation) → {r:signed distance map} → {r:DenseAttNet} → {r:5-class}(Type 1~5)}
 
 ## Surgical Planning · Forensic Estimation | 상악동 거상 계획 · 자연두부위치 · 3D 세팔로 계측점 · 성별·나이 추정 | 64-71 | 네트워크 ↔ 과제 · 26 새 쪽 p.68 · 26 바뀐 쪽 p.69-70
 > 수술 방식 고르기·머리 위치 맞추기·{u:3D 계측점 찍기}·나이와 성별까지 — CBCT·CT·파노라마에서 임상 결정을 돕는 네트워크
@@ -735,7 +736,7 @@ M: {u:M3CNet (2026): two-stage geometry-aware 3D network — mAttUNet(M3 · MC s
   - {r:C-Net}: Multi-channel input volume · Distance prior · Feature concatenation → ABC classification {r:A · B · B' · C · C'}.
 - **3D distance-guided network** — SinusC-Net, two stages of detection and classification:
   - D-Net(stage of anatomical landmark detection using {r:3D heatmap} approach) · C-Net(stage of classification, a {r:3D distance-guided network}).
-  - Cascaded volumetric regression network to detect five key anatomical landmarks (e.g., sinus floor, alveolar crest, CEJ).
+  - Cascaded volumetric regression network to detect {r:five key anatomical landmarks} (e.g., sinus floor, alveolar crest, CEJ).
   - Accurate Detection of Anatomical Landmarks in 3D CBCT Images: by learning both anatomical structure and spatial relationships between landmarks.
 - 인용: Sci Rep. 2023 Jul 19;13(1):11653.
 - {n:상악동에 임플란트를 식립할 때 sinus augmentation을 어떻게 할 것인가를 AI가 자동으로 판단}.
@@ -757,7 +758,7 @@ F: 64
 | Mean (SD) | 95.47 ± 0.93 | 96.98 ± 0.92 | 97.74 ± 0.75 | 0.87 ± 0.14 |
 - 그림 글: Landmark predictions with predicted (red) and ground truth (green dots) · The detection performance of five anatomical landmarks by SDR and MRE by the detection network of SinusC-Net.
 - Clinical Applications and Significance:
-  - High classification accuracy for surgical plans for maxillary sinus floor augmentation in implant surgery.
+  - {r:High classification accuracy} for surgical plans for maxillary sinus floor augmentation in implant surgery.
   - Reliable surgical decision support through deep learning classification: accurately predicted the most appropriate surgical plan of five approaches—including {r:GBR}.
   - Clinical efficiency and standardized decision-making: reduce clinician workload and subjectivity by automating a key step in implant planning.
   - AI bridging the gap between imaging and decision-making: more predictable, reproducible, and efficient workflows in digital implant dentistry.
@@ -792,9 +793,9 @@ F: 67
 - **2.5D multi-view network — Multi-view heatmap ensemble**:
   - {r:Axial, sagittal, and coronal} 2D networks.
   - U-Net with an {r:EfficientNet-B3} backbone.
-  - Direction-specific 2D heatmaps stacked into 3D heatmaps.
+  - {r:Direction-specific 2D heatmaps} stacked into 3D heatmaps.
   - {r:Soft voting} integrates multi-view probability maps.
-  - Global-to-local loss addresses foreground–background imbalance.
+  - {r:Global-to-local loss} addresses foreground–background imbalance.
   - Best performance: MRE {r:1.19 mm}, SDR {r:86.46% at 2 mm}.
 - 인용: Comparison of 2D, 2.5D, and 3D landmark localization networks for 3D cephalometry in CT images. BMC Oral …(뒤가 가려짐 — 판독 불확실).
 - {n:3D cepahlo하는 것(필기 철자 그대로)}.
@@ -802,12 +803,12 @@ F: 68
 # ForensicNet (2024) — 파노라마로 성별·나이 추정
 - **Sex and chronological age estimation**:
   - Sex and chronological age estimation essential for {r:forensic identification}.
-  - Panoramic radiographs provide broad information on teeth and maxillofacial structures.
+  - {r:Panoramic radiographs} provide broad information on teeth and maxillofacial structures.
   - Manual measurements, low reproducibility and observer-dependent bias.
   - An automatic method for simultaneous and reliable estimation of sex and age.
 - ForensicNet 그림: 'multi-task attention network' — Backbone → Age attention branch · Sex attention branch / CBAM = CAM + SAM(Channel attention module · Spatial attention module) / 범례 Conv block · Down-sampling layer · High-level feature map · Global average Pooling layer.
 - **ForensicNet**:
-  - Multi-task attention network: {r:EfficientNet-B3} backbone with separate sex and age attention branches.
+  - {r:Multi-task attention network}: {r:EfficientNet-B3} backbone with separate sex and age attention branches.
   - Simultaneously estimates sex and chronological age in {r:end-to-end manner}.
   - {r:CBAM} combines channel and spatial attention to identify relevant anatomical features.
   - {u:{r:Weighted multi-task loss} jointly optimizes age regression and sex classification}.
@@ -821,18 +822,19 @@ F: 69
   - EfficientNet-B3 나이대별 MAE: [15-20) 1.23±1.12 · [20-30) 2.08±1.84 · [30-40) 2.68±2.31 · [40-50) 2.96±2.49 / [50-60) 3.48±3.00 · [60-70) 3.45±2.80 · [70-80) 3.69±2.93(작은 글자 — 판독 불확실).
 - Clinical Applications and Significance:
   - Achieved age-estimation MAE of {r:2.93 years} and sex-classification accuracy of {r:99.2%}.
-  - {u:Accurate performance across a broad age range, including patients older than 50 years}.
-  - Rapid and objective estimation of sex and chronological age.
-  - Reduces the time, workload, and observer variability associated with manual forensic assessment.
-  - Attention-based learning to capture relevant dental and maxillofacial anatomical features.
+  - {u:Accurate performance across a {r:broad age range}, including patients older than 50 years}.
+  - {r:Rapid and objective estimation} of sex and chronological age.
+  - Reduces the time, workload, and {r:observer variability} associated with manual forensic assessment.
+  - {r:Attention-based learning} to capture relevant dental and maxillofacial anatomical features.
   - The efficiency, consistency, and reliability of forensic investigation workflows.
 F: 70
 # {u:IV. Generative AI in Dentistry — 다음 주}
 - How to evaluate whether AI actually improves dental decisions.
 - 다음 강의 'Generative AI in Dentistry'(261027)로 넘어감 [[GAI:1]] — {n:여기부터는 다음주에 · 뒷부분은 거의 슥슥 넘어가면서 설명}.
 F: 71
-M: SinusC-Net (2023): {r:D-Net} = 5 landmarks · 3D heatmap / {r:C-Net} = 3D distance-guided → ABC 5(A · B · B' · C · C') / accuracy 97% · AUC 0.95
+M: SinusC-Net (2023): {r:D-Net} = 5 landmarks · 3D heatmap / {r:C-Net} = 3D distance-guided → ABC 5(A · B · B' · C · C') / accuracy {r:97%} · sensitivity {r:92%} · specificity {r:98%} · AUC {r:0.95}
 M: 상악동 수술 선택: crestal vs lateral sinus elevation ← {r:residual bone height (RBH)} · five surgical approaches including GBR
-M: NHP-Net (2024): {r:Geometric deep learning} on {r:3D skull point clouds} · solely on CT(bite jigs · fiducial markers 없이) → rotation error {r:1.918° ± 1.099°}
-M: {u:3D cephalometry (2026): 2.5D multi-view(axial · sagittal · coronal) heatmap ensemble · soft voting → MRE 1.19 mm · SDR 86.46% at 2 mm / U-Net with an EfficientNet-B3 backbone · global-to-local loss(foreground–background imbalance)}
+M: NHP-Net (2024): {r:Geometric deep learning} on {r:3D skull point clouds} · {r:solely on CT}(bite jigs · fiducial markers 없이) → rotation error {r:1.918° ± 1.099°}
+M: {u:3D ceph 2D vs 3D 한계: 2D networks lack {r:volumetric context} / 3D networks require substantial {r:computational resources}}
+M: {u:3D cephalometry (2026): {r:2.5D multi-view}(axial · sagittal · coronal) heatmap ensemble · {r:soft voting} → MRE {r:1.19 mm} · SDR {r:86.46% at 2 mm} / U-Net with an EfficientNet-B3 backbone · {r:global-to-local loss}(foreground–background imbalance)}
 M: ForensicNet (2024): EfficientNet-B3 backbone · sex · age attention branches · CBAM(CAM + SAM) · end-to-end → MAE {r:2.93 years} · sex {r:99.2%} / {u:{r:Weighted multi-task loss} = age regression + sex classification}

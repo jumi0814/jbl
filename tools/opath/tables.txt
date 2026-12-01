@@ -201,7 +201,7 @@ H: Site | Median pain score (range) — 2 hours | p-value | Median swelling scor
 R: **Lip** | 2.0 (0–8.5) | 0.98 | {r:4.2} (0–10.0) — 최고 | —
 R: **Cheek mucosa** | 1.0 (0–5.0) | — | {r:0} (0–6.9) | —
 R: **Gums**(노랑 형광) | 1.0 (0–8.0) | 0.63 | {r:0} (0–6.0) | —
-R: **Palate** | 2.0 (0–8.2) | 0.76 | 0 (0–2.0) | —
+R: **Palate** | 2.0 (0–8.2) | 0.76 | {r:0} (0–2.0) | —
 R: **Tongue** | {r:0.3} (0–5.0) — 최저 | 0.71 | 3.0 (0–6.4) | 0.38
 R: **Floor of mouth** | {r:2.4} (0–4.3) — 최고 | — | 3.1 (0–3.7) | 0.14
 N: 26 캡처는 글자가 깨짐 — 같은 슬라이드인 25 자료로 수치 확인 · 26 화면에서 안 보이는 p-value 칸은 '—'.
@@ -319,7 +319,7 @@ N: 변형 대비 — 다섯 이름 나열 · 설명 → 이름(teratoma · 1 cm 
 #TBL 상악동 낭 4 — POMC · Sinus mucocele · Retention cyst · Antral pseudocyst | k=CYS | src=[[CYS:46]] [[CYS:47]] [[CYS:48]] [[CYS:49]] [[CYS:50]] [[CYS:51]] [[CYS:52]] [[CYS:53]]
 H: 기준 | Postoperative maxillary cyst (POMC) | Sinus mucocele | Retention cyst | Antral pseudocyst
 R: 정체 | {r:surgical ciliated cyst}(Gregory and Shafer 1958) · True cyst lined by respiratory epithelium · {n:엄밀한 의미의 cyst는 POMC 뿐} | separate cyst-like structure lined by epithelium | — | accumulation of {r:serum beneath the sinus lining}
-R: 원인 | sinus epithelium trapped in the wound during the closure of {r:Caldwell-Luc operation} | {r:obstruction of the sinus ostium} | {r:partial blockage of a seromucous gland duct} · invagination of the respiratory epithelium | {r:inflammatory exudate} under the maxillary sinus mucosa
+R: 원인 | sinus epithelium trapped in the wound during the closure of {r:Caldwell-Luc operation} | {r:obstruction of the sinus ostium} | {r:partial blockage of a seromucous gland duct} · invagination of the respiratory epithelium | believed to be caused by an {r:inflammatory exudate} under the maxillary sinus mucosa
 R: 내용물 | — | {r:mucus} | — | {r:serum, not mucus}
 R: 모양 · 영상 | Well-defined radiolucency between vital maxillary bicuspids · epithelium-lined cystic structure separate from the sinus | intraluminal pressure 증가 → distend the walls · {r:erode through bone} · CT(p.53) | small · {r:around the ostium} or within antral polyps · CT(p.53) | {r:dome-shaped radiopacity} · sessile elevation
 R: 임상 | {n:과거 상악동 수술력} | — | not evident clinically · discovered during histopathologic examination of antral polyps | {r:common} · routine radiographic examination · little clinical significance
@@ -366,7 +366,7 @@ R: **Osteoclast type** | — | — | Cementoblastoma · Central giant cell granu
 R: **Warthin-Finkeldey giant cell** | {r:Multinucleated lymphocytes} | — | rubeola(p.18) — pharyngeal tonsil lymphoid hyperplasia · Koplik spots | Tonsil의 giant cell = lymphocyte들이 aggregation | {jb:G01}
 R: **HSV 다핵 상피** | Multinucleated {r:epithelium} | margination of chromatin · ballooning degeneration · multinucleation | Herpes simplex(p.19) | 바이러스가 상피에 들어가면 clear한 세포 · 상피세포들이 뭉쳐 giant cell | —
 R: **Giant cell fibroma** | {r:Stellate-shaped multinucleated fibroblasts} | — | 혀 등쪽 exophytic nodule · 하악 설측 치은 papillary growth(papilloma와 혼동)(p.16) | Fibroblast들이 뭉쳐 형성 · stellated · 핵 2~5개 | —
-N: 슬라이드 p.3 형태학적 분류는 Foreign-body · Langhans · Touton · (osteoclast) · Reed–Sternberg 다섯 · Warthin-Finkeldey(p.18)·HSV(p.19)·Giant cell fibroma(p.16)는 p.15 목록에서 따로 다룸.
+N: 슬라이드 p.3 형태학적 분류는 Foreign-body · Langhans · Touton · (osteoclast) · Reed–Sternberg 다섯 · Giant cell fibroma(p.16)·Warthin-Finkeldey(p.18)는 p.15 'Giant cell' 목록에서 · HSV 다핵 상피(p.19)는 그 뒤 쪽에서 따로 다룸(p.15 목록엔 없음).
 N: 변형 대비 — 핵 배열 그림(p.3 a·b·c) → 종류 이름 · '무엇이 융합되나'(macrophage · epithelioid cell · lymphocyte · fibroblast · 상피세포)로 종류 맞히기.
 
 #TBL 질환 → giant cell 종류 — matching 한눈표 | k=GCL | src=[[GCL:6]] [[GCL:7]] [[GCL:8]] [[GCL:10]] [[GCL:12]] [[GCL:13]] [[GCL:14]] [[GCL:18]] [[GCL:19]] [[GCL:20]]
@@ -411,7 +411,7 @@ N: 변형 대비 — '방사선 치료가 금기인 병소 = Cherubism' · '수�
 
 #TBL 전체정리표 Immune-mediated oral mucosal diseases ① 분류·조직 소견·아프타·베체트·편평태선·태선양 접촉반응 | k=IMM | sum=1 | src=[[IMM:2]] [[IMM:3]] [[IMM:4]] [[IMM:5]] [[IMM:7]] [[IMM:8]] [[IMM:10]] [[IMM:11]] [[IMM:12]] [[IMM:14]] [[IMM:15]] [[IMM:17]] [[IMM:19]] [[IMM:20]]
 H: 항목 | 핵심(슬라이드) | 외울 목록·수치 | 함정·구별 | ★ 시험
-R: **구강점막질환 분류 6**(p.2) | Developmental(leukoedema) · Inflammatory(traumatic ulcer) · Reactive(linea alba) · Infectious(candidiasis) · {u:Neoplastic(SCC)} · Immunologic({r:lichen planus}) | 6 분류 · 예 하나씩 · {n:발육성 · 염증성 · 반응성 · 감염성 · 종양성 · 면역성} | {n:주변 점막과 비교하면 병소들은 전반적으로 붉고 하얗다} | —
+R: **구강점막질환의 분류 6**(p.2) | Developmental(leukoedema) · Inflammatory(traumatic ulcer) · Reactive(linea alba) · Infectious(candidiasis) · {u:Neoplastic(SCC)} · Immunologic({r:lichen planus}) | 6 분류 · 예 하나씩 · {n:발육성 · 염증성 · 반응성 · 감염성 · 종양성 · 면역성} | {n:주변 점막과 비교하면 병소들은 전반적으로 붉고 하얗다} | —
 R: **조직 소견 6**(p.3) | Hyperkeratosis · Acanthosis · Acantholysis · Epithelial atrophy · Ulcer · Subepithelial inflammation | {n:하얗게 = Hyperkeratosis · Acanthosis} / {n:붉게 = Epithelial atrophy · Subepithelial inflammation(신생혈관)} | 우리말 = 과각화증 · 극세포증 · 극세포분리증 · 상피 위축 · 궤양 / {n:궤양과 미란 = 둘 다 상피의 연속성 상실 · 궤양이 더 심함} | —
 R: **면역매개 질환 원인 3 · 질환 10**(p.4-5) | Autoimmunity(self antigens) · Hypersensitive reactions(typically harmless antigens) · Unknown | 원인 3 · 오늘 질환 10 | 자가면역 4 = 보통 천포창 · 점막 유천포창 · 후천성 수포성 표피박리증 · 만성 궤양성 구내염 / {n:다형홍반 · 양성 이동성 설염 = 자가면역 질환은 아님} | —
 R: **재발성 아프타성 구내염**(p.7·11) | 구강점막의 {r:가장 흔한 질환} · 임상증상과 징후에 따라 진단(특이 검사법이 없음) · 조직 = 상피 탈락(궤양) · {r:비특이적 nonspecific} · 치료 = 국소 또는 전신 스테로이드 | 세계 인구의 약 {r:15~20%} · 연관 전신질환 5: 베체트 증후군 · 셀리악병 · 크론병 · 영양결핍(엽산 · 비타민 B12 · 철분) · 면역결핍 | {n:대부분의 병소는 조직학적 소견으로 최종진단 — 재발성 아프타성 구내염은 조직 특징이 특이적이지 않아 임상증상과 징후로} | —
@@ -433,14 +433,14 @@ R: **만성 궤양성 구내염**(p.33-34) | 핵 단백질인 {r:ΔNp63α} 자�
 R: **다형홍반**(p.36-38) | 촉발인자 — 감염(e.g., {r:herpes virus}, mycoplasma pneumoniae) · 약물(antibiotics, analgesics) 등 · 피부 표적병소(bull's eye) · 구강 입술 출혈성 가피 | minor = 피부 + 구강점막 · major = 피부 + 두 개 이상의 점막 · SJS = 피부면적 10% 미만 · Toxic epidermal necrolysis = 30% 이상 | 조직 = 비특이적(다른 질환 배제) · 치료 = 촉발인자 제거 · 치은 침범 거의 없음 · {e:{n:입술 출혈성 가피 강조}} · {n:임상 유형으로는 시험문제가 나오지 않음} | {jb:I01}
 R: **양성 이동성 설염**(p.39-40) | = Geographic tongue = Erythema migrans · 매일 병소의 크기와 모양이 변함 · 중앙 사상유두 소실 → 홍반 · 경계부 아치형 백선 | 조직: 길어진 상피돌기 · 과부전각화증 · 먼로 미세농양 = {r:호중구(neutrophils)} 축적 | 치료: 국소 자극요인 제거 · 혓솔질은 피함 · {e:{n:가장 중요한 것 = 매일 변함}}(25년도에도 강조함) · {n:p.40은 수업에서 '패스'} | {jb:I06}
 R: **GVHD**(p.42) | 주로 동종(allogeneic) 골수이식 · HLA가 정확하게 일치하기 어려움 → 이식된 조혈줄기세포가 환자의 조직 공격 | 구강 = 미세한 망상형 백색 선조(편평태선과 유사) · 혀 · 구순점막 · 협점막 | 상피형성이상 · {r:편평세포암종} 발생 위험도 증가 | —
-R: **그 밖 5 · 진단 요약**(p.43-44) | Systemic lupus erythematosus(ANAs · butterfly rash) · Systemic sclerosis(microstomia) · Angioedema(Type I) · Crohn disease(granulomatous) · Wegener granulomatosis(strawberry gingivitis) | 진단 = Clinical information 4 → Histopathologic examination 3 | {n:p.43 그 밖 5 질환은 '나중에 참고'} | —
+R: **그 밖 5 · 진단 요약**(p.43-44) | Systemic lupus erythematosus(ANAs · butterfly rash) · Systemic sclerosis(microstomia) · Angioedema(Type I) · Crohn disease(granulomatous) · Wegener granulomatosis(strawberry gingivitis) | 진단 = Clinical information 4 → Histopathologic examination 3 | {n:p.43 그 밖 5 질환은 '나중에 참고'} | {jb:S01}
 N: 변형 대비: 자가항체 '붙는 자리'로 물으면 표적 3 행 · '면역형광 꼴'로 물으면 아래 '자가항체 표적·수포 위치·면역형광' 표 · '조직 소견 하나 → 질환'은 '조직 소견으로 질환 고르기' 표. [[IMM:24]] [[IMM:31]]
 
 #TBL 아프타 세 유형 — 소아프타 · 대아프타 · 헤르페스모양 | k=IMM | src=[[IMM:8]] [[IMM:9]] [[IMM:10]]
 H: 유형 | 직경 | 한 번에 | 지속 | 발생부위 | 치유·그 밖
 R: **(1) Aphthous minor 소아프타** | {r:1 cm 이하}(작음) | 다섯 개 이하 | {r:10~14일}간 · 7~10일 통증 | 비각화(nonkeratinized) 점막 — 입술 · 연구개 후방 · 혀의 복면과 측면 · 구강저(부착치은 · 경구개 · 혀의 등쪽면엔 잘 안 생김) | 얕고 예리한 분화구 · 기저부 황백색 + 홍반성 테두리(halo) · 재발성 아프타성 구내염의 대부분을 차지
 R: **(2) Aphthous major 대아프타** | {r:1~3 cm} 또는 그 이상 | 1~2 개 | 대개 {r:6주} 정도 | 주로 입술점막과 연구개 후방 | 치유 시 조직수축을 동반하는 {r:반흔조직(scar tissue)}
-R: **(3) Herpetiform aphthous ulceration** | {r:1~3 mm} | 수 개~수십 개 | 수 주에서 수 개월 | 비각화점막(감별점) | 일차 단순 헤르페스 감염으로 오진할 수 있음
+R: **(3) Herpetiform aphthous ulceration 헤르페스모양 아프타성 궤양** | {r:1~3 mm} | 수 개~수십 개 | 수 주에서 수 개월 | 비각화점막(감별점) | 일차 단순 헤르페스 감염으로 오진할 수 있음
 N: 대아프타 + 헤르페스모양 = 5% 이하 · cf. 외상에 의한 열상 = 1~2일 통증 후 5~6일 지나면 치유 · {n:소아프타는 2주 정도 지속 — 외상성 궤양보다 길다} · {e:{n:'비각화 점막'에 생긴다는 것이 중요한 특징}}. [[IMM:8]]
 
 #TBL 헤르페스모양 아프타성 궤양 vs 단순 헤르페스 — 감별 4 | k=IMM | src=[[IMM:10]]
@@ -455,7 +455,7 @@ N: 기출 0 — 헤르페스가 '촉발인자'인 질환은 다형홍반({jb:I01
 H: 구분 | (1) 망상형(reticular) | (2) 미란형(erosive)
 R: **모양** | 홍반성 배경에 얇은 백선이 망상 또는 레이스 형태(={r:Wickham striae} 선조) | {r:붉은 미란성 병소} 주위로 얇은 백선
 R: **부위** | 협점막, 전정부 > 혀, 치은 · 대개 {r:양측성} | 협점막, 전정부
-R: **증상** | 거의 없음 → 악화되어 미란 형성되면 민감해짐 | {r:자극적 음식}에 통증 호소
+R: **증상** | {r:거의 없음} → 악화되어 미란 형성되면 민감해짐 | {r:자극적 음식}에 통증 호소
 R: **진단** | 전형적인 양상을 보여 쉽게 진단 | 대부분 병소 주위 조직을 {r:생검}해야 정확한 진단 · 감별: 보통 천포창 · 점막 유천포창 · 캔디다증 · 홍반증(전암병소) · 편평세포암종
 R: **조직병리** | 과각화증 및 극세포증 · "saw-tooth" rete pegs · 림프구 band-like 침윤 · 시바트 소체(Civatte body) | 상피 위축(상피가 얇고 상피돌기가 없음) · 기저막의 액화(liquefaction) · 기저세포의 공포화(vacuolation)
 R: **치료** | {r:치료 불필요} | 국소 또는 전신 {r:스테로이드}
@@ -464,11 +464,11 @@ N: 면역형광(두 형 공통) = 섬유소원(fibrinogen)이 기저막을 따�
 #TBL 편평태선 · 태선양 접촉반응 · 만성 궤양성 구내염 — 닮은 셋 감별 | k=IMM | src=[[IMM:14]] [[IMM:15]] [[IMM:17]] [[IMM:19]] [[IMM:20]] [[IMM:21]] [[IMM:33]] [[IMM:34]]
 H: 구분 | 편평태선 | 태선양 접촉반응 | 만성 궤양성 구내염
 R: **원인·기전** | 기저세포를 파괴하는 T림프구(cytotoxic T cells [CD8+]) · 원인 알려지지 않음 | 치과수복물, 특히 치과용 {r:아말감}에 대한 과민반응({r:제4형} 과민반응-만성) | 핵 단백질(nuclear protein)인 {r:ΔNp63α}에 대한 자가항체
-R: **임상** | 망상형 Wickham striae · 대개 양측성 / 미란형 | 치과수복물과 {r:인접한 점막에만} 병소 발생 | 미란형 편평태선과 유사 · 50대 여성 · 혀 · 협점막 · 치은(박리성 치은염)
+R: **임상** | 망상형 Wickham striae · 대개 양측성 / 미란형 붉은 미란성 병소 + 얇은 백선 · 자극적 음식에 통증 | 치과수복물과 {r:인접한 점막에만} 병소 발생 | 미란형 편평태선과 유사 · 50대 여성 · 혀 · 협점막 · 치은(박리성 치은염)
 R: **침윤 세포** | 림프구(상피 하방 band-like) | 림프구 + {r:형질세포(plasma cells)} | 림프구 + {r:형질세포}
 R: **침윤 깊이** | 상피 하방 결합조직에 띠 모양 | 상피 하방 + {r:심부}(주로 혈관 주위 perivascular) | —
 R: **면역형광** | 섬유소원(fibrinogen) 기저막 + shaggy · IgG·IgM·IgA 음성 | — | 기저층·부기저층의 {r:핵}에 IgG
-R: **치료·경과** | 망상형 불필요 · 미란형 스테로이드 | 수복물 {r:제거 후} 병소 사라짐 | 스테로이드에 잘 반응하지 {r:않음} → {r:항말라리아제}(hydroxychloroquine)
+R: **치료·경과** | 망상형 불필요 · 미란형 스테로이드 | 수복물 {r:제거 후} 병소 사라짐 | {r:스테로이드에 잘 반응하지 않음} → {r:항말라리아제}(hydroxychloroquine)
 R: **기출** | — | {jb:I02} | {jb:I03}
 N: 변형 대비: '형질세포가 보이면' = 태선양 접촉반응 또는 만성 궤양성 구내염(편평태선 아님) · 태선양 접촉반응엔 면역형광 슬라이드 없음 — 빈 칸 — · {n:편평태선은 면역형광에서 fibrinogen, 만성 궤양성 구내염은 항체(p.34 필기)}. [[IMM:20]] [[IMM:34]]
 
@@ -479,7 +479,7 @@ R: **점막 유천포창** | {r:반부착반(hemidesmosome)}과 {r:기저막(bas
 R: **후천성 수포성 표피박리증**(EBA) | {r:제7형 교원질(type VII collagen)} — 부착원섬유(anchoring fibrils) | {r:기저세포층 하방} | H&E는 점막 유천포창과 유사 | 제7형 교원질에 IgG | 성인 · cf. 유전성 = 자가면역 아님 · 소아 | —
 R: **만성 궤양성 구내염** | 핵 단백질 {r:ΔNp63α} | 상피와 결합조직의 부착 방해(추정) | 편평태선과 유사 · 림프구 + 형질세포 | 기저층·부기저층의 {r:핵}에 IgG | 미란형 편평태선과 유사 · 스테로이드에 잘 반응하지 않음 → 항말라리아제 | {jb:I03}
 R: cf. **편평태선**(자가면역 질환 묶음 밖) | — (T림프구가 기저세포 파괴) | — | saw-tooth · band-like · Civatte body | {r:섬유소원(fibrinogen)} 기저막 + shaggy · IgG·IgM·IgA 음성 | 망상형 불필요 · 미란형 스테로이드 | —
-N: 면역형광 모식도(p.31) = Lichen planus Fibrinogen · Mucous membrane pemphigoid IgG, C3 · Pemphigus vulgaris IgG · 변형 대비: '기저막 아래 결합조직의 성분' 낱말은 EBA 글(부착원섬유가 치밀판을 하방 결합조직에 부착)과도 닮음 — JB 답은 점막 유천포창({jb:I05}) · 다른 강의 BX 면역형광 감별 4({jb:B04}). [[IMM:31]] [[IMM:32]]
+N: 면역형광 모식도(p.31) = Lichen planus Fibrinogen · Mucous membrane pemphigoid IgG, C3 · Pemphigus vulgaris IgG · 변형 대비: '기저막 아래 결합조직의 성분' 낱말은 EBA 글(부착원섬유가 치밀판을 하방 결합조직에 부착)과도 닮음 — JB 답은 점막 유천포창({jb:I05}) · 다른 강의 BX 면역형광 감별 4({jb:B04}) — BX p.34 사진 칸은 Pemphigus (Ig G/M & C3) · Pemphigoid (IgG & C3)(이 강의 p.31 모식도는 Pemphigus vulgaris = IgG). [[IMM:31]] [[IMM:32]] [[BX:34]]
 
 #TBL 다형홍반 — 촉발인자 · 임상유형 | k=IMM | src=[[IMM:36]] [[IMM:37]] [[IMM:38]]
 H: 구분 | 내용(슬라이드) | 상자 8-2. 다형홍반의 유발요인(그림)
@@ -559,14 +559,14 @@ R: **Diffuse sclerosing osteomyelitis** | From pericoronitis(증례) | Trismus �
 R: **Garré osteomyelitis** | 증식성 골막염을 동반한 {r:만성 골수염} | {r:무통성의 종창} · 구강내 절개로 협측골의 증대 | CT 피질골판 주위 현저한 신생골 형성 | 피질골 판(C) 상방 신생골 축적 · 신생골(NB) 다공성 구조 · 골모세포가 둘러싼 골소주 | {n:염증이 퍼지지 않고 골 재생 반응 지속 · 양파껍질 모양} | —
 R: **Alveolar osteitis(Dry socket)** | A postoperative complication following tooth removal · blood clot is lost before healing | pain · bad odor · bad taste · {r:Mandibular third molar} most often | — | — | {n:지나친 curetting이 원인으로 지목 · 항생제보다 조직을 잘 긁어내는 것이 중요} | {jb:J07}
 N: 빈 칸(—) = 이 자료에 글이 없음(만성 골수염 임상 · dry socket 방사선·조직은 슬라이드에 글 없음 — 지어 넣지 않음 · 경화성 골수염 조직은 p.33 사진뿐).
-N: 변형 대비 — 이름이 비슷한 셋(alveolar osteitis · condensing osteitis · osteomyelitis)을 정의 한 줄로 가르기 · 통증(급성 = 자발통 · Focal = 대개 무증상 · Garré = 무통성 종창 · dry socket = 심한 통증) · 신생골 양상(만성 = 골구 · Garré = 피질골판 주위 · Focal = 골밀도 증가).
+N: 변형 대비 — 이름이 비슷한 셋(alveolar osteitis · condensing osteitis · osteomyelitis)을 정의 한 줄로 가르기 · 통증(급성 = 자발통 · Focal = 대개 무증상 · Garré = 무통성 종창 · dry socket = pain) · 신생골 양상(만성 = 골구 · Garré = 피질골판 주위 · Focal = 골밀도 증가) · dry socket의 통증 = {n:발치 후 골재생이 충분히 일어나지 않아 심각한 통증}.
 
 #TBL 연조직으로 퍼지는 감염과 배농 — 배농로 · 농적 · 누공 · 봉와직염 · Ludwig's angina · 방선균증 · Noma | k=INF | src=[[INF:15]] [[INF:16]] [[INF:20]] [[INF:21]] [[INF:22]] [[INF:23]] [[INF:24]] [[INF:25]] [[INF:27]] [[INF:28]]
 H: 병소·용어 | 정의(슬라이드) | 부위 | 소견·증상 | 원인·균 | 필기 풀이 | ★ 시험
 R: **배농로(Sinus tract)** | 심부 급성 병소로부터 조직 또는 골을 통한 {r:표면 개구공}까지의 배출 경로 | 배농 경로 5(치은 표면 · 구개부 · 상악동 · 협측 연조직 공간 · 구강저) — 치근단의 해부학적 위치에 따라 | — | — | 골에 생긴 염증이 밖으로 퍼져나가는 것 · 몸 밖으로 보이는 것은 전부 sinus tract | {jb:J02}
 R: **농적(Parulis)** | 배농로가 표면에 도달하는 위치의 치은상에 나타나는 {r:반원상의 결절} | 치은 표면 — 그림 3-39 A = 실활된 상악 우측 제2소구치 주위 치은 | 상피 하방 화농성 삼출액(S) 축적 | — | Gumboil — host response가 잘 작동해서 생김(좋음) | —
 R: **누공(Fistula)** | {r:상피조직으로 이장된 두 개의 표면} 사이 조직이 파괴되어 야기된 비정상적인 통로 또는 배출 경로 | — | — | — | 체내 강과 강의 연결 · 정상 구조물을 지칭하는 경우가 많음 | —
-R: **봉와직염(Cellulitis)** | 근육 다발을 분리하는 {r:근막층}을 따라 광범위하게 확산된 화농성 삼출액 → 구강 및 안면부 연조직의 통증성 종창 | 협측 치근의 위(상악)와 아래(하악) 연조직 공간 | 조직 '03-07' — skeletal muscle cell 사이 염증 | — | 근육 자체가 아니라 근막을 따라 전파 · 심한 통증 | {jb:J05}
+R: **봉와직염(Cellulitis)** | 근육 다발을 분리하는 {r:근막층}을 따라 광범위하게 확산된 화농성 삼출액 → 구강 및 안면부 연조직의 통증성 종창 | 협측 치근의 위(상악)와 아래(하악) 연조직 공간 | 조직 '03-07' — {n:skeletal muscle cell 사이 염증 다수} | — | 근육 자체가 아니라 근막을 따라 전파 · 심한 통증 | {jb:J05}
 R: **Ludwig's angina** | {r:구강저 후방} 근막층 공간을 침범하는 {r:기도 폐쇄성 봉와직염} | sublingual, submaxillary fascial spaces → spaces in the neck | tense and hard · Septic fever · Edema · foetor ex ore | dental abscess or tooth extraction · alpha-hemolytic streptococci, Staphylococci, bacteroides species | 우선 기도 확보가 가장 중요 · 목이 부은 것은 pus가 찬 것이 아니라 터진 것 | {jb:J05} {jb:J01}
 R: **Cervicofacial actinomycosis** | Discharge of pus contains visible yellow granules — {r:sulphur granules} | 하악우각부 피부 누공 | 적자색 판상 경결감 또는 결절상 한국성 병소 → 농양 · 곤봉상의 방선균괴 · 포말세포 | Actinomyces israelii · Arachnia propria · Actinobacillus actinomycetemcomitans · Nocardia spp. | fungus로 착각 · 내성균으로 다시 발견 | {jb:J06}
 R: **Noma** | — | inner cheek and gum(그림 라벨) | Sores on mucous membrane | Noma clone 세균들(그림) | 특정 세균의 광범위한 조직괴사 · 영양 상태 나쁜 국가 · 심한 흉터 | —
@@ -789,7 +789,7 @@ R: **Ameloblastic fibro-odontoma(Case 7)** | {u:연조직 = {r:법랑모세포 �
 R: **Odontogenic myxoma(Case 8)** | {u:절단면 젤과 같은(gelatinous) 점액성 성분 · 바탕 {r:점액성 기질(myxoid stroma)} · {r:별 모양(stellate)} 또는 방추형 간엽세포 산발} | 조직 3: 절단면 · 바탕 · 종양세포 | {e:{n:가장 중요한 것은 ground가 myxoid}} · {n:stellate cell은 시편에 따라 잘 안 보이기도} | {jb:D02} {jb:D01}
 R: **옛 기출 — 파노라마 감별** | JB 해설 열쇠말 "If the lesion shows multilocular radiolucency"(다방성 · Radiolucency) | 감별 세 가지 = Ameloblastoma · Odontogenic myxoma · Keratogenic Odontogenic Tumor (OKC) / 조직 사진 = Odontogenic myxoma | OKC는 26 덱에 없음(낭 강의 몫) · JB 해설 "2019 년 파노라마 사진은 … 이 두가지 사진이라면 답은 Ameloblastoma" | {jb:D01} {jb:D02}
 R: **옛 기출 — 방사선 소견 '가장 관련없는'** | 치근흡수 심하고 전방부 — 답 미복원("?") | 26 덱 '전방부' = 복합 치아종(p.18) · '치근흡수'는 26 덱에 없음 | JB 해설 = Multilocular · unilocular · radiopacity 단서로 rule-out | {jb:D03}
-N: 출처 — 26 오규영 PDF(261113 수정본) p.1-24 · 시험 열 = 이 강의 기출 3문항 전부({jb:D01} 24·22 · {jb:D02} 21·19·17 · {jb:D03} 20 — 홍성두 교수 출제 시절 · D03 출제 교수 미상) · 제목의 '범위 · 3분류 · AF · 외배엽성 간엽'은 옛 표 이름(표 닻 — 그대로 둠) — 26 덱은 종양마다 기원 분류를 적지 않음.
+N: 출처 — 26 오규영 PDF(261113 수정본) p.1-24 · 시험 열 = 이 강의 기출 3문항 전부({jb:D01} 24·22 · {jb:D02} 21·19·17 · {jb:D03} 20 — 홍성두 교수 출제 시절 · 20년 출제 교수 미상) · 제목의 '범위 · 3분류 · AF · 외배엽성 간엽'은 옛 표 이름(표 닻 — 그대로 둠) — 26 덱은 종양마다 기원 분류를 적지 않음.
 N: 변형 대비 — 영상 → 진단(Case 1~8) · 조직 → 이름(역극성 · rosette · Liesegang · amyloid · ghost cell · myxoid) · 짝 구별(여포형 ↔ 망상형 · 강형 ↔ 내강형 ↔ 벽재형 · 복합 ↔ 복잡) · 26 강조 열쇠말 빈칸.
 
 #TBL Ameloblastoma 형 비교 — conventional · unicystic · peripheral · metastasizing · ameloblastic carcinoma | k=ODT | src=[[ODT:4]] [[ODT:5]] [[ODT:7]] [[ODT:8]] [[ODT:9]]
@@ -801,13 +801,13 @@ R: **단낭성 — 2) 내강형/망상형 intraluminal/plexiform** | 일부 이�
 R: **단낭성 — 3) 벽재형 mural** | 일부 이장상피가 {r:섬유성 피막조직 내로 침범} | {n:낭 구조에도 palisading · reverse polarity 보임(p.9)} | {r:적출 후 변연절제술} | —
 N: 26 자료 = 보통 법랑모세포종 여포형·망상형(p.4-5) + 단낭성 조직학적 유형 3(p.7-9) · 제목의 peripheral · metastasizing · ameloblastic carcinoma는 26 덱에 없음(옛 표 이름 — 표 닻으로 그대로 둠).
 N: 단낭성 영상 조건 — {n:영상학적으로 하나의 cystic structure를 의미하는 Radiolucent lesion · 이름이 unicystic이니까 multilocular 하면 안 됨(26 필기 p.7)} [[ODT:7]]
-N: 변형 대비 — '뚜렷한 역극성을 보이지 않는 형'(망상형) · '적출 후 변연절제술이 필요한 형'(벽재형) · '이장상피가 내강 내로 돌출'(내강형) ↔ '섬유성 피막조직 내로 침범'(벽재형) · 26 강조 = {e:reverse polarity · peripheral palisading}(p.4)(25년도에도 강조함).
+N: 변형 대비 — '뚜렷한 역극성을 보이지 않는 형'(망상형) · '적출 후 변연절제술이 필요한 형'(벽재형) · '이장상피가 내강 내로 돌출'(내강형) ↔ '섬유성 피막조직 내로 침범'(벽재형) · 26 강조 = {e:{n:reverse polarity · peripheral palisading(p.4)(25년도에도 강조함)}}.
 
 #TBL 조직 사진 '뭘까요?' — 이 강의 치성종양 조직 열쇠말 | k=ODT | src=[[ODT:4]] [[ODT:5]] [[ODT:8]] [[ODT:11]] [[ODT:13]] [[ODT:15]] [[ODT:19]] [[ODT:21]] [[ODT:23]]
 H: 종양(Case) | 조직 열쇠말(슬라이드) | 필기 풀이 | 헷갈리는 것·구별 | 기출
 R: **Ameloblastoma(Case 1)** | epithelial islands · 섬 바깥 {r:역극성} 법랑모세포 울타리 배열 · 섬 안 {r:성상세망} 유사 세포 느슨 | {e:Reverse polarity가 가장 중요 · peripheral palisading도 중요}(25년도에도 강조함) | 망상형 = 그물망 · 얇은 끈 · 역극성 뚜렷하지 않음 | {jb:D01} {jb:D02}
 R: **Unicystic ameloblastoma(Case 2)** | 이장상피 울타리 기저세포 역극성 · 내강 내로 돌출(내강형) · 섬유성 피막조직 내로 침범(벽재형) | Cystic structure에도 palisading · reverse polarity | 보통형 = 상피 섬 / 단낭성 = 낭을 이장하는 상피 | —
-R: **AOT(Case 3)** | 방추형 상피세포 · {r:rosette-like}(장미송이) · {r:duct-like}(둥근 도관) · {r:두꺼운 섬유성 결합조직 피막} · 둥근 석회화 물질 | {e:rosette like structure가 중요 · 그 안 calcification = snowflake appearance}(25년도에도 강조함) | 석회화 = rosette 안(AOT) ↔ Liesegang ring(CEOT) | —
+R: **AOT(Case 3)** | 방추형 상피세포 · {r:rosette-like}(장미송이) · {r:duct-like}(둥근 도관) · {r:두꺼운 섬유성 결합조직 피막} · 둥근 석회화 물질 | {e:rosette like structure가 중요 · 그 안 calcification = snowflake appearance}(25년도에도 강조함) | 석회화 = Liesegang ring(CEOT) ↔ {n:rosette 안(AOT)} | —
 R: **CEOT(Case 4)** | 세포간교 뚜렷한 {r:다각형} 상피 판상 · 다형성 · 과염색상 but 유사분열 없음 · {r:Liesegang ring calcifications} · 균일한 호산성 {r:amyloid}(Congo red 양성) | 상피 2종류 = clear cell(핵만 · 세포질 빔) · cytoplasmic cell | 다형성 · 과염색상이 있어도 유사분열은 없음 | —
 R: **COC(Case 5)** | 상피성분 ameloblastoma 유사 · {r:유령세포(ghost cells)} = 핵이 소실된 호산성 상피세포(성상세망 유사 부위) · 석회화 물질(상피와 결합조직 내) | {e:Ghost cell 정도만 강조} | 상피는 ameloblastoma 유사 — ghost cell로 가름 | —
 R: **Odontoma(Case 6)** | 복합 = 법랑질 · 상아질 · 치수조직의 {r:일정한 배열} / 복잡 = 법랑질 · 상아질 · 치수조직이 {r:불규칙하게 배열된 덩어리} | 전부 읽고 넘어가심 | 복합(일정한 배열) ↔ 복잡(불규칙 덩어리) | —
@@ -858,12 +858,12 @@ N: 변형 대비 — 부위 바꿔 묻기(전방부 ↔ 구치부) · 영상 바
 #TBL 전체정리표 Oral Potentially Malignant Disorders ① 총론·백반증·악성 전환 위험 | k=OPMD | sum=1 | src=[[OPMD:2]] [[OPMD:3]] [[OPMD:4]] [[OPMD:5]] [[OPMD:6]] [[OPMD:7]] [[OPMD:8]] [[OPMD:9]] [[OPMD:10]] [[OPMD:11]]
 H: 항목 | 핵심(슬라이드) | 외울 목록·수치 | 함정·구별 | ★ 시험
 R: **OPMD 정의(WHO)** | a heterogeneous group of clinically defined conditions associated with a {r:variable risk} of progression to {r:oral squamous cell carcinoma} / potentially malignant = the risk for cancer development is increased but {r:not inevitable} | worldwide prevalence {r:4.5%} · overall malignant transformation rate approximately {r:8%} · ex. PVL {r:44-100%} | 22·21년 꼴 = 정의 + 가장 빈번한 질환 2개 · 23·24년 꼴 = + 조직 · {n:26 수업은 간단하게 읽고 넘어감 — 그래도 5년 연속 기출} | {jb:O01}
-R: **BOX 10.3 OPMD 10가지** | ① Leukoplakia ② Proliferative verrucous leukoplakia ③ Erythroplakia ④ Erythroleukoplakia ⑤ Oral submucous fibrosis ⑥ Actinic cheilosis ⑦ Palatal lesions associated with reverse smoking ⑧ Smokeless tobacco keratosis ⑨ Oral lichenoid pathoses ⑩ Heritable conditions with cancer predisposition | Oral lichenoid pathoses 4 = oral graft-vs-host disease · oral lupus erythematosus · oral lichen planus · oral lichenoid lesions / Heritable 7 = Fanconi anemia · dyskeratosis congenita · xeroderma pigmentosum · Li Fraumeni syndrome · Bloom syndrome · ataxia telangiectasia · Cowden syndrome | most common OPMD는 Leukoplakia 하나(p.4) · {n:Oral submucous fibrosis → 우리나라에서 거의 잘 안 생김(씹는 담배를 많이 쓰는 동남아 등에서 호발)} | —
+R: **BOX 10.3 OPMD 10가지** | ① Leukoplakia ② Proliferative verrucous leukoplakia ③ Erythroplakia ④ Erythroleukoplakia ⑤ Oral submucous fibrosis ⑥ Actinic cheilosis ⑦ Palatal lesions associated with reverse smoking ⑧ Smokeless tobacco keratosis ⑨ Oral lichenoid pathoses ⑩ Heritable conditions with cancer predisposition | Oral lichenoid pathoses 4 = oral graft-vs-host disease · oral lupus erythematosus · oral lichen planus · oral lichenoid lesions / Heritable 7 = Fanconi anemia · dyskeratosis congenita · xeroderma pigmentosum · Li Fraumeni syndrome · Bloom syndrome · ataxia telangiectasia · Cowden syndrome | most common OPMD는 Leukoplakia 하나(p.4) · {n:Oral submucous fibrosis → 우리나라에서 거의 잘 안 생김(씹는 담배를 많이 쓰는 동남아 등에서 호발)} | {jb:O01}
 R: **Leukoplakia 정의·역학** | Leuko (white) + plakia (patch) · a white patch or plaque that cannot be characterized clinically or pathologically as any other disease; {r:a diagnosis of exclusion} · called "precancerous or premalignant lesion" in the past | {r:most common OPMD} — prevalence {r:4.1%} (1.5-4.3%) · malignant transformation rate {r:4-22%} · Male predilection 60-80% · older than 40 years (average age=60) | OPMD 전체 수치(4.5% · 8%)와 구별 · {n:항상 다른 질환들을 전부 배제한 뒤에 사용할 수 있는 용어} | {jb:O01}
 R: **백반증 조직** | Hyperkeratosis = A thickened {r:keratin layer} (hyperparakeratosis or heperorthokeratosis) / Acanthosis = A thickened {r:spinous layer} | {n:하얘지는 이유 — 상피 하방 결합조직의 collagen 증가 · 상피가 두꺼워짐} | JB 해설 "조직학적 특징은 수업시간에 강조하신 부분입니다 !" | {jb:O01}
 R: **임상형** | homogeneous leukoplakia ↔ non-homogeneous, granular leukoplakia(조직 {r:early invasive SCC}) | {n:임상 경험이 좀 있으면 딱 보고 병소의 수준을 가늠} | {n:양상이 다양한 경우 여러 군데를 biopsy} · nonhomogeneous type = 발암 위험률이 높은 경우 ⑤ | —
 R: **고위험 부위·시기·조직** | HIGH-RISK SITES {r:Floor > tongue > lip} > palate > buccal > vestibule > retromolar · 보통 백반증이 처음 발생한 후 {r:2-4년} 내 악성 전환 | epithelial dysplasia 동반한 경우 악성 전환 가능성 증가 · malignant transformation rate = {r:12%} (meta-analysis) | p.9 같은 임상 백반증의 조직 2 — Hyperkeratosis and acanthosis / Epithelial dysplasia, moderate | {jb:O05}
-R: **Epithelial dysplasia 등급** | mild · moderate · severe / Carcinoma in situ = {r:entire thickness} of dysplasia · but {r:no invasion} | {n:단계가 올라갈수록 malignant transformation 가능성 높아짐} | {n:요즘은 Carcinoma in situ 대신 severe epithelial dysplasia라는 용어를 쓰는 추세} · no invasion = CIS ↔ invasion = SCC | —
+R: **Epithelial dysplasia 등급** | mild · moderate · severe / Carcinoma in situ = {r:entire thickness} of dysplasia · but {r:no invasion} | {n:단계가 올라갈수록 malignant transformation 가능성 높아짐} | {n:요즘은 Carcinoma in situ 대신 severe epithelial dysplasia라는 용어를 쓰는 추세} · no invasion = CIS ↔ {n:invasion = SCC} | {jb:O03}
 R: **발암 위험률이 높은 백반증 5** | Leukoplakia 병소 중에서도 발암 위험률이 높은 경우: ① 수 년 이상 지속된 병소 ② {r:여성 환자} ③ {r:비흡연자} ④ 구강저 및 혀 ventral에서 발생한 병소 ⑤ nonhomogeneous type (erythroleukoplakia) | + p.8 epithelial dysplasia 동반 = 조건 하나 더 · {e:{n:26 필기 "이 항목들은 잘 기억하셔야 겠죠?"}} | JB 해설 "암이 남성과 흡연자에서 호발하기 때문에, 되레 여성환자와 비흡연자에서" 더 위험 · '남성·흡연자'로 바꾼 함정 | {jb:O04} {jb:O05}
 N: 출처 — 26 윤혜정 PDF(261002) p.1-11(25 자료와 같은 슬라이드) · 시험 열 = 이 구역 기출 {jb:O01}(24·23·22·21·20) · {jb:O04}(21·20) · {jb:O05}(20) · ②표와 합쳐 이 강의 기출 6문항 전부.
 N: 변형 대비 — 정의 문장 빈칸(variable risk · oral squamous cell carcinoma · not inevitable) · 수치 맞바꾸기(4.5% ↔ 4.1% · 8% ↔ 4-22% · 12%) · 고위험 부위 순서 · 발암 위험 조건 ↔ 병소(양쪽 방향) · '남성·흡연자'로 바꾼 함정.
@@ -906,7 +906,7 @@ N: 변형 대비 — 수치 맞바꾸기(4.5% ↔ 4.1% · 8% ↔ 4-22% · up to 
 H: 조건(슬라이드) | 쪽 | 풀이(JB 해설 · 26 필기) | 기출
 R: epithelial dysplasia 동반한 경우(rate {r:12%}) | p.8 | {n:SCC – basement membrane을 invasion해야 함(epithelial dysplasia의 예시)} | {jb:O05}
 R: ① {r:수 년 이상} 지속된 병소 | p.11 | — | {jb:O04} {jb:O05}
-R: ② {r:여성} 환자 | p.11 | JB 해설 — 암이 남성과 흡연자에서 호발하기 때문에, 되레 여성환자에서 이유없는 백색병소가 더 발암위험률이 높음(p.4 Male predilection 60-80%) | {jb:O04} {jb:O05}
+R: ② {r:여성} 환자 | p.11 | JB 해설 — 암이 남성과 흡연자에서 호발하기 때문에, 되레 여성환자에서 이유없는 백색병소가 더 발암위험률이 높음(백반증 자체는 p.4 Male predilection 60-80%) | {jb:O04} {jb:O05}
 R: ③ {r:비흡연자} | p.11 | JB 해설 — 같은 까닭으로 비흡연자의 이유없는 백색병소가 더 위험 | {jb:O04} {jb:O05}
 R: ④ 구강저 및 혀 {r:ventral}에서 발생한 병소 | p.11 | 고위험 부위 Floor > tongue(p.8)와 같은 축 | {jb:O04} {jb:O05}
 R: ⑤ {r:nonhomogeneous} type (erythroleukoplakia) | p.11 | non-homogeneous, granular leukoplakia — 조직 early invasive SCC(p.7) | {jb:O04} {jb:O05}
@@ -1011,7 +1011,7 @@ N: 변형 대비: 크기 순 이름(petechiae → purpura → ecchymosis) · '�
 
 #TBL Diffuse pattern 3 — 원인 · 슬라이드 단서 · 기전 | k=PIG | src=[[PIG:15]] [[PIG:16]]
 H: Diffuse pattern | p.15 분류 | 슬라이드 단서 | 필기 풀이 — 기전
-R: **Smoker’s melanosis** | Smoking | — | 흡연 시 free radical 발생 → 멜라닌이 흡착해 방어 → 보호 작용으로 melanocyte가 melanin pigment 증가 · 흡연자는 전방부 순측 치은에 더 특징적
+R: **Smoker’s melanosis** | Smoking | — | 담배에 의한 자극이 멜라닌을 자극해 전반적으로 착색(p.15) · 흡연 시 free radical 발생 → 멜라닌이 흡착해 방어 → 보호 작용으로 melanocyte가 melanin pigment 증가 · 흡연자는 전방부 순측 치은에 더 특징적
 R: **Peutz-Jeghers syndrome** | Syndrome-related | {r:STK11 mutation} | 종양억제 유전자의 mutation · 장에 다발성 용종이 발생하고 암으로 쉽게 전환 · Melanocyte에 대한 자극도 증가 → Pigmentation
 R: **Addison disease** | Systemic | {r:ACTH & MSH ↑} | Hypoadrenocorticism(부신피질 기능 저하증) → ACTH 분비 증가 → MSH(멜라노사이트 자극 H)도 증가 → 착색
 N: 기출 — Diffuse 3은 Oral melanocytic lesion 답 목록 {jb:P02} · Peutz-Jeghers 객관식 {jb:M03}(구강점막질환(1) — 3) STK11 유전자 돌연변이 ○).
@@ -1037,7 +1037,7 @@ N: 변형 대비: 세 단계 순서 · 'radial growth'가 붙는 단계 · 결�
 
 #TBL Amalgam tattoo vs Graphite tattoo — 24년 증례 | k=PIG | src=[[PIG:29]] [[PIG:30]] [[PIG:31]] [[PIG:32]] [[PIG:33]] [[PIG:34]]
 H: 구분 | Amalgam tattoo | Cf. Graphite tattoo
-R: 혈관 주변 | {r:Encircling vascular channels: reticulin fibers} — {n:혈관 바깥 reticulin fiber를 따라 착색 · 돌돌 말린 것처럼 모인 파티클} | {n:혈관 주변 reticulin fiber의 착색이 보이지는 않음}
+R: 혈관 주변 | Encircling vascular channels: {r:reticulin fibers} — {n:혈관 바깥 reticulin fiber를 따라 착색 · 돌돌 말린 것처럼 모인 파티클} | {n:혈관 주변 reticulin fiber의 착색이 보이지는 않음}
 R: 착색물질 주위 | Lymphohistiocytic inflammatory infiltrate and {r:foreign body reaction} — {n:흑갈색 덩어리를 핵 여러 개인 giant cell이 둘러쌈} | {n:까만 착색물질 주위로 염증세포들이 존재}
 R: 결합조직 | {r:brown pigmentation} and large particles with mild inflammation and fibrosis — {n:yellowish brown 착색 · 오래되면 섬유조직 착색} | —
 R: {n:이유} | {n:아말감에는 은 성분 · 은(ag)은 혈관 주변 reticulin fiber와 잘 결합} | —
@@ -1057,8 +1057,8 @@ R: **3. 수술소견** | {u:수술 당시 관찰되는 병소의 특징} · 주�
 R: **4. 병력 및 임상소견** | 병력과 증상 조사 필수 + 임상 소견의 정확한 용어 | 병력 = onset 및 경과 · 진단 history · Past medical/dental history / 임상적 특징 = 경계·크기·개수 · 점막 병소의 형태 · 표면 · 색깔 · 촉진 | 1개 부위만 생검해도 같은 양상의 병소가 다른 부위에 있으면 {r:반드시 명시} · {n:나만 아는 용어 금지} | —
 R: **5. 임상진단** | 최종진단(final diagnosis)이 아닌 임상적 추정진단(impression) | 임상 및 영상소견 바탕 · 가능성이 높은 진단명 열거 | {n:가장 가능성이 높은 질환으로} | —
 R: **의뢰서 예시 5장** | 슬라이드 '누락된 정보' | p.13 수술소견 · 병력 · 임상소견 / p.14 과거조직검사여부 · 수술소견 · 병력 · 임상소견 / p.15 과거조직검사여부 · 병력 / p.16 과거조직검사여부 / p.17 과거조직검사번호 | 가장 자주 빠진 칸 = {r:과거조직검사여부} · {r:병력}(각 3장) · p.16·17 = 이외 작성 내용 우수 | —
-R: **결과보고서 해석** | 조직병리 검사 보고서: 임상 진단명 → 육안소견 → 검사 → 진단 → 참조 | 검사 = 염색(1H&E · 1PAS · 1CK7 …) / 진단 = 부위, 수술(생검) 이름; 진단명 / 참조) PAS: fungal hyphae (+) | {e:{n:아래 칸(검사·진단)의 내용이 더 중요}} · {n:PAS = candida의 hyphae 확인} | {jb:B01} · {jb:B03}(PAS — Biopsy 강의 기출)
-R: **암 보고서** | Cancer 환자 = TNM staging을 위한 과정 | SCC 진단 8 = size of tumor · metastasis in regional lymph nodes · surgical resection margins · involvement of the underlying bone · perineural invasion · vascular invasion · Stage · no tumor.(E) | 예 = pT4aN0cM0: Stage IVA | —
+R: **결과보고서 해석** | 조직병리 검사 보고서: 임상 진단명 → 육안소견 → 검사 → 진단 → 참조 | 검사 = 1H&E · 1PAS · 1CK7 … · {n:여러 가지 염색법} / 진단 = 부위, 수술(생검) 이름; 진단명 / 참조) PAS: fungal hyphae (+) | {e:{n:아래 칸(검사·진단)의 내용이 더 중요}} · {n:PAS = candida의 hyphae 확인} | {jb:B01} · {jb:B03}(PAS — Biopsy 강의 기출)
+R: **암 보고서** | 진단 칸 = Squamous cell carcinoma, well-differentiated + 1)~8) 항목 · {n:Cancer 환자 = TNM staging을 위한 과정} | SCC 진단 8 = size of tumor · metastasis in regional lymph nodes · surgical resection margins · involvement of the underlying bone · perineural invasion · vascular invasion · Stage · no tumor.(E) | 예 = pT4aN0cM0: Stage IVA | —
 R: **의뢰서 작성 실습** | 채취부위 · 수술명 · 임상소견(영상소견 포함) · 임상진단 네 칸 | 줄 그은 칸 = 수술소견 · 병력 · 증례 사진 p.24-28 | 증례 답은 자료에 없음 | —
 N: 변형 대비: 기출 1문항(19 — 참고 기출)은 필수 임상 정보 5 행 · 학습부 옛 답 8가지 = 의뢰서 양식 행(과거조직검사여부·번호 · 감염성 질환 이환 여부) + 필수 5 행 · 영문 9가지는 BX 강의 p.25 [[REQ:4]] [[REQ:3]]
 
@@ -1077,7 +1077,7 @@ H: 병소 | 표기 기준(슬라이드) | 예(슬라이드) | 필기 풀이
 R: **치아 관련 병소** | 치아를 기준으로 위치 표기 | Periapical area, tooth #14; Pericoronal area, tooth #48 | —
 R: **악골 병소** | 골 명칭(Maxilla, Mandible) · 위치({r:좌·우/전·후}) 표기 | Maxilla, anterior; Mandible, right, posterior | —
 R: **두경부 내 특정 구조물** | Maxillary sinus · Parotid gland · Submandibular gland · Tonsil · Lymph node와 같이 해부학적 명칭을 적고 {r:좌·우} 표기 | — | —
-R: **점막 병소** | Tongue · Buccal mucosa · Labial mucosa · Palatal mucosa · Vestibule과 같이 해부학적 명칭을 적고 {r:좌·우} 표기 | Tongue, right, lateral; Buccal mucosa, left | 병소 위치를 '정확히' 써서 보내 주세요(예시 참고)
+R: **점막 병소** | Tongue · Buccal mucosa · Labial mucosa · Palatal mucosa · {u:Vestibule}과 같이 해부학적 명칭을 적고 {r:좌·우} 표기 | Tongue, right, lateral; Buccal mucosa, left | 병소 위치를 '정확히' 써서 보내 주세요(예시 참고)
 R: **치은 및 치조점막** | {r:Gingiva}와 {r:Alveolar mucosa/ridge}({r:무치악}인 경우) 구분 · {r:협·설} 표기 | Palatal gingiva, tooth #16; Alveolar mucosa, upper, left, posterior | —
 R: **검체가 여러 개** | 각각의 부위를 의뢰서에 정확히 표기 | 예시 p.16 채취부위 1·2 = Interdental papilla area (buccal)·(lingual) between #34 and #35 | —
 N: 변형 대비: 원칙 2 = 정확한 해부학적 용어 · 검체가 여러 개면 각각의 부위 / 병소 종류 5 ↔ 표기 기준 짝 맞히기 · 예를 주고 어느 병소 꼴인지 [[REQ:5]] [[REQ:6]]
@@ -1093,11 +1093,11 @@ N: 변형 대비: 갈래 ↔ 수술법 짝 맞히기 · {n:Incisional(병소 일
 #TBL 병소 기술 용어 — 형태·표면·색깔·촉진 | k=REQ | src=[[REQ:10]]
 H: 항목 | 용어(슬라이드) | 필기 풀이
 R: **경계·크기·개수** | 파악하여 기술 · 생검을 1개 부위에서만 시행하더라도 동일한 양상의 병소가 구강 내 다른 부위에도 존재한다면 {r:반드시 이를 명시} | —
-R: **형태** | (점막 병소) 소포(vesicle) · 수포(bulla) · 농포(pustule) / 미란(erosion) · 궤양(ulcer) / 반점(macule) · 반(patch) · 구진(papule) · 판(plaque) · 결절(nodule) | —
+R: **형태** | (점막 병소) 소포(vesicle) · 수포(bulla) · 농포(pustule) / 미란(erosion) · 궤양(ulcer) / 반점(macule) · {u:반(patch)} · 구진(papule) · {u:판(plaque)} · 결절(nodule) | —
 R: **표면** | 매끄러움(smooth) · {r:유두상}(papillary) 혹은 {r:우췌상}(verrucous) · {r:소엽}을 이룸(lobulated) | 주로 점막 병소의 경우에 표기
 R: **색깔** | 정상 구강점막의 색과 비교 · {r:착색 병소}의 경우 반드시 색의 변화를 기술 | 주로 점막 병소
 R: **촉진** | 유동성(가동성) · {r:경결감} · {r:파동성} · 맥동성 | —
-N: 변형 대비: 한글 ↔ 영어 짝(소포 = vesicle · 수포 = bulla · 농포 = pustule · 미란 = erosion · 궤양 = ulcer · 반점 = macule · 반 = patch · 구진 = papule · 판 = plaque · 결절 = nodule · 유두상 = papillary · 우췌상 = verrucous · 소엽을 이룸 = lobulated) · 촉진 4 · 병력 3(onset 및 경과 · 진단 history · Past medical/dental history — p.9) [[REQ:10]] [[REQ:9]]
+N: 변형 대비: 한글 ↔ 영어 짝(소포 = vesicle · 수포 = bulla · 농포 = pustule · 미란 = erosion · 궤양 = ulcer · 반점 = macule · {u:반 = patch} · 구진 = papule · {u:판 = plaque} · 결절 = nodule · 유두상 = papillary · 우췌상 = verrucous · 소엽을 이룸 = lobulated) · 촉진 4 · 병력 3(onset 및 경과 · 진단 history · Past medical/dental history — p.9) [[REQ:10]] [[REQ:9]]
 
 #TBL 의뢰서 사례 — 나쁜 예 5 vs 좋은 예 3 | k=REQ | src=[[REQ:13]] [[REQ:16]]
 H: 쪽 | 채취부위 · 수술명 | 수술소견 · 병력 및 임상소견 | 임상진단 | 누락된 정보(슬라이드)
@@ -1189,6 +1189,13 @@ R: **지속** | 짧음({r:1주일 이내}) | {r:1~2주}간
 R: **병소** | 작은 수포성 병소 — {r:목젖 근처의 연구개 부위} | 작은 수포 — {r:손 · 발바닥 · 구강(전방부)}
 R: **필기** | {n:수족구병보다 구강 내 후방부에 더 많이} | {n:구강 전방부에 작은 수포 형태로 많이}
 N: 변형 대비: 기출 없음 — 같은 바이러스 두 병의 '위치(후방 연구개 ↔ 손·발바닥·전방 구강)'·'나이(학령기 ↔ 1~5세)'·'지속(1주 ↔ 1~2주)' 맞바꿈. [[INFX:17]]
+
+#TBL HIV 질환의 구강증상 분류 — 그룹 1 · 2 · 3 | k=INFX | src=[[INFX:19]]
+H: 그룹 | 연관 | 질환(상자 7-1)
+R: **그룹 1** | {e:강한 연관 질환(빨간 박스)} | {r:칸디다증}: 홍반성, 위막성, 구석 입술염 / {r:털 백반증} / {r:카포시 육종} / {r:비호지킨 림프종} / {r:치주질환}: 선상 치은홍반, 괴사성 치은염, 괴사성 치주염
+R: **그룹 2** | HIV 감염과 연관된 덜 흔한 질환 | 세균감염: Mycobacterium avium-intracellulare, M. tuberculosis / 멜라닌 과다침착 / 괴사성 궤양성 구내염 / 타액선 질환: 구강건조증, 편측 또는 양측 대타액선 종창 / 혈소판 감소성 자반증 / 비특이 구강궤양 / 바이러스 감염: HSV, HPV, VZV
+R: **그룹 3** | HIV 감염에서 볼 수 있는 질환 | 세균감염: Actinomyces israelii, Escherichia coli, Klebsiella pneumonia / 묘소병(Cat-scratch disease: Bartonella henselae) / 유상피(간균성) 혈관종증[Epithelioid (bacillay) angiomatosis: Bartonella henselae] / 약물반응: 궤양성, 다형홍반, 태선양, 독성 표피융해증 / 칸디다증 이외 진균감염: Cryptococcus neoformans, Geotrichum candidum, Histoplasma capsulatum, Mucoraceae(mucormycosis/zygomycosis), Aspergillus flavus / 신경장애: 안면신경 마비, 삼차신경통 / 재발성 아프타성 구내염 / 바이러스 감염: CMV, 전염성 연속종(molluscum Contagiosum)
+N: 변형 대비: 기출 없음 — {e:{n:적어도 빨간 박스(그룹 1)는 알아야 함}} · 그룹 1 '모두 고르기'의 함정 = 그룹 2 괴사성 궤양성 구내염 ↔ 그룹 1 괴사성 치은염·괴사성 치주염 · 그룹 2 바이러스 감염(HSV · HPV · VZV) ↔ 그룹 3 바이러스 감염(CMV) · 세균감염도 그룹 2(M. tuberculosis) ↔ 그룹 3(Actinomyces israelii)로 나뉨. [[INFX:19]]
 
 #TBL HIV 구강병소 — 털백반증 vs 카포시 육종 | k=INFX | src=[[INFX:19]] [[INFX:20]] [[INFX:21]]
 H: 구분 | 털백반증(Hairy leukoplakia) | 카포시 육종(Kaposi sarcoma)
@@ -1320,6 +1327,6 @@ H: 비교 | Necrotizing sialometaplasia | Pleomorphic adenoma | Adenoid cystic c
 R: **성격** | 광범위한 {r:괴사} · 정확한 원인이 밝혀지지 않음 | 타액선 기원 {r:양성}종양 | 타액선 기원 {r:악성}종양
 R: **부위·임상** | 대부분 {r:구개부} · 초기 무통성 종창 → 점차 {r:분화구 모양의 궤양} | 성장속도가 {r:느리고} 종양의 {r:경계가 명확} | {r:신경 주위로 침습}하는 경향 → 재발 가능성이 높음
 R: **조직병리 소견** | 소타액선 소엽의 괴사(necrosis) + 도관의 {r:편평상피 화생(squamous metaplasia)} | 도관 상피세포 + {r:근상피세포} 증식 · 다양한 간질/기질(stroma)(점액성 · 유리질화 · 간혹 연골 · 골 · 지방) | 과염색된 핵 종양세포의 둥근 덩어리 · {r:체모양형(cribriform)}(스위스치즈/벌집 모양)
-R: **증례 필기** | {n:AC = 선포 부위가 형태만 남기고 괴사 · ductal cell이 squamous cell로(metaplasia)} | {n:Palatal 부위 종창 · MC = myoepithelial cell} | {n:구멍이 펑펑 = swiss cheese 형태}
+R: **증례 필기** | {n:ductal cell이 squamous cell로(metaplasia) · AC = 선포 부위가 형태만 남기고 괴사} | {n:Palatal 부위 종창 · MC = myoepithelial cell} | {n:구멍이 펑펑 = swiss cheese 형태}
 R: **설명 쪽 필기** | {n:Necrosis로 궤양} | {n:가장 흔한 타액선 종양 중 하나} | {e:{n:Perineural invasion이 중요한 특징}}
 N: 변형 대비: '구개부 궤양'은 괴사성 타액선 화생(분화구 모양) · '신경 주위 침습 · 재발'은 선양낭성암종 · '근상피세포 + 다양한 간질'은 다형선종 — 양성 ↔ 악성 짝(다형선종 ↔ 선양낭성암종)으로도. [[SOFT:28]] [[SOFT:30]]

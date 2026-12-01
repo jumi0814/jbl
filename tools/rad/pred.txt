@@ -114,7 +114,7 @@ Q: '우측 턱관절 탈구?'가 의심된 83세 환자에서 과두의 위치�
 A: TMJ 파노라마({u:폐구 · 개구}) [[CTMR:24]] / CBCT [[CTMR:25]] / 그 앞 파노라마(p.20)는 {n:하악과두의 위치가 이상한 것으로 보여짐} [[CTMR:20]] / CBCT 소견 = {n:하악과두 뒤에 공간이 좀 넓음 → 이상하다} → {u:조영증강 CT · 조영증강 MR}에서 mass [[CTMR:27]] / 원판·탈구 양상 = MRI(21년 기출 답 · 25 근거 '정상 TMJ ligament' MRI) [[CTMR5:112]]
 @CTMR | t=26 바뀐 쪽 · 단답(나열) | pr=상 | b=C04 | why=26 바뀐 쪽 사진 목록 4 · 조영제 기출 축 옆(21·22)
 Q: 조영 CT를 찍기 위해 준비하는 것 4가지(사진)를 쓰고, 정맥 라인이 잘 잡혔는지 확인하는 방법을 쓰시오.
-A: {u:울트라비스트 370}(조영제) [[CTMR:9]] / {u:BD IV Catheter 18GA} / {u:생리식염 주사액} / 주사기 / 확인 = {n:손등에 보이는 정맥에 카테터로 뚫고 혈액을 잡고 시린지에 saline을 연결해서 혈관이 잘 잡혔는지 확인} [[CTMR:10]]
+A: {u:울트라비스트 370} [[CTMR:9]] / {u:BD IV Catheter 18GA} / {u:생리식염 주사액} / 주사기 / 확인 = {n:손등에 보이는 정맥에 카테터로 뚫고 혈액을 잡고 시린지에 saline을 연결해서 혈관이 잘 잡혔는지 확인} [[CTMR:10]]
 @CTMR | t=짤 변형 · 26에서 빠짐 · JB 대비 · 서술 | pr=중 | b=C02 | why=23 서술 1회(옛 교수) · 26 PPT에 없음 — 불확실
 Q: 치과에서 MRI를 쓰는 경우 3가지를 쓰고, 그중 신경 평가(nerve evaluation)로 MRI를 찍은 증례의 주소를 쓰시오.
 A: ① TMJ(정상 TMJ ligament) [[CTMR5:112]] / ② Nerve evaluation [[CTMR5:127]] / ③ MR sialography [[CTMR5:137]] / 증례 주소 = #38 발치 후 좌측 혀 감각저하 및 통증 호소 [[CTMR5:127]] / 23년 기출 답 = TMJ, nerve evaluation, MR sialography
@@ -124,25 +124,25 @@ A: {n:휴대폰 · 금속성 물질 · 베드 · 산소통 — 빨려 들어가�
 @CTMR | t=그림빵 · 그림 보고(좌우 판정 — 기출에 없던 꼴) | pr=중 | b=C06,C05 | why=기출에 없던 꼴(사진 좌우 판정) · 21 과두 탈구 축 | f=CTMR:24 | m=11.8,71.5,18.4,80.2;31.4,74.0,40.0,83.0;25.0,21.6,55.6,24.6;18.0,27.9,46.0,31.6;67.6,28.2,80.0,31.3
 Q: 그림은 '우측 턱관절 탈구?'가 의심된 83세 환자의 TMJ 파노라마 네 칸이다. ①·②의 촬영 상태(입을 닫음 · 벌림)를 쓰고, 왼쪽 두 칸과 오른쪽 두 칸이 각각 환자의 어느 쪽 턱관절인지, 우측 과두의 소견을 쓰시오.
 A: {u:① 폐구} [[CTMR:24]] / {u:② 개구}(Open) / ③ (가림 — 필기) {n:TMJ pano: 아래 사진 중 왼쪽사진이 우측, 오른쪽사진이 좌측} / ④ · ⑤ (가림 — 필기) {n:우측은 벌렸을 때 나오지만 닫았을 때 안들어감 → DJD? · 좌측은 아주 정상이지만}
-@DL | t=짤 변형 · 긴 지문 칸 채우기(기출 꼴 그대로 + 칸 하나 더) | pr=상 | b=L01 | why=24 기출 꼴 그대로 · 같은 지문에 칸 하나(vanishing gradient) 더함
+@DL | t=짤 변형 · 긴 지문 칸 채우기(기출 꼴 그대로 + 칸 하나 더) | pr=상 | b=L01 | why=24 기출 꼴 그대로 + 칸 하나(vanishing gradient)
 Q: 다음은 U-Net에 대한 설명이다. 빈칸 ( A )~( C )에 알맞은 말을 쓰시오. "U-Net은 encoder와 decoder로 이루어진 semantic segmentation 네트워크이다. encoder에서 ( A )(그림의 max pool 2x2)를 거치며 특징맵의 해상도가 줄어 공간 정보가 손실된다. 이를 encoder의 특징맵을 decoder에 직접 이어 주는 ( B )로 메운다. ( B )는 깊은 네트워크에서 ( C ) 문제도 완화하고 convergence speed를 높인다."
 A: A = pooling — "Pooling: Reduces the resolution of the features" [[DL:20]] / B = skip connection — "Skip connection: to mitigate spatial information loss by pooling layers" [[DL:47]] / C = vanishing gradient — "Skip connections in U-Net: Alleviate the vanishing gradient problem in deep networks · Increases convergence speed and training of very deep networks" [[DL:31]] / ⚠ 함정: 그림 화살표 이름 'Crop and Copy'는 B의 방식 이름 — 칸 B의 답은 skip connection
 @DL | t=기출 쪽 같은 쪽 다른 칸 · 빈칸(정의 문장) | pr=상 | b=L01 | why=기출 축 U-Net 쪽(p.31) 정의 문장 · 같은 쪽 다른 칸
 Q: 빈칸을 채우시오. "Vanishing gradient: loss of ( ① ) in deeper neural networks by ( ② ) in the weight"
 A: ① feature identities / ② diminishing gradients — p.31 'Skip connections in U-Net' [[DL:31]] / 같은 쪽 다른 줄: Alleviate the vanishing gradient problem in deep networks · Increases convergence speed and training of very deep networks
-@DL | t=26 새 쪽 · 빈칸(정의 문장) | pr=상 | b=L01 | why=26 새 쪽 문장(p.33) · 기출 skip connection 축 바로 옆 쪽
+@DL | t=26 새 쪽 · 빈칸(정의 문장) | pr=상 | b=L01 | why=26 새 쪽 문장(p.33) · 기출 축 바로 옆 쪽
 Q: 다음 문장의 빈칸을 채우시오. "Skip connections enable feature ( ① ) and stabilize ( ② ) and ( ③ )" — 그림 (a) without skip connections와 (b) with skip connections의 차이를 말한 문장이다.
 A: ① {u:reusability} / ② {u:training} / ③ {u:convergence} — p.33 'U-Net with skip connections' [[DL:33]] / (a) without ↔ (b) with skip connections 두 손실 표면 그림
-@DL | t=기출 답 축 같은 쪽 다른 칸 · 빈칸(정의 문단) | pr=상 | b=L01 | why=기출 답 pooling이 실린 CNN 쪽(p.20) 다른 칸 · 정의 문단 빈칸
+@DL | t=기출 답 축 같은 쪽 다른 칸 · 빈칸(정의 문단) | pr=상 | b=L01 | why=기출 답 pooling 쪽(p.20) 다른 칸 · 정의 빈칸
 Q: CNN 구성 요소에 대한 설명이다. 빈칸을 채우시오. "( ① ): Reduces the resolution of the features / Dropout neurons: Better ( ② ) / ReLU: ( ③ ) linear unit, y = max(x,0) / Neurons ( ④ ) connections; features robust against noise and distortion"
 A: ① Pooling / ② regularization / ③ Rectified / ④ sparse — p.20 'Convolutional Neural Network' [[DL:20]] / 같은 내용 p.15 AlexNet: Pooling: reduce connections of neurons · Dropout neurons: Better regularization · ReLU: better regularization [[DL:15]]
-@DL | t=기출 답 축 · 단답(계산 — 기출에 없던 꼴) | pr=상 | b=L01 | why=기출 답 pooling 축 · 슬라이드 그림 수치 · 수치 꼴 한 개(c⑥ 4)
+@DL | t=기출 답 축 · 단답(계산 — 기출에 없던 꼴) | pr=상 | b=L01 | why=기출 답 pooling 축 · 그림 수치 꼴(c⑥ 4)
 Q: 다음 4×4 특징맵에 2×2 Max pooling과 Average pooling을 각각 적용한 결과(2×2)를 쓰시오. 1행 21 8 8 12 · 2행 12 19 9 7 · 3행 8 10 4 3 · 4행 18 12 9 10
 A: Max Pooling = 21 12 · 18 10 [[DL:20]] / Average Pooling = 15 9 · 12 7(슬라이드 그림 값 그대로 — 오른쪽 아래 칸 4 3 9 10의 평균 6.5를 그림은 7로 적음) / Pooling: Reduces the resolution of the features
 @DL | t=26 새 쪽 · 빈칸(정의) · 단답 | pr=상 | b= | why=26 새 쪽(p.22) 정의 · stride 그림 수치
 Q: Convolution (Filtering)에 대한 설명이다. 빈칸을 채우고 물음에 답하시오. (1) Input tensor와 Kernel의 ( ① ) → ( ② ) → Feature map (2) Stride: distance between two successive ( ③ ) positions (3) 5×5 input tensor에 3×3 kernel을 stride 1로 적용하면 feature map의 크기는?
 A: ① {u:Element-wise product} / ② {u:Sum up} / ③ {u:kernel} — p.22 [[DL:22]] / (3) {u:3×3} — 그림 Input tensor 5×5 · Kernel 3×3 · Feature map 3×3 / 식 s(t) = Σa I(a)·K(t−a)
-@DL | t=정의 짝 · 빈칸(정의 문장) | pr=상 | b= | why=의료영상 분할 정의 짝(semantic ↔ instance) · 기출 U-Net 앞뒤 쪽
+@DL | t=정의 짝 · 빈칸(정의 문장) | pr=상 | b= | why=분할 정의 짝(semantic ↔ instance) · 기출 앞뒤 쪽
 Q: 빈칸을 채우시오. (1) Semantic image segmentation — "Segmentation map: to label each ( ① ) of an image with a corresponding class" (2) Instance Segmentation = ( ② ) + ( ③ ) (3) Detection: ( ④ ) and classification
 A: ① pixel [[DL:30]] / ② Object Detection / ③ Semantic Segmentation [[DL:35]] / ④ bounding box — "Classify individual objects and localize each using a bounding box"
 @DL | t=정의 문단 · 빈칸(식) | pr=상 | b= | why=지표 식 쪽(p.39) · 빨간 글 지표 · 식 칸 채우기 꼴
@@ -157,22 +157,22 @@ A: ① > / ② < / ③ 0 / ④ not defined / ⑤ Precision-Recall — p.40 [[DL:
 @DL | t=역사 고유명사 · 빈칸(정의 문장) | pr=중 | b= | why=강의 앞부분 정의 쪽(p.10) · 고유명사 빈칸 꼴(c⑥ 4)
 Q: 빈칸을 채우시오. "The first computation model of a neuron by ( ① ) and Pitts (1943) — The activation function as threshold ( ② ) function · Hebbian Learning by Hebb (1949): neural pathways strengthen over each successive use — ( ③ ) learning rule · Mark I Perceptron by ( ④ ) (1957): Neuron with the ( ⑤ ) b · Single Layer: only learn to separate linearly separable but ( ⑥ ) (the first "AI winter")"
 A: ① McCulloch / ② step / ③ unsupervised / ④ Rosenblatt / ⑤ bias / ⑥ exclusive-or — p.10 [[DL:10]] / 연표의 해는 슬라이드마다 다름: Rosenblatt - 1958(p.12) · 1958 Perceptron(p.18)
-@DL | t=역사 고유명사 · 빈칸(정의 문장) | pr=중 | b= | why=강의 앞부분 정의 쪽(p.11·14) · 기출 답 pooling과 같은 말(C-cells)
+@DL | t=역사 고유명사 · 빈칸(정의 문장) | pr=중 | b= | why=앞부분 정의 쪽(p.11·14) · C-cells = pooling
 Q: 빈칸을 채우시오. (1) Hubel and Wiesel (1962): Hierarchically organized cells — simple cells (( ① ) detectors), complex cells (( ② ) detectors) (2) Neocognitron by Fukushima (1980) — S-cells: feature extraction · C-cells: combine and subsample S-cells features (( ③ )) (3) LeNet (1989): 5 layers of ( ④ ) convolutions and ( ⑤ ) max pooling · No use of GPU
 A: ① line / ② motion [[DL:11]] / ③ pooling / ④ 5*5 / ⑤ 2*2 [[DL:14]] / Gradient Vanishing/Exploding: unable to successfully train deeper networks
 @DL | t=정의 짝 · 단답 | pr=중 | b= | why=ML vs DL 비교 쪽(p.7-8) · 강의 앞부분 정의
 Q: 머신러닝과 딥러닝의 흐름을 비교해 쓰고, 'Deep Learning = ( )'의 빈칸을 채우시오.
 A: Machine Learning = Input → Feature extraction → Classification → Output / Deep Learning = Input → Feature extraction + Classification → Output [[DL:8]] / Deep Learning = Feature Learning — Representation in a self-taught manner / DL scales effectively with data
-@DL | t=목록 · 단답(나열) | pr=중 | b= | why='Why Deep Learning Works' 쪽(p.24) 소제목 3 · 나열 꼴
+@DL | t=목록 · 단답(나열) | pr=중 | b= | why=Why Deep Learning Works(p.24) 소제목 3 · 나열
 Q: 슬라이드 'Why Deep Learning Works'의 세 가지를 쓰시오.
 A: ① Distributed representation — Represent exponential number of regions with a linear number of parameters [[DL:24]] / ② Bypassing the curse of dimensionality — NN: learning multiple levels of representation / ③ Saddle Points — saddle points, unlike local minima, easily escapable
 @DL | t=모델 ↔ 핵심 낱말 · 짝짓기 | pr=중 | b= | why=탐지 모델 쪽(p.36-37) 고유명사 짝
 Q: 탐지 네트워크와 그 핵심 낱말을 짝지으시오. (1) R-CNN (2014) (2) Fast R-CNN (2015) (3) Faster R-CNN (2016) (4) Mask R-CNN (2017) (5) RetinaNet (6) EfficientDet — 보기: RoI pooling · Mask branch · Support Vector Machine · Focal loss · region proposal network (RPN) · BiFPN
 A: (1) Support Vector Machine / (2) RoI pooling / (3) region proposal network (RPN) / (4) Mask branch [[DL:36]] / (5) Focal loss — extreme foreground-background class imbalance / (6) BiFPN — EfficientNet backbone + weighted bi-directional feature pyramid network [[DL:37]]
-@DL | t=객관식(옳은 것 — 기출에 없던 꼴) | pr=중 | b=L01 | why=기출 축 skip connection 문장을 보기로 · 객관식 한 개(c⑥ 4)
+@DL | t=객관식(옳은 것 — 기출에 없던 꼴) | pr=중 | b=L01 | why=기출 축 skip connection 문장 · 객관식(c⑥ 4)
 Q: Skip connection에 대한 설명으로 옳은 것은? 1) Pooling: reduce connections of neurons의 다른 이름이다. 2) Alleviate the vanishing gradient problem in deep networks. 3) Dropout처럼 neurons drop out in random 하여 regularization을 한다. 4) U-Net에서 decoder의 특징맵을 encoder로 되돌려 보낸다. 5) Channel-wise concatenation into tensors는 EfficientNet의 특징이다.
 A: 2) / 1) × · Pooling — 해상도를 줄이는 쪽(loss를 만드는 쪽) → skip connection은 그 손실을 메움 [[DL:47]] / 2) ○ · Skip connections in U-Net — Alleviate the vanishing gradient problem in deep networks [[DL:31]] / 3) × · Dropout neurons — Neurons drop out in random: independence of neuron · Better regularization = dropout이 하는 일 → 보기의 「neurons drop out in random 하여 regularization」은 skip connection의 일이 아님 [[DL:23]] / 4) × · 방향 — encoder 특징맵을 decoder에 이음(Crop and Copy) → 보기의 「decoder → encoder」가 틀림 / 5) × · Dense-Unet (2020) — Channel-wise concatenation into tensors → 보기의 「EfficientNet」이 틀림 [[DL:34]]
-@DL | t=네트워크 ↔ 과제 · 짝짓기 | pr=하 | b= | why=치과 응용 논문 쪽(p.45-70) · 수업 '뒷부분 슥슥' · 네트워크 이름 짝
+@DL | t=네트워크 ↔ 과제 · 짝짓기 | pr=하 | b= | why=논문 쪽(p.45-70) · '뒷부분 슥슥' · 이름 ↔ 과제 짝
 Q: 네트워크와 하는 일을 짝지으시오. (1) Canal-Net (2) MAFNet (3) YOLOv3 modified (4) CACSNet (5) SinusC-Net (6) NHP-Net (7) ForensicNet — 보기: 파노라마 경동맥 석회화 분류·분할 · CBCT 하악관 3D 분할 · 파노라마 성별·나이 추정 · 금속 인공음영 CT의 악골·절골선 분할 · 상악동저 거상 수술 계획 분류 · 파노라마 낭·종양 탐지·분류 · CT 자연두부위치 재현
 A: (1) CBCT 하악관 3D 분할 — convLSTM · Multi-planar projection losses [[DL:45]] / (2) 금속 인공음영 CT의 악골·절골선 분할 — virtual Le Fort I osteotomy [[DL:49]] / (3) 파노라마 낭·종양 탐지·분류 — DC · PC · OKC · AB [[DL:47]] / (4) 파노라마 경동맥 석회화 분류·분할 — Cascaded [[DL:52]] / (5) 상악동저 거상 수술 계획 분류 — ABC 5 [[DL:64]] / (6) CT 자연두부위치 재현 — 3D skull point clouds [[DL:66]] / (7) 파노라마 성별·나이 추정 — MAE 2.93 years · 99.2% [[DL:69]]
 @DL | t=26 새 쪽 · 단답(나열) | pr=상 | b= | why=26 새 쪽 목록(p.63·68) · c⑥ 1 ⓐ — 수업 신호보다 우선
@@ -381,7 +381,7 @@ Q: 같은 치과용 콘빔CT에서 성인과 소아 설정, 작은 FOV와 큰 FO
 A: 소아 285 vs 성인 570(80 kV · 8.00 s · 4.0 mA vs 8.0 mA) [[JUS:82]] / 작은 FOV 570 vs 큰 FOV 2089 [[JUS:85]] / 권고 = 다목적 치과용 콘빔CT장비는 여러 크기의 FOV를 제공할 수 있어야 하며, 그것이 환자 선량을 더 낮춘다면 영상 검사는 임상 상황에 맞는 최소한의 FOV로 시행되어야 한다 [[JUS:84]]
 @MIX | t=그림빵·그림 보고·짤 변형 | pr=상 | b=M01,M06 | why=23·22 phlebolith 축 · 기출 사진(p.16) 옆 쪽 | f=MIX:17 | oid=RAD:P:다음파노라마사진의impression을쓰시오_83d9b2 | m=39.7,61.3,56.1,65.5
 Q: 다음 파노라마 사진에서 하악 부위에 여러 개 보이는 불투과상의 impression을 쓰시오.
-A: phlebolith [[MIX:17]] / ① (가림 — 필기) {n:이것도 똑같이 phlebolith · 오래되어 악골 변화까지 생긴 것으로 보인다} / ⚠ 함정: phlebolith는 현상 이름 · 진단명은 venous malformation [[MIX:16]] / {e:{n:26 수업: 땡시 빈출}}(25년도에도 강조함)
+A: phlebolith [[MIX:17]] / ① (가림 — 필기) {n:이것도 똑같이 phlebolith · 오래되어 악골 변화까지 생긴 것으로 보인다} / ⚠ 함정: {n:phlebolith는 현상 이름 · 진단명은 venous malformation} [[MIX:16]] / {e:{n:26 수업: 땡시 빈출}}(25년도에도 강조함)
 @MIX | t=단답(현상 ↔ 진단명) | pr=상 | b=M01 | why=직전 출제(23) phlebolith 축 꼴 바꿈 · 현상 ↔ 진단명
 Q: 동심원 형태로 여러 개 보이며 정맥 저류에 의해서 혈액이 고이고 석회화된 연조직 석회화를 무엇이라 하는가? 또 그 진단명은?
 A: 현상 = {n:phlebolith} / 진단명 = {n:venous malformation} [[MIX:16]] / ⚠ 함정: 기출 답(Phlebolith)은 현상 이름 · 진단명과 바꿔 쓰지 않기
@@ -453,7 +453,7 @@ Q: 치주질환과 관련된 골파괴에 대한 설명으로 옳은 것은? 1) 
 A: 1) / 1) ○ · 설측 치조정 — 치조백선 불투과상의 첫 소실점(JB 해설 — 교과서) [[PER:43]] / 2) × · 협측 치조정 — 치관 쪽 희미한 치조백선 정점 → 보기의 「설측」이 틀림 / 3) × · 평행 측정 — 더 뚜렷한 radiopacity의 치조백선이 설측 → 보기의 「협측」이 틀림 / 4) × · 골파괴의 양 — CEJ에서 치조정까지 → 보기의 「치근단」이 틀림 / 5) × · 거리 비교 — 짧으면 협측에서 심함 → 보기의 「설측」이 틀림
 @PER | t=기출 쪽 다른 칸 · 빈칸 | pr=상 | b=P03,P13 | why=기출 쪽 옆 칸(p.43 측정방법) · 수치 아닌 낱말 빈칸 | f=PER:43
 Q: 빈칸을 채우시오 — 골파괴의 양 : ( ① )에서 치조정까지. 측정방법 : 치조백선관찰 — 등각 : 치조백선의 radiopacity의 ( ② )과 치조골 최고점과의 거리 = 치아의 ( ③ ) 거리 / 평행 : 더 뚜렷한 radiopacity를 갖는 치조백선이 ( ④ ).
-A: ① CEJ / ② 첫 소실점 / ③ 협설교두정간 / ④ 설측 [[PER:43]] / {n:26 필기: 두 line 중 진짜는 낮은 것 — 다른 곳보다 radiolucent하지만 trabecular pattern이 보임} [[PER:44]]
+A: ① CEJ / ② 첫 소실점 / ③ 협설교두정간 / ④ 설측 [[PER:43]]
 @PER | t=같은 묶음 다른 행 · 교수 형식(단답) | pr=상 | b=P05,P06 | why=전신질환 표 다른 행(24 단답 꼴) · 기출 쪽 옆 쪽 | f=PER:65
 Q: 유치와 영구치 지지조직의 조기 파괴와 손과 발바닥의 과각화를 보이며, 모든 유치가 5세 이전에, 모든 영구치가 20세 이전에 탈락하는 전신질환은?
 A: Papillon-Lefevre증후군 [[PER:65]] / 같은 묶음 — 저인산효소증 = 유치만 이환 · 진행성전신경화증 = 치주인대강의 비정상적 확대 · 부갑상선기능항진증 = 치조백선의 소실 · 당뇨병 = 혈당농도 200mg/dl 이상에서 발병율 증가
@@ -474,7 +474,7 @@ Q: 치주질환 진단에서 방사선사진의 한계로 옳은 것을 모두 �
 A: 1), 3) / 1) ○ · 방사선사진의 한계 ① — {u:2차원 영상에서는 협설측 골이 겹쳐 보여 골 결손을 정확히 관찰하기 어렵다} [[PER:23]] / 2) × · 한계 ② — 실제보다 적은 골 파괴상 → 보기의 「큰」이 틀림 / 3) ○ · 한계 ③ — {u:치은과 치주낭 등 연조직의 상태를 직접 평가하기 어렵다} / 4) × · 관찰목록 15 — 3. 이개부의 골결손 [[PER:22]]
 @PER | t=짤 변형 · 교수 형식(객관식 · 복수 정답) | pr=상 | b=P01,P16 | why=24·20 기출 축(대조도·촬영법) 선지 바꿈 · 26 '국시 단골' | f=PER:8
 Q: 치주질환의 영상진단에 대해 옳은 것을 모두 고르면? 1) 교익방사선영상은 평행촬영이지만 시야가 좁아 치주질환의 주된 진단도구가 될 수 없다. 2) 치주질환 진단에는 대조도가 살짝 높은 영상이 유리하다. 3) 치주질환 진단을 위한 구내방사선영상에는 평행촬영법, 등각촬영법, 교익방사선영상이 있다. 4) 등각촬영법은 평행촬영법보다 bone level을 정확하게 보여준다.
-A: 1), 3) / 1) ○ · 교익방사선영상 — 평행촬영, 상하악 동시 관찰 [[PER:7]] · {n:시야가 좁아 주된 진단도구가 될 수 없음} [[PER:15]] / 2) × · 대조도 — {e:{n:치조골 판별은 대조도가 살짝 낮은 편이 유리(국시 단골 문제)}}(25년도에도 강조함) →보기의 「높은」이 틀림 [[PER:8]] / 3) ○ · 치주질환 진단을 위한 영상검사 — 구내 1) 평행촬영법 2) 등각촬영법 3) 교익방사선영상 / 4) × · 등각촬영법 — {n:bone level이 정확히 보이지 않음} → 정확한 쪽은 평행
+A: 1), 3) / 1) ○ · 교익방사선영상 — 평행촬영, 상하악 동시 관찰 [[PER:7]] · {n:시야가 좁아 주된 진단도구가 될 수 없음} [[PER:15]] / 2) × · 대조도 — {e:{n:치조골 판별은 대조도가 살짝 낮은 편이 유리(국시 단골 문제)}}(25년도에도 강조함) → 보기의 「높은」이 틀림 [[PER:8]] / 3) ○ · 치주질환 진단을 위한 영상검사 — 구내 1) 평행촬영법 2) 등각촬영법 3) 교익방사선영상 / 4) × · 등각촬영법 — {n:bone level이 정확히 보이지 않음} → 정확한 쪽은 평행
 @PER | t=기출 쪽 다른 칸 · 빈칸 | pr=상 | b=P04 | why=6회 짤 축 같은 쪽 다른 칸(일차·이차 정의) · 26 강조 | f=PER:61
 Q: 빈칸을 채우시오 — ( ① ) 외상성 교합은 정상지지 조직을 갖고 있는 치아에 과도한 힘이 작용하는 것이고, ( ② ) 외상성 교합은 치주염으로 지지가 약화된 치아에 ( ③ )이 과도한 힘으로 작용하는 것이다. 방사선상 5가지를 쓰시오( ④ ).
 A: ① 일차적 / ② 이차적 / ③ 정상적인 교합력 [[PER:61]] / ④ 비정상적인 치주인대강의 확대 · 치조백선의 부분적 소실이나 비후 · 과백악질증 · 치아흡수 · 치근파절
@@ -532,6 +532,9 @@ A: 답 ①, ③, ⑤ / ① ○ · simple bone cyst — {n:침범했어야 할 �
 @PTL | t=단답(나열) · 기출에 없던 꼴 | pr=중 | b=K06 | why=강의 첫 쪽 목록 · 단순골낭 기출 행(22·21) | f=PTL:1
 Q: 치아와 관련 없는 투과상(unrelated to the tooth)을 정상 구조물(Normal anatomy) 8가지와 병적 투과상(Pathologic radiolucency) 3가지로 나누어 쓰시오.
 A: 정상 구조물 8 = ① Marrow space ② Maxillary sinus ③ Incisive foramen and canal ④ Lateral fossa ⑤ Labial depression ⑥ Mental foramen ⑦ Mental fossa ⑧ Tooth crypt of another tooth [[PTL:1]] / 병적 투과상 3 = ① Nasopalatine canal cyst ② Simple bone cyst ③ Various cysts and tumors
+@PTL | t=그림빵 · 그림 보고 진단(옛 교수 꼴) | pr=중 | b=K18 | why=치근단 투과상 축(20 기출) · 26 새 사진 | f=PTL:10 | m=33.2,29.0,67.8,36.4
+Q: 상악 전치부 구내방사선사진 세 장이다. 1번 사진과 2번 사진(원 안) 치근단 투과상의 impression을 쓰고, 각각 그렇게 판단한 소견을 쓰시오.
+A: 1번·2번 = periapical abscess [[PTL:10]] / ① (가림 — 필기) {n:1번 사진: 11번 치근단에 radiolucency, trabecular pattern ↓ → periapical abscess / 2번 사진: Trabecular pattern이 뭉개짐 → periapical abscess / 참고) 김조은 교수님은 NPC 일 가능성이 높다고 설명하셨었습니다} / 슬라이드 목록 = 치근 주위 Inflammatory – Periapical lesion(abscess, granuloma, periapical cyst) [[PTL:2]] / ⚠ 함정: 같은 사진을 옛 수업은 NPC 가능성으로 설명 — NPC와 가르는 소견 = 치근단 PDL [[PTL:7]]
 @PTL | t=그림빵 · 그림 보고 판독(두 impression 꼴) | pr=중 | b=K20 | why=dens evaginatus 기출(20) · 26 새 사진 | f=PTL:15 | m=35.0,23.4,60.0,29.8
 Q: 구내방사선사진 두 장이다. 왼쪽 원 안의 구조와 오른쪽 원 안 치근단 주변 소견을 쓰고, 오른쪽에서 문제가 생긴 까닭(치아 모양 이상 두 가지)을 쓰시오.
 A: 왼쪽 = dental papilla 형성중(정상) [[PTL:15]] / 오른쪽 소견 = 주변에 약한 sclerotic change / 까닭 = 치내치가 생기면서 · 치외치가 깨지면서 / ① (가림 — 필기) {n:왼쪽: dental papilla가 형성중 / 오른쪽: 주변에 약하게 sclerotic change → 치내치가 생기면서/치외치가 깨지면서 문제가 생김} / 짝 = p.16 {n:dens invaginatus가 생기면서 염증} [[PTL:16]]
@@ -544,6 +547,9 @@ A: 구조 = 8번 치배 [[PTL:5]] / 근거 = 정상 구조물의 위치 · 주�
 @PTL | t=그림빵 · 그림 보고 판독 | pr=중 | b= | why=26 새 쪽 · 슬라이드 Surgical defect or scar | f=PTL:17 | m=37.1,13.2,65.0,21.2
 Q: 상악 구내방사선사진 두 장이다. 매우 강한 방사선투과상의 impression을 쓰고, 병소가 아니라고 본 근거를 쓰시오.
 A: impression = 수술 자국(post op. defect) — 슬라이드 Surgical defect or scar [[PTL:17]] [[PTL:2]] / 근거 = sharp margin 없음 · 모양 제멋대로 / ① (가림 — 필기) {n:radiolucency가 너무 강해서 trabecular pattern이 보이지 않음 · 그러나 병소라고 하기에는 sharp margin도 없고 모양도 제멋대로 → 수술 자국(post op. defect) · 수술로 인해 뭔가를 제거해서 없는 것}
+@PTL | t=그림빵 · 그림 보고 판독(lamina dura) | pr=중 | b=K12 | why=치조백선 소실 유무 기출(21) 축 · 26 새 사진 | f=PTL:19 | m=39.1,27.2,63.7,33.0
+Q: 구내방사선사진 두 장이다. 왼쪽과 오른쪽 치근 주위의 lamina dura 소견을 각각 쓰고, 오른쪽의 판단을 쓰시오.
+A: 왼쪽 = lamina dura가 깨끗 [[PTL:19]] / 오른쪽 = lamina dura가 사라져 있고 주변에 sclerotic margin → 염증성 변화 / ① (가림 — 필기) {n:왼쪽: lamina dura가 깨끗 / 오른쪽: lamina dura가 사라져있고 주변에 sclerotic margin → 염증성 변화} / 같은 축 기출 = 치근형성 다 안 된 치아도 치조백선(lamina dura) 소실 유무로 구분
 @PTL | t=그림빵 · 그림 보고 판독(추적 비교) | pr=중 | b=K05 | why=2년 전 비교 기출(22 서술) 꼴 · 26 새 추적 사진 | f=PTL:22 | m=28.9,67.7,51.4,71.3
 Q: 처음 파노라마에서 47번 apex가 radiolucent하게 보였던 환자의 추적(f/u) 사진이다. f/u 판독과 그 약어의 풀이를 쓰고, 처음 사진에서 cyst를 의심하면서도 확신하지 못한 소견을 쓰시오.
 A: f/u 판독 = POC(Periapical Condensing Osteitis) [[PTL:22]] / ① (가림 — 필기) {n:f/u을 했을 때 POC(Periapical Condensing Osteitis)} / 처음 소견 = {n:치근단과 연결되어 있지만 apex가 중심은 아니고 걸쳐있음 · margin이 약함} [[PTL:21]]
@@ -607,3 +613,6 @@ A: 왼쪽 = hypercementosis [[PTO:11]] / 오른쪽 = osteosclerosis / ① (가�
 @PTO | t=그림빵 · 그림 보고 소견(원인 차례) | pr=상 | b=K14 | why=osteosclerosis 기출 쪽 p.17 바로 앞 쪽 · true ④ | f=PTO:16 | m=36.5,4.5,68.0,19.5
 Q: 하악 구치부 구내방사선사진 두 장이다(오른쪽 빨간 동그라미 2). 왼쪽 사진을 어떻게 보는지 쓰고, 오른쪽 사진의 소견을 원인부터 차례로 쓰시오.
 A: 왼쪽 = 정상 [[PTO:16]] / ① (가림 — 필기) 오른쪽 = {n:inlay distal 부분의 아래로 secondary caries가 있고, mesial root 끝에 PA lesion이 있음 · 염증 주위로 sclerotic change가 있음} / 모식도 {u:Condensing Osteitis} = {n:골염, PA lesion이 있음} [[PTO:27]] / p.2 Peri-tooth true radiopacities = sclerosing osteitis [[PTO:2]]
+@PTO | t=그림빵 · 그림 보고 감별(좌우 판정) | pr=상 | b=K14 | why=POD·osteosclerosis(21) 축 사진 · 타석 기출 쪽 바로 뒤 | f=PTO:21 | m=37.0,17.0,60.5,23.5
+Q: 하악 구치부 구내방사선사진 두 장이다. 왼쪽과 오른쪽 치근단 불투과상의 진단명을 각각 쓰시오.
+A: 왼쪽 = osteosclerosis [[PTO:21]] / 오른쪽 = COD — 모식도 {u:Cemento-osseous Dysplasia} = {n:불투과상 투과상 혼재} [[PTO:27]] / ① (가림 — 필기) {n:왼쪽: osteosclerosis · 오른쪽: COD (cemento-osseous dysplasia)} / p.2 이름 = mature periapical cemento-osseous dysplasia [[PTO:2]]
