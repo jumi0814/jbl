@@ -58,7 +58,8 @@ ${s.note ? '과목 메모: ' + s.note + '\n' : ''}보고 work/${s.sid}/pred26/R_
 1. \`.venv/bin/python tools/pred_merge.py ${s.sid} ${G.map(g => `work/${s.sid}/pred26/P${g.n}.txt`).join(' ')} --dry\` → 통과면 --dry 없이. 멈추면(옛 aid 빠짐 등) 그 메시지와 어느 조각·블록인지 적고 ok=false(고치지 않음).
 2. \`.venv/bin/python tools/pred_check.py ${s.sid}\` ✗0 · \`.venv/bin/python tools/${s.dir}/build4.py\` 오류 0 · \`.venv/bin/python tools/link_audit.py ${s.sid}\`(✗0 · △ '최근 해 예상 연결 없음' 0 — 남으면 id) · \`.venv/bin/python tools/fmt_audit.py ${s.sid}\`(예상 형식 = 교수 꼴 — 어긋남 목록) · \`.venv/bin/python tools/check_lec.py ${s.sid}\`(pred ★ 경고 0) · \`.venv/bin/python tools/scan_render.py ${s.sid}\`(결함 목록) · \`.venv/bin/python tools/check_eyears.py\` 중 이 과목 줄 0.
 3. PA 조각: 묶음마다 \`.venv/bin/python tools/pred_slice.py ${s.sid} PA<n> <그 묶음 키들>\` → work/${s.sid}/pred26/PA<n>.txt.
-4. 보고: 묶음마다 블록 수 전 → 후(상·중·하·x=1·새) · 위 검사 결과 · 남은 △.`, 'Merge')
+4. 보고: 묶음마다 블록 수 전 → 후(상·중·하·x=1·새) · 위 검사 결과 · 남은 △.
+(이어 돌림이면: pred_merge가 이미 되어 있어 블록 수가 그대로여도 정상 — 그대로 진행 · 앞 회차가 막힌 검사는 메인이 고쳤을 수 있으니 지금 다시 돌린 결과로만 판정.)`, 'Merge')
   const pA = (g) => `${H}
 
 과목 ${s.sid}(tools/${s.dir}/ · ${s.ko}) 예상 독립 감사 PA — 강의 ${g.keys.join(' ')}. 지시문 = AGENTS.md 'PA 예상 독립 감사' 블록 전체(4Q 줄 포함 — 상 = 근거 기준 · 옛 1회 기출이 중·하로 남았으면 올림 · 25 전용은 그 기출 짤 변형만) + guide/handoff/PRED_AUDIT1027B_BRIEF.md(기준 커밋·사본 이름은 이번 것으로: 기준본 = work/${s.sid}/pred26/pred_before.md · 이번 P 보고 = work/${s.sid}/pred26/R_P${g.n}.md — 믿지 말고 직접 대조).
