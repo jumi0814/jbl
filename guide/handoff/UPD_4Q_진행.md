@@ -3,6 +3,7 @@
 사용자 원문·결정 = guide/피드백기록.md 11-04 · 계획(승인) = 아래 요약 · 내용 규칙 = .claude/skills/jbl-update/RULES.md 14절 · 담당 요약 guide/handoff/Q4_RULES_BRIEF.md
 
 > **12-01 사용자 "매번 허락 안 받고 … 알아서"** → `.claude/settings.json` 허락 규칙(8e88711f · 브랜치만) — **다음 main 배포 때 worktree에 이 파일도 함께 올림**(새 세션이 main에서 시작해도 묻지 않게) · 한도·재시작 뒤 이어 돌리기·배포·예약은 묻지 않고 바로.
+> **12-02 02:10 UTC — 5차 배포 검사 중(OPATH만)**: OPATH 정리본 14강의 + 예상(P·PA·final) 끝 · worktree /home/user/jbl-deploy5(c3883035 + 나머지 9과목 팩·그림 = 7bfb50da · .venv·work 심볼릭 링크 · JBL_FC_SKIP 9과목 · 로그 work/_tmp/fc_deploy5.out) → 통과면 커밋 → ancestor 확인 main 푸시 → 브랜치 `merge -s ours` · .claude/settings.json 함께 · 도는 run: A wf_2d9394f4-126(ESTH4 작성부터) · B wf_89b58b9f-0f8(RAD 예상 감사부터) · 12-01~02 사건: RAD JUS 암기 줄 표기 세 겹 겹침(scan_render) 고침 5aaa88df · q4-pred merge1 '이어 돌림' 줄은 RAD만(c3883035 — 모든 과목에 넣었더니 OPATH 끝난 merge1이 다시 돌다 막힘 · 데이터 그대로).
 
 ## 사용자 결정(11-04)
 1. 주소: `jumi0814.github.io/jbl/` = 4Q · 3Q는 `/jbl/3q/` 보관 · 두 허브에 3Q⇄4Q 전환 · "용량커지거나 해서 렉 절대 안 생기게끔"
