@@ -24,7 +24,15 @@ const V2T = `\n최종 답 = schema(done = 원고·parts 3개·보고를 다 쓰�
 const QS = { type: 'object', properties: { fix_keys: { type: 'array', items: { type: 'string' } }, summary: { type: 'string' } }, required: ['fix_keys', 'summary'] }
 
 async function must(p, what) { const r = await p; if (r == null) throw new Error(`${what}: 결과 없음(한도·오류) — resume`); return r }
-async function all(thunks, what) { const rs = await parallel(thunks); if (rs.some(r => r == null)) throw new Error(`${what}: 담당 일부 실패 — resume`); return rs }
+const EFF = `\n(사용량 아끼기 — 12-04 사용자 "퀄리티는 유지하되 효율적으로": 품질 기준·읽을 자료·검사는 그대로 · 일하는 방식만) ① 읽기는 한 응답에 여러 개를 나란히(쪽 이미지·파일 Read 4~8개를 같은 응답에 함께 — 하나씩 차례로 부르지 않음) · 고치기도 한 응답에 여러 Edit을 함께(또는 파이썬 한 번) ② 같은 파일·같은 쪽 이미지를 두 번 Read하지 않음(필요한 사실은 작업 메모·보고에 적어 두고 그것을 봄) ③ 큰 글 파일은 필요한 줄만(grep -n → sed -n 범위) · 검사 출력은 tail·grep으로 줄여서 ④ 끝난 단계마다 보고에 덧붙여 둠(한도로 멈춰도 다음 담당이 이어 감).`
+async function pool(thunks, k) { const res = new Array(thunks.length).fill(null); let i = 0; const w = async () => { while (i < thunks.length) { const j = i++; try { res[j] = await thunks[j]() } catch (e) { res[j] = null } } }; await Promise.all(Array.from({ length: Math.min(k, thunks.length) }, w)); return res }   // 12-04 한 번에 담당 2명(한도에 끊기는 담당 수 · 낭비 줄임) — 부르는 차례는 그대로(캐시 위치 불변)
+const KEEP = /(^| )(OPATH|RAD)( |$)/   // 12-04 이미 끝난 과목(캐시) — 옛 흐름 그대로
+const NEWW = s => !['OPATH', 'RAD', 'ESTH4', 'HINS'].includes(s.sid)   // 작성·F 새 흐름: 아직 시작 안 한 과목만(시작한 과목은 캐시된 글자 그대로)
+const NEWC = (s, n) => NEWW(s) || (s.sid === 'HINS' && n >= 2)          // 검토 새 흐름: HINS는 2회차부터
+const NEWQ = s => !['OPATH', 'RAD'].includes(s.sid)                      // QA·QA 고침 새 흐름
+const RS2 = { type: 'object', properties: { new_problems: { type: 'integer' }, fact_problems: { type: 'integer' }, summary: { type: 'string' } }, required: ['new_problems', 'fact_problems', 'summary'] }
+const CEFF = conf => `\nfact_problems = 새 문제 중 자료·JB와 틀린 사실 · 빠진 슬라이드 글/⭐/기출 · 잘못된 쪽만 센 수(표시 {u:}/{e:}/{n:}/✍·줄바꿈·구분 기호 꼴은 빼고 셈 — 그 꼴은 이번 회차에 고치고, 뒤는 F·QA·검사 도구가 맡음 · 확인 회차는 앞 회차 fact_problems가 0이면 열리지 않음).` + (conf ? `\n확인 회차 범위: 앞 회차가 고친 곳의 쪽 + 같은 꼴을 글(원고·t/·o/ — grep)로 강의 전체에서 찾아 의심되는 쪽만 쪽 이미지로 다시 봄(전 쪽 이미지를 다시 읽지 않음).` : '') + EFF
+async function all(thunks, what) { const rs = KEEP.test(what) ? await parallel(thunks) : await pool(thunks, 2); if (rs.some(r => r == null)) throw new Error(`${what}: 담당 일부 실패 — resume`); return rs }
 async function main(s, step, tag, extra, ph) {
   const r = await must(agent(`${HM}
 과목 ${s.sid}(tools/${s.dir}/ · ${s.ko}). 단계 '${step}'. 보고 파일 work/${s.sid}/main/M_${tag}.md. 이번 묶음 강의 = ${s.lecs.map(L => L.key).concat(s.nomat || []).join(' ')}(나머지 강의는 자리 표시 그대로 — split·merge는 과목 전체라 상관없음 · 강의별 표는 이번 묶음 강의만).
@@ -55,7 +63,7 @@ async function subject(s) {
 ${L.cur || `지금 tools/${s.dir}/lec_${L.key}.txt = JB 단계 자리 표시(카드 하나 'Notes in progress') — 통째로 새로 씀(#LEC 키·교수·연도 칸 그대로 · 이름·파일 칸은 표지 기준으로 다듬어도 됨 · 자리 표시 카드는 없앰).`}\nannot·tables·pred = work/${s.sid}/parts/{annot,tables,pred}_${L.key}.txt(메인이 split — ${L.cur ? '지금 옛 블록이 있음 — 위 줄대로' : '지금 비어 있음'}): 이 강의 문항(work/${s.sid}/review/questions.md의 '연결 강의 ${L.key}' 전부 — tier C 참고 기출 포함)마다 annot 블록을 RULES 10 꼴로 새로(머리 lec=${L.key}:<⭐ 카드 쪽> · K·A '정답 요지' = 카드 앞면(가장 최신 판) 답 기준) · 표 = RULES 5(전체정리표 sum=1 + 비교표) · 예상 = RULES 11 최종형(과목 예상 단계가 TREND로 다시 봄).
 강의 메모(메인): ${L.note || '없음'}
 작업 메모 work/${s.sid}/notes/${L.key}.md · 보고 work/${s.sid}/parts/R_${L.key}.md(맨 위 '줄바꿈: …' 한 줄 · 'annot·tables·pred 고칠 것'·'다른 강의 몫'·'개인 연락처 쪽'·'사용자 확인' 절).`
-  const W = WL.map(L => () => agent(wp(L) + (s.v2 ? V2T : ''), s.v2 ? { label: `B2Q:${tag(L.key)}`, phase: 'Write', schema: WS } : { label: `B2Q:${tag(L.key)}`, phase: 'Write' }))
+  const W = WL.map(L => () => agent(wp(L) + (s.v2 ? V2T : '') + (NEWW(s) ? EFF : ''), s.v2 ? { label: `B2Q:${tag(L.key)}`, phase: 'Write', schema: WS } : { label: `B2Q:${tag(L.key)}`, phase: 'Write' }))
   if ((s.nomat || []).length && !s.nomat_written) W.push(() => agent(`${H}
 
 과목 ${s.sid}(tools/${s.dir}/ · ${s.ko}) — 올해 4Q 강의·자료가 없는 키 ${s.nomat.join(' ')}(LECMAP 폴더 None · 보통 tier C 참고 기출 — RAD FRAC처럼 tier A면 ⭐가 꼭 있어야 함). 정리본은 쓰지 않고 키마다 tools/${s.dir}/lec_<KEY>.txt를 안내 카드 하나로(Q4_JB_BRIEF 2 '정리본은 쓰지 않음 — 안내 카드 하나'):
@@ -68,7 +76,7 @@ ${L.cur || `지금 tools/${s.dir}/lec_${L.key}.txt = JB 단계 자리 표시(카
   if (s.v2) for (let t = 1; t <= 2; t++) {   // 11-21 작성 담당이 다 끝내지 못하고 답을 돌려준 경우(PHARM4 SED) — done=false면 이어 쓰게 다시
     const pend = WL.filter((L, i) => wr[i] && wr[i].done === false)
     if (!pend.length) break
-    const rr = await all(pend.map(L => () => agent(wp(L) + V2T + `\n(이어서 ${t}회 — 앞 담당이 다 끝내지 못함: 보고·작업 메모·파일 상태를 먼저 보고 남은 것만 끝까지)`, { label: `B2Q+${t}:${tag(L.key)}`, phase: 'Write', schema: WS })), `작성 이어서 ${s.sid}`)
+    const rr = await all(pend.map(L => () => agent(wp(L) + V2T + (NEWW(s) ? EFF : '') + `\n(이어서 ${t}회 — 앞 담당이 다 끝내지 못함: 보고·작업 메모·파일 상태를 먼저 보고 남은 것만 끝까지)`, { label: `B2Q+${t}:${tag(L.key)}`, phase: 'Write', schema: WS })), `작성 이어서 ${s.sid}`)
     pend.forEach((L, j) => { wr[WL.indexOf(L)] = rr[j] })
   }
   if (s.v2 && WL.some((L, i) => wr[i] && wr[i].done === false)) throw new Error(`작성 ${s.sid}: 덜 끝난 강의 ${WL.filter((L, i) => wr[i] && wr[i].done === false).map(L => L.key).join(' ')}`)
@@ -76,10 +84,10 @@ ${L.cur || `지금 tools/${s.dir}/lec_${L.key}.txt = JB 단계 자리 표시(카
   await main(s, 'merge', 'R1', `이번 회차 보고 = ${s.lecs.map(L => `work/${s.sid}/parts/R_${L.key}.md`).concat((s.nomat || []).length ? [`work/${s.sid}/parts/R_NOMAT.md`] : []).join(' · ')} → HANDOFF 파일 work/${s.sid}/main/HANDOFF_R1.md(검토 1회차가 읽음 — 작성 보고의 'annot·tables·pred 고칠 것'은 그 강의 1회차 담당이 직접 반영하니 옮겨 적지 않아도 됨 · '다른 강의 몫'만).`, 'Review')
   // ---- 검토 회차
   const units = s.lecs.slice().concat((s.nomat || []).length ? [{ key: 'NOMAT', br: 'nomat' }] : [])
-  const last = {}, reps = {}
+  const last = {}, lastf = {}, reps = {}
   units.forEach(L => { reps[L.key] = [L.key === 'NOMAT' ? `work/${s.sid}/parts/R_NOMAT.md` : `work/${s.sid}/parts/R_${L.key}.md`] })
   for (let n = 1; n <= 5; n++) {
-    const todo = units.filter(L => n <= rmax(L) || (n <= rmax(L) + cmax(L) && (last[L.key] || 0) > 0))
+    const todo = units.filter(L => n <= rmax(L) || (n <= rmax(L) + cmax(L) && ((lastf[L.key] !== undefined ? lastf[L.key] : last[L.key]) || 0) > 0))
     if (!todo.length) break
     const rs = await all(todo.map(L => () => {
       const out = L.key === 'NOMAT' ? `work/${s.sid}/parts/R2_NOMAT.md` : `work/${s.sid}/parts/R${n + 1}_${L.key}.md`
@@ -93,9 +101,9 @@ ${L.cur || `지금 tools/${s.dir}/lec_${L.key}.txt = JB 단계 자리 표시(카
 ${focus}
 먼저 읽기: 앞 보고 ${reps[L.key].join(' · ')} · 메인이 모은 다른 강의 몫 work/${s.sid}/main/HANDOFF_R${n}.md의 '${L.key}' 절(있으면 — 자료로 확인한 뒤 반영).
 보고 ${out} — 맨 위 '새 문제 n'(새 문제 = 자료·JB와 틀린 사실 · 빠진 슬라이드 글/⭐/기출 · 잘못된 쪽 · 잘못된 표시({u:}/{e:}/{n:}/캡션)·25 전용 줄 · 줄바꿈 ✗ — 보강(덧붙임·pr 조정)은 세지 않음 · SKILL E) · '줄바꿈: …' 한 줄 · '다른 강의 몫' · '사용자 확인'.
-최종 답 = schema(new_problems = 보고 맨 위 수 · summary = 5줄).`, { label: `C${n}:${tag(L.key)}`, phase: 'Review', schema: RS }).then(r => { if (r) reps[L.key].push(out); return r })
+최종 답 = schema(new_problems = 보고 맨 위 수 · summary = 5줄).${NEWC(s, n) ? CEFF(conf) : ''}`, { label: `C${n}:${tag(L.key)}`, phase: 'Review', schema: NEWC(s, n) ? RS2 : RS }).then(r => { if (r) reps[L.key].push(out); return r })
     }), `검토 ${n} ${s.sid}`)
-    todo.forEach((L, i) => { last[L.key] = rs[i].new_problems })
+    todo.forEach((L, i) => { last[L.key] = rs[i].new_problems; lastf[L.key] = rs[i].fact_problems })
     log(`${s.sid} 검토 ${n}회차: ${todo.map((L, i) => `${L.key} ${rs[i].new_problems}`).join(' · ')}`)
     await main(s, 'merge', `R${n + 1}`, `이번 회차 보고 = ${todo.map(L => reps[L.key][reps[L.key].length - 1]).join(' · ')} → HANDOFF 파일 work/${s.sid}/main/HANDOFF_R${n + 1}.md`, 'Review')
   }
@@ -107,7 +115,7 @@ ${focus}
     await all(F.map(L => () => agent(`${H}
 
 과목 ${s.sid} 강의 ${L.key} — 지시문 = AGENTS.md 'F 한 담당' 블록 그대로(D1 → D3 → D4 → D2 → D5 → D2b → @TIP · 파일 = tools/${s.dir}/lec_${L.key}.txt + work/${s.sid}/parts/{annot,tables,pred}_${L.key}.txt(메인이 방금 merge·split · 기준본 저장함 — 다시 --save 하지 않음) · 화면 덤프 work/review_breaks2/${s.sid}_lec.md·${s.sid}_jb.md·work/review_jb/${s.sid}.md·work/review_final2/TA_${s.sid}.md(메인이 방금 만듦 — 이 강의 몫만)). 26 표시({u:}·{e:}·@UPD) 보존 · 4Q 끝내기 전 검사.${L.mode === '갱신' ? ' 이 강의 = (다·갱신) — 바뀐·새·옮긴 카드만(25 임시본 때 F를 거친 카드는 줄바꿈·구분 기호만 다시 확인).' : ''}
-보고 work/review_final2/F_${s.sid}_${L.key}.md(단계마다 덧붙임).`, { label: `F:${tag(L.key)}`, phase: 'Polish' })), `F ${s.sid}`)
+보고 work/review_final2/F_${s.sid}_${L.key}.md(단계마다 덧붙임).${NEWW(s) ? EFF : ''}`, { label: `F:${tag(L.key)}`, phase: 'Polish' })), `F ${s.sid}`)
   }
   // ---- QA
   const QK = s.lecs.map(L => L.key).concat(s.nomat || [])
@@ -116,13 +124,13 @@ ${focus}
 
 과목 ${s.sid} — 사용자 눈 QA. 지시문 = AGENTS.md 'E QA' 블록 그대로(.claude/skills/jbl-update/QA.md 점검표 전 번호 — 97~102 4Q 포함 · 끝 절 '스크린샷으로 꼭 볼 것'까지) · 대상 강의 = ${QK.join(' ')}(이번 묶음만) · 화면 기준 자료는 메인이 방금 만든 것(work/review_breaks2/${s.sid}_*.md · work/review_jb/${s.sid}.md · work/review_scan/${s.sid}.md · work/review_final2/TA_${s.sid}.md · 스크린샷 work/_tmp/qa_${s.sid}_*.png).
 **메인 허락: 글자 그대로인 작은 것(구분 기호·줄 나눔·{n:}/{u:}/{e:}/{r:} 표시·라벨)은 직접 고침** — 파일 = 그 강의 tools/${s.dir}/lec_<KEY>.txt + work/${s.sid}/parts/{annot,tables,pred}_<KEY>.txt(메인이 방금 merge·split) · 고치기 전 \`tools/text_diff.py <파일> --save\`(그 파일 처음 고칠 때 한 번) · 끝에 빠진 글자 0. 낱말·사실·빠진 내용·구조 문제는 고치지 않고 보고에 강의별로(점검표 번호 · 파일:줄 · 화면 모습 → 고칠 모양 · 근거 쪽) — 메인이 그 강의 고침 담당에게 보냄. 허브·렌더러 몫은 보고만('메인 = 허브').
-보고 work/review_final2/QA_${s.sid}.md. 최종 답 = schema(fix_keys = 고침 담당이 필요한 강의 키(낱말·사실·구조 문제가 남은 강의) · summary = 5줄).`, { label: `QA:${s.sid}`, phase: 'QA', schema: QS }), `QA ${s.sid}`)
+보고 work/review_final2/QA_${s.sid}.md. 최종 답 = schema(fix_keys = 고침 담당이 필요한 강의 키(낱말·사실·구조 문제가 남은 강의) · summary = 5줄).${NEWQ(s) ? EFF : ''}`, { label: `QA:${s.sid}`, phase: 'QA', schema: QS }), `QA ${s.sid}`)
   const fk = (qa.fix_keys || []).filter(k => QK.includes(k))
   if (fk.length) {
     await all(fk.map(k => () => agent(`${H}
 
 과목 ${s.sid} 강의 ${k} — QA 고침. QA 보고 work/review_final2/QA_${s.sid}.md의 '${k}' 항목(낱말·사실·빠진 내용·구조)을 자료 쪽 이미지·JB 원본으로 하나씩 확인하고 맞는 것만 고침(아니면 보고에 까닭 — 억지로 고치지 않음). 파일 = tools/${s.dir}/lec_${k}.txt + work/${s.sid}/parts/{annot,tables,pred}_${k}.txt(QA가 직접 고친 것 위에 · 기준본 diff는 QA가 저장한 것 — 다시 --save 하지 않음). 규칙 = RULES 최종형 · 4Q 끝내기 전 검사.
-보고 work/review_final2/QAFIX_${s.sid}_${k}.md(항목마다 고침/안 고침·까닭).`, { label: `QAfix:${tag(k)}`, phase: 'QA' })), `QA 고침 ${s.sid}`)
+보고 work/review_final2/QAFIX_${s.sid}_${k}.md(항목마다 고침/안 고침·까닭).${NEWQ(s) ? EFF : ''}`, { label: `QAfix:${tag(k)}`, phase: 'QA' })), `QA 고침 ${s.sid}`)
   }
   const fin = await main(s, 'merge', 'final', `이번 회차 보고 = work/review_final2/QA_${s.sid}.md${fk.length ? ' · ' + fk.map(k => `work/review_final2/QAFIX_${s.sid}_${k}.md`).join(' · ') : ''} → HANDOFF 파일 work/${s.sid}/main/HANDOFF_after.md(남은 것 — 메인이 배포 전에 봄). 마지막 단계라 split(5번)은 하지 않아도 됨.`, 'QA')
   return { sid: s.sid, lecs: QK, left_problems: left, qa: qa.summary, final: fin.summary }

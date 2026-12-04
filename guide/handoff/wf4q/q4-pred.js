@@ -31,6 +31,10 @@ ${body}`, { label: `main:${s.sid}:${step}`, phase: ph, model: 'sonnet', schema: 
   if (!r.ok) throw new Error(`main ${s.sid} ${step} 막힘: ${r.summary.slice(0, 500)}`)
   return r
 }
+const EFF = `\n(사용량 아끼기 — 12-04 사용자 "퀄리티는 유지하되 효율적으로": 품질 기준·읽을 자료·검사는 그대로 · 일하는 방식만) ① 읽기는 한 응답에 여러 개를 나란히(쪽 이미지·파일 Read 4~8개를 같은 응답에 함께 — 하나씩 차례로 부르지 않음) · 고치기도 한 응답에 여러 Edit을 함께(또는 파이썬 한 번) ② 같은 파일·같은 쪽 이미지를 두 번 Read하지 않음(필요한 사실은 작업 메모·보고에 적어 두고 그것을 봄) ③ 큰 글 파일은 필요한 줄만(grep -n → sed -n 범위) · 검사 출력은 tail·grep으로 줄여서 ④ 끝난 단계마다 보고에 덧붙여 둠(한도로 멈춰도 다음 담당이 이어 감).`
+async function pool(thunks, k) { const res = new Array(thunks.length).fill(null); let i = 0; const w = async () => { while (i < thunks.length) { const j = i++; try { res[j] = await thunks[j]() } catch (e) { res[j] = null } } }; await Promise.all(Array.from({ length: Math.min(k, thunks.length) }, w)); return res }   // 12-04 한 번에 담당 2명(한도에 끊기는 담당 수 · 낭비 줄임) — 부르는 차례는 그대로(캐시 위치 불변)
+const NEWP = s => !['OPATH', 'RAD'].includes(s.sid)   // 12-04 새 흐름: 끝난 과목(캐시)은 옛 글자·옛 병렬 그대로
+async function runAll(s, G, f) { if (!NEWP(s)) return Promise.all(G.map(f)); const rs = await pool(G.map(g => () => f(g)), 2); if (rs.some(r => r == null)) throw new Error(`${s.sid}: 담당 일부 실패 — resume`); return rs }
 async function worker(prompt, label, ph) {
   let r = await agent(prompt, { label, phase: ph, schema: WS })
   if (r && !r.done) r = await agent(prompt + `\n(앞 담당이 다 못 끝냄 — 보고 파일과 조각 상태를 보고 남은 블록만 · 보고 이어 씀)`, { label: label + ':2', phase: ph, schema: WS })
@@ -52,8 +56,8 @@ ${s.note ? '과목 메모: ' + s.note : ''}`, 'Prep')
 고칠 파일 = work/${s.sid}/pred26/P${g.n}.txt(통합 담당이 pred_slice로 만든 지금 블록 — 정리본 단계 담당이 쓴 초안 · 이 파일 안에서 블록마다 유지/개선(oid=<pred_before aid>)/보관(x=1 · why에 사유)을 정하고 빠진 문제를 더함 · 지우지 않음). 기준 aid = work/${s.sid}/pred26/pred_before.{md,json}. 최근 해 연결 없는 문항 = work/${s.sid}/pred26/link_before.md(맡은 강의 몫은 b=로 건 예상 ≥1) · 형식 표 = work/${s.sid}/pred26/fmt_before.md.
 강의 원고(읽기만) tools/${s.dir}/lec_<KEY>.txt · 쪽 이미지 work/${s.sid}/lec/<폴더>/<쪽>.jpg(subject.py LECMAP) — 답 근거는 쪽 이미지로 확인(답 = 슬라이드 글 · 필기는 RULES 11 K1~K3만). 25 임시본 강의(원고 @UPD '25 자료 임시')는 25 쪽이 본문 — 26에서 빠짐 표시 없음. 강의 없는 키(LECMAP 폴더 None)는 JB 짤 변형만(b= · 답 = JB 답 원문 근거).
 ${s.note ? '과목 메모: ' + s.note + '\n' : ''}보고 work/${s.sid}/pred26/R_P${g.n}.md(맨 위 '읽음: …' · '줄바꿈: 블록 n개 다 봄 · 고친 줄 m · ★ 0' 두 줄 → 강의마다 유지·개선·보관·새(상/중/하)·그림·그림빵 수 · 상 근거 꼴 · 빠진 문제 찾기 '본 쪽 n/N · 후보 k · 넣음 m · 뺀 이유' · '정리본 몫'·'사용자 확인' 절).
-끝내기 전: \`.venv/bin/python tools/pred_check.py ${s.sid} --file work/${s.sid}/pred26/P${g.n}.txt\` ✗0 · \`.venv/bin/python tools/pred_merge.py ${s.sid} work/${s.sid}/pred26/P${g.n}.txt --dry\` 통과 · check_abbr·check_eyears(맡은 강의) · \`grep -n '[★☆]' work/${s.sid}/pred26/P${g.n}.txt\` 0.`
-  await Promise.all(G.map(g => worker(pP(g), `P:${s.sid}:P${g.n}`, 'P')))
+끝내기 전: \`.venv/bin/python tools/pred_check.py ${s.sid} --file work/${s.sid}/pred26/P${g.n}.txt\` ✗0 · \`.venv/bin/python tools/pred_merge.py ${s.sid} work/${s.sid}/pred26/P${g.n}.txt --dry\` 통과 · check_abbr·check_eyears(맡은 강의) · \`grep -n '[★☆]' work/${s.sid}/pred26/P${g.n}.txt\` 0.${NEWP(s) ? EFF : ''}`
+  await runAll(s, G, g => worker(pP(g), `P:${s.sid}:P${g.n}`, 'P'))
   await main(s, 'merge1', `할 일(차례로):
 1. \`.venv/bin/python tools/pred_merge.py ${s.sid} ${G.map(g => `work/${s.sid}/pred26/P${g.n}.txt`).join(' ')} --dry\` → 통과면 --dry 없이. 멈추면(옛 aid 빠짐 등) 그 메시지와 어느 조각·블록인지 적고 ok=false(고치지 않음).
 2. \`.venv/bin/python tools/pred_check.py ${s.sid}\` ✗0 · \`.venv/bin/python tools/${s.dir}/build4.py\` 오류 0 · \`.venv/bin/python tools/link_audit.py ${s.sid}\`(✗0 · △ '최근 해 예상 연결 없음' 0 — 남으면 id) · \`.venv/bin/python tools/fmt_audit.py ${s.sid}\`(예상 형식 = 교수 꼴 — 어긋남 목록) · \`.venv/bin/python tools/check_lec.py ${s.sid}\`(pred ★ 경고 0) · \`.venv/bin/python tools/scan_render.py ${s.sid}\`(결함 목록) · \`.venv/bin/python tools/check_eyears.py\` 중 이 과목 줄 0.
@@ -65,8 +69,8 @@ ${s.note ? '과목 메모: ' + s.note + '\n' : ''}보고 work/${s.sid}/pred26/R_
 과목 ${s.sid}(tools/${s.dir}/ · ${s.ko}) 예상 독립 감사 PA — 강의 ${g.keys.join(' ')}. 지시문 = AGENTS.md 'PA 예상 독립 감사' 블록 전체(4Q 줄 포함 — 상 = 근거 기준 · 옛 1회 기출이 중·하로 남았으면 올림 · 25 전용은 그 기출 짤 변형만) + guide/handoff/PRED_AUDIT1027B_BRIEF.md(기준 커밋·사본 이름은 이번 것으로: 기준본 = work/${s.sid}/pred26/pred_before.md · 이번 P 보고 = work/${s.sid}/pred26/R_P${g.n}.md — 믿지 말고 직접 대조).
 고칠 파일 = work/${s.sid}/pred26/PA${g.n}.txt(P 단계 뒤 지금 블록). 상 전부 + P 단계에서 바뀌거나 새로 든 문항의 답을 쪽 이미지로 대조 · 정답이 하나로 갈리는지 · 틀린 선지가 슬라이드 글로 분명히 틀린지 · 형식 = 그 교수 기출 꼴 · why 첫머리 근거 꼴 · 답에 내부 문항 id 0 · 줄바꿈(RULES 11 첫 두 줄) · 지우지 않음(x=1).
 ${s.note ? '과목 메모: ' + s.note + '\n' : ''}보고 work/${s.sid}/pred26/A_P${g.n}.md(맨 위 '읽음: …' · '줄바꿈: 블록 n개 다 봄 · 고친 줄 m · ★ 0' → 대조한 문항 수 · 고친 것(전 → 후) · 올림/낮춤 · 사용자 확인).
-끝내기 전: \`.venv/bin/python tools/pred_check.py ${s.sid} --file work/${s.sid}/pred26/PA${g.n}.txt\` ✗0 · \`.venv/bin/python tools/pred_merge.py ${s.sid} work/${s.sid}/pred26/PA${g.n}.txt --dry\` 통과 · check_abbr · check_eyears · ★ 0.`
-  await Promise.all(G.map(g => worker(pA(g), `PA:${s.sid}:P${g.n}`, 'PA')))
+끝내기 전: \`.venv/bin/python tools/pred_check.py ${s.sid} --file work/${s.sid}/pred26/PA${g.n}.txt\` ✗0 · \`.venv/bin/python tools/pred_merge.py ${s.sid} work/${s.sid}/pred26/PA${g.n}.txt --dry\` 통과 · check_abbr · check_eyears · ★ 0.${NEWP(s) ? EFF : ''}`
+  await runAll(s, G, g => worker(pA(g), `PA:${s.sid}:P${g.n}`, 'PA'))
   const fin = await main(s, 'final', `할 일(차례로):
 1. \`.venv/bin/python tools/pred_merge.py ${s.sid} ${G.map(g => `work/${s.sid}/pred26/PA${g.n}.txt`).join(' ')} --dry\` → 통과면 --dry 없이(멈추면 ok=false · 메시지 그대로).
 2. merge1의 2번 검사 전부 다시 + \`.venv/bin/python tools/pred_dump.py ${s.sid}\`를 하지 말 것(기준본은 그대로 둠 — 다음 배포 뒤 메인이 새로).
