@@ -17,7 +17,10 @@ const H = `저장소 /home/user/jbl. 파이썬 .venv/bin/python(믿지 않는 �
 사용자 11-27: "최종 n제는 나중에 내가 만들라는 과목만 … 예상문제 만드는거에 가장 최선으로" — 이 run은 예상문제만(최종 N제·final.txt 손대지 않음) · 정리본·annot·tables는 고치지 않음(고칠 것이 보이면 보고 '정리본 몫' 절에만).
 같은 시각에 같은 과목 다른 묶음 담당이 돈다 — 맡은 조각 파일만 고침 · tools/<sid>/pred.txt 직접 수정·build4·rehub·merge_parts·split_parts·pred_merge(--dry 말고)·sync_common·full_check·커밋·git stash 금지(검사 명령은 됨).
 보고 파일이 이미 있으면(앞 담당이 한도로 멈춤) 그 보고와 조각 상태를 먼저 확인하고 남은 것만(보고는 지우지 않고 이어 씀).
-최종 답 = schema(done = 맡은 강의 블록 전부 판정·고침·끝내기 전 검사까지 마쳤으면 true — 한도·분량으로 다 못 했으면 false(다음 담당이 보고를 보고 이어 감) · summary = 5줄).`
+최종 답 = schema(done = 맡은 강의 블록 전부 판정·고침·끝내기 전 검사까지 마쳤으면 true — 한도·분량으로 다 못 했으면 false(다음 담당이 보고를 보고 이어 감) · summary = 5줄).
+(12-04 컨테이너가 새로 바뀜 — work/의 앞 보고·작업 메모·작업 사본 일부가 없음: 지시문이 가리키는 work/ 파일이 없으면 건너뛰고 지금 파일 상태와 자료로 판단 · 보고 파일은 새로 씀. 되살려 둔 것 = work/<SID>/jb/R_JB·V_JB · pred26/TREND.)`
+const MDL = (args && args.model) || null   // 12-04 담당 모델(queue가 넘김 — 없으면 세션 모델 그대로)
+const O = o => MDL ? { ...o, model: MDL } : o
 const HM = `저장소 /home/user/jbl. 파이썬 .venv/bin/python. 보고는 한국어. 너는 예상문제 단계 통합 담당 — 글 내용(문제·답)은 고치지 않음 · 명령을 돌리고 결과를 그대로 적음 · 커밋·rehub·sync_common·full_check·split_parts·merge_parts 금지(정리본 parts는 이 단계와 무관 — 예상은 tools/<sid>/pred.txt에 pred_merge로).
 최종 답 = schema(ok = 막힘 없음(검사 ✗0) · summary = 단계·명령마다 결과 한 줄 + 남은 △ 목록).`
 const MS = { type: 'object', properties: { ok: { type: 'boolean' }, summary: { type: 'string' } }, required: ['ok', 'summary'] }
@@ -31,14 +34,14 @@ ${body}`, { label: `main:${s.sid}:${step}`, phase: ph, model: 'sonnet', schema: 
   if (!r.ok) throw new Error(`main ${s.sid} ${step} 막힘: ${r.summary.slice(0, 500)}`)
   return r
 }
-const EFF = `\n(사용량 아끼기 — 12-04 사용자 "퀄리티는 유지하되 효율적으로": 품질 기준·읽을 자료·검사는 그대로 · 일하는 방식만) ① 읽기는 한 응답에 여러 개를 나란히(쪽 이미지·파일 Read 4~8개를 같은 응답에 함께 — 하나씩 차례로 부르지 않음) · 고치기도 한 응답에 여러 Edit을 함께(또는 파이썬 한 번) ② 같은 파일·같은 쪽 이미지를 두 번 Read하지 않음(필요한 사실은 작업 메모·보고에 적어 두고 그것을 봄) ③ 큰 글 파일은 필요한 줄만(grep -n → sed -n 범위) · 검사 출력은 tail·grep으로 줄여서 ④ 끝난 단계마다 보고에 덧붙여 둠(한도로 멈춰도 다음 담당이 이어 감).`
+const EFF = `\n(사용량 아끼기 — 12-04 사용자 "퀄리티는 유지하되 효율적으로": 품질 기준·읽을 자료·검사는 그대로 · 일하는 방식만) ① 읽기는 한 응답에 여러 개를 나란히(쪽 이미지는 8장씩 묶어 한 응답에 Read 8개 · 글 파일도 함께 — 한 응답에 Read 하나만 내는 것은 마지막 남은 한 장뿐 · 대화 차례 수가 곧 사용량) · 고치기도 한 응답에 여러 Edit을 함께(또는 파이썬 한 번) ② 같은 파일·같은 쪽 이미지를 두 번 Read하지 않음(필요한 사실은 작업 메모·보고에 적어 두고 그것을 봄) ③ 큰 글 파일은 필요한 줄만(grep -n → sed -n 범위) · 검사 출력은 tail·grep으로 줄여서 ④ 끝난 단계마다 보고에 덧붙여 둠(한도로 멈춰도 다음 담당이 이어 감).`
 async function pool(thunks, k) { const res = new Array(thunks.length).fill(null); let i = 0; const w = async () => { while (i < thunks.length) { const j = i++; try { res[j] = await thunks[j]() } catch (e) { res[j] = null } } }; await Promise.all(Array.from({ length: Math.min(k, thunks.length) }, w)); return res }   // 12-04 한 번에 담당 2명(한도에 끊기는 담당 수 · 낭비 줄임) — 부르는 차례는 그대로(캐시 위치 불변)
-const NEWP = s => !['OPATH', 'RAD'].includes(s.sid)   // 12-04 새 흐름: 끝난 과목(캐시)은 옛 글자·옛 병렬 그대로
+const NEWP = s => true   // 12-04 새 흐름: 끝난 과목(캐시)은 옛 글자·옛 병렬 그대로
 async function runAll(s, G, f) { if (!NEWP(s)) return Promise.all(G.map(f)); const rs = await pool(G.map(g => () => f(g)), 2); if (rs.some(r => r == null)) throw new Error(`${s.sid}: 담당 일부 실패 — resume`); return rs }
 async function worker(prompt, label, ph) {
-  let r = await agent(prompt, { label, phase: ph, schema: WS })
-  if (r && !r.done) r = await agent(prompt + `\n(앞 담당이 다 못 끝냄 — 보고 파일과 조각 상태를 보고 남은 블록만 · 보고 이어 씀)`, { label: label + ':2', phase: ph, schema: WS })
-  if (r && !r.done) r = await agent(prompt + `\n(앞 담당 둘이 다 못 끝냄 — 보고 파일과 조각 상태를 보고 남은 블록만 · 보고 이어 씀)`, { label: label + ':3', phase: ph, schema: WS })
+  let r = await agent(prompt, O({ label, phase: ph, schema: WS }))
+  if (r && !r.done) r = await agent(prompt + `\n(앞 담당이 다 못 끝냄 — 보고 파일과 조각 상태를 보고 남은 블록만 · 보고 이어 씀)`, O({ label: label + ':2', phase: ph, schema: WS }))
+  if (r && !r.done) r = await agent(prompt + `\n(앞 담당 둘이 다 못 끝냄 — 보고 파일과 조각 상태를 보고 남은 블록만 · 보고 이어 씀)`, O({ label: label + ':3', phase: ph, schema: WS }))
   if (r == null || !r.done) throw new Error(`${label}: 다 못 끝냄 — resume`)
   return r
 }

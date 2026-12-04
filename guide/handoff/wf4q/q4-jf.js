@@ -12,15 +12,17 @@ const H = `저장소 /home/user/jbl. 파이썬 .venv/bin/python. 보고는 한�
 절차: ① \`.venv/bin/python tools/jbfig.py <SID> --ids <맡은 id> --dump\`(맡은 id 줄만 json에 씀 · 검수용 work/_tmp/jbfig/<SID>/<id>_q1.jpg·_a1.jpg… · 상자를 그린 쪽 work/_tmp/jbfig/<SID>/pages/<판>-<쪽>.jpg) ② 문항마다 조각·상자 그린 쪽·원래 쪽 그림을 한 장씩 Read — 문제 그림(q)이 빠짐·잘림·남의 문항 그림·답 글자 섞임이 없는지 · 그림 속 라벨이 곧 답이면 그 그림은 a(답 쪽)에만 · 문제는 그림을 말하는데 JB에 그림이 없으면 "nofig": "absent" · 그림 문항이 아니면(글만으로 풀림) "nofig": "text" · 고친 상자·확인한 문항은 문항 항목에 "fix": true + "note" 한 줄(무엇을 봤는지 — 그림 속 글자·답 추측 금지) ③ 고친 뒤 같은 명령 다시(fix 항목은 그대로 두고 조각만 다시 그림) → 조각 다시 Read ④ \`.venv/bin/python tools/<sid>/build4.py\` → 맡은 id 카드에 '쪽 전체로 확인' 안내 0(검사: \`.venv/bin/python -c "import re,sys;t=open('docs/packs/<SID>.js',encoding='utf-8').read().replace(chr(92)+chr(34),chr(34));ids=sys.argv[1].split(',');print([i for i in ids if (lambda m:m and '쪽 전체로 확인' in t[m.end():t.find('</article>',m.end())])(re.search(r'data-id=\\"'+i+r'\\"',t))])" <맡은 id>\` = [] ) · 문제 조각(q)에 답 글자 0.
 보고 work/_tmp/jbfig/REPORT_<SID><묶음>.md(맨 위 '맡은 id n · 조각 붙음 n · absent n · text n · 남음 n' 한 줄 → 문항마다 한 줄 결정). 보고 파일이 이미 있으면(앞 담당이 한도로 멈춤) 그 보고와 json의 fix 상태를 먼저 보고 남은 id만.
 최종 답 = schema(done = 맡은 id 전부 결정·빌드·검사까지 마침 · remaining = 못 끝낸 id · summary = 5줄).`
+const MDL = (args && args.model) || null
+const O = o => MDL ? { ...o, model: MDL } : o
 const S = { type: 'object', properties: { done: { type: 'boolean' }, remaining: { type: 'array', items: { type: 'string' } }, summary: { type: 'string' } }, required: ['done', 'remaining', 'summary'] }
 const job = (j) => `${H}
 
 과목 ${j.sid}(tools/${j.dir}/) · 맡은 id ${j.ids.length}개: ${j.ids.join(',')}${j.part ? ` · RAD 묶음 ${j.part}/4(앞 묶음 담당이 같은 json의 다른 id를 이미 고쳤음 — 그 줄은 건드리지 않음)` : ''}.
 ${j.note || ''}`
 async function run1(j) {
-  let r = await agent(job(j), { label: `JF:${j.sid}${j.part ? ':' + j.part : ''}`, phase: 'JF', schema: S })
+  let r = await agent(job(j), O({ label: `JF:${j.sid}${j.part ? ':' + j.part : ''}`, phase: 'JF', schema: S }))
   if (r && !r.done && r.remaining && r.remaining.length) {
-    r = await agent(job({ ...j, ids: r.remaining, note: `(앞 담당이 다 못 끝냄 — 남은 id만 · 보고 파일 이어 씀) ${j.note || ''}` }), { label: `JF:${j.sid}${j.part ? ':' + j.part : ''}:2`, phase: 'JF', schema: S })
+    r = await agent(job({ ...j, ids: r.remaining, note: `(앞 담당이 다 못 끝냄 — 남은 id만 · 보고 파일 이어 씀) ${j.note || ''}` }), O({ label: `JF:${j.sid}${j.part ? ':' + j.part : ''}:2`, phase: 'JF', schema: S }))
   }
   return { sid: j.sid, part: j.part || 0, r }
 }
