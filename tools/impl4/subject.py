@@ -70,3 +70,10 @@ YEAR_PROF_Q = {'R02': {2024: '-'},   # 나사풀림(탈) — JB 해설 "조준�
                'P04': {2019: '이용무'},   # 진단 방법 빈칸 — 참고 191203_이용무_peri-implantitis p.14(2019 강의 파일)
                'P06': {2020: '허성주'},   # ★★★★★ biological problem — 참고 '(20’ 필기) 201208_허성주_Implant Failures And Solutions p.31'(2020 강의 필기)
                'P07': {2022: '허성주'}}   # local factor 7개 — 23판 2022 칸 '[이젠 안들어오시는 교수님 범위]' + 참고 201208_허성주 · 23년 멘트(22년까지 허성주)
+
+# 12-04 JBFIX(QA IMPL4 9 — 공백·줄바꿈만, JB 글자 그대로): 항혈소판제·항응고제 계열 표(계열 머리 → 약 이름)가 한 줄로 이어 붙음 → 계열 머리·첫 약 이름 줄을 앞 줄에 잇지 않게(U+2063 = reflow.HARD)
+_H = chr(0x2063)
+def _nl(*heads): return [(f'\n{h}', f'\n{_H}{h}') for h in heads]
+_AC = _nl('Cyclo-oxygenenase-1', 'Aspirin', 'P2T2 inhibitors', 'Ticlopidine', 'Phosphodiesterase', 'Cilostazol', 'Glycoprotein', 'Abciximab', 'Protease-activated', 'Atopaxar',
+          '2)Anti-coagulation', 'Vitamin K antagonist', 'Warfarin', 'Direct thrombin', 'Dabigatran', 'pardax', 'Factor Xa inhibitors', 'Apixaban', 'Heparins', 'Unfractionated', 'Fibrinolytics', 'Ateplase')
+JBFIX = {'C01': _AC, 'C07': _AC}
