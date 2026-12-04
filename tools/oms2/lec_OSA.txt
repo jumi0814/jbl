@@ -50,7 +50,7 @@ E: O02 | 24년 넘버링 "(유사복원) 수면무호흡 진단기준 넘버링"
 E: O05 | 23년 서술 "OSA 증상에 대해 서술" → 지금 앞면 답 = 위 진단 기준 8줄과 같음 — p.6 · 이전 판 답은 Hypersomnolence · Arterial & Pulmonary hypertension · Cardiopulmonary failure(p.4 — 앞 카드)
 F: 6
 M: 범주: OSA = ICSD-2 ② {r:Sleep Related Breathing Disorders}
-M: 진단 기준: Obstructive breathing event ({r:>5/ hr} of sleep) {r:and} → {r:EDS} {r:or} {r:2 or more} of the following 5
+M: 진단 기준: Obstructive breathing event ({r:>5/ hr} of sleep) {r:and} {r:EDS} {r:or} {r:2 or more} of the following 5
 M: 다섯 증상: ① {r:Chocking or gasping} during sleep ② {r:Recurrent awakening} from sleep ③ {r:Unrefreshing sleep} ④ {r:Daytime fatigue} ⑤ {r:Impaired concentration}
 M: ICSD-2 7범주: ① Insomnia ② Sleep Related Breathing Disorders ③ Hypersomnias of Central Origin ④ Circadian Rhythm Sleep Disorders ⑤ Parasomnias ⑥ Sleep Related Movement Disorders ⑦ Other Sleep Disorders
 M: 함정: 정의 문제 = {r:범주} + {r:기준} 둘 다 · 증상 문제 앞면 답도 이 기준 8줄
@@ -79,13 +79,13 @@ F: 8=보라 상자 physiological consequence가 10~20년 지속되면 빨간 상
 - p.9 **Increased incidence of Cardiovascular disease in middle-aged Men with obstructive sleep apnea(7 year F/U)** — Am J Respir Crit Care Med Vol 166, pp 159-65, 2002.
   - 비교군: Incompletely treated OSA(n=37) · Efficiently treated OSA(n=15) · Non OSA(n=122)
   - 항목: Cardiovascular disease · Hypertension · Coronary artery disease · Cardiovascular event
-  - {n:치료받지 않은 환자군에서 일반인에 비해 심혈관계 질환이 월등히 높음}
+  - {n:중년 수면무호흡 환자의 Cardiovascular ds. incidence — OSA 없는 환자·적절한 치료를 받은 환자·치료받지 않은 환자 비교 → 치료받지 않은 환자군에서 일반인에 비해 심혈관계 질환이 월등히 높음}
   - {n:HTN = essential·secondary(다른 질환으로 인한 고혈압) — 과거엔 essential로 알던 것을 지금은 OSA가 secondary HTN의 1번 원인으로 봄}
 - p.10 Keenan 외 **Long-Term Survival of Patients With Obstructive Sleep Apnea Treated by Uvulopalatopharyngoplasty or Nasal CPAP**(Chest 1994; 105:155-59).
   - 칠한 결론: "We conclude that there may be {r:no difference in the long-term survival} of patients with OSA between those treated with UPPP and those treated with nasal CPAP."
   - 이어서: "This study emphasizes the importance of {r:follow-up polysomnography} in all patients after UPPP."
-  - {n:OSA 치료의 gold standard = 양압치료기(CPAP) — 외과적 처치·다른 medical tx.의 효과를 볼 때 기준 · UPPP가 long-term stability 측면에서 nasal CPAP과 상응}
-- p.11 Table 1 Patient Characteristics · 생존 곡선 — 5-yr survival: UPPP all patients 0.94 ± 0.02 · CPAP all patients 0.95 ± 0.03 · Untreated AI>20 0.87 ± 0.05.
+  - {n:OSA 치료의 gold standard = 양압치료기(CPAP) — 제대로 적용만 되면 좋은 효과 · 외과적 처치·다른 medical tx.의 효과를 볼 때 기준 · UPPP가 long-term stability 측면에서 nasal CPAP과 상응}
+- 5-yr survival: UPPP all patients 0.94 ± 0.02 · CPAP all patients 0.95 ± 0.03 · Untreated AI>20 0.87 ± 0.05 (p.11 Table 1 Patient Characteristics).
   - 곡선: CPAP n=126 · UPPP n=149 · Untreated(He et al) n=244 / AI>20 = CPAP n=42 · UPPP n=73 · Untreated n=104
   - {n:apnea index ~5의 비교적 심하지 않은 OSA도 치료군·비치료군 차이 · apnea index 20 넘는 중증은 cumulative survival rate에 현격한 차이}
 - p.12 UPPP 전후(OSAS n=15 · P < .05 · 칠한 행): AHI {r:47.9 ± 23.7 → 15.6 ± 14.5} · Minimum SaO2 66.0 → 80.3 · SaO2 < 90%(% of total sleep time) 25.5 → 7.7 · CRP 0.21 → 0.10
@@ -114,6 +114,7 @@ M: 치료 안 할 시 3: ① {n:심혈관계 질환(고혈압·부정맥·혈관
 - ① **Soft tissue surgery**: {r:Radiofrequency} · {r:UPPP} · {r:Tonsillectomy}
 - ② **Implant**
 - ③ **Box surgery**: {r:GA}(genioglossus advancement) · {r:HMS}(hyoid myotomy & suspension) · {r:MMA}(maxillo-mandibular advancement)
+- {n:필기 머리: Surgical tx.는 크게 2가지(Soft tissue sx. / Box sx.)}.
 - {n:oral cavity를 상자로 보면 soft tissue sx. = 상자 크기는 그대로 두고 상자 안 연조직을 처치해 기도 확보(UPPP·tonsillectomy·고주파 · soft palate 안에 임플란트를 넣어 vibration을 줄이는 술식은 드물게)}.
 - {n:box sx. = 상자를 늘려 안의 contents를 충분히 앞으로 빼서 상기도를 넓게 확보}.
 E: O04 | 24·23·21·18년 나열 "수면 무호흡의 수술적 치료를 나열하시오" → 1) Soft tissue surgery : Radiofrequency, UPPP, Tonsillectomy 2) Implant 3) Box surgery : GA, HMS, MMA — p.14 Surgical 열 그대로 ⚠ 함정: 가운데 Implant를 빠뜨리기 쉬움 · Medical 열(8)과 섞지 않기
@@ -126,7 +127,7 @@ M: 대표 medical: {n:양압치료기(CPAP) — 모든 환자에 적용 가능} 
 
 ## Choosing Medical vs Surgical Treatment | 치료법 고르기 — 결정 표 9행과 치료 특성 표 5행 | 15-18 | 기출 22 · 필기 '이게 아주 중요' | jb=O07
 > 환자마다 맞는 치료 — 막힌 자리가 분명·가벼움·젊음·건강·비만 아님·CPAP을 못 견디면 수술, 반대면 Medical
-= 결정 9 → 수술 쪽: Obstruction site {r:Definite} · Severity {r:Mild to moderate} · Age {r:Young} · Weight {r:Non-obese} · CPAP compliance {r:Poor} · Comorbidity {r:No} · {r:Elective}
+= 수술 쪽 결정 9: {r:Definite} · {r:Mild to moderate} · Surgery · {r:Young} · Healthy · {r:Non-obese} · CPAP compliance {r:Poor} · Comorbidity No · {r:Elective} / 치료 특성 Compliance: Medical {r:Important} ↔ Surgical {r:Not important}
 # 결정 표 — 고려요소 9
 | 고려요소 | Medical | Surgical |
 | Obstruction site | Variable or multiple | {r:Definite} |
@@ -141,7 +142,7 @@ M: 대표 medical: {n:양압치료기(CPAP) — 모든 환자에 적용 가능} 
 - {n:obstruction site — 어떤 부위가 특정적으로 좁아져 그곳만 넓히면 해결될 걸 알면 sx. indication · 어디가 좁은지 모르거나 site가 너무 많으면 non-sx.}
 - {n:심한 정도 — 아주 심하면 non-sx. · mild~mod는 sx. · 단 severe여도 obstruction site가 확실하면 sx. indication}
 - {n:preference — "수술은 무서워서 못한다"·"마스크 끼고 자는 게 더 편하다" → 양압치료 · 매일 마스크가 너무 불편 → 수술}
-- {n:나이 — 젊은 사람은 대개 수술 선호 · 고령이거나 전신질환이 있으면 양압치료 권함 · 3-40대에게 90살까지 양압치료기를 끼라 할 수 없으니 수술}
+- {n:나이 — 젊은 사람은 대개 수술 선호(단, 나이 들어도 수술 선호하는 사람이 있다) · 고령이거나 전신질환이 있으면 양압치료 권함 · 3-40대에게 90살까지 양압치료기를 끼라 할 수 없으니 수술}
 - {n:비만이면 non-sx. · compliance — gold standard는 양압치료기라 잘 적응하면 권하지만 "도저히 불편해서 잠을 못잔다" → sx. indication}
 - {n:comorbidity → 양압치료 · elective or emergency — 내과적 처치는 응급으로 필요할 때가 있음}
 E: O07 | 22년 넘버링 "OSA surgical vs. medical treatment을 결정할 때 비교하는 요소 5가지 이상 서술" → Obstruction Site(Variable or multiple vs Definite) · Severity(Severe vs Mild to moderate) · Preference(Medical vs Surgery) · Age(Old vs Young) · General condition(Poor vs Healthy) · Weight(Obese vs Non-obese) · CPAP compliance(Good vs Poor) · Comorbidity(Yes vs No) · Elective or Emergency(Both vs Elective) — p.16 표(JB 답 = 표가 칸 순서로 풀린 글) ⚠ 함정: 요소 이름 + Medical·Surgical 두 방향을 짝으로
@@ -155,7 +156,7 @@ F: 15=필기 8가지 기준 풀이, 16
 | Consideration | {r:Duration of application} | {r:Post operative state} |
 - {n:치료 효과 — medical은 잘 착용하고 compliance가 좋으면 효과 좋음 · surgical은 정확한 obstruction site를 공략하면 확실하지만 엄한 부위를 확장하면 효과가 전혀 없음}
 - {n:compliance — 양압치료는 환자 순응도가 있을 때만 효과 · 외과적 치료는 순응도보다 한 번의 수술로 치료 효과 결정}
-- {n:challenge — 양압치료기 소형화(portable) 개발 중 · surgical은 obstruction site를 정확히 찾는 연구·다양한 sx technique 개발 중}
+- {n:challenge — 양압치료기 소형화(portable) 개발 중 · surgical은 obstruction site를 정확히 찾는 연구·다양한 sx technique 개발 중 → 이런 기준으로 non-sx·sx 결정}
 P: p.17 필기 "양압치료가 아무리 좋아도 환자 순응도 있을 때만 효과 나타남. 이게 아주 중요."
 F: 17=치료 효과·compliance·challenge 필기, 18
 M: 결정 9: ① Obstruction site ② Severity ③ Preference ④ Age ⑤ General Condition ⑥ Weight ⑦ CPAP compliance ⑧ Comorbidity ⑨ Elective or Emergency
@@ -201,7 +202,7 @@ M: 수면다원검사: {n:무호흡 정도·코골이·혈중산소포화도·�
 - Type II: **Oropharyngeal and hypopharygeal obstruction** ({r:65-70%})
 - Type III: **Hypopharyngeal obstruction** ({r:10%})
 - {n:obstruction site에 따라 — type 1 oropharyngeal · type 2 oropharyngeal와 hypopharyngeal · type 3 hypopharyngeal}.
-- {n:"대체로 type 1이 1/3, 2가 2/3, 3는 10% 정도"} — 필기 비율은 슬라이드(20-25% · 65-70% · 10%)와 다름 → 슬라이드 기준.
+- 필기 비율 {n:"대체로 type 1이 1/3, 2가 2/3, 3는 10% 정도"}는 슬라이드(20-25% · 65-70% · 10%)와 다름 → 슬라이드 기준.
 - Phase I 수술 고르기(p.59): type 1 → UPPP · type 2 → UPPP + GA(HM) · type 3 → GA(HM).
 - Summary(p.76): "UPPP & advancement Genioplasty is a good choice in Fujita classification II patient".
 E: O10 | 20·18년 서술 "Fugita's classification을 서술하라" → OSA를 obstruction site에 따라 분류한 것 — Type 1: oropharyngeal obstruction(20-25%) · Type 2: oropharyngeal and hypopharyngeal obstruction(65-70%) · Type 3: hypopharyngeal obstruction(10%) — p.23 ⚠ 함정: 필기 비율 '1/3 · 2/3 · 10%'는 슬라이드 %와 다름 → 슬라이드 % · 문제 철자 'Fugita' = 슬라이드 'Fujita'
@@ -235,7 +236,7 @@ F: 24, 25
 - {n:UPPP = soft palate의 posterior margin과 pharynx 일부 절제}.
 F: 26=palatal position tonsil size BMI 종합 staging
 # Results of UPPP according to severity of OSA(Laryngoscope, 115:2109-2113, 2005)
-- Objective: PSG(AHI) severity가 UP3 성공 예측 인자인지 · anatomic staging과 견줌 — Study Design: A retrospective chart review of 134 patients who underwent UP3.
+- Objective: PSG(AHI) severity가 UP3 성공 예측 인자인지 · anatomic staging과 견줌 / Study Design: A retrospective chart review of 134 patients who underwent UP3.
 - success = a {r:50% reduction in AHI} and a postoperative {r:AHI of < 20}.
 | 예측 인자 | success rate |
 | Severity by PSG | mild 12/45(26.7%) · mod 17/40(42.5%) · severe 13/49(26.5%) |
@@ -249,7 +250,7 @@ F: 28
 M: Modified Friedman staging 3요소: ① {r:Friedman palate position} ② {r:Tonsil size} ③ {r:BMI}
 M: UPPP 성공률: Stage I {r:80.6%} / Stage II·III {r:37.9%} → UPPP+RFTBR {r:74.0%} / Stage IV {r:8.1%} → UPPP+RFTBR {r:43.8%}
 M: FPP 4: ① {n:posterior wall·soft palate posterior margin 명확} ② {n:uvula tip 안 보임} ③ {n:연구개까지만} ④ {n:hard palate만(혀에 가림)}
-M: TGr 5: ⓪ {n:tonsillectomy 시행} ① {n:두 tonsillar pillar 사이} ② {n:posterior pillar를 가림} ③ {n:midline 가까이} ④ {n:kissing tonsil}
+M: TGr 5: ① TGr 0 {n:tonsillectomy 시행} ② TGr I {n:두 tonsillar pillar 사이} ③ TGr II {n:posterior pillar를 가림} ④ TGr III {n:midline 가까이} ⑤ TGr IV {n:kissing tonsil}
 M: 결론(Laryngoscope): {r:Friedman Staging System}(anatomic factors)이 severity of disease보다 UP3 성공 예측에 superior / success = AHI {r:50%} reduction · postoperative AHI {r:< 20}
 
 ## Pharyngeal Airway Space · Nasoendoscopy | 영상·내시경으로 기도 보기 — PAS와 nasoendoscopy | 29-30 | static vs dynamic
@@ -263,6 +264,7 @@ F: 29=Lateral ceph view에서 녹색 부위가 Posterior airway space
 # Nasoenodoscopy(슬라이드 철자)
 - ① **Visualization of the entire upper airway** ② **Identification of a site of vibration tissue** ③ Airway shape: {r:sagittal, coronal, circular} ④ Velopharyngeal closure(+/-) ⑤ Endexpiration (passive): {r:retropalatal segment} · retrolingual segment ⑥ Airway size
 - {n:clinical examination이나 x-ray는 static한 양상 관찰 · nasoendoscopy는 실제로 수면할 때·숨 쉴 때 dynamic 양상 확인 가능}.
+- {n:숨을 쉴 때 airway shape이 sagittal·coronal·circular 중 무엇인지 · surgical tx.의 치료 효과 예측}.
 - {n:치료 효과 예측 — 턱을 약간 내민 상태로 교합시켜 기도가 얼마나 넓어지는지 확인 · 약제로 sleep-induce해서 잘 때의 기도를 보고 진단하는 게 좋음}.
 F: 30
 M: PAS: {n:ceph에서 검게(그림 녹색) 보이는 부위 = Posterior airway space} / {n:oro·hypo가 다 좁으면 surgical indication}
@@ -411,7 +413,7 @@ M: Riley: Modified hyoid suspension — {n:hyoid bone을 thyroid cart.에 봉합
 - ① Moves {r:mid face forward} (palate & tongue) ② Increases {r:posterior airway space (PAS)} ③ Additional tension over {r:GA/HM} ④ Increase {r:room for the tongue} ⑤ {r:Whole airway reconstruction}
 # Indications
 - ==Failure of Phase I surgery== — Phase I(UPPP·GA(HM)) 뒤 Postoperative polysomnogram에서 failure면 Phase II(MMA)(p.59).
-E: O06 | 23년 단답 "양악전진술(MMA)의 적응증" → Failure of Phase I surgery — p.56 Indications 한 줄 · phased protocol Phase II(p.59) ⚠ 함정: 같은 쪽 Rationale 5와 섞지 않기
+E: O06 | 23년 단답 "양악전진술(MMA)의 적응증" → Failure of Phase I surgery — p.56 Indications 한 줄 · phased protocol Phase II(p.59) ⚠ 함정: 같은 쪽 Rationale 5와 섞지 않기 · MMA 강의의 'Indication for MMA' 6가지(Surgical prerequisites are satisfied · Fujita type 3·2 narrowing …)는 다른 목록 [[MMA:8]]
 F: 56
 # Le Fort I osteotomy for maxilla · SSRO for mandible
 - 상악 = {r:Le Fort I osteotomy} · 하악 = {r:SSRO}
@@ -489,13 +491,13 @@ F: 66=외과적으로 tongue base 절제, 67=tongue base를 chin 앞쪽에 suspe
 M: Palatal implant 5: ① Increase the {r:stiffness of the soft palate} ② {r:PET}(polyethylene terephthalate) ③ Snoring decreased({r:79 to 48}) ④ No complication of infection or bleeding ⑤ {r:Extrusion (2/12)}
 M: RFQ base of tongue Indication 4: ① Primary snoring ② Mild OSA UARS ③ Severe OSA ④ {r:Essential element of multilevel surgery concept}
 M: Injection Snoreplasty: {r:sclerosing agent} = {r:3% sodium tetradecyl sulfate}(STS) · {r:50% ethanol}
-M: Injection 세 줄: Simple · minimal painful · inexpensive / tissue necrosis · palatal fistula · allergic reaction / Fibrosis 정도·final therapeutic effect 예측 힘듦
+M: Injection 세 줄: ① Simple · minimal painful · inexpensive ② tissue necrosis · palatal fistula · allergic reaction ③ Fibrosis의 정도·final therapeutic effect의 예측하기 힘듦
 M: 지금 쓰임: {n:palatal implant — OSA엔 별 효과 x} / {n:injection — 많이 안 씀} / {n:tongue suspension — 거의 사용 x}
 
 @G ⑦ My experience & Summary
 ## My Experience — Results by Procedure | 최진영 교수 경험 — 네 무리의 술식과 결과 | 68-75 | 증례 수치 · 이 쪽들엔 필기 없음
 > 환자 무리별로 고른 술식 — 코골이·수술 원치 않음 = RF · 큰 편도 = UPPP + 편도 · 들어간 턱 = UPPP + Genioplasty · 소하악 = 양악·DO
-= Snoring(n=62) → {r:Radio Frequency ablation} · large tonsil(n=10) → {r:UPPP + Tonsillectomy} / retruded chin(n=4) → {r:UPPP + Genioplasty} · micrognathia(n=3) → {r:Le Fort I, BSSRO, Genioplasty} · {r:DO}
+= 무리별 술식: {r:Radio Frequency ablation}(Snoring n=62) · {r:UPPP + Tonsillectomy}(large tonsil n=10) / {r:UPPP + Genioplasty}(retruded chin n=4) · {r:Le Fort I, BSSRO, Genioplasty} or {r:DO}(micrognathia n=3)
 # 네 무리
 | 무리 | n · M : F · Mean age | 술식 |
 | Snoring · OSAS, not willing for OP | 62 · 45 :17 · 41.5 | Radio Frequency ablation |
@@ -516,7 +518,7 @@ F: 69
 F: 70, 71, 72
 # 2~4. UPPP·Genioplasty·MMA 결과
 | 술식 | +++ | ++ | + | No improvement | Complications | Follow up |
-| 2. Uvulopalatopharyngoplasty & Tonsillectomy | 2/10 | 3/10 | 5/10 | 0 | Dryness of mouth 4/10 · Slight difficulty in swallowing 1/10 · Voice change 1/10 · Speech difficulty 0 | 19 months |
+| 2. Uvulopalatopharyngoplasty & Tonsillectomy | 2/10 | 3/10 | 5/10 | 0 | Dryness of mouth 4/10 · Slight difficulty in swallowing 1/10 · Voice change 1/10 · Speeeh difficulty 0 | 19 months |
 | 3. UPPP + tonsillectomy + advancement Genioplasty | 2/4 | 2/4 | 0/4 | 0/4 | dryness of mouth 3/4 · slightly difficulty in swallowing 1/4 | — |
 | 4. Maxillomandibular Advancement | 2/3 | 0/3 | 0/3 | 1/3 | — | 24 months |
 - Maxillomandibular Advancement: Success rate {r:2/3 66.6%} — Maxilomandibular advancement (Le Fort I, BSSRO, Genioplasty) 1/2 · DO device 1/1.
