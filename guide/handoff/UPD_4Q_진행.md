@@ -3,7 +3,8 @@
 사용자 원문·결정 = guide/피드백기록.md 11-04 · 계획(승인) = 아래 요약 · 내용 규칙 = .claude/skills/jbl-update/RULES.md 14절 · 담당 요약 guide/handoff/Q4_RULES_BRIEF.md
 
 > **12-01 사용자 "매번 허락 안 받고 … 알아서"** → `.claude/settings.json` 허락 규칙(8e88711f · 브랜치만) — **다음 main 배포 때 worktree에 이 파일도 함께 올림**(새 세션이 main에서 시작해도 묻지 않게) · 한도·재시작 뒤 이어 돌리기·배포·예약은 묻지 않고 바로.
-> **12-02 02:10 UTC — 5차 배포 검사 중(OPATH만)**: OPATH 정리본 14강의 + 예상(P·PA·final) 끝 · worktree /home/user/jbl-deploy5(c3883035 + 나머지 9과목 팩·그림 = 7bfb50da · .venv·work 심볼릭 링크 · JBL_FC_SKIP 9과목 · 로그 work/_tmp/fc_deploy5.out) → 통과면 커밋 → ancestor 확인 main 푸시 → 브랜치 `merge -s ours` · .claude/settings.json 함께 · 도는 run: A wf_2d9394f4-126(ESTH4 작성부터) · B wf_89b58b9f-0f8(RAD 예상 감사부터) · 12-01~02 사건: RAD JUS 암기 줄 표기 세 겹 겹침(scan_render) 고침 5aaa88df · q4-pred merge1 '이어 돌림' 줄은 RAD만(c3883035 — 모든 과목에 넣었더니 OPATH 끝난 merge1이 다시 돌다 막힘 · 데이터 그대로).
+> **12-04 00:10 UTC — 5차 배포 끝(main 72a140b3 · 브랜치 -s ours 5457f328)**: OPATH 정리본 20강의 키(26 8 · 25 임시본 6 · 기출 참고 3 · CC1~3 자리 표시) + 예상 362블록 · .claude/settings.json main에 · 검사에서 잡은 것: INFX 그룹 표 첫 칸 쌍점(정리표 세부 칸 굵게 짝 끊김 → '그룹 N — …') · 보관 예상 1문항 [[ODT5:24]] 칩(그림 파일 없음 → 쪽 글자 · oid 그대로) · 실제 주소 확인 PASS(강의 20 · 예상 362 · 콘솔 오류 0 · 404 0) · 12-02 07시~12-03 18시 주간 한도로 두 run 멈춤 → 12-03 23:58 이어 돌림(A = ESTH4 검토 1부터 · B = HINS 작성부터).
+> (앞 기록) **12-02 02:10 UTC — 5차 배포 검사 중(OPATH만)**: OPATH 정리본 14강의 + 예상(P·PA·final) 끝 · worktree /home/user/jbl-deploy5(c3883035 + 나머지 9과목 팩·그림 = 7bfb50da · .venv·work 심볼릭 링크 · JBL_FC_SKIP 9과목 · 로그 work/_tmp/fc_deploy5.out) → 통과면 커밋 → ancestor 확인 main 푸시 → 브랜치 `merge -s ours` · .claude/settings.json 함께 · 도는 run: A wf_2d9394f4-126(ESTH4 작성부터) · B wf_89b58b9f-0f8(RAD 예상 감사부터) · 12-01~02 사건: RAD JUS 암기 줄 표기 세 겹 겹침(scan_render) 고침 5aaa88df · q4-pred merge1 '이어 돌림' 줄은 RAD만(c3883035 — 모든 과목에 넣었더니 OPATH 끝난 merge1이 다시 돌다 막힘 · 데이터 그대로).
 
 ## 사용자 결정(11-04)
 1. 주소: `jumi0814.github.io/jbl/` = 4Q · 3Q는 `/jbl/3q/` 보관 · 두 허브에 3Q⇄4Q 전환 · "용량커지거나 해서 렉 절대 안 생기게끔"
