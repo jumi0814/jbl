@@ -26,7 +26,7 @@ const QS = { type: 'object', properties: { fix_keys: { type: 'array', items: { t
 async function must(p, what) { const r = await p; if (r == null) throw new Error(`${what}: 결과 없음(한도·오류) — resume`); return r }
 const EFF = `\n(사용량 아끼기 — 12-04 사용자 "퀄리티는 유지하되 효율적으로": 품질 기준·읽을 자료·검사는 그대로 · 일하는 방식만) ① 읽기는 한 응답에 여러 개를 나란히(쪽 이미지·파일 Read 4~8개를 같은 응답에 함께 — 하나씩 차례로 부르지 않음) · 고치기도 한 응답에 여러 Edit을 함께(또는 파이썬 한 번) ② 같은 파일·같은 쪽 이미지를 두 번 Read하지 않음(필요한 사실은 작업 메모·보고에 적어 두고 그것을 봄) ③ 큰 글 파일은 필요한 줄만(grep -n → sed -n 범위) · 검사 출력은 tail·grep으로 줄여서 ④ 끝난 단계마다 보고에 덧붙여 둠(한도로 멈춰도 다음 담당이 이어 감).`
 async function pool(thunks, k) { const res = new Array(thunks.length).fill(null); let i = 0; const w = async () => { while (i < thunks.length) { const j = i++; try { res[j] = await thunks[j]() } catch (e) { res[j] = null } } }; await Promise.all(Array.from({ length: Math.min(k, thunks.length) }, w)); return res }   // 12-04 한 번에 담당 2명(한도에 끊기는 담당 수 · 낭비 줄임) — 부르는 차례는 그대로(캐시 위치 불변)
-const KEEP = /(^| )(OPATH|RAD)( |$)/   // 12-04 이미 끝난 과목(캐시) — 옛 흐름 그대로
+const KEEP = /(^| )(OPATH|RAD|ESTH4)( |$)|^(작성|작성 이어서|검토 1) HINS$/   // 12-04 캐시된 결과가 있는 묶음은 parallel() 그대로(부르는 틀이 바뀌면 캐시 열쇠가 바뀌어 끝난 담당이 다시 돎 — 12-04 시험에서 확인) · 새 묶음만 동시 2명
 const NEWW = s => !['OPATH', 'RAD', 'ESTH4', 'HINS'].includes(s.sid)   // 작성·F 새 흐름: 아직 시작 안 한 과목만(시작한 과목은 캐시된 글자 그대로)
 const NEWC = (s, n) => NEWW(s) || (s.sid === 'HINS' && n >= 2)          // 검토 새 흐름: HINS는 2회차부터
 const NEWQ = s => !['OPATH', 'RAD'].includes(s.sid)                      // QA·QA 고침 새 흐름
