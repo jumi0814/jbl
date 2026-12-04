@@ -24,6 +24,19 @@ for (const st of SAVED.D.steps) {
   }
   if (st.label.startsWith('OMS2 정리본')) for (const L of st.args.subjects[0].lecs) L.note += ' · (12-04) 컨테이너 교체로 앞 담당의 보고·작업 메모·parts 조각(annot·tables·pred)이 사라짐 — 원고 tools/oms2/lec_' + L.key + '.txt(25 초안)는 남아 있음: 원고를 자료 쪽 이미지와 처음부터 끝까지 대조해 덜 쓴 곳·틀린 곳을 채우고 · annot·tables·pred 조각은 새로 씀'
 }
+for (const st of SAVED.D.steps) {   // 12-04 19:20 PHARM4 LA = 작성이 안전 분류기에 세 번 막힘(p.32-49 약동학·전신작용) → SED처럼 JB 단계 자리 표시로 되돌림(26 초안 p.1-31 = guide/handoff/wf4q/drafts/ · 사용자 확인) · HOR는 작성 끝·merge_parts로 tools에 합쳐 둠 → 작성 건너뛰고 R1부터
+  if (st.label.startsWith('PHARM4 정리본')) {
+    const s = st.args.subjects[0]
+    s.lecs = s.lecs.filter(L => L.key === 'HOR')
+    s.lecs[0].written = true
+    s.lecs[0].note = '노상호(같은 교수) · 26 261126 생식샘 호르몬과 길항제 · 작성 담당 대조표(work/PHARM4/upd26/HOR_cmp26.md): 26 슬라이드 47쪽이 25와 모두 같고 26엔 학습부 필기·하이라이트만 더해짐(앞 메모의 "같은 7·바뀜 31·새 9"는 틀림) · 같은 과목 SED·LA = 자리 표시(자동 작성이 안전 분류기에 막힘 — 손대지 않음) · DI·PGX·GER(25만)도 손대지 않음 · 작성 조각은 메인이 merge_parts로 tools/pharm4에 합쳐 둠'
+  }
+  if (st.label.startsWith('PHARM4 예상')) {
+    const s = st.args.subjects[0]
+    s.groups = [['DS'], ['ANX', 'XE'], ['HOR']]
+    s.note = 'DS = 26 조영단 · ANX·XE = 4Q 기출 참고 키(2026엔 3Q 강의 — JB 짤 변형만) · HOR = 26 정리본 방금 끝 · SED·LA(26)는 자리 표시(자동 작성이 안전 분류기에 막힘) — 묶음에서 뺌 · DI·PGX·GER(25만 — 자리 표시)도 뺌'
+  }
+}
 const AK = typeof args === 'string' ? args.replace(/[^A-Za-z0-9:\-]/g, '').split(':') : null   // 글자가 따옴표째('"A"') 올 수 있음
 const ARGS = AK ? SAVED[AK[0]] : args
 const MODEL = AK ? (AK[1] || null) : (args && args.model) || null

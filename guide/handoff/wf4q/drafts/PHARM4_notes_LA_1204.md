@@ -1,0 +1,53 @@
+# LA 작업 메모 (12-04 · B2Q (다))
+## 0. 사실
+- 26 = 261119_김우진_국소마취제.pdf 49쪽 · 새로 짠 우리말 덱(5부: 01 개요 p.2-9 · 02 신경생리·작용기전 p.10-22 · 03 결정요인 p.23-31 · 04 약동학 p.32-37 · 05 전신작용·합병증 p.38-48 · p.49 Question 오늘의 핵심)
+- 26 필기 = 빨간 글 파란 상자(2026 학습부) + 노란 형광 = p.1 "* 강의록 읽으시는 것은 하이라이트 해두었습니다." (읽은 곳 표시 — 시험 신호 아님 → {e:} 아님)
+- 옛 annot·tables·pred LA 블록: 어디에도 없음(tools/pharm4/*.txt · pre_apply · parts 모두 0) → 새로 씀 · 옛 예상 블록 0(유지할 것 없음)
+- 25 덱 p.54 최대량 표(4.4 mg/kg·300 mg / epi 6.6 mg/kg·500 mg)는 26에 없음 → 계산 기출 📜(LA5:54)
+## 1. 쪽별 노란 형광(읽으신 곳)
+- p.4 신경막 지질층 투과를 담당 · 분류, 대사 경로, 알레르기 가능성을 결정한다 · 수용성을 부여 · 양이온형(RNH+)이 통로 안쪽 수용체에 결합한다
+- p.5 대사 주로 간(CYP) · 알레르기 매우 드묾 · 용액 안정성 높음 · 대사 혈장 pseudocholinesterase · 예외 ① Articaine … 혈장 esterase로 분해
+- p.6 Benzocaine 아민 말단 없음 → 비이온형 · 구조의 작은 차이 상자
+- p.7 Lidocaine 2% + epinephrine 1:100,000 · (혈관수축제 없음)
+- p.8 주사 전 표면마취 · 소아의 유치 발거 · 점막 2~3 mm · 고농도 · 혈관수축제가 없어 흡수가 빠름 → 넓게 바르면 전신독성 · Benzocaine 상자
+- p.1·2 표지·간지 · p.3 형광 없음(필기 "9가지 특성 다 읽으셨습니다")
+- p.4 그림 = Procaine vs Lidocaine 구조(Lipophilic Group/Intermediate Chain/Amine) · p.6 그림 = TABLE 17-1 구조식(Procaine·Propoxycaine·Tetracaine·Cocaine·Benzocaine·Dyclonine* / Lidocaine·Etidocaine·Mepivacaine·Bupivacaine·Prilocaine·Articaine · *Dyclonine is a ketone)
+- p.9 형광: 혈관수축제(epinephrine 등) · 주사용 증류수(필기 "사실 대부분은 증류수") · Methylparaben 행 칸 연한 주황(슬라이드 강조) — 표 6행 + 용액 pH + 용량 환산(2% = 20 mg/mL → 1.8 mL = 36 mg · 1:100,000 = 0.01 mg/mL → 1.8 mL = 0.018 mg)
+- p.10 간지 02(통증 섬유 · Na+ 통로의 상태 · RN과 RNH+ · 상태·사용 의존적 차단 · NaV 아형) · 형광 없음
+- p.11 그림 A~D(Free nerve endings·Encapsulated nerve ending·Sensory cell·Peripheral processes / Receptor·Sensory ganglion·Central nervous system) · 형광 없음
+- p.12 그림 Table 26-2 Relative size and susceptibility to block(Alpha 12-20 Heavy 70-120 + · Beta 5-12 Heavy 30-70 ++ · Gamma 3-6 Heavy 15-30 ++ · Delta 2-5 Heavy 12-30 +++ · B <3 Light 3-15 ++++ · C Dorsal root 0.4-1.2 None 0.5-2.3 ++++ · Sympathetic 0.3-1.3 None 0.7-2.3 ++++) · 형광: 빠른 통증(1차) · 얇은 유수초, 직경 2~5 μm · 치수에서는 냉자극·공기·절삭 · 느린 통증(2차) · 무수초, 직경 0.4~1.2 μm · 다중 모달 수용기(TRPV1 등)
+- p.13 그림 치아(Aβ·Aδ A-fibers myelinated · C-fibers unmyelinated) + 표 ACTIVATION OF INTRADENTAL NERVES(Myelinated (Lower threshold): Aβ 7% Vibration · Aδ 93% Air, heat/cold, drilling/probing / Unmyelinated (Higher threshold): C Inflammatory mediators, mechanical deformation, heat) · 형광: Aδ 상아질 지각과민… · C 비가역적 치수염의 둔한 자발통, 열에 악화
+- p.14 그림 10-2 전위감지개폐 Na+ 채널 입체구조(Resting <0.1ms → open 0.5-1.0ms → inactive(refractory) · slow several ms) · 형광: 열림(open) 탈분극 · 불활성화 · 재분극 · 친화도 상자(열림·불활성화 > 안정)
+- p.15 형광: 안정막전위 · 역치 전위 · 탈분극 상승 속도 · 진폭 · 전도 속도 · 흥분 역치 · 불응기 · 과정 5단계 도식
+- p.16 형광: RN(비이온형 염기) 줄 · RNH+(양이온형) 줄 · 도식 5칸
+- p.17 그림 Henderson-Hasselbalch(lidocaine pKa 7.8 · tissue pH 7.4 · Base/Acid = 0.4 · Cationic acid ⇌ Nonionized base · Lipoid barriers(nerve sheath) · Nerve membrane) · 형광: RN이 신경초와 축삭막을 통과 · 축삭 안에서 다시 평형 → RNH+가 통로에 결합
+- p.18 그림 1-13(Na+ 통로 수용체 R-T TTX·saxitoxin 바깥 · R-LA lidocaine 등 안쪽 · R-B Benzocaine 막 · Centruroides scorpion venom · Leirus scorpion venom, sea anemone venom) + 표 1-3(분류·정의·화학 물질 — A군 신경세포막 외면 수용체/생독소(tetrodotoxin, saxitoxin) · B군 내면 수용체/Lidocaine의 4급 암모니움 유도체, 전갈독 · C군 수용체 통하지 않고 물리화학적/Benzocaine · D군 수용체 의존·비의존 모두/임상 대부분(articaine, lidocaine, mepivacaine, prilocaine) · Covino BG, Vassallo HG 1976) · 형광: A~D군 4줄
+- p.19 그림 Figure 1-14 Channel entry(Open·Closed·Plugged RNH+ · de Jong 1994) + IVS6 나선(I·F·Y 표시 · SS1-SS2) · 형광: 결합 부위 도메인 IV의 S6 분절 · RNH+가 안쪽 입구로 … 통과하지 못함
+- p.20 형광: 기저 수준의 차단 · 반복 자극 · 발화 때마다 … 해리되지 못함 · 도식(안정 낮음 → 열림 높음 → 불활성화 높음 → 약물 결합 → 불활성화 상태 안정화)
+- p.21 그림 1-12 세포막 확장 이론(Benzocaine(RN) · Lipid membrane · Channel) · 형광: 생리적 pH에서 거의 100% 비이온형(RN) · 막 팽창설 줄 · 소수성 경로 … 통로 안 결합부위에 도달
+- p.22 표 NaV 아형(6행 · 아래 3행 주황 바탕 = 통각 관련) · 형광 없음
+- p.23 간지 03 · p.24 4칸(pKa → 발현 · 지용성 → 역가 · 단백결합률 → 지속시간 · 혈관활성 → 지속시간·독성) · 형광: 4칸 설명 문장 · Lidocaine 약 65% → 중간 · 주의 상자(지용성 높으면 발현 빠르다는 틀린 설명)
+- p.25 그림 표 1-4 해리상수(pKa · pH7.4 RN% · 개략적 작용개시 분): Benzocaine 3.5·100·- · Mepivacaine 7.7·33·2-4 · Lidocaine 7.7·29·2-4 · Prilocaine 7.7·25·2-4 · Articaine 7.8·29·2-4 · Etidocaine 7.9·25·2-4 · Ropivacaine 8.1·17·2-4 · Bupivacaine 8.1·17·5-8 · Tetracaine 8.6·7·10-15 · Cocaine 8.6·7·- · Chloroprocaine 8.7·6·6-12 · Propoxycaine 8.9·4·9-14 · Procaine 9.1·2·14-18 · Procainamide 9.3·1·- · 형광 없음
+- p.26 그림 1-17(pKa 7.9 · pH 7.4: 밖 RNH+ 750 · RN 250 → 안 RN 70·RNH+ 180) · 그림 1-18(pH 6: 밖 RNH+ 990 · RN 10 → 안 RN 2.5·RNH+ 7.5) · 형광: 염증·감염(pH 5~6) · RN 10 수준으로 감소 · 발현 지연, 마취 불충분 · 아래 상자 문장
+- p.27 형광: 산성 pH · 혈관확장·혈류 증가 · 말초 감작 · TTX-저항성 NaV1.8·1.9 증가 · 중추 감작과 환자의 불안 · 염증 부위에서 떨어진 곳의 차단마취 · 보조 침윤 · 시술 전 NSAID 전투약 · Hot tooth 상자(형광 없음 · 슬라이드 강조색)
+- p.28 형광: 직경 · 발화 빈도 · 신경 다발 내 위치 · 통증 → 온도 → 촉각 → 심부 압각 → 운동 · 도식 B,Aδ,C → Aγ → Aβ → Aα(차단되기 쉬운 순서)
+- p.29 표 지용성·단백결합(8행 — Bupivacaine 행 주황) · 아래 상자 3줄 · 형광 없음 · 텍스트층에 상자 3줄 없음(이미지에서 옮김): "지용성 ↑ → 역가 ↑ (필요 농도 ↓): bupivacaine 0.5% vs lidocaine 2%" · "단백결합 ↑ → 지속시간 ↑: bupivacaine > lidocaine > procaine" · "지용성이 높은 약물은 대체로 단백결합도 높고 독성도 크다."
+- p.30 그림 1-19(A 말초신경 내 신경섬유와 다발 — Mantle bundles·Perineurium·Core bundles·Epineurium·Epineural sheath / B Core fibers·Solution·Nerve sheath·Mantle fibers · de Jong 1994) · 형광 없음
+- p.31 그림 표 2-1 아미드 국소마취제의 상대적 혈관확장 수치(혈관확장 활성 · 1분 · 5분: Articaine 1(대략) NA NA · Bupivacaine 2.5·45.4·30 · Etidocaine 2.5·44.3·26.6 · Lidocaine 1·25.8·7.5 · Mepivacaine 0.8·35.7·9.5 · Prilocaine 0.5·42.1·6.3 · Tetracaine NA·37.6·14 · Blair MR 1975) + Box 4-1 국소마취제의 대략적인 작용시간(단시간 약 30분 치수마취: Lidocaine HCl 2% · Mepivacaine HCl 3% · Prilocaine HCl 4%(침윤마취) / 중간 약 60분: 1:100,000 epi Articaine 4% · 1:200,000 epi Articaine 4% · 1:50,000 epi Lidocaine 2% · 1:100,000 epi Lidocaine 2% · 1:20,000 levonordefrin Mepivacaine 2% · 1:100,000 epi Mepivacaine 2% · Prilocaine HCl 4%(신경차단마취) · 1:200,000 epi Prilocaine 4% / 장시간 약 90분 이상: 1:200,000 epi Bupivacaine HCl 0.5%) · 형광 없음
+- p.32 간지 04
+- p.33 그림 표 2-2 최고혈중농도에 이르는 시간(주입 경로·시간(분): 정맥주사 1 · 국소 도포 5(대략) · 근육내 주사 5-10 · 피하 주사 30-90) + 그림 2-2 흡수 후 분포(Site of injection → BLOOD → Fat·Muscle(Slow equilibrium space) / Brain·Myocardium·Lungs·Liver(Rapid equilibrium space) → Elimination · Wildsmith 2003) · 형광: 투여 부위의 혈관 분포 · 약물의 혈관확장 작용 · 혈관수축제·용량 · 점막 도포는 매우 빠름 · 뇌, 심근, 폐, 간 → · 혈액뇌장벽·태반 · α1-acid glycoprotein
+- p.34 형광: 혈장 pseudocholinesterase가 빠르게 분해 → 반감기가 매우 짧음 · 대사산물 PABA → 알레르기의 원인 · 간 microsomal 효소(CYP1A2, CYP3A4) … · 간 기능 저하, 간 혈류 감소(심부전, β차단제) → 반감기 연장
+- p.35 그림 2-3 Procaine의 가수분해 대사(Plasma PsChE · Tucker 1975) + Procaine → Hydrolysis → PABA + Diethylaminoethanol + 표 2-5 에스테르 국소마취제 가수분해 속도(μmol/ml/hr: Chloroprocaine 4.7 · Procaine 1.1 · Tetracaine 0.3) · 형광: PABA = 알레르기 원인 물질
+- p.36 그림 PharmGKB lidocaine 경로(Liver cell: Lidocaine → CYP1A2·CYP3A4 → Monoethylglycinexylidide → Glycinexylidide → 2,6-Xylidine · CES1 · 3-hydroxylidocaine · CYP2A6·2B6·2D6·1A2 → 2,6-Dimethylphenylhydroxylamine → Methemoglobinemia · CYP2E1 → 4-hydroxyxylidine) + Lidocaine → P450 3A4 → MEGX → P450 3A4 → GX(각 Renal Excretion) · 형광 없음
+- p.37 그림 표 2-4 반감기(시간): Chloroprocaine* 0.1 · Procaine* 0.1 · Tetracaine* 0.3 · Articaine† 0.5 · Cocaine* 0.7 · Prilocaine† 1.6 · Lidocaine† 1.6 · Mepivacaine† 1.9 · Ropivacaine† 1.9 · Etidocaine† 2.6 · Bupivacaine† 3.5 · Propoxycaine* NA(*에스테르 †아미드) · 형광 없음
+- p.38 간지 05(CNS 독성 · 심혈관 독성 · LAST 처치 · 알레르기 · 메트헤모글로빈혈증 · 국소 합병증)
+- p.39 그림 18-9 Lidocaine blood levels(0.5-4.0 Anticonvulsant · 1.8-5.0 Antidysrhythmic · 4.5-7.0 CNS depression manifest as excitation(except lidocaine) · 5.0-10.0 ECG alterations·Myocardial depression·Peripheral vasodilation · 7.5-10.0 tonic-clonic seizures · 10.0+ Generalized CNS depression / Massive peripheral vasodilation·Intensive myocardial depression·Cardiac arrest · Normal blood level after intraoral injection) · 형광: 강직-간대 발작 · 전반적 CNS 억제, 호흡정지 · 심한 저혈압, 심정지 · CNS 독성이 심혈관 독성보다 먼저(상자)
+- p.40 그림 2-6~2-9(억제성·흥분성 흥분파 균형 → 경련 전구 → 경련 → 전반적 억제) · 형광: 피질 억제성 뉴런이 먼저 차단 → 탈억제 → 불안, 떨림, 경련 · 흥분성 뉴런까지 차단 → 의식 소실, 호흡 억제 · 입 주위 저림, 금속 맛, 이명, 어지럼, 말이 많아짐
+- p.41 4칸(통상 용량 · 과량에 근접 · 과량 · 치사량) + 기전 + Bupivacaine 심독성 · 형광 없음
+- p.42 그림 Box 2-3 경도 내지 중등도 과용량 수준(징후: 말이 많아짐·불안·흥분·늘어진 말투·전신적 더듬거림으로 인해 얼굴과 손발 근육의 연축, 떨림이 옴·폐감(판독 불확실)·말더듬증·눈떨림·발한·구토·명령에 따르지 못하며 설득되지 않음·혈압상승·심박수 증가·호흡수 증가 / 증상: 몽롱함, 현기증·안절부절·신경과민·실제로 근육 연축이 관찰되기 전에 연축을 느낌("징후"란의 전신적 더듬거림 참조)·쇠를 맛보는 느낌·시각장애(초점을 맞추기 어려움)·청각장애(이명)·졸음과 지남력 장애·의식소실 / 중등도 이상의 과용량 수준: 긴장간대성 경련 뒤에 다음 현상이 수반됨 — 전반적인 중추신경계의 억제 · 혈압저하, 심박수 감소, 호흡수 저하) · 형광: 흡인(aspiration) · 천천히 주사 · 체중 기반 최대권장량 계산 · 혈관수축제 포함 제제 사용 · 소아 사망 상자 · 필기 "체중 기반 최대권장량 계산: 특히 소아에서 다른 계산법이 사용되니 확인이 필수입니다."
+- p.43 도식 5단계 · 지질 유제 용량 · 주의할 점 · 형광 없음
+- p.44 형광: 병력 청취 줄 · 의심되면 … 피부시험·유발시험 의뢰
+- p.45 도식 4칸 · 형광: 산소 투여에 반응하지 않는 청색증(입술, 손톱)
+- p.46 형광: 혈관미주신경성 실신 Vasovagal syncope · 천천히 호흡하도록 안심시킴 · 휘발성 흡입마취제, succinylcholine에 노출될 때 생기는 급성 대사 항진
+- p.47 형광: 대부분 8주 이내 회복, 드물게 영구적
+- p.48 표 7행 · 형광 없음
