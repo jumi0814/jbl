@@ -16,7 +16,7 @@
 @G ① 큰 그림 — 12 hallmarks와 세 묶음
 ## Hallmarks of Aging — 12 Hallmarks in 3 Groups | 노화의 12가지 특징과 세 묶음 | 1-2 | 강의 뼈대 · 원 그림 | jb=B01,B02,B03,B05
 > 노화를 12개의 특징(hallmark)으로 나눈 Cell 리뷰 그림 한 장이 이 강의 전체 — 안쪽 띠 PRIMARY 5 · ANTAGONISTIC 3 · INTEGRATIVE 4
-= 노화의 {r:12 hallmarks} = 세 묶음: {r:PRIMARY} ①~⑤ · {r:ANTAGONISTIC} ⑥~⑧ · {r:INTEGRATIVE} ⑨~⑫ (번호 = 슬라이드 차례)
+= 노화의 {r:12 hallmarks} = 세 묶음 — {r:PRIMARY} 5 · {r:ANTAGONISTIC} 3 · {r:INTEGRATIVE} 4(번호 1~12 = 슬라이드 차례)
 # 강의와 출처
 - 노인치과학 · **Hallmarks of Aging** — 서울대학교 치의학대학원 구강병리학교실 · 서울대학교 치과병원 구강병리과 오규영.
 - {u:p.2 = Cell · Leading Edge · Review "{r:Hallmarks of aging: An expanding universe}"(CellPress)} — 가운데 사람 실루엣(아기 → 노인) 둘레에 12 hallmarks 원 그림.
@@ -87,7 +87,7 @@ M: 그림 차례: Inactive telomerase → {r:50–70} cell divisions → Shorten
 | methylation of particular histone residues | {r:condense} the DNA | {r:gene silencing} — Heterochromatin(inactive) 쪽 |
 | DNA itself methylated | — | {r:transcriptional inactivation} |
 - (A) Nucleosomes = octamers of histone proteins(two each of {r:H2A, H2B, H3, and H4}) encircled by {r:1.8 loops} of {r:147 base pairs} of DNA.
-- Histone {r:H1} sits on the 20 to 80 nucleotide linker DNA between nucleosomes · helps stabilize the overall chromatin architecture.
+- Histone {r:H1} sits on the 20 to 80 nucleotide linker DNA between nucleosomes and helps stabilize the overall chromatin architecture.
 - Histone subunits are {r:positively charged} → compaction of the negatively charged DNA.
 - Marks are dynamically written and erased(acetylation · methylation · phosphorylation).
 F: 5
@@ -133,7 +133,7 @@ M: 함정: 같은 과정이 {r:apoptosis}도 일으킬 수 있음(기전은 잘 
 @G ③ ANTAGONISTIC — ⑥~⑧(좀 더 상위레벨)
 ## Deregulated Nutrient-Sensing | ⑥ 영양 감지 이상 | 8 | ANTAGONISTIC ⑥ · GH·IGF-1 | jb=B08
 > 성장을 돕는 GH/IGF-1 경로가 노화도 밀고, 식이 제한이 그것을 눌러 수명을 늘림
-= {e:{n:시험을 위해서는 GH와 IGF-1 정도만}}: {r:GH} → {r:IGF-1} 축(주황 = favor aging) ⊣ {r:Dietary restriction} → {r:lifespan or healthspan} 증가
+= {r:GH} → {r:IGF-1} 축(주황 = favor aging) ⊣ {r:Dietary restriction} → {r:lifespan or healthspan} 증가 / {e:{n:시험을 위해서는 GH와 IGF-1 정도만}}
 # 슬라이드 한 줄
 - **Dietary restriction** increases {r:lifespan or healthspan} in {r:all investigated eukaryote species}, including {r:nonhuman primates}.
 # {u:그림 A — somatroph axis(GH · IGF-1 경로)}
@@ -148,7 +148,7 @@ M: 함정: 같은 과정이 {r:apoptosis}도 일으킬 수 있음(기전은 잘 
 P: {e:{n:p.8 "시험을 위해서는 GH와 IGF-1 정도만 알아두자."}}
 F: 8=주황색 축이 노화에 연관되는 분자
 E: B08 | 24년 객관식 "장수 생물의 특징으로 옳은 것은?" → 3) 느린 성장 · 낮은 신진대사로 스트레스를 최소화 — p.8 이어지는 축: {n:"성장에 도움이 되는 pathway는 노화에도 관여"} · Dietary restriction → lifespan 증가 ⚠ 함정: JB 해설 "강의록에 명시되어있지 않은 문제" — 26 자료에도 '장수 생물' 글은 없음(근거 일부) · 빠른 신진대사·높은 산화 스트레스 = 노화 촉진(JB 해설)
-U: {n:1~5: 세포 level 6~: 좀 더 상위레벨} — 이 쪽부터 ANTAGONISTIC.
+U: 이 쪽부터 ANTAGONISTIC — {n:1~5: 세포 level 6~: 좀 더 상위레벨}
 M: 슬라이드: Dietary restriction → {r:lifespan or healthspan} 증가(모든 진핵생물 · {r:nonhuman primates} 포함)
 M: 노화 쪽(주황): {r:GH} → {r:IGF-1} → PI3K → Akt → mTOR
 M: 항노화 쪽(연두): Dietary restriction · PTEN · FOXO · AMPK · Sirt1 · PGC-1α
@@ -205,7 +205,7 @@ M: 세 결과: Physiological = OK · OK → {r:Repair} / Pathogenic = OK · {r:F
 | Tissue injury | {r:De-differentiation} | {r:Re-differentiation} | {r:Repair} |
 | OSKM partial reprogramming | De-differentiation | Re-differentiation | {r:Rejuvenation} |
 - Rejuvenation by reprogramming: OSKM ON → Cell-identity programs → Repression of transcription → Plastic states → Recovery → Cell-identity programs → OSKM OFF.
-P: {n:p.11 "OSKM은 대표적인 stem cell의 약자인데 이는 여러분들이 몰라도 된다."} — 26 필기 '몰라도 된다'(OSKM 이름만 · 지금 교수 수업)
+P: 26 필기 '몰라도 된다'(OSKM 이름만 · 지금 교수 수업): {n:p.11 "OSKM은 대표적인 stem cell의 약자인데 이는 여러분들이 몰라도 된다."}
 F: 11
 M: 정의: Stem cell exhaustion = {r:cellular plasticity} 소실 → {r:tissue repair} 안 됨
 M: Plasticity: {n:stem cell이 여러 세포로 분화될 수 있는 능력}
@@ -227,7 +227,7 @@ F: 12
 - 기름통 → 불({n:염증: fire, inflammation}) ⊣ 소화기.
 - {n:aging hallmarks가 염증을 일으킨다}.
 - **Anti-inflammatory interventions**(소화기): ① {r:TNFα blockade} ② {r:IFNα blockade} ③ Inhibition of {r:prostaglandin E} production and signaling ④ Inhibition of {r:NLRP3} and {r:IL1β} — {n:이 분자들로 치료하였을 때 노화가 저해되고 수명이 늘어난다}.
-- 캡션: (A) Chronic inflammation during aging occurs as a consequence of multiple derangements that stem from {r:all the other hallmarks} · anti-inflammatory interventions with positive effects on {r:healthspan and lifespan}.
+- 캡션 (A): Chronic inflammation during aging occurs as a consequence of multiple derangements that stem from {r:all the other hallmarks} / Several representative examples of anti-inflammatory interventions with positive effects on {r:healthspan and lifespan} are shown in the right part of the figure.
 F: 13=aging hallmarks가 염증을 일으킨다
 E: B01 | 24년 객관식 "생물학적 노화에 대해 맞는 것은?" → 1) 만성염증 및 텔로미어 단축과 연관된다. — p.12-13 Chronic inflammation = 12 hallmarks의 ⑪ · 다른 모든 hallmarks의 결과
 M: 소통 변화: {r:Altered intercellular communication} = cell-intrinsic → {r:meta-cellular} hallmarks의 다리 → {r:chronic inflammation} → ({r:genome ↔ microbiome} crosstalk) → {r:dysbiosis}
@@ -236,7 +236,7 @@ M: 항염증 개입 4: ① {r:TNFα blockade} ② {r:IFNα blockade} ③ {r:pros
 
 ## Dysbiosis | ⑫ 장내 세균 불균형 | 14 | INTEGRATIVE ⑫ · 표
 > 나이 들며 장내 세균 다양성이 줄어 비만·당뇨·암·염증 등으로 이어짐 — 대변 이식·프로바이오틱스·칼로리 제한으로 개입
-= Dysbiosis = {n:장 내 세균 불균형} — 나이 들며 human gut microbiota 변화 → {r:ecological diversity} 감소 → 노화 관련 병적 상태
+= Dysbiosis = 나이 들며 human gut microbiota 변화 → {r:ecological diversity} 감소 → 노화 관련 병적 상태 / {n:장 내 세균 불균형}
 # {u:그림 B — Microbiota trajectories}
 - Aging → Microbiota trajectories → **Prolongevity** → **Microbiota homeostasis** / **Age-related decline** → **Dysbiosis**.
 - Microbiota homeostasis 4: ① Nutrient digestion and absorption ② Protection against pathogens ③ Production of essential metabolites ④ Signaling to brain and distant organs
@@ -245,7 +245,7 @@ M: 항염증 개입 4: ① {r:TNFα blockade} ② {r:IFNα blockade} ③ {r:pros
 | Pathologies | ↑ Obesity · ↑ Diabetes · ↑ Cancer · ↑ Risk of CVD · ↑ Neurological disorders · ↑ Inflammation |
 | Interventions | {r:Fecal microbiota transplantation} · Prebiotics · Probiotics · Postbiotics · {r:Caloric restriction} · Plant-based diets |
 - 캡션: Dysbiosis contributes to multiple pathological conditions associated with aging · The human gut microbiota significantly changes during aging, finally leading to a general decrease in {r:ecological diversity} · CVDs = cardiovascular diseases · SCFAs = {r:short-chain fatty acids}.
-P: {n:p.14 "dysbiosis: 아래 표를 세세히 외울 필요는 없다."} — 26 필기 '외울 필요 없음'(표 세부 · 지금 교수 수업)
+P: 26 필기 '외울 필요 없음'(표 세부 · 지금 교수 수업): {n:p.14 "dysbiosis: 아래 표를 세세히 외울 필요는 없다."}
 F: 14
 M: 정의: Dysbiosis = {n:장 내 세균 불균형} — gut microbiota {r:ecological diversity} 감소
 M: 두 갈래: Prolongevity → {r:Microbiota homeostasis} / Age-related decline → {r:Dysbiosis}
@@ -255,17 +255,17 @@ M: Interventions: ① {r:Fecal microbiota transplantation} ② Prebiotics ③ Pr
 @G ⑤ 통합
 ## Integration of Hallmarks | 몸의 층위와 hallmarks · 건강의 특징 | 15-16 | 통합 · 26 강조
 > 12 hallmarks를 분자에서 몸 전체(meta-organism)까지 층위에 붙이고, 노화 = 건강의 특징(hallmarks of health)이 깎이는 것
-= 층위: {r:Molecules}(텔로미어·유전체·후성유전·단백질) → Organelles → Cells → … → {r:Meta-organism}(Dysbiosis) / {r:Eroding hallmarks of health} 3: ① Spatial compartmentalization ② Maintenance of homeostasis ③ Responses to stress
+= 노화로 깎이는 건강의 특징 3({r:Eroding hallmarks of health}): ① Spatial compartmentalization ② Maintenance of homeostasis ③ Responses to stress / 12 hallmarks는 몸의 층위(Molecules → Meta-organism)마다 자리가 있음
 # {u:Strata of organismal organization ↔ Hallmarks of aging}
 | 몸의 층위 | Hallmark |
-| Meta-organism | {r:Dysbiosis} |
-| Systemic circuitries | {r:Altered cellular communication} |
-| Organ systems | {r:Deregulated nutrient-sensing} |
-| Organs | {r:Chronic inflammation} |
-| Supracellular units | {r:Stem cell exhaustion} |
-| Cells | {r:Senescence} |
-| Organelles | {r:Disabled autophagy} · {r:Mitochondrial dysfunction} |
-| Molecules | {r:Telomere attrition} · {r:Genomic instability} · {r:Epigenetic alterations} · {r:Loss of proteostasis} |
+| Meta-organism | Dysbiosis |
+| Systemic circuitries | Altered cellular communication |
+| Organ systems | Deregulated nutrient-sensing |
+| Organs | Chronic inflammation |
+| Supracellular units | Stem cell exhaustion |
+| Cells | Senescence |
+| Organelles | Disabled autophagy · Mitochondrial dysfunction |
+| Molecules | Telomere attrition · Genomic instability · Epigenetic alterations · Loss of proteostasis |
 # {u:Eroding hallmarks of health(프리즘 오른쪽)}
 | 건강의 특징 | 세부 |
 | **Spatial compartmentalization** | Integrity of barriers · Containment of perturbations |

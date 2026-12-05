@@ -208,3 +208,93 @@ A: A 치은연상치석 · B 치은연하치석 — 치주질환의 치료 1. �
 @SYS | t=미출제 · 교수 형식(단답) | pr=중 | why=연구 결과의 결론 낱말(p.39·41 빨간 글) · 답이 용어 하나 꼴
 Q: 흡연 유무 × 치주염 유무 연구의 Fig.2 Gene Ontology Biological Processes (GO-BP) term enrichment analysis E 그림에서 NP → SP, SN → SP 두 화살표에 공통으로 적힌 것은? (NN·NP = Non-smoker의 Normal·Periodontitis · SN·SP = Smoker의 Normal·Periodontitis)
 A: ECM organization(* ECM: ExtraCellular Matrix) [[SYS:39]] / 같은 그림 NN → NP = Adaptive immune response · NN → SN = Skin development [[SYS:39]] / Fig.4 Venn diagram 세 원이 겹치는 가운데 = ECM organization · Extracellular structure organization [[SYS:41]]
+@BIO | t=미출제 · 나열(넘버링) · 새 교수 꼴 | pr=상 | b=B01 | why=첫 출제 — 26 제목급 목록(PRIMARY 5) · 꼴 불확실 | f=BIO:2
+Q: 노화의 특징(Hallmarks of aging) 중 PRIMARY에 속하는 5가지를 쓰시오.
+A: ① Genomic instability ② Telomere attrition ③ Epigenetic alterations ④ Loss of proteostasis ⑤ Disabled macroautophagy [[BIO:2]] / ANTAGONISTIC 3 = Deregulated nutrient-sensing · Mitochondrial dysfunction · Cellular senescence [[BIO:2]] / INTEGRATIVE 4 = Stem cell exhaustion · Altered intercellular communication · Chronic inflammation · Dysbiosis [[BIO:2]]
+@BIO | t=짤 변형 · 객관식(옳은 것) · 옛 교수 꼴 | pr=상 | b=B01,B07 | why=옛 교수 24 축(텔로미어·산화 손상) 대표 · 첫 출제 꼴 불확실
+Q: 노화의 특징(hallmarks of aging)에 대한 설명으로 옳은 것은? ① Telomere attrition은 체세포에서 telomerase 활성이 증가하여 일어난다. ② DNA methylation drift에서는 tumor-suppressor gene이 hypomethylation된다. ③ Loss of proteostasis에서는 misfolded protein이 쌓여 amyloid plaques가 neurodegeneration을 일으킨다. ④ Disabled macroautophagy에서는 organelle turnover가 증가한다. ⑤ Dietary restriction은 lifespan을 줄인다.
+A: ③ / ③ ○ · Loss of proteostasis — Misfolded protein aggregation & clearance failure · Toxic aggregates: amyloid plaques drive neurodegeneration [[BIO:6]] / ① × · Telomere attrition — 보기의 「telomerase 활성이 증가」가 틀림 → lack of telomerase reverse-transcriptase activity in somatic cells [[BIO:4]] / ② × · Epigenetic alterations — 보기의 「hypomethylation」이 틀림 → tumor-suppressor hypermethylation [[BIO:5]] / ④ × · Disabled macroautophagy — 보기의 「증가」가 틀림 → Decline in organelle & macromolecule turnover [[BIO:7]] / ⑤ × · Deregulated nutrient-sensing — 보기의 「줄인다」가 틀림 → Dietary restriction increases lifespan or healthspan [[BIO:8]]
+@BIO | t=교수 강조 · 시험 예고 · 단답 | pr=상 | b=B08 | why=시험 예고(p.8 GH·IGF-1) · 첫 출제 꼴 불확실 | f=BIO:8
+Q: Deregulated nutrient-sensing 그림에서 노화를 촉진하는 쪽(favor aging)으로 표시된 성장 경로의 대표 분자 두 가지와, 이 경로를 억제해 lifespan 또는 healthspan을 늘리는 개입을 쓰시오.
+A: GH(growth hormone) · IGF-1(insulin growth factor 1) [[BIO:8]] / Dietary restriction — increases lifespan or healthspan in all investigated eukaryote species, including nonhuman primates [[BIO:8]] / 그림의 주황(favor aging) = GH · IGF-1 · PI3K · Akt · mTOR [[BIO:8]] / {n:p.8 "시험을 위해서는 GH와 IGF-1 정도만 알아두자."}
+@BIO | t=미출제 · 빈칸(표) · 새 교수 꼴 | pr=상 | b= | why=26 새 표(senescence 세 결과) · 첫 출제 꼴 불확실 | f=BIO:10
+Q: Cellular senescence 그림의 표에서 1st STEP은 OK이고 2nd STEP이 Failure이면 결과는 ( 1 ), 1st STEP과 2nd STEP이 모두 Failure이면 결과는 ( 2 )이다. 두 STEP이 모두 OK이면 결과는 ( 3 )이다.
+A: ( 1 ) Aging/disease(Pathogenic) / ( 2 ) Cancer(Oncogenic) / ( 3 ) Repair(Physiological) [[BIO:10]] / 그림 차례 = Damage → Senescence → (Immune cells · Senolytics) → Elimination → Repair [[BIO:10]]
+@BIO | t=짤 변형 · 나열(넘버링) | pr=상 | b=B01,B07 | why=옛 교수 24 축(텔로미어 단축) · 26 새 목록(syndromes 3)
+Q: Telomere attrition의 원인(End-replication problem)과 그 결과를 쓰고, Telomere syndromes 3가지를 쓰시오.
+A: 원인 = lack of telomerase reverse-transcriptase activity in somatic cells [[BIO:4]] / 결과(Proliferative arrest) = critical shortening inducing cellular senescence or apoptosis [[BIO:4]] / Telomere syndromes = ① pulmonary fibrosis ② aplastic anemia ③ dyskeratosis congenita [[BIO:4]]
+@BIO | t=미출제 · 단답(정의 → 이름) · 새 교수 꼴 | pr=중 | b= | why=첫 출제 — 정의 → hallmark 이름 단답 · 꼴 불확실
+Q: 다음 설명에 해당하는 hallmark of aging의 이름을 쓰시오. (1) Misfolded protein aggregation & clearance failure — intracellular inclusion bodies and amyloid plaques drive neurodegeneration (2) Decline in organelle & macromolecule turnover (3) loss of cellular plasticity required for tissue repair
+A: (1) Loss of proteostasis [[BIO:6]] / (2) Disabled macroautophagy [[BIO:7]] / (3) Stem cell exhaustion [[BIO:11]]
+@BIO | t=미출제 · 나열(넘버링) | pr=중 | b=B01 | why=옛 교수 24 축 옆(만성염증) · 26 새 그림 목록 | f=BIO:13
+Q: 노화 중 chronic inflammation을 억제해 healthspan과 lifespan에 긍정적 효과를 보인 anti-inflammatory interventions 4가지를 쓰시오.
+A: ① TNFα blockade ② IFNα blockade ③ Inhibition of prostaglandin E production and signaling ④ Inhibition of NLRP3 and IL1β [[BIO:13]] / Chronic inflammation during aging occurs as a consequence of multiple derangements that stem from all the other hallmarks [[BIO:13]]
+@BIO | t=짤 변형 · 순서 나열 | pr=중 | b=B07 | why=옛 교수 24 축 옆(산화 손상 → 미토콘드리아) · 26 새 그림 | f=BIO:9
+Q: Mitochondrial dysfunction에서 Membrane permeabilization이 세포 죽음을 일으키는 과정을 DNA damage부터 Apoptosis까지 순서대로 쓰시오.
+A: DNA damage → p53 response → BAX/BAK → Mitochondria → Cytochrome c • APAF-1 → Caspase 9 → Caspase 3 → Apoptosis [[BIO:9]] / 슬라이드 = Membrane permeabilization: Inner membrane transition triggers caspase-driven cell death [[BIO:9]] / 막는 것 = MDM2 과발현·p53 mutation(p53 response) · BCL-2 · BCL-XL · MCL-1(mitochondria) · IAP(Caspase 9) [[BIO:9]]
+@BIO | t=미출제 · 빈칸 | pr=중 | b= | why=26 새 쪽 정의 문장(epigenetic) · 빈칸 꼴(새 교수 23)
+Q: Epigenetic alterations는 DNA methylation patterns, posttranslational modification of ( 1 ), and chromatin remodeling의 변화이다. DNA methylation drift에서는 tumor-suppressor ( 2 )이 일어난다. histone ( 3 )은 chromatin structure를 "open up"하고, 특정 histone 잔기의 methylation은 DNA를 condense하여 gene ( 4 )을 일으킨다.
+A: ( 1 ) histones / ( 2 ) hypermethylation / ( 3 ) acetylation / ( 4 ) silencing [[BIO:5]] / DNA itself can also be methylated → transcriptional inactivation [[BIO:5]]
+@BIO | t=미출제 · 객관식(옳지 않은 것) | pr=중 | b= | why=26 새 표(층위 ↔ hallmark) · 옳은/옳지 않은 두 판 | f=BIO:15
+Q: Integration of hallmarks 그림에서 몸의 층위(strata of organismal organization)와 hallmark의 짝으로 옳지 않은 것은? ① Meta-organism — Dysbiosis ② Cells — Senescence ③ Organelles — Mitochondrial dysfunction ④ Organs — Stem cell exhaustion ⑤ Molecules — Telomere attrition
+A: ④ / ④ × · Integration — 보기의 「Organs — Stem cell exhaustion」이 틀림 → Organs = Chronic inflammation · Stem cell exhaustion = Supracellular units [[BIO:15]] / ① ○ · Meta-organism = Dysbiosis / ② ○ · Cells = Senescence / ③ ○ · Organelles = Disabled autophagy · Mitochondrial dysfunction / ⑤ ○ · Molecules = Telomere attrition · Genomic instability · Epigenetic alterations · Loss of proteostasis [[BIO:15]]
+@BIO | t=미출제 · 단답(수치) | pr=중 | b= | why=26 새 수치·목록(genomic instability)
+Q: Genomic instability에서 중년(middle age)까지 세포당 쌓이는 somatic mutation 수와, mtDNA가 취약한 이유 2가지를 쓰시오.
+A: over 2,000 mutations per cell by middle age [[BIO:3]] / mtDNA vulnerability = ① high replication rate ② absent protective histones [[BIO:3]] / DNA damage 원인 = Exogenous & endogenous stress — chemical, physical, and replication errors [[BIO:3]]
+@BIO | t=미출제 · 나열(순서) | pr=중 | b= | why=26 새 그림 순서(autophagy) · 정의 단답 자리 | f=BIO:7
+Q: Autophagy 그림에서 Nutrient depletion 뒤 세포 소기관이 영양 공급원으로 쓰이기까지의 단계를 순서대로 쓰시오.
+A: Nutrient depletion → Autophagy signal → Formation of autophagic vacuole → Fusion of vacuole with lysosomes → Enzymatic digestion of contents → Used as sources of nutrients [[BIO:7]] / 노화에서 = Decline in organelle & macromolecule turnover [[BIO:7]]
+@BIO | t=미출제 · 단답 | pr=중 | b= | why=26 새 쪽(communication → 만성염증 → dysbiosis) · 개념 강조
+Q: 세포 고유의(cell-intrinsic) hallmarks와 meta-cellular hallmarks를 잇는 hallmark는 무엇이며, 이것이 이어지는 두 hallmark는 무엇인가?
+A: Altered intercellular communication [[BIO:12]] / → chronic inflammation · crosstalk between human genome and microbiome 변화 → dysbiosis [[BIO:12]]
+@BIO | t=미출제 · 빈칸 | pr=하 | b= | why=그림 표 세부 — 26 필기 '세세히 외울 필요 없음' | f=BIO:14
+Q: Dysbiosis에서 human gut microbiota는 나이 들며 ecological ( 1 )가 감소한다. 이를 되돌리는 interventions에는 ( 2 ) microbiota transplantation, Prebiotics, Probiotics, Postbiotics, ( 3 ) restriction, Plant-based diets가 있다.
+A: ( 1 ) diversity / ( 2 ) Fecal / ( 3 ) Caloric [[BIO:14]] / Mechanisms = ↓ Diversity · ↓ Beneficial microbes · ↑ Harmful microbes · ↓ SCFAs · ↓ Bile acids [[BIO:14]]
+@BIO | t=미출제 · 단답(수치) | pr=하 | b= | why=그림 캡션 세부 수치 — 도입부·꼴 약함
+Q: Nucleosome을 이루는 histone octamer의 histone subunit 4가지와, 이를 감는 DNA의 길이(base pairs)를 쓰시오.
+A: H2A · H2B · H3 · H4(두 개씩) [[BIO:5]] / 147 base pairs of DNA · 1.8 loops [[BIO:5]] / H1 = 20 to 80 nucleotide linker DNA 위 [[BIO:5]]
+@BIO | t=짤 변형 · 객관식(옳지 않은 것) · 26에서 빠짐 · JB 대비 | pr=하 | b=B06 | why=24 기출 짤 변형 — 26 덱에 없음(교수·덱 바뀜)
+Q: Werner syndrome과 Hutchinson-Gilford syndrome에 대한 설명으로 옳지 않은 것은? ① Hutchinson-Gilford syndrome은 early age에 나타난다. ② Werner syndrome은 사춘기 이후 급격히 노화한다. ③ Werner syndrome은 상염색체 우성 유전이다. ④ Hutchinson-Gilford syndrome은 LMNA(Lamin A protein) mutation으로 생긴다. ⑤ Hutchinson-Gilford syndrome은 dry, scaly, thin skin을 보인다.
+A: ③ / ③ × · Werner syndrome — 보기의 「우성」이 틀림 → Autosomal recessive – Chr 8, DNA helicase (WRN) [[BIO5:54]] / ① ○ · becomes apparent at early age [[BIO5:48]] / ② ○ · patients appear to age rapidly after puberty [[BIO5:54]] / ④ ○ · mutation in LMNA (Lamin A protein) [[BIO5:50]] / ⑤ ○ · Dry, scaly, thin skin [[BIO5:52]]
+@BIO | t=짤 변형 · 객관식(옳은 것) · 26에서 빠짐 · JB 대비 | pr=하 | b=B05,B02 | why=24 기출 짤 변형 — 26 덱에 없음(교수·덱 바뀜)
+Q: 노화 용어에 대한 설명으로 옳은 것은? ① 인간의 maximum life span은 125yr이다. ② life expectancy는 개인마다 같다. ③ Age-dependent disease는 나이가 들수록 증가하는 질환이다. ④ Rectangular survival curve의 ideal 곡선은 maximal life span까지 생존율 100%를 유지한다.
+A: ① / ① ○ · Maximum life span — maximum reported age at death(10% cohort) – 125yr [[BIO5:10]] / ② × · Life expectancy — 보기의 「같다」가 틀림 → {n:이 집단에서 내가 몇살까지 살 것인지} [[BIO5:4]] / ③ × · Age-related — 보기의 「Age-dependent」가 틀림 → {n:나이가 들수록 증가하는 질환} = Age-related [[BIO5:4]] / ④ × · Rectangular survival curve — 보기의 「100%」가 틀림 → {n:trauma(교통사고 등)에 의한 사고} 때문에 ideal도 꺾임 [[BIO5:16]]
+@PRO | t=짤 변형 · 교수 형식(서술) | pr=상 | b=R01,R02 | why=직전 해 축(24·23 Willis 두 꼴) · 기출 꼴 + 물음 하나(동양인)
+Q: Willis gauge의 측정부위와 측정 방법을 쓰고, 측정 목적과 동양인에게 적용할 때의 차이를 쓰시오.
+A: 측정부위·방법 — VD : Willis gauge "The distance from the bony shelf under the nose to the bottom of the mandible should be equal to the distance from the pupil of the eye to the rima oris, or parting line of the lips." [[PRO:21]] / 목적 — 수직고경(Vertical Dimension, VD)을 결정하기 위한 척도(쪽 제목 'VD : Willis gauge' · JB 답) [[PRO:21]] / 동양인 — {n:코 밑에서 턱 밑까지의 거리가 0.8 정도로 짧다(서양 사람 기준 1:1)} [[PRO:21]] / ⚠ 함정: 슬라이드 = 눈동자에서 rima oris(입술 사이 선)까지 vs JB 최신 답 '교합평면까지'
+@PRO | t=짤 변형 · 목록 나열 | pr=상 | b=R03,R01 | why=시험 강조 페이지(p.20) · 5해 축 + 다음 쪽 Willis 원리
+Q: 수직고경(VD)을 측정하는 방법 5가지를 나열하고, 그중 'others'에 드는 Willis gauge의 원리를 한 문장으로 쓰시오.
+A: ① Speech Method ② Swallowing Method ③ EMG biofeedback method ④ Craniometric method ⑤ others — Variable technique of Measurement VD [[PRO:20]] / Willis gauge — 코 밑 bony shelf에서 bottom of the mandible까지의 거리 = pupil of the eye에서 rima oris(parting line of the lips)까지의 거리 [[PRO:21]] / ⚠ 함정: 다섯째 others까지 써야 5가지
+@PRO | t=짤 변형 · 짝 반대편(목록) | pr=상 | b=R05,R06,D04 | why=2~4년 전 기출 축(23·20) · 짝 반대편 한쪽만
+Q: 총의치에서 수직고경(vertical dimension)이 너무 작을 때(Small VD) 나타나는 문제점 3가지를 쓰시오.
+A: ① Look older as the lower half the face is compressed ② Cheek and lips are slack ③ Chin protrude — Small vertical dimension 문제점 [[PRO:19]] / ⚠ 함정: High VD 문제점(Soreness of residual ridge · Tightness of facial muscle · Clicking of the denture during speech)과 섞지 말 것 [[PRO:18]]
+@PRO | t=짤 변형 · 교수 형식(서술) | pr=상 | b=R04 | why=직전 해 탈 축(24) · 이유를 앞 쪽 변화와 잇는 물음
+Q: 노인 환자의 교합을 재구성할 때 교합면을 어떤 형태로 만드는지 쓰고, 그 이유를 노인 교합의 변화와 연결해 서술하시오.
+A: 젊은 치아 형태로 — 노인의 교합면 형성시 마모면까지 재현하지 않고 젊은 치아 형태로 재현하는 것이 교합력 감소 · 교합접촉 줄여주어야 함 [[PRO:14]] / 이유 — 노인 교합의 변화: 교합고경 감소 · 마모면 증가에 따라 20-30% 수직 하중 증가 · 교합의 붕괴 [[PRO:13]] / ⚠ 함정: 마모면을 재현하는 것이 아님
+@PRO | t=탈 대비 · 수치 빈칸 | pr=상 | b=R04 | why=기출 쪽 바로 앞 쪽(p.13) 수치 · 첫 꼴 빈칸
+Q: 빈칸을 채우시오. 노인 교합의 변화 — 20-40세 동안 교합고경이 감소하여 대구치 ( A )mm, 견치부 ( B )mm 줄고, 수직피개도 ( C )mm 증가하며, 마모면 증가에 따라 ( D )% 수직 하중이 증가한다.
+A: A 0.5 / B 1.3 / C 0.8 / D 20-30 — 노인 교합의 변화 교합고경 감소 [[PRO:13]]
+@PRO | t=탈 대비 · 목록 나열 | pr=중 | b=R07 | why=기출 쪽(p.7) 바로 뒤 목록 · 수치 줄
+Q: 유치악 노인의 악골 변화를 4가지 쓰시오(수치 포함).
+A: ① 10대 후반에 악골 형성 거의 완료 ② 치아는 일생 근심방향 이동 — 노인은 치아 생리적 이동 느려지거나 거의 중단됨 ③ 노인의 치열길이 5-8mm 짧아짐(도치 배열시에 참고) ④ 뼈흡수, 재형성 균형 깨짐 — 치조능선에서 먼저 · 치조골 0.06mm/year 수평 흡수 · CEJ에서 bone crest까지 거리 증가 [[PRO:8]]
+@PRO | t=탈 대비 · 서술(상하악 짝) | pr=중 | b=R07 | why=기출 쪽 옆 목록(p.10-11) · 상악/하악 짝 · 수치
+Q: 무치악 환자에서 치아 상실 후 악골 변화의 특징을 쓰고, 상악과 하악의 치조골 흡수 양상을 비교하시오.
+A: 무치악의 악골 3 — 치조골 치아 상실후 급격히 소실 · 골형성 능력 감소 · 지방조직, 결합조직 증가 · 혈관분포 감소, 혈액공급감소, 악골흡수 가속화, 치은 적응능력 저하 · 골흡수 초기 1년 급속발생 [[PRO:10]] / 상악보다 하악골에서 치조골 소실 현저 · 상악골은 구치부에 비해 전치부 흡수 적음 · 무치악시 상 하악 공히 10mm 골소실 [[PRO:11]] / 흡수 방향 — 상악순측은 순측골이 얇기에 순측에서 흡수시작 · 상악 구치부와 하악전치부는 순, 설 흡수 비슷 · 하악구치부는 순협쪽 뼈가 두꺼우므로 흡수시 넓어지는 경향 [[PRO:11]]
+@PRO | t=미출제 · 목록 나열 | pr=중 | b= | why=국소의치 절 첫 쪽(p.15) 목록 · 기출 0
+Q: 국소의치에서 flexible support를 쓸 때 생기는 문제점 4가지를 쓰시오.
+A: ① 의치상 위치 변위 ② 의치 자체 동요도 증가 ③ 동요로 인한 지대치 하중 ④ 치조제 하중, 흡수 — 국소의치 Rigid vs Non rigid [[PRO:15]] / 기능압 부담 능력 = 치아, 점막 [[PRO:15]]
+@PRO | t=미출제 · 단답(정의·조건) | pr=중 | b= | why=국소의치 절 정의 쪽(p.16-17) · 이름 붙은 규칙
+Q: Rigid support의 정의와 성립조건(Körber)을 쓰고, 지대치 강제 변위량에 관한 규칙의 이름을 쓰시오.
+A: 정의 — 지대치와 의치상 연결: 가동성을 부여하지 않고 양자를 견고히 연결하는 방법 [[PRO:16]] / 성립조건(Körber, Konuskronen-Teleskope, 1973) — 지대치 변위량 · 변위방향: 하나의 방향 [[PRO:16]] / 지대치 강제 변위량: 5cm rule · 지대치의 원심변위량(Rehm et al 1962) [[PRO:17]] / 지대치 변위량 = 의치상의 길이 · 원심 점막의 변위정도(Rehm et al) [[PRO:16]]
+@PRO | t=미출제 · 단답(기준선) | pr=중 | b=R02 | why=VD 목적과 헷갈리는 교합평면 쪽(p.12) · 기준선 정의
+Q: 교합평면의 위치관계에서 보철학적 평면(Cam 2 line)과 HIP line은 각각 무엇을 연결한 선인지 쓰시오.
+A: 보철학적 평면 — Gysi, 비하점과 외이도 하연 연결점: Cam 2 line [[PRO:12]] / HIP line — 절치유두와 hamular notch 연결선 [[PRO:12]]
+@PRO | t=미출제 · 단답 | pr=하 | b= | why=국소의치 유지장치 쪽(p.29) 한 줄 · 기출 0
+Q: 국소의치의 유지장치로 Clasp RPD와 Attachment RPD 중 어느 쪽을 우선하는지 쓰시오.
+A: Clasp RPD > Attachment RPD — 국소의치의 유지장치 [[PRO:29]] / {n:long term과 경제성에서 압승}
+@PRO | t=미출제 · 단답 | pr=하 | b= | why=덱 끝 약 목록(p.34) · 기출 0
+Q: 골다공증 처방 약 중 Vitamin K2 유도체로서 항응고제 복용자에게 금기인 약의 이름을 쓰고, 오스칼 500D capsule의 성분과 용법을 쓰시오.
+A: Menatetrenone — 비교적 안전, 장기간 처방 가능 · Vitamin K2 유도체: 항응고제 복용자 금기 · 대웅제약 Glykay연질캅셀 · 1 capsule x tid [[PRO:34]] / 오스칼 500D capsule — calcium+Vitamin D3 · Tid for 30days · Vitamin C와 같이 투여해도 효과 좋음 [[PRO:34]]
+@PRO | t=미출제 · 단답(수치) | pr=하 | b=R07 | why=골흡수 시기 한 줄(p.10) · relining 쪽(p.22)과 짝
+Q: 무치악 환자에서 골흡수가 가장 급속히 일어나는 시기와, 이것이 relining에 주는 의미를 쓰시오.
+A: 골흡수 초기 1년 급속발생 — 무치악의 악골 3 [[PRO:10]] / Relining 중요성 [[PRO:22]] / {n:relining할지 새로 만들어야 할지를 1년 안에 체크 — 1년 이내가 더 중요}
