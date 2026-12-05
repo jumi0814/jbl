@@ -7,6 +7,16 @@ import reflow, lecparse, subject as S
 from PIL import Image
 SID, TITLE, EN, COLOR, PROFS = S.SID, S.TITLE, S.EN, S.COLOR, S.PROFS
 esc = lambda s: html.escape(str(s), quote=True)
+# 12-05 사용자 '띄어쓰기 오류가 많고': PDF 단 폭에서 낱말 가운데가 끊긴 JB 줄을 띄우지 않고 잇기(reflow.GLUE — 공백만, 글자 불변) · 증거 = 이 과목 JB 원문(모든 판)·정리본 원고·annot의 줄 안 낱말 · 보관 분기(3Q)는 그대로
+def _glue_corpus():
+    import glob
+    d = os.path.dirname(os.path.abspath(__file__)); out = []
+    for f in sorted(glob.glob(os.path.join(J.ROOT, 'work', 'jb', SID + '_20*', '*.txt'))) + sorted(glob.glob(os.path.join(d, 'lec_*.txt'))) + [os.path.join(d, 'annot.txt')]:
+        try: out += open(f, encoding='utf-8').read().replace('\r', '').split('\n')
+        except OSError: pass
+    return out
+import quarters as _QS0
+if not _QS0.frozen(_QS0.quarter_of(SID)): reflow.GLUE = reflow.build_glue(_glue_corpus())
 SKIPL = set(os.environ.get('JBL_SKIP_LECS', '').split(',')) - {''}   # 10-17 중간 배포 — 작성 중인 강의는 강의·예상문제·표 모두 빼고 빌드(lecparse ORDER와 같은 값)
 Q = A.Q; QMAP = {q['id']: q for q in Q}; PRED = [p_ for p_ in A.PRED if p_['k'] not in SKIPL]; IMG = A.IMG
 # ---- 10-25 JB 전수 검토 결정(사용자 10-24 결정표 — guide/handoff/jb_audit_1024) · annot 머리 지시(@ID | 키=값)를 과목 공통으로:
@@ -894,6 +904,23 @@ def figgrid(kk, fl, gb=True):
         out.append(f'<figure data-fig="{k2}-{p}"><img data-img="{k2}-{p}" alt=""{wa} loading="lazy" decoding="async"><figcaption><b>{lab_}{p}</b>{nm}{(" · " + esc(cap)) if cap else ""}{f'<button type="button" class="gbgo noann" data-gbgo="{GBPG[(k2, p)]}" title="이 그림의 그림빵(번호 가림막)으로 — ↩ 알약으로 돌아옴">🖼 그림빵</button>' if gb and (k2, p) in GBPG else ""}</figcaption></figure>')
     n = len(out); cl = ' one' if n == 1 else (' two' if n == 2 else '')
     return f'<button class="figchip noann" data-figopen="1" data-n="{n}" aria-label="그림 {n}장 보기"></button><div class="figs noann{cl}" data-n="{n}">' + ''.join(out) + '</div>'
+_FIGONLY0 = set(getattr(S, 'FIG_ONLY_LECS', ())); _NOIMG0 = {(k_, int(p_)) for k_, ps_ in getattr(S, 'NOIMG_PAGES', {}).items() for p_ in ps_}
+def rest_figs(k, c, L):
+    """12-05 사용자 '정리본에서 모든 강의본 사진이 각각 해당하는 카드마다 표시되어 있어야 하는데 누락된 경우 많고': 카드 쪽 범위 가운데 F:로 들지 않은 쪽을
+    카드 끝에 작은 그림 줄(.figs.rest — 누르면 크게)로 자동으로 넣음. 보관 분기(3Q)·교과서 강의(FIG_ONLY_LECS)·별도 파일 강의(ALT_KEY)·개인 연락처 쪽(NOIMG_PAGES)·쪽 그림이 없는 쪽은 뺌"""
+    if _QS0.frozen(_QS0.quarter_of(SID)) or k in _FIGONLY0 or k in getattr(S, 'ALT_KEY', {}): return ''
+    np_ = int(L.get('pages') or 0); shown = {p_ for p_, fk_ in c['figs'] if not fk_ or fk_ == k}; fl = []
+    for sg in re.split(r'[,·]', c.get('rng') or ''):
+        m = re.fullmatch(r'\s*(\d+)(?:\s*[-–~]\s*(\d+))?\s*', sg)
+        if not m: continue
+        a_, b_ = int(m.group(1)), int(m.group(2) or m.group(1))
+        if a_ < 1 or b_ > np_ or b_ - a_ > 40: continue
+        for p_ in range(a_, b_ + 1):
+            if p_ in shown or (k, p_) in _NOIMG0 or not img_dims(f'{k}-{p_}'): continue
+            shown.add(p_); fl.append((p_, '', None))
+    if not fl: return ''
+    g = figgrid(k, fl, gb=False).replace('<div class="figs noann', '<div class="figs rest noann', 1)
+    return f'<div class="figrest noann"><div class="frh">이 카드의 다른 슬라이드 <b>{len(fl)}</b>장 <small>누르면 크게</small></div>{g}</div>'
 def yl(yrs, full=False):
     """연도 라벨: 5개 초과면 앞 4개 + 나머지 수"""
     ys = ['%02d' % y for y in yrs]
@@ -1120,7 +1147,7 @@ def lec_card(L, j, c):
             ks = lecparse.key_split(v)
             if len(v) > 180: KEYLONG[k] = KEYLONG.get(k, 0) + 1
             if ks:   # 🔑이 길면 첫 조각만 상자에 — 나머지는 상자 밖 본문·정리표 세부 칸으로
-                key = ks[0]; h.append(f'<div class="co c-key"><div class="ct">🔑 핵심</div>{lecparse.render_keybox(ks[0], ctx)}</div>' + lecparse.render_key_rest(ks[1], ctx))
+                key = ks[0]; h.append(f'<div class="co c-key"><div class="ct">🔑 핵심</div>{lecparse.render_keybox(ks[0], ctx)}{lecparse.render_key_rest(ks[1], ctx)}</div>')   # 12-05 사용자 '정리본의 핵심 파트가 자꾸 두개로 나뉘어' — 긴 🔑의 나머지 조각(.krest)도 같은 🔑 상자 안에(예전엔 상자 밖 본문 줄)
                 curb = {'h': '', 'items': list(ks[1])}; blocks.append(curb)
             else: key = v; h.append(f'<div class="co c-key"><div class="ct">🔑 핵심</div>{lecparse.render_keybox(v, ctx)}</div>')
         elif t == 'h': h.append(f'<h4 class="sh">{lecparse.inline(v.replace("★", _cst), ctx)}</h4>'); curb = {'h': v.replace('★', _cst), 'items': []}; blocks.append(curb); nsec = bool(re.match(r'^\s*\{n:', v) or lecparse.SRCN.search(v) or re.match(r'^\s*필기', v)); usec = ('usec' if re.match(r'^\s*(?:\{n:)?\{u:', v) else 'usec esec' if re.match(r'^\s*(?:\{n:)?\{e:', v) else '')   # 10-09 소제목 전체가 26 새 내용 → 아래 항목 왼쪽 초록 줄(배지는 머리 앞에만)   # 10-09 소제목 전체가 필기 → 아래 항목은 ✍ 없이(머리 앞에만)
@@ -1148,6 +1175,7 @@ def lec_card(L, j, c):
         elif t == 'P': h.append(f'<div class="co c-prof"><div class="ct">💬 교수님 강조</div>{lecparse.render_key(v, ctx)}</div>')
         elif t == 'U': h.append(f'<div class="und"><span class="ui">✍ 이해</span>{lecparse.render_block(v, ctx) if (lecparse._nl(v) > 150 or lecparse._facts(lecparse.split_top(v, " / "))) else lecparse.inline(v, ctx)}</div>')
     flush_ex()
+    h.append(rest_figs(k, c, L))
     if c['recall']:   # 안내문은 강의의 첫 ⚡ 블록에만(U27 — 카드마다 반복하지 않음)
         tip = '' if MEMTIP.get(k) else ' <small>빨간 글씨를 자동 빈칸으로 가리고 떠올리기</small>'; MEMTIP[k] = 1
         def mli(x):   # ux2 D03 ⚡ 줄마다 플래시카드와 같은 키(data-fk — 복습 정렬·플래시카드 기록 호환) · ux4 B1-5 줄 끝 ○✕는 없앰(카드 단위 알아요/몰라요·플래시카드는 그대로)

@@ -1580,7 +1580,7 @@ function lnHTML(box, skip) {
 function jbAns(lines) {   /* JB 답 칸 → 답(해설만 든 블록·참고 줄·첫 '답:' 글머리는 뺌) · 해설 글 · 참고(출처) 줄들 */
   if (!lines) return { a: '', ex: '', src: [] };
   const c = lines.cloneNode(true), src = [], ex = [];
-  $$('.lab-src', c).forEach(x => { const t = x.textContent.replace(/^\s*참고\s*[:：)]?\s*/, '').trim(); if (t) src.push(t); x.remove(); });
+  $$('.lab-src', c).forEach(x => { const t = x.textContent.replace(/^\s*(?:\[참고\]\s*[:：]?|참고\s*[:：)]?|출처\s*[:：)]|참조\s*[:：)])\s*/, '').trim(); if (t) src.push(t); x.remove(); });
   $$('.exw', c).forEach(w => { if (w.querySelector('.lab-a')) { w.replaceWith(...w.childNodes); return; }   /* 해설 안에 '답:'이 있으면 그대로 답 */
     const t = [...w.querySelectorAll('.ln')].map(l => l.textContent.trim()).filter(Boolean).join('\n').replace(/^해설\s*[:：)]?\s*/, '').trim(); if (t) ex.push(t); w.remove(); });
   $$('.lab0', c).forEach(x => x.remove());
