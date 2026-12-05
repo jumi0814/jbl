@@ -28,12 +28,13 @@ def build_glue(lines):
             if not w: continue
             if i + 1 < n and ws[i + 1]: big[(w, ws[i + 1])] += 1
             if 0 < i < n - 1 or n <= 3: pre[w] += 1   # 줄 가운데 낱말만(줄 처음·끝 낱말은 끊긴 조각일 수 있어 뺌 · 짧은 줄은 끊긴 줄이 아님) — 낱말 통째로 같을 때만 증거('감염병예방법'이 '감염병 예방'을 붙이지 않게)
-    pfx = Counter()   # 줄 가운데 낱말의 앞머리(2~6자) — 줄 안 띄어쓰기 고침(fix_inline)의 증거
+    pfx = Counter(); sfx = Counter()   # 줄 가운데 낱말의 앞머리(2~6자)·끝 세 글자 — 끊긴 자리 조각의 증거
     for l in lines:
         ws = [_EDGE.sub('', w).lower() for w in l.split()]
         for i, w in enumerate(ws):
             if w and (0 < i < len(ws) - 1 or len(ws) <= 3) and '가' <= w[0] <= '힣':
                 for k in range(2, min(len(w), 6) + 1): pfx[w[:k]] += 1
+                if len(w) >= 3: sfx[w[-3:]] += 1
     def fix_inline(s):
         """줄 안에 원래 들어 있던 낱말 가운데 공백('자 유'·'준 용 한다' — PDF 글층) · 영문 뒤 조사 앞 공백('OSA 를'): 한 글자 조각 + 이어 붙인 꼴이 줄 안 낱말 앞머리로 자주 나올 때만 붙임"""
         if '  ' in s or len(s) < 4: pass
@@ -52,9 +53,11 @@ def build_glue(lines):
         if pre[x + yc] > sp: return ''
         if ha and sp == 0 and (yc in _PART or (yc == '다' and tb[1:2] == '.')): return ''
         if ha and sp == 0 and len(x) >= 2 and yc in _LIGHT and (pfx[x + '하'] + pfx[x + '되'] + pfx[x + '한'] + pfx[x + '된']) >= 1: return ''   # '조절' | '된다' — 하다·되다가 붙는 낱말(줄 안에 '조절하…'·'조절되…'가 있을 때만)
-        if ha and sp == 0:   # 끊긴 자리에서 한 글자 조각('자' | '유를' · '같' | '음을' · '사' | '용') — 붙인 꼴의 앞머리(4자까지)가 줄 안 낱말 앞머리로 3번↑
+        if ha and sp == 0:   # 끊긴 자리의 조각 — 증거 = 줄 안 낱말의 앞머리(pfx)·끝머리(sfx)
             c = x + yc
-            if (len(x) == 1 and x not in _ONE_X and pfx[c[:4]] >= 3) or (len(yc) == 1 and yc not in _ONE_Y and tb[1:2] in ('', ' ', '.', ',', ')') and pfx[(x + yc)[-4:] if len(x) > 3 else c] >= 3 and len(x) <= 3): return ''
+            if len(x) == 1 and x not in _ONE_X and (pfx[c[:4]] >= 3 or (pfx[c[:2]] >= 5 and pfx[c[:3]] >= 1)): return ''   # '자' | '유를' · '교' | '수님' · '기' | '재한다'
+            if len(yc) == 1 and yc not in _ONE_Y and tb[1:2] in ('', ' ', '.', ',', ')') and (pfx[c] >= 3 if len(x) <= 3 else False or sfx[(x + yc)[-3:]] >= 3): return ''   # '전자문' | '서' · '보관하여' | '야 한다'
+            if len(x) >= 2 and len(yc) >= 2 and pfx[x + yc[:2]] >= 3: return ''   # '마약' | '류취급승인자' · '개원신' | '고 시'는 아님(뒤 두 글자 필요)
         return ' '
     return glue
 def width(s): return sum(2 if unicodedata.east_asian_width(c) in 'WF' else 1 for c in s)
@@ -98,7 +101,7 @@ def reflow(text, choices=False):
                 re.search(r'(?:[을를에의및]|하고|하며|하여|되어|이며|이고|에서|으로|에게|부터|까지|처럼|보다|에는|에도|으며|지만|는데|[,，]|\b(?:and|or|of|the|to|a|an|in|with|for|by|from|at|on|as|that|which|is|are))\s*$', out[-1]) or (re.match(r'^[a-z(]', s) and not re.match(r'^(?:e\.g|i\.e|cf|ex)\b', s)) or width(out[-1]) >= W * 0.6):
             out[-1] += _sep(out[-1], s) + s                # 10-05 문장 중간 끊김: 앞 줄이 문장부호로 끝나지 않고(조사·접속어·쉼표로 끝나거나 넓은 줄) 다음 줄이 번호·라벨·글머리가 아니면(소문자·여는 괄호로 시작하면 특히) → 이어 붙임
         elif out and out[-1].count('(') > out[-1].count(')') and s.count(')') > s.count('(') and not NUMM.match(s) and not LABEL.match(s) and width(s) <= W:
-            out[-1] += ' ' + s                             # 10-05 JB 가독성: 괄호가 열린 채 끊긴 줄('… (necrosis' | '-> degradation products)') → 이어 붙임(글자 그대로)
+            out[-1] += _sep(out[-1], s) + s                # 10-05 JB 가독성: 괄호가 열린 채 끊긴 줄('… (necrosis' | '-> degradation products)') → 이어 붙임(글자 그대로)
         elif out and single and len(prev_raw.strip()) == 1 and '가' <= prev_raw.strip() <= '힣':
             out[-1] += s                                   # 세로로 끊긴 표 머리("장"/"점") → 붙임
         elif out and not STARTER.match(s) and (prev_full or prev_raw.rstrip().endswith((',', '，'))) and not prev_raw.rstrip().endswith((':', '：')) and not re.search(r'\(\s*\d{0,2}\s*\)\s*$', prev_raw):   # 12-05 '→ ( 4 )' 빈칸 표시로 끝난 줄 뒤는 새 줄

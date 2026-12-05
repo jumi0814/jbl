@@ -598,7 +598,7 @@ def _nopg_head(raw):
     """머리 라벨('5-1) ×(24): p.13 …', 'p.6: …', '26 필기(p.6) …')의 쪽 표기만 뺌 — 본문 글은 그대로"""
     m = re.match(r'^([^"“:：{\[]{0,60}?[:：])(\s*)(.*)$', raw)   # {r:…}·[[키:쪽]]의 콜론은 라벨 아님
     if m:
-        lab = _nopg(m.group(1)[:-1]); rest = re.sub(r'^\(?(?:pp?\.\s?\d+[a-z]?(?:\s?[-~–,·]\s?\d+)*)\)?\s+', '', m.group(3))
+        lab = _nopg(m.group(1)[:-1]); rest = re.sub(r'^\(?(?:pp?\.\s?\d+[a-z]?(?:\s?[-~–,·]\s?\d+)*)\)?\s+(?![첫둘셋넷]째 장)', '', m.group(3))   # 12-05 한 쪽에 슬라이드 4장(HINS 송영하): 'p.3 둘째 장 …'의 쪽을 떼면 '둘째 장'만 남던 것
         return (lab + m.group(1)[-1] + ' ' + _nopg_pre(rest)) if lab else _nopg_pre(rest)
     return _nopg_pre(re.sub(r'^\(?(?:pp?\.\s?\d+[a-z]?(?:\s?[-~–,·]\s?\d+)*)\)?[\s:：]+', '', raw))
 def _nopg_mid(t):
@@ -914,7 +914,7 @@ def rest_figs(k, c, L):
     """12-05 사용자 '정리본에서 모든 강의본 사진이 각각 해당하는 카드마다 표시되어 있어야 하는데 누락된 경우 많고': 카드 쪽 범위 가운데 F:로 들지 않은 쪽을
     카드 끝에 작은 그림 줄(.figs.rest — 누르면 크게)로 자동으로 넣음. 보관 분기(3Q)·교과서 강의(FIG_ONLY_LECS)·별도 파일 강의(ALT_KEY)·개인 연락처 쪽(NOIMG_PAGES)·쪽 그림이 없는 쪽은 뺌"""
     if _QS0.frozen(_QS0.quarter_of(SID)) or k in _FIGONLY0 or k in getattr(S, 'ALT_KEY', {}): return ''
-    np_ = int(L.get('pages') or 0); shown = {p_ for c2 in L.get('cards', []) for p_, fk_ in c2.get('figs', []) if not fk_ or fk_ == k}; fl = []   # 이 강의의 어느 카드든 F:로 든 쪽은 뺌(겹치는 쪽 범위에서 같은 그림이 두 카드에 보이지 않게)
+    np_ = int(L.get('pages') or 0); shown = {p_ for p_, fk_ in c['figs'] if not fk_ or fk_ == k}; fl = []   # 그 카드가 F:로 든 쪽만 뺌(12-05 검수 HINS: 같은 쪽을 나눠 쓰는 카드에 그림이 한 장도 안 나오던 것 — 카드마다 제 쪽 그림이 있어야 함)   # 이 강의의 어느 카드든 F:로 든 쪽은 뺌(겹치는 쪽 범위에서 같은 그림이 두 카드에 보이지 않게)
     for sg in re.split(r'[,·]', c.get('rng') or ''):
         m = re.fullmatch(r'\s*(\d+)(?:\s*[-–~]\s*(\d+))?\s*', sg)
         if not m: continue
