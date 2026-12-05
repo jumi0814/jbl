@@ -29,6 +29,9 @@ ${extra || ''}`, { label: `main:${s.sid}:${tag}`, phase: ph, model: 'sonnet', sc
   return r
 }
 const gname = g => g.map(L => `${L.key}(${L.kind === '기출참고' ? '기출 참고 키' : L.kind === '25' ? '25 임시본' : L.kind === '교과서' ? '교과서' : '26 강의'} · ${L.prof})`).join(' · ')
+// 12-05 11:50 세션 모델(Fable) 한도(12-10 풀림) — 남은 검수·표·순위 담당은 opus로(이미 끝난 과목 CONS4·IMPL4·ANAT4와 끝난 담당 move·big은 옵션 그대로 = 캐시 유지)
+const KEEP = new Set(['CONS4', 'IMPL4', 'ANAT4'])
+const OP = (sid, o) => KEEP.has(sid) ? o : { ...o, model: 'opus' }
 const out = []
 for (const sid of PICK) {
   const s = SUBJ.find(x => x.sid === sid); if (!s) throw new Error('모르는 과목 ' + sid)
@@ -40,7 +43,7 @@ for (const sid of PICK) {
     if (mv == null || !mv.done) throw new Error('OPATH move 덜 끝남 — resume: ' + (mv ? mv.summary.slice(0, 300) : '결과 없음'))
     const mr = await agent(`${B}
 과목 OPATH(tools/opath/). 독립 확인 담당(앞 담당과 다른 눈) — 앞 담당이 guide/handoff/OPATH_MOVE_BRIEF.md대로 이재일 강의(MUC1·MUC2·INF) JB 기출을 26 오규영 강의로 옮겼다(보고 work/OPATH/move/R_MOVE.md · 대응표 MAP.md). 할 일: ① 옮긴 문항마다 새 강의·카드가 맞는지 26 쪽 이미지(work/OPATH/lec/<KEY>i/)로 직접 확인(답 근거가 그 쪽에 있는지 · 📜로 둔 것이 정말 26에 없는지) ② annot K·A·M이 26 쪽 글과 맞는지 · JB 답 글자 불변 ③ ⭐ E: 줄 꼴(RULES 9)·카드 jb= ④ 옮긴 예상의 답 근거 쪽 · 보관(x=1) 판단 ⑤ subject.py LEC_ORDER·PROF_LEC·YEAR_PROF·TREND_NOTE 글 ⑥ 빌드·검사(BRIEF 7번 명령 전부) 다시. 틀린 것은 그 자리에서 고침(같은 파일 범위 — tools/opath/). 보고 work/OPATH/move/V_MOVE.md(문항마다 한 줄 판정 · 고친 것).
-최종 답 = schema(done = 확인·고침·빌드·검사 끝 · summary 5줄 · main_items).`, { label: 'movecheck:OPATH', phase: 'Move', schema: DS })
+최종 답 = schema(done = 확인·고침·빌드·검사 끝 · summary 5줄 · main_items).`, OP(s.sid, { label: 'movecheck:OPATH', phase: 'Move', schema: DS }))
     res.move = [mv.summary.slice(0, 500), mr ? mr.summary.slice(0, 500) : '확인 결과 없음']
   }
   await main(s, '준비', 'r5prep', `준비: ① tools/${s.dir}/build4.py(로그 '연결 안 된 현 교수 기출 []' 확인) ② .venv/bin/python tools/split_parts.py ${s.sid} --force ③ tools/dump_review.py ${s.sid} ④ tools/merge_parts.py ${s.sid} --check '검사 통과' ⑤ 강의마다 활성 예상 수·상·중·하 수 표를 보고에(지금 값 — 다시 매기기 전).`, 'Prep')
@@ -50,12 +53,12 @@ for (const sid of PICK) {
 최종 답 = schema(done = 표시 확인·F:·그림빵·검사까지 끝 · summary = 표시 n → 남은 m · 고친 수치·조문 · 되살린 예상 · F: 바꾼 카드 · main_items).`, { label: `big:HINS:${k}`, phase: 'Content', schema: DS }))
   if (s.tbl) for (const g of s.groups) C.push(() => agent(`${B}
 과목 OPATH(tools/opath/ · 임상구강악안면병리학) 강의 묶음: ${gname(g)}. 지시문 = guide/handoff/OPATH_TBL_BRIEF.md 전부(표 + 사진 담당). 맡은 파일 = work/OPATH/parts/tables_<KEY>.txt (KEY = ${g.map(L => L.key).join(' · ')}). 사진이 있는 쪽 이미지는 모두 Read로 직접 보고 고름.
-최종 답 = schema(done = 표 점검·사진·검사까지 끝 · summary = 표 n(그대로 a · 고침 b · 새 c) · 사진 n장 · main_items).`, { label: `tbl:OPATH:${g.map(L => L.key).join('+')}`, phase: 'Content', schema: DS }))
+최종 답 = schema(done = 표 점검·사진·검사까지 끝 · summary = 표 n(그대로 a · 고침 b · 새 c) · 사진 n장 · main_items).`, OP(s.sid, { label: `tbl:OPATH:${g.map(L => L.key).join('+')}`, phase: 'Content', schema: DS })))
   if (C.length) { const cr = await pool(C, 2); if (cr.some(x => x == null || !x.done)) throw new Error(`${sid} Content 덜 끝남 — resume`); res.content = cr.map(x => x.summary.slice(0, 300)) }
   const RK = s.groups.filter(g => g.some(L => L.kind !== '기출참고')).map(g => () => agent(`${B}
 과목 ${s.sid}(tools/${s.dir}/ · ${s.ko}) 강의 묶음: ${gname(g)}. 지시문 = guide/handoff/PR_RANK_BRIEF.md 전부(예상 상·중·하 다시 매기기 담당) + RULES 11절·14 c ⑥(1~8 — 8이 12-05 새 글). 맡은 파일 = work/${s.sid}/parts/pred_<KEY>.txt (KEY = ${g.map(L => L.key).join(' · ')} — 조각이 없거나 활성 예상이 0인 키는 건너뜀). ${s.note || ''}
 교수 프로필 guide/prof/<교수>.md가 없거나 그 교수 기출이 어디에도 없으면 BRIEF 4절(첫 출제 교수 — 알아서 · 꼴이 달라질 수 있음 전제). 교수가 바뀐 강의(옛 교수 기출만 있음)도 4절을 따르되 옛 교수 최근 축을 참고.
-최종 답 = schema(done = 매기기·검사·보고 끝 · summary = 강의마다 '활성 n · 상 a→b · 중 c→d · 하 e→f' + 새 문항 수 · main_items).`, { label: `rank:${s.sid}:${g.map(L => L.key).join('+')}`, phase: 'Rank', schema: DS }))
+최종 답 = schema(done = 매기기·검사·보고 끝 · summary = 강의마다 '활성 n · 상 a→b · 중 c→d · 하 e→f' + 새 문항 수 · main_items).`, OP(s.sid, { label: `rank:${s.sid}:${g.map(L => L.key).join('+')}`, phase: 'Rank', schema: DS })))
   const rr = await pool(RK, 2); if (rr.some(x => x == null || !x.done)) throw new Error(`${sid} Rank 덜 끝남 — resume`)
   res.rank = rr.map(x => x.summary.slice(0, 400))
   const mg = await main(s, '통합', 'r5merge', `통합: ① .venv/bin/python tools/merge_parts.py ${s.sid} ② tools/${s.dir}/build4.py(로그 '연결 안 된 [] · 없는 문항 []' · 'JBFIX 못 찾음' 0) ③ tools/pred_check.py ${s.sid} ✗0 · tools/link_audit.py ${s.sid} ✗0 · tools/check_lec.py ${s.sid} ✗0 · check_eyears·check_years·check_yearprof 0${s.tbl ? ' · tools/tfig.py OPATH --check ✗0 · tools/table_audit.py OPATH' : ''} ④ 강의마다 활성·상·중·하 수 표(다시 매긴 뒤) ⑤ tools/fc_carry.py ${s.sid}(⚡ 기록 끊김 수 — 있으면 줄 수만). 보고들의 '메인 몫'은 work/${s.sid}/main/HANDOFF_R5.md에 그대로 모음(고치지 않음).`, 'Merge')
