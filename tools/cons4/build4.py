@@ -911,7 +911,7 @@ def rest_figs(k, c, L):
     """12-05 사용자 '정리본에서 모든 강의본 사진이 각각 해당하는 카드마다 표시되어 있어야 하는데 누락된 경우 많고': 카드 쪽 범위 가운데 F:로 들지 않은 쪽을
     카드 끝에 작은 그림 줄(.figs.rest — 누르면 크게)로 자동으로 넣음. 보관 분기(3Q)·교과서 강의(FIG_ONLY_LECS)·별도 파일 강의(ALT_KEY)·개인 연락처 쪽(NOIMG_PAGES)·쪽 그림이 없는 쪽은 뺌"""
     if _QS0.frozen(_QS0.quarter_of(SID)) or k in _FIGONLY0 or k in getattr(S, 'ALT_KEY', {}): return ''
-    np_ = int(L.get('pages') or 0); shown = {p_ for p_, fk_ in c['figs'] if not fk_ or fk_ == k}; fl = []
+    np_ = int(L.get('pages') or 0); shown = {p_ for c2 in L.get('cards', []) for p_, fk_ in c2.get('figs', []) if not fk_ or fk_ == k}; fl = []   # 이 강의의 어느 카드든 F:로 든 쪽은 뺌(겹치는 쪽 범위에서 같은 그림이 두 카드에 보이지 않게)
     for sg in re.split(r'[,·]', c.get('rng') or ''):
         m = re.fullmatch(r'\s*(\d+)(?:\s*[-–~]\s*(\d+))?\s*', sg)
         if not m: continue
@@ -1141,7 +1141,7 @@ def lec_card(L, j, c):
                 return f'<li class="exrow"><span class="ey">{ychips(v[0])}</span> {r_}</li>' if r_ else f'<li><span class="ey">{ychips(v[0])}</span> {lecparse.render_block(v[1], ctx) if len(v[1]) > 150 else lecparse.inline(v[1], ctx)}</li>'
             h.append('<div class="co c-exam"><div class="ct">⭐ 시험포인트 <small>이 카드에서 나온 문제 ' + str(len(exbuf)) + '개</small></div><ul class="exlist">' + ''.join(exli(v) for v in exbuf) + '</ul></div>')
         exbuf.clear()
-    nsec = False; usec = False; lastk = False
+    nsec = False; usec = False; lastk = False; lastf = None
     _cst = '⭐' if (c['jb'] or any(t_ == 'E' for t_, _ in c['body'])) else '💬'   # 10-23 소제목 ★ → 화면 ⭐(기출 카드)/💬 — 원고 글자는 그대로
     for t, v in c['body']:
         if t != 'E': flush_ex()
@@ -1175,7 +1175,10 @@ def lec_card(L, j, c):
             h.append(mini_table(v))
             if curb is None: curb = {'h': '', 'items': []}; blocks.append(curb)
             curb['items'] += t_items(v)
-        elif t == 'F': h.append(figgrid(kk, v))
+        elif t == 'F':
+            if lastf is not None and lastf[0] == len(h) - 1 and not _QS0.frozen(_QS0.quarter_of(SID)):   # 12-05 검수 보고: 잇달은 F: 줄은 한 그림 묶음으로(줄마다 한 장짜리 묶음이 세로로 쌓이던 것 — 2장 나란히 · 3장↑ 격자)
+                lastf[1].extend(v); h[-1] = figgrid(kk, lastf[1])
+            else: h.append(figgrid(kk, v)); lastf = [len(h) - 1, list(v)]
         elif t == 'E':
             exams.append(v); exbuf.append(v)
         elif t == 'P': h.append(f'<div class="co c-prof"><div class="ct">💬 교수님 강조</div>{lecparse.render_key(v, ctx)}</div>')

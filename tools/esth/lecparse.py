@@ -112,6 +112,8 @@ def _ntw_close(h):
     """필기 구간 뒤에 강의 내용이 같은 줄로 이어지면 줄을 바꿈(10-09 '필기로 착각하지 않도록') — 뒤가 문장부호·인용 칩뿐이거나 조사로 이어지는 문장이면 그대로"""
     parts = h.split(NOTE_C); out = parts[0]
     for k, rest in enumerate(parts[1:]):
+        lead = ''; mm = re.match(r'^\s*' + ALS_O + '[^' + ALS_C + ']*' + ALS_C, rest)   # 12-05 필기 구간 바로 뒤 '(25년도에도 강조함)' 덧말은 앞 줄 끝에 붙여 둠(혼자 다음 줄로 떨어지던 것 — RAD PER)
+        if mm: lead = mm.group(0); rest = rest[mm.end():]
         nxt = re.split(r'</?(?:td|th|tr|li|ul|ol|div|p|table)\b|<br\b|<span class="ntw"', rest.split(NOTE_O)[0])[0]   # 같은 칸·같은 줄 안에서만 봄 · 10-09 바로 다음이 또 필기 구간이면 줄을 바꾸지 않음(NOTE_O는 이미 span으로 바뀜)
         t = html.unescape(re.sub(r'<[^>]+>', '', re.sub(r'<button\b.*?</button>', '', nxt, flags=re.S)))
         core = re.sub(r'^[\s.,;:·)\]}]+', '', t)
@@ -120,8 +122,8 @@ def _ntw_close(h):
         if brk and rest.lstrip().startswith(')') and '(' in out.rsplit('<span class="ntw"', 1)[0][-3:]: brk = False   # 12-05 괄호 안 짧은 필기 풀이 '(…{n:…})' 뒤는 줄을 바꾸지 않음(닫는 괄호가 필기 끝을 보여 줌 — OMS2 MMA '… rotation) ⏎ + 혀 절제술')
         if brk:
             m = re.match(r'^((?:\s|[.,;:·)\]/—–→=]|\((?:\s|<span class="pg">)*pp?\.\s?\d(?:[^()<]|<span class="pg">|</span>){0,30}\)|</[^>]+>|<span class="nwd">[^<]*</span>|<wbr>|<button\b[^>]*>.*?</button>)*)', rest, re.S)   # 쪽 인용 칩·구분 기호(· — → /)는 앞 줄 끝에(10-09 다음 줄이 '·'·'→'로 시작하던 것)
-            out += '</span>' + m.group(1) + '<br class="ntb">' + rest[m.end():]   # 글자(띄어쓰기 포함) 그대로
-        else: out += '</span>' + rest
+            out += '</span>' + lead + m.group(1) + '<br class="ntb">' + rest[m.end():]   # 글자(띄어쓰기 포함) 그대로
+        else: out += '</span>' + lead + rest
     return out
 def inline(s, ctx, first=True):
     s = _upd_marks(_srcn_start(_note_marks(s)))
