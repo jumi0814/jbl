@@ -3,7 +3,7 @@
 <title>JBL 허브 · 3학년 4쿼터</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="JBL 허브"><meta name="theme-color" content="#FFFFFF"><link rel="apple-touch-icon" href="icon-192.png">
 <script>window.__RK_LOADED=true;/* 예전 HUB로 열어도 도구가 이중으로 뜨지 않게 함 — 이 파일은 도구를 내장 */
-window.__JBLQ=[];window.JBLHUB={build:"ed52bb2e",register:function(p){__JBLQ.push(['p',p]);},images:function(i,o,c){__JBLQ.push(['i',i,o,c]);},legacy:function(i,o){__JBLQ.push(['l',i,o]);}};</script>
+window.__JBLQ=[];window.JBLHUB={build:"f659859a",register:function(p){__JBLQ.push(['p',p]);},images:function(i,o,c){__JBLQ.push(['i',i,o,c]);},legacy:function(i,o){__JBLQ.push(['l',i,o]);}};</script>
 
 <style>
 :root{--paper:#F4F1ED;--card:#FFFFFF;--ink:#1A1815;--sub:#706C65;--line:#E0DCD7;--hero1:#0F4B4A;--hero2:var(--hero1);--acc:#0F5C5A;--accbg:#F1EEEA;--accb:#D8D4CE;--acct:#393734;
@@ -2743,7 +2743,7 @@ function toastErr(it){const w=$('#toasterr');if(!w)return;if(it.id){const o=docu
 /* build4가 docs/packs에 있는 팩 목록으로 바꿔 넣음 — 없는 팩은 불러오지 않음(404 방지) · null이면 전부 시도 */
 const READY=["OMS2", "CONS4", "IMPL4", "ANAT4", "HINS", "GERI4", "PHARM4", "RAD", "OPATH", "ESTH4"];
 /* 판 — HUB_BUILD(허브 코드 지문)는 모든 팩의 p.build와 같아야 함. PV = 팩 내용 지문(?v= 캐시 무효화 · F5) */
-const HUB_BUILD="ed52bb2e",PV={"OMS2": "6005e677", "CONS4": "fed8dd9c", "IMPL4": "c08b70a8", "ANAT4": "1ba32cb1", "HINS": "8e8a192f", "GERI4": "c5226e2d", "PHARM4": "83a57c37", "RAD": "128ad049", "OPATH": "f757a75a", "ESTH4": "1fc39fe1"},PSZ={"OMS2": 2.4, "CONS4": 2.8, "IMPL4": 1.8, "ANAT4": 2.3, "HINS": 9.7, "GERI4": 2.0, "PHARM4": 5.4, "RAD": 7.9, "OPATH": 8.2, "ESTH4": 4.6};   /* PSZ = 팩 크기(MB, 첫 방문 진행 표시) */let STALE=false;
+const HUB_BUILD="f659859a",PV={"OMS2": "0546a4ef", "CONS4": "2acb975e", "IMPL4": "31322517", "ANAT4": "70c637f4", "HINS": "4d85f0a8", "GERI4": "1d18167d", "PHARM4": "35d9d464", "RAD": "2e0f0e04", "OPATH": "983abc2f", "ESTH4": "862c1ea0"},PSZ={"OMS2": 2.4, "CONS4": 2.8, "IMPL4": 1.8, "ANAT4": 2.3, "HINS": 9.7, "GERI4": 2.0, "PHARM4": 5.5, "RAD": 7.9, "OPATH": 8.2, "ESTH4": 4.6};   /* PSZ = 팩 크기(MB, 첫 방문 진행 표시) */let STALE=false;
 const SUBJECTS=QC.subjects;   /* ux3 G3 셋째 값 = 짧은 이름(메뉴·홈 표·달력) */
 const PACKS={},IMGS={},imgWait={},LOADED={},IMGCH={},IMGNET={},IMGUSE=[];   /* 11-11 W3 IMGCH 묶음 → 그 묶음이 넣은 키 · IMGNET 네트워크로 받은 묶음(다시 받을 수 있는 것만 비움) · IMGUSE 최근에 쓴 강의 묶음(앞이 최근) */let CUR={s:null,d:null,t:null},MK={ok:{},ng:{},bm:{}};
 /* 채점 기록 mk.<S> = {ok:{id:1}, ng:{…}, bm:{…}} — 옛 형식({ok,ng}만)·깨진 값도 안전하게 */
@@ -4214,10 +4214,12 @@ const Flash={deck:[],all:[],i:0,back:false,kind:'',st:'',ord:null,s:'',k:'',
  filter(k){this.kind=k;this.back=false;this.i=0;this.build(null);this.save();},
  stf(v){this.st=this.st===v?'':v;this.back=false;this.i=0;this.build(null);this.save();},
  shuffle(){const ks=this.all.map(c=>c.key);for(let i=ks.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ks[i],ks[j]]=[ks[j],ks[i]];}this.ord=ks;this.back=false;this.i=0;this.build(null);this.save();toast('카드를 섞었어요 — 순서는 이 강의에 저장');},
- move(d){if(!this.deck.length)return;this.i=(this.i+d+this.deck.length)%this.deck.length;this.back=false;this.draw();this.save();},
+ move(d){if(!this.deck.length)return;this.i=(this.i+d+this.deck.length)%this.deck.length;this.back=false;this.draw();this.fit();this.save();},
+ /* 12-05 폰: 판정 단추가 화면 아래로 밀리던 것 — 뒤집거나 넘길 때 단추가 안 보이면 카드 머리가 탭 줄 바로 아래 오는 데까지만 올림(단추는 카드 아래 그대로 · 고정 안 함) */
+ fit(){if(innerWidth>600)return;requestAnimationFrame(()=>{const cd=$('#fcard'),dk=document.querySelector('#fc .fcdock');if(!cd||!dk)return;const kit=$('#kit'),kr=kit?kit.getBoundingClientRect():null,kh=kr&&kr.height>0?kr.height+14:8,dt=$('#dtabs'),hd=(dt?dt.offsetHeight:44)+58,over=dk.getBoundingClientRect().bottom-(innerHeight-kh),room=cd.getBoundingClientRect().top-hd;if(over>4&&room>4)window.scrollBy(0,Math.min(over,room));});},
  judge(v){const c=this.deck[this.i];if(!c)return;const mid=this.mkid(c);if(mid){if(STALE){toast('새로고침 후에 채점할 수 있어요 (새 버전)');return;}mark(mid,v==='o'?'ok':'ng','set','fc');}else{const M=this.mem();M[c.key]={s:v,t:Date.now()};LS.set('fc.'+this.s,M);}   /* C08 기출 카드 = JB 채점 */
   if(this.st&&!(this.st==='x'&&v==='x')){const k=c.key;this.build(k);if(this.deck[this.i]&&this.deck[this.i].key===k)this.move(1);else{this.back=false;this.draw();this.save();}}else this.move(1);},
- flip(){this.back=!this.back;this.draw();},
+ flip(){this.back=!this.back;this.draw();this.fit();},
  links(c){const p=PACKS[this.s],L=p&&p.lect.find(x=>x.k===(c.lc||'').split(':')[0]),cj=c.lc?+c.lc.split(':')[1]:-1,cd=L&&L.cards&&L.cards[cj];const a=[];   /* 10-22d 감사 P9·P10 — 이 카드의 정리본 카드 · JB 문제 · 넘버링(문제 카드만) — 다른 화면과 같은 칩 · ↩ 알약으로 이 카드로 */
   if(c.lc)a.push(`<button type="button" class="chip lec" data-golec="${c.lc}" title="이 카드의 정리본 카드로 — ↩ 돌아가기로 이 플래시카드로">📖 정리본${cd?' 카드 '+cd[1]:''}</button>`);
   if(c.jb)a.push(`<button type="button" class="chip" data-go="${c.jb}" title="JB 문제 카드로(답·해설·대조)">📝 JB 문제</button>`);

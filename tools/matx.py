@@ -59,6 +59,15 @@ def page_job(a):
         open(f'{out}/o/{i}.txt', 'w', encoding='utf-8').write(r.stdout.decode('utf-8', 'replace')); os.remove(tmp)
     return i
 
+BIG = os.environ.get('JBL_MATX_BIG', '')   # 12-05 한 쪽에 슬라이드 여러 장인 핸드아웃(HINS 송영하 — 폭 1100에선 조문 글자 5px): 이름에 이 글자가 든 PDF는 쪽 그림을 큰 폭으로도 뽑음 → mat/<파일id>__w<폭>/i (index.json 밖 · push_materials가 새 폴더로 올림)
+BIGW = int(os.environ.get('JBL_MATX_W', '2200'))
+def big_job(a):
+    src, out, i = a
+    if not os.path.exists(f'{out}/i/{i}.jpg'):
+        pg = pymupdf.open(src)[i - 1]; z = BIGW / pg.rect.width
+        pg.get_pixmap(matrix=pymupdf.Matrix(z, z), annots=True).pil_save(f'{out}/i/{i}.jpg', quality=80)
+    return i
+
 def pptx_job(src, out):
     from pptx import Presentation
     pr = Presentation(src); n = 0
@@ -102,6 +111,12 @@ def run(sid, pool):
         pool.map(page_job, jobs, chunksize=2)
         idx[fid(fn)] = {'file': nfc(fn), 'pages': n, 'kind': 'pdf', 'ocr': sum(1 for j in jobs if j[3])}
         print(f'  {sid} {n:4}쪽 OCR {idx[fid(fn)]["ocr"]:3}  {nfc(fn)}', flush=True)
+        if BIG and re.search(BIG, nfc(fn)):
+            out2 = f'{out}__w{BIGW}'
+            for s_ in ('t', 'i'): os.makedirs(f'{out2}/{s_}', exist_ok=True)
+            open(f'{out2}/t/README.txt', 'w', encoding='utf-8').write(f'{nfc(fn)} 쪽 그림 폭 {BIGW}(글·OCR은 {fid(fn)}/ 그대로)\n')
+            pool.map(big_job, [(src, out2, i) for i in range(1, n + 1)], chunksize=2)
+            print(f'  {sid} {n:4}쪽 큰 그림(폭 {BIGW})  {nfc(fn)}', flush=True)
     json.dump(idx, open(os.path.join(mat, 'index.json'), 'w'), ensure_ascii=False, indent=1)
     # 정리본 키 폴더 연결
     lec = J.work(sid, 'lec'); os.makedirs(lec, exist_ok=True)

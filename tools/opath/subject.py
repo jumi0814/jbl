@@ -47,7 +47,7 @@ PROF_NOTE = {'이재일': '구강점막질환(25부터 (1)·(2)) · Inflammation
              '이경훈': '임상화학검사 23(22년까지 송정한 — 23판 머리 "이경훈 (작년 송정한)") · 24·25 수업 없음(24판 "의대교수님 문제로, 올해는 수업하지 않았습니다")',
              '황상미': '진단혈액 22·23 · 24·25 수업 없음', '김형석': '혈액형, 헌혈과 수혈 21·23 · 24·25 수업 없음'}
 # 11-17 출제 경향 보고(work/<SID>/pred26/TREND_*.md '메인 몫') — 과목 홈 '교수별 출제 경향' 교수 행 아래 주석
-TREND_NOTE = {'윤혜정': '22~24년 짤 6/14 중 5가 직전 해 문항 그대로(OPMD 정의 20~24 5년 연속 · 조직고정 20~23) · 25년 학습부 "반짤반탈" → 직전 2년(23·24) JB 먼저, 그다음 같은 쪽·같은 표 다른 칸(생검 p.33-37 염색·면역형광 · OPMD p.30 감별 표 · 색소 병소 색별 나열)',
+TREND_NOTE = {'윤혜정': '22~24년 짤 6/14 중 5가 직전 해 문항 그대로(OPMD 정의 20~24 5년 연속 · 조직고정 20~23) · 25년 학습부 "반짤반탈" → 직전 2년(23·24) JB 먼저, 그다음 같은 쪽·같은 표 다른 칸(생검 p.31-34 염색·면역형광 · OPMD p.30 감별 표 · 색소 병소 색별 나열)',
               '오규영': '면역매개 점막질환 23년 첫 출제 탈 4/4 → 24년 3문항 중 2개가 23년 문항 그대로(태선양 반응 서술 · 항말라리아제) · 25년 학습부 "홍성두, 오규영 교수님을 제외하면 반짤반탈" → 직전 2년(23·24) JB 먼저 · 2년 7문항이라 불확실',
               '홍성두': '21~24년 짤 7/9 · 22년 학습부 "갓성두 짤" · 25년 "짤 경향이 강하기에 과거 기출까지 모두 첨부" → 직전 기출(24 파노라마 감별 · 22 giant cell matching·foreign body · #48 낭 파노라마)과 과거 기출 전부 먼저 · 그림(파노라마·조직 사진) 10/18 · 23년 문항 0 · 24년 Giant cell·Cyst 칸 미복원 · 치성종양은 25부터 이삭 교수 강의',
               '이삭': 'JB 기출 없음(25 구강병리검사의뢰서 실습 · 치성종양 · 증례토의 2) · 25판 해설 "올해는 이삭 교수님이 강의하신 부분입니다. 작년에도 홍성도 교수님이 따로 강의하지는 않으셨지만 출제됐습니다" · 다른 과목 기출 없음 · 25 치성종양 필기 "제가 말이 없으면 웬만큼 똑같이 낼 거고, 홍성두 교수님 족보 열심히 보세요"(p.24) — 꼴 근거는 수업 필기뿐(불확실)'}
@@ -96,7 +96,14 @@ YEAR_PROF_Q = {'C05': {2019: '윤혜정'}, 'C06': {2018: '윤혜정'},   # 상�
 # 11-16 JBV — JB 줄바꿈만 정리(공백·줄바꿈 말고 JB 글자는 그대로 · build4 JBFIX):
 #   D02 25판 과거 [7] 1번 '다음 질문에' 줄 끝 → 다음 줄 '답하시오.(21,19,17)'이 '답'으로 시작해 build4 split_qa가 답 칸 시작으로 읽음
 #   (하위 물음 1)·2)가 답 칸에 숨음) → 한 줄로 이음(23판 사본은 '답하시\n오.'라 그대로 · 잠금 해시가 바뀌어 jb_move.json {D02: D02})
-JBFIX = {'D02': [('다음 질문에\n답하시오.(21,19,17)', '다음 질문에 답하시오.(21,19,17)')]}
+# 12-05 검수 OPATH(CYS·ODT) — 공백·줄바꿈만: 줄마다 한 항목인 목록이 한 줄로 붙던 것(U+2063 = reflow.HARD 강제 줄바꿈)
+_H = chr(0x2063)
+def _nl(*heads): return [(f'\n{h}', f'\n{_H}{h}') for h in heads]
+JBFIX = {'D02': [('다음 질문에\n답하시오.(21,19,17)', '다음 질문에 답하시오.(21,19,17)')] + _nl('전해져오는 파노라마'),
+         'D03': _nl('Multilocular radiolucency: Ameloblastoma', 'Unilocular radiolucency: Unicystic', 'Uni- or multilocular radiolucency with'),
+         'C02': _nl('1 Thin', '2 Uniform', '3 Palisaded', '4 Flattened', '5 Flat interface', '6 Small satellite') + [('epithelial cells:\ncorrugated appearance', 'epithelial cells: corrugated appearance')],
+         'C03': [('보기: periapical cyst\nresidual cyst\ndentigerous cyst\nameloblastoma\ngingival cyst\nnasopalatine canal cyst\nnasolabial cyst\n답',
+                  f'보기: periapical cyst\n{_H}residual cyst\n{_H}dentigerous cyst\n{_H}ameloblastoma\n{_H}gingival cyst\n{_H}nasopalatine canal cyst\n{_H}nasolabial cyst\n답')] + _nl('가성 –', '치성 -', '비치성 –')}
 
 # 11-16 JBV — 깨진 글자: 23판 p.16-17 M07 사본 글머리 U+100093(쪽 그림 □) · 24판 p.6 I05 사본 '؀리성'(U+0600 · 쪽 그림·25판 같은 자리 = 박리성) — build4 SYMPUA에 더해짐
 SYMPUA = {'\U00100093': '□', '\u0600': '박'}

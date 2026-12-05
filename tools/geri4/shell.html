@@ -4214,10 +4214,12 @@ const Flash={deck:[],all:[],i:0,back:false,kind:'',st:'',ord:null,s:'',k:'',
  filter(k){this.kind=k;this.back=false;this.i=0;this.build(null);this.save();},
  stf(v){this.st=this.st===v?'':v;this.back=false;this.i=0;this.build(null);this.save();},
  shuffle(){const ks=this.all.map(c=>c.key);for(let i=ks.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ks[i],ks[j]]=[ks[j],ks[i]];}this.ord=ks;this.back=false;this.i=0;this.build(null);this.save();toast('카드를 섞었어요 — 순서는 이 강의에 저장');},
- move(d){if(!this.deck.length)return;this.i=(this.i+d+this.deck.length)%this.deck.length;this.back=false;this.draw();this.save();},
+ move(d){if(!this.deck.length)return;this.i=(this.i+d+this.deck.length)%this.deck.length;this.back=false;this.draw();this.fit();this.save();},
+ /* 12-05 폰: 판정 단추가 화면 아래로 밀리던 것 — 뒤집거나 넘길 때 단추가 안 보이면 카드 머리가 탭 줄 바로 아래 오는 데까지만 올림(단추는 카드 아래 그대로 · 고정 안 함) */
+ fit(){if(innerWidth>600)return;requestAnimationFrame(()=>{const cd=$('#fcard'),dk=document.querySelector('#fc .fcdock');if(!cd||!dk)return;const kit=$('#kit'),kr=kit?kit.getBoundingClientRect():null,kh=kr&&kr.height>0?kr.height+14:8,dt=$('#dtabs'),hd=(dt?dt.offsetHeight:44)+58,over=dk.getBoundingClientRect().bottom-(innerHeight-kh),room=cd.getBoundingClientRect().top-hd;if(over>4&&room>4)window.scrollBy(0,Math.min(over,room));});},
  judge(v){const c=this.deck[this.i];if(!c)return;const mid=this.mkid(c);if(mid){if(STALE){toast('새로고침 후에 채점할 수 있어요 (새 버전)');return;}mark(mid,v==='o'?'ok':'ng','set','fc');}else{const M=this.mem();M[c.key]={s:v,t:Date.now()};LS.set('fc.'+this.s,M);}   /* C08 기출 카드 = JB 채점 */
   if(this.st&&!(this.st==='x'&&v==='x')){const k=c.key;this.build(k);if(this.deck[this.i]&&this.deck[this.i].key===k)this.move(1);else{this.back=false;this.draw();this.save();}}else this.move(1);},
- flip(){this.back=!this.back;this.draw();},
+ flip(){this.back=!this.back;this.draw();this.fit();},
  links(c){const p=PACKS[this.s],L=p&&p.lect.find(x=>x.k===(c.lc||'').split(':')[0]),cj=c.lc?+c.lc.split(':')[1]:-1,cd=L&&L.cards&&L.cards[cj];const a=[];   /* 10-22d 감사 P9·P10 — 이 카드의 정리본 카드 · JB 문제 · 넘버링(문제 카드만) — 다른 화면과 같은 칩 · ↩ 알약으로 이 카드로 */
   if(c.lc)a.push(`<button type="button" class="chip lec" data-golec="${c.lc}" title="이 카드의 정리본 카드로 — ↩ 돌아가기로 이 플래시카드로">📖 정리본${cd?' 카드 '+cd[1]:''}</button>`);
   if(c.jb)a.push(`<button type="button" class="chip" data-go="${c.jb}" title="JB 문제 카드로(답·해설·대조)">📝 JB 문제</button>`);

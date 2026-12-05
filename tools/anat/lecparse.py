@@ -182,7 +182,7 @@ def parse(path):
             p = [x.strip() for x in line[3:].split('|')]; jb = []; tag = ''
             for x in p[3:]:
                 if x.startswith('jb='): jb = [j.strip() for j in x[3:].split(',') if j.strip()]
-                else: tag = x
+                elif x: tag = x   # 12-05 검수 PHARM4: 머리 줄 끝 빈 칸이 태그를 지우던 것
             card = {'en': p[0], 'ko': p[1], 'rng': p[2], 'tag': tag, 'jb': jb, 'gist': '', 'body': [], 'figs': [], 'grp': grp, 'recall': [], 'u26': '{u:' in line, 'e26': '{e:' in line}
             lec['cards'].append(card)
         elif line.startswith('> '): card['gist'] = line[2:].strip()
@@ -804,6 +804,7 @@ def _flow(bp, sep, ctx, first):
         out += f'<span class="kfi{" kfn" if n <= KFN else ""}">' + ''.join(inline(bp[i], ctx, first and not i) + (_ks(sep, 'kfs') if i < len(bp) - 1 else '') for i in g) + '</span>'
     return '<span class="kfw">' + out + '</span>'
 def _txt(h): return html.unescape(re.sub(r'<[^>]+>', '', h))
+FROZEN_KL = [True]   # build4가 4Q(보관 아님)일 때 False
 def key_lines(v, ctx):
     """🔑 상자·정리표 🔑 칸 본문(ux3 N1) — 옛 render_block과 같은 틀(번호·라벨·' / ' 목록)에 조각마다 K1~K6. 글자가 옛 렌더와 다르면 옛 렌더"""
     old = render_block(v, ctx); KL[0] += 1
@@ -811,7 +812,8 @@ def key_lines(v, ctx):
     try: new = render_block(v, ctx)
     except Exception: new = None
     finally: _IP[0] = None
-    if new is None or _txt(new) != _txt(old): KL[2] += 1; return old
+    if new is None or _txt(new) != _txt(old):
+        if new is None or FROZEN_KL[0] or re.sub(r'\s+', '', _txt(new)) != re.sub(r'\s+', '', _txt(old)): KL[2] += 1; return old   # 12-05 검수 HINS HSYS: 번호 목록으로 나뉘며 사이 공백만 달라진 것은 새 구조 그대로(4Q — 3Q 보관본은 옛 판정)
     if new != old: KL[1] += 1
     return new
 def render_keybox(v, ctx): return f'<div class="kb">{key_lines(v, ctx)}</div>'

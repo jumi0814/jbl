@@ -87,6 +87,8 @@ def reflow(text, choices=False):
             s = s.lstrip(HARD).strip(); tbl = False; out.append(s); prev_full = False; prev_raw = l; continue
         if out and s.startswith('>') and re.search(r'[-=]$', out[-1]):   # 10-25c 사용자 'jb 답안에 -> 등의 기호가 이상하게 깨지는' — PDF 줄 끝에서 끊긴 화살표('accumbens -' | '> frontal') → 띄우지 않고 붙임
             out[-1] += s; prev_full = width(l) >= W * 0.74; prev_raw = l; continue
+        if out and GLUE is not None and re.match(r'^다\.(\s|$)', s) and re.search(r'[가-힣]$', out[-1]) and not any(re.match(r'^\s*나\.\s', x) for x in out[-8:]):   # 12-05 검수 OPATH: 줄 끝에서 '…있' | '다. 감별에…'로 끊긴 문장 — '다.'를 '가. 나. 다.' 번호로 보고 잇지 않던 것(앞에 '나.' 줄이 없으면 문장 끝)
+            out[-1] += s; prev_full = width(l) >= W * 0.74; prev_raw = l; continue
         single = len(s) == 1 and '가' <= s <= '힣'
         if tbl and (STARTER.match(s) or LABEL.match(s) or not TROW.match(s)): tbl = False
         if tbl and out:   # ux2 fixB VIS10 영문 표 블록: 소문자 한 낱말 줄(skull) = 앞 칸의 끝 · 앞 행이 3낱말 미만이면 아직 한 행 · 그 밖에 대문자로 시작하면 새 행(앞 줄이 넓어도 붙이지 않음)

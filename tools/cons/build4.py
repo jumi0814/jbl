@@ -17,6 +17,7 @@ def _glue_corpus():
     return out
 import quarters as _QS0
 if not _QS0.frozen(_QS0.quarter_of(SID)): reflow.GLUE = reflow.build_glue(_glue_corpus())
+if not _QS0.frozen(_QS0.quarter_of(SID)): lecparse.FROZEN_KL[0] = False
 SKIPL = set(os.environ.get('JBL_SKIP_LECS', '').split(',')) - {''}   # 10-17 중간 배포 — 작성 중인 강의는 강의·예상문제·표 모두 빼고 빌드(lecparse ORDER와 같은 값)
 Q = A.Q; QMAP = {q['id']: q for q in Q}; PRED = [p_ for p_ in A.PRED if p_['k'] not in SKIPL]; IMG = A.IMG
 # ---- 10-25 JB 전수 검토 결정(사용자 10-24 결정표 — guide/handoff/jb_audit_1024) · annot 머리 지시(@ID | 키=값)를 과목 공통으로:
@@ -995,7 +996,11 @@ def ncols(hd):   # 10-09 필기 열(머리 ✍) 번호 — 그 열 칸 안의 '(
     return {j for j, c in enumerate(hd) if j and (hcell(c) != c or '{n:' in c or lecparse.SRCN.search(c))}
 def mini_table(rows, cls='mini'):
     head = ''.join(f'<th>{lecparse.inline(re.sub(r"^(\s*)★(?=\s*시험)", r"\1⭐", hcell(c)), ctx)}</th>' for c in rows[0]); nc = ncols(rows[0])   # 10-23 ⭐ = 기출 — 원고 표 머리 '★ 시험'은 화면에서 ⭐(열 가리기 키는 셸 covName이 ★로 맞춤)
-    body = ''.join('<tr>' + ''.join((f'<th>{lecparse.inline(c, ctx)}</th>' if j == 0 else f'<td{" class=ncol" if j in nc else ""}>{lecparse.inline(c, ctx)}</td>') for j, c in enumerate(r)) + '</tr>' for r in rows[1:])
+    def _mc(c):   # 12-05 검수 OMS2 MMA: 카드 안 작은 표 칸의 ' / ' = 칸 안 줄바꿈(정리표 칸과 같은 꼴 · 4Q만 — ' / ' 글자는 숨긴 채 DOM에 남겨 표시 위치 불변)
+        ps = lecparse._rebalance(lecparse.split_top(c, ' / ')) if (' / ' in c and not lecparse.FROZEN_KL[0]) else [c]
+        if len(ps) <= 1 or any(not x.strip() for x in ps): return lecparse.inline(c, ctx)
+        return ''.join(f'<div class="ci">{lecparse.inline(x, ctx)}' + ('<span class="csx"> / </span>' if i < len(ps) - 1 else '') + '</div>' for i, x in enumerate(ps))
+    body = ''.join('<tr>' + ''.join((f'<th>{lecparse.inline(c, ctx)}</th>' if j == 0 else f'<td{" class=ncol" if j in nc else ""}>{_mc(c)}</td>') for j, c in enumerate(r)) + '</tr>' for r in rows[1:])
     return f'<div class="tscroll"><table class="{cls}"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
 SYM_RE = re.compile(r'[○×✓✗△◎OX✔\-—\s]+')
 DASH = ('', '—', '-', '–')
@@ -1626,7 +1631,14 @@ def pick_choices(q, core):
     """한눈표: 답이 보기 번호뿐이면 문제 원문에서 그 번호의 보기 줄(글자 그대로)을 찾음 → (라벨, [줄…]) / 못 찾으면 (라벨, None) / 번호 답이 아니면 None"""
     if not core: return None
     m = ANS_NUM.match(core[0])
-    if not m: return None
+    if not m:   # 12-05 검수 HINS B12: '답: 3) 치의학전문잡지에 …'처럼 번호 + 보기 글 그대로인 답 — 문제의 같은 번호 보기 줄과 글자(공백 빼고)가 같을 때만 그 줄을 정답 보기로
+        m2 = re.match(r'^\s*(?:\[답\]|답)?\s*[:：)]?\s*([1-9])\s?[).]\s*(\S.{3,})$', core[0])
+        if not m2 or len(core) != 1: return None
+        qt, _ = split_qa(q); L = reflow.reflow(qt, True); nz = lambda t: re.sub(r'\s+', '', t)
+        for l in L[1:]:
+            mm = re.match(r'^\s*' + m2.group(1) + r'\s?[).]\s*(.+)$', l)
+            if mm and nz(mm.group(1)) == nz(m2.group(2)): return ('틀린 보기' if WRONG_Q.search(' '.join(L[:2])) else '정답 보기', [l.strip()])
+        return None
     m1 = ANS_NUM_VAL.match(core[0])   # "답: 5) 2" = 5번 보기(내용이 숫자 2) — 뒤 숫자는 보기 번호가 아님(10-03 최종 점검 GERI C01·C04)
     nums = []
     for x in ([m1.group(1)] if m1 else re.findall(r'[1-9①-⑨]', m.group(1))):
