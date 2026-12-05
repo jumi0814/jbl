@@ -766,7 +766,11 @@ def qcard(q, idx):
         k, j = Q2CARD[q['id']]; lecchip = f'<button class="chip lec" data-golec="{k}:{j}">{esc(lname(k))} 정리본 →</button>'   # ux4 B3-6 문항 머리 12px 메타의 과목색 글자 링크(크롬 이모지 없음)
     # 출처·연도 근거(ux2 F04) — 카드 앞면은 [연도 배지][짤/탈][교수][📖] + 문제만. 출처 줄·연도 표기 근거·관련 문항은 답 절 끝 details '출처·연도 근거'로 보임
     # (DOM 자리는 문제 바로 뒤 그대로 — 글자 순서가 같아 형광펜 위치 불변. 화면 순서만 CSS order로 답 뒤). 판 연도는 표시하지 않음(CLAUDE.md) — 전체 출처는 title
-    prov = [f'출처: {esc(src_short(q))}' if q['src'] else '', f'JB 괄호 {esc(q["jbtag"])}' if q['jbtag'] else 'JB 괄호 없음']
+    _jt = q['jbtag'] or ''
+    if _jt and not _QS0.frozen(_QS0.quarter_of(SID)):   # 12-05 GERI4 R01 '(24-21, 이 전)' — 괄호가 줄 끝에서 끊긴 것: 문제 글에 붙여 쓴 꼴('이전)')이 따로 있으면 붙임
+        _nz = re.sub(r'\s+', '', q['text'])
+        _jt = re.sub(r'([가-힣]) ([가-힣]+\))', lambda m_: (m_.group(1) + m_.group(2)) if (m_.group(1) + m_.group(2)) in _nz else m_.group(0), _jt)
+    prov = [f'출처: {esc(src_short(q))}' if q['src'] else '', f'JB 괄호 {esc(_jt)}' if q['jbtag'] else 'JB 괄호 없음']
     if q['tal']: prov.append('JB 표기 (탈)')
     if q.get('lab24'): prov.append(f'JB 표기(2023년 시험): {esc(q["lab24"])}')
     sub = []
