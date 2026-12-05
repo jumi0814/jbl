@@ -50,12 +50,17 @@ body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.72 "Pretendar
 .tc .figs.one.fm4{grid-template-columns:minmax(0,300px)}.tc .figs.one.fm4 figure img{max-height:225px}
 .tc .figs.two.fm{grid-template-columns:repeat(2,minmax(0,300px))}
 .figrest{margin:14px 0 10px;padding-top:8px;border-top:1px dashed var(--line)}.figrest .frh{font-size:12.5px;font-weight:700;color:var(--sub);margin-bottom:6px}.figrest .frh small{font-weight:500;color:var(--faint);margin-left:4px}
-.tc .figrest .figs.rest,.tc .figrest .figs.rest.one,.tc .figrest .figs.rest.two{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,190px));gap:8px;margin:0}
-.tc .figrest .figs.rest figure img{max-height:140px;width:100%;object-fit:contain}.tc .figrest .figs.rest figcaption{font-size:11.5px;padding:2px 6px}
-body.fighide .tc .figrest .frh{display:none}.cond .tc:not(.cfull) .figrest,#stage.review .figrest{display:none}
+#stage .tc .figrest .figs.rest{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,190px));gap:8px;margin:0}   /* #stage — '.tc .figs:not(.one):not(.two)'(240px↑)보다 세게: 12-05 허브 점검 '폰에서 한 줄에 하나씩 큰 그림' */
+#stage .tc .figrest .figs.rest figure img{max-height:140px;width:100%;object-fit:contain}#stage .tc .figrest .figs.rest figcaption{font-size:11.5px;padding:2px 6px}
+@media (max-width:600px){#stage .tc .figrest .figs.rest{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#stage .tc .figrest .figs.rest figure img{max-height:96px}}
+body.fighide #stage .tc .figrest{display:none}body.fighide #stage .tc.figopen .figrest{display:block}   /* 그림 숨김 = 다른 슬라이드 줄도 숨김(🖼 칩으로 펼치면 같이) */
+body.figsmall #stage .tc .figrest .figs.rest{display:flex}
+.cond .tc:not(.cfull) .figrest,#stage.review .figrest{display:none}
 @media print{.figrest{display:none}}
+.qtext .ln.lab-src,.qprev .ln.lab-src{display:none!important}   /* 12-05 문제 칸에 든 출처 줄도 숨김(답 칸은 .lines .ln.lab-src) */
+@media (max-width:600px){.pc .qhead .ybadge.pr{flex-wrap:wrap;max-width:100%;min-width:0}.pc .qhead .ybadge.pr i{white-space:normal;overflow-wrap:anywhere;min-width:0}}   /* 12-05 폰 예상 카드 머리 배지(근거 글)가 오른쪽으로 넘치던 것(q_crawl 393 — 27건) */
 /* 12-05 긴 🔑의 나머지 조각도 🔑 상자 안에(한 덩어리로) */
-.c-key>.kb+.kb{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)}.c-key>.krest{margin-top:4px}.c-key>.krest .li{margin:3px 0}.c-key>.krest h4.sh{margin:8px 0 2px;font-size:calc(14.5px*var(--fs,1))}.pq{font-weight:800;font-size:16.5px}
+.exh br.ntb{display:none}/* 12-05 ⭐ 머리 줄 안 필기 뒤 줄바꿈으로 머리가 둘로 갈리던 것 */.c-key>.kb+.kb{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)}.c-key>.krest{margin-top:4px}.c-key>.krest .li{margin:3px 0}.c-key>.krest h4.sh{margin:8px 0 2px;font-size:calc(14.5px*var(--fs,1))}.pq{font-weight:800;font-size:16.5px}
 .nwa{white-space:nowrap}.lines .ln,.qtext .ln{margin:2px 0}.ln.li{padding-left:1.55em;text-indent:-1.55em}.ln.hd{font-weight:800;margin-top:8px;color:var(--head)}.ln.lab{margin-top:9px}.ln.lab b{display:inline-block;background:#393734;color:#fff;border-radius:6px;padding:0 8px;font-size:12.5px;margin-right:7px;text-indent:0}.ln.lab-r b{background:#89857F}.ln.lab-e b{background:#1D4E9E}.ln.lab:first-child{margin-top:0}
 .lab-r{color:var(--sub);font-size:14px}
 .qsub{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}.fig{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;margin:10px 0;background:#fff}

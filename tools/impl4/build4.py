@@ -324,11 +324,13 @@ def vchip(v):
     return f'<span class="chip v-{v}{" vsm" if short else ""}" title="{VNAME[v]}">{short or VNAME[v]}</span>'
 def split_qa(q):
     qs, as_, mode = [], [], 'q'; sq_ = _SUBQ.get(q['id'], []); an_ = _ANSAT.get(q['id'], [])
+    _noans = not _QS0.frozen(_QS0.quarter_of(SID)) and not re.search(r'(?m)^\s*(\[답\]|답\s*[:：)]|답\s*$)', q['text'])
     for l0_ in q['text'].split('\n'):
         l = l0_.replace('\u2063', '')   # 강제 줄바꿈 표시(reflow용)는 판정에서 빼고 줄에는 남김
         if an_ and mode == 'q' and any(l.strip().startswith(p_) for p_ in an_): mode = 'a'; as_.append(l0_); continue
         if re.match(r'^\s*(유사복원\)|추가복원\)|\*?비슷한 복원|복원 원문)', l) or (q['id'] == 'Q23' and re.match(r'^\s*\(\d\)\s', l)) or (sq_ and any(l.strip().startswith(p_) for p_ in sq_)): mode = 'q'
         if reflow.LABEL.match(l) and '참고' not in l.split(':')[0] and mode == 'q' and re.match(r'^\s*(\[답\]|답)', l): mode = 'a'
+        if mode == 'q' and _noans and qs and re.match(r'^\s*해설\s*[:：)]', l): mode = 'a'   # 12-05 허브 점검: '답' 라벨이 없는 문항은 '해설)' 줄부터 답 칸(답 보기 전에 해설이 문제 칸에 보이던 것 — HINS 13문항)
         (qs if mode == 'q' else as_).append(l0_)
     return '\n'.join(qs), '\n'.join(as_)
 def yp_of(q):
@@ -918,9 +920,9 @@ def rest_figs(k, c, L):
         for p_ in range(a_, b_ + 1):
             if p_ in shown or (k, p_) in _NOIMG0 or not img_dims(f'{k}-{p_}'): continue
             shown.add(p_); fl.append((p_, '', None))
-    if not fl: return ''
+    if not fl or len(fl) > 16 or re.search(r'범위|자리 표시|기출 참고', c.get('tag') or ''): return ''   # 안내 카드(교과서 범위 40쪽 등)·너무 많은 쪽은 넣지 않음(쪽 칩으로 봄)
     g = figgrid(k, fl, gb=False).replace('<div class="figs noann', '<div class="figs rest noann', 1)
-    return f'<div class="figrest noann"><div class="frh">이 카드의 다른 슬라이드 <b>{len(fl)}</b>장 <small>누르면 크게</small></div>{g}</div>'
+    return f'<div class="figrest noann"><div class="frh">이 카드의 다른 {"쪽" if "교과서" in str(L.get("yr") or "") else "슬라이드"} <b>{len(fl)}</b>장 <small>누르면 크게</small></div>{g}</div>'
 def yl(yrs, full=False):
     """연도 라벨: 5개 초과면 앞 4개 + 나머지 수"""
     ys = ['%02d' % y for y in yrs]
@@ -1104,6 +1106,7 @@ def lec_card(L, j, c):
     k = L['k']; ids = [x for x in c['jb'] if x in QMAP]; mx = max([len(QMAP[x]['yrs']) for x in ids] or [0])
     ctx['RED'] = lecparse.red_set([v for t_, v in c['body'] if t_ == 'K'] + [v[1] for t_, v in c['body'] if t_ == 'E'] + list(c['recall']))   # ux2 D06 카드의 시험 핵심 빨강
     lab, first = pg_label(k, c['rng'], L.get('pages'))
+    if lab == '필기본' and re.search(r'기출 참고|자리 표시|범위', c.get('tag') or '') and not _QS0.frozen(_QS0.quarter_of(SID)): lab = ''   # 12-05 검수 보고: 올해 강의 없는 안내 카드(쪽 0) 머리에 '· 필기본'이 붙던 것
     kk = getattr(S, 'ALT_KEY', {}).get(k, k) if (first is not None and first > 100 and k in getattr(S, 'ALT_KEY', {})) else k
     ys = sorted({y for x in ids for y in QMAP[x]['yrs']}, reverse=True)
     eids = [x for t_, v in c['body'] if t_ == 'E' for x in v[0] if x in QMAP]; allq = list(dict.fromkeys(ids + eids))

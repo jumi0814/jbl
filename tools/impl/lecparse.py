@@ -631,7 +631,12 @@ def exam_parts(v):
     while i < len(rest):
         seg = rest[i:]
         if seg.lstrip().startswith('⚠'):
-            j = _d0pos(rest, ' — ', i + 1); j = len(rest) if j < 0 else j; kind = 'trap'
+            kind = 'trap'; nx = [x for x in (_d0pos(rest, ' ⚠', i + 2),) if x > 0]; end = min(nx) if nx else len(rest); j = end; p_ = i + 1
+            while True:   # 12-05 QA PHARM4 — ⚠ 함정 안의 ' — '에서 함정을 끊어 꼬리가 답 뒤로 떨어져 나가던 것: ' — ' 뒤가 근거(쪽·자료 — 접히는 조각)일 때만 끊음
+                q_ = _d0pos(rest, ' — ', p_)
+                if q_ < 0 or q_ >= end: break
+                if EXAM_SRC.search(rest[q_:end]): j = q_; break
+                p_ = q_ + 3
         else:
             js = [x for x in (_d0pos(rest, ' ⚠', i + 3), _d0pos(rest, '⚠', i + 3)) if x > 0]; j = min(js) if js else len(rest)
             kind = 'src' if EXAM_SRC.search(rest[i:j]) else 'more'

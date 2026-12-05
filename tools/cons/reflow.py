@@ -1,10 +1,13 @@
 import re, html, unicodedata
 STARTER = re.compile(r'^\s*(?:\d{1,2}\s?[\).]\s?\S|\d{1,2}\s?[~-]\s?\d{1,2}\s?\)|\d{1,2}-\d\.|\(\s?\d{1,2}\s?\)|[①-⑳㉠-㉭]|[-•·▶▷→※*✓◆■□○●]\s?\S?|[가-하]\.\s|[a-zA-Z][\).]\s|\[답\]|답\s*[:：)]|답\s*$|해설\s*[:：)]|해설\s*$|참고\s*[:：)]|참고\s*$|출처\s*[:：)]|참조\s*[:：)]|\d{6}(?:,\s?\d{6})*_\S|[가나다라마바사아자차카타파하]\s?[:：]\s?\S|유사복원|추가복원|복원 원문|(?:\d{2,4}\s*년?\s*|과거\s*)학습부\s*\)|\*?\s?비슷한 복원|<[^>]+>|\(T/F\)|장점\s*[:：]?\s*$|단점\s*[:：]?\s*$|cf[\.\)]|ex[\.\)]|Q\d|\[[^\]]+\]\s*$|\[[^\]]+\]\s)')
-LABEL = re.compile(r'^\s*(\[답\]|답\s*[:：)]?|해설\s*[:：)]?|참고\s*[:：)]?|출처\s*[:：)]|참조\s*[:：)]|\[참고\]\s*[:：]?)(.*)$')   # 12-05 '출처 :' 라벨(OPATH 25판 — 답 상자에 출처가 붙던 것)
+LABEL = re.compile(r'^\s*(\[답\]|답\s*[:：)]?|해설\s*[:：)]?|참고\s*[:：)]?|출처\s*[:：)]|참조\s*[:：)]|\[참[고조]\]\s*[:：]?)(.*)$')   # 12-05 '출처 :' 라벨(OPATH 25판 — 답 상자에 출처가 붙던 것)
 LISTM = re.compile(r'^\s*(?:\d{1,2}\s?[\).]|\(\s?\d{1,2}\s?\)|[①-⑳㉠-㉭]|[-•·▶▷→※*✓◆■□○●]|[가-하]\.|[가나다라마바사아자차카타파하]\s?[:：]|[a-zA-Z][\).])\s?')
 NUMM = re.compile(r'^\s*(?:\d{1,2}\s?[\).]|\(\s?\d{1,2}\s?\)|[①-⑳]|[가-하]\.)')   # 번호 단계
 BULM = re.compile(r'^\s*[-•·▶▷→※*✓◆■□○●]')                                         # 그 아래 세부 항목
 HARD = '\u2063'   # 10-25 JBFIX 강제 줄바꿈 표시(INVISIBLE SEPARATOR) — reflow가 지움
+glue_inline = [None]   # 12-05 build_glue가 만든 줄 안 띄어쓰기 고침 함수(fix_inline)
+_ONE_X = set('이그저한두세네각본전후중내외약총및등수것때더또안못잘좀다큰새첫위밑옆앞뒤온매제타양몇왜즉단곧꼭참늘딱꽤')   # 혼자 서는 한 글자 낱말(앞)
+_ONE_Y = set('수것등때중후전내외및더또안못잘좀번개명회년월일시분초배층급형군과면점선쪽칸줄장권편종위차상하측부성적가나다라마를을은는이의에도로와만씩째간쯤제')   # 혼자 서는 한 글자 낱말·조사(뒤)
 GLUE = None   # 12-05 사용자 '띄어쓰기 오류가 많고' — build4가 넣는 함수 (앞 글, 다음 줄) → '' 또는 ' ': PDF 단 폭에서 낱말 가운데가 끊긴 줄('아' | '래 문제')은 띄우지 않고 잇기
 def _sep(a, b):
     if GLUE is None: return ' '
@@ -24,6 +27,18 @@ def build_glue(lines):
             if not w: continue
             if i + 1 < n and ws[i + 1]: big[(w, ws[i + 1])] += 1
             if 0 < i < n - 1 or n <= 3: pre[w] += 1   # 줄 가운데 낱말만(줄 처음·끝 낱말은 끊긴 조각일 수 있어 뺌 · 짧은 줄은 끊긴 줄이 아님) — 낱말 통째로 같을 때만 증거('감염병예방법'이 '감염병 예방'을 붙이지 않게)
+    pfx = Counter()   # 줄 가운데 낱말의 앞머리(2~6자) — 줄 안 띄어쓰기 고침(fix_inline)의 증거
+    for l in lines:
+        ws = [_EDGE.sub('', w).lower() for w in l.split()]
+        for i, w in enumerate(ws):
+            if w and (0 < i < len(ws) - 1 or len(ws) <= 3) and '가' <= w[0] <= '힣':
+                for k in range(2, min(len(w), 6) + 1): pfx[w[:k]] += 1
+    def fix_inline(s):
+        """줄 안에 원래 들어 있던 낱말 가운데 공백('자 유'·'준 용 한다' — PDF 글층) · 영문 뒤 조사 앞 공백('OSA 를'): 한 글자 조각 + 이어 붙인 꼴이 줄 안 낱말 앞머리로 자주 나올 때만 붙임"""
+        if '  ' in s or len(s) < 4: pass
+        s = re.sub(r'(?<=[A-Za-z0-9)%])[ ](?=(?:을|를|은|는|의|에|로|으로|와|과|도|에서|이다|입니다)(?:[\s.,)?!]|$))', '', s)
+        return s
+    glue_inline[0] = fix_inline
     def glue(a, b):
         ta = a.split()[-1] if a.split() else ''; tb = b.split()[0] if b.split() else ''
         if not ta or not tb: return ' '
@@ -35,6 +50,9 @@ def build_glue(lines):
         sp = big[(x, yc)]
         if pre[x + yc] > sp: return ''
         if ha and sp == 0 and (yc in _PART or (yc == '다' and tb[1:2] == '.')): return ''
+        if ha and sp == 0:   # 끊긴 자리에서 한 글자 조각('자' | '유를' · '같' | '음을' · '사' | '용') — 붙인 꼴의 앞머리(4자까지)가 줄 안 낱말 앞머리로 3번↑
+            c = x + yc
+            if (len(x) == 1 and x not in _ONE_X and pfx[c[:4]] >= 3) or (len(yc) == 1 and yc not in _ONE_Y and tb[1:2] in ('', ' ', '.', ',', ')') and pfx[(x + yc)[-4:] if len(x) > 3 else c] >= 3 and len(x) <= 3): return ''
         return ' '
     return glue
 def width(s): return sum(2 if unicodedata.east_asian_width(c) in 'WF' else 1 for c in s)
@@ -89,10 +107,13 @@ def reflow(text, choices=False):
             out.append(s)
         prev_full = width(l) >= W * 0.74
         prev_raw = l
+    if GLUE is not None and glue_inline[0]:
+        try: out = [glue_inline[0](x) for x in out]
+        except Exception: pass
     return out
 def same_chars(a, b): return re.sub(r'[\s\u2063]+', '', a) == re.sub(r'[\s\u2063]+', '', b)
-SRCREF = re.compile(r'\d{4,6}[_\s]|pf[_ ]|_p\.?\s?\d|\bp\.?\s?\d|\d+\s?pg\b|PPT|ppt|강의자료|교과서|슬라이드|핸드아웃|\.pdf')
-SRCLINE = re.compile(r'^\s*\d{6}(?:,\s?\d{6})*_\S.*(?:p\.?\s?\d|\d\s?p\b|\d\s?pg\b)')   # 날짜_교수_강의_쪽 꼴 출처 줄
+SRCREF = re.compile(r'\d{4,6}[_\s]|\d{6}[가-힣A-Za-z]|pf[_ ]|_p\.?\s?\d|\bp\.?\s?\d|\d+\s?pg\b|\d+\s?p\b|PPT|ppt|강의자료|교과서|슬라이드|핸드아웃|\.pdf')
+SRCLINE = re.compile(r'^\s*(?:\d{6}(?:,\s?\d{6})*_\S.*(?:p\.?\s?\d|\d\s?p\b|\d\s?pg\b)|[-–]\s*[가-힣]{2,4}\s?교수님\s*p\.?\s?\d[\d,\s\-~]*$)')   # 날짜_교수_강의_쪽 꼴 출처 줄
 def render(text, first_bold=False, ans=False, choices=False):
     """논리 줄 단위 HTML. 글자는 원문 그대로, 라벨(답·해설·참고)만 굵게.
     ans=True(JB 답안 칸): 첫 '답' 라벨 줄에 .ans0(크게·흰 칸), 첫 '해설' 라벨부터 끝까지를 .exw로 감싸고
@@ -110,6 +131,7 @@ def render(text, first_bold=False, ans=False, choices=False):
             if ans and kind == 'a' and a0 is None: a0 = i; extra = ' ans0' if rest.strip() else ' lab0'   # 값 없는 '답:'은 빈 흰 칸 대신 라벨만
             if ans and kind == 'e' and ex_at is None: ex_at = i
             srcl = kind == 'r' and (not rest.strip() or bool(SRCREF.search(rest))); insrc = srcl and not rest.strip()
+            if kind == 'e' and SRCLINE.match(rest) and len(rest) < 220: extra += ' lab-src'   # 12-05 '해설:251113_서광석_…_p.12'처럼 출처뿐인 해설 머리 줄(PHARM4 80줄) — 숨김
             if srcl: extra += ' lab-src'   # 10-05 사용자 'jb원문 해설에 달려있는 출처 표시란은 아예 없애줘' — 출처뿐인 '참고:' 줄은 화면에서 숨김(글자는 그대로 · 내용이 있는 참고 줄은 보임)
             h.append(f'<div class="ln lab lab-{kind}{extra}"><b>{html.escape(lab)}</b>{html.escape(rest)}</div>'); innum = False
             continue
