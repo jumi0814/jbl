@@ -26,6 +26,8 @@ const QS = { type: 'object', properties: { fix_keys: { type: 'array', items: { t
 
 const MDL = (args && args.model) || null   // 12-04 담당 모델(queue가 넘김 — 없으면 세션 모델 그대로)
 const O = o => MDL ? { ...o, model: MDL } : o
+const WMDL = (args && args.wmodel) || null   // 12-05 작성 담당만 다른 모델(PHARM4 LA·SED — 사용자 '모델 최적으로 골라서')
+const WO = o => WMDL ? { ...o, model: WMDL } : O(o)
 async function must(p, what) { const r = await p; if (r == null) throw new Error(`${what}: 결과 없음(한도·오류) — resume`); return r }
 const EFF = `\n(사용량 아끼기 — 12-04 사용자 "퀄리티는 유지하되 효율적으로": 품질 기준·읽을 자료·검사는 그대로 · 일하는 방식만) ① 읽기는 한 응답에 여러 개를 나란히(쪽 이미지는 8장씩 묶어 한 응답에 Read 8개 · 글 파일도 함께 — 한 응답에 Read 하나만 내는 것은 마지막 남은 한 장뿐 · 대화 차례 수가 곧 사용량) · 고치기도 한 응답에 여러 Edit을 함께(또는 파이썬 한 번) ② 같은 파일·같은 쪽 이미지를 두 번 Read하지 않음(필요한 사실은 작업 메모·보고에 적어 두고 그것을 봄) ③ 큰 글 파일은 필요한 줄만(grep -n → sed -n 범위) · 검사 출력은 tail·grep으로 줄여서 ④ 끝난 단계마다 보고에 덧붙여 둠(한도로 멈춰도 다음 담당이 이어 감).`
 async function pool(thunks, k) { const res = new Array(thunks.length).fill(null); let i = 0; const w = async () => { while (i < thunks.length) { const j = i++; try { res[j] = await thunks[j]() } catch (e) { res[j] = null } } }; await Promise.all(Array.from({ length: Math.min(k, thunks.length) }, w)); return res }   // 12-04 한 번에 담당 2명(한도에 끊기는 담당 수 · 낭비 줄임) — 부르는 차례는 그대로(캐시 위치 불변)
@@ -67,7 +69,7 @@ async function subject(s) {
 ${L.cur || `지금 tools/${s.dir}/lec_${L.key}.txt = JB 단계 자리 표시(카드 하나 'Notes in progress') — 통째로 새로 씀(#LEC 키·교수·연도 칸 그대로 · 이름·파일 칸은 표지 기준으로 다듬어도 됨 · 자리 표시 카드는 없앰).`}\nannot·tables·pred = work/${s.sid}/parts/{annot,tables,pred}_${L.key}.txt(메인이 split — ${L.cur ? '지금 옛 블록이 있음 — 위 줄대로' : '지금 비어 있음'}): 이 강의 문항(work/${s.sid}/review/questions.md의 '연결 강의 ${L.key}' 전부 — tier C 참고 기출 포함)마다 annot 블록을 RULES 10 꼴로 새로(머리 lec=${L.key}:<⭐ 카드 쪽> · K·A '정답 요지' = 카드 앞면(가장 최신 판) 답 기준) · 표 = RULES 5(전체정리표 sum=1 + 비교표) · 예상 = RULES 11 최종형(과목 예상 단계가 TREND로 다시 봄).
 강의 메모(메인): ${L.note || '없음'}
 작업 메모 work/${s.sid}/notes/${L.key}.md · 보고 work/${s.sid}/parts/R_${L.key}.md(맨 위 '줄바꿈: …' 한 줄 · 'annot·tables·pred 고칠 것'·'다른 강의 몫'·'개인 연락처 쪽'·'사용자 확인' 절).`
-  const W = WL.map(L => () => agent(wp(L) + (s.v2 ? V2T : '') + (NEWW(s) ? EFF : ''), s.v2 ? O({ label: `B2Q:${tag(L.key)}`, phase: 'Write', schema: WS }) : O({ label: `B2Q:${tag(L.key)}`, phase: 'Write' })))
+  const W = WL.map(L => () => agent(wp(L) + (s.v2 ? V2T : '') + (NEWW(s) ? EFF : ''), s.v2 ? WO({ label: `B2Q:${tag(L.key)}`, phase: 'Write', schema: WS }) : WO({ label: `B2Q:${tag(L.key)}`, phase: 'Write' })))
   if ((s.nomat || []).length && !s.nomat_written) W.push(() => agent(`${H}
 
 과목 ${s.sid}(tools/${s.dir}/ · ${s.ko}) — 올해 4Q 강의·자료가 없는 키 ${s.nomat.join(' ')}(LECMAP 폴더 None · 보통 tier C 참고 기출 — RAD FRAC처럼 tier A면 ⭐가 꼭 있어야 함). 정리본은 쓰지 않고 키마다 tools/${s.dir}/lec_<KEY>.txt를 안내 카드 하나로(Q4_JB_BRIEF 2 '정리본은 쓰지 않음 — 안내 카드 하나'):
@@ -80,7 +82,7 @@ ${L.cur || `지금 tools/${s.dir}/lec_${L.key}.txt = JB 단계 자리 표시(카
   if (s.v2) for (let t = 1; t <= 2; t++) {   // 11-21 작성 담당이 다 끝내지 못하고 답을 돌려준 경우(PHARM4 SED) — done=false면 이어 쓰게 다시
     const pend = WL.filter((L, i) => wr[i] && wr[i].done === false)
     if (!pend.length) break
-    const rr = await all(pend.map(L => () => agent(wp(L) + V2T + (NEWW(s) ? EFF : '') + `\n(이어서 ${t}회 — 앞 담당이 다 끝내지 못함: 보고·작업 메모·파일 상태를 먼저 보고 남은 것만 끝까지)`, O({ label: `B2Q+${t}:${tag(L.key)}`, phase: 'Write', schema: WS }))), `작성 이어서 ${s.sid}`)
+    const rr = await all(pend.map(L => () => agent(wp(L) + V2T + (NEWW(s) ? EFF : '') + `\n(이어서 ${t}회 — 앞 담당이 다 끝내지 못함: 보고·작업 메모·파일 상태를 먼저 보고 남은 것만 끝까지)`, WO({ label: `B2Q+${t}:${tag(L.key)}`, phase: 'Write', schema: WS }))), `작성 이어서 ${s.sid}`)
     pend.forEach((L, j) => { wr[WL.indexOf(L)] = rr[j] })
   }
   if (s.v2 && WL.some((L, i) => wr[i] && wr[i].done === false)) throw new Error(`작성 ${s.sid}: 덜 끝난 강의 ${WL.filter((L, i) => wr[i] && wr[i].done === false).map(L => L.key).join(' ')}`)

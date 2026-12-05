@@ -37,6 +37,15 @@ for (const st of SAVED.D.steps) {   // 12-04 19:20 PHARM4 LA = 작성이 안전 
     s.note = 'DS = 26 조영단 · ANX·XE = 4Q 기출 참고 키(2026엔 3Q 강의 — JB 짤 변형만) · HOR = 26 정리본 방금 끝 · SED·LA(26)는 자리 표시(자동 작성이 안전 분류기에 막힘) — 묶음에서 뺌 · DI·PGX·GER(25만 — 자리 표시)도 뺌'
   }
 }
+// 12-05 E = PHARM4 LA·SED 다시(사용자 "강의자료고 공부를 위한 거니까 … 모델 최적으로 골라서 … 올려주고") — 작성 담당만 sonnet(wmodel) · 검토부터는 queue 모델 · 또 막히면 우회하지 않음(작성 지시문에 적음)
+const NOBYPASS = ' · (12-05) 이 강의는 앞서 opus 작성 담당의 응답이 안전 분류기에 막혔던 강의 — 평소처럼 강의자료 그대로 정리하되, 응답이 또 막히면 말을 바꾸거나 쪼개어 피해 쓰지 말고 거기서 멈춰 done=false와 막힌 쪽 범위만 보고'
+SAVED.E = { steps: [
+  { label: 'PHARM4 정리본(26 LA SED 다시)', kind: 'notes3', args: { wmodel: 'sonnet', subjects: [{ sid: 'PHARM4', dir: 'pharm4', ko: '임상치과약물치료학', v2: true, nomat: [], nomat_written: true, lecs: [
+    { key: 'LA', br: '다', aux: 'LA5', cmp: '26 49쪽 · 25 55쪽(작성 담당 대조표 work/PHARM4/upd26/LA_cmp26.md는 아직 없음 — 먼저 만듦)', cur: '지금 tools/pharm4/lec_LA.txt = 26 기준 새 원고 앞부분(p.1-31 · 카드 13장 — 앞 담당이 쓰다 멈춤 · 보고 work/PHARM4/parts/R_LA.md · 쪽별 메모 work/PHARM4/notes/LA.md) — 앞부분을 26 쪽 이미지로 확인한 뒤 p.32-49(약동학·전신작용·합병증·상호작용)를 이어 쓰고 ⭐ LA07·LA14·LA15·LA17을 넣음 · annot·tables·pred 조각 3개는 새로 씀(옛 블록 없음)', note: '김우진(같은 교수) · 26 261119 국소마취제 49쪽 · 같은 과목 끝난 강의 DS·HOR(26)·ANX·XE — 손대지 않음 · DI·PGX·GER(25만)도 손대지 않음' + NOBYPASS },
+    { key: 'SED', br: '가', aux: 'SED5', note: '서광석(같은 교수) · 26 261112 진정수면제 74쪽(25 251113 74쪽 = 보조 키 SED5 — 25↔26 쪽 대조표 work/PHARM4/upd26/SED_cmp26.md 먼저) · JB 기출 38문항(SED 몫 — R_JB 2절) · 같은 과목 끝난 강의 DS·HOR(26)·ANX·XE — 손대지 않음' + NOBYPASS },
+  ] }] } },
+  { label: 'PHARM4 예상(LA SED)', kind: 'pred', args: { subjects: [{ sid: 'PHARM4', dir: 'pharm4', ko: '임상치과약물치료학', groups: [['LA'], ['SED']], note: 'LA·SED = 26 정리본 방금 끝(12-05) · DS·HOR·ANX·XE 예상은 앞서 끝남(그 블록은 건드리지 않음) · DI·PGX·GER(25만 — 자리 표시)는 묶음에서 뺌' }] } },
+] }
 const AK = typeof args === 'string' ? args.replace(/[^A-Za-z0-9:\-]/g, '').split(':') : null   // 글자가 따옴표째('"A"') 올 수 있음
 const ARGS = AK ? SAVED[AK[0]] : args
 const MODEL = AK ? (AK[1] || null) : (args && args.model) || null
