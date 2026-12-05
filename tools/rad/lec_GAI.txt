@@ -303,6 +303,7 @@ M: GAN, medical imaging: ① {r:low dose CT denoising} ② {r:Cross modality tra
 - ② QCBCT-NET: {r:Cycle-GAN of unpaired images} with {r:multi-channel U-Net}.
 - ③ Accurate, linear, and uniform BMD values across the entire field of view (FOV).
 - ④ Overcoming the Limitations of Conventional CBCT.
+- U-Net = Deep learning 강의 24년 기출 축(U-Net 긴 지문 — A pooling · B skip connection) {jb:L01}.
 - 논문: QCBCT-NET for direct measurement of bone mineral density from quantitative cone-beam CT: a human skull phantom study. Sci Rep. 2021 · Validation of bone mineral density measurement using quantitative CBCT image based on deep learning, Sci Rep. 2023.
 F: 20
 # Clinical Applications and Significance — QCBCT vs QCT, Others
@@ -320,6 +321,7 @@ F: 21=검은색 CT 기준 · 녹색 한 번 보정 · 빨간색 한 번 더 보�
 | 모델 | 구조 | 결과 |
 | **CycleGAN** | two set of generator and discriminator | {r:distortion in generated images} due to {r:cycle consistency loss} |
 | **Patchwise contrastive learning GAN** | maximizing the {r:mutual information} between input patches and corresponding output patches | {r:preserves the anatomical structures} → Generation of CT-like Images with Preserved Anatomical Structures |
+- 같은 교수 DSR 강의 기출 축 = '최대화(maximization)하는 것'의 답이 Cross correlation coefficient와 Mutual information — 22년 {jb:D02}, 21·20년 {jb:D03} {jb:D04}.
 - 그림: Contrastive Learning GAN(Reconstructed CBCT image · CBCT image · Generated CT-like image · CT dataset · D → Real/Fake) · Input CBCT image ↔ Generated CT-like image.
   - 그림 안 기호(작은 글씨 — 판독 불확실): G_enc · G_dec · F_ext · z_k · w_k · S_x · S_ŷ · L_recon · L_PCL · JSD(·, ·) ~L_SRC · Cosine distance(·, ·) ~L_SC.
 - 논문: Structure-preserving quality improvement of cone beam CT images using contrastive learning. Comput Biol Med. 20…(가려짐) May;158:106803.
@@ -409,7 +411,7 @@ F: 27=Ground Truth 사람이 만든 정확도 판단 기준
   - ② Fuse both features through a {r:cross-attention transformer}.
   - ③ Predict per-tooth {r:3D translation} and {r:quaternion rotation}.
   - ④ Apply {r:geometric and physical constraints} for collision-free, arch-consistent alignment.
-  - ⑤ Generate a deterministic post-treatment dentition.
+  - ⑤ Generate a {r:deterministic post-treatment dentition}.
 - 그림: Local Teeth · Global Centers · Malocclusion Dental Model → Predicted Normal Occlusion Teeth / Generated Normal Occlusion Gingiva · Estimated Indicator Grid ↔ Ground Truth Indicator Grid.
   - 그 밖의 라벨(작은 글씨 — 판독 불확실): Malocclusion Teeth · Malocclusion Gingiva · Voxelization · Normal Dental Model · Normal Occlusion Gingiva · MC.
   - 범례(흐림 — 판독 불확실): Cross-attention Transformer · Self-attention Transformer · Matching Cost · Concatenate · Skip Connection.
@@ -426,10 +428,10 @@ F: 28
 | Ours(OrthoMorphNet) | 0.868 ± 0.380 | **{r:10.803 ± 3.591}** | **{r:0.628 ± 0.371}** |
 - ADD: {r:average distance of model points}.
 - ① OrthoMorphNet achieved the {r:lowest rotation error and ADD}, indicating more accurate overall tooth positioning.
-- ② The local-to-global cross-attention effectively integrates individual tooth geometry with the entire dental arch.
-- ③ Collision and arch-continuity constraints promote anatomically plausible and well-organized tooth arrangements.
+- ② The {r:local-to-global cross-attention} effectively integrates individual tooth geometry with the entire dental arch.
+- ③ {r:Collision and arch-continuity constraints} promote anatomically plausible and well-organized tooth arrangements.
 - ④ Although {r:translation error was slightly higher than TANet}, the model showed the {r:best balanced alignment performance}.
-- ⑤ Its deterministic and reproducible prediction is suitable for virtual orthodontic setup and treatment planning.
+- ⑤ Its {r:deterministic and reproducible prediction} is suitable for virtual orthodontic setup and treatment planning.
 - {n:기존 모델과 비교해 사람이 만든 ground truth와 오차가 가장 적은 것이 우리가 만든 것}.
 - 슬라이드 표로는 Δθavg·ADD가 가장 낮고, ΔTavg(이동 오차)는 TANet이 더 낮음.
 F: 29=Normal Occlusion Teeth가 ground truth
@@ -608,7 +610,7 @@ F: 38
 # {u:Retrieval-Augmented Generation (RAG) establishes factual grounding}
 - RAG improves {r:factual consistency} but usually follows a {r:fixed, reactive retrieval path}:
   - ① access to {r:up-to-date information} ② {r:reduced hallucination} ③ {r:evidence-based generation} ④ improved factual consistency.
-- 흐름: ① **Question**(User problem or information need) ② **Retrieval**(Search knowledge bases, documents, databases, APIs, or websites) ③ **Evidence context**(Select relevant external material) ④ **LLM answer**(Generate with cited, current evidence).
+- 흐름: ① **Question**(User problem or information need) ② **Retrieval**({r:Search knowledge bases, documents, databases, APIs, or websites}) ③ **Evidence context**(Select relevant external material) ④ **LLM answer**(Generate with cited, current evidence).
 - {n:개발 뒤에는 검색을 하면서 generation을 할 수 있게 됨 — 최신 정보를 가져오고 이상한 소리 하는 게 줄었음}.
 F: 39
 # {u:Conventional RAG has little autonomy in deciding}
@@ -635,7 +637,7 @@ M: {u:Conventional RAG 한계: {r:fixed, one-shot} retrieval · {r:Single Query}
 | 단계 | 슬라이드 글 |
 | ① **Decompose** | Turn a complex query into {r:sub-questions} |
 | ② **Plan** | Decide which evidence is needed, retrieval strategies |
-| ③ **Route** | Choose search, data, or appropriate tools |
+| ③ **Route** | Choose {r:search, data, or appropriate tools} |
 | ④ **Judge** | Evaluate retrieved evidence, {r:relevance, sufficiency, and conflict} |
 | ⑤ **Reflect** | {r:Retrieve again or revise} before answering, perform {r:iterative refinement} |
 - "Agentic RAG moves retrieval from a {r:fixed step} to an {r:iterative, goal-directed control loop}".

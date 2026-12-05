@@ -1106,7 +1106,7 @@ def lec_card(L, j, c):
     k = L['k']; ids = [x for x in c['jb'] if x in QMAP]; mx = max([len(QMAP[x]['yrs']) for x in ids] or [0])
     ctx['RED'] = lecparse.red_set([v for t_, v in c['body'] if t_ == 'K'] + [v[1] for t_, v in c['body'] if t_ == 'E'] + list(c['recall']))   # ux2 D06 카드의 시험 핵심 빨강
     lab, first = pg_label(k, c['rng'], L.get('pages'))
-    if lab == '필기본' and re.search(r'기출 참고|자리 표시|범위', c.get('tag') or '') and not _QS0.frozen(_QS0.quarter_of(SID)): lab = ''   # 12-05 검수 보고: 올해 강의 없는 안내 카드(쪽 0) 머리에 '· 필기본'이 붙던 것
+    if lab == '필기본' and re.search(r'기출 참고|자리 표시|범위', c.get('tag') or '') and not _QS0.frozen(_QS0.quarter_of(SID)): lab = '올해 자료 없음'   # 12-05 검수 보고: 올해 강의 없는 안내 카드(쪽 0) 머리에 '· 필기본'이 붙던 것(빈 글은 verify가 막음)
     kk = getattr(S, 'ALT_KEY', {}).get(k, k) if (first is not None and first > 100 and k in getattr(S, 'ALT_KEY', {})) else k
     ys = sorted({y for x in ids for y in QMAP[x]['yrs']}, reverse=True)
     eids = [x for t_, v in c['body'] if t_ == 'E' for x in v[0] if x in QMAP]; allq = list(dict.fromkeys(ids + eids))

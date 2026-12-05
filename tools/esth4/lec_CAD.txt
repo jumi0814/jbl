@@ -68,8 +68,7 @@ M: 비례·비율: 상악 중절치와 측절치 폭경 간의 {r:황금비}
 - 프로그램 메뉴: Smile Design · Transform · Symmetric design · Linked design · Smile library · Reset smile · Delete outline · Export photos — 얼굴 사진 위 치아 윤곽·세로선.
   - Smile library 아래 칸 글자: 'Diastema 4'로 보임(판독 불확실).
 - Grow your business: Expand your portfolio of services by providing a {r:Smile Design plan}.
-F: 4
-F: 5
+F: 4, 5
 # {n:정적 사진에서 웃는 영상으로}
 - 최근 단순하게 정적인 사진만 찍는게 아니라 웃는 영상 등 찍음.
 - 심미치과 위주로 하시는 분들 따로 스튜디오 있기도 함.
@@ -417,14 +416,14 @@ F: 25
 - 그림: Loose Powder → Initial Stage → Intermediate Stage → Final Stage · 소결 수축 {r:15~25%}.
 F: 27
 # 프린팅 변수
+- p.26 사진: 프린터 · 빌드판 위 크라운 · 층마다 자른 이미지.
+F: 26
 | 구분 | 변수 |
 | Support parameter | Maximum support angle: {r:50-deg} · Minimum distance: {r:1mm} · Contact diameter: {r:0.4mm} (thin) · Build angle: occlusal area ({r:0-deg}) |
 | Slice parameter | Layer thickness: {r:50 μm} · X-Y resolution: 40.32 μm (4K) · Build size: 120mm x 80mm |
 | Printing parameter | Wavelength: {r:405nm} · Curing time: 4.3sec / layer · Blade speed: 150mm/s |
 - MSA: angle at which the support is formed on the crown / Too high → {r:more supports} → difficult to remove the support / Too low → {r:less supports} → less stable during printing.
 - Minimum distance: distance between supports · Contact diameter: contact area between support and object.
-- p.26 사진: 프린터 · 빌드판 위 크라운 · 층마다 자른 이미지.
-F: 26
 - p.28 그림: Image slicing(층 단면 이미지 5장) · 프린터 사진 · DLP 모식(Ink).
 F: 28
 M: Resin recipe(ceramic suspension): photoinitiators · monomers · oligomers · dyes · dispersion agents · diluents · inhibitors · fillers · plasticizers
