@@ -1445,11 +1445,29 @@ for line in open(DIR + '/tables.txt', encoding='utf-8'):
         while len(rr) > len(cur['head']) and not rr[-1]: rr.pop()
         cur['rows'].append(rr)
     elif line.startswith('N:') and cur: cur['notes'].append(lecparse.inline(line[2:].strip(), ctx))
+# 12-05 사용자 '병리 … 정리표와 비교표 … 조직이나 임상사진도 적절하게 … 그것만 보고도 공부' — 표 칸 그림: `{f:KEY:쪽}` · `{f:KEY:쪽@x0,y0,x1,y1}`(쪽 그림의 그 부분만 — % 좌표) · 끝에 `=설명`(칸 구분 글자 | 는 못 씀)
+#   → 작은 그림(.tfig — 누르면 그 쪽 전체가 크게) · 글자는 표시 대상 아님(noann) · 그림 파일은 쪽 그림 그대로(자른 파일을 따로 만들지 않고 CSS로 그 부분만 보임)
+TFIG = re.compile(r'\{f:([A-Z0-9]+):(\d+)(?:@([\d.]+),([\d.]+),([\d.]+),([\d.]+))?(?:=([^{}|]*))?\}')
+def _tfig(m):
+    k2, p = m.group(1), int(m.group(2)); ctx['cited'].add((k2, p)); ctx['figs'].add((k2, p))
+    wh = img_dims(f'{k2}-{p}') or (740, 555); lab_ = getattr(S, 'PAGE_LABEL', {}).get(k2, 'p.'); cap = (m.group(7) or '').strip()
+    fc = f'<figcaption><b>{lab_}{p}</b>{(" · " + esc(cap)) if cap else ""}</figcaption>'
+    if m.group(3) is None:
+        return f'<figure class="tfig noann" data-fig="{k2}-{p}"><img data-img="{k2}-{p}" alt="" width="{wh[0]}" height="{wh[1]}" loading="lazy" decoding="async">{fc}</figure>'
+    x0, y0, x1, y1 = (max(0.0, min(100.0, float(v))) for v in m.group(3, 4, 5, 6)); w_, h_ = max(1.0, x1 - x0), max(1.0, y1 - y0)
+    ar = (w_ * wh[0]) / (h_ * wh[1])   # 잘라 보이는 부분의 가로/세로
+    return (f'<figure class="tfig tcrop noann" data-fig="{k2}-{p}"><span class="tcw" style="aspect-ratio:{ar:.4f}"><img data-img="{k2}-{p}" alt="" loading="lazy" decoding="async" '
+            f'style="width:{10000 / w_:.2f}%;margin-left:{-100 * x0 / w_:.2f}%;margin-top:{-100 * y0 * wh[1] / (w_ * wh[0]):.2f}%"></span>{fc}</figure>')
 def cell(c):
     if c.strip() == '해당 없음': return '<span class="na" title="해당 없음">해당 없음</span>'   # ux2 fixB VIS13 빈 칸 표기 통일 — 글자(textContent)는 그대로, 화면은 '—'(CSS)
+    figs_ = []
+    def _take(m): figs_.append(m); return ''
+    c = TFIG.sub(_take, c).strip() if '{f:' in c else c
+    fh = ('<div class="tfigs noann">' + ''.join(_tfig(m) for m in figs_) + '</div>') if figs_ else ''
+    if figs_ and not c: return fh
     parts = lecparse._rebalance(lecparse.split_top(c, ' / '))   # 괄호·{r:…} 안의 ' / '는 나누지 않고, 조각을 넘는 표시는 짝을 맞춤
-    if len(parts) <= 1: return lecparse.inline(c, ctx)
-    return ''.join(f'<div class="ci">{lecparse.inline(x, ctx)}</div>' for x in parts)
+    if len(parts) <= 1: return lecparse.inline(c, ctx) + fh
+    return ''.join(f'<div class="ci">{lecparse.inline(x, ctx)}</div>' for x in parts) + fh
 CITE1 = re.compile(r'<button class="cite" data-k="([A-Z0-9]+)" data-p="(\d+)">([^<]*?) p\.\d+</button>')
 def merge_cites(h):
     """같은 강의의 연속 인용 칩(사이에 공백·쉼표·가운뎃점만)을 하나로: '강의 p.17–21'(이어진 쪽) · 'p.17·19·21'"""

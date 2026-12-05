@@ -2578,7 +2578,17 @@ img.imgerr{cursor:pointer}
 /* ① 집중 모드 탭 줄 한 줄(≥861) — 1280에서 탭 + [틀·보기·도구·집중 끝·시계]가 1px 차이로 겨우 한 줄이라 글꼴 폭이 조금만 달라도(맥) 두 줄: 탭 좌우 10 → 8 · 오른쪽 여백 12 → 8 ·
    1320보다 좁은 창은 시계의 '공부·휴식 합계' 두 줄을 뺌(시계를 누르면 그대로 보임) → 1280에서 150px 남짓 여유 · 1024까지 한 줄(그보다 좁으면 전처럼 도구가 둘째 줄 — 탭 이름은 줄이지 않음) */
 @media (min-width:861px){body.focus #dtabs button[data-t]{padding-left:8px!important;padding-right:8px!important}body.focus #dtabs,body.focus #dtabs.haslm{padding-right:8px}}
-@media (min-width:861px) and (max-width:1319px){body.focus #dtabs .fclock .fcl{display:none!important}}
+/* 12-05 표 칸 그림(.tfig — 병리 정리표·비교표의 임상·조직 사진: 누르면 그 쪽 전체가 크게) */
+.tfigs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 2px}.tfig{flex:0 1 190px;min-width:120px;max-width:240px;margin:0;border:1px solid var(--line,#E0DCD7);border-radius:8px;overflow:hidden;background:#fff;cursor:zoom-in;line-height:0}
+.tfig img{display:block;width:100%;height:auto;background:#F1EEEA}.tfig .tcw{display:block;width:100%;overflow:hidden;line-height:0}.tfig.tcrop img{max-width:none;height:auto}
+.tfig figcaption{font-size:10.5px;line-height:1.35;color:var(--sub,#706C65);padding:3px 6px 4px;text-align:left;word-break:keep-all}.tfig figcaption b{font-weight:600;color:var(--ink,#2A2723)}
+td:has(>.tfigs:only-child){min-width:150px}body.fighide .tfigs{display:none}@media (max-width:600px){.tfig{flex-basis:132px;min-width:104px}}
+/* 12-05 사용자 '집중 화면에서 공부/쉬는시간 현 세션 아래 작게 총공부 또는 총 쉬는시간' — 1320보다 좁은 창: 옆 두 줄(공부·휴식 합계)을 빼는 대신 지금 세션 바로 아래 작은 한 줄(공부 중 = 오늘 공부 합계 · 쉬는 중 = 오늘 휴식 합계) · 폭은 그대로라 탭 줄 한 줄 유지 */
+@media (min-width:861px) and (max-width:1319px){body.focus #dtabs .fclock:not([hidden]){display:inline-grid;grid-template-columns:auto auto;grid-template-rows:auto auto;column-gap:6px;row-gap:2px;align-content:center;align-items:center}
+ body.focus #dtabs .fclock .ckd{grid-column:1;grid-row:1}body.focus #dtabs .fclock .fct{grid-column:2;grid-row:1;line-height:1}
+ body.focus #dtabs .fclock .fcl{display:block!important;grid-column:2;grid-row:2;min-width:0;margin:0;padding:0;border:0;font-size:9.5px;line-height:1;font-weight:500;color:var(--sub,#706C65);text-align:left}
+ body.focus #dtabs .fclock .fcl .ck1,body.focus #dtabs .fclock .fcl .ck2{display:inline;min-width:0;margin:0;font-weight:500;color:inherit}
+ body.focus #dtabs .fclock .fcl .ck2,body.focus #dtabs .fclock[data-st=rest] .fcl .ck1{display:none}body.focus #dtabs .fclock[data-st=rest] .fcl .ck2{display:inline}}
 /* ② 카드 보조 단추(✓ 맞음·✗ 틀림·★·✎ 넘버링·JB 원본 쪽·해설 더) = 면 없는 조용한 단추 — 카드에서 면이 있는 단추는 '답 보기' 하나(그림빵 '전체 보기'도 같은 옅은 면) ·
    표시한 상태(.qc.mk-ok … 옅은 초록/빨강/금 면)는 더 구체적이라 그대로 이김 · 폰(≤600)은 기호만 있는 단추라 면을 그대로 둠(누름 자리가 보이게) */
 @media (min-width:601px){

@@ -11,6 +11,8 @@ LECMAP = {'HSYS': ('HSYSi', '보건의료체계(26)'), 'HSYS5': ('HSYS5i', '보�
           'BEM': ('BEMi', '혈액관리법·응급의료법·마약류관리법(26)'), 'BEM5': ('BEM5i', '혈액관리법·응급의료법·마약류관리법(25)'), 'INF': ('INFi', '감염병의 예방 및 관리에 관한 법률(26)'), 'INF5': ('INF5i', '감염병의 예방 및 관리에 관한 법률(25)'),
           'HOS': ('HOSi', '호스피스·완화의료 및 연명의료결정법(26)'), 'HOS5': ('HOS5i', '호스피스·완화의료 및 연명의료결정법(25)'), 'AIDS': ('AIDSi', '후천성면역결핍증 예방법(26)'), 'AIDS5': ('AIDS5i', '후천성면역결핍증 예방법(25)'),
           'QUA': ('QUAi', '검역법(26)'), 'QUA5': ('QUA5i', '검역법 — 수업 안 함(24 자료)'), 'PRAC': ('PRACi', '건강보험과 치과진료의 실제(25)'),
+          # 12-05 송영하 핸드아웃(한 쪽 = 슬라이드 4장) 슬라이드 한 장씩 — 맥 큰 쪽 그림(mat/<파일id>__w2200 · JBL_MATX_BIG)을 tools/slides4.py HINS <날짜>로 자른 것(mat/<파일id>__slides · 번호 = 핸드아웃 'Slide n') · 원고 `F: MEDS:6` · 예상 `f=MEDS:6` · 쪽 칩·쪽 범위는 원래 쪽(MED p.2) 그대로
+          'HSYSS': ('HSYSSi', '보건의료체계 슬라이드(26)'), 'INSS': ('INSSi', '건강보험제도 슬라이드(26)'), 'MEDS': ('MEDSi', '의료법 슬라이드(26)'), 'BLAWS': ('BLAWSi', '보건의료기본법·지역보건법·국민건강증진법 슬라이드(26)'), 'PRACS': ('PRACSi', '건강보험과 치과진료의 실제 슬라이드(25)'),
           'EXT': (None, '외래교수 강의(의료보험 시스템·치과경영·치과건강보험) — 올해 강의 없음(기출 참고)'),
           'OHL': (None, '구강보건법 — 올해 강의 없음(기출 참고)')}
 LEC_ORDER = ['HSYS', 'INS', 'MED', 'BEM', 'NHI', 'BLAW', 'INF', 'QUA', 'AIDS', 'HOS', 'PRAC', 'EXT', 'OHL']   # 11-29 26 수업 차례(260902 HSYS · 260909 INS · 260916 MED · 260923 BEM · 260930 BLAW · 261007 INF·QUA·AIDS · 261014 HOS) — 26이 아직 없는 NHI(25 0929)·PRAC(25 1217)은 25 날짜 자리
@@ -19,8 +21,8 @@ def lec_img_path(k, p):
     d = LECMAP[k][0]
     return f'{LEC_IMG_ROOT}{d}/{p}.jpg' if d else None
 FORCE_PAGES = {}
-PAGE_LABEL = {}
-IMG_ALIAS = {'HSYS5': 'HSYS', 'INS5': 'INS', 'MED5': 'MED', 'BEM5': 'BEM', 'BLAW5': 'BLAW', 'INF5': 'INF', 'QUA5': 'QUA', 'AIDS5': 'AIDS', 'HOS5': 'HOS'}   # 25 보조 키 → 26 키(RULES 14 b) · 11-29 26 자료 도착 강의만 — 4Q는 25 쪽을 기출 근거 ⭐ 줄(📜)에서만
+PAGE_LABEL = {'HSYSS': 'Slide ', 'INSS': 'Slide ', 'MEDS': 'Slide ', 'BLAWS': 'Slide ', 'PRACS': 'Slide '}
+IMG_ALIAS = {'HSYSS': 'HSYS', 'INSS': 'INS', 'MEDS': 'MED', 'BLAWS': 'BLAW', 'PRACS': 'PRAC', 'HSYS5': 'HSYS', 'INS5': 'INS', 'MED5': 'MED', 'BEM5': 'BEM', 'BLAW5': 'BLAW', 'INF5': 'INF', 'QUA5': 'QUA', 'AIDS5': 'AIDS', 'HOS5': 'HOS'}   # 25 보조 키 → 26 키(RULES 14 b) · 11-29 26 자료 도착 강의만 — 4Q는 25 쪽을 기출 근거 ⭐ 줄(📜)에서만
 PROF_LEC = {'송영하': ['HSYS', 'INS', 'MED', 'BLAW', 'PRAC'], '한동헌': ['NHI', 'BEM', 'INF', 'HOS', 'AIDS', 'QUA'],
             '김현덕': [], '조현재': [], '외래교수': ['EXT']}   # 김현덕 = ~2021 담당(22부터 송영하 — 문항은 송영하 강의에 · YEAR_PROF) · 조현재 = 2019 한동헌 파트 · 외래교수 = 해마다 바뀜(올해 자료 없음)
 PROF_ORDER = ['송영하', '한동헌']

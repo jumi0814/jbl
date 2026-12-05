@@ -3,7 +3,7 @@
 <title>JBL 허브 · 3학년 4쿼터</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="JBL 허브"><meta name="theme-color" content="#FFFFFF"><link rel="apple-touch-icon" href="icon-192.png">
 <script>window.__RK_LOADED=true;/* 예전 HUB로 열어도 도구가 이중으로 뜨지 않게 함 — 이 파일은 도구를 내장 */
-window.__JBLQ=[];window.JBLHUB={build:"f659859a",register:function(p){__JBLQ.push(['p',p]);},images:function(i,o,c){__JBLQ.push(['i',i,o,c]);},legacy:function(i,o){__JBLQ.push(['l',i,o]);}};</script>
+window.__JBLQ=[];window.JBLHUB={build:"b49ab024",register:function(p){__JBLQ.push(['p',p]);},images:function(i,o,c){__JBLQ.push(['i',i,o,c]);},legacy:function(i,o){__JBLQ.push(['l',i,o]);}};</script>
 
 <style>
 :root{--paper:#F4F1ED;--card:#FFFFFF;--ink:#1A1815;--sub:#706C65;--line:#E0DCD7;--hero1:#0F4B4A;--hero2:var(--hero1);--acc:#0F5C5A;--accbg:#F1EEEA;--accb:#D8D4CE;--acct:#393734;
@@ -2578,7 +2578,17 @@ img.imgerr{cursor:pointer}
 /* ① 집중 모드 탭 줄 한 줄(≥861) — 1280에서 탭 + [틀·보기·도구·집중 끝·시계]가 1px 차이로 겨우 한 줄이라 글꼴 폭이 조금만 달라도(맥) 두 줄: 탭 좌우 10 → 8 · 오른쪽 여백 12 → 8 ·
    1320보다 좁은 창은 시계의 '공부·휴식 합계' 두 줄을 뺌(시계를 누르면 그대로 보임) → 1280에서 150px 남짓 여유 · 1024까지 한 줄(그보다 좁으면 전처럼 도구가 둘째 줄 — 탭 이름은 줄이지 않음) */
 @media (min-width:861px){body.focus #dtabs button[data-t]{padding-left:8px!important;padding-right:8px!important}body.focus #dtabs,body.focus #dtabs.haslm{padding-right:8px}}
-@media (min-width:861px) and (max-width:1319px){body.focus #dtabs .fclock .fcl{display:none!important}}
+/* 12-05 표 칸 그림(.tfig — 병리 정리표·비교표의 임상·조직 사진: 누르면 그 쪽 전체가 크게) */
+.tfigs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 2px}.tfig{flex:0 1 190px;min-width:120px;max-width:240px;margin:0;border:1px solid var(--line,#E0DCD7);border-radius:8px;overflow:hidden;background:#fff;cursor:zoom-in;line-height:0}
+.tfig img{display:block;width:100%;height:auto;background:#F1EEEA}.tfig .tcw{display:block;width:100%;overflow:hidden;line-height:0}.tfig.tcrop img{max-width:none;height:auto}
+.tfig figcaption{font-size:10.5px;line-height:1.35;color:var(--sub,#706C65);padding:3px 6px 4px;text-align:left;word-break:keep-all}.tfig figcaption b{font-weight:600;color:var(--ink,#2A2723)}
+td:has(>.tfigs:only-child){min-width:150px}body.fighide .tfigs{display:none}@media (max-width:600px){.tfig{flex-basis:132px;min-width:104px}}
+/* 12-05 사용자 '집중 화면에서 공부/쉬는시간 현 세션 아래 작게 총공부 또는 총 쉬는시간' — 1320보다 좁은 창: 옆 두 줄(공부·휴식 합계)을 빼는 대신 지금 세션 바로 아래 작은 한 줄(공부 중 = 오늘 공부 합계 · 쉬는 중 = 오늘 휴식 합계) · 폭은 그대로라 탭 줄 한 줄 유지 */
+@media (min-width:861px) and (max-width:1319px){body.focus #dtabs .fclock:not([hidden]){display:inline-grid;grid-template-columns:auto auto;grid-template-rows:auto auto;column-gap:6px;row-gap:2px;align-content:center;align-items:center}
+ body.focus #dtabs .fclock .ckd{grid-column:1;grid-row:1}body.focus #dtabs .fclock .fct{grid-column:2;grid-row:1;line-height:1}
+ body.focus #dtabs .fclock .fcl{display:block!important;grid-column:2;grid-row:2;min-width:0;margin:0;padding:0;border:0;font-size:9.5px;line-height:1;font-weight:500;color:var(--sub,#706C65);text-align:left}
+ body.focus #dtabs .fclock .fcl .ck1,body.focus #dtabs .fclock .fcl .ck2{display:inline;min-width:0;margin:0;font-weight:500;color:inherit}
+ body.focus #dtabs .fclock .fcl .ck2,body.focus #dtabs .fclock[data-st=rest] .fcl .ck1{display:none}body.focus #dtabs .fclock[data-st=rest] .fcl .ck2{display:inline}}
 /* ② 카드 보조 단추(✓ 맞음·✗ 틀림·★·✎ 넘버링·JB 원본 쪽·해설 더) = 면 없는 조용한 단추 — 카드에서 면이 있는 단추는 '답 보기' 하나(그림빵 '전체 보기'도 같은 옅은 면) ·
    표시한 상태(.qc.mk-ok … 옅은 초록/빨강/금 면)는 더 구체적이라 그대로 이김 · 폰(≤600)은 기호만 있는 단추라 면을 그대로 둠(누름 자리가 보이게) */
 @media (min-width:601px){
@@ -2743,7 +2753,7 @@ function toastErr(it){const w=$('#toasterr');if(!w)return;if(it.id){const o=docu
 /* build4가 docs/packs에 있는 팩 목록으로 바꿔 넣음 — 없는 팩은 불러오지 않음(404 방지) · null이면 전부 시도 */
 const READY=["OMS2", "CONS4", "IMPL4", "ANAT4", "HINS", "GERI4", "PHARM4", "RAD", "OPATH", "ESTH4"];
 /* 판 — HUB_BUILD(허브 코드 지문)는 모든 팩의 p.build와 같아야 함. PV = 팩 내용 지문(?v= 캐시 무효화 · F5) */
-const HUB_BUILD="f659859a",PV={"OMS2": "0546a4ef", "CONS4": "9d4e3110", "IMPL4": "dcaea08e", "ANAT4": "8b1c042e", "HINS": "c9ee3422", "GERI4": "a390b1d7", "PHARM4": "3e64eb9d", "RAD": "32664980", "OPATH": "e5fe89a1", "ESTH4": "dd77dec5"},PSZ={"OMS2": 2.4, "CONS4": 2.8, "IMPL4": 1.8, "ANAT4": 2.3, "HINS": 9.7, "GERI4": 2.0, "PHARM4": 5.5, "RAD": 7.9, "OPATH": 8.2, "ESTH4": 4.6};   /* PSZ = 팩 크기(MB, 첫 방문 진행 표시) */let STALE=false;
+const HUB_BUILD="b49ab024",PV={"OMS2": "8cb8957c", "CONS4": "9d4e3110", "IMPL4": "dcaea08e", "ANAT4": "8b1c042e", "HINS": "1125e5b1", "GERI4": "77d69499", "PHARM4": "3e64eb9d", "RAD": "32664980", "OPATH": "c7ccd548", "ESTH4": "dd77dec5"},PSZ={"OMS2": 2.4, "CONS4": 2.8, "IMPL4": 1.8, "ANAT4": 2.3, "HINS": 9.7, "GERI4": 2.0, "PHARM4": 5.5, "RAD": 7.9, "OPATH": 8.2, "ESTH4": 4.6};   /* PSZ = 팩 크기(MB, 첫 방문 진행 표시) */let STALE=false;
 const SUBJECTS=QC.subjects;   /* ux3 G3 셋째 값 = 짧은 이름(메뉴·홈 표·달력) */
 const PACKS={},IMGS={},imgWait={},LOADED={},IMGCH={},IMGNET={},IMGUSE=[];   /* 11-11 W3 IMGCH 묶음 → 그 묶음이 넣은 키 · IMGNET 네트워크로 받은 묶음(다시 받을 수 있는 것만 비움) · IMGUSE 최근에 쓴 강의 묶음(앞이 최근) */let CUR={s:null,d:null,t:null},MK={ok:{},ng:{},bm:{}};
 /* 채점 기록 mk.<S> = {ok:{id:1}, ng:{…}, bm:{…}} — 옛 형식({ok,ng}만)·깨진 값도 안전하게 */
