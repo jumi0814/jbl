@@ -804,7 +804,10 @@ def _flow(bp, sep, ctx, first):
         out += f'<span class="kfi{" kfn" if n <= KFN else ""}">' + ''.join(inline(bp[i], ctx, first and not i) + (_ks(sep, 'kfs') if i < len(bp) - 1 else '') for i in g) + '</span>'
     return '<span class="kfw">' + out + '</span>'
 def _txt(h): return html.unescape(re.sub(r'<[^>]+>', '', h))
-FROZEN_KL = [True]   # build4가 4Q(보관 아님)일 때 False
+FROZEN_KL = [True]   # 4Q(보관 아님) 과목이면 False — check_lec·render_line도 빌드와 같은 판정
+try:
+    import quarters as _QK; FROZEN_KL[0] = bool(_QK.frozen(_QK.quarter_of(S.SID)))
+except Exception: pass
 def key_lines(v, ctx):
     """🔑 상자·정리표 🔑 칸 본문(ux3 N1) — 옛 render_block과 같은 틀(번호·라벨·' / ' 목록)에 조각마다 K1~K6. 글자가 옛 렌더와 다르면 옛 렌더"""
     old = render_block(v, ctx); KL[0] += 1
