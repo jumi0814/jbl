@@ -46,6 +46,8 @@ SAVED.E = { steps: [
   ] }] } },
   { label: 'PHARM4 예상(LA SED)', kind: 'pred', args: { subjects: [{ sid: 'PHARM4', dir: 'pharm4', ko: '임상치과약물치료학', groups: [['LA'], ['SED']], note: 'LA·SED = 26 정리본 방금 끝(12-05) · DS·HOR·ANX·XE 예상은 앞서 끝남(그 블록은 건드리지 않음) · DI·PGX·GER(25만 — 자리 표시)는 묶음에서 뺌' }] } },
 ] }
+// 12-05 F = ANAT4 표로 된 JB 답 그림 조각(검수 담당 보고 — jb_crops.json 없음 · 표 답이 열 구분 없이 한 줄씩 이어져 보임)
+SAVED.F = { steps: [{ label: 'JB 그림 조각 ANAT4(표 답)', kind: 'jf', args: { small: [{ sid: 'ANAT4', dir: 'anat4', ids: ['B02', 'B05', 'B08', 'B13', 'B14', 'B15', 'B16', 'B17', 'B18', 'B20', 'B23'], note: '이 과목은 문제 그림이 아니라 **표로 된 JB 답**이 대상(12-05 검수 보고): 글층이 표의 열을 잃어 답이 열 구분 없이 한 줄씩 이어져 보임(예 B20 = 신경 셋이 한 줄, 그 뒤 근육 1~6 · B15 = 절단 14와 보존 11이 경계 없이 25줄 · B05 = [maxillary a.] 머리 밑에 신경 가지가 섞임) → 답 쪽 원본 표를 그림 조각(a = 답 쪽)으로 붙임(표 전체가 잘리지 않게 · 여러 쪽에 걸치면 조각 여러 개) · 문제 쪽(q)에는 답 표를 넣지 않음 · 표가 아닌 문항은 note에 까닭을 적고 그대로.' }], rad: [] } }] }
 const AK = typeof args === 'string' ? args.replace(/[^A-Za-z0-9:\-]/g, '').split(':') : null   // 글자가 따옴표째('"A"') 올 수 있음
 const ARGS = AK ? SAVED[AK[0]] : args
 const MODEL = AK ? (AK[1] || null) : (args && args.model) || null
