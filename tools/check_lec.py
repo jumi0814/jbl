@@ -105,7 +105,7 @@ def main(sid, keys, also):
                 for t_, v_ in c['body']:
                     if t_ != 'K': continue
                     ks_ = LP.key_split(v_); k_ = ks_[0] if ks_ else v_; o_ = LP.render_block(k_, kctx); n_ = LP.key_lines(k_, kctx); ktot[0] += 1
-                    if LP._txt(o_) != LP._txt(n_): errs.append(f'{nm}: 🔑 렌더 글자가 옛 렌더와 다름'); ktot[2] += 1
+                    if (LP._txt(o_) != LP._txt(n_)) if LP.FROZEN_KL[0] else (re.sub(r'\s+', '', LP._txt(o_)) != re.sub(r'\s+', '', LP._txt(n_))): errs.append(f'{nm}: 🔑 렌더 글자가 옛 렌더와 다름'); ktot[2] += 1   # 12-05 4Q는 공백만 다른 것(번호 줄로 나뉨)은 같음 — lecparse.key_lines와 같은 판정
                     ktot[3] += sum(len(x) > 80 for x in LP.line_units(o_)); ktot[4] += sum(len(x) > 80 for x in LP.line_units(n_))
                 if c['gist']:
                     ktot[1] += 1
