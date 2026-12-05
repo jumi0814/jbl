@@ -308,7 +308,7 @@ R: **SRGAN** | 2019 | {r:Super Resolution} GAN | 256x256 to 1024x1024 · 128x128
 R: **QCBCT-NET** | 2023 | {r:Cycle-GAN of unpaired images} with {r:multi-channel U-Net} → quantitative CBCT | Accurate, linear, and uniform BMD across the entire FOV · {n:BMD distribution — 한 번 더 보정한 빨간색이 기준 CT(검은색)와 비슷} | CBCT = lower contrast · HU non-uniformity and nonlinearity / Sci Rep. 2021 · 2023
 R: **Contrastive learning GAN**(Patchwise) | 2023 | preserves the anatomical structures by {r:maximizing the mutual information} between input patches and output patches | Generated CT-like image · Enhanced Diagnostic Accuracy for CBCT | Comput Biol Med. 158:106803
 N: 변형 대비: 연도 순(StackGAN 2016 → CycleGAN · Pix2pix 2017 → StyleGAN 2018 → SRGAN 2019) · Unpaired ↔ Conditional · CycleGAN의 한계(distortion) ↔ contrastive GAN의 해결(mutual information) · QCBCT-NET 두 부품(Cycle-GAN + multi-channel U-Net). [[GAI:19]] [[GAI:22]]
-N: 다른 강의 축: 'maximizing the mutual information'(p.22) = DSR registration 기출의 '최대화 = mutual information'과 같은 낱말 · U-Net(p.20) = Deep learning 강의 기출 축. [[GAI:22]] [[GAI:20]]
+N: 다른 강의 축: 'maximizing the mutual information'(p.22) = DSR registration 기출의 '최대화 = mutual information'과 같은 낱말({jb:D02} · {jb:D03} · {jb:D04}) · U-Net(p.20) = Deep learning 강의 기출 축({jb:L01}). [[GAI:22]] [[GAI:20]]
 
 #TBL CNN vs Transformer — ViT · Swin | k=GAI | src=[[GAI:23]] [[GAI:24]] [[GAI:25]]
 H: 모델 | 연도 | 핵심(슬라이드) | 보는 범위 | 쓰임·특징
@@ -383,7 +383,7 @@ R: 파노·구내 판독 후 단면영상이 필요(권고 2-2) | 필요한 부�
 R: 악골·상악동 병적 이상 의심(권고 2-3) | {r:CBCT} = {r:일차검사} 가능 | B · II | {n:병적 상황이 의심되면 → CBCT} | —
 R: 식립 후 추적검사(권고 1) | {r:파노라마방사선검사} + {r:구내방사선검사} | A · II | Remark 1 기존 영상 = 첫 번째 선택 기준 / Remark 2 임플란트·보철물 {r:빔 산란} → CBCT 사용 제한·일상적인 프로토콜 ✗ | {jb:I03} {jb:I09} {jb:I11}
 R: 식립 후 감각이상(KQ 2 권고 1) | {r:CBCT} | A · II | 임플란트 {r:위치를 확인}하고 임플란트 {r:제거 여부}를 결정 | {jb:I14}
-R: 시술 후 CT로 확인이 필요한 경우(p.84) | CT | — | 이유 없는 fixture의 동요도 / 신경성 이상 증상(직접적 vs 간접적 손상 감별) / Fixture가 하악관이나 다른 해부학적구조물과 겹쳐보일 경우 | {jb:I11}
+R: 시술 후 CT로 확인이 필요한 경우(p.84) | CT | — | 이유 없는 fixture의 동요도 / 신경성 이상 증상(직접적 vs 간접적 손상 감별) / Fixture가 하악관이나 다른 해부학적구조물과 겹쳐보일 경우 | {jb:I11} {jb:I14}
 R: 골유착 확인 촬영(p.63) | {r:Periapical projection} · {r:Long cone paralleling technique} | — | to view {r:bone-implant interface} / {n:두 장 정도} | {jb:I13} {jb:I05}
 N: 변형 대비: 같은 '언제 무엇을 찍나' 축 — 식립 후 골유착 = PA·파노라마(CT ✗) ↔ 감각이상 = CBCT ↔ 식립 전 기본 = 파노라마 + 치근단(CBCT는 이차·병적 이상이면 일차) — 행을 바꿔 물어도 이 표로 답함. [[IMP:5]]
 
@@ -514,7 +514,7 @@ R: **stylohyoid ligament calcification**(p.13) | stylohyoid ligament의 calcific
 R: **lymph node**(p.14) | multiple하게 무정형 · 형태 불규칙 · 위치 여기저기 | 형태만으로 {r:lymph node} 예상 | — | {jb:M09} 20
 R: **multiple miliary osteoma cutis**(p.15) | 뺨에 multiple calcification · homogenous(지저분하게 있기도) | 뺨이므로 연조직만 있어야 하는데 불투과상 | {n:이거 잘 안보일 것임} | —
 R: **phlebolith**(p.16-17) | 동심원 형태(사진에 여러 개) | 정맥 저류에 의해서 혈액이 고이고 석회화 = {r:phlebolith}(현상) · 진단명 venous malformation | {e:{n:땡시 빈출}}(25년도에도 강조함) · 동심원 여러 개 '?' 문항 | {jb:M01} 23·22 · {jb:M06} 22
-R: **tonsillolith**(p.18-19) | ramus에 multiple 불투과상 · 확대 · 흐림 | {r:tonsilolith} — 상층에서 멀리 떨어져 확대·흐림 · CT상 목 앞 편도결석 | JB 답 철자 tonsillolith / {n:증상 보통 없음 → 증상이 나타나면 수술} | {jb:M03} 23
+R: **tonsillolith**(p.18-19) | ramus에 multiple 불투과상 · 확대 · 흐림 | {r:tonsillolith} — 상층에서 멀리 떨어져 확대·흐림 · CT상 목 앞 편도결석 | 필기 철자는 tonsilolith(JB 답 = tonsillolith) / {n:증상 보통 없음 → 증상이 나타나면 수술} | {jb:M03} 23
 R: **골수염 — sclerosis · 부골**(p.20-21) | 한쪽 전체적으로 high density의 sclerosis · #47 안 불투과상 | 부골 = 혈류공급 부족으로 썩어가는 뼈 → 절제해야 healing | {n:좌우 비교(정상 trabecular bone)} | —
 R: **골수염 — 시간 경과**(p.22-25) | 교정 와이어 증례: 투과상 + 주위 sclerosis → sclerosis 증가 · 하연과 합쳐짐 / 발치 증례(1~4번 사진): 점점 파괴양상 + sclerotic change | 시간이 지나면서 빠르게 변하는 골수염 · 원인(교정 와이어 · 아마 발치)을 빨리 제거 | 두 증례는 다른 환자 · {n:p.22 '뒷사진과 비교해보자'} | —
 R: **골수염 — 방사선 치료 · mixed lesion · pa · 양파껍질**(p.26-30) | 하악 pdl space 다 widening / 파괴 + sclerotic change / 하악하연 양파껍질 | 영상소견에 mixed lesion / pa = 중첩 없음 · 파노와 90도 → 상호보완 | {n:방사선 치료 history} | —
@@ -606,7 +606,7 @@ R: **중등도 치주염** | 골결손 : {r:국소}에 국한된 {r:수직적} �
 R: **중증 — 골파괴의 위치** | 국소적 : {r:국소인자확인} · 전반적 : {r:전신질환}과의 연관성 확인 | — | 국소 파괴 = 치석 같은 국소요인 · 악성종양은 감별 대상 | {jb:P18} 객 20
 R: **중증 — 골파괴의 양** | {r:CEJ에서 치조정까지} · 측정방법 a. 치조백선관찰 · 등각 = radiopacity의 {r:첫 소실점}~치조골 최고점 거리 ↔ {r:협설교두정간 거리} · 평행 = 더 뚜렷한 radiopacity 치조백선이 {r:설측} | JB 해설: 첫 소실점 = 설측 · 희미한 치조백선 정점 = 협측 · 거리 길면 설측·짧으면 협측에서 심함 | {n:두 line 중 진짜 = 낮은 것 · radiolucent하지만 trabecular pattern} · 등각 '관찰할 수 없다'는 JB 답 | {jb:P03} 객 24·23·22·21·20 · {jb:P07} 객 23·22 · {jb:P08} 객 23·22·20 · {jb:P13} 객 21·20 · {jb:P11} 22
 R: **중증 — 방향·활성도** | 방향 = {r:수평적, 수직적} / 활성적 = 불규칙한 치조골 파괴 · 골경화 없음 · 비활성적 = 평활한 치조골 파괴 · 골경화 | JB 해설: 광범위한 수평·수직 = 중증 | {n:이해만 하면 된다} | {jb:P24} 객 20 · {jb:P23} 20
-R: **분지부 골결손·치조열개** | 분지부: 다근치 분지부 이환 · 초기 = 치주인대강 확대 · {r:상악 구치부는 관찰이 어려움} / 치조열개: 협측이나 설측으로 방사선불투과성선 | JB 해설: 상악 대구치 발현율 > 하악 · 상악 제1대구치 근심측 | {n:치료계획이 달리지는 요소 · 치조열개 = buccal·palatal 중 한쪽만 흡수} | {jb:P10} 객 23
+R: **분지부 골결손·치조열개** | 분지부: 다근치 분지부 이환 · 초기 = 치주인대강 확대 · {r:상악 구치부는 관찰이 어려움} / 치조열개: 협측이나 설측으로 방사선불투과성선 | JB 해설: 상악 대구치 발현율 > 하악 · 상악 제1대구치 근심측 | {n:치료계획이 달라지는 요소 · 치조열개 = buccal·palatal 중 한쪽만 흡수} | {jb:P10} 객 23
 R: **치주농양** | 치주낭 입구가 부분적 혹은 완전히 폐쇄 · 구치부 치근이개부 호발 · 급성 = 광범위 골파괴 · {r:골경화상(X)} · 만성 = 주위 {r:골 경화현상} | 급성 = 심한 통증·부종 | {n:만성은 통증·부종 상대적으로 약함 · 생각보다 치주염처럼 보임} | {jb:P09}(1) ×)
 R: **유년형 치주염** | {r:20세 이전}, 가족력 · 국소적인 깊은 치주낭과 수직적 골파괴 · 전치 상하, 좌우 {r:제 1대구치} · 초기 = 치주인대강의 비후, 불규칙한 치조백선 | — | {n:제일 빨리 나오는 치아들} | —
 R: **외상성 교합** | 일차적 = 정상지지 조직 + 과도한 힘 · 이차적 = 지지가 약화된 치아 + {r:정상적인 교합력} / 방사선상 = PDL 확대 · 치조백선 부분적 소실이나 비후 · {r:과백악질증} · {r:치아흡수} · {r:치근파절} | 방사선상 5 | {e:{n:오늘 두세번 이야기한 중요한 개념}} · 치관 파절 × · JB 해설 = 백악질 흡수 | {jb:P04} 객 24·22·21·20·18·12
