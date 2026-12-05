@@ -1460,7 +1460,7 @@ def _tfig(m):
         return f'<figure class="tfig noann" data-fig="{k2}-{p}"><img data-img="{k2}-{p}" alt="" width="{wh[0]}" height="{wh[1]}" loading="lazy" decoding="async">{fc}</figure>'
     x0, y0, x1, y1 = (max(0.0, min(100.0, float(v))) for v in m.group(3, 4, 5, 6)); w_, h_ = max(1.0, x1 - x0), max(1.0, y1 - y0)
     ar = (w_ * wh[0]) / (h_ * wh[1])   # 잘라 보이는 부분의 가로/세로
-    return (f'<figure class="tfig tcrop noann" data-fig="{k2}-{p}"><span class="tcw" style="aspect-ratio:{ar:.4f}"><img data-img="{k2}-{p}" alt="" loading="lazy" decoding="async" '
+    return (f'<figure class="tfig tcrop{" ttall" if ar < 0.85 else (" twide" if ar > 2.2 else "")} noann" data-fig="{k2}-{p}"><span class="tcw" style="aspect-ratio:{ar:.4f}"><img data-img="{k2}-{p}" alt="" loading="lazy" decoding="async" '
             f'style="width:{10000 / w_:.2f}%;margin-left:{-100 * x0 / w_:.2f}%;margin-top:{-100 * y0 * wh[1] / (w_ * wh[0]):.2f}%"></span>{fc}</figure>')
 def cell(c):
     if c.strip() == '해당 없음': return '<span class="na" title="해당 없음">해당 없음</span>'   # ux2 fixB VIS13 빈 칸 표기 통일 — 글자(textContent)는 그대로, 화면은 '—'(CSS)

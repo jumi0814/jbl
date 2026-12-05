@@ -2582,7 +2582,9 @@ img.imgerr{cursor:pointer}
 .tfigs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 2px}.tfig{flex:0 1 190px;min-width:120px;max-width:240px;margin:0;border:1px solid var(--line,#E0DCD7);border-radius:8px;overflow:hidden;background:#fff;cursor:zoom-in;line-height:0}
 .tfig img{display:block;width:100%;height:auto;background:#F1EEEA}.tfig .tcw{display:block;width:100%;overflow:hidden;line-height:0}.tfig.tcrop img{max-width:none;height:auto}
 .tfig figcaption{font-size:10.5px;line-height:1.35;color:var(--sub,#706C65);padding:3px 6px 4px;text-align:left;word-break:keep-all}.tfig figcaption b{font-weight:600;color:var(--ink,#2A2723)}
-td:has(>.tfigs:only-child){min-width:150px}body.fighide .tfigs{display:none}@media (max-width:600px){.tfig{flex-basis:132px;min-width:104px}}
+.tfig{flex:0 1 160px}.tfig.ttall{flex-basis:112px;min-width:92px;max-width:150px}.tfig.twide{flex-basis:230px;max-width:300px}   /* 12-05 세로로 긴 사진(위아래 두 장)은 좁게 · 가로로 긴 것은 넓게 — 줄 높이가 고르게 */
+td:has(>.tfigs){min-width:176px}td:has(>.tfigs:only-child){min-width:150px}body.fighide .tfigs{display:none}
+@media (max-width:600px){.tfigs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px}.tfig{flex:0 0 118px;min-width:0}.tfig.ttall{flex:0 0 86px}.tfig.twide{flex:0 0 170px}td:has(>.tfigs){min-width:212px}}
 /* 12-05 사용자 '집중 화면에서 공부/쉬는시간 현 세션 아래 작게 총공부 또는 총 쉬는시간' — 1320보다 좁은 창: 옆 두 줄(공부·휴식 합계)을 빼는 대신 지금 세션 바로 아래 작은 한 줄(공부 중 = 오늘 공부 합계 · 쉬는 중 = 오늘 휴식 합계) · 폭은 그대로라 탭 줄 한 줄 유지 */
 @media (min-width:861px) and (max-width:1319px){body.focus #dtabs .fclock:not([hidden]){display:inline-grid;grid-template-columns:auto auto;grid-template-rows:auto auto;column-gap:6px;row-gap:2px;align-content:center;align-items:center}
  body.focus #dtabs .fclock .ckd{grid-column:1;grid-row:1}body.focus #dtabs .fclock .fct{grid-column:2;grid-row:1;line-height:1}
