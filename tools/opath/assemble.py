@@ -1,7 +1,8 @@
 import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))); import jblpaths as J  # tools/localize.py
 """OPATH 임상구강악안면병리학(4Q) — JB 23·24·25판 → 정식 문항(Q)·같은 문제의 다른 판본(other)·대조표(LEDGER) (2026-11-16 JB 단계 · work/OPATH/jb/R_JB_OPATH.md)
 id = 강의 글자 + 번호(강의 안에서 최근 해 먼저 · tier C는 강의 끝 · jb_lock.json이 잠금 — 번호 당기기 금지):
-  B Biopsy(BX) · Q 구강병리검사의뢰서(REQ) · I Immune-mediated(IMM) · O OPMD · M 구강점막질환(1)(MUC1) · N 구강점막질환(2)(MUC2) · J Inflammation of Jaw(INF)
+  B Biopsy(BX) · Q 구강병리검사의뢰서(REQ) · I Immune-mediated(IMM) · O OPMD · M 옛 구강점막질환(1) · N 옛 구강점막질환(2) · J 옛 Inflammation of Jaw
+    (M·N·J = 25까지 이재일 강의 기출 — 12-05 강의 키만 26 오규영 강의 IMM·INFX·BNT로 옮김 · 대응표 guide/handoff/OPATH_MOVE_BRIEF.md · work/OPATH/move/MAP.md · id는 그대로)
   T Benign Nonodontogenic Tumors(BNT) · G Giant cell lesion(GCL) · C Cystic lesions(CYS) · D Odontogenic tumor(ODT) · P Pigmented lesions(PIG)
   S 연조직 종창(SOFT — 올해 강의 없음) · X 구강 감염성 질환(INFX) · H 진단혈액(HEMA) · R 혈액형·헌혈과 수혈(TRF) · K 임상화학검사(CHEM)
 묶음 G = (id, 강의 키, tier, [블록 '판|칸키|번호' …]) — 첫 블록 = 정식(가장 최신 판 · 같은 판이면 가장 최근 해 칸 · 가리킴 줄이 아닌 것), 나머지 = 같은 문제의 다른 판본(OTHER)
@@ -52,10 +53,11 @@ def secyear(sec): m = re.match(r'(20\d\d)', sec or ''); return int(m.group(1)) %
 def seclabel(sec): return f'{sec} 칸'
 
 # ---------- 2. canonical questions ----------
-# 강의별 담당(25 담당 — 26 자료 없음 · 올해 강의 없는 주제는 옛 담당)
-LK_PROF = {'BX': '윤혜정', 'REQ': '오규영', 'IMM': '오규영', 'OPMD': '윤혜정', 'MUC1': '이재일', 'MUC2': '이재일', 'INF': '이재일', 'BNT': '오규영',
+# 강의별 담당(26 담당 · 26 자료가 아직 없는 강의는 25 담당 · 올해 강의 없는 주제는 옛 담당)
+LK_PROF = {'BX': '윤혜정', 'REQ': '오규영', 'IMM': '오규영', 'OPMD': '윤혜정', 'BNT': '오규영',   # 12-05 MUC1·MUC2·INF(25 이재일 강의) 줄 뺌 — 그 기출 19문항은 IMM·INFX·BNT로(출제 해의 교수 = subject.YEAR_PROF_Q)
            'GCL': '홍성두', 'CYS': '홍성두', 'ODT': '오규영', 'PIG': '윤혜정', 'CC1': '윤혜정', 'CC2': '이삭', 'CC3': '윤혜정',
            'SOFT': '오규영', 'INFX': '오규영', 'HEMA': '황상미', 'TRF': '김형석', 'CHEM': '이경훈'}
+PROF_Q = {'J08': '이재일'}   # 12-05 출제 연도가 없는 옮긴 문항(연도별 표 YEAR_PROF_Q에 적을 해가 없음) — 강의 연결 교수(오규영)로 보이지 않게 옮기기 전 그대로(JB 참고 '…이재일_Inflammation of Jaw' 도식)
 G = [
     # ---- B Biopsy & Diagnostic Procedures(윤혜정)
     ('B01', 'BX', 'A', ['25|2024|1']),                                      # PAS·mucicarmine(2024 새 문항)
@@ -79,28 +81,28 @@ G = [
     ('O04', 'OPMD', 'A', ['25|과거.1|3', '23|과거.3|4']),                   # 특징 가지는 병소 설명 (21,20)
     ('O05', 'OPMD', 'A', ['25|과거.1|2', '23|과거.3|3']),                   # Malignancy disorder 될 가능성 높은 조건 (20)
     ('O06', 'OPMD', 'A', ['25|과거.1|1', '23|과거.3|2']),                   # Epithelial dysplasia 8가지 (주관식,19)
-    # ---- M 구강점막질환(1)(이재일)
-    ('M01', 'MUC1', 'A', ['25|2024|7']),                                    # WSN 틀린 것(2024)
-    ('M02', 'MUC1', 'A', ['25|2024|8']),                                    # Leukoedema 옳은 것(2024)
-    ('M03', 'MUC1', 'A', ['25|2024|9']),                                    # Peutz-Jeghers 옳지 않은 것
-    ('M04', 'MUC1', 'A', ['25|2024|11']),                                   # Hypohidrotic ectodermal dysplasia
-    ('M05', 'MUC1', 'A', ['25|2022.4|1', '24|2022.4|1', '23|2022.4|1']),    # Symmetric … corrugated plaque → WSN(2022)
-    ('M06', 'MUC1', 'A', ['25|2022.4|2', '24|2022.4|2', '23|2022.4|2', '23|과거.5|1']),   # 극세포 … 정상소견 → leukoedema (22 · 과거 20,19)
-    ('M07', 'MUC1', 'A', ['25|과거.2|2', '23|과거.5|3']),                   # pachyonychia congenita (21,18)
-    # ---- N 구강점막질환(2)(이재일)
-    ('N01', 'MUC2', 'A', ['25|2024|10']),                                   # 원발성 헤르페스 치은구내염(2024)
-    ('N02', 'MUC2', 'A', ['25|2022.4|3', '24|2022.4|3', '23|2022.4|3']),    # 외상·마찰 수포 — epidermolysis bullosa(2022 · 25판 출처 (2) p34)
-    ('N03', 'MUC2', 'A', ['25|과거.2|1', '23|과거.5|2']),                   # intermediate cell — pemphigus vulgaris (20,19)
-    ('N04', 'MUC2', 'C', ['25|과거.2|3', '23|과거.5|4']),                   # 궤양 사진+경부 림프절 (20) — JB "출제자와 출처가 불분명한 문제"
-    # ---- J Inflammation of Jaw(이재일)
-    ('J01', 'INF', 'A', ['25|2024|12']),                                    # dentoalveolar infection → osteomyelitis 옳지 않은 것
-    ('J02', 'INF', 'A', ['25|2024|13']),                                    # 급성 골수염 틀린 것
-    ('J03', 'INF', 'A', ['25|2024|14']),                                    # BRONJ 옳지 않은 것
-    ('J04', 'INF', 'A', ['25|2024|15']),                                    # Focal sclerosing osteomyelitis 틀린 것
-    ('J05', 'INF', 'A', ['25|2022.5|1', '24|2022.5|1', '23|2022.5|1', '23|과거.6|1']),   # 근막 침범 급성 상태 — cellulitis (22 · 과거 21,20,19)
-    ('J06', 'INF', 'A', ['25|2022.5|2', '24|2022.5|2', '23|2022.5|2', '24|2022.5|2-1', '23|2022.5|2-1', '23|과거.6|4']),   # 유황과립 — cervicofacial actinomycosis (22 · 과거 21,20,16)
-    ('J07', 'INF', 'A', ['25|과거.3|1', '23|과거.6|2']),                    # 혈병 탈락 — alveolar osteitis (19,16)
-    ('J08', 'INF', 'A', ['25|과거.3|2', '23|과거.6|3']),                    # 도식 빈칸 — condensing osteitis(연도 표기 없음)
+    # ---- M 옛 구강점막질환(1)(25까지 이재일) → 12-05 사용자 '이재일 교수 강의의 기출문제는 오규영 강의로': 26 면역매개점막질환(IMM — 끝 묶음 📜 25 기출 근거) · id 글자 M은 그대로(jb_lock)
+    ('M01', 'IMM', 'A', ['25|2024|7']),                                    # WSN 틀린 것(2024)
+    ('M02', 'IMM', 'A', ['25|2024|8']),                                    # Leukoedema 옳은 것(2024)
+    ('M03', 'IMM', 'A', ['25|2024|9']),                                    # Peutz-Jeghers 옳지 않은 것
+    ('M04', 'IMM', 'A', ['25|2024|11']),                                   # Hypohidrotic ectodermal dysplasia
+    ('M05', 'IMM', 'A', ['25|2022.4|1', '24|2022.4|1', '23|2022.4|1']),    # Symmetric … corrugated plaque → WSN(2022)
+    ('M06', 'IMM', 'A', ['25|2022.4|2', '24|2022.4|2', '23|2022.4|2', '23|과거.5|1']),   # 극세포 … 정상소견 → leukoedema (22 · 과거 20,19)
+    ('M07', 'IMM', 'A', ['25|과거.2|2', '23|과거.5|3']),                   # pachyonychia congenita (21,18)
+    # ---- N 옛 구강점막질환(2)(25까지 이재일) → 헤르페스 N01·N04 = 26 감염성 구강점막질환(INFX p.8·26) · 천포창 N03·수포성 표피박리증 N02 = 26 면역매개점막질환(IMM p.25·32)
+    ('N01', 'INFX', 'A', ['25|2024|10']),                                   # 원발성 헤르페스 치은구내염(2024)
+    ('N02', 'IMM', 'A', ['25|2022.4|3', '24|2022.4|3', '23|2022.4|3']),    # 외상·마찰 수포 — epidermolysis bullosa(2022 · 25판 출처 (2) p34)
+    ('N03', 'IMM', 'A', ['25|과거.2|1', '23|과거.5|2']),                   # intermediate cell — pemphigus vulgaris (20,19)
+    ('N04', 'INFX', 'C', ['25|과거.2|3', '23|과거.5|4']),                   # 궤양 사진+경부 림프절 (20) — JB "출제자와 출처가 불분명한 문제"
+    # ---- J 옛 Inflammation of Jaw(25까지 이재일) → 26 비치성 악골종양(BNT — 끝 묶음 📜 25 기출 근거) · 방선균증 J06만 26 감염성 구강점막질환(INFX p.23 세균 분류표)
+    ('J01', 'BNT', 'A', ['25|2024|12']),                                    # dentoalveolar infection → osteomyelitis 옳지 않은 것
+    ('J02', 'BNT', 'A', ['25|2024|13']),                                    # 급성 골수염 틀린 것
+    ('J03', 'BNT', 'A', ['25|2024|14']),                                    # BRONJ 옳지 않은 것
+    ('J04', 'BNT', 'A', ['25|2024|15']),                                    # Focal sclerosing osteomyelitis 틀린 것
+    ('J05', 'BNT', 'A', ['25|2022.5|1', '24|2022.5|1', '23|2022.5|1', '23|과거.6|1']),   # 근막 침범 급성 상태 — cellulitis (22 · 과거 21,20,19)
+    ('J06', 'INFX', 'A', ['25|2022.5|2', '24|2022.5|2', '23|2022.5|2', '24|2022.5|2-1', '23|2022.5|2-1', '23|과거.6|4']),   # 유황과립 — cervicofacial actinomycosis (22 · 과거 21,20,16)
+    ('J07', 'BNT', 'A', ['25|과거.3|1', '23|과거.6|2']),                    # 혈병 탈락 — alveolar osteitis (19,16)
+    ('J08', 'BNT', 'A', ['25|과거.3|2', '23|과거.6|3']),                    # 도식 빈칸 — condensing osteitis(연도 표기 없음)
     # ---- T Benign Nonodontogenic Tumors of the Jaws(이재일)
     ('T01', 'BNT', 'A', ['25|2022.6|1', '24|2022.6|1', '23|2022.6|1', '23|과거.7|7']),   # Exostoses and tori (22 · 과거 20,19)
     ('T02', 'BNT', 'A', ['25|2022.6|2', '24|2022.6|2', '23|2022.6|2', '24|2022.6|2-1', '23|2022.6|2-1', '23|과거.7|3']),   # Gardner syndrome (22 · 과거 21,20,19,18 + 4-1~4-3)
@@ -231,6 +233,7 @@ for q in Q:
     else:
         q.update({'v': 'na', 'yrsnote': '', 'rel': '', 'pair': '', 'A': [], 'M': [], 'N': [], 'K': [], 'lk': LK[q['id']], 'xtra': []}); q['yrs'] = sorted(q['base'], reverse=True)
     q['prof'] = LK_PROF.get(q['lk'], '')
+    if q['id'] in PROF_Q: q['prof'] = PROF_Q[q['id']]
     o = []
     for (e2, s2, n2) in OTHER.get(q['id'], []):
         x2 = find(e2, s2, n2)

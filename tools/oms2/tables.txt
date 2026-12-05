@@ -292,6 +292,7 @@ R: C | 콧방울의 폭 | 내안각까지 거리와 비교 | {r:같거나 약간
 R: D | 코의 융기 시작 | {r:상안검 주름}이 잡히는 부위 | — | {n:속눈썹·쌍커풀 부분에서 시작}
 R: E | 콧등 높이 | 코뿌리와 코끝을 연결한 선 | 그 선보다 {r:1~2 mm 낮다} | {n:tip 쪽으로 가며 살짝 함몰}
 R: F | 각도 | 코이마각(nasofrontal angle) · 코입술각(nasolabial angle) | {r:135~140°} · {r:90~95°} | {n:코가 낮으면 각도가 커지고 입술이 튀어나오면 작아짐}
+R: 그림 | {f:RHN:6@4.1,16.2,62.7,97.7=그림 A~F — 비율·선·각도} | — | — | —
 N: 그림 라벨 — E 코끝위점 · 코끝표면점 · 코끝소엽 · 코끝아래점 / F 미간 · 코뿌리점 · 코아래점 · 코끝아래점.
 N: 변형 대비 — 기호 ↔ 수치 짝 바꾸기(1/3 수평 · 1/5 수직 · 135~140° 코이마각 · 90~95° 코입술각) · 콧등은 선보다 '낮다'(높다 아님) · 콧방울 = 내안각 거리 '같거나 약간 넓음'.
 
@@ -299,11 +300,12 @@ N: 변형 대비 — 기호 ↔ 수치 짝 바꾸기(1/3 수평 · 1/5 수직 ·
 H: 구분 | 이름 | 슬라이드 | 필기 풀이 | ★ 시험
 R: 접근법 | 비외접근법(open) | 변연절개 + {r:횡비주절개} | {n:가운데 비주도 절개 → 연골 framework 오픈·교정} | —
 R: 접근법 | 비내접근법(endonasal) | 변연절개 + {r:연골간절개} | {n:조금 간단 — 연골 박리해 약간만 노출} | —
-R: 보형물 | {r:실리콘(silicone)} | 사진 A · Dorsum: silicone | {n:보통 많이 씀} | {jb:R01} JB 답 — lack of biocompatibility · possible extrusion · infection · affordable · readily available · easily fashioned · do not incur donor site morbidity
-R: 보형물 | {r:고어텍스(Gore-Tex)} | 사진 · Dorsum: Gore-Tex | {n:요샌 많이 씀} | {jb:R01} JB 답 — minimal foreign body reaction · good fixation to the pocket · similar to patient tissue · difficult to remove Gortex · expensive · difficult to carve · relative high infection rate
-R: 자가연골 | {r:이갑개연골}(conchal cartilage) | 사진 B · Tip: autogenous cartilage | {n:귀 안쪽 딱딱한 부분 — 떼어도 귀가 안 무너짐 · tip graft엔 충분} | —
-R: 자가연골 | {r:늑연골}(costal cartilage) | 사진 C | {n:큰 걸 하려면 하나 떼서} | —
-R: 자가연골 | {r:비중격연골}(septal cartilage) | 사진 D | {n:septum 무너지지 않을 만큼 남기고 중간 채취} | —
+R: 보형물 | {r:실리콘(silicone)} | 사진 A · Dorsum: silicone / {f:RHN:8@1.8,25,20.7,46.5=사진 A 실리콘(silicone)} | {n:보통 많이 씀} | {jb:R01} JB 답 — lack of biocompatibility · possible extrusion · infection · affordable · readily available · easily fashioned · do not incur donor site morbidity
+R: 보형물 | {r:고어텍스(Gore-Tex)} | 사진 · Dorsum: Gore-Tex / {f:RHN:8@40.3,34.7,55.3,70.3=사진 고어텍스(Gore-Tex)} | {n:요샌 많이 씀} | {jb:R01} JB 답 — minimal foreign body reaction · good fixation to the pocket · similar to patient tissue · difficult to remove Gortex · expensive · difficult to carve · relative high infection rate
+R: 자가연골 | {r:이갑개연골}(conchal cartilage) | 사진 B / {f:RHN:8@21.1,25,40,46.5=사진 B 이갑개연골(conchal cartilage)} | {n:귀 안쪽 딱딱한 부분 — 떼어도 귀가 안 무너짐 · tip graft엔 충분} | —
+R: 자가연골 | {r:늑연골}(costal cartilage) | 사진 C / {f:RHN:8@1.8,47.2,20.7,68.7=사진 C 늑연골(costal cartilage)} | {n:큰 걸 하려면 하나 떼서} | —
+R: 자가연골 | {r:비중격연골}(septal cartilage) | 사진 D / {f:RHN:8@21.1,47.2,40,68.7=사진 D 비중격연골(septal cartilage)} | {n:septum 무너지지 않을 만큼 남기고 중간 채취} | —
+N: 증례 사진(p.8) — 위 'Dorsum: silicone' · 아래 'Dorsum: Gore-Tex / Tip: autogenous cartilage'(코끝 자가연골이 어느 연골인지는 슬라이드에 없음 — {n:tip graft는 conchal cartilage로도 충분}).
 N: 선택 기준(p.7 빨간 글자) — Select based on deformity, grafting needs and surgeon expertise.
 N: JB 장단점 칸은 26 PPT에 목록이 없음(⚠ 근거 없음 — JB 답 원문) · 26 근거 = p.10 합병증 'infection' · 'Implant displacement, extrusion' — {n:고어텍스·실리콘이 한쪽으로 틀어져 고정이 잘 안 될 수도}.
 N: 변형 대비 — 장단점 칸 바꿔 묻기(값 = Silicone affordable ↔ Gortex expensive · 감염 = 두 칸 모두 · 고정 = Gortex good fixation) · 보형물 vs 자가연골 · 공통 = 변연절개.
@@ -315,6 +317,7 @@ R: 쓰는 경우 | — | {r:뚜렷한 쌍꺼풀선}이 요구되는 경우 · �
 R: 장점 | 수술조작이 {r:간편} / 수술 후 {r:수정이 용이} / 안검피부에 절개선의 {r:반흔이 남지않음} | —
 R: 단점·합병증 | 매몰봉합사에 의한 cyst 나 {r:inclusion cyst} 발생 가능성 | —
 R: 방법(필기) | {n:suture 다섯개 정도로 실로 묶어줌 · 잘못하면 실 풀면 됨} | {n:피부를 절개해서 꿰맴 · 여분의 상안검 피부 제거 · 흉터 절제}
+R: 그림 | {f:RHN:12@6,15,30.4,96.6=그림 매몰법 — 봉합 단면·매몰 점 1~5} | {f:RHN:13@1.1,34.7,33.6,70.3=그림 절개법 — Upper Eyelid 단면}
 N: 그림 라벨(절개법 p.13) — Upper Eyelid · Skin · Levator apparatus · Conjunctiva · Fibrous adhesion · Tarsus.
 N: 변형 대비 — '절개법 적응증이 아닌 것'에 매몰법 칸(Young patients · 지방 적은 부위) 섞기 · 비절개법 합병증이 생기면 절개법으로.
 
@@ -347,6 +350,7 @@ R: 주요 기전 | {r:장력}, 진피 지지 부족 | {r:과도한 콜라겐 침
 R: 자연 경과 | 대체로 지속 | 시간이 지나며 {r:호전 가능} | {r:자연퇴축 드묾}
 R: 재발 | {r:장력에 따라} 재발 | 상대적으로 {r:낮음} | {r:높음}
 R: 주된 치료 | {r:반흔절제 및 재봉합} | {r:실리콘}, {r:스테로이드 주사} | {r:병합치료}
+R: **사진** | {f:RHN:26@14,53.5,41.2,90.5=임상 면상반흔} | {f:RHN:26@42,53.5,69.2,90.5=임상 비후성반흔} | {f:RHN:26@71.2,53.5,95.8,90.5=임상 켈로이드}
 R: 필기 풀이 | {n:양옆으로 수축 때문에 당겨져 넓어짐} | {n:상처 부위가 붉게 부풀어 오름} | {n:비후성반흔보다 더 과하게 원래 상처보다 크게 증식}
 N: 수업 강조 — 제목 옆 큰 노란 별표 + {e:{n:"scar의 세 가지 유형에 대해서는 기억을 해주셨으면 좋겠다."}} — 6행 × 3열을 행·열째로.
 N: 켈로이드 술후(p.30) — 압박 · 병소내 스테로이드 주사 · 실리콘 요법 고려 / {n:절제 직후 병소 내 steroid injection · silicone scar band로 예방}.
@@ -358,6 +362,7 @@ R: 정의·목적 | 흉터의 방향을 바꾸거나 일직선의 긴 흉터를 
 R: 설계 | 흉터 = {r:가운데 선} · 이완피부긴장선과 평행 · 가운데 선과 {r:같은 길이}의 두 선 절개해 이동 | 흉터 절제 후 {r:피하박리} 충분 → {r:긴장 없이} 봉합 | {n:Z = flap을 만들어 skin끼리 교차 · W = 지그재그로 광범위하게 잘라 꿰맴}
 R: 각도·연장 | 가운데 선과 이루는 {r:각도가 클수록} 더 이완·힘 분산 / Triangular(60 degree) {r:75%} · 45 degree {r:50%} · 30 degree {r:25%} | — | {n:60도 75% · 45도 50% · 30도 25% lengthening}
 R: 주의 | — | 흉터와 정상조직 일부도 삼각형으로 절제 → {r:긴장이 증가}하여 흉터가 넓어질 수 있음 | {n:부족한 부분은 당겨 꿰매야 해 피하박리로 당김을 줄이는 과정이 매우 중요}
-R: 술후 관리(공통) | {r:항생제 연고} 약 일주일 도포 · 봉합사 {r:일주일 후} 제거 · 수 주~수개월 {r:외과용 테이프} 고정 · 켈로이드 = 압박 · 병소내 스테로이드 주사 · 실리콘 요법 | — | {n:봉합사 5-7일이면 제거 · steri-strip}
+R: 술후 관리(Z·W 공통 · p.30) | {r:항생제 연고} 약 일주일 도포 · 봉합사 {r:일주일 후} 제거 · 수 주~수개월 {r:외과용 테이프} 고정 · 켈로이드 = 압박 · 병소내 스테로이드 주사 · 실리콘 요법 | (왼쪽 칸과 같음 — 흉터 교정 공통) | {n:봉합사 5-7일이면 제거 · steri-strip}
+R: 그림 | {f:RHN:27@38.6,8,70.5,32.3=모식도 Z-plasty — flap 교차} {f:RHN:27@33.9,38.3,89.5,64.3=임상 Z-plasty 증례 A·B} | {f:RHN:29@4.5,13.7,40,42=모식도 W-plasty — 지그재그} {f:RHN:29@42.3,8.1,97.1,66.2=임상 W-plasty 증례 A~D} | —
 N: 이완피부긴장선 = {n:RSTL 선}(p.27 필기).
 N: 변형 대비 — 각도 ↔ 연장률 빈칸(60·45·30 ↔ 75·50·25) · '각도가 클수록' 더 이완(작을수록 아님) · W-plasty 단점(정상조직도 절제 → 긴장 증가).
