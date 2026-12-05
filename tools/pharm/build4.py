@@ -753,6 +753,9 @@ def prev_answers(q, at):
     pb = lambda v_: ''.join(f'<button class="btn sm" data-jb="{v_["ed"]}-{p_}">JB 원본 {p_}쪽</button>' for p_ in range(v_['pg'], max(v_['pg'], v_.get('pg2') or v_['pg']) + 1))   # 11-10 라벨 통일 — 같은 동작(JB 원본 쪽 창) = 같은 이름 'JB 원본 n쪽'(앞면 단추·📜 이전 답·다른 판본)
     body = ''.join(f'<div class="pv"><div class="pvh noann">JB {esc(v_["ed"])}판 · {esc(sl(v_))} {esc(v_["num"])}번 {pb(v_)}</div><div class="lines">{reflow.render(va)}</div></div>' for v_, va in out)
     return f'<details class="ab pans"><summary class="noann">📜 이전 답 <small>{len(out)}건 · 위 답이 가장 최신 판 — 이전 판·이전 해 답은 참고</small></summary>{body}</details>', {id(v_) for v_, _ in out}
+def _lblfix(h):   # 12-05 검수 보고: annot 'M: 앞 p.N:'·'M: 뒤 p.N:' 라벨이 쪽 번호가 칩으로 빠져 '앞:'·'뒤:'만 남던 것 → '앞 쪽:'·'뒤 쪽:'(4Q)
+    if _QS0.frozen(_QS0.quarter_of(SID)): return h
+    return h.replace('<b class="lbl">앞:</b>', '<b class="lbl">앞 쪽:</b>').replace('<b class="lbl">뒤:</b>', '<b class="lbl">뒤 쪽:</b>')
 def qcard(q, idx):
     qt, at = split_qa(q); n = len(q['yrs']); pans_h, pans_k = prev_answers(q, at)
     figq = ''.join(f'<img class="fig" loading="lazy" src="{IMG["crop"][k]}" alt="JB 그림">' for k in q['crops'].get('q', []))
@@ -1791,7 +1794,7 @@ for L in LEC:
     hs = [x for n in L['notes'] for x in split_note(n) if HINT_RE.search(x)]
     if hs: HINTS.append({'k': L['k'], 't': L['title'], 'h': lecparse.inline(' '.join(hs), ctx)})
 pack = {'id': SID, 'title': TITLE, 'hints': HINTS, 'en': EN, 'color': COLOR, 'profs': PROFS, 'built': S.BUILT, 'stats': {'cards': len(Q), 'main': sum(1 for q in Q if q['tier'] != 'C'), 'ref': sum(1 for q in Q if q['tier'] == 'C'), 'rep': sum(1 for q in Q if q['tier'] != 'C' and len(q['yrs']) >= 2)}, 'refids': [q['id'] for q in Q if q['tier'] == 'C'],
-        'tiers': TIERS, 'top': top, 'trends': trends_html, 'guide': guide, 'pstrat': PSTRAT, 'finnote': getattr(S, 'FINAL_NOTE', {}), 'imgalias': getattr(S, 'IMG_ALIAS', {}), 'lecname': LECNAME, 'cards': {q['id']: qcard(q, i) for i, q in enumerate(Q)}, 'order': [q['id'] for q in Q], 'preds': preds, 'tables': TBL, 'lect': lect, 'jbprofs': profs, 'jbyears': sorted({y for q in Q for y in q['yrs']}, reverse=True), 'tcount': nt, 'sumall': ''.join(sumall), 'ledger': ledger}
+        'tiers': TIERS, 'top': top, 'trends': trends_html, 'guide': guide, 'pstrat': PSTRAT, 'finnote': getattr(S, 'FINAL_NOTE', {}), 'imgalias': getattr(S, 'IMG_ALIAS', {}), 'lecname': LECNAME, 'cards': {q['id']: _lblfix(qcard(q, i)) for i, q in enumerate(Q)}, 'order': [q['id'] for q in Q], 'preds': preds, 'tables': TBL, 'lect': lect, 'jbprofs': profs, 'jbyears': sorted({y for q in Q for y in q['yrs']}, reverse=True), 'tcount': nt, 'sumall': ''.join(sumall), 'ledger': ledger}
 if STUB: pack['stub'] = True   # 11-10 빈 과목 표시 — 허브 isStub(p)가 읽음(시작하기·이어서·과목 바꾸기·바로 가기가 대기 강의·빈 화면으로 가지 않게) · 실제 강의·JB가 들어오면 키 자체가 없음
 # 10-16 JB 카드 → 관련 예상문제 칩 '예상 n ▸'(그 기출을 b=로 건 활성 예상 · 누르면 그 강의 예상 탭의 첫 문제로 — 사용자 '과목별 기출 및 예상문제에는 반영이 안된 것 같거든')
 _PB = {}
