@@ -3,7 +3,7 @@
 <title>JBL 허브 · 3학년 4쿼터</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="JBL 허브"><meta name="theme-color" content="#FFFFFF"><link rel="apple-touch-icon" href="icon-192.png">
 <script>window.__RK_LOADED=true;/* 예전 HUB로 열어도 도구가 이중으로 뜨지 않게 함 — 이 파일은 도구를 내장 */
-window.__JBLQ=[];window.JBLHUB={build:"dbbc0b9b",register:function(p){__JBLQ.push(['p',p]);},images:function(i,o,c){__JBLQ.push(['i',i,o,c]);},legacy:function(i,o){__JBLQ.push(['l',i,o]);}};</script>
+window.__JBLQ=[];window.JBLHUB={build:"ed52bb2e",register:function(p){__JBLQ.push(['p',p]);},images:function(i,o,c){__JBLQ.push(['i',i,o,c]);},legacy:function(i,o){__JBLQ.push(['l',i,o]);}};</script>
 
 <style>
 :root{--paper:#F4F1ED;--card:#FFFFFF;--ink:#1A1815;--sub:#706C65;--line:#E0DCD7;--hero1:#0F4B4A;--hero2:var(--hero1);--acc:#0F5C5A;--accbg:#F1EEEA;--accb:#D8D4CE;--acct:#393734;
@@ -2743,7 +2743,7 @@ function toastErr(it){const w=$('#toasterr');if(!w)return;if(it.id){const o=docu
 /* build4가 docs/packs에 있는 팩 목록으로 바꿔 넣음 — 없는 팩은 불러오지 않음(404 방지) · null이면 전부 시도 */
 const READY=["OMS2", "CONS4", "IMPL4", "ANAT4", "HINS", "GERI4", "PHARM4", "RAD", "OPATH", "ESTH4"];
 /* 판 — HUB_BUILD(허브 코드 지문)는 모든 팩의 p.build와 같아야 함. PV = 팩 내용 지문(?v= 캐시 무효화 · F5) */
-const HUB_BUILD="dbbc0b9b",PV={"OMS2": "58125344", "CONS4": "0befa27c", "IMPL4": "00e431a4", "ANAT4": "13a662b1", "HINS": "bc0bd0ff", "GERI4": "f4b79820", "PHARM4": "c6792c02", "RAD": "56112f43", "OPATH": "43a63aa5", "ESTH4": "ae1db378"},PSZ={"OMS2": 2.4, "CONS4": 2.8, "IMPL4": 1.8, "ANAT4": 2.3, "HINS": 9.5, "GERI4": 2.0, "PHARM4": 5.4, "RAD": 7.9, "OPATH": 8.2, "ESTH4": 4.6};   /* PSZ = 팩 크기(MB, 첫 방문 진행 표시) */let STALE=false;
+const HUB_BUILD="ed52bb2e",PV={"OMS2": "6005e677", "CONS4": "fed8dd9c", "IMPL4": "c08b70a8", "ANAT4": "1ba32cb1", "HINS": "01a4b27b", "GERI4": "c5226e2d", "PHARM4": "21daa8be", "RAD": "128ad049", "OPATH": "f757a75a", "ESTH4": "1fc39fe1"},PSZ={"OMS2": 2.4, "CONS4": 2.8, "IMPL4": 1.8, "ANAT4": 2.3, "HINS": 9.5, "GERI4": 2.0, "PHARM4": 5.4, "RAD": 7.9, "OPATH": 8.2, "ESTH4": 4.6};   /* PSZ = 팩 크기(MB, 첫 방문 진행 표시) */let STALE=false;
 const SUBJECTS=QC.subjects;   /* ux3 G3 셋째 값 = 짧은 이름(메뉴·홈 표·달력) */
 const PACKS={},IMGS={},imgWait={},LOADED={},IMGCH={},IMGNET={},IMGUSE=[];   /* 11-11 W3 IMGCH 묶음 → 그 묶음이 넣은 키 · IMGNET 네트워크로 받은 묶음(다시 받을 수 있는 것만 비움) · IMGUSE 최근에 쓴 강의 묶음(앞이 최근) */let CUR={s:null,d:null,t:null},MK={ok:{},ng:{},bm:{}};
 /* 채점 기록 mk.<S> = {ok:{id:1}, ng:{…}, bm:{…}} — 옛 형식({ok,ng}만)·깨진 값도 안전하게 */
@@ -4408,6 +4408,10 @@ const Kit=(function(){let mode=null,color='y',S=null,ANN={},U=[],R=[],PEND=null,
   if(made.length){made[0].classList.add('rk-first');made[made.length-1].classList.add('rk-last');}return made;}
  function unwrap(el){const p=el.parentNode;if(!p)return;while(el.firstChild)p.insertBefore(el.firstChild,el);p.removeChild(el);p.normalize();}
  function group(el){const g=el.getAttribute('data-g');const B=el.closest('[data-aid]');return g&&B?[...B.querySelectorAll('[data-g="'+g+'"]')]:[el];}
+ /* 12-05 예전에 줄 경계에서 한 묶음으로 합쳐져 저장된 표시(앞 줄 끝 어절 + 다음 줄 첫 어절 — unionSame의 '맞닿음') 풀기: 묶음이 줄(블록) 둘에 걸치고 줄마다 어절 하나뿐이면 따로 한 표시로 보고, 누른 쪽만 돌려줌(다른 쪽은 새 묶음) */
+ function splitByLine(els,rk){if(els.length<2)return els;const blk=e=>e.parentElement&&e.parentElement.closest('div,li,p,td,th,tr,h3,h4,h5,figcaption,blockquote,summary,dt,dd,article,section');const M=new Map();els.forEach(e=>{const b=blk(e);if(!M.has(b))M.set(b,[]);M.get(b).push(e);});
+  if(M.size!==2)return els;for(const part of M.values()){if(/\s/.test(part.map(e=>e.textContent).join('').trim()))return els;}
+  const mine=M.get(blk(rk));if(!mine)return els;const ng='n'+(++GID);M.forEach((part,b)=>{if(part!==mine)part.forEach(e=>e.setAttribute('data-g',ng));});return mine;}
  function snap(B){const ix=index(B),seen={},out=[];let hv=null;B.querySelectorAll('[data-rk]').forEach(el=>{if(el.hasAttribute('data-auto'))return;   /* C03 규칙 빈칸은 저장하지 않음 */const g=el.getAttribute('data-g')||('x'+(++GID));if(seen[g])return;seen[g]=1;const els=el.getAttribute('data-g')?group(el):[el];let a=1e9,b=-1;
    els.forEach(e=>{const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT,null);let t;while(t=w.nextNode()){const m=ix.map.find(q=>q.n===t);if(m){a=Math.min(a,m.start);b=Math.max(b,m.start+m.len);}}});
    if(b<=a)return;const x=ix.s.slice(a,b);let i=0,p=-1;while((p=ix.s.indexOf(x,p+1))>=0&&p<a)i++;const o={t:el.getAttribute('data-rk'),x,i,p:ix.s.slice(Math.max(0,a-CTX),a),s:ix.s.slice(b,b+CTX),v:hv||(hv=fnv(ix.s))};if(o.t==='h')o.c=el.getAttribute('data-c')||'y';else if(o.t==='b'){const bc=el.getAttribute('data-bc');if(bc&&bc!=='n'&&isBC(bc))o.c=bc;}if(el.getAttribute('data-a'))o.a=1;packX(o,x);out.push(o);});return out;}
@@ -4511,7 +4515,9 @@ const Kit=(function(){let mode=null,color='y',S=null,ANN={},U=[],R=[],PEND=null,
   if(tt!=='h'&&tt!=='b')return [a,b];const ix=index(B),R=new Map();
   B.querySelectorAll('[data-rk="'+tt+'"]').forEach(el=>{if(el.hasAttribute('data-auto')||el.closest('.cov:not(.covo)'))return;if(tt==='h'?(el.getAttribute('data-c')||'y')!==color:(el.getAttribute('data-bc')||'n')!==bcolor)return;
    const g=el.getAttribute('data-g')||'';const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null);let n;while(n=w.nextNode()){const m=ix.map.find(q=>q.n===n);if(!m)continue;const r=R.get(g)||[1e12,-1];r[0]=Math.min(r[0],m.start);r[1]=Math.max(r[1],m.start+m.len);R.set(g,r);}});
-  const a0=a,b0=b,use=new Set();let ch=true;while(ch){ch=false;R.forEach((r,g)=>{if(r[0]<=b&&r[1]>=a&&!use.has(g)){use.add(g);if(r[0]<a||r[1]>b){a=Math.min(a,r[0]);b=Math.max(b,r[1]);ch=true;}}});}
+  /* 12-05 사용자 '줄의 첫번째 어절 및 이전줄의 가장 마지막 어절이 둘다 하이라이트/빈칸빵 … 다시 클릭하면 둘이 같이 이어진 것마냥 … 함께 해제' — 줄(블록)이 바뀌는 자리에서는 글자 사이에 공백이 없어 '맞닿음'으로 보고 한 묶음으로 합치던 것: 겹칠 때는 그대로 합치고, 맞닿기만 한 때는 같은 줄(같은 블록 · 사이에 <br> 없음)일 때만 합침 */
+  const sameLine=off=>{let m1=null,m2=null;for(const q of ix.map){if(!q.len)continue;if(q.start+q.len===off)m1=q;if(q.start===off&&!m2)m2=q;}if(!m1||!m2||m1.n===m2.n)return true;const blk=n=>n.parentElement&&n.parentElement.closest('div,li,p,td,th,tr,h3,h4,h5,figcaption,blockquote,summary,dt,dd,article,section');if(blk(m1.n)!==blk(m2.n))return false;try{const rg=document.createRange();rg.setStartAfter(m1.n);rg.setEndBefore(m2.n);return !rg.cloneContents().querySelector('br');}catch(e){return true;}};
+  const a0=a,b0=b,use=new Set();let ch=true;while(ch){ch=false;R.forEach((r,g)=>{if((r[0]<b&&r[1]>a||((r[1]===a&&sameLine(a))||(r[0]===b&&sameLine(b))))&&!use.has(g)){use.add(g);if(r[0]<a||r[1]>b){a=Math.min(a,r[0]);b=Math.max(b,r[1]);ch=true;}}});}
   if(a===a0&&b===b0)return [a,b];
   let clash=false;B.querySelectorAll('[data-rk]').forEach(el=>{if(clash)return;const g=el.getAttribute('data-g')||'';if(el.getAttribute('data-rk')===tt&&use.has(g)&&!el.hasAttribute('data-auto'))return;const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null);let n;while(n=w.nextNode()){const m=ix.map.find(q=>q.n===n);if(m&&m.start<b&&m.start+m.len>a&&(m.start+m.len>b0||m.start<a0)&&!(m.start<b0&&m.start+m.len>a0)){clash=true;break;}}});   /* 넓힌 자리에 다른 표시(빈칸·다른 색·자동 빈칸)가 끼면 합치지 않음 — 구멍 난 형광펜의 빈칸을 덮지 않게 */
   return clash?[a0,b0]:[a,b];}
@@ -4526,7 +4532,7 @@ const Kit=(function(){let mode=null,color='y',S=null,ANN={},U=[],R=[],PEND=null,
   if(rk&&B.contains(rk)){const recol=t==='h'&&rk.getAttribute('data-rk')==='h'&&rk.getAttribute('data-c')!==color;const brecol=t==='b'&&rk.getAttribute('data-rk')==='b'&&(rk.getAttribute('data-bc')||'n')!==bcolor;   /* ux3 K5 빈칸 모드에서 다른 색 빈칸 = 그 묶음 색만 바꿈(되돌리기 가능) · 같은 색 = 지움 */
    if(brecol){recolB(B,rk,bcolor);return;}
    if((t==='h'||t==='b')&&rk.getAttribute('data-rk')!==t){const els=group(rk),ix=index(B);let a=1e9,z=-1;ix.map.forEach(m=>{if(els.some(x=>x.contains(m.n))){a=Math.min(a,m.start);z=Math.max(z,m.start+m.len);}});if(z>a){apply(B,a,z,t,true);toast(t==='b'?'형광펜을 빈칸으로 바꿨어요':'빈칸을 형광펜으로 바꿨어요',{level:'result',replace:true,action:undoBtn()});return;}}   /* ux4f E 빈칸 모드에서 형광펜 = 빈칸으로 · 형광펜 모드에서 빈칸 = 형광펜으로(조용히 지우던 것) */
-   push(recol?'형광펜 색 바꾸기':(rk.getAttribute('data-rk')==='b'?'빈칸 지우기 1개':'형광펜 지우기 1개'));const els=group(rk);if(recol){els.forEach(e=>{e.className=e.className.replace(/rk-[ygpuon]\b/,'rk-'+color);e.setAttribute('data-c',color);});}else els.forEach(unwrap);commit(B);return;}
+   push(recol?'형광펜 색 바꾸기':(rk.getAttribute('data-rk')==='b'?'빈칸 지우기 1개':'형광펜 지우기 1개'));const els=recol?group(rk):splitByLine(group(rk),rk);if(recol){els.forEach(e=>{e.className=e.className.replace(/rk-[ygpuon]\b/,'rk-'+color);e.setAttribute('data-c',color);});}else els.forEach(unwrap);commit(B);return;}
   if(!t)return;const ix=index(B),p=posAt(ix,x,y);const w=wordAt(ix,p);if(!w)return;if(!onWord(ix,w,x,y,tol))return;apply(B,w[0],w[1],t);}
  /* 10-04 사용자 '하이라이트모드에서 빈 공간을 클릭하면 … 위 아래 행의 첫글자가 하이라이트되는 오류' — 누른 자리가 그 어절 글자 위(마우스 ±4px · 손가락 ±10px)일 때만 칠함(줄 끝 뒤·줄 사이·들여쓰기 빈칸은 가까운 글자로 붙이지 않음) */
  function onWord(ix,w,x,y,tol){tol=tol||4;const rg=document.createRange();for(const m of ix.map){const s0=Math.max(w[0],m.start),e0=Math.min(w[1],m.start+m.len);if(e0<=s0)continue;rg.setStart(m.n,s0-m.start);rg.setEnd(m.n,e0-m.start);for(const b of rg.getClientRects()){if(x>=b.left-tol&&x<=b.right+tol&&y>=b.top-Math.min(tol,4)&&y<=b.bottom+Math.min(tol,4))return true;}}return false;}
@@ -4558,7 +4564,7 @@ const Kit=(function(){let mode=null,color='y',S=null,ANN={},U=[],R=[],PEND=null,
   if(!drag.active){if(dist>10){clearTimeout(drag.tm);drag=null;}return;}e.preventDefault();if(dist>(drag.stylus?6:4))drag.moved=true;if(drag.moved)dragMove(t.clientX,t.clientY);},{passive:false});
  document.addEventListener('touchend',e=>{if(!drag||!drag.touch)return;const d=drag;drag=null;clearTimeout(d.tm);stopAS();const t=e.changedTouches[0];clearPre(d.B);
   if(d.active){if(d.moved){e.preventDefault();dragEnd(d,t.clientX,t.clientY);return;}
-   if(d.pen){const rk=d.target&&d.target.closest&&d.target.closest('[data-rk="h"]');if(rk&&d.B.contains(rk)){e.preventDefault();push('형광펜 지우기 1개');group(rk).forEach(unwrap);commit(d.B);toast('펜슬로 형광펜 1개를 지웠어요',{level:'result',replace:true,action:undoBtn()});}return;}   /* ux4f 새 오류: 말없이 지워지지 않게 알림 + 되돌리기 */   /* 펜슬 톡(모드 없음): 칠한 곳이면 지우기, 아니면 보통 누르기(빈칸 열기 등) */
+   if(d.pen){const rk=d.target&&d.target.closest&&d.target.closest('[data-rk="h"]');if(rk&&d.B.contains(rk)){e.preventDefault();push('형광펜 지우기 1개');splitByLine(group(rk),rk).forEach(unwrap);commit(d.B);toast('펜슬로 형광펜 1개를 지웠어요',{level:'result',replace:true,action:undoBtn()});}return;}   /* ux4f 새 오류: 말없이 지워지지 않게 알림 + 되돌리기 */   /* 펜슬 톡(모드 없음): 칠한 곳이면 지우기, 아니면 보통 누르기(빈칸 열기 등) */
    e.preventDefault();tapAt(d.B,t.clientX,t.clientY,d.target,null,10);return;}
   if(!d.moved&&Date.now()-d.t0<400){e.preventDefault();tapAt(d.B,t.clientX,t.clientY,d.target,null,10);}},{passive:false});
  document.addEventListener('touchcancel',()=>{if(drag&&drag.touch)cancelDrag();});
