@@ -14,6 +14,7 @@ def _sep(a, b):
     try: return GLUE(a, b)
     except Exception: return ' '
 _EDGE = re.compile(r'^[^가-힣A-Za-z]+|[^가-힣A-Za-z]+$')
+_LIGHT = {'한다', '된다', '하는', '되는', '하여', '되어', '하고', '되고', '하며', '되며', '합니다', '됩니다', '하였다', '되었다', '했다', '됐다', '하면', '되면', '하지', '되지', '하기', '되기', '하므로', '되므로', '함', '됨', '할', '될', '한', '된'}
 _PART = {'은', '는', '을', '를', '의', '에', '과', '와', '도', '로', '으로', '에서', '에게', '까지', '부터', '이며', '이고', '이다', '입니다', '습니다', '니다'}   # 줄 첫머리에 홀로 설 수 없는 조사·어미('이'·'가'는 뺌 — '이 경우'·'가.' 번호)
 def build_glue(lines):
     """줄 안(끊기지 않은 자리)의 낱말 증거로 판정: 이어 붙인 꼴(x+y)이 줄 안 낱말로 띄어 쓴 꼴(x y)보다 많이 나오면 붙임 · 조사·어미로 시작하는 줄도 붙임.
@@ -50,6 +51,7 @@ def build_glue(lines):
         sp = big[(x, yc)]
         if pre[x + yc] > sp: return ''
         if ha and sp == 0 and (yc in _PART or (yc == '다' and tb[1:2] == '.')): return ''
+        if ha and sp == 0 and len(x) >= 2 and yc in _LIGHT and (pfx[x + '하'] + pfx[x + '되'] + pfx[x + '한'] + pfx[x + '된']) >= 1: return ''   # '조절' | '된다' — 하다·되다가 붙는 낱말(줄 안에 '조절하…'·'조절되…'가 있을 때만)
         if ha and sp == 0:   # 끊긴 자리에서 한 글자 조각('자' | '유를' · '같' | '음을' · '사' | '용') — 붙인 꼴의 앞머리(4자까지)가 줄 안 낱말 앞머리로 3번↑
             c = x + yc
             if (len(x) == 1 and x not in _ONE_X and pfx[c[:4]] >= 3) or (len(yc) == 1 and yc not in _ONE_Y and tb[1:2] in ('', ' ', '.', ',', ')') and pfx[(x + yc)[-4:] if len(x) > 3 else c] >= 3 and len(x) <= 3): return ''
