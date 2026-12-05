@@ -611,7 +611,7 @@ def render_recall(x, ctx):
         out += f'<li class="mhd"><b class="mlab{_nlab(m.group(1))}">{inline(m.group(1), ctx)}</b> {sub([m.group(2)] + g[1:])}</li>'
     return out
 # ---- ux2 D04 ⭐ 시험포인트 구조화: '<연도>년 <n회>(…) <형식> "<문제>" → <답> — <근거> ⚠ 함정: …' 한 줄을 나눔(글자는 그대로 — 감싸기만)
-EXAM_RE = re.compile(r'^(?P<yr>[\d·]+년(?:\s*이전)?(?:\s*\(?\d+회\)?)?)(?P<mid>[^"“”→]{0,40}?)(?P<q>["“][^"“”]+?["”](?:의 \'[^\']+\')?)(?P<qx>(?:\s*\([^()]*\)|\s[^"“”→()]{1,14})?)(?P<arr>\s*→\s*)(?P<rest>.+)$')
+EXAM_RE = re.compile(r'^(?P<yr>(?:[\d·]+년(?:\s*이전)?(?:\s*\(?\d+회\)?)?|연도 미상(?:\([^()]*\))?))(?P<mid>[^"“”→]{0,40}?)(?P<q>["“][^"“”]+?["”](?:의 \'[^\']+\')?)(?P<qx>(?:\s*\([^()]*\)|\s[^"“”→()]{1,14})?)(?P<arr>\s*→\s*)(?P<rest>.+)$')
 EXAM_FMT = re.compile(r'(?:서술형?|빈칸|객관식|단답형?|T/F|그림)(?:\s?(?:단답|빈칸|서술))?')
 EXAM_SRC = re.compile(r'자료|p\.|JB 해설|JB 답|슬라이드|필기|원문|강의록')
 def _mk_ok(x):
@@ -633,17 +633,13 @@ def exam_parts(v):
     while i < len(rest):
         seg = rest[i:]
         if seg.lstrip().startswith('⚠'):
-            kind = 'trap'; nx = [x for x in (_d0pos(rest, ' ⚠', i + 2),) if x > 0]; end = min(nx) if nx else len(rest); j = end; p_ = i + 1
-            while True:   # 12-05 QA PHARM4 — ⚠ 함정 안의 ' — '에서 함정을 끊어 꼬리가 답 뒤로 떨어져 나가던 것: ' — ' 뒤가 근거(쪽·자료 — 접히는 조각)일 때만 끊음
-                q_ = _d0pos(rest, ' — ', p_)
-                if q_ < 0 or q_ >= end: break
-                if EXAM_SRC.search(rest[q_:end]): j = q_; break
-                p_ = q_ + 3
+            kind = 'trap'; nx = [x for x in (_d0pos(rest, ' ⚠', i + 2),) if x > 0]; j = min(nx) if nx else len(rest)   # 12-05 ⚠ 함정은 끝(다음 ⚠)까지 한 덩어리 — 함정 안의 ' — '에서 끊어 꼬리가 답 뒤로 떨어지거나 '근거 ▸'로 접히던 것(QA PHARM4 · 검수 OPATH)
         else:
             js = [x for x in (_d0pos(rest, ' ⚠', i + 3), _d0pos(rest, '⚠', i + 3)) if x > 0]; j = min(js) if js else len(rest)
             kind = 'src' if EXAM_SRC.search(rest[i:j]) else 'more'
         if not (kind == 'more' and not rest[i:j].strip(' —-·')): tail.append((kind, rest[i:j]))   # 10-23 QA — ⚠ 바로 앞 ' — '만 남은 조각(줄 끝 홀로 '—')은 버림
         i = j
+    if tail and tail[0][0] == 'src' and re.fullmatch(r'(?:정답\s*[:：]\s*)?(?:[①-⑩\d]{1,2}번?|[TFOX○×]|해설\s?참[조고])[\s.,)]*', _plain(a).strip()): tail[0] = ('more', tail[0][1])   # 12-05 검수 OPATH: 답 칸이 보기 번호·T/F·'해설참조'뿐이면 첫 설명 조각은 접지 않고 보임(답 글이 '근거 ▸' 안에 숨던 것)
     d = {'yr': m.group('yr'), 'mid': m.group('mid'), 'q': m.group('q'), 'qx': m.group('qx') or '', 'arr': m.group('arr'), 'a': a, 'tail': tail}
     if not all(_mk_ok(x) for x in [d['mid'], d['q'], d['qx'], d['a']] + [t for _, t in tail]) or not a.strip(): return None
     return d
