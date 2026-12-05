@@ -1182,6 +1182,10 @@ def lec_card(L, j, c):
             r_ = lecparse.render_recall(x, ctx); fk = 'R:' + k + ':' + fchash(c.get('en_raw', c['en']) + '|' + txt_of(r_))
             return top_li(r_, fk)
         h.append(f'<div class="co c-mem"><div class="ct">⚡ 암기{tip}<button class="memqz noann" data-memqz="1" aria-label="가리기"></button></div><ul>{"".join(mli(x) for x in c["recall"])}</ul></div>')
+    _nfg = sum(x.count('<div class="figs noann') for x in h)   # 12-05 그림 묶음이 둘 이상인 카드는 한두 장짜리 묶음을 작게(.fm · 넷 이상 .fm4 — 빌드 때 정함: CSS :has는 자리 지킴(q_pos)을 3px 흔듦)
+    if _nfg >= 2 and not _QS0.frozen(_QS0.quarter_of(SID)):
+        _fm = ' fm fm4' if _nfg >= 4 else ' fm'
+        h[:] = [x.replace('<div class="figs noann one"', f'<div class="figs noann one{_fm}"').replace('<div class="figs noann two"', f'<div class="figs noann two{_fm}"') for x in h]
     h.append('<div class="rvj noann"><button data-rv="o" aria-label="알아요"></button><button data-rv="x" aria-label="몰라요"></button></div></div></article>')
     thumb = ''
     if c['figs']:

@@ -46,9 +46,9 @@ body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.72 "Pretendar
 .ybadge.n3{background:var(--r3);color:#fff}.ybadge.n2{background:var(--r2);color:#fff}.ybadge.n1{background:var(--r1);color:#5C3D00}.ybadge.pr{background:#DDE7F5;color:#1D4E9E}.ybadge.sm{padding:1px 8px}.ybadge.sm b{font-size:13px}
 .qtext{font-size:16.5px;line-height:1.7}.qtext .ln.q1{font-weight:800;font-size:17.5px;margin-bottom:4px}.qtext .ln.q2,.qprev .ln.q2{font-weight:700}/* 12-05 문제 글이 여러 문단이어도 강조 */
 /* 12-05 카드 그림: 그림 묶음이 둘 이상인 카드는 한 장짜리 묶음을 작게(자리 덜 차지 — 누르면 크게) · 카드 끝 '다른 슬라이드' 작은 그림 줄 */
-.tc .tbody:has(.figs~.figs) .figs.one{grid-template-columns:minmax(0,360px)}.tc .tbody:has(.figs~.figs) .figs.one figure img{max-height:270px}
-.tc .tbody:has(.figs~.figs~.figs~.figs) .figs.one{grid-template-columns:minmax(0,300px)}.tc .tbody:has(.figs~.figs~.figs~.figs) .figs.one figure img{max-height:225px}
-.tc .tbody:has(.figs~.figs) .figs.two{grid-template-columns:repeat(2,minmax(0,300px))}
+.tc .figs.one.fm{grid-template-columns:minmax(0,360px)}.tc .figs.one.fm figure img{max-height:270px}
+.tc .figs.one.fm4{grid-template-columns:minmax(0,300px)}.tc .figs.one.fm4 figure img{max-height:225px}
+.tc .figs.two.fm{grid-template-columns:repeat(2,minmax(0,300px))}
 .figrest{margin:14px 0 10px;padding-top:8px;border-top:1px dashed var(--line)}.figrest .frh{font-size:12.5px;font-weight:700;color:var(--sub);margin-bottom:6px}.figrest .frh small{font-weight:500;color:var(--faint);margin-left:4px}
 .tc .figrest .figs.rest,.tc .figrest .figs.rest.one,.tc .figrest .figs.rest.two{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,190px));gap:8px;margin:0}
 .tc .figrest .figs.rest figure img{max-height:140px;width:100%;object-fit:contain}.tc .figrest .figs.rest figcaption{font-size:11.5px;padding:2px 6px}
