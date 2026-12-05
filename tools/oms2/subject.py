@@ -14,9 +14,9 @@ LECMAP = {'OSA': ('OSAi', 'Surgical Treatment of OSA(25)'),
           'TE': ('TEi', '구강악안면조직공학 및 조직공학을 이용한 골이식(25)'),
           'CMP': (None, 'Complications with Orthognathic Surgery(악교정수술의 합병증) — 강의자료 대기'),
           'FG': (None, 'Orthognathic Surgery and Facial Bone Reconstruction Using FACEGIDE System — 올해 강의 없음(기출 참고)'),
-          'RHN': (None, 'Rhinoplasty 보형물(옛 최진영 악안면영역 심미수술) — 올해 강의 없음(기출 참고)'),
+          'RHN': ('RHNi', '악안면영역의 심미수술 II — Rhinoplasty · Blepharoplasty · Fat grafting · Liposuction · Scar revision(26)'),   # 12-05 261111 양훈주 32쪽 — 옛 '강의 없는 키 RHN(Rhinoplasty 보형물 · 최진영 20년 기출 R01)'이 26 심미수술 II 강의가 됨(키 그대로 — 기록 유지)
           'LOAD': (None, 'Loading Protocol(한정준 — 2022년 4Q 수업 · 지금은 3Q 구강악안면외과학 1) — 4Q 강의 없음(기출 참고)')}
-LEC_ORDER = ['OSA', 'AES', 'MMA', 'POPA', 'SOFT', 'BONE', 'TE', 'CMP', 'FG', 'RHN', 'LOAD']   # 26 수업 날(AES 11/09)·25 수업 표(11/03 OSA · 11/10 MMA · 11/17 POPA · 11/24 연조직 · 12/01 골조직 · 12/08 조직공학 · 12/15 합병증) 날짜 차례 · 강의 없는 키는 끝
+LEC_ORDER = ['OSA', 'AES', 'RHN', 'MMA', 'POPA', 'SOFT', 'BONE', 'TE', 'CMP', 'FG', 'LOAD']   # 26 수업 날(AES 11/09)·25 수업 표(11/03 OSA · 11/10 MMA · 11/17 POPA · 11/24 연조직 · 12/01 골조직 · 12/08 조직공학 · 12/15 합병증) 날짜 차례 · 강의 없는 키는 끝
 LEC_IMG_ROOT = J.work('OMS2', 'lec') + '/'
 def lec_img_path(k, p):
     d = LECMAP[k][0]
@@ -24,7 +24,7 @@ def lec_img_path(k, p):
 FORCE_PAGES = {}
 PAGE_LABEL = {}
 IMG_ALIAS = {}   # 25 보조 키 → 26 키 — 26 자료가 오면 <KEY>5(RULES 14 b · SKILL C) · AES는 25 자료 없음(26 새 강의)
-PROF_LEC = {'최진영': ['OSA', 'MMA', 'POPA', 'FG', 'AES', 'RHN'], '양훈주': ['AES'], '박주영': ['SOFT', 'BONE', 'TE'], '서병무': ['CMP'],
+PROF_LEC = {'최진영': ['OSA', 'MMA', 'POPA', 'FG', 'AES', 'RHN'], '양훈주': ['AES', 'RHN'], '박주영': ['SOFT', 'BONE', 'TE'], '서병무': ['CMP'],
             '황순정': ['SOFT'], '한정준': ['LOAD']}   # 최진영 AES·RHN = 옛 '악안면영역 심미수술'(2020년까지) 출제 · 황순정 = 2018년까지 연조직·골이식(2019부터 박주영) · 한정준 = 2022 4Q Loading Protocol
 PROF_ORDER = ['최진영', '양훈주', '박주영', '서병무', '한정준', '황순정']
 COVER = {'최진영': 13, '양훈주': 26, '박주영': 19, '서병무': 20, '황순정': 13, '한정준': 22}   # JB 괄호·칸의 그 교수 첫 해(최진영 심미수술 (2020, 2013) · 박주영 2019 첫 강의 · 서병무 "2020 부터 복원됨" · 양훈주 = 기출 없음)
@@ -49,7 +49,7 @@ MENT_ALL = ('25판 멘트: "2024: 총 16 문제 복원됨. 최진영 pf: 9 문�
             '24판 멘트: "2023: 총 25 문제로 추정, 6 문제는 pf.한정준 3Q 내용으로 생략" · "각 교수님별로 작년문제를 가장 앞에 수록하였고, 중복 문제는 짤 표시 후 이전 년도에서 삭제" · "2021: 총 15 문제 … POPA 와 Faceguide 시스템은 2021 에 처음 강의" / '
             '23판 멘트: "작년에는 총 18 문제: 박주영 교수님 6 문항 (미복원 1 문항)+최진영 교수님 5 문항+서병무 교수님 5 문항 (미복원 1 문항)" · "Pf 최진영 “Maxillofacial esthetic Surgery”가 사라지고 새로운 강의 2 개가 생겼습니다. POPA(211101)와 Faceguide 시스템(211108)"(2021년) · '
             '"[참고: 악안면영역 심미수술 (21,22,23 년도 강의 안하심)]" · "최진영 - Surgical treatment of snoring and OSA 강의는 2019 년 처음 하신 강의가 아니라 계속 최진영 교수님이 하시던 강의"(2019년)')
-NOIMG_PAGES = {'MMA': [78]}   # 교수님 본인 연락처 쪽(RULES 8) — 25 MMA 끝 쪽 'Thank you … jinychoi@snu.ac.kr'(최진영 교수님 전자우편 · 글층·OCR 검색 '@'·전화·Tel·010 — 다른 쪽 없음) · 공개 여부는 사용자 확인
+NOIMG_PAGES = {}   # 12-05 사용자 '묻지 말고 그냥 다 공개' — 보류 풀림(옛 MMA 78) · 옛 글: 교수님 본인 연락처 쪽(RULES 8) — 25 MMA 끝 쪽 'Thank you … jinychoi@snu.ac.kr'(최진영 교수님 전자우편 · 글층·OCR 검색 '@'·전화·Tel·010 — 다른 쪽 없음) · 공개 여부는 사용자 확인
 # 11-16 출제 연도별 출제 교수(그 해 그 강의 문항을 낸 교수) — 근거(guide/handoff/YEARPROF_BRIEF.md · 보고 work/OMS2/jb/R_JB_OMS2.md 2절):
 #   24·23·22 = 25판 교수 머리 '[최진영 교수님]'·'[박주영 교수님]'·'[서병무 교수님]'(+ 24·23판 '<I> 최진영 교수님 Part' 등 · 수업 표 23·24·25판)
 #   21·20 = 24·23판 교수별 칸('★★2021 년 기출★★' 등) + 23판 멘트 "교수님별로 분류되어 내려왔고, ‘황순정 -> 박주영’ 변동 외에는 계속 강의하던 교수님께서 강의"

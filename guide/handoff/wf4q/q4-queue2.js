@@ -48,6 +48,21 @@ SAVED.E = { steps: [
 ] }
 // 12-05 F = ANAT4 표로 된 JB 답 그림 조각(검수 담당 보고 — jb_crops.json 없음 · 표 답이 열 구분 없이 한 줄씩 이어져 보임)
 SAVED.F = { steps: [{ label: 'JB 그림 조각 ANAT4(표 답)', kind: 'jf', args: { small: [{ sid: 'ANAT4', dir: 'anat4', ids: ['B02', 'B05', 'B08', 'B13', 'B14', 'B15', 'B16', 'B17', 'B18', 'B20', 'B23'], note: '이 과목은 문제 그림이 아니라 **표로 된 JB 답**이 대상(12-05 검수 보고): 글층이 표의 열을 잃어 답이 열 구분 없이 한 줄씩 이어져 보임(예 B20 = 신경 셋이 한 줄, 그 뒤 근육 1~6 · B15 = 절단 14와 보존 11이 경계 없이 25줄 · B05 = [maxillary a.] 머리 밑에 신경 가지가 섞임) → 답 쪽 원본 표를 그림 조각(a = 답 쪽)으로 붙임(표 전체가 잘리지 않게 · 여러 쪽에 걸치면 조각 여러 개) · 문제 쪽(q)에는 답 표를 넣지 않음 · 표가 아닌 문항은 note에 까닭을 적고 그대로.' }], rad: [] } }] }
+// 12-05 G·H = 새 26 자료(사용자 12-05 "26년도 강의자료 몇개 추가했으니 마찬가지로 작업") — GERI4 BIO(오규영 Hallmarks of Aging 16쪽 · 이재일 → 오규영)·PRO(곽재영 34쪽) / OMS2 RHN(양훈주 심미수술 II 32쪽 — 옛 '강의 없는 키 RHN'이 26 강의가 됨)
+const PR1205 = ' · 예상 pr = RULES 14 c ⑥ 8(12-05 새 글 — 상·중·하 = 나올 가능성 순위 · 상 = 활성의 1/4~1/3 · 하도 씀 · guide/handoff/PR_RANK_BRIEF.md) · 쪽 그림은 모두 공개(12-05 — 연락처 쪽 보류 없음)'
+SAVED.G = { steps: [
+  { label: 'GERI4 정리본(26 BIO PRO)', kind: 'notes3', args: { subjects: [{ sid: 'GERI4', dir: 'geri4', ko: '노인치과학', v2: true, nomat: [], nomat_written: true, lecs: [
+    { key: 'BIO', br: '가', aux: 'BIO5', note: '교수 바뀜: 26 = 오규영 Hallmarks of Aging(261119 · 16쪽 — 표지 필기 "단백질 이름을 외우고 이럴 …"부터 수업 말 필기를 꼭 읽음: 출제 방식 예고·강조) · 25 = 이재일 노화의 생물학(251120 · 79쪽 = 보조 키 BIO5 — 덱이 완전히 다름) · JB 기출 = 이재일 24년(B01~B08·Z01·Z02 등 BIO 몫 — R_JB 2절): 26 덱에 근거가 있으면 26 ⭐, 없으면 📜 25 기출 근거 ⭐ 줄만(RULES 14 a) · 오규영 = 이 과목 첫 출제(다른 과목 OPATH 기출·프로필 guide/prof/오규영.md 참고 — 꼴 불확실) · 같은 과목 끝난 강의 SYS·PER(26) — 손대지 않음 · DEN·OMF·OSC(25 자리 표시)도 손대지 않음' + PR1205 },
+    { key: 'PRO', br: '가', aux: 'PRO5', note: '곽재영(같은 교수) · 26 261126 노인환자의 보철치료 34쪽(25 251204 34쪽 = 보조 키 PRO5 — 25↔26 쪽 대조표 work/GERI4/upd26/PRO_cmp26.md 먼저) · p.1 "시험 강조 페이지:"·p.20 "기말고사 내…" 같은 시험 필기를 빠짐없이 · JB 기출 R01~R08 등 PRO 몫(R_JB 2절) · 같은 과목 끝난 강의 SYS·PER(26) — 손대지 않음' + PR1205 },
+  ] }] } },
+  { label: 'GERI4 예상(BIO PRO)', kind: 'pred', args: { subjects: [{ sid: 'GERI4', dir: 'geri4', ko: '노인치과학', groups: [['BIO'], ['PRO']], note: 'BIO·PRO = 26 정리본 방금 끝(12-05) · BIO = 오규영 첫 출제(RULES 14 c ⑥ 8 첫 출제 교수 — 옛 이재일 24년 축 참고 · 꼴 불확실) · SYS·PER 예상은 앞서 끝남(그 블록은 건드리지 않음) · DEN·OMF·OSC(25 자리 표시)는 묶음에서 뺌' + PR1205 }] } },
+] }
+SAVED.H = { steps: [
+  { label: 'OMS2 정리본(26 RHN = 심미수술 II)', kind: 'notes3', args: { subjects: [{ sid: 'OMS2', dir: 'oms2', ko: '구강악안면외과학2', v2: true, nomat: [], nomat_written: true, lecs: [
+    { key: 'RHN', br: '가', note: '키 RHN = 26 양훈주 악안면영역의 심미수술 II(261111 · 32쪽 — Rhinoplasty · Blepharoplasty · Autologous fat grafting · Liposuction · Scar revision) · 글층 한글이 깨진 PDF — 전 쪽 이미지를 Read로(OCR은 보조) · 지금 tools/oms2/lec_RHN.txt는 옛 강의 없는 키 안내 카드(머리 줄만 26으로 바꿔 둠) — 26 덱 흐름으로 새로 씀(옛 안내 카드·⚡ 2줄은 Rhinoplasty 보형물 카드의 📜·⭐로 옮김) · JB 기출 = R01(20년 최진영 silicone vs goretex 장단점 — tier C 옛 교수): 26 덱 Rhinoplasty 쪽에 근거가 있으면 26 ⭐, 없으면 📜 · 같은 강의 묶음 AES(심미수술 I · 26)는 끝남 — 손대지 않음 · 양훈주 = 출제 이력 없음(첫 출제 — 프로필 guide/prof/양훈주.md가 있으면 읽음) · 다른 강의(OSA·MMA 25 임시본 · POPA·SOFT·BONE·TE 자리 표시 · CMP·FG·LOAD)는 손대지 않음' + PR1205 },
+  ] }] } },
+  { label: 'OMS2 예상(RHN)', kind: 'pred', args: { subjects: [{ sid: 'OMS2', dir: 'oms2', ko: '구강악안면외과학2', groups: [['RHN']], note: 'RHN = 26 심미수술 II 정리본 방금 끝(12-05) · 양훈주 첫 출제(RULES 14 c ⑥ 8 첫 출제 교수 — 옛 최진영 20년 축 R01·AES E01·E02 참고 · 꼴 불확실) · 다른 강의 예상 블록은 건드리지 않음' + PR1205 }] } },
+] }
 const AK = typeof args === 'string' ? args.replace(/[^A-Za-z0-9:\-]/g, '').split(':') : null   // 글자가 따옴표째('"A"') 올 수 있음
 const ARGS = AK ? SAVED[AK[0]] : args
 const MODEL = AK ? (AK[1] || null) : (args && args.model) || null

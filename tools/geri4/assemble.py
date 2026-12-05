@@ -59,7 +59,7 @@ def find(ed, sec, num):
 
 # ---------- 2. canonical questions ----------
 # 강의별 담당(26 담당 · 26 자료가 없는 강의는 25 담당 — RULES 13 10-26 'LK_PROF = 26 담당')
-LK_PROF = {'SYS': '조영단', 'PER': '이용무', 'BIO': '이재일', 'DEN': '임영준', 'PRO': '곽재영', 'OMF': '명훈', 'OSC': '김성민'}
+LK_PROF = {'SYS': '조영단', 'PER': '이용무', 'BIO': '오규영', 'DEN': '임영준', 'PRO': '곽재영', 'OMF': '명훈', 'OSC': '김성민'}
 QPROF = {f'L{i:02d}': '류인철' for i in range(1, 5)}   # 전임 교수 문항(강의 연결 교수와 다름 — 3Q GERI 조현재 꼴)
 KC, KM = '외과모음·김성민', '외과모음·명훈'
 G = [
