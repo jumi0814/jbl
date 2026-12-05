@@ -1138,11 +1138,12 @@ def lec_card(L, j, c):
                 return f'<li class="exrow"><span class="ey">{ychips(v[0])}</span> {r_}</li>' if r_ else f'<li><span class="ey">{ychips(v[0])}</span> {lecparse.render_block(v[1], ctx) if len(v[1]) > 150 else lecparse.inline(v[1], ctx)}</li>'
             h.append('<div class="co c-exam"><div class="ct">⭐ 시험포인트 <small>이 카드에서 나온 문제 ' + str(len(exbuf)) + '개</small></div><ul class="exlist">' + ''.join(exli(v) for v in exbuf) + '</ul></div>')
         exbuf.clear()
-    nsec = False; usec = False
+    nsec = False; usec = False; lastk = False
     _cst = '⭐' if (c['jb'] or any(t_ == 'E' for t_, _ in c['body'])) else '💬'   # 10-23 소제목 ★ → 화면 ⭐(기출 카드)/💬 — 원고 글자는 그대로
     for t, v in c['body']:
         if t != 'E': flush_ex()
         if t not in ('b', 'b2'): prevb = None
+        prevk, lastk = lastk, (t == 'K')
         if t == 'K':
             ks = lecparse.key_split(v)
             if len(v) > 180: KEYLONG[k] = KEYLONG.get(k, 0) + 1
@@ -1150,6 +1151,8 @@ def lec_card(L, j, c):
                 key = ks[0]; h.append(f'<div class="co c-key"><div class="ct">🔑 핵심</div>{lecparse.render_keybox(ks[0], ctx)}{lecparse.render_key_rest(ks[1], ctx)}</div>')   # 12-05 사용자 '정리본의 핵심 파트가 자꾸 두개로 나뉘어' — 긴 🔑의 나머지 조각(.krest)도 같은 🔑 상자 안에(예전엔 상자 밖 본문 줄)
                 curb = {'h': '', 'items': list(ks[1])}; blocks.append(curb)
             else: key = v; h.append(f'<div class="co c-key"><div class="ct">🔑 핵심</div>{lecparse.render_keybox(v, ctx)}</div>')
+            if prevk and len(h) >= 2 and h[-2].startswith('<div class="co c-key">') and h[-1].startswith('<div class="co c-key"><div class="ct">🔑 핵심</div>'):   # 12-05 사용자 '핵심 파트가 자꾸 두개로 나뉘어' — 한 카드에 = 줄이 이어서 둘이면 🔑 상자 하나에(예전엔 줄마다 상자 — OPATH 36장 등)
+                _k2 = h.pop()[len('<div class="co c-key"><div class="ct">🔑 핵심</div>'):-len('</div>')]; h[-1] = h[-1][:-len('</div>')] + _k2 + '</div>'
         elif t == 'h': h.append(f'<h4 class="sh">{lecparse.inline(v.replace("★", _cst), ctx)}</h4>'); curb = {'h': v.replace('★', _cst), 'items': []}; blocks.append(curb); nsec = bool(re.match(r'^\s*\{n:', v) or lecparse.SRCN.search(v) or re.match(r'^\s*필기', v)); usec = ('usec' if re.match(r'^\s*(?:\{n:)?\{u:', v) else 'usec esec' if re.match(r'^\s*(?:\{n:)?\{e:', v) else '')   # 10-09 소제목 전체가 26 새 내용 → 아래 항목 왼쪽 초록 줄(배지는 머리 앞에만)   # 10-09 소제목 전체가 필기 → 아래 항목은 ✍ 없이(머리 앞에만)
         elif t == 'b':
             st_ = None; C_ = lecparse.CIRC; v0 = v.lstrip()[:1]

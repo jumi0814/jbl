@@ -478,7 +478,7 @@ M: 처치: ① 추가 주입 ✗(주입 중단) ② 그래도 진정 ✗이면 {
 - 총 투여량이 {r:3mg} 초과되지 않도록 해야 함.
 F: 46
 E: SD05 | 24년 단답 "Flumazenil에 의해 가역되는 약물들은?" → BDZ 계열 — p.46 Flumazenil = {r:Benzodiazepine receptor}에 경쟁적 길항제 → BZD 계열(-zolam · -pam: midazolam · triazolam · diazepam · lorazepam) ⚠ 함정: propofol·ketamine·dexmedetomidine은 가역제 없음(p.64 필기)
-E: SD11 | 23년 단답(보기: diazepam, propofol, ketamine, demethedimine) "antagonist 있는 것?" → Diazepam, (Dexmedetomidine) — p.46 flumazenil = BZD receptor 길항제 → diazepam(BZD) · {n:p.64 필기 'propofol, ketamine, dexmedetomidine 모두 가역제가 없습니다'} ⚠ JB 답의 괄호 (Dexmedetomidine)는 26 자료와 어긋남 — 자료상 길항제가 있는 보기는 diazepam뿐('demethedimine'은 복원 오타 추정)
+E: SD11 | 23년 단답(보기: diazepam, propofol, ketamine, demethedimine) "antagonist 있는 것?" → Diazepam, (Dexmedetomidine) — p.46 flumazenil = BZD receptor 길항제 → diazepam(BZD) · {n:p.64 필기 'propofol, ketamine, dexmedetomidine 모두 가역제가 없습니다'} ⚠ JB 답의 괄호 (Dexmedetomidine)는 26 자료와 어긋남: 자료상 길항제가 있는 보기는 diazepam뿐('demethedimine'은 복원 오타 추정)
 E: SD13 | 22·21년 단답 "BZD의 가역제 고르기" → flumazenil — p.46 {r:Flumazenil} = Benzodiazepine receptor 경쟁적 길항제 · p.16 비교표 Reversible 행 midazolam Yes(플루마제닐)
 E: SD20 | 22년 객관식(4지) "가역제가 존재하는 것은? 1) Propopol 2) Midazolam 3) Triazolam 4) Dexemetomidine" → 2),3), ( 4)는 애매 ) — p.46 flumazenil(BZD 길항제) → midazolam·triazolam · ⚠ 4) dexmedetomidine: {n:p.64 필기 '모두 가역제가 없습니다' · p.31 필기 '단, 가역제는 없습니다'} → 26 자료 기준 ✗ (JB 답의 '애매'는 자료로 정리됨)
 E: SD37 | 20년 단답(보기 4약) "Midazolam, Ketamine, Dexmedetomidine, Propofol 중 가역제가 없는 것은?" → ketamine, dexmedetomidine, propofol — {n:p.64 필기 'propofol, ketamine, dexmedetomidine 모두 가역제가 없습니다'} · p.46 flumazenil은 midazolam(BZD)의 길항제 · p.16 Reversible 행
@@ -520,7 +520,7 @@ F: 49
 - {n:세균 증식 위험이 높기 때문에 개봉 후 6시간 이내 써야 함 — 실제로 로컬에서 이 사항을 지키지 않았다가 sepsis로 몇 명이 사망}.
 F: 50
 E: SD12 | 22년 객관식(5지) "프로포폴에 대한 설명 중 옳은 것은? 1) Gaba a receptor에서 bzd와 같은 곳에 결합 2) … beta subunit의 두번째 tm domain에 결합 3) … opening channel frequency 증가 4) … 5) … 닫혀 있던 channel 열어준다" → 2) — p.47 propofol = GABA 수용체에 결합하여 염소이온 통로의 GABA 활성 개방구의 개방을 강화 · p.35 propofol = General anaesthetics site(BZD site와 다른 자리) ⚠ 정답 2)의 'beta subunit 두 번째 TM domain'은 슬라이드에 없음 — JB 해설이 인용한 논문(Nat Chem Biol 2013)이 근거 (근거 없음 — 자료 밖)
-E: SD14 | 22·20년 단답 "정주 시 극심한 통증이 발생하는 약물은?" → propofol — p.50 {r:비수용성} · 정주 시 극심한 혈관통 유발 가능 → 큰혈관에 주사 · lidocaine 0.5~1mg/kg 미리 ⚠ 함정: 같은 쪽(p.47·50)에서 묻는 방향이 바뀜 — 혈관통 → 약 / 우유색·6시간 → 약({jb:SD21})
+E: SD14 | 22·20년 단답 "정주 시 극심한 통증이 발생하는 약물은?" → propofol — p.50 {r:비수용성} · 정주 시 극심한 혈관통 유발 가능 → 큰혈관에 주사 · lidocaine 0.5~1mg/kg 미리 ⚠ 함정: 같은 쪽(p.47·50)에서 묻는 방향이 바뀜: 혈관통 → 약 / 우유색·6시간 → 약({jb:SD21})
 E: SD21 | 21·20년 단답 "우유 같은 흰색 약제로 세균 증식의 위험성 때문에 개봉 후 6시간 이내에 사용해야 하는 것은?" → propofol — p.47 {r:우유같은 흰색} · {r:1.2% purified egg phosphatide → 세균 증식 가능} · p.50 {r:개봉 후 6시간 이내 사용}
 P: {e:p.47 "여기부터는 시험문제에 나올 것만 말하겠습니다." (라고 하셨지만..)}
 P: {n:수업에서 읽으신 줄(노란 형광): p.47 1.2% purified egg phosphatide → 세균 증식 가능 / p.49 30-60초 후에 진정상태를 유발 · 정주 시 분포 반감기가 2-8분으로 회복이 빠름 / p.50 개봉 후 6시간 이내 사용}

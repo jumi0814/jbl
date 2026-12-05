@@ -117,6 +117,7 @@ def _ntw_close(h):
         core = re.sub(r'^[\s.,;:·)\]}]+', '', t)
         core = re.sub(r'^\(\s*pp?\.\s?\d[^()]{0,20}\)[\s.,;:·]*', '', core)   # 11-27 필기 구간 바로 뒤 '(p.71 필기)' 쪽 인용은 앞 줄 끝에(QA RAD 3 — 강의 내용으로 보고 줄을 바꾸던 것)
         brk = len(re.sub(r'[\s.,;:·)\](}—–\-→=!?\'"“”…/]+', '', core)) >= 2 and not _NTB_JOSA.match(t.lstrip())
+        if brk and rest.lstrip().startswith(')') and '(' in out.rsplit('<span class="ntw"', 1)[0][-3:]: brk = False   # 12-05 괄호 안 짧은 필기 풀이 '(…{n:…})' 뒤는 줄을 바꾸지 않음(닫는 괄호가 필기 끝을 보여 줌 — OMS2 MMA '… rotation) ⏎ + 혀 절제술')
         if brk:
             m = re.match(r'^((?:\s|[.,;:·)\]/—–→=]|\((?:\s|<span class="pg">)*pp?\.\s?\d(?:[^()<]|<span class="pg">|</span>){0,30}\)|</[^>]+>|<span class="nwd">[^<]*</span>|<wbr>|<button\b[^>]*>.*?</button>)*)', rest, re.S)   # 쪽 인용 칩·구분 기호(· — → /)는 앞 줄 끝에(10-09 다음 줄이 '·'·'→'로 시작하던 것)
             out += '</span>' + m.group(1) + '<br class="ntb">' + rest[m.end():]   # 글자(띄어쓰기 포함) 그대로
@@ -497,7 +498,7 @@ def key_split(v):
             ps = segments(v)
             if ps and ps[0] != '→': pieces = _rebalance(ps)
     if not pieces or len(pieces) < 2: return None
-    if not (len(pieces) > 4 or _nl(v) > 180): return None
+    if not (len(pieces) > 4 or len(_plain(v)) > 180): return None   # 12-05 길이 = 보이는 글자({r:}·**·== 표시 글자 빼고 — GERI4 SYS 172자가 184자로 세어져 나뉘던 것)
     return pieces[0], pieces[1:]
 def render_key_rest(pieces, ctx):
     """상자 밖으로 내린 🔑 조각: '라벨: 내용'은 소제목(h4.sh) + 항목, 나머지는 항목 — ux2 D01 div.krest로 감쌈(압축 보기에서도 보임)"""

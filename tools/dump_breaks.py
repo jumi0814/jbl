@@ -1,5 +1,5 @@
 """정리본 원고 줄이 화면에서 어디서 끊기는지(자동 줄바꿈·목록 나눔) 덤프 — 줄바꿈 검토용(10-04 사용자 '줄바꿈이 이상한 곳 전수').
-  .venv/bin/python tools/dump_breaks.py <SID> [강의키]   → work/review_breaks/<SID>.md
+  .venv/bin/python tools/dump_breaks.py <SID> [강의키]   → work/review_breaks/<SID>.md(강의 키를 주면 <SID>_<키>.md — 12-05)
 화면 규칙 그대로(build4와 같은 함수): '-' = render_item · '=' = key_split(🔑 + 나머지) · 'U:' 150자↑ render_block · 'P:' render_key · 'E:' render_exam.
 나뉘는 줄만 적음: 원고 줄(파일:줄) → 화면 조각(한 줄에 하나, 들여쓰기 = 목록 깊이)."""
 import os, sys, re, html, collections
@@ -40,5 +40,5 @@ for f in sorted(os.listdir(D)):
         out.append(f'### {f}:{i}\n원고: `{ln}`\n화면:\n' + '\n'.join('    ' + p for p in ps) + '\n')
 out.append('\n## 나뉘지 않은 긴 줄(170자↑ 한 덩어리 — 읽기 어려우면 / 로 나눌 자리 검토)\n' + ('\n'.join(LONG) or '없음'))
 os.makedirs(os.path.join(ROOT, 'work', 'review_breaks'), exist_ok=True)
-p = os.path.join(ROOT, 'work', 'review_breaks', f'{SID}.md'); open(p, 'w', encoding='utf-8').write('\n'.join(out))
+p = os.path.join(ROOT, 'work', 'review_breaks', f'{SID}_{ONLY}.md' if ONLY else f'{SID}.md'); open(p, 'w', encoding='utf-8').write('\n'.join(out))
 print(SID, '나뉘는 줄', n, '→', p)
