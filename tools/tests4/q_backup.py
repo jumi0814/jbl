@@ -109,7 +109,8 @@ with sync_playwright() as p:
         ok(len(olds) == 1 and 'A 옛 글' in olds[0]['v'] and olds[0]['why'] == '되살리기 전', f"{q} ③ 지금 있던 것은 밀린 판으로 감(지운 것 0) {[(o['why'], o.get('dev')) for o in olds]}")
         ok(pg.evaluate("(document.querySelector('#rold summary')||{}).textContent||''").find('1개') >= 0, f'{q} ③ 목록 다시 그림')
         bf = pg.evaluate("__h.bakFile().old||[]"); ok(len(bf) == 1 and bf[0]['k'] == key and 'id' not in bf[0], f'{q} ③ 백업 파일에 밀린 판 포함({len(bf)}줄)')
-        n1 = pg.evaluate("([k,v])=>__h.xsOldIn([{k,v,at:1794000000000,why:'다른 기기에서 지워짐',dev:'맥'}])", [key, old_v]); n2 = pg.evaluate("([k,v])=>__h.xsOldIn([{k,v,at:1794000000000,why:'다른 기기에서 지워짐',dev:'맥'}])", [key, old_v])
+        ta = pg.evaluate("Date.now()-864e5")   # 12-07 고정 시각(1794000000000 = 11-06)이 30일 정리 기한을 넘겨 첫 줄이 바로 지워지던 시험 쪽 시한폭탄 — 하루 전 시각으로
+        n1 = pg.evaluate("([k,v,t])=>__h.xsOldIn([{k,v,at:t,why:'다른 기기에서 지워짐',dev:'맥'}])", [key, old_v, ta]); n2 = pg.evaluate("([k,v,t])=>__h.xsOldIn([{k,v,at:t,why:'다른 기기에서 지워짐',dev:'맥'}])", [key, old_v, ta])
         ok(n1 == 1 and n2 == 0, f'{q} ③ 백업 파일의 밀린 판을 받음(같은 줄은 한 번만) {n1}·{n2}')
         pg.evaluate("([k,v])=>__h.xsOld([{k,v,at:Date.now()-40*864e5,why:'오래됨'}].concat(Array.from({length:205},(_, i)=>({k:k+'.z'+i,v,why:'많음'}))),true)", [key, old_v]); pg.wait_for_timeout(500)
         olds = pg.evaluate("__h.xsOldLoad()"); ok(len(olds) == 200 and not any(o['why'] == '오래됨' for o in olds), f'{q} ③ 30일·200줄 넘으면 정리({len(olds)}줄 · 오래된 것 {sum(1 for o in olds if o["why"] == "오래됨")})')
