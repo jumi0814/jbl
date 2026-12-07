@@ -570,7 +570,9 @@ body.focus:not(.d-home) #stage:not(.wide){max-width:960px}
 #stage.quiz .k.qzk.show{background:#FFF3C8;border-radius:4px;cursor:pointer}
 #stage.quiz.qzfix .k.qzk:not(.show){display:inline-block;width:3em;min-width:3em;height:1.25em;overflow:hidden;white-space:nowrap;vertical-align:-.2em}
 button.qzchip{cursor:pointer;font:inherit;font-size:12px!important;font-weight:700;background:#fff!important;border:1px dashed #89857F!important;color:#393734!important;flex:none;align-self:center}button.qzchip.all{border-style:solid!important;color:var(--sub)!important}
-.thead>.qzchip{margin-top:6px}#lmini #lmqz.on{background:#393734!important;color:#fff!important;border-color:#393734!important}
+.thead>.qzchip{margin-top:6px}
+/* 12-07 사용자 '빈칸빵의 테이프 열릴 때마다 카드의 상단부분이 밀리고 위치 조금씩 바뀌는 오류': 카드 머리 '▣ n/m 열림' 칩이 카드 번호 칸(격자 첫 열 — auto)에 들어가 있어 숫자가 바뀔 때마다 칩 폭(84~92px)이 첫 열 폭을 바꿔 제목이 좌우로 밀리고 줄이 다시 바뀜 → 칩은 머리 한 줄 전체(첫 열 폭에 안 들어감) · 숫자 폭 고정(tabular) · 칩 최소 폭 고정 */
+#stage .tc>.thead>.qzchip{grid-column:1/-1;justify-self:start}button.qzchip{font-variant-numeric:tabular-nums;min-width:7.9em;justify-content:center;text-align:center;box-sizing:border-box}#lmini #lmqz.on{background:#393734!important;color:#fff!important;border-color:#393734!important}
 #autopop .qzopt{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:0 0 4px 22px;font-size:12.5px;color:#D8D4CE}#autopop .qzopt select{font:inherit;font-size:12.5px;border-radius:6px;padding:1px 4px;border:0}#autopop label.in{display:inline-flex;padding:0}#autopop .apt{color:#B5B1AA;margin-top:6px}
 /* A06 모드 칩(형광펜·빈칸 모드 중 — 탭 줄 아래 가운데, 집중 모드는 오른쪽 위) · 모드 중 카드 점선 · 스크롤하는 동안 도구 막대 ✎ 하나 · ↶ 개수 배지 · 860 이하 아이콘 아래 라벨 */
 #kit #k-undo:disabled,#kit #k-redo:disabled{opacity:.6}#kit .ubn{font-size:10.5px;font-weight:800;margin-left:1px;vertical-align:super;line-height:1;color:#FFD980}#kit .ubn:empty{display:none}
