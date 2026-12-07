@@ -3,7 +3,7 @@
 <title>JBL 허브 · 3학년 4쿼터</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="JBL 허브"><meta name="theme-color" content="#FFFFFF"><link rel="apple-touch-icon" href="icon-192.png">
 <script>window.__RK_LOADED=true;/* 예전 HUB로 열어도 도구가 이중으로 뜨지 않게 함 — 이 파일은 도구를 내장 */
-window.__JBLQ=[];window.JBLHUB={build:"01c063f7",register:function(p){__JBLQ.push(['p',p]);},images:function(i,o,c){__JBLQ.push(['i',i,o,c]);},legacy:function(i,o){__JBLQ.push(['l',i,o]);}};</script>
+window.__JBLQ=[];window.JBLHUB={build:"1f1ad994",register:function(p){__JBLQ.push(['p',p]);},images:function(i,o,c){__JBLQ.push(['i',i,o,c]);},legacy:function(i,o){__JBLQ.push(['l',i,o]);}};</script>
 
 <style>
 :root{--paper:#F4F1ED;--card:#FFFFFF;--ink:#1A1815;--sub:#706C65;--line:#E0DCD7;--hero1:#0F4B4A;--hero2:var(--hero1);--acc:#0F5C5A;--accbg:#F1EEEA;--accb:#D8D4CE;--acct:#393734;
@@ -570,7 +570,9 @@ body.focus:not(.d-home) #stage:not(.wide){max-width:960px}
 #stage.quiz .k.qzk.show{background:#FFF3C8;border-radius:4px;cursor:pointer}
 #stage.quiz.qzfix .k.qzk:not(.show){display:inline-block;width:3em;min-width:3em;height:1.25em;overflow:hidden;white-space:nowrap;vertical-align:-.2em}
 button.qzchip{cursor:pointer;font:inherit;font-size:12px!important;font-weight:700;background:#fff!important;border:1px dashed #89857F!important;color:#393734!important;flex:none;align-self:center}button.qzchip.all{border-style:solid!important;color:var(--sub)!important}
-.thead>.qzchip{margin-top:6px}#lmini #lmqz.on{background:#393734!important;color:#fff!important;border-color:#393734!important}
+.thead>.qzchip{margin-top:6px}
+/* 12-07 사용자 '빈칸빵의 테이프 열릴 때마다 카드의 상단부분이 밀리고 위치 조금씩 바뀌는 오류': 카드 머리 '▣ n/m 열림' 칩이 카드 번호 칸(격자 첫 열 — auto)에 들어가 있어 숫자가 바뀔 때마다 칩 폭(84~92px)이 첫 열 폭을 바꿔 제목이 좌우로 밀리고 줄이 다시 바뀜 → 칩은 머리 한 줄 전체(첫 열 폭에 안 들어감) · 숫자 폭 고정(tabular) · 칩 최소 폭 고정 */
+#stage .tc>.thead>.qzchip{grid-column:1/-1;justify-self:start}button.qzchip{font-variant-numeric:tabular-nums;min-width:7.9em;justify-content:center;text-align:center;box-sizing:border-box}#lmini #lmqz.on{background:#393734!important;color:#fff!important;border-color:#393734!important}
 #autopop .qzopt{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:0 0 4px 22px;font-size:12.5px;color:#D8D4CE}#autopop .qzopt select{font:inherit;font-size:12.5px;border-radius:6px;padding:1px 4px;border:0}#autopop label.in{display:inline-flex;padding:0}#autopop .apt{color:#B5B1AA;margin-top:6px}
 /* A06 모드 칩(형광펜·빈칸 모드 중 — 탭 줄 아래 가운데, 집중 모드는 오른쪽 위) · 모드 중 카드 점선 · 스크롤하는 동안 도구 막대 ✎ 하나 · ↶ 개수 배지 · 860 이하 아이콘 아래 라벨 */
 #kit #k-undo:disabled,#kit #k-redo:disabled{opacity:.6}#kit .ubn{font-size:10.5px;font-weight:800;margin-left:1px;vertical-align:super;line-height:1;color:#FFD980}#kit .ubn:empty{display:none}
@@ -2760,7 +2762,7 @@ function toastErr(it){const w=$('#toasterr');if(!w)return;if(it.id){const o=docu
 /* build4가 docs/packs에 있는 팩 목록으로 바꿔 넣음 — 없는 팩은 불러오지 않음(404 방지) · null이면 전부 시도 */
 const READY=["OMS2", "CONS4", "IMPL4", "ANAT4", "HINS", "GERI4", "PHARM4", "RAD", "OPATH", "ESTH4"];
 /* 판 — HUB_BUILD(허브 코드 지문)는 모든 팩의 p.build와 같아야 함. PV = 팩 내용 지문(?v= 캐시 무효화 · F5) */
-const HUB_BUILD="01c063f7",PV={"OMS2": "320c09f4", "CONS4": "cbc8a6a5", "IMPL4": "180d9735", "ANAT4": "d76a4e3c", "HINS": "c54d325a", "GERI4": "645296e1", "PHARM4": "6d84543b", "RAD": "b10d4ec8", "OPATH": "fe84f454", "ESTH4": "434a248a"},PSZ={"OMS2": 2.9, "CONS4": 2.9, "IMPL4": 1.8, "ANAT4": 2.8, "HINS": 9.9, "GERI4": 2.8, "PHARM4": 5.6, "RAD": 8.0, "OPATH": 7.5, "ESTH4": 4.8};   /* PSZ = 팩 크기(MB, 첫 방문 진행 표시) */let STALE=false;
+const HUB_BUILD="1f1ad994",PV={"OMS2": "320c09f4", "CONS4": "cbc8a6a5", "IMPL4": "180d9735", "ANAT4": "d76a4e3c", "HINS": "c54d325a", "GERI4": "b5049ae5", "PHARM4": "6d84543b", "RAD": "b10d4ec8", "OPATH": "fe84f454", "ESTH4": "1fd3fa11"},PSZ={"OMS2": 2.9, "CONS4": 2.9, "IMPL4": 1.8, "ANAT4": 2.8, "HINS": 9.9, "GERI4": 3.2, "PHARM4": 5.6, "RAD": 8.0, "OPATH": 7.5, "ESTH4": 4.9};   /* PSZ = 팩 크기(MB, 첫 방문 진행 표시) */let STALE=false;
 const SUBJECTS=QC.subjects;   /* ux3 G3 셋째 값 = 짧은 이름(메뉴·홈 표·달력) */
 const PACKS={},IMGS={},imgWait={},LOADED={},IMGCH={},IMGNET={},IMGUSE=[];   /* 11-11 W3 IMGCH 묶음 → 그 묶음이 넣은 키 · IMGNET 네트워크로 받은 묶음(다시 받을 수 있는 것만 비움) · IMGUSE 최근에 쓴 강의 묶음(앞이 최근) */let CUR={s:null,d:null,t:null},MK={ok:{},ng:{},bm:{}};
 /* 채점 기록 mk.<S> = {ok:{id:1}, ng:{…}, bm:{…}} — 옛 형식({ok,ng}만)·깨진 값도 안전하게 */
