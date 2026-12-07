@@ -9,7 +9,7 @@ LECMAP = {'OSA': ('OSAi', 'Surgical Treatment of OSA(25)'),
           'AES': ('AESi', '악안면영역의 심미수술 I — Facial Skeletal Contouring(26)'),
           'MMA': ('MMAi', 'MMA(Maxillo-Mandibular Advancement)(25)'),
           'POPA': ('POPAi', 'New Paradigm in the treatment of dentofacial deformity: POPA(25)'),
-          'SOFT': ('SOFTi', '연조직이식 — 피부/점막이식(25)'),
+          'SOFT': ('SOFTi', '연조직이식 — 피부/점막이식(26)'), 'SOFT5': ('SOFT5i', '연조직이식 — 피부/점막이식(25)'),   # 12-07 26 = 261123 박주영(34쪽 · 25와 같은 덱에 11쪽 표시 차이)
           'BONE': ('BONEi', '구강악안면골이식(Bone graft for oral and maxillofacial area)(25)'),
           'TE': ('TEi', '구강악안면조직공학 및 조직공학을 이용한 골이식(25)'),
           'CMP': (None, 'Complications with Orthognathic Surgery(악교정수술의 합병증) — 강의자료 대기'),
@@ -23,7 +23,7 @@ def lec_img_path(k, p):
     return f'{LEC_IMG_ROOT}{d}/{p}.jpg' if d else None
 FORCE_PAGES = {}
 PAGE_LABEL = {}
-IMG_ALIAS = {}   # 25 보조 키 → 26 키 — 26 자료가 오면 <KEY>5(RULES 14 b · SKILL C) · AES는 25 자료 없음(26 새 강의)
+IMG_ALIAS = {'SOFT5': 'SOFT'}   # 25 보조 키 → 26 키 — 26 자료가 오면 <KEY>5(RULES 14 b · SKILL C) · AES는 25 자료 없음(26 새 강의)
 PROF_LEC = {'최진영': ['OSA', 'MMA', 'POPA', 'FG', 'AES', 'RHN'], '양훈주': ['AES', 'RHN'], '박주영': ['SOFT', 'BONE', 'TE'], '서병무': ['CMP'],
             '황순정': ['SOFT'], '한정준': ['LOAD']}   # 최진영 AES·RHN = 옛 '악안면영역 심미수술'(2020년까지) 출제 · 황순정 = 2018년까지 연조직·골이식(2019부터 박주영) · 한정준 = 2022 4Q Loading Protocol
 PROF_ORDER = ['최진영', '양훈주', '박주영', '서병무', '한정준', '황순정']
