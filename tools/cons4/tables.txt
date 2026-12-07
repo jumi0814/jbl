@@ -379,7 +379,7 @@ R: **재식 생물학·흡수 3형** | {u:Maintenance of healthy cementum and PD
 R: **구강 외 시간·성공률 높이기** | Resorption rate {r:10%}(30 mins) · {r:50%}(1 hour) · {r:95%}(2 hours) — Hjorting-Hansen 1966 | 성공률 높이기 7: Atraumatic extraction · no scraping {u:PDL/cementum} · moist · {u:No excessive occlusal trauma} · splint rigidity & time 최소 · replantation trauma↓ · extraoral {u:dry} time↓ | {u:Storage media type & extra-oral dry time} · older = slower replacement · IR 성공률 표 72~95 | {jb:R01}
 R: **자가이식·CARP 장점** | Auto-transplantation = from one site to another in the same individual | CARP over conventional: extra-oral time {u:< 8 mins} · donor root surface 손상↓ · close adaptation / 비교: fitness({u:no splint}) · blood & nutrient supply(less gap) · PDL viability({u:less surgery time mean 7.5 mins}) | JB 답의 한계(block bone → autogenous bone graft)는 26 상자에 없음 | {jb:T02}
 R: **CARP 7단계·모형** | CBCT measurement(donor 선택) → 3D printing 모형 → pre-surgical model surgery → bone preparation → extraction & transplant → suture/splint → post-op | DICOM → STL → RP machine (Z402) · 모형 A·B·C · RT and CARP {r:291 ± 287} μm · 11.5 : 9.2 = 22.0 : x → {r:17.6mm} | model surgery 5: Size · Depth · Direction · Fittability · Occlusion · CEJ dimension(ligature wire) | —
-R: **CARP 증례** | Park 13M #25→#14({u:3 Yrs F/U}) · {u:#28 20 Yrs F/U} · mesiodens {u:Post-21 Yrs} | {u:Post-11 Yr} 장기 추적 | 성장기 이식 뒤 {u:ankylosis} | —
+R: **CARP 증례** | Park 13M #25→#14({u:3 Yrs F/U}) · {u:#28 20 Yrs F/U} · mesiodens {u:Post-21 Yrs} | {u:Post-11 Yr} 장기 추적 | {u:ankylosis} — {n:성장기 이식 뒤} | —
 R: **안전한 발치·봉합** | Atraumatic Safe Extraction · Forcep Only ? | Periotome or #15 blade · Physics Forcep / Over-crown · X-figure · Criss-cross suture | Semi-rigid splint, if needed | —
 R: **지연 이식·제3대구치** | Delayed Transplantation = 2-stage(Nethander 1988) | #37 mob;+++ → 발치 → #38 to #37 after {r:1MN} · immature #38 {u:22 Yrs F/U} · 제3대구치 생존율 74~100% | sinus floor elevation과 동시 이식(J Endod 2011) | —
 R: **CARP 임상 팁·Suggestions** | Clinical tips for CARP transplantation 5 | {r:Two-three weeks} semi-rigid splint · donor intact PDL · recipient bone healthy & bulky · flap well approximated · RCT before or within {r:2 weeks} | closed apex RCT within 2-3 weeks · retro-filling during the transplant procedure · donor without periodontal disease only when not in function | {jb:R01}
@@ -398,7 +398,7 @@ R: 적용·선택 | {u:only when every other possible technique has failed or is
 R: 술식 | 9단계: Diagnosis → Obturation → Pre-Surgical Preparation → Extraction → Root End Sealing → Repositioning → Splint → Follow-up → Post-operative Care | CARP 7단계: CBCT measurement → 3D printing 모형 → model surgery → bone preparation → extraction & transplant → suture/splint → post-op care
 R: 고정 | Normally not needed(X-figure suture only) · wire-resin {u:1-3 weeks} · 제거 {u:2-3 weeks} later | {r:Two-three weeks} semi-rigid splint(if needed) · CARP는 less mobility → {u:no splint}
 R: RCT 시기 | RCT first before replantation if possible · {r:Not at the time of surgery} | before transplant or within {r:2 weeks}(팁) · closed apex within 2-3 weeks · retro-filling during the transplant procedure
-R: 성적 | 성공률 표 72~95(Kinsbury & Weisenbaugh 1971 95 · SNU ENDO 2011 72) | CARP success {u:80-91%} · survival {u:95-100%} · conventional 79% · 제3대구치 생존 74~100
+R: 성적 | 성공률 표 72~95(Kinsbury & Weisenbaugh 1971 95 · SNU ENDO 2011 72) | CARP success {u:80-91%} · survival {u:95-100%} · conventional {u:79%} · 제3대구치 생존 74~100
 R: 시험 | {jb:R01}(공여치 dry time · PDL · 교정력 · splint) | {jb:R01} · {jb:T02}(CARP 장점·한계)
 N: 변형 대비: '재식과 이식의 차이' — PDL이 남는 곳(소켓 PDL 유무) · 둘 다 치근면 PDL이 결정적 · 고정 기간 단위(weeks).
 
@@ -433,7 +433,7 @@ H: 특징 | Surface resorption | Inflammatory resorption | Replacement resorptio
 R: 세포·조직 | {u:Mediated by PDL cell proliferation · Clastic and blastic cells present} | {u:Inflamed granulation tissue · Clastic cell dominate} | {u:Clastic & blastic cell present · Osseous tissue within defects}
 R: 경과 | {u:Resorptive cavities {r:shallow} · Early {r:repair with cementum} · New attachment of PDL} | {u:{r:Rapid loss} of hard tissue} | {u:{r:Transient or permanent (progressive)}}
 R: 부위·예 | {u:Common in {r:apical region}} | {u:dried-only group: dentinoclast-like cells (C) · inflammatory cells (I)}(조직 사진) | {u:6 hours: Extra-oral dry time after avulsion}(증례)
-R: Influenced by | — | {u:necrotic/inflamed pulp, bacterial infection · Marginal periodontitis · Extraction trauma · Splint type & period · {r:Extra-oral time} · PDL cell viability · Use of antibiotics} | {u:removal of vital PDL · functional stimuli during healing · application of fibronectin · splinting}
+R: Influenced by | — | {u:necrotic/inflamed pulp, bacterial infection · {r:Marginal periodontitis} · {r:Extraction trauma} · Splint type & period · {r:Extra-oral time} · PDL cell viability · Use of antibiotics} | {u:removal of vital PDL · functional stimuli during healing · application of fibronectin · splinting}
 R: 정의(Genesis 2022) | — | — | {u:root remodeling → partially replaced by the bone · severe → completely} / ankylosis = {u:cementum or dentin + alveolar bones fused · PDL disappears}
 N: Biology of Replantation — {u:Maintenance of healthy cementum and PDL is essential} → Degree of damage · Extra-oral dry time → Surface resorption, Ankylosis, inflammatory resorption · Fibronectin(원숭이 1987) 효과 4: early replacement of the fibrin clot · connective tissue cell proliferation · inflammatory response↓ · inhibition of cementum resorption and dentoalveolar ankylosis.
 N: 변형 대비: 특징 하나를 주고 흡수 형 고르기(shallow·apical = surface / clastic dominate·rapid = inflammatory / osseous tissue = replacement) · 영향 요인 목록 맞바꾸기.
@@ -441,7 +441,7 @@ N: 변형 대비: 특징 하나를 주고 흡수 형 고르기(shallow·apical =
 #TBL CARP vs Conventional Transplantation — 시간·간격·장점·성적 | k=REP | src=[[REP:43]] [[REP:44]] [[REP:45]] [[REP:84]]
 H: 항목 | CARP | Conventional | 시험
 R: 방법 | model tooth로 소켓을 먼저 형성 | {n:실제 치아를 반복해서 넣었다 빼며 형성} | —
-R: Extra-oral time | {u:{r:< 8 mins}} · 2001 보고 평균 {u:{r:7.5 mins}} | — | {jb:T02}
+R: Extra-oral time · surgery time | extra-oral time {u:{r:< 8 mins}}(p.44) · surgery time {u:mean:{r:7.5 mins}}(2001 · p.45) | — | {jb:T02}
 R: 치아–골 간격(방사선) | DC 0.5 · MC 0.5 · DA 1.5 · MA 1.0 mm | 2.0 · 1.0 · 2.5 · 2.0 mm | —
 R: fitness | Better fitness of donor tooth — less mobility → {u:no splint} | — | {jb:T02}
 R: blood & nutrient supply | Better — due to less gap (distance) | — | {jb:T02}
@@ -453,7 +453,7 @@ N: JB 답(TEMS 강의 기출)의 한계 'Use of block bone removed by trephine d
 H: 항목 | 값 | 맥락 | 시험
 R: Avulsion 재식 | {u:within 30 minutes → only 10% or fewer} root resorption(Andreason JO 1966) | 외상 완전탈구 | —
 R: Resorption rate | {r:10%} within 30 mins · {r:50%} within 1 hour · {r:95%} within 2 hours(Hjorting-Hansen 1966) | 재식 전 구강 외 건조 | {jb:R01}
-R: Extra-oral time 목표 | {r:< 10 min}(결론) · CARP {u:< 8 mins} · 2001 평균 {u:7.5 mins} | 결론 · CARP | {jb:R01}
+R: Extra-oral time 목표 | {r:< 10 min}(결론) · CARP {u:< 8 mins} · CARP surgery time {u:mean 7.5 mins}(2001) | 결론 · CARP | {jb:R01}
 R: Splint(IR) | Normally not needed · wire-resin {u:1-3 weeks} · 제거 {u:2-3 weeks} later | Step 7·9 | {jb:R01}
 R: Splint(CARP) | {r:Two-three weeks} semi-rigid(if needed) | Clinical tips | {jb:R01}
 R: 발사·안정 | Stitched out {r:5-7 days} · firm within {r:4 weeks} · antibiotics 5-7 days {u:if needed} | Step 8·9 | —
@@ -479,8 +479,8 @@ R: Andreasen 1990 | 제3대구치(some · 15-21세) | 151 | 96 · 81 | 0.5-20/4.
 R: Bauss O 2004 | 제3대구치(no · 16-20/17.7세) | 85 | 94 · — | 1-6.3/3.4
 R: tsukiboshi M 2001 | 제3대구치(mostly · 14-72/37세) | 166 | 90 · 78 | 2-12/5.6
 R: CARP 체계적 고찰(Verweij 2017) | CARP 자가이식 | — | {u:success 80-91 · survival 95-100} | —
-R: Czochrowska 2002 | conventional · partially developed roots | 30(33 transplanted) | {u:success 79} · survival 90 | 17-41
-N: 성적 칸 = 제3대구치 행은 'Tooth Survival rate · Periodontal ligament healing*' · {n:182개 CARP 증례에서 약 4.5% 문제(교수님 소개)} · 변형 대비: 가장 높은·낮은 값(IR 95·72 · 제3대구치 100·74).
+R: Czochrowska 2002 | conventional · partially developed roots · 수술 때 평균 11.5세 | 30(33 transplanted) | {u:success 79} · survival 90 | 17-41/26.4
+N: 성적 칸 = 제3대구치 행은 'Tooth Survival rate · Periodontal ligament healing*' · {n:182개 증례에서 약 4.5% 문제(교수님 소개)} · 변형 대비: 가장 높은·낮은 값(IR 95·72 · 제3대구치 100·74).
 
 #TBL Ankylosis vs Resorption — 분자 기전(Wnt vs RANKL/RANK/OPG) | k=REP | src=[[REP:86]] [[REP:87]] [[REP:88]]
 H: 항목 | Ankylosis | Resorption
