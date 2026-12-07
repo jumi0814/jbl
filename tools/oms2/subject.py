@@ -67,4 +67,6 @@ YEAR_PROF_Q = {}   # 예외 없음 — 같은 해 같은 강의는 한 교수(SO
 _H = chr(0x2063)
 def _nl(*heads): return [(f'\n{h}', f'\n{_H}{h}') for h in heads]
 JBFIX = {'C05': _nl('처치법:'),   # 답 '-careful surgical technique 처치법:'으로 붙음
-         'C03': _nl('이유:', 'Infraorbital, nerve lingual nerve:', 'Inferior alveolar nerve') + [('이유: 공통: ', f'이유:\n{_H}공통: ')]}   # 24판 '… nerves 이유:' · 23판 '이유: 공통: …'(줄 안 띄어쓰기 → 줄바꿈)
+         'C03': _nl('이유:', 'Infraorbital, nerve lingual nerve:', 'Inferior alveolar nerve') + [('이유: 공통: ', f'이유:\n{_H}공통: ')],   # 24판 '… nerves 이유:' · 23판 '이유: 공통: …'(줄 안 띄어쓰기 → 줄바꿈)
+         'S04': _nl('B 혈관 문합기', 'C 혈행 재생기', 'D 혈행 완성기'),   # 12-07 QA OMS2 SOFT — 24판 6.txt '… plasma circulation B 혈관 문합기'로 붙음
+         'S02': _nl('FTFG: Full-thickness', 'Epidermis 는 전체')}   # 12-07 — 24판 6.txt:28-29 · 23판 9.txt:41-42
