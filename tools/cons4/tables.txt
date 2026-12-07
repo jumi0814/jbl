@@ -364,3 +364,130 @@ R: 한계(JB) | Use of {r:block bone} removed by trephine drill as an autogenous
 R: TET 계획(26) | drilling depth & path by CBCT · neck dimension of donor tooth | {n:구강 밖 시간↓ · 적합도↑} | —
 N: 변형 대비: 장점 3을 이유와 짝지어 — less mobility → usually do not need a splint · less gap (distance) → blood & nutrient supply · less extraoral dry time → PDL viability / 한계 하나 = block bone → autogenous bone graft {jb:T02}
 N: 25 자료 = 기출 근거 — 장점·한계 4줄은 25 자료 그림 'Comparisons of transplantation with CARP model & guidance vs. conventional transplantation'만(26 같은 제목 쪽엔 없음) [[TEMS5:57]] · Future Directions: Application of TEMS for autotransplantation using surgical guide [[TEMS:54]]
+
+#TBL 전체정리표 Transplantation or Intentional Replantation — PDL·IR 술식·흡수·CARP·발치·결론 | k=REP | sum=1 | src=[[REP:2]] [[REP:4]] [[REP:5]] [[REP:7]] [[REP:13]] [[REP:15]] [[REP:20]] [[REP:22]] [[REP:26]] [[REP:28]] [[REP:30]] [[REP:31]] [[REP:38]] [[REP:40]] [[REP:44]] [[REP:45]] [[REP:46]] [[REP:63]] [[REP:71]] [[REP:78]] [[REP:83]] [[REP:86]] [[REP:89]]
+H: 항목 | 핵심(슬라이드) | 외울 목록·수치 | 함정·구별 | ★ 시험
+R: **재식 vs 이식** | Replantation = PDL preservation in both {u:root} and extraction socket · Transplantation = only in {u:root surface} | 발치 직후 PDL 치근 {r:55%} · 소켓 {r:45%} | {r:Root surface PDL viability is more important} | {jb:R01}
+R: **원숭이 실험(Andreasen 1981)** | {u:PDL cell viability of root surface is more important than that of socket} | replacement resorption: 소켓 PDL 제거 {r:3.8%} · 치근면 PDL 제거 {r:90.8%} · 치아 18분·소켓 120분 {r:12.8%} · 치아 120분·소켓 18분 {r:81.8%} | 건조 시간을 맞바꾼 Group 7·8이 핵심 | {jb:R01}
+R: **IR 정의** | Intentional removal of a tooth and its reinsertion into the socket {u:after resection of the diseased root tips and retrograde obturation}(Grossman 1988) | {u:only when every other possible technique has failed or is impractical}(Weine 1989) | — | —
+R: **적응증·증례** | Indication 5 | ① no other treatment(strategic tooth) ② {u:diagnostic surgery for VRF/EICR} ③ {u:Calcified canal (with broken file/post)} ④ {u:Deep subgingival fracture margin} ⑤ {u:near an anatomically vital structure} | 증례: #47 {u:Post-5 Yrs} · {u:lingual fistula} · Ni-Ti fracture · calcified canal {u:Post- 9 Yrs} · #37 · {u:EICR(GI cement)} | —
+R: **금기증** | Contraindication 4 | ① Unrestorable, fractured, or non-strategic tooth ② periodontal disease ③ Irregular root structure ④ Lack of patience compliance | Anatomical problem = 발치 중 치근 파절 | —
+R: **술식 1~3** | Diagnosis & Treatment Planning → Root Canal Obturation → Pre-Surgical Preparation | RCT first if possible · Partial RCT · {u:access at next operation day, extract, RCT, retrofilling with MTA} | Obturation {r:Not at the time of surgery} · premedication before {r:1h} | —
+R: **술식 4~5** | Extraction Stage → Root End Sealing | Peritomy(#15 blade/hammer) → elevator just loosen → Forcep minimal contact / PDL 남는 양 {r:55.6 ± 22.6%} · {r:6.19 mm²/mm} · Apical & cervical > middle | socket {r:base}만 curette · {r:walls}는 curette 금지 · {u:#329, #330 bur} · {u:bioceramic cement} | —
+R: **술식 6~9** | Repositioning → Splint → Follow-up → Post-operative Care | Splint {r:Normally not needed} · wire-resin {u:1-3 weeks} · stitched out {r:5-7 days} · firm within {r:4 weeks} · splint 제거 {u:2-3 weeks} later | occlusion rechecked · Follow-up {u:monthly, and semiannually} | {jb:R01}
+R: **재식 생물학·흡수 3형** | {u:Maintenance of healthy cementum and PDL} — Degree of damage · Extra-oral dry time | {u:Surface}(shallow · repair with cementum · apical) · {u:Inflammatory}(Clastic cell dominate · rapid loss) · {u:Replacement}(osseous tissue · transient or permanent) | avulsion {u:within 30 minutes → only 10% or fewer} · fibronectin 효과 4 | —
+R: **구강 외 시간·성공률 높이기** | Resorption rate {r:10%}(30 mins) · {r:50%}(1 hour) · {r:95%}(2 hours) — Hjorting-Hansen 1966 | 성공률 높이기 7: Atraumatic extraction · no scraping {u:PDL/cementum} · moist · {u:No excessive occlusal trauma} · splint rigidity & time 최소 · replantation trauma↓ · extraoral {u:dry} time↓ | {u:Storage media type & extra-oral dry time} · older = slower replacement · IR 성공률 표 72~95 | {jb:R01}
+R: **자가이식·CARP 장점** | Auto-transplantation = from one site to another in the same individual | CARP over conventional: extra-oral time {u:< 8 mins} · donor root surface 손상↓ · close adaptation / 비교: fitness({u:no splint}) · blood & nutrient supply(less gap) · PDL viability({u:less surgery time mean 7.5 mins}) | JB 답의 한계(block bone → autogenous bone graft)는 26 상자에 없음 | {jb:T02}
+R: **CARP 7단계·모형** | CBCT measurement(donor 선택) → 3D printing 모형 → pre-surgical model surgery → bone preparation → extraction & transplant → suture/splint → post-op | DICOM → STL → RP machine (Z402) · 모형 A·B·C · RT and CARP {r:291 ± 287} μm · 11.5 : 9.2 = 22.0 : x → {r:17.6mm} | model surgery 5: Size · Depth · Direction · Fittability · Occlusion · CEJ dimension(ligature wire) | —
+R: **CARP 증례** | Park 13M #25→#14({u:3 Yrs F/U}) · {u:#28 20 Yrs F/U} · mesiodens {u:Post-21 Yrs} | {u:Post-11 Yr} 장기 추적 | 성장기 이식 뒤 {u:ankylosis} | —
+R: **안전한 발치·봉합** | Atraumatic Safe Extraction · Forcep Only ? | Periotome or #15 blade · Physics Forcep / Over-crown · X-figure · Criss-cross suture | Semi-rigid splint, if needed | —
+R: **지연 이식·제3대구치** | Delayed Transplantation = 2-stage(Nethander 1988) | #37 mob;+++ → 발치 → #38 to #37 after {r:1MN} · immature #38 {u:22 Yrs F/U} · 제3대구치 생존율 74~100% | sinus floor elevation과 동시 이식(J Endod 2011) | —
+R: **CARP 임상 팁·Suggestions** | Clinical tips for CARP transplantation 5 | {r:Two-three weeks} semi-rigid splint · donor intact PDL · recipient bone healthy & bulky · flap well approximated · RCT before or within {r:2 weeks} | closed apex RCT within 2-3 weeks · retro-filling during the transplant procedure · donor without periodontal disease only when not in function | {jb:R01}
+R: **장점·근거·보존과** | What's good for auto-transplantation 5 | Proprioceptor · gingival contour · lateral or rotating forces · Biological PDL attachment · Less expensive | CARP success {u:80-91%} · survival {u:95-100%} · conventional {u:79%} · 보존과가 하는 이유 4 | —
+R: **실패 분자 기전** | {u:Tooth ankylosis — fused · PDL disappears} · {u:Replacement resorption — partially replaced by the bone} | elevated Wnt signaling → ankylosis · RANKL/RANK → resorption · OPG가 막음 | {e:{n:두 경로의 기본 차이 이해 강조}} | —
+R: **결론** | Key factors 5 | PDL viability · extra-oral time {r:< 10 min} · {u:The more} intimate gap · Atraumatic extraction · {u:Keep the endodontic treatment principles} | 시간 수치: < 10 min · {u:< 8 mins} · {u:7.5 mins} | {jb:R01}
+N: 시험 열 = 23년 객관식(옛 담당 손원준 '자가치아이식술 틀린 것') 선지 근거 행 · CARP 장점 행 = 금기연 교수님 다른 강의(TEMS) 기출과 같은 내용 · 25 자료 행 없음(26 자료만).
+
+#TBL Intentional Replantation vs Auto-transplantation — 정의·PDL·술식·고정·성적 | k=REP | src=[[REP:2]] [[REP:5]] [[REP:42]] [[REP:26]] [[REP:46]] [[REP:78]] [[REP:41]] [[REP:84]]
+H: 항목 | Intentional Replantation | Auto-transplantation
+R: 정의 | Intentional removal of a tooth and its reinsertion into the socket {u:after resection of the diseased root tips and retrograde obturation}(Grossman 1988) | embedded, impacted or erupted teeth from one site to another in the same individual into extraction sites or surgically prepared bony sockets
+R: PDL preservation | in both {u:root} and extraction socket | only in {u:root surface}
+R: 발치 직후 PDL | 치근 {r:55%} · 소켓 {r:45%} | 치근 {r:55%} · 소켓 {n:No PDL}
+R: 핵심 | {r:Root surface PDL viability is more important} | 같음 — {n:수용부 PDL이 없어도 donor 치근면 PDL이 치유를 주도}
+R: 적용·선택 | {u:only when every other possible technique has failed or is impractical}(Weine 1989) · 적응증 5 · 금기 4 | donor: intact PDL · without periodontal disease, only when not in function / recipient bone healthy & bulky
+R: 술식 | 9단계: Diagnosis → Obturation → Pre-Surgical Preparation → Extraction → Root End Sealing → Repositioning → Splint → Follow-up → Post-operative Care | CARP 7단계: CBCT measurement → 3D printing 모형 → model surgery → bone preparation → extraction & transplant → suture/splint → post-op care
+R: 고정 | Normally not needed(X-figure suture only) · wire-resin {u:1-3 weeks} · 제거 {u:2-3 weeks} later | {r:Two-three weeks} semi-rigid splint(if needed) · CARP는 less mobility → {u:no splint}
+R: RCT 시기 | RCT first before replantation if possible · {r:Not at the time of surgery} | before transplant or within {r:2 weeks}(팁) · closed apex within 2-3 weeks · retro-filling during the transplant procedure
+R: 성적 | 성공률 표 72~95(Kinsbury & Weisenbaugh 1971 95 · SNU ENDO 2011 72) | CARP success {u:80-91%} · survival {u:95-100%} · conventional 79% · 제3대구치 생존 74~100
+R: 시험 | {jb:R01}(공여치 dry time · PDL · 교정력 · splint) | {jb:R01} · {jb:T02}(CARP 장점·한계)
+N: 변형 대비: '재식과 이식의 차이' — PDL이 남는 곳(소켓 PDL 유무) · 둘 다 치근면 PDL이 결정적 · 고정 기간 단위(weeks).
+
+#TBL Andreasen 1981 — 치근면 PDL vs 소켓 PDL(원숭이 Group 1~8) | k=REP | src=[[REP:3]] [[REP:4]]
+H: Group | 설계 | Extra-alveolar period (min) | Normal periodontium (%) | Surface resorption (%) | Inflammatory resorption (%) | Replacement resorption (%)
+R: 1 | replantation after 18 min | 18 | 84.1 | 9.9 | 0 | 5.7
+R: 2 | Replantation after 18 min · PDL in the {r:socket} is removed | 18 | 86.2 | 7.8 | 0 | {r:3.8}
+R: 3 | Replantation after 18 min · PDL on the {r:root surface} is removed | 18 | 5.5 | 1.2 | 1.0 | {r:90.8}
+R: 4 | Replantation after 120 min | 120 | 7.2 | 3.3 | 0 | 89.3
+R: 5 | Autotransplantation after 18 min to an 18 min socket | 18 | 83.8 | 8.3 | 0 | 5.3
+R: 6 | Autotransplantation after 120 min to a 120 min socket | 120 | 24.6 | 4.5 | 0.3 | 70.1
+R: 7 | Autotransplantation of an {r:18 min. tooth} to a {r:120 min. socket} | 18 | 74.5 | 11.5 | 0 | {r:12.8}
+R: 8 | Autotransplantation of a {r:120 min. tooth} to an {r:18 min. socket} | 120 | 13.5 | 2.5 | 0.2 | {r:81.8}
+N: 결론 띠 {u:PDL cell viability of root surface is more important than that of socket} {jb:R01} · No. of teeth 11·8·7·8·8·6·8·7 · Periapical inflammatory changes G2 1.7 · G3 0.8 · G7 1.3 · G8 1.4 · Downgrowth of pocket epithelium G2 0.2 · G3 0.2 · G5 1.1 · G6 0.3 · G8 0.2(나머지 0).
+N: 변형 대비: 짝 두 개 — 소켓 PDL 제거(G2) vs 치근면 PDL 제거(G3) · 치아 18분·소켓 120분(G7) vs 치아 120분·소켓 18분(G8) → 어느 쪽이든 '치근면'이 결정적.
+
+#TBL IR 술식 9단계 — 할 일과 수치 | k=REP | src=[[REP:15]] [[REP:16]] [[REP:17]] [[REP:18]] [[REP:19]] [[REP:20]] [[REP:21]] [[REP:22]] [[REP:25]] [[REP:26]] [[REP:27]] [[REP:28]]
+H: Step | 이름 | 할 일(슬라이드) | 수치·함정 | 시험
+R: 1 | Diagnosis & Treatment Planning | Clinical symptoms · Radiographs · PDH & PMH taking · Canal filling quality | {n:CBCT로 치근 만곡·골 지지} | —
+R: 2 | Root Canal Obturation | RCT first before replantation if possible · Partial RCT if access has a problem · {u:access impossible → access at next operation day, extract, RCT, retrofilling with MTA} / Core, post & core · Elimination of any occlusal discrepancies · Premedication | {r:Not at the time of surgery} · premedication before {r:1h} | —
+R: 3 | Pre-Surgical Preparation | Anesthetic solution injection · Betadine cleansing · Sulcus irrigation with CHX | — | —
+R: 4 | Extraction Stage | Peritomy(#15 blade/hammer) · elevator just loosen · Forcep minimal contact(cementum & PDL fiber) · base of socket curette | PDL 남는 양 {r:55.6 ± 22.6%} · Apical & cervical > middle | —
+R: 5 | Root End Sealing | Team-work · highspeed bur · ultrasonic tip{u:, #329, #330 bur} · {u:bioceramic cement} | socket walls {r:should not be curetted} | —
+R: 6 | Repositioning Stage | saline flush · slowly teased · Bucco-lingual cortical bone pressure · occlusion rechecked · bone trimming {u:in maxillary molars} | — | —
+R: 7 | Splint | Normally not needed: X-figure suture only / Wire-resin splint if necessary | {u:{r:1-3 weeks}} | {jb:R01}
+R: 8 | Follow-up after Replantation | Stitched out · {u:Check-in clinical sign/symptoms} | {r:5-7 days} | —
+R: 9 | Post-operative Care | Liquid diet & CHX mouth rinse · Antibiotics {u:if needed} · Traumatic occlusion 금지 · Follow-up {u:monthly, and semiannually} | antibiotics 5-7 days · firm within {r:4 weeks} · splint 제거 {u:{r:2-3 weeks}} later | {jb:R01}
+N: 변형 대비: 순서(①~⑨) · 짝 'Step 4 = base 소파 / Step 5 = walls 소파 금지' · 수치(1h · 5-7 days · 4 weeks · 1-3 / 2-3 weeks — 개월 아님).
+
+#TBL 재식 후 치근흡수 3형 — Surface · Inflammatory · Replacement | k=REP | src=[[REP:30]] [[REP:31]] [[REP:32]] [[REP:33]] [[REP:35]] [[REP:36]] [[REP:37]] [[REP:86]]
+H: 특징 | Surface resorption | Inflammatory resorption | Replacement resorption
+R: 세포·조직 | {u:Mediated by PDL cell proliferation · Clastic and blastic cells present} | {u:Inflamed granulation tissue · Clastic cell dominate} | {u:Clastic & blastic cell present · Osseous tissue within defects}
+R: 경과 | {u:Resorptive cavities {r:shallow} · Early {r:repair with cementum} · New attachment of PDL} | {u:{r:Rapid loss} of hard tissue} | {u:{r:Transient or permanent (progressive)}}
+R: 부위·예 | {u:Common in {r:apical region}} | {u:dried-only group: dentinoclast-like cells (C) · inflammatory cells (I)}(조직 사진) | {u:6 hours: Extra-oral dry time after avulsion}(증례)
+R: Influenced by | — | {u:necrotic/inflamed pulp, bacterial infection · Marginal periodontitis · Extraction trauma · Splint type & period · {r:Extra-oral time} · PDL cell viability · Use of antibiotics} | {u:removal of vital PDL · functional stimuli during healing · application of fibronectin · splinting}
+R: 정의(Genesis 2022) | — | — | {u:root remodeling → partially replaced by the bone · severe → completely} / ankylosis = {u:cementum or dentin + alveolar bones fused · PDL disappears}
+N: Biology of Replantation — {u:Maintenance of healthy cementum and PDL is essential} → Degree of damage · Extra-oral dry time → Surface resorption, Ankylosis, inflammatory resorption · Fibronectin(원숭이 1987) 효과 4: early replacement of the fibrin clot · connective tissue cell proliferation · inflammatory response↓ · inhibition of cementum resorption and dentoalveolar ankylosis.
+N: 변형 대비: 특징 하나를 주고 흡수 형 고르기(shallow·apical = surface / clastic dominate·rapid = inflammatory / osseous tissue = replacement) · 영향 요인 목록 맞바꾸기.
+
+#TBL CARP vs Conventional Transplantation — 시간·간격·장점·성적 | k=REP | src=[[REP:43]] [[REP:44]] [[REP:45]] [[REP:84]]
+H: 항목 | CARP | Conventional | 시험
+R: 방법 | model tooth로 소켓을 먼저 형성 | {n:실제 치아를 반복해서 넣었다 빼며 형성} | —
+R: Extra-oral time | {u:{r:< 8 mins}} · 2001 보고 평균 {u:{r:7.5 mins}} | — | {jb:T02}
+R: 치아–골 간격(방사선) | DC 0.5 · MC 0.5 · DA 1.5 · MA 1.0 mm | 2.0 · 1.0 · 2.5 · 2.0 mm | —
+R: fitness | Better fitness of donor tooth — less mobility → {u:no splint} | — | {jb:T02}
+R: blood & nutrient supply | Better — due to less gap (distance) | — | {jb:T02}
+R: PDL viability | Better — {u:due to less surgery time (mean:7.5 mins)} · Reduce damage of donor root surface | — | {jb:T02}
+R: 성적 | {u:success 80-91% · survival 95-100%}(CARP 체계적 고찰 2017) | {u:success 79%}(30 teeth · partially developed roots) · 33 teeth 중 survival 90%(17-41 years) | —
+N: JB 답(TEMS 강의 기출)의 한계 'Use of block bone removed by trephine drill as an autogenous bone graft'는 26 자료에 없음 · 변형 대비: 장점 3을 이유(due to …)까지 · 수치(< 8 mins · 7.5 mins · 80-91% · 95-100% · 79%).
+
+#TBL 시간·기간 수치 — 구강 외 시간·고정·추적 | k=REP | src=[[REP:17]] [[REP:18]] [[REP:26]] [[REP:27]] [[REP:28]] [[REP:29]] [[REP:38]] [[REP:44]] [[REP:45]] [[REP:71]] [[REP:74]] [[REP:78]] [[REP:81]] [[REP:89]]
+H: 항목 | 값 | 맥락 | 시험
+R: Avulsion 재식 | {u:within 30 minutes → only 10% or fewer} root resorption(Andreason JO 1966) | 외상 완전탈구 | —
+R: Resorption rate | {r:10%} within 30 mins · {r:50%} within 1 hour · {r:95%} within 2 hours(Hjorting-Hansen 1966) | 재식 전 구강 외 건조 | {jb:R01}
+R: Extra-oral time 목표 | {r:< 10 min}(결론) · CARP {u:< 8 mins} · 2001 평균 {u:7.5 mins} | 결론 · CARP | {jb:R01}
+R: Splint(IR) | Normally not needed · wire-resin {u:1-3 weeks} · 제거 {u:2-3 weeks} later | Step 7·9 | {jb:R01}
+R: Splint(CARP) | {r:Two-three weeks} semi-rigid(if needed) | Clinical tips | {jb:R01}
+R: 발사·안정 | Stitched out {r:5-7 days} · firm within {r:4 weeks} · antibiotics 5-7 days {u:if needed} | Step 8·9 | —
+R: RCT 시기 | Not at the time of surgery(IR) · donor before transplant or within {r:2 weeks}(팁) · closed apex within 2-3 weeks · Premedication before 1h | Step 2 · 팁 · Suggestions | —
+R: 추적 | Follow-up {u:monthly, and semiannually} | Step 9 | —
+R: Delayed transplantation | 14 days old recipient site(2-stage 그림) · #38 to #37 {r:after 1MN} → 1.6 Yrs later | 지연 이식 | —
+N: 23년 기출 선지 '2-3 개월 semi-rigid splint'·'4-6 주경 교정력'은 26 자료 수치와 다름(주 단위 · 교정력 시기는 자료에 없음) · 변형 대비: 단위(분·주·개월)와 숫자 맞바꾸기.
+
+#TBL 성공률·생존율 연구 — IR · 제3대구치 이식 · CARP | k=REP | src=[[REP:41]] [[REP:76]] [[REP:84]]
+H: 연구 | 대상 | 치아 수 | 성적(%) | 추적(년)
+R: Schmidt 1954 | IR | 500 | success {r:80} | 4
+R: Grossman 1966 | IR | 45 | 80 | 2-11
+R: Deep et al. 1965 | IR | 165 | 74 | 5
+R: Kinsbury & Weisenbaugh 1971 | IR | 151 | {r:95} | 3
+R: Bender & Rossman 1992 | IR | 31 | 81 | 22
+R: SNU ENDO 2011 | IR — C-shaped teeth only(J Dent Sci 2011) | 52 | {r:72} | 3
+R: Nordenram 1963 | 제3대구치 이식(fully developed root no · 13-22/17.2세) | 61 | survival 79 · PDL healing 85 | 0.5-7
+R: Galanter and Minami 1968 | 제3대구치(no · 15-23세) | 31 | survival {r:74} · 94 | 1-10
+R: Andreasen et al 1970 | 제3대구치(no 13-23세 / yes 19-46세) | 18 / 56 | 95 · 94 / 96 · 21 | 0.7-6
+R: Hovinga 1986 | 제3대구치(no · 14-21/17.5세) | 16 | survival {r:100} · 100 | 2-10/6.0
+R: Nethander et al 1988 | 제3대구치(no · 13-65/30.7세) | 57 | 89 · 79 | 1-5
+R: Andreasen 1990 | 제3대구치(some · 15-21세) | 151 | 96 · 81 | 0.5-20/4.7
+R: Bauss O 2004 | 제3대구치(no · 16-20/17.7세) | 85 | 94 · — | 1-6.3/3.4
+R: tsukiboshi M 2001 | 제3대구치(mostly · 14-72/37세) | 166 | 90 · 78 | 2-12/5.6
+R: CARP 체계적 고찰(Verweij 2017) | CARP 자가이식 | — | {u:success 80-91 · survival 95-100} | —
+R: Czochrowska 2002 | conventional · partially developed roots | 30(33 transplanted) | {u:success 79} · survival 90 | 17-41
+N: 성적 칸 = 제3대구치 행은 'Tooth Survival rate · Periodontal ligament healing*' · {n:182개 CARP 증례에서 약 4.5% 문제(교수님 소개)} · 변형 대비: 가장 높은·낮은 값(IR 95·72 · 제3대구치 100·74).
+
+#TBL Ankylosis vs Resorption — 분자 기전(Wnt vs RANKL/RANK/OPG) | k=REP | src=[[REP:86]] [[REP:87]] [[REP:88]]
+H: 항목 | Ankylosis | Resorption
+R: 정의 | {u:the cementum or dentin on the root surface and alveolar bones are fused, and the PDL between them disappears} | {u:Replacement resorption: root subjected to remodeling processes → partially replaced by the bone · severe → completely resorbed}
+R: 신호 | {r:elevated Wnt signaling}(canonical β-catenin · non-canonical) | {r:RANKL/RANK} → NF-κB/NFATc1 → osteoclasts
+R: 세포 | {u:PDL cell → Osteoblast differentiation} · {u:Osterix/osteocalcin expression} · PDL fibroblasts/osteoprogenitor cells | osteoclast progenitors/osteoclasts · {u:OC differentiation}
+R: 그림 라벨 | {u:PDL mineralization} | {u:Pulp necrosis or PDL damage} → inflammation
+R: 억제 | — | {r:OPG}({u:PDLF}) — blocks RANKL-RANK binding
+R: 26 강조 | {e:{n:두 경로의 기본 차이를 이해}} | 같음
+N: 그림의 다른 라벨: {u:Traumatic occlusion} → excessive force · Wnt5a increases RANK expression(Wnt5a/ROR2/JNK) · 출처 Genesis, 2022;60:e23496.
