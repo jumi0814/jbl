@@ -25,8 +25,9 @@ def sources():
             if k: yield k, m.group(1), os.path.join(dp, f); continue
             if len(parts) >= 2 and re.fullmatch(r'[34]Q', parts[0], re.I):   # jb/4Q/<과목>/<아무 이름 + 연도>.pdf
                 k = SUBJQ.get((parts[0][0] + 'q', parts[1])) or SUBJQ.get((parts[0][0] + 'q', parts[1].replace(' ', '')))
-                y = re.search(r'(?<!\d)(20\d\d)(?!\d)', n)
-                if k and y: yield k, y.group(1), os.path.join(dp, f); continue
+                ys = re.findall(r'(?<!\d)(20\d\d)(?!\d)', n)   # 12-08 연도가 둘 이상('2024_2026 …' = 2026까지 든 판)이면 가장 뒤 해 = 판 — 앞 해로 읽으면 '이미 푼 24판'으로 건너뜀(해부학 26판이 안 올라온 까닭)
+                y = max(ys) if ys else None
+                if k and y: yield k, y, os.path.join(dp, f); continue
                 UNKNOWN.append((os.path.relpath(os.path.join(dp, f), ROOT), '과목 폴더 이름을 모름' if not k else "이름에 연도(예 '2025')가 없음")); continue
             UNKNOWN.append((os.path.relpath(os.path.join(dp, f), ROOT), "이름이 '20YY 4Q <과목> JB.pdf' 꼴이 아님 — jb/4Q/<과목>/ 에 넣으면 연도만 있으면 됨"))
 def done(src, out):

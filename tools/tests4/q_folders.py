@@ -34,15 +34,16 @@ ok(all(os.path.isdir(os.path.join(T, 'materials', '4Q', m)) and os.path.isdir(os
 ok(sum(f.endswith('.pdf') for f in after) == sum(f.endswith('.pdf') for f in before), '② PDF 수 그대로(지우는 것 0)')
 rc, o = run('tools/folders.py'); ok(rc == 0 and '바꿀 것 없음' in o, '③ 두 번째 = 바꿀 것 없음')
 pdf(os.path.join(T, 'jb', '4Q', '임상영상치의학', '영상치의학 기출 2024.pdf')); pdf(os.path.join(T, 'jb', '4Q', '임상영상치의학', '2025 영상 JB.pdf'))
+pdf(os.path.join(T, 'jb', '4Q', '임상두경부해부학', '2024_2026 4Q 임상두경부해부학 JB.pdf'))   # 12-08 연도 둘 = 뒤 해가 판(ANAT4_2026)
 pdf(os.path.join(T, 'jb', '4Q', '임상영상치의학', '2025 영상 답안.pdf')); pdf(os.path.join(T, 'jb', '4Q', '임상영상치의학', '연도없음.pdf')); pdf(os.path.join(T, 'jb', '아무데나.pdf'))
 rc, o = run('tools/jbx.py')
 got = sorted(os.listdir(os.path.join(T, 'work', 'jb')))
-ok(rc == 0 and got == ['CONS_2026', 'GERI_2025', 'OMS2_2025', 'RAD_2024', 'RAD_2025'], f'④ 풀린 판 {got}')
+ok(rc == 0 and got == ['ANAT4_2026', 'CONS_2026', 'GERI_2025', 'OMS2_2025', 'RAD_2024', 'RAD_2025'], f'④ 풀린 판 {got}')
 ok(o.count('알아보지 못함') == 2 and '연도' in o, '④ 연도 없음·모르는 자리 = 알아보지 못함 2')
 ok('두 파일' in o, '④ 같은 판 두 파일 = 하나만 풀고 알림')
 m = json.load(open(os.path.join(T, 'work', 'jb', 'RAD_2024', 'manifest.json'), encoding='utf-8'))
 ok(len(m['pages']) == 2 and os.path.exists(os.path.join(T, 'work', 'jb', 'RAD_2024', '1.txt')), '④ 판 폴더 꼴(N.txt·manifest)')
-rc, o = run('tools/jbx.py'); ok(rc == 0 and '새로 푼 판 0' in o and '이미 푼 판 5' in o, '⑤ 다시 = 이미 푼 판 건너뜀')
+rc, o = run('tools/jbx.py'); ok(rc == 0 and '새로 푼 판 0' in o and '이미 푼 판 6' in o, '⑤ 다시 = 이미 푼 판 건너뜀')
 code = ("import sys; sys.path.insert(0,'tools'); import matx, os\n"
         "class P:\n def map(self,f,j,chunksize=1): [f(x) for x in j]\n"
         "for s in ('GERI','RAD','HINS'): matx.run(s, P())\n"
