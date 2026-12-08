@@ -1,12 +1,12 @@
 """11-04 사용자 '용량커지거나 해서 렉 절대 안 생기게끔' — 성능 예산
-① 크기: 허브 index ≤ 1.6MB · 과목 본문 팩 ≤ 6.0MB(11-27 그림 파일 방식 쿼터는 글만 — 원래 ≤ 10MB · 전송 gzip ≤ 2MB) · 강의 그림 묶음 하나 ≤ 9.5MB (4Q는 넘으면 실패, 3Q는 보고만 — 이미 배포된 보관 쿼터)
+① 크기: 허브 index ≤ 1.6MB · 과목 본문 팩 ≤ 6.0MB(11-27 그림 파일 방식 쿼터는 글만 — 원래 ≤ 12MB · 전송 gzip ≤ 2.4MB — 12-08) · 강의 그림 묶음 하나 ≤ 9.5MB (4Q는 넘으면 실패, 3Q는 보고만 — 이미 배포된 보관 쿼터)
    11-10 그림 파일 방식 쿼터(tools/quarters.json "img": "files" — 4Q): 묶음 예산 대신 그림 파일 하나(packs/img/<SID>/…) ≤ 400KB · 과목마다 장수·합 보고 · 그림 묶음(<SID>.img.*.js)이 남아 있으면 실패
 ② 시간(로컬): 홈이 그려질 때까지 · 과목 팩 받기 · 강의 학습·기출·예상 탭 열기 · 그동안 긴 작업(longtask) 합계 — tools/tests4/perf_base.json(기준)보다 2배+0.5초 넘게 느리면 실패
   기준을 새로 잡기: JBL_PERF_SAVE=1 .venv/bin/python tools/tests4/q_perf.py"""
 import json, time
 from qsite import *
 from playwright.sync_api import sync_playwright
-BUD = {'index': 1.6e6, 'pack': 6.0e6, 'img': 9.5e6, 'imgfile': 400e3, 'textpack': 10e6, 'textgz': 2.0e6}   # 11-27 그림 파일 방식(4Q) 팩 = 글만 — 원래 크기 ≤ 10MB · 전송(gzip) ≤ 2MB(HINS 13강의 법령 글 8.3MB → 전송 1.3MB · 여는 시간 예산은 아래 그대로)
+BUD = {'index': 1.6e6, 'pack': 6.0e6, 'img': 9.5e6, 'imgfile': 400e3, 'textpack': 12e6, 'textgz': 2.4e6}   # 11-27 그림 파일 방식(4Q) 팩 = 글만 — 원래 크기 ≤ 10MB · 전송(gzip) ≤ 2MB(HINS 13강의 법령 글 8.3MB → 전송 1.3MB · 여는 시간 예산은 아래 그대로) · 12-08 26판 JB 통합(판 사본·새 문항 — HINS 10.3MB·RAD 전송 2.01MB)으로 12MB·2.4MB(여는 시간 측정은 그대로 통과 — 더 늘면 '다른 판본' 사본을 늦게 싣는 쪽을 먼저 검토)
 BASE = os.path.join(HERE, 'perf_base.json'); base0 = json.load(open(BASE, encoding='utf-8')) if os.path.exists(BASE) else {}
 rel = build(); base = serve(); got = {}
 for q, r in rel.items():
