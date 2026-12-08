@@ -144,6 +144,8 @@ async def main():
         ok('되돌리기' in tb and '새 문제 2' in tb, f"③ 알림 = 새 문제 2 · 되돌리기 {tb[:120]!r}")
         # ④ 다시 열기
         await pg.click('#numv .nm-si[data-act=lib]'); await pg.wait_for_selector('#numv .nm-ov [data-lf]', timeout=10000)
+        try: await pg.wait_for_function(f"""(()=>{{const r=document.querySelector('#numv .nm-ov [data-lf="{g["id"]}"]');return r&&/넣음/.test(r.innerText)}})()""", timeout=8000)   # 12-08 목록은 자료 파일을 읽은 뒤 한 번 더 그려짐 — 부하 때 그 사이에 읽으면 빈 글(전 과목 검사에서 가끔 FAIL)
+        except Exception: pass
         badge = await pg.evaluate(f"""(()=>{{const r=document.querySelector('#numv .nm-ov [data-lf="{g["id"]}"]');return r?r.innerText:''}})()""")
         ok('넣음 2/4' in badge and '나머지 넣기' in badge, f"④ 목록 '넣음 2/4' · 나머지 넣기 {badge[:160]!r}")
         await pg.click(f'#numv .nm-ov [data-lf="{g["id"]}"] [data-lopen].nm-btn'); await pg.wait_for_selector('#numv .nm-ov [data-ls]', timeout=10000); await pg.wait_for_timeout(300)
