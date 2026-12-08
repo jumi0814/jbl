@@ -188,5 +188,6 @@ async def main():
     open(os.path.join(WK, 'review_lib.md'), 'w', encoding='utf-8').write('\n'.join(review) + '\n')
     print('lib.js: 자료', len(index), '· 과목', sorted({x['sid'] or '?' for x in index}), '· 문제', sum(x['n'] for x in index), '· 그림', len(keep_img), '· 읽지 않음', len(skipped))
     for a, b_ in skipped: print('  ? ', a, '—', b_)
+    if OUT == os.path.join(J.DOCS, 'num'): print('다음: .venv/bin/python tools/num/build_num.py (docs/num 판 번호 NUMV — 브라우저가 새 자료를 받게) → 허브 검사 → 배포')
 
 asyncio.run(main())
