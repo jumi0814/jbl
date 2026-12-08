@@ -75,7 +75,16 @@ for dp, _, fs in os.walk(SRC):
         if f == 'manifest.json': continue
         rel = os.path.relpath(os.path.join(dp, f), SRC).replace(os.sep, '/'); files.append({'p': rel, 'src': rel, 'size': 1, 'sha1': 'x' * 40, 'conv': ''})
 json.dump({'v': 1, 'files': sorted(files, key=lambda x: x['p'])}, open(os.path.join(SRC, 'manifest.json'), 'w', encoding='utf-8'), ensure_ascii=False)
-r = subprocess.run([PY, '-I', os.path.join(ROOT, 'tools', 'num', 'build_lib.py'), '--src', SRC, '--out', OUT], capture_output=True, text=True)
+# 12-08 자료 ↔ JB 연결: 첫 빌드로 자료 문제 id를 얻고 → '총의치 고려사항' 문제를 진짜 GERI4 JB 카드 하나에 맞춘 시험용 lib_jb.json → 다시 빌드
+ENV = dict(os.environ, JBL_LIB_JB=os.path.join(T, 'lib_jb.json')); open(ENV['JBL_LIB_JB'], 'w').write('{}')
+subprocess.run([PY, '-I', os.path.join(ROOT, 'tools', 'num', 'build_lib.py'), '--src', SRC, '--out', OUT], capture_output=True, text=True, env=ENV)
+_PK = J._load_js(os.path.join(J.DOCS, 'packs', 'GERI4.js')); JBC = next(c for c, h in _PK['cards'].items() if re.search(r'data-yrs="[^"]*\d', h[:1600])); JBH = _PK['cards'][JBC]
+JBY = sorted({2000 + int(y) if int(y) < 100 else int(y) for y in re.search(r'data-yrs="([^"]*)"', JBH[:1600]).group(1).split()}, reverse=True); JBA = re.search(r'data-aid="([^"]*)"', JBH[:1600]).group(1)
+for fn in os.listdir(OUT):
+    if fn.startswith('lib.L'):
+        for m in re.finditer(r'"id":"(lb:[^"]+)"[^{}]*?"q":"([^"]*)', open(os.path.join(OUT, fn), encoding='utf-8').read()):
+            if '총의치' in m.group(2): json.dump({m.group(1): [JBC]}, open(ENV['JBL_LIB_JB'], 'w'))
+r = subprocess.run([PY, '-I', os.path.join(ROOT, 'tools', 'num', 'build_lib.py'), '--src', SRC, '--out', OUT], capture_output=True, text=True, env=ENV)
 ok(r.returncode == 0, '① build_lib 종료 0' + ('' if r.returncode == 0 else ' — ' + (r.stdout + r.stderr)[-400:]))
 LIBJS = open(os.path.join(OUT, 'lib.js'), encoding='utf-8').read(); IDX = json.loads(LIBJS[LIBJS.index('=') + 1:].rstrip().rstrip(';'))
 by = {x['path']: x for x in IDX}
@@ -97,6 +106,8 @@ for x in IDX:
     t = open(os.path.join(OUT, f'lib.{x["id"]}.js'), encoding='utf-8').read(); D[x['id']] = t
 gd = json.loads(D[g['id']][D[g['id']].index(']=') + 2:].rstrip().rstrip(';')) if g else {'items': [], 'secs': []}
 ok(all(i['id'].startswith('lb:' + g['id'] + ':') for i in gd['items']), '① 문제 id = lb:<자료>:<해시>')
+jbi = next((i for i in gd['items'] if i.get('jb')), None)
+ok(jbi and jbi['jb'] == [JBC] and set(JBY) <= set(jbi['yrs']) and g.get('njb') == 1, f"① JB 연결: 자료 문제에 jb={jbi and jbi.get('jb')} · 출제 연도 {jbi and jbi['yrs']} ⊇ JB {JBY} · 목록 njb {g.get('njb')}")
 P = J._load_js(os.path.join(J.DOCS, 'packs', 'GERI4.js'))
 den = next((l['k'] for l in P['lect'] if l.get('prof', '').startswith('임영준')), None); pro = next((l['k'] for l in P['lect'] if l.get('prof', '').startswith('곽재영')), None)
 ok([s.get('lk') for s in gd['secs']] == [den, pro], f'① 넣을 강의 추천 = 같은 교수 사이트 강의 {[s.get("lk") for s in gd["secs"]]} ↔ {[den, pro]}')
@@ -138,6 +149,8 @@ async def main():
         await pg.click(f'#numv .nm-ov [data-lf="{g["id"]}"] [data-lopen].nm-btn'); await pg.wait_for_selector('#numv .nm-ov [data-ls]', timeout=10000); await pg.wait_for_timeout(300)
         v2 = await pg.evaluate("[document.querySelectorAll('#numv .nm-ov [data-li]').length, document.querySelectorAll('#numv .nm-ov [data-lck]:checked').length]")
         ok(v2 == [2, 2], f"④ '아직 안 넣은 문제' = 남은 2 {v2}")
+        jc = await pg.evaluate("(()=>{const r=[...document.querySelectorAll('#numv .nm-ov [data-li]')].find(x=>x.innerText.indexOf('총의치')>=0);return r?r.innerText.replace(/\\s+/g,' '):''})()")
+        ok('JB 기출' in jc and str(JBY[0]) in jc, f"④ JB와 같은 문제 = 'JB 기출' 칩 + 출제 연도 {JBY[0]} {jc[:120]!r}")
         await pg.select_option('#numv .nm-ov [data-lp=stt]', 'have'); await pg.wait_for_timeout(200)
         v3 = await pg.evaluate("[document.querySelectorAll('#numv .nm-ov [data-li]').length, document.querySelectorAll('#numv .nm-ov [data-lck]:disabled').length, (document.querySelector('#numv .nm-ov [data-li]')||{innerText:''}).innerText]")
         ok(v3[0] == 2 and v3[1] == 2 and '이미 넣음' in v3[2], f"④ '이미 넣은 문제' = 고를 수 없음 {v3[:2]}")
@@ -154,6 +167,9 @@ async def main():
         await pg.click('#numv .nm-ov [data-lpb=go]'); await pg.wait_for_timeout(2500)
         u1 = await pg.evaluate(f"JSON.parse(localStorage.getItem('{NS}num.i.GERI4.u:test1'))")
         ok(u1 and '지구교' in u1['st'] and any(z.get('lib') == g['id'] for z in u1['src']), '⑤ 같은 문제 = 빈 스토리 채움 + 자료 출처 연결(따로 넣지 않음)')
+        ok(u1 and any(z['t'] == 'jb' and z['id'] == JBA for z in u1['src']) and set(JBY) <= set(u1['yrs']), f"⑤ JB와 같은 자료 문제 = JB 출처(aid)·출제 연도도 붙음 {u1 and u1['yrs']}")
+        mf = await pg.evaluate("(()=>{const ks=Object.keys(localStorage).filter(k=>k.indexOf('num.i.GERI4.lb:')>=0);return ks.map(k=>JSON.parse(localStorage.getItem(k))).filter(r=>r.q.indexOf('무교두')>=0)})()")
+        ok(len(mf) == 1 and not any(z['t'] == 'jb' for z in mf[0]['src']), '⑤ JB 연결이 없는 자료 문제 = JB 출처 없음')
         bk = await pg.evaluate(f"JSON.parse(localStorage.getItem('{NS}num.i.GERI4.{sid_}'))"); ok(bk and not bk.get('del'), '⑤ 뺀 문제 = 다시 넣음')
         n2 = await pg.evaluate("Object.keys(localStorage).filter(k=>k.indexOf('num.i.GERI4.lb:')>=0).length"); ok(n2 == 3, f'⑤ 자료 문제 = 3(같은 문제 1은 따로 넣지 않음) {n2}')
         # ⑥ 되돌리기
@@ -162,9 +178,15 @@ async def main():
         u2 = await pg.evaluate(f"JSON.parse(localStorage.getItem('{NS}num.i.GERI4.u:test1'))"); bk2 = await pg.evaluate(f"JSON.parse(localStorage.getItem('{NS}num.i.GERI4.{sid_}'))")
         n3 = await pg.evaluate("Object.keys(localStorage).filter(k=>k.indexOf('num.i.GERI4.lb:')>=0).length")
         ok(u2 and u2['st'] == '' and bk2 and bk2.get('del') and n3 == 2, f'⑥ 되돌리기 = 넣기 전 그대로(스토리 빈칸 · 뺀 문제 · 자료 문제 2) {n3}')
+        # 이미 넣어 둔 자료 문제(JB 출처 없이 넣은 옛 기록)도 과목을 열면 JB 출처·연도가 붙음(libJbSync)
+        lid = jbi['id'] if jbi else ''
+        await pg.evaluate(f"""(()=>{{const t=Date.now()-5000;localStorage.setItem('{NS}num.i.GERI4.{lid}',JSON.stringify({{id:'{lid}',k:'word',lec:'',q:'<p>노인 무치악 환자 총의치 고려사항을 쓰시오 (24,22)</p>',a:'<p>x</p>',st:'',note:'',tags:[],yrs:[2024,2022],src:[{{t:'word',s:'GERI4',id:'{lid}',lib:'{g['id']}',lab:'넘버링 자료',yrs:[2024,2022]}}],o:500,c:t,u:t}}))}})()""")
         # ⑦ 새로고침 뒤 · 넣은 문제 고치기
         await pg.reload(); await pg.wait_for_selector('#numv .nm-side', timeout=60000); await pg.wait_for_timeout(1500)
-        n4 = await pg.evaluate("document.querySelectorAll('#numv .nm-it').length"); ok(n4 == n0 + 2, f'⑦ 새로고침 뒤 문제 {n4} = 처음 {n0} + 자료 1(남은 것) + 직접 만든 시험 문제 1')
+        await pg.wait_for_timeout(3500)
+        sy = await pg.evaluate(f"JSON.parse(localStorage.getItem('{NS}num.i.GERI4.{lid}'))")
+        ok(sy and any(z['t'] == 'jb' and z['id'] == JBA for z in sy['src']) and set(JBY) <= set(sy['yrs']), f"⑦ 옛 기록(자료 문제)도 열면 JB 출처·연도 맞춤 {sy and sy['yrs']}")
+        n4 = await pg.evaluate("document.querySelectorAll('#numv .nm-it').length"); ok(n4 == n0 + 3, f'⑦ 새로고침 뒤 문제 {n4} = 처음 {n0} + 자료 2 + 직접 만든 시험 문제 1')
         await pg.set_viewport_size({'width': 393, 'height': 800}); await pg.click('#numv [data-act=lib]') if await pg.evaluate("!!document.querySelector('#numv .nm-empty [data-act=lib]')") else None
         await pg.evaluate("(()=>{const b=document.querySelector('#numv .nm-si[data-act=lib]');if(b)b.click()})()"); await pg.wait_for_timeout(800)
         if await pg.evaluate("!!document.querySelector('#numv .nm-ov [data-lf]')"):

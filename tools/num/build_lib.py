@@ -110,7 +110,7 @@ def lect_guess(sid, secs):
 
 def jb_links():
     """tools/num/lib_jb.json(자료 문제 id → JB 문항 id들 — '~id' = 같은 축이지만 다른 문제(관련 기출 표시만)) · tools/num/lib_match.py가 만듦"""
-    p = os.path.join(NUM, 'lib_jb.json')
+    p = os.environ.get('JBL_LIB_JB') or os.path.join(NUM, 'lib_jb.json')   # 시험은 JBL_LIB_JB로 다른 파일
     return json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
 _CY = {}
 def card_yrs(sid):
@@ -178,11 +178,11 @@ async def main():
                 o = {'id': f'lb:{fid}:{iid}', 'lec': lk.get(it['lec'], it['lec']), 'q': it['q'], 'a': it['a'], 'st': it['st'], 'yrs': it['yrs'], 'tags': it['tags'], 'lab': it['lab'], 'pos': it['pos']}
                 if it.get('note'): o['note'] = it['note']
                 if it.get('rv'): o['rv'] = it['rv']
-                lk = LINKS.get(o['id']) or []; CY = card_yrs(sid) if sid else {}
-                same = [x for x in lk if not x.startswith('~') and x in CY]; rel = [x[1:] for x in lk if x.startswith('~') and x[1:] in CY]
+                lnk = LINKS.get(o['id']) or []; CY = card_yrs(sid) if sid else {}
+                same = [x for x in lnk if not x.startswith('~') and x in CY]; jrel = [x[1:] for x in lnk if x.startswith('~') and x[1:] in CY]
                 if same:   # 12-08 JB와 같은 문제 = 출제 연도(팩 data-yrs — 26판의 25년 포함)를 자료 문제에도 · 화면은 넣을 때 팩에서 다시 읽음(늘 지금 연도)
                     o['jb'] = same; o['yrs'] = sorted(set(o['yrs']) | {y for c in same for y in CY[c]}, reverse=True)
-                if rel: o['jr'] = [{'id': c, 'yrs': CY[c]} for c in rel]
+                if jrel: o['jr'] = [{'id': c, 'yrs': CY[c]} for c in jrel]
                 out.append(o)
             meta = {'id': fid, 'sid': sid, 't': title, 'by': nfc(r.get('author') or ''), 'file': fname, 'path': rel, 'legend': r['legend'], 'layout': r['layout'], 'n': len(out), 'pri': fpri,
                     'flags': [x['m'] for x in r['flags']], 'img': len(r['images'])}
