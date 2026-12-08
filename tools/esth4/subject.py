@@ -103,6 +103,10 @@ JBFIX = {
     '26|2025-4Q|10': [('\u110b\n\u1167\u11bc', '\u110b\u1167\u11bc')],
     '26|2025-4Q|11': [('\u110b\n\u1167\u11bc', '\u110b\u1167\u11bc')],
     # 12-08 26판 P07 사본(2025 칸 14번 · 앞면) 해설 표 — distal 칸 / mesial 칸을 한 줄씩(옛 사본 P07 고침과 같은 꼴 · '를'·'에' 앞 띄어쓰기가 달라 따로)
+    # 12-08 JR — 26판 새 문항 답·해설 줄 뭉침(쪽 그림은 줄이 나뉨): 2025 1번 답 두 재료 · 해설 Zirconia core 문단 / 7번 빈 보기 3) / 22번 해설 끝 '강의자료 4 페이지' 문장
+    '26|2025-4Q|1': _nl('Zirconia - 주로', 'Zirconia core 는'),
+    '26|2025-4Q|7': _nl('3)'),
+    '26|2025-4Q|22': _nl('강의자료 4 페이지의'),
     '26|2025-4Q|14': _nl('distolabial facet 를 파고', 'mesial groove 를 파고') + [('\ndistoproximal plate mesial groove 에 닿게', f'\n{_H}distoproximal plate\n{_H}mesial groove 에 닿게')],
 }
 import re as _re
