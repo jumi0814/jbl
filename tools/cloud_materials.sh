@@ -11,6 +11,7 @@ mkdir -p work
 if [ "$1" = "--q" ]; then set -- $(python3 tools/quarters.py sids "$2"); fi
 if [ $# -gt 0 ]; then
   P=""; for S in "$@"; do for x in "work/$S" $(git ls-tree --name-only FETCH_HEAD work/jb/ 2>/dev/null | grep "^work/jb/${S}_"); do git cat-file -e "FETCH_HEAD:$x" 2>/dev/null && P="$P $x"; done; done
+  git cat-file -e "FETCH_HEAD:work/num/src4q" 2>/dev/null && P="$P work/num/src4q"   # 12-08 넘버링 자료(materials/4Q/넘버링 — tools/num_push.py)
   [ -n "$P" ] && git archive FETCH_HEAD $P | tar -x -C . || echo "cloud-materials에 그 과목 추출본 없음: $*"
 else
   git archive FETCH_HEAD work | tar -x -C .

@@ -4,6 +4,7 @@
 #   1) 강의자료 추출(matx — materials/4Q/<과목>/의 PDF·PPTX → 쪽 이미지·글·필기·OCR · 이미 뽑은 쪽은 건너뜀)
 #   2) JB 풀기(jbx — jb/ 아래 전부: jb/4Q/<과목>/<연도 든 이름>.pdf · jb/3Q/'20YY 3Q <과목> JB.pdf' · 이미 푼 판은 건너뜀)
 #   3) cloud-materials 브랜치에 아직 없는 추출본만 올림 → 4) 끝에 '이 대화에 보낼 한 줄'을 보여 줌
+#   2b) (12-08) 넘버링 자료 — materials/4Q/넘버링/(과목별 Word 등)을 그대로 올림(tools/num_push.py · 바뀐 파일만)
 #   sh tools/push_materials.sh               # 지금 쿼터 과목 강의자료 + 모든 JB
 #   sh tools/push_materials.sh CONS4 RAD     # 고른 과목만(그 과목 JB도)
 #   sh tools/push_materials.sh --dry         # 올릴 목록만 보기(올리지 않음 · 폴더 정리도 보기만)
@@ -55,15 +56,21 @@ for S in $JBS; do   # 10-07 새 과목·새 JB 판본: work/jb/<SID>_20xx(jbx.py
     fi
   done
 done
-if [ $N = 0 ]; then echo '새로 올릴 것 없음 — 파일을 materials/4Q/<과목>/(강의자료)·jb/4Q/<과목>/(JB)에 넣었는지 위 "지금 들어 있는 파일"에서 확인'; exit 0; fi
+echo "== 2b) 넘버링 자료(materials/4Q/넘버링/ — 과목별 넘버링 Word 등)"
+if [ $DRY = 1 ]; then $PY tools/num_push.py --stage "$TMP" --rev "$REV" --dry; else $PY tools/num_push.py --stage "$TMP" --rev "$REV"; fi
+NN=$(cat "$TMP/.num_n" 2>/dev/null || echo 0); N=$((N+NN))
+if [ $N = 0 ]; then echo '새로 올릴 것 없음 — 파일을 materials/4Q/<과목>/(강의자료)·jb/4Q/<과목>/(JB)·materials/4Q/넘버링/(넘버링)에 넣었는지 위 "지금 들어 있는 파일"에서 확인'; exit 0; fi
 if [ $DRY = 1 ]; then echo "(--dry: ${N}개 — 올리지 않음)"; exit 0; fi
 echo "== 3) 올리기 (${N}개 파일)"
 cd "$TMP"
 for S in $(echo $NEW | tr ' ' '\n' | sort -u); do [ -f "$ROOT/work/$S/mat/index.json" ] || continue; mkdir -p "work/$S/mat"; cp "$ROOT/work/$S/mat/index.json" "work/$S/mat/index.json"; ADD="$ADD work/$S/mat/index.json"; done
-git add -f -- $ADD   # 새 폴더와 index.json만(다른 경로는 손대지 않음 · work/는 main의 .gitignore 대상이라 -f)
-git commit -q -m "새 강의자료 추출본: $(echo $NEW | tr ' ' '\n' | sort -u | tr '\n' ' ')($(date +%m-%d) · ${N}개)"
+if [ -n "$ADD" ]; then git add -f -- $ADD; fi   # 새 폴더와 index.json만(다른 경로는 손대지 않음 · work/는 main의 .gitignore 대상이라 -f)
+if [ -s .num_add ]; then git add -f --pathspec-from-file=.num_add --pathspec-file-nul; fi   # 12-08 넘버링 자료(한글·띄어쓰기 이름 그대로)
+LST=$(echo $NEW | tr ' ' '\n' | sort -u | tr '\n' ' ' | sed 's/^ *//')   # 올린 과목(앞 빈칸 없이)
+NUMT=""; [ "$NN" -gt 0 ] && NUMT="넘버링 ${NN} "
+git commit -q -m "새 강의자료 추출본: ${LST}${NUMT}($(date +%m-%d) · ${N}개)"
 git push -q origin HEAD:cloud-materials
 echo ""
 echo "== 올림 (${N}개) — 이제 Claude 대화창에 아래 한 줄을 보내 주세요"
-echo "   4Q 자료 올렸어:$(echo $NEW | tr ' ' '\n' | sort -u | tr '\n' ' ')"
+echo "   4Q 자료 올렸어: ${LST}${NUMT}" | sed 's/ *$//'
 
