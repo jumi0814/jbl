@@ -44,6 +44,6 @@ AGENTS.md 'T 교수별 출제 경향' 블록 그대로 + 이번 회차:
    - JB 단계: `args: {stage: 'jb', model: 'opus', subjects: [{sid: 'CONS4', dir: 'cons4', ko: '임상치과보존학'}]}` — Prep(기준본) → J → 검사(↺ 고침) → JR → 검사 → JF → 마무리(보고 복사).
    - 메인: 결과·보고(`work/<SID>/jb26/R_JB26.md`·`R_JR26.md`·`M_*.md`) 확인 → 화면 확인(새 문항 카드·앞면 바뀐 카드·과목 홈 경향) → **중간 배포**(worktree full_check — 도는 과목은 `JBL_FC_SKIP`).
    - 예상 단계: `args: {stage: 'pred', model: 'opus', subjects: [{sid, dir, ko, groups: [[KEY…], …]}]}` — T → 교수 프로필 합치기 → q4-pred(묶음 = 원고가 쓰인 강의 2~3개씩) → 끝 검사. → **배포**.
-   - 한 번에: `stage: 'all'`. 멈추면 같은 scriptPath·args + resumeFromRunId. 저장해 둔 설정: `args: 'JB8:opus'`·`'PRED8:opus'`(12-08 8과목) — 새 과목은 스크립트 SAVED에 한 줄 더하거나 객체로 넘김.
+   - 한 번에: `stage: 'all'`. 멈추면 같은 scriptPath·args + resumeFromRunId. 저장해 둔 설정: `args: 'JBa:opus'`~`'JBd:opus'`·`'PRa:opus'`~`'PRd:opus'`(12-08 8과목을 2과목씩 run 넷 — 이 컨테이너는 run 하나에 담당 2명까지라 나눠서 나란히) · `'JBC:opus'`(보존)·`'JBA:opus'`(해부) — 새 과목은 스크립트 SAVED에 한 줄 더하거나 객체로 넘김.
 4. 끝: `split_parts <SID> --force`(tools를 직접 고쳤으므로 parts 낡음) · 진행 파일·확인 목록 · 보고(과목마다 새 문항 수·연도 는 문항·답 바뀐 카드·예상 바뀐 수·사용자 확인).
 - 모델(12-08 사용자 '최적의 모델로 퀄리티 유지하면서 효율적으로'): 통합 담당(명령·검사) = sonnet · J·JR·JF·T·P·PA = opus(약물 문항에서 막히면 그 담당만 sonnet — PHARM4 선례) · 메인 = 세션 모델.

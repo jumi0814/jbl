@@ -34,6 +34,9 @@ const SAVED = {
   JBA: { stage: 'all', subjects: [{ sid: 'ANAT4', dir: 'anat4', ko: '임상두경부해부학', groups: [['HN']], note: 'ANAT4 = 교과서 참고 강의 과목(LL·UL·SPL·HN) + 기출 참고 MH · 기존 판 폴더 ANAT4_2024의 원본 이름은 "2024_2025 4Q …"(= 25년까지 든 판) — 새 판과 겹치는 범위를 먼저 확인' }] },
   JBC: { stage: 'all', subjects: [{ sid: 'CONS4', dir: 'cons4', ko: '임상치과보존학', groups: [['IRR', 'SFA', 'SFB'], ['TEMS', 'REP']] }] },
 }
+// 12-08 이 컨테이너는 run 하나에 담당 2명까지(CPU 4 → 상한 2) — 8과목을 한 run에 넣으면 2과목씩 차례 → 2과목씩 run 넷으로 나눠 나란히(JBa~JBd · 예상 PRa~PRd)
+const pick8 = ks => S8.filter(s => ks.includes(s.sid))
+for (const [k, ks] of Object.entries({ a: ['OMS2', 'IMPL4'], b: ['HINS', 'GERI4'], c: ['PHARM4', 'ESTH4'], d: ['RAD', 'OPATH'] })) { SAVED['JB' + k] = { stage: 'jb', subjects: pick8(ks) }; SAVED['PR' + k] = { stage: 'pred', subjects: pick8(ks) } }
 const AK = typeof args === 'string' ? args.replace(/[^A-Za-z0-9:\-]/g, '').split(':') : null
 const A = AK ? SAVED[AK[0]] : args
 const MDL = AK ? (AK[1] || null) : (args && args.model) || null
