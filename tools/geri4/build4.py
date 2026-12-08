@@ -170,7 +170,7 @@ def _jbc_img(d):
     tw_ = min(256, im.width); hs = im.resize((tw_, max(1, round(tw_ * im.height / im.width)))).convert('HSV').split()
     if sum(1 for s_, v_ in zip(hs[1].tobytes(), hs[2].tobytes()) if s_ > 40 and v_ > 50) <= 0.0005 * hs[1].width * hs[1].height: im = im.convert('L')   # 색이 사실상 없는 그림만 L(빨간 절개선·화살표·강조 같은 가는 색 표시는 색 그대로)
     b = io.BytesIO(); im.save(b, 'JPEG', quality=65, optimize=True); return 'data:image/jpeg;base64,' + base64.b64encode(b.getvalue()).decode()
-_jbc_need = {}
+_jbc_need = {}; JBC_ED = {}
 for _qid, _v in JBC.items():
     _q = QMAP.get(_qid)
     if not _q: continue
@@ -179,6 +179,7 @@ for _qid, _v in JBC.items():
         if _q['crops'].get(_kind) or not _v.get(_kind): continue
         _q['crops'][_kind] = [f'{_qid}_jb{_kind}{i_}' for i_ in range(1, len(_v[_kind]) + 1)]
         for k_, d_ in zip(_q['crops'][_kind], _v[_kind]):
+            JBC_ED[k_] = str(d_.get('ed'))   # 12-08 조각이 어느 판 쪽인지(앞면 판의 문제 그림은 '이전 출제 꼴'로 내리지 않음)
             u_ = _jbc_img(d_)
             if u_: IMG['crop'][k_] = u_
             else: _jbc_need.setdefault(_qid, {}).setdefault(_kind, _q['crops'][_kind])
@@ -788,7 +789,10 @@ def qcard(q, idx):
          f'<div class="qhead">{yr_badge(q)}{st_chip(q)}{prof_chip(q)}{'<span class="chip unrec noann" title="JB에 문제가 복원되지 않음 — 안 푼 것·한 장씩 회차에서 뺌">미복원</span>' if UNREC.match(qt.strip()) else ''}{f'<span class="chip tier" title="{esc(TIERS.get(q["tier"], ""))}">참고 · {esc(cut_bal(TIERS.get(q["tier"], ""), 22))}</span>' if q["tier"] != "A" else ""}{lecchip}{vchip(q["v"])}</div>',
          f'<div class="qtext">{qh}</div>{figq}']
     _figprev = bool(figq) and bool(q.get('fronted')) and not q.get('qsame') and any(v_.get('prev') for v_ in q.get('other', []))   # 10-25c 앞면 = 최신 판인데 문제 꼴이 바뀜 → 옛 꼴(그림을 주던 문제)의 그림은 '이전 출제 꼴' 상자 안(OMS1 Q35)
-    if _figprev: h[-1] = h[-1][:len(h[-1]) - len(figq)]
+    if _figprev:   # 12-08 ESTH4 P05: 앞면(26판) 문제의 사진(조각이 앞면과 같은 판)은 앞면에 그대로 — 옛 판 쪽 조각만 '이전 출제 꼴'로
+        _fk = q['crops'].get('q', []); _cur = [k for k in _fk if JBC_ED.get(k) == str(q.get('ed'))]; _img = lambda ks: ''.join(f'<img class="fig" loading="lazy" src="{IMG["crop"][k]}" alt="JB 그림">' for k in ks)
+        h[-1] = h[-1][:len(h[-1]) - len(figq)] + _img(_cur); figq = _img([k for k in _fk if k not in _cur]); _figprev = bool(figq)
+        if not _figprev: figq = _img(_cur)
     for v_ in [v_ for v_ in q.get('other', []) if v_.get('prev')]:   # 10-25 공통-3 '이전 출제 꼴' — 앞면이 가장 최근 판이면 옛 앞면의 문제·보기를 바로 아래(펼친 채) · 답은 '다른 판본'에
         pq_, _ = split_qa({'id': q['id'], 'text': v_['text']}); _pl = v_.get('src') or f'JB {v_["ed"]}판 · {v_["sec"]}{"년 칸" if re.fullmatch(r"20[0-9][0-9]", str(v_["sec"])) else ""} {v_["num"]}번'
         _pa = '답은 아래 ‘📜 이전 답’에' if id(v_) in pans_k else '답은 위 JB 답안과 같음' if _sim(_acore(split_qa({'id': q['id'], 'text': v_['text']})[1]), _acore(at), 4000) >= 0.97 else '답은 ‘다른 판본’에'
