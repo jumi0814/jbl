@@ -1,0 +1,164 @@
+"""넘버링 자료(12-08 사용자 "4Q materials 폴더에 넘버링 폴더를 추가해서 거기에 과목별 넘버링 자료를 추가했어 … 워드 불러오기로 안해도 너가 이걸 인식해서
+과목별 넘버링으로 가장 최적으로 쉽게 추가 … 교수님별로, 우선순위 등등 나뉘어져있는 경우 … 보거나 부분/전체적으로 추가할 수 있고 수정")
+맥 materials/4Q/넘버링/ → (push_materials.sh 2b · tools/num_push.py) → cloud-materials work/num/src4q/ → 이 도구 → 사이트 파일:
+  docs/num/lib.js             과목마다 자료 목록(작음 — 넘버링 화면에서 '넘버링 자료'를 열 때만 읽음)
+  docs/num/lib.<FID>.js       자료 하나(묶음·문제 — 그 자료를 열 때만)
+  docs/num/img/lb-<해시>.<ext> 그림(화면에 보일 때만 받음 · seed 그림과 같은 폴더 — 이름 'lb-'로 가림)
+  work/num/review_lib.md      검토 목록(사람이 볼 것 — 과목 못 정함·읽지 못한 파일·묶음·검토 표시)
+읽는 방법 = 허브 'Word 파일 가져오기'와 같은 tools/num/docx.js를 크롬(playwright)에서 그대로(파서 하나).
+사이트에 '넣는' 것은 아님 — 사용자가 내 넘버링 → '넘버링 자료'에서 보고 전체·묶음·문제 하나씩 골라 넣음(넣은 뒤에는 보통 문제처럼 고침).
+  .venv/bin/python -I tools/num/build_lib.py [--src work/num/src4q] [--out docs/num]
+과목 정하기: 경로의 폴더·파일 이름에 과목 이름(등록표 ko·mat·jb·short — 띄어쓰기 빼고 비교)이 들어 있으면 그 과목 · 둘 이상·없음 = 검토 목록에 '과목 못 정함'(넣을 과목은 화면에서 고를 수 있음 — sid '')
+묶음: docx.js 강의 머리 줄('교수_강의'·'BANK') + 이 도구가 묶음 이름에서 우선순위 꼬리표(1순위·★★·필수·중요·상/중/하)를 따로 뽑음(pri)."""
+import os, sys, json, base64, re, asyncio, hashlib, unicodedata
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import jblpaths as J
+import quarters as QS
+
+NUM = os.path.join(J.TOOLS, 'num')
+args = sys.argv[1:]
+SRC = os.path.join(J.ROOT, args[args.index('--src') + 1]) if '--src' in args else os.path.join(J.WORK, 'num', 'src4q')
+OUT = os.path.join(J.ROOT, args[args.index('--out') + 1]) if '--out' in args else os.path.join(J.DOCS, 'num')
+IMG = os.path.join(OUT, 'img'); WK = os.path.join(J.WORK, 'num')
+js = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+TXT = lambda h: re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', h or '')).strip()
+nfc = lambda s: unicodedata.normalize('NFC', s or '')
+sq = lambda s: re.sub(r'[\s_\-·.()\[\]]+', '', nfc(s)).lower()
+PRI = [(re.compile(r'([1-9])\s*순위'), lambda m: f'{m.group(1)}순위'), (re.compile(r'우선\s*순위\s*[:：]?\s*(상|중|하|높음|보통|낮음|[1-9])'), lambda m: f'우선 {m.group(1)}'),
+       (re.compile(r'(★{1,5}|☆{1,5})'), lambda m: m.group(1)), (re.compile(r'(최우선|필수|중요|꼭|핵심|기본|심화|부록|참고)'), lambda m: m.group(1)),
+       (re.compile(r'(?:^|[\s(\[<])(상|중|하)(?:[\s)\]>]|$)'), lambda m: f'우선 {m.group(1)}')]
+
+def subj_names():
+    out = {}
+    for k, v in QS.SUBJ.items():
+        if v['q'] != QS.current(): continue
+        out[k] = {sq(x) for x in (v.get('ko'), v.get('mat'), v.get('jb'), v.get('short')) if x and len(sq(x)) >= 2}
+    return out
+
+def pick_sid(path, names):
+    """경로 조각(폴더 → 파일) 가운데 가장 안쪽에서 과목 이름이 하나만 맞는 곳"""
+    parts = [nfc(x) for x in path.split('/')]
+    for seg in reversed(parts):
+        s = sq(os.path.splitext(seg)[0])
+        hit = [k for k, ns in names.items() if any(n in s for n in ns)]
+        # 이름이 다른 이름을 품는 경우(예 '임상치과보존학' ⊃ '보존') — 가장 긴 이름이 맞은 과목만
+        if len(hit) > 1:
+            best = max(max(len(n) for n in names[k] if n in s) for k in hit)
+            hit = [k for k in hit if any(len(n) == best and n in s for n in names[k])]
+        if len(hit) == 1: return hit[0]
+    return ''
+
+def pri_of(*texts):
+    out = []
+    for t in texts:
+        t = nfc(t or '')
+        for rx, f in PRI:
+            for m in rx.finditer(t):
+                v = f(m)
+                if v not in out: out.append(v)
+    return out
+
+def lect_guess(sid, secs):
+    """묶음 → 이 과목 사이트 강의(같은 교수 + 제목 비슷함) 추천 — 화면에서 바꿀 수 있음"""
+    p = os.path.join(J.DOCS, 'packs', f'{sid}.js')
+    if not sid or not os.path.exists(p): return
+    try: L = J._load_js(p)['lect']
+    except Exception: return
+    prof = lambda s: re.split(r'[(\s]', nfc(s or '').strip())[0]
+    def dice(a, b):
+        a, b = sq(a), sq(b)
+        if not a or not b: return 0
+        A = {a[i:i + 2] for i in range(len(a) - 1)}; B = {b[i:i + 2] for i in range(len(b) - 1)}
+        return 2 * len(A & B) / (len(A) + len(B)) if A and B else 0
+    for s in secs:
+        cand = []
+        for l in L:
+            sc = dice(s['t'], l.get('title', '')) + (0.6 if s.get('prof') and prof(s['prof']) == prof(l.get('prof')) else 0)
+            cand.append((sc, l['k']))
+        cand.sort(reverse=True)
+        mine = [l for l in L if s.get('prof') and prof(s['prof']) == prof(l.get('prof'))]
+        if cand and cand[0][0] >= 0.75: s['lk'] = cand[0][1]
+        elif len(mine) == 1: s['lk'] = mine[0]['k']
+
+async def main():
+    man_p = os.path.join(SRC, 'manifest.json')
+    if not os.path.exists(man_p): sys.exit(f'넘버링 자료 목록 없음 {man_p} — 맥에서 git pull && sh tools/push_materials.sh 뒤 클라우드에서 sh tools/cloud_materials.sh --q 4q')
+    man = json.load(open(man_p, encoding='utf-8'))
+    names = subj_names()
+    os.makedirs(IMG, exist_ok=True); os.makedirs(WK, exist_ok=True)
+    from playwright.async_api import async_playwright
+    keep_img = set(); index = []; review = ['# 넘버링 자료 검토 목록(tools/num/build_lib.py)', '']; skipped = []
+    async with async_playwright() as p:
+        b = await p.chromium.launch(); pg = await b.new_page(); errs = []
+        pg.on('pageerror', lambda e: errs.append(str(e)))
+        await pg.set_content('<!doctype html><meta charset="utf-8"><body></body>')
+        await pg.add_script_tag(path=os.path.join(NUM, 'docx.js'))
+        for f in man['files']:
+            rel = f['p']; fp = os.path.join(SRC, rel)
+            if not rel.lower().endswith('.docx'): skipped.append((rel, '아직 Word(.docx)만 읽음 — 이 형식은 따로 봄')); continue
+            if not os.path.exists(fp): skipped.append((rel, '파일 없음(cloud_materials로 받았는지)')); continue
+            fid = 'L' + hashlib.md5(rel.encode()).hexdigest()[:8]
+            b64 = base64.b64encode(open(fp, 'rb').read()).decode()
+            try:
+                r = await pg.evaluate("""async b64 => { const s = atob(b64), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i);
+                    return await JBLDOCX.parse(u.buffer, {img: 'id', maxW: 1100, q: 0.8}); }""", b64)
+            except Exception as e:
+                skipped.append((rel, f'Word를 읽지 못함: {str(e)[:120]}')); continue
+            sid = pick_sid(rel, names)
+            items = r['items']
+            for h, im in r['images'].items():
+                m = re.match(r'data:image/(\w+);base64,(.*)', im['d'])
+                ext = {'jpeg': 'jpg'}.get(m.group(1), m.group(1)); fn = f'lb-{h}.{ext}'
+                open(os.path.join(IMG, fn), 'wb').write(base64.b64decode(m.group(2))); keep_img.add(fn)
+                for it in items:
+                    for k in ('q', 'a', 'st'): it[k] = it[k].replace(f'data-nimg="{h}"', f'data-nimg="{fn}"')
+            title = nfc(r.get('title') or os.path.splitext(os.path.basename(rel))[0]).strip()
+            fname = os.path.splitext(os.path.basename(rel))[0]
+            lk = {}; secs = []
+            for s_ in r['sections']:
+                k0 = 'S' + hashlib.md5(re.sub(r'\s+', '', s_['title']).encode()).hexdigest()[:6]; k1 = k0; n = 2
+                while k1 in lk.values(): k1 = f'{k0}-{n}'; n += 1
+                lk[s_['k']] = k1
+                if s_['n']:
+                    secs.append({'k': k1, 't': nfc(s_['title']), 'raw': nfc(s_['raw']), 'prof': nfc(s_.get('prof') or ''), 'lab': nfc(s_.get('lab') or ''),
+                                 'pri': pri_of(s_['raw'], s_.get('lab')), 'n': s_['n']})
+            lect_guess(sid, secs)
+            # 파일 이름·폴더의 우선순위·교수(예 '1순위_임영준.docx') — 묶음 꼬리표에 없을 때만 파일 전체 꼬리표로
+            fpri = pri_of(rel)
+            out = []; used = {}
+            for it in items:
+                lt = next((s['title'] for s in r['sections'] if s['k'] == it['lec']), '')
+                h = hashlib.md5((re.sub(r'\s+', '', lt) + '|' + re.sub(r'\s+', '', TXT(it['q']))).encode()).hexdigest()[:8]
+                n = used.get(h, 0) + 1; used[h] = n; iid = h if n == 1 else f'{h}-{n}'
+                o = {'id': f'lb:{fid}:{iid}', 'lec': lk.get(it['lec'], it['lec']), 'q': it['q'], 'a': it['a'], 'st': it['st'], 'yrs': it['yrs'], 'tags': it['tags'], 'lab': it['lab'], 'pos': it['pos']}
+                if it.get('note'): o['note'] = it['note']
+                if it.get('rv'): o['rv'] = it['rv']
+                out.append(o)
+            meta = {'id': fid, 'sid': sid, 't': title, 'file': fname, 'path': rel, 'legend': r['legend'], 'layout': r['layout'], 'n': len(out), 'pri': fpri,
+                    'flags': [x['m'] for x in r['flags']], 'img': len(r['images'])}
+            body = {'meta': meta, 'secs': secs, 'items': out}
+            open(os.path.join(OUT, f'lib.{fid}.js'), 'w', encoding='utf-8').write('window.JBLNUM_LIBD=window.JBLNUM_LIBD||{};JBLNUM_LIBD[' + js(fid) + ']=' + js(body) + ';\n')
+            index.append(dict(meta, v=hashlib.md5(js(body).encode()).hexdigest()[:8],
+                              secs=[{'k': s['k'], 't': s['t'], 'prof': s['prof'], 'lab': s['lab'], 'pri': s['pri'], 'n': s['n']} for s in secs],
+                              ns=sum(1 for o in out if TXT(o['st'])), nrv=sum(1 for o in out if o.get('rv'))))
+            review += [f'## {rel}', f'- 과목 {sid or "⚠ 못 정함(화면에서 고름)"} · 형식 {r["layout"]} · 묶음 {len(secs)} · 문제 {len(out)} · 스토리 있음 {index[-1]["ns"]} · 그림 {len(r["images"])} · 검토 표시 {index[-1]["nrv"]}'
+                       + (f' · 파일 꼬리표 {fpri}' if fpri else '')]
+            for s in secs: review.append(f'  - 묶음 「{s["t"]}」 교수 {s["prof"] or "-"} · {s["lab"] or ""} {s["pri"] or ""} · {s["n"]}문제 → 강의 {s.get("lk", "(새 강의)")}')
+            for fl in r['flags']: review.append(f'  - 문서 알림: {fl["m"]}')
+            review.append('')
+            print(f'{rel}: {sid or "과목?"} · 묶음 {len(secs)} · 문제 {len(out)} · 그림 {len(r["images"])} · 검토 {index[-1]["nrv"]}')
+        await b.close()
+        if errs: sys.exit('pageerror ' + '; '.join(errs[:3]))
+    for fn in os.listdir(IMG):   # 'lb-' 그림만 정리(seed 그림은 build_seed 몫)
+        if fn.startswith('lb-') and fn not in keep_img: os.remove(os.path.join(IMG, fn))
+    if not os.listdir(IMG): os.rmdir(IMG)
+    for fn in os.listdir(OUT):   # 목록에서 빠진 자료 파일
+        if fn.startswith('lib.L') and fn.count('.') == 2 and fn.split('.')[1] not in {x['id'] for x in index}: os.remove(os.path.join(OUT, fn))
+    open(os.path.join(OUT, 'lib.js'), 'w', encoding='utf-8').write('window.JBLNUM_LIB=' + js(index) + ';\n')
+    if skipped:
+        review += ['## 읽지 않은 파일'] + [f'- {a}: {b_}' for a, b_ in skipped]
+    open(os.path.join(WK, 'review_lib.md'), 'w', encoding='utf-8').write('\n'.join(review) + '\n')
+    print('lib.js: 자료', len(index), '· 과목', sorted({x['sid'] or '?' for x in index}), '· 문제', sum(x['n'] for x in index), '· 그림', len(keep_img), '· 읽지 않음', len(skipped))
+    for a, b_ in skipped: print('  ? ', a, '—', b_)
+
+asyncio.run(main())

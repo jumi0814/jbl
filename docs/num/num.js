@@ -326,6 +326,7 @@ const ICO = {
   pen: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16l.8-3.4L13 4.4a1.6 1.6 0 0 1 2.3 0l.3.3a1.6 1.6 0 0 1 0 2.3l-8.2 8.2z"/><path d="M11.6 5.8l2.6 2.6"/></svg>',
   cards: '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="5.5" width="11" height="11" rx="1.8"/><path d="M6.5 3.5h8.7A1.8 1.8 0 0 1 17 5.3V14"/></svg>',
   check: '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m7 10.2 2.1 2.1L13.2 8"/></svg>',
+  lib: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4.2h3.4v11.6H4zM8.6 4.2H12v11.6H8.6zM13.2 4.9l3-.8 3 11.2-3 .8z" transform="translate(-.6 0)"/></svg>',
   hist: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.6 10a6.4 6.4 0 1 0 1.9-4.5M3.5 3.8v2.6h2.6"/><path d="M10 6.6V10l2.4 1.6"/></svg>',
 };
 const STYLE = `
@@ -578,6 +579,19 @@ body:has(#retpill.on) #numv .nm-top{bottom:84px}   /* 10-25 점검 C4 ↩ 돌아
 #numv .nm-rich[contenteditable=true]{outline:0}#numv .nm-rich:focus{border-color:#E8C766;box-shadow:0 0 0 2px rgba(232,199,102,.35)}
 #numv .nm-rich p{margin:0}#numv .nm-rich img{max-width:100%;height:auto}#numv .nm-rich td{border:1px solid #B5B1AA;padding:3px 6px}#numv .nm-rich table{border-collapse:collapse}
 #numv .nm-g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#numv .nm-si .nm-sbadge{flex:0 0 auto;min-width:20px;padding:0 6px;border-radius:999px;background:#F0EDE9;color:#393734;font-size:11.5px;font-weight:700;line-height:18px;text-align:center}
+#numv .nm-lnote{font-size:13px;color:var(--sub);line-height:1.55}#numv .nm-lmeta{font-size:12.5px;color:var(--sub)}
+#numv .nm-lrow{grid-template-columns:28px minmax(0,1fr) auto}#numv .nm-lico{display:grid;place-items:center;width:24px;height:24px;margin-top:1px}#numv .nm-lico svg{width:20px;height:20px;fill:none;stroke:#5B5853;stroke-width:1.4}
+#numv .nm-lrow .t{font-weight:700;cursor:pointer}#numv .nm-lpath{font-size:11.5px;color:#8A867F;overflow-wrap:anywhere;margin-top:2px}
+#numv .nm-lbt{display:flex;flex-direction:column;gap:4px;align-items:stretch}
+#numv .nm-lsech{position:sticky;top:0;z-index:2;padding:6px 10px;background:#F4F1ED;border-bottom:1px solid #E0DCD7;font-size:12.5px;font-weight:700;color:#393734}#numv .nm-lsech small{font-weight:400;color:#706C65}
+#numv .nm-lother>summary{padding:8px 10px;cursor:pointer;font-size:13px;font-weight:700;color:#393734;border-bottom:1px solid #E9E5DF}#numv .nm-lother>summary small{font-weight:400;color:#706C65}
+#numv .nm-lsec{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 10px;background:#F7F4EF;border-bottom:1px solid #E0DCD7}
+#numv .nm-lsec input[type=checkbox]{width:18px;height:18px}#numv .nm-lsec .lt{min-width:0;display:grid;gap:1px}#numv .nm-lsec .lt b{font-size:14px;overflow-wrap:anywhere}#numv .nm-lsec .lt small{font-size:12px;color:#5B5853}
+#numv .nm-llec{display:flex;align-items:center;gap:6px;font-size:12px;color:#5B5853}#numv .nm-llec select{max-width:240px;min-height:30px;padding:3px 6px;font-size:13px}
+#numv .nm-lchk{display:inline-flex;align-items:center;gap:5px;font-size:13px;color:var(--ink);white-space:nowrap}#numv .nm-lchk input{width:16px;height:16px}
+#numv .nm-chip.pri{border-color:#CFCAC3;background:#F4F1ED;color:#1A1815;font-weight:700}
+@media (max-width:640px){#numv .nm-lsec{grid-template-columns:28px minmax(0,1fr)}#numv .nm-llec{grid-column:2}#numv .nm-llec select{max-width:100%}#numv .nm-lrow{grid-template-columns:28px minmax(0,1fr)}#numv .nm-lbt{grid-column:2;flex-direction:row;flex-wrap:wrap}}
 #numv .nm-prev{border:1px solid #E0DCD7;border-radius:6px;padding:8px 10px;background:#fff;color:#1A1815;margin:4px 0 0}
 #numv .nm-prev .nm-body{margin-left:0}#numv .nm-prev .nm-note{margin-left:0}
 #numv .nm-warn{color:#B45309;font-size:13px}
@@ -936,7 +950,7 @@ function sideHTML() {
     + `<button type="button" class="nm-ssec nm-ljh" data-act="ljt" aria-expanded="${!lc}" title="강의 목록 접기·펼치기">강의 바로 가기<small>누르면 그 위치로</small><span class="cv" aria-hidden="true">▾</span></button><div class="nm-ljl"${lc ? ' hidden' : ''}>${ljl}</div>`
     + `<button type="button" class="nm-si nm-rail" data-act="ctx" title="강의 바로 가기" aria-label="강의 바로 가기">${ICO.list}</button>`
     + `<div class="nm-ssec">ChatGPT · 인쇄</div><button type="button" class="nm-si" data-act="aiout" title="ChatGPT에 넘버링 스토리를 맡길 문제를 파일(JSON)로 — 스토리 없는 문제만·고른 문제·강의·필터 결과">${ICO.aiout}<span class="l">ChatGPT로 내보내기</span></button><button type="button" class="nm-si" data-act="aiin" title="ChatGPT가 쓴 스토리 파일 넣기 — 바뀌는 것을 먼저 보고 고른 것만">${ICO.aiin}<span class="l">ChatGPT 결과 가져오기</span></button><button type="button" class="nm-si" data-act="print" title="인쇄 · PDF 저장(A4) · Word(.docx) 저장 — 범위·내용 고르기 (⌘/Ctrl P)">${ICO.print}<span class="l">인쇄 · PDF · Word</span></button>`
-    + `<div class="nm-ssec">문제</div><button type="button" class="nm-si pri" data-act="new" title="새 문제 만들기">${ICO.plus}<span class="l">새 문제</span></button><button type="button" class="nm-si" data-act="imp" title="JB 기출·강의 예상문제에서 불러오기">${ICO.imp}<span class="l">기존 문제 불러오기</span></button><button type="button" class="nm-si" data-act="file" title="Word(.docx) 넘버링 파일에서 가져오기 — 미리 보고 고른 뒤 넣음">${ICO.file}<span class="l">Word 파일 가져오기</span></button>`
+    + `<div class="nm-ssec">문제</div><button type="button" class="nm-si pri" data-act="new" title="새 문제 만들기">${ICO.plus}<span class="l">새 문제</span></button><button type="button" class="nm-si" data-act="imp" title="JB 기출·강의 예상문제에서 불러오기">${ICO.imp}<span class="l">기존 문제 불러오기</span></button><button type="button" class="nm-si" data-act="file" title="Word(.docx) 넘버링 파일에서 가져오기 — 미리 보고 고른 뒤 넣음">${ICO.file}<span class="l">Word 파일 가져오기</span></button>${libSideBtn()}`
     + `<div class="nm-sfoot"><div data-sfoot="1">${footHTML(k)}</div><div class="nm-sf2"><span>자동 저장 · 원본은 그대로</span><button type="button" class="nm-bk" data-bkpop="1" title="백업 · 기기 옮기기 — 넘버링도 백업 파일에 함께 들어가요">백업</button></div></div>`;
 }
 function footHTML(k) { const p = k.n ? Math.round(k.c[2] / k.n * 100) : 0; return `완성 <b>${k.c[2]}</b> / ${k.n}${k.n ? ` · ${p}%` : ''}<div class="nm-pg" aria-hidden="true"><i style="width:${p}%"></i></div>작성 중 ${k.c[1]} · 미작성 ${k.c[0]}`; }
@@ -1014,7 +1028,15 @@ function frame() {   /* #numv 뼈대 — 사이드바·본문(대화창·메뉴�
   if (!V || !S.root.contains(V) || !$('.nm-main', V)) { S.root.innerHTML = '<div id="numv"><aside class="nm-side" aria-label="내 넘버링 메뉴"></aside><div class="nm-sbg" data-sact="close"></div><div class="nm-main"></div><button type="button" class="nm-top" data-act="top" title="맨 위로" aria-label="맨 위로" hidden>' + ICO.up + '</button></div>'; V = document.getElementById('numv'); }
   V.className = vClass(); if (S.app !== 'rev') wApply(); return V;
 }
-function emptyHTML() { return `<div class="nm-empty">아직 이 과목에 넘버링 문제가 없어요.<div class="row"><button type="button" class="nm-btn pri" data-act="imp">기존 문제 불러오기</button><button type="button" class="nm-btn" data-act="new">+ 새 문제</button><button type="button" class="nm-btn" data-act="file">Word 파일 가져오기</button></div><small>JB 기출·강의 예상문제를 골라 넣거나, 직접 만들거나, 내 Word(.docx)에서 가져올 수 있어요.</small></div>`; }
+function libSideBtn(btn) {   /* 12-08 넘버링 자료 단추 — 자료가 있을 때만(목록 lib.js는 넘버링 화면을 열 때 한 번 받음) */
+  const L = window.JBLNUM_LIB;
+  if (!L) { if (!S.libReq) { S.libReq = 1; libIndex().then(l => { if (l.length && S.root) { sideRender(); if ($('.nm-empty', S.root)) render({ pos: topItem() }); } }).catch(() => {}); } return ''; }
+  if (!L.length) return '';
+  const n = L.filter(x => x.sid === S.sj).length, nn = L.filter(x => !x.sid).length;
+  if (btn) return `<button type="button" class="nm-btn" data-act="lib">넘버링 자료${n ? ' ' + n : ''}</button>`;
+  return `<button type="button" class="nm-si" data-act="lib" title="맥 materials/4Q/넘버링에서 올린 과목별 넘버링 자료 — 교수·묶음·우선순위별로 보고 전체·일부 넣기">${ICO.lib}<span class="l">넘버링 자료</span>${n || nn ? `<span class="nm-sbadge">${n || nn}</span>` : ''}</button>`;
+}
+function emptyHTML() { return `<div class="nm-empty">아직 이 과목에 넘버링 문제가 없어요.<div class="row"><button type="button" class="nm-btn pri" data-act="imp">기존 문제 불러오기</button><button type="button" class="nm-btn" data-act="new">+ 새 문제</button><button type="button" class="nm-btn" data-act="file">Word 파일 가져오기</button>${libSideBtn(1)}</div><small>JB 기출·강의 예상문제를 골라 넣거나, 직접 만들거나, 내 Word(.docx)에서 가져올 수 있어요.</small></div>`; }
 
 function render(o) {
   if (S.app === 'rev') { revRender(o); return; }
@@ -1834,6 +1856,129 @@ function filePreview(fname, r) {
   });
 }
 
+/* ---------- 넘버링 자료(12-08 사용자 "4Q materials 폴더에 넘버링 폴더를 추가해서 거기에 과목별 넘버링 자료를 추가했어 … 워드 불러오기로 안해도 너가 이걸 인식해서 … 교수님별로, 우선순위 등등 나뉘어져있는 경우 … 보거나 부분/전체적으로 추가할 수 있고 수정")
+   맥 materials/4Q/넘버링 → push_materials(num_push) → cloud work/num/src4q → tools/num/build_lib.py → docs/num/lib.js(목록) · lib.<FID>.js(자료 하나) · img/lb-*(그림)
+   자료는 사이트 파일(읽기만) — 고른 문제만 내 넘버링에 넣음(kind word · id = 자료 문제 id 'lb:<FID>:<해시>' · 출처 {t:'word', id, lib}) → 넣은 뒤엔 보통 문제처럼 고침(⋯ '원본으로' = 넣을 때 글)
+   중복 = 기존 문제 불러오기와 같은 dupOf(이미 넣음 = 건너뜀 · 뺀 문제 = 다시 넣기 · 같은 문제 = 출처 잇고 비어 있는 스토리만 채움 · 비슷함 = 따로 넣고 검토 표시) · 한 번에 쓰고 실패하면 되돌림 · 알림 '되돌리기' */
+async function libIndex() { if (!window.JBLNUM_LIB) { try { await loadScript(H.base + 'num/lib.js?v=' + H.v); } catch (e) { window.JBLNUM_LIB = []; } } return window.JBLNUM_LIB || []; }
+async function libOf(fid) { const x = (window.JBLNUM_LIB || []).find(o => o.id === fid); if (!x) return null; window.JBLNUM_LIBD = window.JBLNUM_LIBD || {}; if (!window.JBLNUM_LIBD[fid]) await loadScript(H.base + 'num/lib.' + fid + '.js?v=' + x.v); return window.JBLNUM_LIBD[fid] || null; }
+const libIn = (items, fid) => new Set(items.filter(it => !it.del).flatMap(it => (it.src || []).filter(z => z.t === 'word' && z.lib === fid).map(z => z.id)));   /* 이 자료에서 넣은(빼지 않은) 문제 id */
+const libPri = x => [...new Set((x.pri || []).concat((x.secs || []).flatMap(s => s.pri || [])))];
+function libLecDefault(sj, sec, L) {   /* 묶음 → 넣을 강의: build_lib 추천(같은 교수·비슷한 제목) → 같은 이름 강의 → 새 강의 */
+  if (sec.lk && L.some(l => l.k === sec.lk)) return sec.lk;
+  const nm = String(sec.t || '').replace(/\s+/g, ''), hit = L.find(l => l.k && (String(l.t).replace(/\s+/g, '') === nm || String(l.d).replace(/\s+/g, '') === nm));
+  return hit ? hit.k : '__new';
+}
+async function libDlg() {
+  const L = await libIndex();
+  if (!L.length) { H.toast('아직 올라온 넘버링 자료가 없어요 — 맥 materials/4Q/넘버링/에 넣고 git pull && sh tools/push_materials.sh 를 돌린 뒤 알려 주세요', { level: 'error', id: 'nmlib' }); return; }
+  const sj = S.sj, target = await itemsOfSubject(sj), seed = (window.JBLNUM_SEED || {})[sj];
+  const row = x => { const a = libIn(target, x.id).size, P = [...new Set(x.secs.map(s => s.prof).filter(Boolean))], pr = libPri(x);
+    return `<div class="nm-irow nm-lrow" data-lf="${esc(x.id)}"><span class="nm-lico" aria-hidden="true">${ICO.lib}</span><div><div class="t" data-lopen="1" title="누르면 묶음·문제를 보고 골라 넣어요">${esc(x.t)}</div><div class="m"><span class="nm-chip">${x.n}문제</span>${x.secs.length > 1 ? `<span class="nm-chip">묶음 ${x.secs.length}</span>` : ''}${x.ns ? `<span class="nm-chip s1">스토리 있음 ${x.ns}</span>` : '<span class="nm-chip s0">스토리 없음</span>'}${P.slice(0, 5).map(p => `<span class="nm-chip">${esc(p)}</span>`).join('')}${P.length > 5 ? `<span class="nm-chip">교수 +${P.length - 5}</span>` : ''}${pr.slice(0, 4).map(p => `<span class="nm-chip pri">${esc(p)}</span>`).join('')}${a ? `<span class="nm-chip s2">넣음 ${a}/${x.n}</span>` : ''}</div><div class="nm-lpath">${esc(x.path)}</div></div><div class="nm-lbt"><button type="button" class="nm-btn pri add" data-lopen="1">보기 · 고르기</button>${a < x.n ? `<button type="button" class="nm-btn add" data-lall="1" title="이 자료에서 아직 안 넣은 문제를 모두 넣어요 — 강의는 묶음마다 자동으로 맞춤(교수·제목)">${a ? '나머지' : '전체'} 넣기</button>` : ''}</div></div>`; };
+  const mine = L.filter(x => x.sid === sj), none = L.filter(x => !x.sid), other = L.filter(x => x.sid && x.sid !== sj), osj = [...new Set(other.map(x => x.sid))];
+  const ov = dlg('넘버링 자료 — ' + subjT(sj), `<div class="nm-lnote">맥 <b>materials/4Q/넘버링</b> 폴더에서 올린 자료예요. 자료는 그대로 두고, 고른 문제만 내 넘버링에 넣어요(넣은 뒤엔 보통 문제처럼 고칠 수 있어요 · 같은 문제가 이미 있으면 출처만 잇고 비어 있는 스토리만 채워요).</div>`
+    + `<div class="nm-ilist" style="max-height:62vh">${mine.length ? `<div class="nm-lsech">이 과목 자료 ${mine.length}</div>` + mine.map(row).join('') : `<div class="nm-empty">이 과목(${esc(subjT(sj))}) 자료는 아직 없어요.</div>`}`
+    + (none.length ? `<div class="nm-lsech">과목을 정하지 못한 자료 ${none.length} <small>— 열어서 넣을 과목을 고르세요</small></div>` + none.map(row).join('') : '')
+    + (other.length ? `<details class="nm-lother"><summary>다른 과목 자료 ${other.length} <small>(${osj.map(s => esc(subjT(s))).join(' · ')})</small></summary>${osj.map(s => `<div class="nm-lsech">${esc(subjT(s))}</div>` + other.filter(x => x.sid === s).map(row).join('')).join('')}</details>` : '') + `</div>`,
+    `<span style="font-size:13.5px">자료 ${L.length} · 이 과목 ${mine.length}</span><span style="flex:1"></span>${mine.length > 1 ? `<button type="button" class="nm-btn" data-lsall="1" title="이 과목 자료 ${mine.length}개에서 아직 안 넣은 문제를 모두">이 과목 자료 모두 넣기</button>` : ''}<button type="button" class="nm-btn" data-x="1">닫기</button>`);
+  if (!ov) return;
+  const go = async (fids, allNow) => {
+    const xs = fids.map(f => L.find(o => o.id === f)).filter(Boolean), ds = [];
+    try { for (const x of xs) ds.push(await libOf(x.id)); } catch (e) { H.toast('자료를 불러오지 못했어요 — 인터넷 연결을 확인하고 다시 눌러 주세요', { level: 'error', id: 'nmlib' }); return; }
+    if (!allNow) { libPreview(xs[0], ds[0]); return; }
+    const sj2 = sj, tg = await itemsOfSubject(sj2), Lc = lectures(sj2, seed); let n = 0; const jobs = [];
+    xs.forEach((x, i) => { const d = ds[i], have = libIn(tg, x.id), pick = d.items.filter(y => !have.has(y.id)); n += pick.length; const lm = {}; d.secs.forEach(s => { lm[s.k] = libLecDefault(sj2, s, Lc); }); jobs.push({ x, d, pick, lm }); });
+    if (!n) { H.toast('넣을 문제가 없어요 — 모두 이미 넣었어요'); return; }
+    if (!await ask(`${xs.length > 1 ? '자료 ' + xs.length + '개에서 ' : ''}아직 안 넣은 ${n}문제를 ${subjT(sj2)} 넘버링에 넣을까요?\n강의는 묶음마다 자동으로 맞춰요(같은 교수·비슷한 제목 → 없으면 새 강의) · 같은 문제가 있으면 출처만 이어요.`, { ok: '넣기', no: '취소' })) return;
+    libRun(jobs, sj2, false);
+  };
+  ov.addEventListener('click', e => { const r = e.target.closest('[data-lf]'); if (e.target.closest('[data-lsall]')) { go(mine.map(x => x.id), true); return; } if (!r) return; if (e.target.closest('[data-lall]')) { go([r.dataset.lf], true); return; } if (e.target.closest('[data-lopen]')) go([r.dataset.lf], false); });
+}
+async function libRun(jobs, sj, sw) {   /* jobs = [{x 목록 항목, d 자료, pick 넣을 문제, lm 묶음 → 강의 키('__new' = 새 강의)}] */
+  const t = now(), before = new Map(), subjBefore = sGet('num.subj');
+  try {
+    const target = await itemsOfSubject(sj), pool = target.slice(), X = JSON.parse(JSON.stringify(idx(sj))); X.ul = X.ul || []; let xNew = false;
+    let o = target.reduce((m, it) => Math.max(m, it.o || 0), -1) + 1, add = 0, back = 0, link = 0, fill = 0, skip = 0; const recs = new Map();
+    for (const { x, d, pick, lm } of jobs) {
+      const newLec = {};
+      const lecK = y => { const v = lm[y.lec]; if (v != null && v !== '__new') return v; if (!newLec[y.lec]) { const s = d.secs.find(z => z.k === y.lec), nm = ((s && s.t) || x.t).slice(0, 80), hit = X.ul.find(l => l.t === nm); if (hit) newLec[y.lec] = hit.k; else { const k = 'U' + t.toString(36) + String(y.lec || 'L').replace(/[^\w-]/g, ''); X.ul.push({ k, t: nm }); xNew = true; newLec[y.lec] = k; } } return newLec[y.lec]; };
+      for (const y of pick) {
+        const q = sanitize(y.q), a = sanitize(sw ? y.st : y.a), st = sanitize(sw ? y.a : y.st), sec = d.secs.find(z => z.k === y.lec);
+        const dd = dupOf({ t: 'word', id: y.id, key: qKey(q) }, pool), src = { t: 'word', s: sj, id: y.id, lib: x.id, lab: '넘버링 자료: ' + x.t + (sec && sec.t && sec.t !== x.t ? ' · ' + sec.t : '') + (y.lab ? ' · ' + y.lab : ''), yrs: (y.yrs || []).slice() };
+        if (dd && dd.k === 'have') { skip++; continue; }
+        if (dd && dd.k === 'back') { const it = recs.get(dd.it.id) || Object.assign({}, dd.it); it.del = false; it.u = t; it.o = o++; recs.set(it.id, it); back++; continue; }
+        if (dd && dd.k === 'same') { const it = recs.get(dd.it.id) || Object.assign({}, dd.it, { src: dd.it.src.map(z => Object.assign({}, z)), yrs: dd.it.yrs.slice() }); if (!it.src.some(z => z.t === 'word' && z.id === y.id)) { it.src.push(src); it.yrs = [...new Set(it.yrs.concat(src.yrs))].sort((p1, p2) => p2 - p1); } if (isEmpty(it.st) && !isEmpty(st)) { it.st = st; fill++; } it.u = t; recs.set(it.id, it); link++; continue; }
+        const it = { id: y.id, s: sj, kind: 'word', lec: lecK(y), q, a, st, note: y.note || '', tags: (y.tags || []).concat(sec && sec.pri ? sec.pri.filter(p => !(y.tags || []).includes(p)) : []), yrs: (y.yrs || []).slice(), src: [src], ref: null, done: false, o: o++, c: t, u: t, del: false,
+          rv: (y.rv || []).concat(dd && dd.k === 'sim' ? [{ k: 'sim', m: '비슷한 문제가 이미 있어 따로 넣음(' + Math.round(dd.d * 100) + '%) — 같은 문제면 하나를 빼세요: ' + plain(dd.it.q).slice(0, 80) }] : []), rvok: false, prev: null, pm: null };
+        recs.set(it.id, it); pool.push(it); add++;
+      }
+    }
+    if (!recs.size) { H.toast(`넣을 문제가 없어요${skip ? ' — 이미 넣은 문제 ' + skip : ''}`); return null; }
+    for (const [id, it] of recs) { const k = keyI(sj, id); if (!before.has(k)) before.set(k, sGet(k)); sSet(k, JSON.stringify(toRec(it))); }
+    const xk = 'num.x.' + sj; before.set(xk, sGet(xk)); X.u = now(); sSet(xk, JSON.stringify(X));
+    lqDrop([...before.keys()]);
+    dlgClose();
+    const undo = () => { for (const [k, v] of before) { try { sPut(k, v); } catch (_) {} } lqDrop([...before.keys()]); switchSubject(sj, { force: true }); H.toast('넣기 전으로 되돌렸어요', { level: 'result', id: 'nmlibu' }); };
+    H.toast(`${subjT(sj)} 넘버링에 넣었어요 — 새 문제 ${add}${back ? ' · 다시 넣음 ' + back : ''}${link ? ' · 같은 문제 출처 연결 ' + link + (fill ? '(빈 스토리 채움 ' + fill + ')' : '') : ''}${skip ? ' · 이미 있음 ' + skip : ''}${xNew ? ' · 새 강의도 만들었어요' : ''}`, { level: 'result', id: 'nmlibok', action: { label: '되돌리기', fn: undo } });
+    await switchSubject(sj, { force: sj === S.sj });
+    return { add, back, link, fill, skip };
+  } catch (e) {
+    for (const [k, v] of before) { try { sPut(k, v); } catch (_) {} }
+    try { sPut('num.subj', subjBefore); } catch (_) {}
+    H.toast('넣지 못했어요 — 기존 넘버링은 그대로예요: ' + (e && (e.name === 'QuotaExceededError' || e.code === 22) ? '이 기기 저장 공간이 부족해요' : String(e && e.message || e)), { level: 'error', id: 'nmlib' });
+    return null;
+  }
+}
+function libPreview(x, d) {
+  const subs = subjects(), sec = k => d.secs.find(s => s.k === k) || { k, t: '', prof: '', pri: [] };
+  const tagsOf = y => [...new Set((y.tags || []).concat(sec(y.lec).pri || [], x.pri || []))];
+  const profs = [...new Set(d.secs.map(s => s.prof).filter(Boolean))], tags = [...new Set(d.items.flatMap(tagsOf))];
+  const st = { sj: x.sid && subs.some(s => s.id === x.sid) ? x.sid : S.sj, prof: '', sec: '', tag: '', stt: 'new', q: '', open: false, sw: false, chk: new Set(), lm: {} };
+  let target = [], dup = new Map(), Lc = [];
+  const load = async () => { target = await itemsOfSubject(st.sj); dup = new Map(); const seed = (window.JBLNUM_SEED || {})[st.sj]; Lc = lectures(st.sj, seed); d.secs.forEach(s => { st.lm[s.k] = libLecDefault(st.sj, s, Lc); }); };
+  const dOf = y => { if (!dup.has(y.id)) dup.set(y.id, dupOf({ t: 'word', id: y.id, key: qKey(y.q) }, target)); return dup.get(y.id); };
+  const have = y => { const z = dOf(y); return !!(z && z.k === 'have'); };
+  const ws = () => st.q.toLowerCase().split(/\s+/).filter(Boolean);
+  const vis = y => { const s = sec(y.lec), w = ws(); return (!st.prof || s.prof === st.prof) && (!st.sec || y.lec === st.sec) && (!st.tag || tagsOf(y).includes(st.tag)) && (!st.stt || (st.stt === 'new' ? !have(y) : have(y))) && (!w.length || w.every(t => (plain(y.q) + ' ' + plain(y.a) + ' ' + plain(y.st)).toLowerCase().indexOf(t) >= 0)); };
+  const lopt = s => `<option value="">강의 미분류</option>` + Lc.filter(l => l.k).map(l => `<option value="${esc(l.k)}"${st.lm[s.k] === l.k ? ' selected' : ''}>${esc(l.d || l.t)}</option>`).join('') + `<option value="__new"${st.lm[s.k] === '__new' ? ' selected' : ''}>+ 새 강의: ${esc((s.t || x.t).slice(0, 40))}</option>`;
+  const ov = dlg('넘버링 자료 — ' + x.t, `<div class="nm-g2"><label class="nm-fld"><span>넣을 과목</span><select data-lp="sj">${subs.map(s => `<option value="${esc(s.id)}"${s.id === st.sj ? ' selected' : ''}>${esc(s.t)}</option>`).join('')}</select></label><label class="nm-fld"><span>칸 읽기</span><select data-lp="sw"><option value="">답안 = ${x.layout === 'qrow' ? '오른쪽 칸' : '정답 칸'} · 스토리 = ${x.layout === 'qrow' ? '왼쪽 칸' : '암기법 칸'}(자동)</option><option value="1">답안 ↔ 스토리 바꾸기</option></select></label></div>`
+    + `<div class="flt">${profs.length > 1 ? `<select data-lp="prof" aria-label="교수"><option value="">모든 교수</option>${profs.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join('')}</select>` : ''}${d.secs.length > 1 ? `<select data-lp="sec" aria-label="묶음"><option value="">모든 묶음(${d.secs.length})</option>${d.secs.map(s => `<option value="${esc(s.k)}">${esc(lecDisp(s.prof, s.t).slice(0, 50))} (${s.n})</option>`).join('')}</select>` : ''}${tags.length ? `<select data-lp="tag" aria-label="꼬리표·우선순위"><option value="">꼬리표·우선순위 전체</option>${tags.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join('')}</select>` : ''}<select data-lp="stt" aria-label="넣었는지"><option value="new" selected>아직 안 넣은 문제</option><option value="">모든 문제</option><option value="have">이미 넣은 문제</option></select><input type="search" data-lp="q" placeholder="문제·답·스토리 검색" aria-label="검색"><label class="nm-lchk"><input type="checkbox" data-lp="open"> 모두 펼치기</label></div>`
+    + `<div class="nm-lmeta">${x.secs.length} 묶음 · ${x.n}문제 · 스토리 있음 ${x.ns || 0}${x.img ? ' · 그림 ' + x.img : ''}${x.nrv ? ' · ⚠ 검토 ' + x.nrv : ''} · <span class="nm-lpath">${esc(x.path)}</span></div>${(x.flags || []).length ? `<div class="nm-warn">${x.flags.map(esc).join('<br>')}</div>` : ''}<div class="nm-ilist" style="max-height:52vh" data-lplist="1"></div>`,
+    `<span data-lpsum="1" style="font-size:13.5px"></span><span style="flex:1"></span><button type="button" class="nm-btn" data-lpb="vis">보이는 것만 고르기</button><button type="button" class="nm-btn" data-lpb="none">모두 풀기</button><button type="button" class="nm-btn" data-lpb="back">← 자료 목록</button><button type="button" class="nm-btn pri" data-lpb="go">넣기</button>`);
+  if (!ov) return;
+  const box = ov.querySelector('[data-lplist]');
+  const cell = y => { const z = dOf(y), h = !!(z && z.k === 'have'); return `<div class="nm-irow${h ? ' dup' : ''}${st.open ? ' open' : ''}" data-li="${esc(y.id)}"><input type="checkbox" data-lck="1"${st.chk.has(y.id) ? ' checked' : ''}${h ? ' disabled' : ''} aria-label="넣기"><div><div class="t" data-lview="1" title="누르면 답안·스토리 보기">${esc(plain(y.q))}</div><div class="m">${y.yrs && y.yrs.length ? `<span class="nm-chip yr">${esc(yrsTxt(y.yrs))}</span>` : ''}${tagsOf(y).map(t => `<span class="nm-chip${(sec(y.lec).pri || []).includes(t) || (x.pri || []).includes(t) ? ' pri' : ''}">${esc(t)}</span>`).join('')}${isEmpty(y.st) ? '<span class="nm-chip s0">스토리 없음</span>' : '<span class="nm-chip s1">스토리 있음</span>'}${y.rv && y.rv.length ? `<span class="nm-chip rv" title="${esc(y.rv.map(v => v.m).join('\n'))}">⚠ 검토</span>` : ''}${z ? `<span class="nm-chip ${z.k === 'sim' ? 'rv' : 's2'}" title="${esc(plain(z.it.q).slice(0, 200))}">${z.k === 'have' ? '이미 넣음' : z.k === 'back' ? '뺀 문제 → 다시 넣기' : z.k === 'same' ? '같은 문제 있음 → 출처 연결' + (isEmpty(z.it.st) && !isEmpty(y.st) ? '·스토리 채움' : '') : '비슷한 문제 있음(' + Math.round(z.d * 100) + '%)'}</span>` : ''}</div></div><button type="button" class="nm-btn add" data-lview="1" aria-expanded="${st.open}">${st.open ? '접기' : '자세히'}</button></div>${st.open ? prevHTML(y) : ''}`; };
+  const prevHTML = y => `<div class="nm-prev" data-lprev="1"><div class="nm-q"><div class="nm-c">${disp(sanitize(y.q))}</div></div><div class="nm-body"><section class="nm-col"><div class="nm-lab">답안</div><div class="nm-c">${disp(sanitize(st.sw ? y.st : y.a)) || '<span class="nm-ph">없음</span>'}</div></section><section class="nm-col"><div class="nm-lab">넘버링 스토리</div><div class="nm-c">${disp(sanitize(st.sw ? y.a : y.st)) || '<span class="nm-ph">없음</span>'}</div></section></div>${y.note ? `<div class="nm-note">참고: ${esc(y.note)}</div>` : ''}${y.rv && y.rv.length ? `<div class="nm-warn">${y.rv.map(v => esc(v.m)).join('<br>')}</div>` : ''}</div>`;
+  const draw = () => {
+    const html = d.secs.map(s => { const its = d.items.filter(y => y.lec === s.k && vis(y)); if (!its.length) return ''; const nOn = its.filter(y => st.chk.has(y.id)).length, nH = d.items.filter(y => y.lec === s.k && have(y)).length;
+      return `<div class="nm-lsec" data-ls="${esc(s.k)}"><input type="checkbox" data-lsk="1"${nOn && nOn === its.filter(y => !have(y)).length ? ' checked' : ''}${its.every(have) ? ' disabled' : ''} aria-label="이 묶음 보이는 문제 모두"><div class="lt"><b>${esc(s.t || x.t)}</b><small>${esc([s.prof, s.lab].filter(Boolean).join(' · '))}${(s.pri || []).map(p => ` <span class="nm-chip pri">${esc(p)}</span>`).join('')} · ${s.n}문제${nH ? ' · 넣음 ' + nH : ''}</small></div><label class="nm-llec"><span>넣을 강의</span><select data-lsl="${esc(s.k)}">${lopt(s)}</select></label></div>` + its.map(cell).join(''); }).join('')
+      + (() => { const lone = d.items.filter(y => !d.secs.some(s => s.k === y.lec) && vis(y)); return lone.length ? `<div class="nm-lsec"><div class="lt"><b>묶음 없음</b></div></div>` + lone.map(cell).join('') : ''; })();
+    box.innerHTML = html || '<div class="nm-empty">조건에 맞는 문제가 없어요.</div>';
+    $$('[data-lsk]', box).forEach(c => { const k = c.closest('[data-ls]').dataset.ls, its = d.items.filter(y => y.lec === k && vis(y) && !have(y)), n = its.filter(y => st.chk.has(y.id)).length; c.indeterminate = n > 0 && n < its.length; });
+    sum();
+  };
+  const sum = () => { const n = st.chk.size, nv = d.items.filter(vis).length, hid = [...st.chk].filter(id => { const y = d.items.find(z => z.id === id); return y && !vis(y); }).length; ov.querySelector('[data-lpsum]').innerHTML = `고른 문제 <b>${n}</b> / ${d.items.length}${hid ? ` <small>(지금 안 보이는 ${hid} 포함)</small>` : ''} · 보이는 ${nv}`; };
+  const reset = () => { st.chk = new Set(d.items.filter(y => !have(y)).map(y => y.id)); };
+  const on = (sel, ev, f) => { const el = ov.querySelector(sel); if (el) el.addEventListener(ev, f); };
+  on('[data-lp=sj]', 'change', async e => { st.sj = e.target.value; await load(); reset(); draw(); });
+  on('[data-lp=sw]', 'change', e => { st.sw = e.target.value === '1'; draw(); });
+  ['prof', 'sec', 'tag', 'stt'].forEach(k => on('[data-lp=' + k + ']', 'change', e => { st[k] = e.target.value; draw(); }));
+  on('[data-lp=open]', 'change', e => { st.open = e.target.checked; draw(); });
+  let qt = 0; on('[data-lp=q]', 'input', e => { clearTimeout(qt); qt = setTimeout(() => { st.q = e.target.value; draw(); }, 200); });
+  box.addEventListener('change', e => {
+    if (e.target.matches('[data-lck]')) { const id = e.target.closest('[data-li]').dataset.li; if (e.target.checked) st.chk.add(id); else st.chk.delete(id); draw(); return; }
+    if (e.target.matches('[data-lsk]')) { const k = e.target.closest('[data-ls]').dataset.ls; d.items.filter(y => y.lec === k && vis(y) && !have(y)).forEach(y => { if (e.target.checked) st.chk.add(y.id); else st.chk.delete(y.id); }); draw(); return; }
+    if (e.target.matches('[data-lsl]')) st.lm[e.target.dataset.lsl] = e.target.value;
+  });
+  box.addEventListener('click', e => { const b = e.target.closest('[data-lview]'); if (!b) return; const row = b.closest('[data-li]'), y = d.items.find(z => z.id === row.dataset.li); const nx = row.nextElementSibling; if (nx && nx.matches('[data-lprev]')) { nx.remove(); row.classList.remove('open'); row.querySelector('.add').textContent = '자세히'; return; } if (y) { row.insertAdjacentHTML('afterend', prevHTML(y)); row.classList.add('open'); row.querySelector('.add').textContent = '접기'; } });
+  ov.querySelector('footer').addEventListener('click', async e => { const b = e.target.closest('[data-lpb]'); if (!b) return; const k = b.dataset.lpb;
+    if (k === 'vis') { st.chk = new Set(d.items.filter(y => vis(y) && !have(y)).map(y => y.id)); draw(); return; }
+    if (k === 'none') { st.chk.clear(); draw(); return; }
+    if (k === 'back') { libDlg(); return; }
+    const pick = d.items.filter(y => st.chk.has(y.id)); if (!pick.length) { H.toast('넣을 문제를 하나 이상 고르세요'); return; }
+    await libRun([{ x, d, pick, lm: Object.assign({}, st.lm) }], st.sj, st.sw); });
+  load().then(() => { reset(); draw(); });
+}
 /* ---------- ChatGPT 주고받기(파일 · JSON — 따로 AI 연결 없음) ----------
    내보내기: 문제·답안 원문 글(줄바꿈·번호·표 칸 살린 맨글) + 문제마다 고유 id + 내보낼 때 스토리 지문 s0 · 강의로 묶음 · 기본은 스토리 빼고(토큰 절약) · 많으면 나눠 받기
    가져오기: id로만 연결(번호·정렬과 무관) · 넘버링 스토리만 바꿈(문제·답안·출처·연도 그대로) · 바로 덮어쓰지 않고 미리 보기 → 고른 것만
@@ -2704,13 +2849,14 @@ function bind() {
       if (k === 'vopt') { voOpen(!S.vo); return; }
       if (k === 'fclr') { keepPos(() => fClear()); return; }
       if (k === 'ctx') { if (innerWidth <= 860 && !a.closest('.nm-side')) drawer(true); else lecMenu(a); return; }
-      if (S.drawer && (k === 'new' || k === 'imp' || k === 'file' || k === 'aiout' || k === 'aiin' || k === 'print')) drawer(false);
+      if (S.drawer && (k === 'new' || k === 'imp' || k === 'file' || k === 'lib' || k === 'aiout' || k === 'aiin' || k === 'print')) drawer(false);
       if (k === 'aiout') { aiExportDlg(a.dataset.sc); return; }
       if (k === 'aiin') { aiImportDlg(); return; }
       if (k === 'print') { printDlg(a.dataset.sc); return; }
       if (k === 'new') { newForm(); return; }
       if (k === 'imp') { importDlg(); return; }
       if (k === 'file') { fileImport(); return; }
+      if (k === 'lib') { libDlg(); return; }
       if (k === 'selm') { S.selMode = !S.selMode; S.vo = false; if (!S.selMode) S.sel.clear(); render({ pos: topItem() }); return; }
       if (k === 'undel') { const id = a.closest('[data-id]').dataset.id, x = S.by.get(id); if (x) { x.del = false; touch(x); put(x); render({ flash: x.id }); } return; }
     }

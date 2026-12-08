@@ -92,7 +92,7 @@ async def main():
         await b.close()
         if errs: sys.exit('pageerror ' + '; '.join(errs[:3]))
     for fn in os.listdir(IMG):
-        if fn not in keep_img: os.remove(os.path.join(IMG, fn))
+        if fn not in keep_img and not fn.startswith('lb-'): os.remove(os.path.join(IMG, fn))   # 'lb-' = 넘버링 자료 그림(build_lib 몫)
     if not os.listdir(IMG): os.rmdir(IMG)
     for fn in os.listdir(OUT):   # 목록에서 빠진 과목의 seed 파일은 지움
         if fn.startswith('seed.') and fn.count('.') == 2 and fn.split('.')[1] not in {x['id'] for x in index}: os.remove(os.path.join(OUT, fn))
