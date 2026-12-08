@@ -5,7 +5,7 @@
   ③ '보이는 것만 고르기' → 넣기 = 그 교수 묶음만 · 강의 = 추천 강의 · 스토리·연도 그대로 · 알림 '되돌리기'
   ④ 다시 열면 넣은 문제는 '아직 안 넣은 문제'에서 빠짐 · '이미 넣은 문제'에선 고를 수 없음 · 목록 '넣음 n/m'
   ⑤ 같은 문제가 이미 있으면 출처만 잇고 빈 스토리만 채움 · 뺀 문제는 '다시 넣기' ⑥ 되돌리기 = 넣기 전 그대로 ⑦ 새로고침 뒤 그대로 · 콘솔 오류 0"""
-import os, sys, json, zipfile, tempfile, subprocess, shutil, asyncio
+import os, sys, json, re, zipfile, tempfile, subprocess, shutil, asyncio
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.join(ROOT, 'tools')); os.environ.setdefault('JBL_HTTP', '1')
 import jblpaths as J
@@ -35,6 +35,30 @@ def docx(path, title, secs):
         z.writestr('_rels/.rels', '<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>')
         z.writestr('word/document.xml', '<?xml version="1.0" encoding="UTF-8"?><w:document ' + W + '><w:body>' + body + '</w:body></w:document>')
 
+def docx_real(path):
+    """12-08 실제 넘버링 Word 꼴: 맨 앞 한 칸 표(제목 · made by · 형광펜 범례) · '1104_유연지pf_강의' 머리 · 머리 밑 요약 한 줄 · 'X' 줄 · 표 안 짧은 한 칸 줄(소묶음) · 형광펜 칠한 문제"""
+    W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"'
+    def R_(t, hl='', col=''):
+        rp = ('<w:highlight w:val="' + hl + '"/>' if hl else '') + ('<w:color w:val="' + col + '"/>' if col else '')
+        return '<w:r>' + ('<w:rPr>' + rp + '</w:rPr>' if rp else '') + '<w:t xml:space="preserve">' + t + '</w:t></w:r>'
+    P = lambda *rs: '<w:p>' + ''.join(rs) + '</w:p>'
+    C = lambda *ps, span=1: '<w:tc><w:tcPr>' + ('<w:gridSpan w:val="' + str(span) + '"/>' if span > 1 else '') + '</w:tcPr>' + (''.join(ps) or P(R_(''))) + '</w:tc>'
+    TR = lambda *cs: '<w:tr>' + ''.join(cs) + '</w:tr>'
+    TB = lambda n, *rows: '<w:tbl><w:tblGrid>' + '<w:gridCol/>' * n + '</w:tblGrid>' + ''.join(rows) + '</w:tbl>'
+    H = TR(C(P(R_('문제'))), C(P(R_('정답'))), C(P(R_('암기법'))))
+    body = TB(1, TR(C(P(R_('3-4Q 보존 넘버링 made by 채연')), P(R_('최신기출', 'yellow'), R_(' '), R_('옛날기출', 'green'), R_(' '), R_('탈대비', 'cyan')))))
+    body += P(R_(''))
+    body += TB(3, TR(C(P(R_('1104_유연지pf_Endodontic microsurgery')), span=3)), TR(C(P(R_('- 요약: 수술 전 CBCT로 근단 병소 위치와 크기를 먼저 확인한다는 것이 이 강의의 핵심이다')), span=3)), H,
+               TR(C(P(R_('근단절제술의 적응증을 쓰시오', 'yellow'))), C(P(R_('1. 재근관치료 실패')), P(R_('2. 근관 막힘'))), C(P(R_('재막', col='EE0000')))),
+               TR(C(P(R_('역충전 재료 종류를 쓰시오', 'green'))), C(P(R_('1. MTA')), P(R_('2. Biodentine'))), C(P(R_('엠비', col='EE0000')))),
+               TR(C(P(R_('기구')), span=3)), TR(C(P(R_('미세수술 기구 이름 두 가지'))), C(P(R_('1. microscope')), P(R_('2. ultrasonic tip'))), C()))
+    body += TB(3, TR(C(P(R_('1201_금기연_치아재식술 및 치아이식술')), span=3)), TR(C(P(R_('X')), span=3)))
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with zipfile.ZipFile(path, 'w', zipfile.ZIP_DEFLATED) as z:
+        z.writestr('[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>')
+        z.writestr('_rels/.rels', '<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>')
+        z.writestr('word/document.xml', '<?xml version="1.0" encoding="UTF-8"?><w:document ' + W + '><w:body>' + body + '</w:body></w:document>')
+
 T = tempfile.mkdtemp(prefix='qnlib_'); SRC = os.path.join(T, 'src'); OUT = os.path.join(T, 'out')
 G1 = [('임영준_노인 무치악 환자의 보철 치료', [('노인 무치악 환자 총의치 고려사항을 쓰시오 (24,22)', ['1. 지지조직 검사', '2. 구의치 복제', '3. 교합 단순화'], '지구교 — 지지·구의치·교합'),
                                             ('무교두 치아 적응증 3가지를 쓰시오 (24)', ['1. 노인 무치악', '2. 중심위 채득 어려움', '3. 악관계 비정상'], '')]),
@@ -44,6 +68,7 @@ docx(os.path.join(SRC, '넘버링', '노인치과학', '노인 넘버링(교수�
 docx(os.path.join(SRC, '넘버링', '임상영상치의학', '1순위 영상 넘버링.docx'), '영상 넘버링', [('최용석_파노라마', [('파노라마 상의 고스트 이미지 특징을 쓰시오 (25)', ['1. 반대편', '2. 더 높이', '3. 흐림'], '반높흐')])])
 docx(os.path.join(SRC, '넘버링', '공통 정리.docx'), '공통 정리', [('홍길동_공통', [('공통 문제 하나를 쓰시오', ['답 하나'], '')])])
 open(os.path.join(SRC, '넘버링', '전체 우선순위.pdf'), 'wb').write(b'%PDF-1.4')
+docx_real(os.path.join(SRC, '넘버링', '3-4Q 보존 넘버링.docx'))
 files = []
 for dp, _, fs in os.walk(SRC):
     for f in fs:
@@ -55,7 +80,15 @@ ok(r.returncode == 0, '① build_lib 종료 0' + ('' if r.returncode == 0 else '
 LIBJS = open(os.path.join(OUT, 'lib.js'), encoding='utf-8').read(); IDX = json.loads(LIBJS[LIBJS.index('=') + 1:].rstrip().rstrip(';'))
 by = {x['path']: x for x in IDX}
 g = by.get('넘버링/노인치과학/노인 넘버링(교수별).docx'); rr = by.get('넘버링/임상영상치의학/1순위 영상 넘버링.docx'); cc = by.get('넘버링/공통 정리.docx')
-ok(len(IDX) == 3 and g and rr and cc, f'① 자료 3개(PDF는 빼고) {[x["path"] for x in IDX]}')
+ok(len(IDX) == 4 and g and rr and cc, f'① 자료 4개(PDF는 빼고) {[x["path"] for x in IDX]}')
+cs = by.get('넘버링/3-4Q 보존 넘버링.docx')
+ok(cs and cs['sid'] == 'CONS4' and cs['t'] == '3-4Q 보존 넘버링' and cs['by'] == '채연', f"① 실제 꼴: 맨 앞 한 칸 표 = 제목·만든 사람 · 줄임말 '보존' → CONS4 {cs and (cs['sid'], cs['t'], cs['by'])}")
+ok(cs and [(s['t'], s['prof']) for s in cs['secs']] == [('Endodontic microsurgery', '유연지'), ('기구', '유연지')], f"① 실제 꼴: '1104_유연지pf_' = 교수 · 'X'만 있는 묶음은 빠짐 · 짧은 한 칸 줄 = 같은 교수 소묶음 {cs and [(s['t'], s['prof']) for s in cs['secs']]}")
+csd = json.loads(open(os.path.join(OUT, f'lib.{cs["id"]}.js'), encoding='utf-8').read().split(']=', 1)[1].rstrip().rstrip(';')) if cs else {'items': []}
+tg = {re.sub(r'<[^>]+>', '', i['q'])[:12]: i['tags'] for i in csd['items']}
+tq = lambda w: next((t for k, t in tg.items() if k.startswith(w)), None)
+ok(tq('근단절제술') == ['최신기출'] and tq('역충전') == ['옛날기출'] and tq('미세수술') == [], f'① 실제 꼴: 범례(형광펜) → 꼬리표(칠하지 않은 문제는 없음) {tg}')
+ok(any(t == ['요약'] and k.startswith('[요약]') for k, t in tg.items()) and len(csd['items']) == 4, f"① 실제 꼴: 머리 밑 긴 한 칸 줄 = '[요약] 묶음' 문제(꼬리표 요약) · 문제 4 {len(csd['items'])}")
 ok(g and g['sid'] == 'GERI4' and rr and rr['sid'] == 'RAD' and cc and cc['sid'] == '', '① 과목 = 폴더 이름(노인치과학 → GERI4 · 영상 → RAD · 이름 없음 → 못 정함)')
 ok(g and [s['prof'] for s in g['secs']] == ['임영준', '곽재영'] and g['n'] == 4 and g['ns'] == 2, f'① 묶음 교수 · 문제 4 · 스토리 2 {g and [(s["prof"], s["n"]) for s in g["secs"]]}')
 ok(rr and '1순위' in rr['pri'], f'① 파일 이름 우선순위 꼬리표 {rr and rr["pri"]}')

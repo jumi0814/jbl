@@ -267,8 +267,8 @@ function sectionOf(text, st) {
   if (ang) title = ang[1].trim();
   else {
     title = t.replace(/^여기부터\s*/, '').replace(/^(?:BANK|Bank|뱅크)\s*[-–—:]\s*/, '').trim();
-    const m = /^(?:(\d{4})\s+)?([^_]{1,20}?)_(.+)$/.exec(title);
-    if (m && !/JB/.test(m[2])) { date = m[1] || ''; prof = m[2].trim(); title = m[3].trim(); }
+    const m = /^(?:(\d{4})[\s_]+)?([^_]{1,20}?)_(.*)$/.exec(title);   /* 12-08 '1103_최진영pf_Surgical …'(날짜 뒤 밑줄) · '명훈_'(제목 없음) */
+    if (m && !/JB/.test(m[2]) && (m[3].trim() || /^[가-힣]{2,4}\s*(?:pf|PF|Pf|교수님?)?$/.test(m[2].trim()))) { date = m[1] || ''; prof = m[2].trim().replace(/\s*(?:pf|PF|Pf|교수님?|선생님)$/, ''); title = m[3].trim() || prof; }
     else if (/_/.test(title)) title = title.split('_')[0].trim();
   }
   return { title: title || t, raw: t, lab, prof, date };
@@ -305,6 +305,17 @@ async function parse(buf, opt) {
     const m = [...b.html.matchAll(/<span style="(?:color:[^;]*;)?background-color:([^;"]+);">([^<]{1,20})<\/span>/g)];
     if (m.length >= 2 && m.map(x => x[2]).join('').length <= 40) m.forEach(x => { legend[x[1].toUpperCase()] = x[2].trim(); });
   }
+  /* 12-08 실제 넘버링 Word(3-4Q 구외·보존·임플·심미·노인·해부) — 맨 앞 한 칸 표 = 제목 · 'by 이름' · 범례(형광펜 낱말) */
+  let author = '', legendT = -1;
+  { const t0 = top.findIndex(t => t.k === 't'), T0 = t0 >= 0 ? top[t0] : null;
+    if (T0 && T0.rows.length <= 2 && T0.rows.every(r => r.cells.length === 1)) {
+      const bl = T0.rows.flatMap(r => r.cells[0].blocks).filter(b => b.k === 'p' && !b.empty), all = bl.map(b => b.text).join('\n');
+      if (bl.length && all.length < 300 && !/(문제|정답|암기법)/.test(all.replace(/넘버링/g, ''))) {
+        legendT = t0; if (!title) title = bl[0].text.trim().replace(/\s+(?:made\s+)?by\s+.*$/i, '');
+        const am = /(?:made\s*)?by\s*([^\s/·,]{1,12})/i.exec(all); if (am) author = am[1];
+        for (const b of bl) { const m = [...b.html.matchAll(/<span style="(?:color:[^;]*;)?background-color:([^;"]+);">([^<]{1,20})<\/span>/g)]; if (m.length && m.map(x => x[2]).join('').length <= 40) m.forEach(x => { const w = x[2].trim(); if (w) legend[x[1].toUpperCase()] = w; }); }
+      }
+    } }
   const blocksText = bl => bl.map(b => b.text).join('\n');
   const html = bl => bl.map(b => b.html).join('');
   const colOf = bl => { const c = {}; bl.forEach(b => { for (const k in b.col) c[k] = (c[k] || 0) + b.col[k]; }); return c; };
@@ -315,8 +326,24 @@ async function parse(buf, opt) {
   const hlTags = (bl) => { const c = {}; for (const b of bl) for (const k in (b.hl || {})) if (legend[k]) c[k] = (c[k] || 0) + b.hl[k]; return Object.keys(c).filter(k => c[k] >= 2).sort((a, b) => c[b] - c[a]).map(k => legend[k]); };   /* 범례(형광펜 색 → 뜻)에 있는 색으로 칠한 문제 글 → 꼬리표(기출·수업시간 강조·과거기출) */
   const mkItem = (o) => { const s = ensureSec(); s.n++; const yt = yearsTags(o.qtext || ''); const it = { lec: s.k, q: o.q, a: o.a || '', st: o.st || '', note: o.note || '', yrs: yt.yrs, tags: [...new Set([...(o.tags || []), ...yt.tags])], lab: s.lab || '', rv: (o.rv || []).concat(yt.notes.map(m => ({ k: 'year', m }))), pos: o.pos }; items.push(it); return it; };
 
+  /* 12-08 표 안 한 칸 줄: 표 첫 줄·'교수_강의' 꼴·BANK·<…> = 묶음 · 'X' = 없음 표시 · 짧은 한 줄 = 같은 표 교수의 작은 묶음('Drill') · 긴 글 = 요약·빈칸 대비 내용(문제로 넣음 — 첫 줄이 짧으면 그 줄이 문제, 아니면 '[요약] 묶음 이름') */
+  const HEADRE = /^(?:\d{4}[\s_]+)?[가-힣]{2,4}\s*(?:pf|PF|Pf|교수님?)?\s*_/;
+  let tabSec = null;
+  const oneRow = (r, ri, tix, pos) => {
+    const bl = C.trim(r.cells[0].blocks), t = blocksText(bl).trim(); if (!t) return;
+    if (/^[Xx×✕]$/.test(t)) return;
+    const one = bl.filter(b => !b.empty).length <= 1 && t.length <= 40 && !/\n/.test(t);
+    if (ri === 0 || HEADRE.test(t) || /(^|[^A-Za-z])(BANK|Bank|bank)([^A-Za-z]|$)|뱅크|여기부터|^<[^<>]+>$/.test(t)) { const s0 = newSec(t); if (ri === 0) tabSec = { tix, s: s0 }; return 'sec'; }
+    if (one) { const s1 = newSec(t); if (tabSec && tabSec.tix === tix && !s1.prof && tabSec.s.prof) { s1.prof = tabSec.s.prof; s1.date = tabSec.s.date; } return 'sub'; }
+    const first = bl.find(b => !b.empty), ft = first ? first.text.trim() : '';
+    const short = bl.length > 1 && ft.length <= 40 && !/[.。]$/.test(ft);
+    const q = short ? html([first]) : '<p>[요약] ' + esc((sec && sec.title) || title || '') + '</p>', a = short ? html(bl.slice(bl.indexOf(first) + 1)) : html(bl);
+    mkItem({ q, qtext: short ? ft : '', a, st: '', tags: [/빈칸/.test(t.slice(0, 40)) ? '빈칸 대비' : '요약'], rv: [{ k: 'onerow', m: '한 칸짜리 줄(설명·' + (/빈칸/.test(t.slice(0, 40)) ? '빈칸 대비' : '요약') + ')을 문제로 넣음 — ' + (short ? '첫 줄 = 문제' : "문제 = '[요약] 묶음 이름'") }], pos });
+    return 'item';
+  };
   for (let ti = 0, tn = 0; ti < top.length; ti++) {
     const T = top[ti]; if (T.k !== 't') continue; const tix = tn++;
+    if (ti === legendT) continue;
     const rows = T.rows, ncol = T.grid || Math.max(...rows.map(r => r.cells.reduce((a, c) => a + c.span, 0)));
     /* ① 머리 줄 '문제 | 정답 | 암기법' */
     let hdr = -1, qi = -1, ai = -1, si = -1;
@@ -326,7 +353,7 @@ async function parse(buf, opt) {
       layout = layout || 'qas';
       rows.forEach((r, ri) => {
         if (ri === hdr) return; const pos = 'T' + tix + 'r' + ri;
-        if (span1(r)) { const t = blocksText(r.cells[0].blocks).trim(); if (t) newSec(t); return; }
+        if (span1(r)) { oneRow(r, ri, tix, pos); return; }
         const cell = i => i >= 0 && r.cells[i] ? C.trim(r.cells[i].blocks) : [];
         const q = cell(qi), a = cell(ai); let s = cell(si);
         if (!q.length && !a.length && !s.length) return;
@@ -357,7 +384,7 @@ async function parse(buf, opt) {
       const fin = () => { if (!cur) return; mkItem({ q: html(cur.qb), qtext: blocksText(cur.qb), a: html(cur.ab), st: html(cur.sb), note: cur.nb.map(b => b.text.trim()).join(' / '), tags: hlTags(cur.qb), rv: cur.rv, pos: cur.pos }); cur = null; };
       rows.forEach((r, ri) => {
         const pos = 'T' + tix + 'r' + ri;
-        if (span1(r)) { const t = blocksText(r.cells[0].blocks).trim(); if (t) { fin(); newSec(t); } return; }
+        if (span1(r)) { fin(); oneRow(r, ri, tix, pos); return; }
         if (r.cells.length !== 2) { if (cur) cur.rv.push({ k: 'odd', m: pos + ' 칸 수가 ' + r.cells.length + '개인 줄 — 넣지 않음' }); else flags.push({ k: 'odd', m: pos + ' 칸 수가 ' + r.cells.length + '개인 줄 — 넣지 않음' }); return; }
         const L = C.trim(r.cells[0].blocks), R = C.trim(r.cells[1].blocks);
         if (sameFirst(r) && (QL.test(blocksText(L)) || !cur || has(cur))) {
@@ -395,7 +422,7 @@ async function parse(buf, opt) {
     layout = layout || 'guess';
     rows.forEach((r, ri) => {
       const pos = 'T' + tix + 'r' + ri;
-      if (span1(r)) { const t = blocksText(r.cells[0].blocks).trim(); if (t) newSec(t); return; }
+      if (span1(r)) { oneRow(r, ri, tix, pos); return; }
       const c = i => r.cells[i] ? C.trim(r.cells[i].blocks) : [];
       const q = c(0), a = c(1), s = c(2); if (!q.length && !a.length) return;
       mkItem({ q: html(q), qtext: blocksText(q), a: html(a), st: html(s), rv: [{ k: 'guess', m: '표 형식을 알아보지 못해 첫 칸=문제·둘째 칸=답·셋째 칸=스토리로 넣음' }], pos });
@@ -423,7 +450,7 @@ async function parse(buf, opt) {
   const fill = s => String(s || '').replace(/⟦IMG(\d+)⟧/g, (_, i) => done[+i] || '');
   for (const it of items) { it.q = fill(it.q); it.a = fill(it.a); it.st = fill(it.st); }
   if (ctx.strike) flags.push({ k: 'strike', m: '취소선 ' + ctx.strike + '곳 — 글자는 그대로, 취소선만 뺌' });
-  const out = { title, legend, sections: sections.map(s => ({ k: s.k, title: s.title, raw: s.raw, lab: s.lab, prof: s.prof, date: s.date, n: s.n })), items, flags, layout, images: {} };
+  const out = { title, author, legend, sections: sections.map(s => ({ k: s.k, title: s.title, raw: s.raw, lab: s.lab, prof: s.prof, date: s.date, n: s.n })), items, flags, layout, images: {} };
   for (const h in images) out.images[h] = { d: images[h].d, w: images[h].w, h: images[h].h };
   return out;
 }

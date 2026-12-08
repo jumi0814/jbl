@@ -28,11 +28,13 @@ PRI = [(re.compile(r'([1-9])\s*순위'), lambda m: f'{m.group(1)}순위'), (re.c
        (re.compile(r'(★{1,5}|☆{1,5})'), lambda m: m.group(1)), (re.compile(r'(최우선|필수|중요|꼭|핵심|기본|심화|부록|참고)'), lambda m: m.group(1)),
        (re.compile(r'(?:^|[\s(\[<])(상|중|하)(?:[\s)\]>]|$)'), lambda m: f'우선 {m.group(1)}')]
 
+ALIAS = {'OMS2': ['구외', '구강외과', '구강악안면외과'], 'IMPL4': ['임플'], 'ANAT4': ['해부'], 'CONS4': ['보존'], 'GERI4': ['노인'], 'ESTH4': ['심미'],
+         'PHARM4': ['약물', '약리'], 'RAD': ['영상'], 'OPATH': ['병리'], 'HINS': ['건강보험', '보험']}   # 12-08 실제 파일 이름('3-4Q 구외 넘버링'·'임플'·'해부학 넘버링') — 학생들이 부르는 줄임말
 def subj_names():
     out = {}
     for k, v in QS.SUBJ.items():
         if v['q'] != QS.current(): continue
-        out[k] = {sq(x) for x in (v.get('ko'), v.get('mat'), v.get('jb'), v.get('short')) if x and len(sq(x)) >= 2}
+        out[k] = {sq(x) for x in (v.get('ko'), v.get('mat'), v.get('jb'), v.get('short'), *ALIAS.get(k, [])) if x and len(sq(x)) >= 2}
     return out
 
 def pick_sid(path, names):
@@ -58,27 +60,53 @@ def pri_of(*texts):
                 if v not in out: out.append(v)
     return out
 
+def prof_lec(sid):
+    """tools/<sid>/subject.py PROF_LEC(옛 교수 포함 — 예 이재일 → BIO) — 글로만 읽음(ast)"""
+    import ast
+    p = os.path.join(J.TOOLS, sid.lower(), 'subject.py')
+    try:
+        t = open(p, encoding='utf-8').read(); i = t.index('PROF_LEC = {'); d = 0
+        for j in range(i + 11, len(t)):
+            d += {'{': 1, '}': -1}.get(t[j], 0)
+            if d == 0: return ast.literal_eval(t[i + 11:j + 1])
+    except Exception: pass
+    return {}
+
 def lect_guess(sid, secs):
-    """묶음 → 이 과목 사이트 강의(같은 교수 + 제목 비슷함) 추천 — 화면에서 바꿀 수 있음"""
+    """묶음 → 이 과목 사이트 강의 추천(화면에서 바꿀 수 있음) — 제목·옛 제목·강의 파일 이름(25·26 파일 · 수업 표 이름)과 견줌 + 같은 교수(지금 · PROF_LEC 옛 교수) + 영문 약어(MMA·POPA·TEMS)"""
     p = os.path.join(J.DOCS, 'packs', f'{sid}.js')
     if not sid or not os.path.exists(p): return
     try: L = J._load_js(p)['lect']
     except Exception: return
-    prof = lambda s: re.split(r'[(\s]', nfc(s or '').strip())[0]
+    PL = prof_lec(sid)
+    prof = lambda s: re.split(r'[(\s·,]', nfc(s or '').strip())[0]
     def dice(a, b):
-        a, b = sq(a), sq(b)
         if not a or not b: return 0
         A = {a[i:i + 2] for i in range(len(a) - 1)}; B = {b[i:i + 2] for i in range(len(b) - 1)}
         return 2 * len(A & B) / (len(A) + len(B)) if A and B else 0
+    def texts(l):
+        out = [l.get('title', '')] + list((l.get('oldTitles') or {}).values())
+        for seg in re.split(r'\s\+\s', l.get('file') or ''):
+            seg = re.sub(r'\s*\(.*$', '', seg); seg = re.sub(r'^\d{6}_[^_]{1,12}_\s*', '', seg); out.append(seg)
+        out += re.findall(r"'([^']{4,60})'", l.get('file') or '')
+        return [sq(x) for x in out if x and len(sq(x)) >= 3]
     for s in secs:
-        cand = []
+        st = sq(re.sub(r'\(.*?\)', '', s['t'])) or sq(s['t'])
+        toks = set(re.findall(r'\b[A-Z]{3,6}\b', s['t']))
+        sc = []
         for l in L:
-            sc = dice(s['t'], l.get('title', '')) + (0.6 if s.get('prof') and prof(s['prof']) == prof(l.get('prof')) else 0)
-            cand.append((sc, l['k']))
-        cand.sort(reverse=True)
-        mine = [l for l in L if s.get('prof') and prof(s['prof']) == prof(l.get('prof'))]
-        if cand and cand[0][0] >= 0.75: s['lk'] = cand[0][1]
-        elif len(mine) == 1: s['lk'] = mine[0]['k']
+            tx = texts(l); best = 0
+            for t in tx:
+                if len(st) >= 4 and st in t: best = max(best, 1.3)   # 묶음 제목이 강의 파일 이름 안에 그대로(예 '…요인2' ⊂ 251118 파일)
+                elif len(t) >= 6 and t in st: best = max(best, 1.0 + 0.2 * len(t) / len(st))   # 강의 이름이 묶음 제목 안에(짧을수록 약하게)
+                best = max(best, dice(st, t))
+            pm = s.get('prof') and (prof(s['prof']) == prof(l.get('prof')) or l['k'] in PL.get(prof(s['prof']), []))
+            tk = any(t == l['k'] or re.search(r'\b' + t + r'\b', l.get('title', '')) for t in toks)
+            sc.append((best + (0.6 if pm else 0) + (1.0 if tk else 0), l['k'], pm))
+        sc.sort(key=lambda x: -x[0])
+        mine = [x for x in sc if x[2]]
+        if sc and sc[0][0] >= 0.9 and (len(sc) == 1 or sc[0][0] - sc[1][0] >= 0.05): s['lk'] = sc[0][1]
+        elif len(mine) == 1: s['lk'] = mine[0][1]
 
 async def main():
     man_p = os.path.join(SRC, 'manifest.json')
@@ -134,14 +162,14 @@ async def main():
                 if it.get('note'): o['note'] = it['note']
                 if it.get('rv'): o['rv'] = it['rv']
                 out.append(o)
-            meta = {'id': fid, 'sid': sid, 't': title, 'file': fname, 'path': rel, 'legend': r['legend'], 'layout': r['layout'], 'n': len(out), 'pri': fpri,
+            meta = {'id': fid, 'sid': sid, 't': title, 'by': nfc(r.get('author') or ''), 'file': fname, 'path': rel, 'legend': r['legend'], 'layout': r['layout'], 'n': len(out), 'pri': fpri,
                     'flags': [x['m'] for x in r['flags']], 'img': len(r['images'])}
             body = {'meta': meta, 'secs': secs, 'items': out}
             open(os.path.join(OUT, f'lib.{fid}.js'), 'w', encoding='utf-8').write('window.JBLNUM_LIBD=window.JBLNUM_LIBD||{};JBLNUM_LIBD[' + js(fid) + ']=' + js(body) + ';\n')
             index.append(dict(meta, v=hashlib.md5(js(body).encode()).hexdigest()[:8],
                               secs=[{'k': s['k'], 't': s['t'], 'prof': s['prof'], 'lab': s['lab'], 'pri': s['pri'], 'n': s['n']} for s in secs],
                               ns=sum(1 for o in out if TXT(o['st'])), nrv=sum(1 for o in out if o.get('rv'))))
-            review += [f'## {rel}', f'- 과목 {sid or "⚠ 못 정함(화면에서 고름)"} · 형식 {r["layout"]} · 묶음 {len(secs)} · 문제 {len(out)} · 스토리 있음 {index[-1]["ns"]} · 그림 {len(r["images"])} · 검토 표시 {index[-1]["nrv"]}'
+            review += [f'## {rel}', f'- 과목 {sid or "⚠ 못 정함(화면에서 고름)"} · 제목 「{title}」 by {meta["by"] or "-"} · 범례 {r["legend"]} · 형식 {r["layout"]} · 묶음 {len(secs)} · 문제 {len(out)} · 스토리 있음 {index[-1]["ns"]} · 그림 {len(r["images"])} · 검토 표시 {index[-1]["nrv"]}'
                        + (f' · 파일 꼬리표 {fpri}' if fpri else '')]
             for s in secs: review.append(f'  - 묶음 「{s["t"]}」 교수 {s["prof"] or "-"} · {s["lab"] or ""} {s["pri"] or ""} · {s["n"]}문제 → 강의 {s.get("lk", "(새 강의)")}')
             for fl in r['flags']: review.append(f'  - 문서 알림: {fl["m"]}')
