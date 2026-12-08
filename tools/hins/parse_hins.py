@@ -1,5 +1,5 @@
 import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))); import jblpaths as J
-"""HINS 의료전달체계와 건강보험(4Q) JB(23·24·25판) → 문항 블록 parse(ed, n) → [{'ed','sec','prof','num','pg','pg2','lines'}]
+"""HINS 의료전달체계와 건강보험(4Q) JB(23·24·25·26판 — 26판 12-08 · work/HINS/jb26/R_JB26.md) → 문항 블록 parse(ed, n) → [{'ed','sec','prof','num','pg','pg2','lines'}]
 판 구조(2026-11-16 전 쪽 확인 — 보고 work/HINS/jb/R_JB_HINS.md 1절):
   - 연도 칸형 · 판마다 최근 3해 칸 — 25판 '2024-4Q'·'2023-4Q'·'2022-4Q' / 24판 '[23년도 문제]'·'[22년도 문제]'·'[21 년도 문제]' / 23판 '[22년도 문제]'·'[ 21년도 문제 ]'·'[ 20년도 문제 ]'
     → 칸 이름은 모두 'YYYY-4Q'(+ 교수 머리가 있으면 ' · <교수>')
@@ -13,7 +13,7 @@ import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.dir
   - 칸 머리 바로 아래 '총 주관식 3(…), 객관식 48문제 출제'(23판·24판 2022 칸) = 칸 멘트(문항 아님)"""
 import re, json
 BASE = J.JBX
-NPAGES = {'25': 32, '24': 34, '23': 42}
+NPAGES = {'26': 28, '25': 32, '24': 34, '23': 42}
 def rd(p): return open(p, 'rb').read().decode('utf-8', 'replace').replace('\r', '').replace('\x02', '')
 CUT = {('23', 3): '제작 시점에서는'}   # 그 쪽에서 이 글로 시작하는 줄부터 쪽 끝까지 = 멘트(쪽 위 표가 글 순서에서 뒤로 온 것)
 def load(ed, n):
@@ -29,10 +29,10 @@ def load(ed, n):
     return lines
 SEC25 = re.compile(r'^\s*(20\d\d)\s*-\s*4Q\s*$')
 SEC23 = re.compile(r'^\s*\[\s*(\d\d)\s*년도\s*문제\s*\]\s*$')
-PROF = re.compile(r'^\s*\[\s*(송영하|한동헌|외래)\s*교수님\s*\]\s*$')
+PROF = re.compile(r'^\s*\[\s*(송영하|한동헌|외래)\s*교수님\s*\]\s*$|^\s*Pf\.\s*(송영하|한동헌)\s*$')   # 26판 2025 칸 머리 'Pf. 한동헌'·'Pf. 송영하'
 QRE = re.compile(r'^\s*(\d{1,2})\s*[.．](?!\d)\s*(\S.*)?$')
-DUP = {('25', '2024-4Q', 11): '11(두번째)'}
-NOTQ = {('25', '2024-4Q'): {'5. 마약소지여부'}}   # 보기 줄이 '번호. '꼴이고 번호가 문항 번호 + 1인 것(25판 2024 칸 4번 보기 5 — 진짜 5번은 바로 뒤 '5. 검역전염병에 관하여')
+DUP = {('25', '2024-4Q', 11): '11(두번째)', ('26', '2024-4Q', 11): '11(두번째)'}   # 26판 2024 칸 = 25판 2024 칸 사본(같은 '11.' 두 번)
+NOTQ = {('25', '2024-4Q'): {'5. 마약소지여부'}, ('26', '2024-4Q'): {'5. 마약소지여부'}}   # 보기 줄이 '번호. '꼴이고 번호가 문항 번호 + 1인 것(25판 2024 칸 4번 보기 5 — 진짜 5번은 바로 뒤 '5. 검역전염병에 관하여')
 def parse(ed, n=None):
     L = load(ed, n or NPAGES[ed]); blocks = []; cur = None; sec = '머리말'; year = None; last = 0; seen = set()
     for pg, l in L:
@@ -42,7 +42,7 @@ def parse(ed, n=None):
             y = m.group(1); year = (y if len(y) == 4 else '20' + y) + '-4Q'; sec = year; last = 0; cur = None; continue
         mp = PROF.match(s)
         if mp and year:
-            sec = f'{year} · {mp.group(1)}'; last = 0; cur = None; continue
+            sec = f'{year} · {mp.group(1) or mp.group(2)}'; last = 0; cur = None; continue
         if sec == '머리말': continue
         mq = QRE.match(s)
         if mq and s not in NOTQ.get((ed, sec), ()):
@@ -59,7 +59,7 @@ def parse(ed, n=None):
     return blocks
 if __name__ == '__main__':
     allb = {}
-    for ed in ('25', '24', '23'):
+    for ed in ('26', '25', '24', '23'):
         b = parse(ed); allb[ed] = b
         secs = {}
         for x in b: secs.setdefault(x['sec'], []).append(x['num'])

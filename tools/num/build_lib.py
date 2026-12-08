@@ -108,6 +108,22 @@ def lect_guess(sid, secs):
         if sc and sc[0][0] >= 0.9 and (len(sc) == 1 or sc[0][0] - sc[1][0] >= 0.05): s['lk'] = sc[0][1]
         elif len(mine) == 1: s['lk'] = mine[0][1]
 
+def jb_links():
+    """tools/num/lib_jb.json(자료 문제 id → JB 문항 id들 — '~id' = 같은 축이지만 다른 문제(관련 기출 표시만)) · tools/num/lib_match.py가 만듦"""
+    p = os.path.join(NUM, 'lib_jb.json')
+    return json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
+_CY = {}
+def card_yrs(sid):
+    """그 과목 팩 JB 카드 id → 출제 연도(data-yrs — 26판 반영 뒤엔 25년 포함)"""
+    if sid not in _CY:
+        _CY[sid] = {}
+        try:
+            for cid, h in (J._load_js(os.path.join(J.DOCS, 'packs', f'{sid}.js')).get('cards') or {}).items():
+                m = re.search(r'data-yrs="([^"]*)"', h[:1600])
+                _CY[sid][cid] = sorted({(2000 + int(y)) if int(y) < 100 else int(y) for y in (m.group(1).split() if m else []) if y.isdigit()}, reverse=True)
+        except Exception: pass
+    return _CY[sid]
+
 async def main():
     man_p = os.path.join(SRC, 'manifest.json')
     if not os.path.exists(man_p): sys.exit(f'넘버링 자료 목록 없음 {man_p} — 맥에서 git pull && sh tools/push_materials.sh 뒤 클라우드에서 sh tools/cloud_materials.sh --q 4q')
@@ -115,6 +131,7 @@ async def main():
     names = subj_names()
     os.makedirs(IMG, exist_ok=True); os.makedirs(WK, exist_ok=True)
     from playwright.async_api import async_playwright
+    LINKS = jb_links()
     keep_img = set(); index = []; review = ['# 넘버링 자료 검토 목록(tools/num/build_lib.py)', '']; skipped = []
     async with async_playwright() as p:
         b = await p.chromium.launch(); pg = await b.new_page(); errs = []
@@ -161,6 +178,11 @@ async def main():
                 o = {'id': f'lb:{fid}:{iid}', 'lec': lk.get(it['lec'], it['lec']), 'q': it['q'], 'a': it['a'], 'st': it['st'], 'yrs': it['yrs'], 'tags': it['tags'], 'lab': it['lab'], 'pos': it['pos']}
                 if it.get('note'): o['note'] = it['note']
                 if it.get('rv'): o['rv'] = it['rv']
+                lk = LINKS.get(o['id']) or []; CY = card_yrs(sid) if sid else {}
+                same = [x for x in lk if not x.startswith('~') and x in CY]; rel = [x[1:] for x in lk if x.startswith('~') and x[1:] in CY]
+                if same:   # 12-08 JB와 같은 문제 = 출제 연도(팩 data-yrs — 26판의 25년 포함)를 자료 문제에도 · 화면은 넣을 때 팩에서 다시 읽음(늘 지금 연도)
+                    o['jb'] = same; o['yrs'] = sorted(set(o['yrs']) | {y for c in same for y in CY[c]}, reverse=True)
+                if rel: o['jr'] = [{'id': c, 'yrs': CY[c]} for c in rel]
                 out.append(o)
             meta = {'id': fid, 'sid': sid, 't': title, 'by': nfc(r.get('author') or ''), 'file': fname, 'path': rel, 'legend': r['legend'], 'layout': r['layout'], 'n': len(out), 'pri': fpri,
                     'flags': [x['m'] for x in r['flags']], 'img': len(r['images'])}
@@ -168,7 +190,7 @@ async def main():
             open(os.path.join(OUT, f'lib.{fid}.js'), 'w', encoding='utf-8').write('window.JBLNUM_LIBD=window.JBLNUM_LIBD||{};JBLNUM_LIBD[' + js(fid) + ']=' + js(body) + ';\n')
             index.append(dict(meta, v=hashlib.md5(js(body).encode()).hexdigest()[:8],
                               secs=[{'k': s['k'], 't': s['t'], 'prof': s['prof'], 'lab': s['lab'], 'pri': s['pri'], 'n': s['n']} for s in secs],
-                              ns=sum(1 for o in out if TXT(o['st'])), nrv=sum(1 for o in out if o.get('rv'))))
+                              ns=sum(1 for o in out if TXT(o['st'])), nrv=sum(1 for o in out if o.get('rv')), njb=sum(1 for o in out if o.get('jb'))))
             review += [f'## {rel}', f'- 과목 {sid or "⚠ 못 정함(화면에서 고름)"} · 제목 「{title}」 by {meta["by"] or "-"} · 범례 {r["legend"]} · 형식 {r["layout"]} · 묶음 {len(secs)} · 문제 {len(out)} · 스토리 있음 {index[-1]["ns"]} · 그림 {len(r["images"])} · 검토 표시 {index[-1]["nrv"]}'
                        + (f' · 파일 꼬리표 {fpri}' if fpri else '')]
             for s in secs: review.append(f'  - 묶음 「{s["t"]}」 교수 {s["prof"] or "-"} · {s["lab"] or ""} {s["pri"] or ""} · {s["n"]}문제 → 강의 {s.get("lk", "(새 강의)")}')
