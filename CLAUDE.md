@@ -10,6 +10,7 @@
 - **저장 정체성**(같은 주소의 두 허브가 서로 기록을 건드리지 않게): 3Q = 원래 상수(`jblhub.v1.`·`jblsync`·`jblhub-*` — **절대 바꾸지 않음**, 바꾸면 3Q 기록이 안 보임) · 4Q = `jbl4q.v1.`·`jbl4qsync`·`jbl4q-*`·Gist 'JBL 4Q 동기화'. 허브 코드는 `const QC=/*QCFG*/`에서 읽음(shell에 저장 이름 글자를 새로 쓰지 말 것 · 이름은 `QC`로만 — `Q`는 동기화 지역 배열과 겹침 · `tools/tests4/q_ident` 린트 · 같은 쿼터 동기화 `q_sync`). 4Q 첫 실행 = 3Q의 화면 설정·동기화 토큰만 가져옴(사용자 11-04 결정).
 - **맥 자료 넣기(11-15)**: 사용자는 `materials/4Q/<과목>/`(강의자료)·`jb/4Q/<과목>/`(JB)·`materials/4Q/넘버링/`(12-08 과목별 넘버링 Word → 사이트 '넘버링 자료' — `tools/num/build_lib.py` · `guide/넘버링_따기.md` 끝 절)에 넣고 `git pull && sh tools/push_materials.sh` 한 줄(폴더 정리 → 추출 → JB 풀기 → cloud-materials에 새 추출본만 → '4Q 자료 올렸어: …' 한 줄 출력) → 클라우드 `sh tools/cloud_materials.sh --q 4q` · 안내 `guide/handoff/4Q_자료_보내는_법.md` · 회귀 `tools/tests4/q_folders.py`.
 - **도구 쿼터**: `$JBL_Q`(없으면 등록표 current · tools/tests 안 = 3q) · `rehub.py [--q 4q] [--site <폴더>] [--q 3q --stage]` · `full_check.sh`는 `JBL_Q`의 과목만(3q = tools/tests 회귀 · 그 밖 = tools/tests4) · `jbx.py`는 `20YY 4Q <과목> JB.pdf`도 · 4Q 강의자료 = `materials/4Q/<과목>/`.
+- **4Q 새 JB 판(12-08 — 26판 8과목 넣음 · CONS4는 JB가 오면)**: `guide/handoff/wf4q/q4-jb26.js`(`args: 'JBC:opus'`) + `guide/handoff/JB26_4Q_BRIEF.md` · 넘버링 자료 ↔ JB = `tools/num/lib_match.py` → `lib_jb.json` → `build_lib.py` → `build_num.py` — 스킬 `jbl-update` SKILL.md '4Q 새 JB 판'.
 - **4Q 내용 규칙** = `.claude/skills/jbl-update/RULES.md` 14절(26 PPT가 본문 · 25 전용 내용은 JB 기출 근거 `📜 25 기출 근거` ⭐ 줄만 · 26이 아직 없으면 25 임시본 → 26이 오면 전면·기출 무관 25 내용은 지움 · 교수 프로필 `guide/prof/` · 3Q 적중 분석 · 과목마다 🎯 최종 N제) · 검사 `tools/check_25only.py`.
 
 ## 폴더
