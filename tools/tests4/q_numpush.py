@@ -28,7 +28,8 @@ def push(*a): return sh('sh', 'tools/push_materials.sh', *a, cwd=R, env=env, che
 def branch_files():
     _, o = sh('git', '-c', 'core.quotepath=off', '-C', O, 'ls-tree', '-r', '--name-only', 'cloud-materials'); return sorted(o.split('\n')) if o else []
 # ⑥ 넘버링 폴더 없음
-rc, o = push(); ok(rc == 0 and '넘버링 폴더 없음' in o, '⑥ 넘버링 폴더가 없어도 멈추지 않음')
+rc, o = push(); ok(rc == 0 and ('넘버링 폴더 없음' in o or '파일 0개 · 새로 올릴 것 0개' in o) and '새로 올릴 것 없음' in o, '⑥ 넘버링 폴더가 비어 있어도(처음) 멈추지 않음')
+ok(os.path.isdir(os.path.join(R, 'materials', '4Q', '넘버링')), "⑥ 폴더 정리가 materials/4Q/넘버링/ 자리를 만듦")
 # 맥 모양: NFD 한글 · 띄어쓰기 · 하위 폴더 · ~$ 임시 · .DS_Store · 모르는 형식
 N = os.path.join(R, 'materials', '4Q', NFD('넘버링'))
 def put(rel, data):
