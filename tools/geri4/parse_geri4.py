@@ -1,6 +1,6 @@
 import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))); import jblpaths as J
 """GERI4 JB 분해(11-16 Q4 JB 단계) — parse(ed, n) → 블록 [{'ed','sec','prof','num','pg','pg2','lines','lp'}]
-판(ed): '25'·'24'·'23' = 4Q JB(work/jb/GERI4_20YY — 판 해 = 파일 해 · 최신 시험 해 = 판 해 - 1)
+판(ed): '26'·'25'·'24'·'23' = 4Q JB(work/jb/GERI4_20YY — 판 해 = 파일 해 · 최신 시험 해 = 판 해 - 1)
 구조(보고 work/GERI4/jb/R_JB_GERI4.md 1절):
   25판 = 연도 칸 '2024-4Q'·'2023-4Q'·'2022-4Q' + 교수 머리 '[이재일 pf]'·'[김성민pf]'(번호는 칸 안에서 교수가 바뀌어도 이어짐)
   24판·23판 = 연도 칸 '<23년도 기출>'… + 교수 머리 '<조영단 pf>' + 맨 뒤 '<과거 외과 모음>'(교수 '<김성민pf>'·'<명훈pf>'마다 번호 새로 — sec '외과모음·김성민'·'외과모음·명훈')
@@ -16,6 +16,7 @@ def load(ed, n):
         t = rd(f'{jbdir(ed)}/{i}.txt'); first = True
         for l in t.split('\n'):
             if '무단인쇄' in l: continue
+            if ed == '26' and first and l.strip() == '노인치과학': continue   # 12-08 26판: 쪽마다 머리 '노인치과학' 다음 쪽 번호
             if first and re.fullmatch(r'\s*\d{1,3}\s*', l): first = False; continue   # 쪽 번호(25판 1~18 · 24판 77~96 · 23판 115~133)
             if l.strip(): first = False
             lines.append((i, l.rstrip()))
@@ -24,6 +25,7 @@ SEC25 = re.compile(r'^\s*(20\d\d)\s*-\s*4Q\s*$')                     # 25판 '20
 SEC24 = re.compile(r'^\s*<\s*(\d\d)\s*년도\s*기출\s*>\s*$')          # 24·23판 '<23년도 기출>'
 OLD = re.compile(r'^\s*<\s*과거\s*외과\s*모음\s*>\s*$')               # 24·23판 '<과거 외과 모음>'
 PROF = re.compile(r'^\s*[\[<]\s*([가-힣]{2,3})\s*pf\s*[\]>]\s*$')    # '[이재일 pf]'·'[김성민pf]'·'<조영단 pf>'·'<명훈pf>'
+PROF26 = re.compile(r'^\s*\[\s*([가-힣]{2,3})\s*pf\s*\]\s*(:.*)?$')   # 26판 '[이재일 pf]: 은퇴하셔서 문제 기재 및 답안만'(머리 뒤 덧말 — 다음 줄들은 문항 전이라 버림)
 QL = re.compile(r'^★?\s*(\d{1,2})\s*[.．]\s*(\S.*)?$')
 SUBL = re.compile(r'^★?\s*(\d{1,2})\s*-\s*(\d)\s*[.．]\s*\S')
 ANSZ = re.compile(r'^\s*\[?답\]?\s*[:：)]|^\s*답\s*$|^\s*해설\s*[:：)]?|^\s*(참고|참조)\s*[:：]')
@@ -37,14 +39,15 @@ def parse(ed, n):
     L = load(ed, n); blocks = []; cur = None; sec = None; prof = ''; last = 0; inans = False; old = False
     for idx, (pg, l) in enumerate(L):
         s = l.strip()
-        m = SEC25.match(s) if ed == '25' else SEC24.match(s)
+        m = SEC25.match(s) if ed in ('25', '26') else SEC24.match(s)
         if m:
-            sec = m.group(1) if ed == '25' else '20' + m.group(1); old = False; prof = ''; cur = None; last = 0; inans = False; continue
-        if ed != '25' and OLD.match(s): sec = '외과모음'; old = True; prof = ''; cur = None; last = 0; inans = False; continue
-        mp = PROF.match(s)
+            sec = m.group(1) if ed in ('25', '26') else '20' + m.group(1); old = False; prof = ''; cur = None; last = 0; inans = False; continue
+        if ed not in ('25', '26') and OLD.match(s): sec = '외과모음'; old = True; prof = ''; cur = None; last = 0; inans = False; continue
+        mp = (PROF26 if ed == '26' else PROF).match(s)
         if mp and sec:
             prof = mp.group(1); cur = None; inans = False
             if old: sec = f'외과모음·{prof}'; last = 0   # 외과 모음은 교수마다 번호 새로
+            if ed == '26' and sec == '2025': last = 0   # 12-08 26판 2025 칸: 교수마다 번호 새로(1~5) — 번호 = '<교수> <n>'(칸 안 번호가 겹침)
             continue
         if not sec: continue
         slot = cur is not None and len([x for x in cur['lines'] if x.strip()]) <= 3 and bool(SLOT.search(' '.join(cur['lines'])))
@@ -59,7 +62,7 @@ def parse(ed, n):
             nn = int(mq.group(1))
             okn = nn == last + 1 or (ed, sec, nn) in GAP
             if okn and (cur is None or inans or slot) and not notq(ed, sec, pg, s):
-                cur = {'ed': ed, 'sec': sec, 'prof': prof, 'num': str(nn), 'pg': pg, 'pg2': pg, 'lines': [l], 'lp': [pg]}
+                cur = {'ed': ed, 'sec': sec, 'prof': prof, 'num': (f'{prof} {nn}' if (ed, sec) == ('26', '2025') else str(nn)), 'pg': pg, 'pg2': pg, 'lines': [l], 'lp': [pg]}
                 blocks.append(cur); inans = False; last = nn; continue
         if cur is not None:
             cur['lines'].append(l); cur['lp'].append(pg); cur['pg2'] = pg
@@ -68,7 +71,7 @@ def parse(ed, n):
         while len(x['lines']) > 1 and not x['lines'][-1].strip(): x['lines'].pop(); x['lp'].pop()
         x['pg2'] = x['lp'][-1]
     return blocks
-NP = {'25': 18, '24': 20, '23': 19}
+NP = {'26': 20, '25': 18, '24': 20, '23': 19}   # 12-08 26판(2026 4Q JB — 2025·2024·2023·2022 칸 · 2025 칸은 교수마다 번호 새로)
 if __name__ == '__main__':
     allb = {}
     for ed, n in NP.items():

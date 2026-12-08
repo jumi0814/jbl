@@ -14,10 +14,13 @@ import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.dir
       '1. 2023 1 번' = 가리킴 블록(그 해 칸에도 같은 문제 — assemble에서 그 카드의 다른 판본)
   - 문항 시작 판정(RULES 0-1 — 답·보기·해설 안 '1. …' 번호 줄은 문항 아님): 번호 = 바로 앞 번호 + 1 이고, 앞 블록이 닫힘('참고' 줄을 지남 · 가리킴 블록은 바로 닫힘)
       예외 FORCEQ(앞 블록에 '참고'가 없음) · NOTQ('참고' 뒤 해설의 '1. …' 목록)
+  - (12-08 JB26) 26판(2025년 시험까지 · 8쪽): 25판과 같은 꼴 — '[박주영 교수님]'·'[서병무 교수님]' → '2025-4Q'·'2024-4Q'·'2023-4Q'·'2022-4Q' 칸 · 번호는 교수마다 이어짐
+      (박주영 1~10 · 서병무 1·2 → 2024 칸 '2.'(다시 2 — RENUM) → 3·4) · 최진영 칸 없음(멘트만 '10 문항 복원됨') · 쪽 머리 '구강악안면외과학 1' + 쪽 번호 뺌
+      ': 2025-4Q 에 모두 출제' = 칸 멘트(문항 아님)
   - 쪽 첫 줄 = 쪽 번호(24판 35~46 · 23판 5~20 — 큰 책의 일부) · '※본 파일의 무단인쇄…※' 줄 뺌 · 24판 12쪽은 빈 쪽"""
 import re, json
 BASE = J.JBX
-NPAGES = {'25': 12, '24': 12, '23': 16}
+NPAGES = {'26': 8, '25': 12, '24': 12, '23': 16}
 def rd(p): return open(p, 'rb').read().decode('utf-8', 'replace').replace('\r', '').replace('\x02', '')
 def load(ed, n):
     lines = []
@@ -25,6 +28,7 @@ def load(ed, n):
         ls = rd(f'{BASE}OMS2_20{ed}/{i}.txt').split('\n'); first = True
         for l in ls:
             if '무단인쇄' in l: continue
+            if ed == '26' and first and re.fullmatch(r'\s*구강악안면외과학\s*1\s*', l): continue   # 26판 쪽 머리(그 아래 줄 = 쪽 번호)
             if first and re.fullmatch(r'\s*\d{1,3}\s*', l): first = False; continue
             if l.strip(): first = False
             lines.append((i, l.rstrip()))
@@ -41,12 +45,15 @@ QRE = re.compile(r'^\s*(\d{1,2})\s*[.．](?!\d)\s*(\S.*)?$')
 SUBQ = re.compile(r'^\s*(\d{1,2})-(\d)\s*[.．]\s*(\S.*)?$')
 PTR = re.compile(r'^\s*\d{1,2}(?:-\d)?\s*[.．]\s*20\d\d\s*\d{1,2}\s*번\s*$')   # '1. 2023 1 번' 가리킴
 REF = re.compile(r'^\s*(\[참고\]|참고\s*[:：])')
-FORCEQ = {('23', '서병무 합병증 2022'): {'3. Aftermath routine 부작용(넘버링)'}}   # 23판 서병무 2022 2번에 '[참고]' 줄이 없음(답만) → 다음 3번이 새 문항
+FORCEQ = {('23', '서병무 합병증 2022'): {'3. Aftermath routine 부작용(넘버링)'}}
+FORCEQ[('26', '2025-4Q · 박주영')] = {'4. 다음 그림의 구내 자가골 공여부를 찾아'}   # (12-08 JB26) 26판 박주영 3번(STSG 선 그림) = '답: 그림 참조'뿐 · '참고' 줄 없음   # 23판 서병무 2022 2번에 '[참고]' 줄이 없음(답만) → 다음 3번이 새 문항
 NOTQ = {('23', '한정준 Loading 2022'): {'2. Faster treatment', '3. More ideal soft tissue drape', '4. Immediate satisfaction and patient',
                                        '5. Greater bone-implant contact'}}   # 1번 '참고:' 뒤 '해설:' 속 <Advantages …> 1.~5. 목록(문항 아님 — 진짜 2번 = '2. 즉시하중을 …')
 # (11-16 JBV) 가리킴 줄 뒤의 답·해설이 바로 앞 소문항의 것인 칸 — 24판 박주영 2022: 굵은 머리 '2-1. 피지샘 … 객관식 문항' · '2-2. 2023 2 번'(= 2023 2번 STSG 선 가리킴)
 #   두 줄 아래 '[답] 해설참고 [참고] … p.8-11 [해설] 각 층의 특징 …'(피부 층 = 2-1의 답 — 25판 9번 S06과 같은 해설) → 그 줄들은 2-1 블록에, 2-2 = 가리킴만(→ S02)
 PTR_ANS_PREV = {('24', '박주영 2022', '2-2')}
+# (12-08 JB26) 26판 서병무: '2025-4Q' 1·2 → '2024-4Q' 칸 첫 문항 번호가 다시 '2.'(원문 그대로 — 25판 2번 routine aftermath) → 그 줄은 새 문항
+RENUM = {('26', '2024-4Q · 서병무'): {'2. 악교정수술 후 routine aftermath 를'}}
 def parse(ed, n=None):
     L = load(ed, n or NPAGES[ed]); blocks = []; cur = None; closed = True
     prof = None; lec = ''; year = None; sec = None; last = 0; sublast = 0
@@ -56,7 +63,7 @@ def parse(ed, n=None):
         closed = bool(PTR.match(l))
     for pg, l in L:
         s = l.strip()
-        if ed == '25':
+        if ed in ('25', '26'):
             m = PROF25.match(s)
             if m: prof = m.group(1); last = 0; cur = None; sec = None; continue
             m = YEAR25.match(s)
@@ -83,7 +90,7 @@ def parse(ed, n=None):
         mq = QRE.match(s)
         if mq and s not in NOTQ.get((ed, sec), ()):
             a = int(mq.group(1))
-            if a == last + 1 and (closed or s in FORCEQ.get((ed, sec), ())):
+            if (a == last + 1 and (closed or s in FORCEQ.get((ed, sec), ()))) or s in RENUM.get((ed, sec), ()):
                 last = a; sublast = 0; new(str(a), pg, l); continue
         if cur is not None:
             tgt = blocks[-2] if (ed, sec, str(cur['num'])) in PTR_ANS_PREV and len(blocks) > 1 else cur
@@ -94,7 +101,7 @@ def parse(ed, n=None):
     return blocks
 if __name__ == '__main__':
     allb = {}
-    for ed in ('25', '24', '23'):
+    for ed in ('26', '25', '24', '23'):
         b = parse(ed); allb[ed] = b
         secs = {}
         for x in b: secs.setdefault(x['sec'], []).append(x['num'])

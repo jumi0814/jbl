@@ -9,7 +9,7 @@ parse(ed, n) → 블록 [{'ed','sec','prof','num','pg','pg2','lines'}] — sec =
  - 24판 17쪽 = 2021 칸 20번(Miller Class III) 뒤 Miller 분류 그림만(글 없음) · 18쪽 = 빈 쪽 → PG2_FIX로 20번 블록 쪽 범위에 17쪽을 넣음(23판은 같은 그림이 13쪽 20번 옆)"""
 import re, json
 BASE = J.JBX
-NPAGES = {'25': 16, '24': 18, '23': 15}
+NPAGES = {'26': 19, '25': 16, '24': 18, '23': 15}   # 12-08 26판(2025 4Q 시험까지 · 19쪽)
 def rd(p): return open(p, 'rb').read().decode('utf-8', 'replace').replace('\r', '').replace('\x02', '')
 def load(ed, n):
     lines = []
@@ -17,14 +17,27 @@ def load(ed, n):
         t = rd(f'{BASE}ESTH4_20{ed}/{i}.txt'); first = True
         for l in t.split('\n'):
             if '무단인쇄' in l: continue
-            if first and re.fullmatch(r'\s*\d{1,3}\s*', l): first = False; continue   # 쪽 머리 쪽 번호(23판 265~ · 24판 213~ · 25판 1~)
+            if first and ed >= '26' and l.strip() == '심미치과학': continue   # 26판 쪽 머리 과목 이름(그다음 줄 = 쪽 번호)
+            if first and re.fullmatch(r'\s*\d{1,3}\s*', l): first = False; continue   # 쪽 머리 쪽 번호(23판 265~ · 24판 213~ · 25판 1~ · 26판 1~)
             if l.strip(): first = False
             lines.append((i, l.rstrip()))
     return lines
 SEC = re.compile(r'^\s*(20\d\d)\s*-\s*4Q\s*$')
+SUBQ = re.compile(r'^(\d{1,2})-(\d)\s*\(\s*20\d\d\s*년도\s*\d{1,2}\s*번\s*\)\s*[.．]\s*(\S.*)?$')   # 26판 2025 칸 '22-1(2023 년도 13 번). …' = 22번에 딸린 옛 문항 사본(번호 = '22-1')
 QRE = re.compile(r'^★?\s*(\d{1,2})(?:\s*-\s*(\d{1,2}))?\s*(?:[.．]|(?=\s+★))\s*★?\s*(\S.*)?$')
 # 답·해설 안의 번호 줄 — 문항 아님(판 → 칸 → 줄 글자 strip)
 NOTQ = {
+    '26': {'2024': {'1. Gold standard', '2. Excellent mechanical properties', '3. Predictable structural performance',
+                    '1. Limited esthetics', '2. Masking ability', '3. Porcelain chipping or fracture',
+                    '1. porcelain chipping or fracture', '2. dark metal line visible at margin', '3. possible bluish appearance of the surrounding',
+                    '4. wear on opposing teeth', '5. significant tooth reduction required', '6. time-consuming and labor-intensive laboratory',
+                    '1. Esthetic', '2. A variety of products with a wide range', '3. Biocompatibility', '4. Monolithic/Bilayered',
+                    '1. Low tensile strength', '2. Fracture risk', '3. Antagonist wear'},
+           '2023': {'1. Esthetic', '2. A variety of products with a wide range', '3. Biocompatibility', '4. Monolithic/Bilayered',
+                    '1. Low tensile strength', '2. Fracture risk', '3. Antagonist wear',
+                    '1. No light blocking material', '2. Wide range of translucency', '3. Better soft tissue health with', '4. Supragingival margin',
+                    '5. Reduced overcontouring of the', '1. Predictable structural performance', '2. No special knowledge required',
+                    '1. 보기와 같은 그림', '2. triangular #21', '3. ovoid #21', '4. triangular #11 이었으며,'}},   # 12-08 26판 — 답 표·해설 번호 줄(2025 칸은 번호가 작아 걸리지 않음)
     '25': {'2024': {'5. 치아삭제 금속은 1.5-2.0, 도재는 그거보다', '5. 설면: 금속 - 최대 치아 삭제량 0.7~1.0mm,',
                     '1. Gold standard', '2. Excellent mechanical properties', '3. Predictable structural performance',
                     '1. Limited esthetics', '2. Masking ability', '3. Porcelain chipping or fracture',
@@ -57,6 +70,9 @@ def parse(ed, n=None):
         m = SEC.match(s)
         if m: sec = m.group(1) + '-4Q'; last = 0; cur = None; continue
         if sec == '머리말': continue
+        ms = SUBQ.match(s)
+        if ms and last == int(ms.group(1)):
+            cur = {'ed': ed, 'sec': sec, 'prof': '', 'num': f'{ms.group(1)}-{ms.group(2)}', 'pg': pg, 'pg2': pg, 'lines': [l]}; blocks.append(cur); continue
         mq = QRE.match(s)
         if mq and s not in NOTQ.get(ed, {}).get(sec[:4], ()):
             a = int(mq.group(1)); b = int(mq.group(2)) if mq.group(2) else None
@@ -71,12 +87,13 @@ def parse(ed, n=None):
         x['pg2'] = max(x['pg2'], PG2_FIX.get((x['ed'], x['sec'][:4], x['num']), 0))
     return blocks
 # 판마다 칸별 번호(전 쪽 확인 — __main__이 맞대어 봄)
-EXPECT = {'25': {'2024': [str(i) for i in range(1, 12)] + ['12', '13', '14', '15', '16-17', '18'], '2023': [str(i) for i in range(1, 15)], '2022': [str(i) for i in range(1, 11)]},
+EXPECT = {'26': {'2025': [str(i) for i in range(1, 21)] + ['22', '22-1', '23'], '2024': [str(i) for i in range(1, 15)] + ['16', '17', '18'], '2023': [str(i) for i in range(1, 15)]},   # 26판 2025 칸 21번 없음(쪽 그림 확인) · 2024 칸 15번 없음(25판 2024 칸 15번 = 26판 2025 칸 20번 글)
+          '25': {'2024': [str(i) for i in range(1, 12)] + ['12', '13', '14', '15', '16-17', '18'], '2023': [str(i) for i in range(1, 15)], '2022': [str(i) for i in range(1, 11)]},
           '24': {'2023': [str(i) for i in range(1, 15)], '2022': [str(i) for i in range(1, 11)], '2021': [str(i) for i in range(1, 13)] + [str(i) for i in range(14, 21)]},
           '23': {'2022': [str(i) for i in range(1, 14)], '2021': [str(i) for i in range(1, 13)] + [str(i) for i in range(14, 21)], '2020': [str(i) for i in range(1, 9)]}}
 if __name__ == '__main__':
     allb = {}; bad = 0
-    for ed in ('25', '24', '23'):
+    for ed in ('26', '25', '24', '23'):
         b = parse(ed); allb[ed] = b
         print(f'=== {ed}판: {len(b)} blocks')
         for sec, nums in EXPECT[ed].items():

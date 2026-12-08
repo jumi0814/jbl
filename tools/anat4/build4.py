@@ -2003,6 +2003,8 @@ open(SINGLE, 'w', encoding='utf-8').write(_QS.fill_index(shell, _QQ, [], None, N
 # ---- 검증
 inlec = {i for L in LEC for c in L['cards'] for i in (list(c['jb']) + [i_ for b in c['body'] if b[0] == 'E' for i_ in b[1][0]])}
 print('⭐ 시험포인트로 다뤄지지 않은 연결 기출:', sorted({i for L in LEC for c in L['cards'] for i in c['jb']} - {i_ for L in LEC for c in L['cards'] for b in c['body'] if b[0] == 'E' for i_ in b[1][0]}))
-print('정리본에 연결 안 된 현 교수·겹침 기출(미복원 제외):', [q['id'] for q in Q if q['tier'] != 'C' and q['id'] not in inlec and q['v'] != 'na'])
+_WIPL = {L['k'] for L in LEC if L.get('wip')}   # 12-08 자리 표시 강의(정리본이 아직 안내 카드뿐) 문항은 ⭐를 붙일 카드가 없음 — 따로 셈(26판 새 문항 OMS2 B05·IMPL4 P08 · link_audit도 그 강의 ⭐ 검사를 건너뜀)
+print('정리본에 연결 안 된 현 교수·겹침 기출(미복원 제외):', [q['id'] for q in Q if q['tier'] != 'C' and q['id'] not in inlec and q['v'] != 'na' and q.get('lk') not in _WIPL])
+print('자리 표시 강의 몫(정리본을 쓸 때 ⭐):', [q['id'] for q in Q if q['tier'] != 'C' and q['id'] not in inlec and q['v'] != 'na' and q.get('lk') in _WIPL])
 print('정리본이 가리키는 없는 문항:', sorted(i for i in inlec if i not in QMAP))
 print('lecture images', len(lecimg), '| sizes MB:', {_os.path.relpath(f, J.ROOT): round(_os.path.getsize(f) / 1e6, 2) for f in [OUT + f'/packs/{SID}.js', SINGLE]}, '| img chunks MB', {c: round(len(t) / 1e6, 2) for c, t in ({} if IMGFILES else img_files).items()})

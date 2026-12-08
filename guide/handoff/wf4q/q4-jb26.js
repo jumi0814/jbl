@@ -74,7 +74,7 @@ async function worker(s, prompt, label, ph, schema) {
   return r
 }
 const CHECKS = s => `할 일(차례로 — 출력은 work/${s.sid}/jb26/chk/<단계>_<이름>.txt로도 남김):
-1. \`.venv/bin/python tools/${s.dir}/build4.py > work/_tmp/b_${s.dir}_jb26.log 2>&1\` → 종료 코드 0 · 로그 끝의 '⭐ … 다뤄지지 않은'·'연결 안 된'·'없는 문항' 모두 [] · 'JB id 잠금' 줄(새로 잠금 k)·'되돌림' 줄을 그대로 적음. 실패 = 종료 코드 ≠ 0 · [] 아닌 것 · 'JBFIX 못 찾음'.
+1. \`.venv/bin/python tools/${s.dir}/build4.py > work/_tmp/b_${s.dir}_jb26.log 2>&1\` → 종료 코드 0 · 로그 끝의 '⭐ … 다뤄지지 않은'·'연결 안 된'·'없는 문항' 모두 [] · 'JB id 잠금' 줄(새로 잠금 k)·'되돌림' 줄·'자리 표시 강의 몫' 줄(정리본이 아직 없는 강의의 문항 — 실패 아님 · 적기만)을 그대로 적음. 실패 = 종료 코드 ≠ 0 · [] 아닌 것 · 'JBFIX 못 찾음'.
 2. \`.venv/bin/python -c "import sys;sys.path.insert(0,'tools');import jblock;print([e for e in jblock.lock_errors('docs') if '${s.sid}' in str(e)])"\` = [] (기존 문항 id·표시 원문 불변). 실패 = [] 아님.
 3. 기존 판 분해 불변: tools/${s.dir}/parse_*.py를 기준본 때와 같은 방법(work/${s.sid}/jb26/base/parse_cmd.txt)으로 돌려 base/parse_before.txt와 견줌 — 23·24·25판 줄이 하나도 안 바뀌고 26판 줄만 늘었는지(diff 요약). 실패 = 기존 판 줄이 바뀜.
 4. 검사(기준본 base/ 의 같은 이름 파일과 견줘 '새로 생긴 것'만 실패): \`tools/check_years.py ${s.sid}\` 새 경고 0 · \`tools/check_eyears.py ${s.sid}\` 0건 · \`tools/check_lec.py ${s.sid}\` ✗0 · \`tools/check_abbr.py ${s.sid}\` 새 약어(기준본에 없던 것 — 이름을 적음) · \`tools/check_breaks_jb.py ${s.sid}\` 새 0 · \`tools/check_yearprof.py ${s.sid}\` ✗0 · \`tools/check_25only.py ${s.sid}\` (a) 0 · \`tools/fmt_audit.py ${s.sid}\` PASS · \`tools/scan_render.py ${s.sid}\` PASS · \`tools/pred_check.py ${s.sid}\` ✗0 · \`tools/link_audit.py ${s.sid}\` ✗0(△ '최근 해 예상 연결 없음' 수는 적기만 — 예상 단계 몫 · 실패 아님). 새 약어는 실패가 아니라 fails에 '확인: 새 약어 …'로(담당이 쪽 이미지로 확인).

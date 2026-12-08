@@ -1,5 +1,6 @@
 import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))); import jblpaths as J
-"""RAD 임상영상치의학(4Q) JB 분해 — 23·24·25판(2026-11-16 · 판마다 전 쪽 글·그림 확인).
+"""RAD 임상영상치의학(4Q) JB 분해 — 23·24·25·26판(2026-11-16 · 12-08 26판 · 판마다 전 쪽 글·그림 확인).
+  26판(37쪽): 1~3쪽 멘트(23~26년)·26 수업 표 → '[2025]'(2025 시험 1~27 · 21이 두 번) · '[2024]'·'[2023]'·'2022-3,4Q'(25판과 같은 문항 — 줄바꿈만 다름) · 쪽 머리 '임상영상치의학'+쪽 번호
 구조 = 연도 칸형(칸 안 번호 문항 · 문항 첫머리 괄호 연도) — 판마다 칸:
   25판(30쪽): 1~2쪽 멘트·수업 표 → '[2024]'(2024 시험) · '[2023]' · '2022-3,4Q'(<T/F 문제> · <객관식 문제> · <단답형 문제>)
   24판(48쪽): 1~2쪽 멘트·수업 표 → '2023-3,4Q' · '2022-3,4Q'(<T/F>·<객관식>·<단답형>) · '[2022 4Q 땡시 기출 복원]' · '2021 3,4Q'(<T/F>·<객관식>·<단답형>) · '[2021 4Q 땡시 기출 복원]'
@@ -12,7 +13,7 @@ import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.dir
   · 23판 2022 객관식 3-2의 보기 '4. 등각촬영법에서 …'는 다음 번호 '4'와 같아 NOTQ로 뺌 · 23판 2020 땡시 12번 안 '2. Masseter m.'은 해설 줄(순서표가 거름)"""
 import re, json
 BASE = J.JBX
-NPAGES = {'25': 30, '24': 48, '23': 58}
+NPAGES = {'26': 37, '25': 30, '24': 48, '23': 58}
 def rd(p): return open(p, 'rb').read().decode('utf-8', 'replace').replace('\r', '').replace('\x02', '')
 def load(ed, n=None):
     lines = []
@@ -20,6 +21,7 @@ def load(ed, n=None):
         first = True
         for l in rd(f'{BASE}RAD_20{ed}/{i}.txt').split('\n'):
             if '무단인쇄' in l: continue
+            if ed == '26' and first and l.strip() == '임상영상치의학': continue   # 26판 쪽 머리 줄(과목 이름 → 쪽 번호 · 12-08 J)
             if first and re.fullmatch(r'\s*\d{1,3}\s*', l): first = False; continue   # 쪽 번호 줄(25판 1~30 · 24판 127~174 · 23판 167~224)
             if l.strip(): first = False
             lines.append((i, l.rstrip()))
@@ -29,11 +31,16 @@ SUBS = {'<T/F 문제>': 'T/F', '<객관식 문제>': '객관식', '<단답형 �
 YEARHEAD = {   # 판 → {머리 줄: 칸 해(+ '땡시')}
     '25': {'[2024]': '2024', '[2023]': '2023', '2022-3,4Q': '2022'},
     '24': {'2023-3,4Q': '2023', '2022-3,4Q': '2022', '[2022 4Q 땡시 기출 복원]': '2022 땡시', '2021 3,4Q': '2021', '[2021 4Q 땡시 기출 복원]': '2021 땡시'},
+    '26': {'[2025]': '2025', '[2024]': '2024', '[2023]': '2023', '2022-3,4Q': '2022'},   # 12-08 26판(37쪽) = 25판 칸 앞에 [2025](2025 4Q 시험) 칸을 더한 판
     '23': {'[2022년 기출]': '2022', '[2022 4Q 땡시 기출 복원]': '2022 땡시', '[2021년 기출]': '2021', '[2021 4Q 땡시 기출 복원]': '2021 땡시',
            '[2020년 기출]': '2020', '[2020 4Q 땡시 기출 복원]': '2020 땡시'},
 }
 # 칸마다 문항 번호 차례(판 전 쪽을 읽고 센 것 — '21H' = 점 없는 묶음 머리 '21 …')
 ORDER = {
+    '26': {'2025': _r(1, 21) + ['21@2'] + _r(22, 27),   # 26판 [2025] 칸: '21.'이 두 번(parotid gland · masseter muscle — 학습부 번호 겹침) → 두 번째 = 블록 num '21(2)'
+           '2024': _r(1, 11) + ['11-1'] + _r(12, 16) + ['16-1'] + _r(17, 25) + ['25-1'] + _r(26, 31),
+           '2023': _r(1, 20) + ['21H', '21-1', '21-2', '21-3'] + _r(22, 33),
+           '2022 T/F': ['1-1', '1-2', '1-3', '2', '3'], '2022 객관식': _r(1, 8), '2022 단답형': ['9', '9-1', '10', '11', '12']},
     '25': {'2024': _r(1, 11) + ['11-1'] + _r(12, 16) + ['16-1'] + _r(17, 25) + ['25-1'] + _r(26, 31),
            '2023': _r(1, 20) + ['21H', '21-1', '21-2', '21-3'] + _r(22, 33),
            '2022 T/F': ['1-1', '1-2', '1-3', '2', '3'], '2022 객관식': _r(1, 8), '2022 단답형': ['9', '9-1', '10', '11', '12']},
@@ -73,8 +80,8 @@ def parse(ed, n=None):
                 m = HRE.match(s)
                 if m and m.group(1) == nxt[:-1]: num = nxt[:-1]
             else:
-                m = QRE.match(s)
-                if m and (m.group(1) + (f'-{m.group(2)}' if m.group(2) else '')) == nxt: num = nxt
+                m = QRE.match(s); nb, _, nk = nxt.partition('@')   # '21@2' = 같은 번호의 두 번째 문항(26판 2025 칸) → num '21(2)'
+                if m and (m.group(1) + (f'-{m.group(2)}' if m.group(2) else '')) == nb: num = f'{nb}({nk})' if nk else nxt
             if num:
                 cur = {'ed': ed, 'sec': sec, 'prof': '', 'num': num, 'pg': pg, 'pg2': pg, 'lines': [l]}; blocks.append(cur); k += 1
                 continue
@@ -86,10 +93,11 @@ def missing(ed):
     """순서표에 있는데 못 찾은 번호(0이어야 함)"""
     got = {}
     for x in parse(ed): got.setdefault(x['sec'], []).append(x['num'])
-    return {s: [o.rstrip('H') for o in order if o.rstrip('H') not in got.get(s, [])] for s, order in ORDER[ed].items() if [o for o in order if o.rstrip('H') not in got.get(s, [])]}
+    nm = lambda o: re.sub(r'@(\d+)$', r'(\1)', o.rstrip('H'))
+    return {s: [nm(o) for o in order if nm(o) not in got.get(s, [])] for s, order in ORDER[ed].items() if [o for o in order if nm(o) not in got.get(s, [])]}
 if __name__ == '__main__':
     allb = {}
-    for ed in ('25', '24', '23'):
+    for ed in ('26', '25', '24', '23'):
         b = parse(ed); allb[ed] = b
         print(f'=== {ed}판: {len(b)} blocks · 못 찾은 번호 {missing(ed)}')
         for s in ORDER[ed]: print(f'   {s}: {len([x for x in b if x["sec"] == s])} ' + ' '.join(x['num'] for x in b if x['sec'] == s))
