@@ -3,7 +3,7 @@
 <title>JBL 허브 · 3학년 4쿼터</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="JBL 허브"><meta name="theme-color" content="#FFFFFF"><link rel="apple-touch-icon" href="icon-192.png">
 <script>window.__RK_LOADED=true;/* 예전 HUB로 열어도 도구가 이중으로 뜨지 않게 함 — 이 파일은 도구를 내장 */
-window.__JBLQ=[];window.JBLHUB={build:"64ca1fa4",register:function(p){__JBLQ.push(['p',p]);},images:function(i,o,c){__JBLQ.push(['i',i,o,c]);},legacy:function(i,o){__JBLQ.push(['l',i,o]);}};</script>
+window.__JBLQ=[];window.JBLHUB={build:"4e86ce63",register:function(p){__JBLQ.push(['p',p]);},images:function(i,o,c){__JBLQ.push(['i',i,o,c]);},legacy:function(i,o){__JBLQ.push(['l',i,o]);}};</script>
 
 <style>
 :root{--paper:#F4F1ED;--card:#FFFFFF;--ink:#1A1815;--sub:#706C65;--line:#E0DCD7;--hero1:#0F4B4A;--hero2:var(--hero1);--acc:#0F5C5A;--accbg:#F1EEEA;--accb:#D8D4CE;--acct:#393734;
@@ -2762,7 +2762,7 @@ function toastErr(it){const w=$('#toasterr');if(!w)return;if(it.id){const o=docu
 /* build4가 docs/packs에 있는 팩 목록으로 바꿔 넣음 — 없는 팩은 불러오지 않음(404 방지) · null이면 전부 시도 */
 const READY=["OMS2", "CONS4", "IMPL4", "ANAT4", "HINS", "GERI4", "PHARM4", "RAD", "OPATH", "ESTH4"];
 /* 판 — HUB_BUILD(허브 코드 지문)는 모든 팩의 p.build와 같아야 함. PV = 팩 내용 지문(?v= 캐시 무효화 · F5) */
-const HUB_BUILD="64ca1fa4",PV={"OMS2": "652722fa", "CONS4": "84ce60d6", "IMPL4": "7a978216", "ANAT4": "f6b9b2bf", "HINS": "7872c399", "GERI4": "9b9a38d8", "PHARM4": "bd4025ee", "RAD": "7bf4926f", "OPATH": "be13decb", "ESTH4": "a9b9d554"},PSZ={"OMS2": 3.5, "CONS4": 3.5, "IMPL4": 3.7, "ANAT4": 2.8, "HINS": 10.3, "GERI4": 3.5, "PHARM4": 6.2, "RAD": 8.9, "OPATH": 8.2, "ESTH4": 5.3};   /* PSZ = 팩 크기(MB, 첫 방문 진행 표시) */let STALE=false;
+const HUB_BUILD="4e86ce63",PV={"OMS2": "6e5e81f6", "CONS4": "865cf590", "IMPL4": "a7334e85", "ANAT4": "fa16dbb6", "HINS": "d6bcf347", "GERI4": "c112fc56", "PHARM4": "36a2e853", "RAD": "ab959262", "OPATH": "7a8e5d9c", "ESTH4": "d91dd503"},PSZ={"OMS2": 3.5, "CONS4": 3.5, "IMPL4": 3.7, "ANAT4": 2.8, "HINS": 10.3, "GERI4": 3.5, "PHARM4": 6.2, "RAD": 8.9, "OPATH": 8.2, "ESTH4": 5.3};   /* PSZ = 팩 크기(MB, 첫 방문 진행 표시) */let STALE=false;
 const SUBJECTS=QC.subjects;   /* ux3 G3 셋째 값 = 짧은 이름(메뉴·홈 표·달력) */
 const PACKS={},IMGS={},imgWait={},LOADED={},IMGCH={},IMGNET={},IMGUSE=[];   /* 11-11 W3 IMGCH 묶음 → 그 묶음이 넣은 키 · IMGNET 네트워크로 받은 묶음(다시 받을 수 있는 것만 비움) · IMGUSE 최근에 쓴 강의 묶음(앞이 최근) */let CUR={s:null,d:null,t:null},MK={ok:{},ng:{},bm:{}};
 /* 채점 기록 mk.<S> = {ok:{id:1}, ng:{…}, bm:{…}} — 옛 형식({ok,ng}만)·깨진 값도 안전하게 */
@@ -6484,12 +6484,14 @@ function twStats(t){let S=TWT.get(t);if(S)return S;const hr=t.tHead&&t.tHead.row
  /* F4 실제로 끊을 수 없는 조각(띄어쓰기·'/'·'-' 뒤만 끊김 — '(' '·'는 낱말에 붙음 · keep-all이라 한글 어절도 한 덩어리)을 그 칸 글꼴로 잰 폭(px) */
  rows.forEach(r=>{let k=0;[...r.cells].forEach(c=>{const sp=c.colSpan||1;if(sp===1&&L[k]){const ft=cfFont(getComputedStyle(c)),s=c.textContent.replace(/\s+/g,' ').trim();s.split(/\s+|(?<=[\/\-–—→])|(?<=[A-Za-z0-9])(?=\([A-Za-z])/).forEach(w=>{if(!w||!/[A-Za-z]{4,}/.test(w))return;const v=cfTW(w,ft);if(v>L[k].cpx)L[k].cpx=v;});}k+=sp;});});
  if(hr){let k=0;[...hr.cells].forEach(c=>{const sp=c.colSpan||1;if(sp===1&&L[k]){const ft=cfFont(getComputedStyle(c)),b=c.cloneNode(true);b.querySelectorAll('button').forEach(x=>x.remove());b.textContent.replace(/\s+/g,' ').trim().split(/\s+|(?<=[\/\-–—→])/).forEach(w=>{if(!w||!/[A-Za-z]{4,}/.test(w))return;const v=cfTW(w,ft);if(v>L[k].cpx)L[k].cpx=v;});}k+=sp;});}   /* ux4f 머리 칸(굵게)의 긴 영어 낱말도 — 'Origination' 머리가 1px 모자라 끊기던 것 */
+ rows.forEach(r=>{let k=0;[...r.cells].forEach(c=>{const sp=c.colSpan||1;if(sp===1&&L[k]&&c.querySelector('.tfigs'))L[k].fig=1;k+=sp;});});   /* 12-08 영상 표: 사진이 든 열 — twSolve가 사진이 보이는 폭을 하한으로 */
  S={n,L};TWT.set(t,S);return S;}
 function twSolve(S,W,fpx,pad){const em=fpx,n=S.n;const mins=S.L.map((o,j)=>{const base=Math.max(o.tok*fpx*1.02,o.head*fpx,Math.min(o.p80*fpx,7*em))+pad;let m=Math.min(12*em,Math.max(4.5*em,90,base));if(j===0)m=Math.min(Math.max(m,6*em),11*em,Math.max(6*em,W*0.18));
   return m;});
  {const m1=S.L.map((o,j)=>o.cpx?Math.max(mins[j],Math.min(o.cpx+pad+2,W*(j===0?0.26:0.42))):mins[j]),s0=mins.reduce((a,b)=>a+b,0),s1=m1.reduce((a,b)=>a+b,0);   /* F4 끊을 수 없는 영문 조각(mechanotransduction·NaOCl(hypochlorite))이 들어가게 — 첫 열도 W의 26%까지 */
   const k=s1<=W+1||s0>=W?1:(W-s0)/(s1-s0);m1.forEach((v,j)=>{mins[j]+=(v-mins[j])*k;});}   /* 그 몫 때문에만 폭을 넘으면(행 카드·가로 스크롤로 바뀌지 않게) 들어가는 만큼만 */
- const cap=S.L.map((o,j)=>Math.max(mins[j],Math.min(W*0.42,o.max*fpx*1.04+pad,j===0?Math.max(mins[0],Math.min(11*em,W*0.18)):Infinity)));
+ {const fm=S.L.map((o,j)=>o.fig?Math.max(mins[j],Math.min((j===0?214:180)+pad,W*0.3)):mins[j]),s0=mins.reduce((a,b)=>a+b,0),s1=fm.reduce((a,b)=>a+b,0);if(s1>s0){const k=s1<=W+1||s0>=W?1:(W-s0)/(s1-s0);fm.forEach((v,j)=>{mins[j]+=(v-mins[j])*k;});}}   /* 12-08 사진이 든 열은 사진이 보이는 폭(첫 열 214 · 그 밖 180px)까지 — 그 몫 때문에만 넘치면 들어가는 만큼만(F4와 같은 셈) */
+ const cap=S.L.map((o,j)=>Math.max(mins[j],o.fig?Math.min(W*0.42,250+pad):0,Math.min(W*0.42,o.max*fpx*1.04+pad,j===0?Math.max(mins[0],Math.min(11*em,W*0.18)):Infinity)));
  const sm=mins.reduce((a,b)=>a+b,0);if(sm>W+1)return {over:true,x:mins};
  const w=S.L.map(o=>Math.sqrt(Math.max(1,o.sum)));let x=mins.slice(),free=[...Array(n).keys()];
  for(let it=0;it<4&&free.length;it++){const used=x.reduce((a,b,j)=>a+(free.indexOf(j)<0?b:0),0),left=W-used,ws=free.reduce((a,j)=>a+w[j],0);let nf=[];free.forEach(j=>{const v=Math.max(mins[j],left*w[j]/ws);if(v>=cap[j]){x[j]=cap[j];}else{x[j]=v;nf.push(j);}});if(nf.length===free.length)break;free=nf;}
