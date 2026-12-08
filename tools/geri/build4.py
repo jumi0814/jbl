@@ -1476,6 +1476,13 @@ def cell(c):
     parts = lecparse._rebalance(lecparse.split_top(c, ' / '))   # 괄호·{r:…} 안의 ' / '는 나누지 않고, 조각을 넘는 표시는 짝을 맞춤
     if len(parts) <= 1: return lecparse.inline(c, ctx) + fh
     return ''.join(f'<div class="ci">{lecparse.inline(x, ctx)}</div>' for x in parts) + fh
+def cell0(c):
+    """12-08 표 첫 칸(행 머리 — 영상 표의 '병소' 칸)에도 표 칸 그림 — 글은 옛 그대로 inline, 그림은 뒤에(첫 칸은 ' / ' 줄 나눔을 하지 않던 그대로)"""
+    if '{f:' not in c: return lecparse.inline(c, ctx)
+    figs_ = []
+    def _take(m): figs_.append(m); return ''
+    c = TFIG.sub(_take, c).strip()
+    return (lecparse.inline(c, ctx) if c else '') + '<div class="tfigs noann">' + ''.join(_tfig(m) for m in figs_) + '</div>'
 CITE1 = re.compile(r'<button class="cite" data-k="([A-Z0-9]+)" data-p="(\d+)">([^<]*?) p\.\d+</button>')
 def merge_cites(h):
     """같은 강의의 연속 인용 칩(사이에 공백·쉼표·가운뎃점만)을 하나로: '강의 p.17–21'(이어진 쪽) · 'p.17·19·21'"""
@@ -1491,7 +1498,7 @@ TBL = []
 for i, t in enumerate(tables):
     head = ''.join(f'<th>{re.sub(r"^(\s*)★(?=\s*시험)", r"\1⭐", c)}</th>' for c in t['head'])   # 10-23 ⭐ = 기출 — 원고 표 머리 '★ 시험' → 화면 ⭐(열 가리기 키는 셸 covName이 ★로 맞춤)
     sm_ = t.get('sum'); nc_ = max([len(r) for r in t['rows']] + [len(t['head'])])
-    body = ''.join('<tr>' + ''.join((f'<th>{lecparse.inline(c, ctx)}</th>' if j == 0 else f'<td{(" class=" + chr(34) + " ".join(x_ for x_ in ("keycell" if sm_ and j == nc_ - 1 else "", "ncol" if j in t.get("ncol", ()) else "") if x_) + chr(34)) if (sm_ and j == nc_ - 1) or j in t.get("ncol", ()) else ""}>{cell(c)}</td>') for j, c in enumerate(r)) + '</tr>' for r in t['rows'])
+    body = ''.join('<tr>' + ''.join((f'<th>{cell0(c)}</th>' if j == 0 else f'<td{(" class=" + chr(34) + " ".join(x_ for x_ in ("keycell" if sm_ and j == nc_ - 1 else "", "ncol" if j in t.get("ncol", ()) else "") if x_) + chr(34)) if (sm_ and j == nc_ - 1) or j in t.get("ncol", ()) else ""}>{cell(c)}</td>') for j, c in enumerate(r)) + '</tr>' for r in t['rows'])
     nj_ = len(set(re.findall(r'\{jb:([^}]+)\}', ' '.join(c for r in t['rows'] for c in r))) & set(QMAP))   # ux2 E09 표 안 기출 연결 수
     TBL.append({'k': t['k'], 'nj': nj_, **({'sum': 1} if sm_ else {}), 'html': merge_cites(f'<div class="tblwrap{" stbl" if sm_ else ""}" data-aid="{aid("T:" + slug(t["title"]))}" data-alt="{aid("T%d" % i)}" data-nj="{nj_}"><div class="tbt serif">{esc(t["title"])}</div><div class="tscroll"><table class="cmp{" stbl" if sm_ else ""}"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>{"".join(f"<div class=note>{n}</div>" for n in t["notes"])}<div class="pgrow"><span class="small">출처</span>{t["src"]}</div></div>')})
 for L in lect: L['tbl'] = [i for i, t in enumerate(TBL) if t['k'] == L['k'] and not t.get('sum')]; L['sumt'] = [i for i, t in enumerate(TBL) if t['k'] == L['k'] and t.get('sum')]

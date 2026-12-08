@@ -39,6 +39,7 @@ say "== check_yearprof"; $PY tools/check_yearprof.py $SIDS 2>&1 | grep -E "^[A-Z
 [ -f tools/fmt_audit.py ] && { say "== fmt_audit"; $PY tools/fmt_audit.py $SIDS 2>&1 | grep -E "^[A-Z0-9]+:|RESULT" | tee -a $L; }   # 10-16 형식 판정 표·의심(정보) → work/_tmp/fmt<YY>/<SID>.md
 [ -f tools/tests/fmt_cases.py ] && say "fmt_cases $($PY tools/tests/fmt_cases.py 2>&1 | grep -E 'RESULT' | tail -1)"   # 형식 판정 회귀(브라우저 없음)
 say "== table_audit"; for S in $SIDS; do say "$S $($PY tools/table_audit.py $S --md work/review_final2/TA_$S.md 2>&1 | tail -1)"; done
+say "== tfig(표 칸 그림)"; for S in $SIDS; do sl=$(echo $S | tr A-Z a-z); grep -q '{f:' tools/$sl/tables.txt 2>/dev/null && { o=$($PY tools/tfig.py $S --check 2>&1 | tail -1); say "$o"; echo "$o" | grep -q '✗ 0' || say "  ✗ 표 칸 그림 $S"; }; done   # 12-08 문법·쪽 그림·빌드된 표에 `{f:` 글자가 남았는지
 say "== check_nred"; for S in $SIDS; do say "$($PY tools/check_nred.py $S 2>&1 | tail -1)"; done   # 10-09 필기 쪽 강조(정보 — 예외가 있어 0 목표 아님 · 기준값 SKILL G1)
 say "== v3_palette"; $PY tools/design/v3_palette.py tools/cons/shell.html tools/num/num.js --check 2>&1 | tail -1 | tee -a $L   # 10-24 디자인 v3 — 따뜻한 베이지·갈색 0(QA 70)
 say "== check_breaks_jb"; $PY tools/check_breaks_jb.py $SIDS 2>&1 | tail -1 | tee -a $L

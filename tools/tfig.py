@@ -17,6 +17,10 @@ if '--check' in a:
             if not pth or not os.path.exists(pth): print(f'✗ {f}:{i} 쪽 그림 없음: {k}:{p}'); bad += 1
             if mm.group(3) and not (float(mm.group(3)) < float(mm.group(5)) <= 100 and float(mm.group(4)) < float(mm.group(6)) <= 100): print(f'✗ {f}:{i} 좌표: {t[:60]}'); bad += 1
             if not l.startswith('R:'): print(f'✗ {f}:{i} R: 줄(표 칸)에서만: {t[:40]}'); bad += 1
+    pk = os.path.join(J.ROOT, 'docs', 'packs', sid + '.js')   # 12-08 빌드된 표에 `{f:` 글자가 그대로 남았는지(RAD — 표 첫 칸에 넣은 그림이 글자로 보였음 → build4 cell0)
+    if os.path.basename(f) == 'tables.txt' and os.path.exists(pk):
+        raw = sum(len(re.findall(r'\{f:[^}]*\}', x.get('html', ''))) for x in J._load_js(pk).get('tables', []))
+        if raw: print(f'✗ docs/packs/{sid}.js 표에 그림 문법 글자가 그대로 {raw}곳(빌드가 그림으로 바꾸지 못함)'); bad += raw
     print(f'{sid} {os.path.basename(f)}: 표 칸 그림 {n} · ✗ {bad}'); sys.exit(1 if bad else 0)
 k, p = a[1], int(a[2]); im = Image.open(S.lec_img_path(k, p)).convert('RGB'); W, H = im.size; out = os.path.join(J.TMP, 'tfig'); os.makedirs(out, exist_ok=True)
 if len(a) > 3:
