@@ -15,13 +15,14 @@ import re, json
 BASE = J.JBX
 NPAGES = {'26': 28, '25': 32, '24': 34, '23': 42}
 def rd(p): return open(p, 'rb').read().decode('utf-8', 'replace').replace('\r', '').replace('\x02', '')
-CUT = {('23', 3): '제작 시점에서는'}   # 그 쪽에서 이 글로 시작하는 줄부터 쪽 끝까지 = 멘트(쪽 위 표가 글 순서에서 뒤로 온 것)
+CUT = {('23', 3): '제작 시점에서는', ('26', 28): '고생하셨습니다.'}   # 26판 끝 인사 줄(외래 7번 뒤) = 문항 아님   # 그 쪽에서 이 글로 시작하는 줄부터 쪽 끝까지 = 멘트(쪽 위 표가 글 순서에서 뒤로 온 것)
 def load(ed, n):
     lines = []
     for i in range(1, n + 1):
         ls = rd(f'{BASE}HINS_20{ed}/{i}.txt').split('\n'); first = True
         for l in ls:
             if '무단인쇄' in l: continue
+            if ed == '26' and first and l.strip() == '의료전달체계와 건강보험': continue   # 26판 쪽 머리 글(쪽 번호 앞 줄)
             if (ed, i) in CUT and l.strip().startswith(CUT[(ed, i)]): break
             if first and re.fullmatch(r'\s*\d{1,3}\s*', l): first = False; continue
             if l.strip(): first = False
