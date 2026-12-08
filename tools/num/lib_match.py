@@ -4,6 +4,7 @@
 읽기: docs/num/lib.js·lib.<FID>.js(자료 — build_lib가 만든 것) · docs/packs/<SID>.js cards(JB 문제 글·답·연도).
 쓰기: tools/num/lib_jb.json = {자료 문제 id('lb:<FID>:<해시>'): [JB 문항 id…]} — build_lib가 읽어 자료 문제에 jb(문항 id·aid)·출제 연도(팩 data-yrs — 26판의 25년 포함)·'JB 기출' 표시를 넣음.
 규칙: 문제 글(번호·연도 괄호·띄어쓰기·기호 뺌)이 같거나 한쪽이 다른 쪽을 품음(≥ 12자) = 자동 확정 · 비슷함(0.45~) = 후보 표(담당이 답까지 보고 확정 — 같은 주제라도 묻는 범위·조건이 다르면 연결하지 않음: CLAUDE.md '비슷하지만 다른 문항은 별개').
+'~id' = 같은 축이지만 다른 문제(관련 기출 칩만 — 연도 배지에는 안 넣음: 묻는 것이 다름) · 자료 문제가 JB 문제의 한 부분(예 JB '이유와 장점' ↔ 자료 '이유')이고 답 글이 그 부분과 같으면 같은 문제로 봄(그 해 시험에 실린 내용).
 이미 lib_jb.json에 있는 결정(빈 목록 [] = '맞는 JB 없음'으로 확인함)은 건드리지 않음(--redo면 자동 확정만 다시)."""
 import os, sys, re, json, html
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
