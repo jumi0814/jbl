@@ -112,7 +112,7 @@ YEAR_PROF_Q = {'M01': {2024: '이재일'}, 'M02': {2024: '이재일'}, 'M03': {2
 # 12-05 검수 OPATH(CYS·ODT) — 공백·줄바꿈만: 줄마다 한 항목인 목록이 한 줄로 붙던 것(U+2063 = reflow.HARD 강제 줄바꿈)
 _H = chr(0x2063)
 def _nl(*heads): return [(f'\n{h}', f'\n{_H}{h}') for h in heads]
-JBFIX = {'D02': [('다음 질문에\n답하시오.(21,19,17)', '다음 질문에 답하시오.(21,19,17)')] + _nl('전해져오는 파노라마'),
+JBFIX = {'D02': [('다음 질문에\n답하시오.(21,19,17)', '다음 질문에 답하시오.(21,19,17)'), ('Odontogenic myxoma,\nKeratogenic Odontogenic Tumor (OKC)', 'Odontogenic myxoma, Keratogenic Odontogenic Tumor (OKC)')] + _nl('전해져오는 파노라마'),
          'D03': _nl('Multilocular radiolucency: Ameloblastoma', 'Unilocular radiolucency: Unicystic', 'Uni- or multilocular radiolucency with'),
          'C02': _nl('1 Thin', '2 Uniform', '3 Palisaded', '4 Flattened', '5 Flat interface', '6 Small satellite') + [('epithelial cells:\ncorrugated appearance', 'epithelial cells: corrugated appearance')],
          'C03': [('보기: periapical cyst\nresidual cyst\ndentigerous cyst\nameloblastoma\ngingival cyst\nnasopalatine canal cyst\nnasolabial cyst\n답',
