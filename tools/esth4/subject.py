@@ -98,12 +98,12 @@ JBFIX = {
     'P07': _nl('distal mesial', 'distolabial facet를 파고', 'mesial groove를 파고') + [('\ndistoproximal plate mesial groove', f'\n{_H}distoproximal plate\n{_H}mesial groove'), ('minor connector가 올\n라와', 'minor connector가 올라와')],   # 표 행: distal 칸 / mesial 칸 차례로 한 줄씩
     'P04': _nl('4 – 수직 & 경첩운동 가능', '5 – 회전 & 수직 운동 가능', '6 – 모든 방향 운동 가능'),   # 해설 class 2~6 나열
     'G11': _nl('각화치은=치은열구+생물학적 폭경'),   # 해설 두 식
-    # 12-08 26판 — 출처 줄 파일 이름의 풀어쓴 자모가 줄 끝에서 끊김('ᄋ' | 'ᅧᆼ' = 영 — 쪽 그림 확인 · 줄바꿈만 뺌)
-    '26|2025|9': [('심미치과ᄋ\nᅧᆼ역에서의', '심미치과영역에서의')],
-    '26|2025|10': [('심미치과ᄋ\nᅧᆼ역에서의', '심미치과영역에서의')],
-    '26|2025|11': [('심미치과ᄋ\nᅧᆼ역에서의', '심미치과영역에서의')],
+    # 12-08 26판 — 출처 줄 파일 이름(풀어쓴 자모 NFD)이 줄 끝에서 끊김('ᄋ' | 'ᅧᆼ' = 영 — 쪽 그림 확인 · 줄바꿈만 뺌)
+    '26|2025-4Q|9': [('\u110b\n\u1167\u11bc', '\u110b\u1167\u11bc')],
+    '26|2025-4Q|10': [('\u110b\n\u1167\u11bc', '\u110b\u1167\u11bc')],
+    '26|2025-4Q|11': [('\u110b\n\u1167\u11bc', '\u110b\u1167\u11bc')],
     # 12-08 26판 P07 사본(2025 칸 14번 · 앞면) 해설 표 — distal 칸 / mesial 칸을 한 줄씩(옛 사본 P07 고침과 같은 꼴 · '를'·'에' 앞 띄어쓰기가 달라 따로)
-    '26|2025|14': _nl('distolabial facet 를 파고', 'mesial groove 를 파고') + [('\ndistoproximal plate mesial groove 에 닿게', f'\n{_H}distoproximal plate\n{_H}mesial groove 에 닿게')],
+    '26|2025-4Q|14': _nl('distolabial facet 를 파고', 'mesial groove 를 파고') + [('\ndistoproximal plate mesial groove 에 닿게', f'\n{_H}distoproximal plate\n{_H}mesial groove 에 닿게')],
 }
 import re as _re
 for _k, _v in JBFIX.items():   # 글자 불변 확인(공백·줄바꿈·U+2063 빼고 같아야 함)

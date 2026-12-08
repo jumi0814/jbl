@@ -149,7 +149,7 @@ for cid, ed, sec, num in CANON:
         yrs |= blk_years(e2, s2, find(e2, s2, n2))
     short = re.sub(r'^★?\s*\d{1,2}(\s*-\s*\d{1,2})?\s*[.．]?\s*', '', t.split('\n')[0]).strip()
     Q.append({'id': cid, 'ed': ed, 'sec': sec, 'num': num, 'pg': x['pg'], 'pg2': x['pg2'], 'text': t, 'tier': TIER[cid], 'prof': QPROF.get(cid, LK_PROF[LK[cid]]),
-              'src': f'JB {ed}판 · {seclabel(sec, x["prof"])} {num}번', 'short': short[:52], 'jbtag': ' '.join(dict.fromkeys(raw)), 'base': sorted(yrs, reverse=True),
+              'src': f'JB {ed}판 · {seclabel(sec, "" if x["prof"] and str(num).startswith(x["prof"]) else x["prof"])} {num}번', 'short': short[:52], 'jbtag': ' '.join(dict.fromkeys(raw)), 'base': sorted(yrs, reverse=True),
               'secy': secyear(sec), 'tal': bool(re.search(r'\([^()]*\d\d\s*탈[^()]*\)|\(\s*탈[^()]*\)', stem_of(t))), 'pick': ''})
 
 # ---------- 3. annotations ----------

@@ -75,4 +75,5 @@ JBFIX = {'C05': _nl('처치법:'),   # 답 '-careful surgical technique 처치�
          'S04': _nl('B 혈관 문합기', 'C 혈행 재생기', 'D 혈행 완성기'),   # 12-07 QA OMS2 SOFT — 24판 6.txt '… plasma circulation B 혈관 문합기'로 붙음
          'S02': _nl('FTFG: Full-thickness', 'Epidermis 는 전체'),
          'B05': _nl('4)\n수술 후 통증'),   # 12-08 JB26 — 26판 4.txt '4) '(쪽 끝 해설 번호)가 앞 3) 해설 끝에 붙음
-         'C06': _nl('Condylar sag 는 non-contact')}   # 12-08 JB26 — 26판 7.txt 해설 첫 줄이 '참고: … p.14-18' 끝에 붙음   # 12-07 — 24판 6.txt:28-29 · 23판 9.txt:41-42
+         'C06': _nl('Condylar sag 는 non-contact'),   # 12-08 JB26 — 26판 7.txt 해설 첫 줄이 '참고: … p.14-18' 끝에 붙음
+         'B01': _nl('26 학습부 :')}   # 12-08 JB26 JR — 26판 4.txt '26 학습부 : …' 덧말이 '참고: … p.30-36' 끝에 붙음(front=26)   # 12-07 — 24판 6.txt:28-29 · 23판 9.txt:41-42

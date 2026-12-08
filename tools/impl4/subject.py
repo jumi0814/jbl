@@ -82,4 +82,6 @@ _H = chr(0x2063)
 def _nl(*heads): return [(f'\n{h}', f'\n{_H}{h}') for h in heads]
 _AC = _nl('Cyclo-oxygenenase-1', 'Aspirin', 'P2T2 inhibitors', 'Ticlopidine', 'Phosphodiesterase', 'Cilostazol', 'Glycoprotein', 'Abciximab', 'Protease-activated', 'Atopaxar',
           '2)Anti-coagulation', 'Vitamin K antagonist', 'Warfarin', 'Direct thrombin', 'Dabigatran', 'pardax', 'Factor Xa inhibitors', 'Apixaban', 'Heparins', 'Unfractionated', 'Fibrinolytics', 'Ateplase')
-JBFIX = {'C01': _AC, 'C07': _AC}
+# 12-08 JR: G02 앞면(26판 2025년 18번) 답 네 칸이 '(2)' 뒤에서 끊김 → 칸마다 한 줄(공백·줄바꿈만)
+_G02 = [('(old bone), (2)\nSecondary stability(new bone), (3) Stability\ndip, (4) Total', f'(old bone),\n{_H}(2) Secondary stability(new bone),\n{_H}(3) Stability dip,\n{_H}(4) Total')]
+JBFIX = {'C01': _AC, 'C07': _AC, 'G02': _G02}

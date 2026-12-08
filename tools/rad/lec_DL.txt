@@ -1,11 +1,11 @@
 #LEC DL | Deep Learning in Dentistry | 이원진 | 26 | 261020_이원진_deep learning in dentistry (26년도, 71쪽) + 251023(2)_이원진_Deep learning (25년도, 208쪽, 보조 키 DL5 — 기출 근거로만) | 71
-@TIP 직전 2년 기출(24년 탈 — U-Net 긴 지문 pooling ↔ skip connection) 먼저 → U-Net·CNN 카드 정의 문장을 칸 채우기로(이원진 꼴 · 26 새 쪽 p.22·33도) → IoU·DSC·mAP·AUC 식 → 논문은 네트워크 ↔ 과제 짝
+@TIP 직전 2년 기출(25년 U-Net 빈칸 skip connections · vanishing gradient · 24년 탈 — U-Net 긴 지문 pooling ↔ skip connection) 먼저 → U-Net·CNN 카드 정의 문장을 칸 채우기로(이원진 꼴 · 26 새 쪽 p.22·33도) → IoU·DSC·mAP·AUC 식 → 논문은 네트워크 ↔ 과제 짝
 ! 26년도 자료 = 261020 이원진 교수님 'Deep Learning in Dentistry — Empowering Dentists and Transforming Clinical Practice'(71쪽 — 수업 촬영 사진 · 파란 상자 빨간 글 = 26 학습부 필기). 슬라이드 글이 사진 속 글자라 71쪽 그림을 모두 직접 보고 옮김.
 ! 25 자료(보조 키 DL5 — 208쪽)는 같은 표지 제목의 덱 — 26은 그 슬라이드를 골라 71쪽으로 다시 짠 판(같은 슬라이드 59쪽 · 바뀜 4 · 새 8). 25 덱의 생성형 AI 쪽은 26에선 다음 주 'Generative AI in Dentistry' 강의로 감.
 ! 26 구성: 기초(p.2-42 — AI·머신러닝·딥러닝 → 신경망 역사 → CNN → 의료영상 분할·탐지 → 성능 지표) → II. Applications of Deep Learning in Dentistry(p.43-57) → III. From prediction to clinical decision support(p.58-70) → IV. Generative AI in Dentistry(p.71 간지만 — 26 필기 "여기부터는 다음주에") → 다음 강의 [[GAI:1]].
 ! 수업 진행(26 필기): p.1 "강의자료가 아예 바뀌었습니다 … 너무 AI에 대한 내용이 가득해서 제가 이해하지 못한 내용이 너무 많습니다" · p.71 "뒷부분은 거의 슥슥 넘어가면서 설명하셨습니다" — 시험·중요·외워·별표 메모는 없음(71쪽 전부 확인).
-! JB 경향: 이 강의 기출 = 24년 1문항 — U-Net 관련 긴 지문에서 'A를 하면 데이터 loss가 생긴다 → B로 하면 복구'의 A·B 칸(A pooling · B skip connection · JB '(탈)'). 이원진 교수님 꼴 = 칸 채우기(다른 강의 포함 17문항 중 15 — 정의 문단 빈칸 13 · 글 속 칸 2) · 객관식·T/F·서술 0.
-! 짤/탈: 24년 탈 1/1(새 강의 첫 출제 — 핵심 구조 하나를 긴 지문으로) · 같은 교수 다른 강의는 짤 — DSR registration 빈칸 문단이 해마다(13·14·20~24년) · 24년 이원진 문항 3/4가 23년 축 그대로(DSR·프랙탈) · 표본 1문항이라 이 강의의 꼴은 불확실.
+! JB 경향: 이 강의 기출 = 25·24년 2문항 — 25년 U-Net 정의 문장 빈칸 2칸(skip connections · vanishing gradient — 26판 2025 칸 · 복원이 불충분해 학습부가 강의자료로 만든 문제) · 24년 U-Net 관련 긴 지문에서 'A를 하면 데이터 loss가 생긴다 → B로 하면 복구'의 A·B 칸(A pooling · B skip connection · JB '(탈)'). 이원진 교수님 꼴 = 칸 채우기(다른 강의 포함 17문항 중 15 — 정의 문단 빈칸 13 · 글 속 칸 2) · 객관식·T/F·서술 0.
+! 짤/탈: 24년 탈 1/1(새 강의 첫 출제 — 핵심 구조 하나를 긴 지문으로) · 25년 탈 1/1(같은 U-Net skip connection 축을 정의 문장 빈칸으로) · 같은 교수 다른 강의는 짤 — DSR registration 빈칸 문단이 해마다(13·14·20~24년) · 24년 이원진 문항 3/4가 23년 축 그대로(DSR·프랙탈) · 표본 1문항이라 이 강의의 꼴은 불확실.
 ! 공부 전략: ① 24년 기출(pooling ↔ skip connection) 먼저 ② U-Net 카드 정의 문장(skip connection의 두 일 · vanishing gradient 정의 · crop and copy) ③ CNN 구성(convolution · stride · pooling · ReLU · dropout)과 역사 고유명사(McCulloch-Pitts · Hebb · Rosenblatt · Hubel-Wiesel · LeNet · AlexNet) 정의 문장 빈칸 ④ semantic vs instance segmentation · IoU · DSC · mAP · AUC 식 ⑤ 치과 응용 논문은 네트워크 이름 ↔ 과제 짝(II·III절).
 @MAP AI ⊃ 머신러닝 ⊃ 딥러닝(feature learning) → 뉴런 모방의 역사(퍼셉트론 · 시각피질 · MLP · LeNet · AlexNet) → CNN 구성(convolution · pooling · ReLU · dropout)과 딥러닝이 되는 이유 → 의료영상 분할(semantic · U-Net skip connection) → 탐지(instance · R-CNN · SSD) → 성능 지표(IoU · DSC · mAP · AUC) → II 치과 영상 AI(분할 · 탐지 · 분류) → III 임상 결정 지원(치주 · 사랑니 · 상악동 · 머리 위치 · 법의학)
 @UPD 25 → 26: 새 쪽 8 · 바뀐 쪽 4 · 빠진 25 쪽 119(기출 근거 0쪽 — ⭐ 📜 줄) — 같은 표지의 25 덱(208쪽)을 71쪽으로 다시 짬 · 같은 슬라이드 59쪽
@@ -329,7 +329,7 @@ F: 30
 M: 의료영상 딥러닝 과제 8: ① {r:Image segmentation} ② {r:Image classification} ③ {r:lesion/landmark detection} ④ CADx and prognosis ⑤ Image registration ⑥ Image fusion ⑦ Image annotation ⑧ Microscopic image analysis
 M: Semantic segmentation: What's in this image, and {r:where} is it located ? → {r:Segmentation map} = label each {r:pixel} with a corresponding class
 
-## U-Net and Skip Connections | U-Net — skip connection · crop and copy · Dense-Unet · EfficientNet | 31-34 | 기출 24 · 26 새 쪽 p.33 | jb=L01
+## U-Net and Skip Connections | U-Net — skip connection · crop and copy · Dense-Unet · EfficientNet | 31-34 | 기출 24 · 26 새 쪽 p.33 | jb=L01,L02
 > 내려가며(encoder) 특징을 뽑고 올라가며(decoder) 해상도를 되살리는 U자 — 내려갈 때 pooling으로 잃은 위치 정보를 skip connection이 건너 이어 준다
 = U-Net = {r:Encoder} · {r:Decoder} · {r:Skip connections}(Crop and Copy) / Skip connection = {r:vanishing gradient} 완화 · {r:pooling}의 spatial information loss 완화
 # Skip connections in U-Net
@@ -342,6 +342,7 @@ M: Semantic segmentation: What's in this image, and {r:where} is it located ? �
 - {n:U-Net = 의료영상의 semantic segmentation에 널리 쓰이는 네트워크 · skip connection = 앞쪽 encoder의 특징맵을 뒤쪽 decoder에 직접 연결 → 세밀한 위치·경계 정보를 전달해 분할 성능 향상} / {n:crop and copy = 특징맵 크기를 맞춰 자른 뒤 복사해 decoder 특징맵과 결합}.
 - {n:깊은 네트워크에서 기울기가 작아지는 vanishing gradient → skip connection이 기울기 전달 경로를 짧게 해 완화 · Crop 자체가 기울기 소실을 해결하는 것은 아니며 핵심은 층을 건너뛰는 연결}.
 E: L01 | 24년 긴 지문 칸 채우기 "u-net 관련 엄청 긴 지문 — A를 하면 데이터 loss가 생긴다, 그거를 B로 하면 복구할 수 있다" → A : pooling · B : skip connection — p.47 YOLOv3 "Skip connection: to mitigate spatial information loss by pooling layers" · p.49 MAFNet "Multi-scale encoders and skip-connection – To mitigate spatial information loss by pooling layers" · p.31 U-Net 그림 max pool 2x2(내려감) ↔ Crop and Copy(건너 이음) · p.15 "Pooling: reduce connections of neurons" · p.20 "Pooling: Reduces the resolution of the features" ⚠ 함정: skip connection의 일은 둘 — 공간 정보 손실을 메움(p.47·49)과 vanishing gradient 완화(p.31·34) · {n:Crop 자체가 기울기 소실을 해결하는 것은 아님}
+E: L02 | 25년 빈칸 "U-net for semantic image segmentation, ( ): alleviate the ( ) problem in deep networks" → skip connections, vanishing gradient — p.31 "Skip connections in U-Net · Alleviate the vanishing gradient problem in deep networks" · 📜 25 기출 근거: "U-Net for semantic image segmentation, 2015 · Skip connections: alleviate the vanishing gradient problem in deep networks"(JB 문제 글 = 이 슬라이드 글 그대로 — 학습부가 강의자료로 만든 문제) [[DL5:29]]
 F: 31
 # The Cerebral Cortex — 층을 건너뛰는 apical dendrite
 - Apical dendrite · Spines · Basal dendrite · Axon — "Examples of spines on basal and apical dendrites (A and C) and on the terminal ramifications of apical dendrites (B)."

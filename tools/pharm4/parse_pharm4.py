@@ -94,7 +94,7 @@ def parse(ed, n):
         if mk and x['num'] in mk[1]: pl = [(p_, l_) for p_, l_ in mid.get((x['topic'], x['sec']), []) if l_.strip()]
         if pl:   # 공통 보기를 문제 글 뒤(첫 '답' 줄 앞)에 — 글자 그대로 · 줄마다 앞에 강제 줄바꿈 표시 U+2063(reflow.HARD — 보기 쌍 6줄이 한 줄로 이어지지 않게 · 화면·qhash·글자 비교에서 빠짐 · SPEC JBFIX 꼴)
             i = next((k for k, l in enumerate(x['lines']) if ANSZ.match(l.strip())), len(x['lines']))
-            x['lines'][i:i] = ['⁣' + l.strip() for _, l in pl]; x['lp'][i:i] = [p for p, _ in pl]; x['pre'] = len(pl)
+            x['lines'][i:i] = [('⁣' if (ed != '26' or re.match(r'^[<\[•]', l.strip()) or (k_ and pl[k_ - 1][1].strip().startswith('<'))) else '') + l.strip() for k_, (_, l) in enumerate(pl)]; x['lp'][i:i] = [p for p, _ in pl]; x['pre'] = len(pl)   # 12-08 26판: 상자 머리·'[5-8]'·'•' 줄만 강제 줄바꿈(나머지는 한 문장·한 목록이 이어지게 — check_breaks_jb)
     return blocks
 NP = {'26': 28, '25': 23, '24': 30, '23': 32, '25q3': 26, '24q3': 40, '23q3': 54}
 if __name__ == '__main__':
