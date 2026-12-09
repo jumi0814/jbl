@@ -177,16 +177,18 @@ def view_led():
     h.append(f'<div class="tblwrap"><div class="tbt serif">교수별 × 출제연도 문항 수</div><table class="cmp"><thead><tr><th>교수</th>{"".join(f"<th>{YR(y)}</th>" for y in yrs)}<th>2회 이상 반복</th></tr></thead><tbody>{t}</tbody></table></div>')
     t = ''.join(f'<tr><th>{" · ".join(YR(y) for y in q["yrs"])}</th><td>{len(q["yrs"])}회</td><td>{PINL(q) if PINL else esc(q["prof"])}</td><td>{golink(q["id"], esc(cutw(q)))}</td><td>{esc(q["jbtag"] or "없음")}</td></tr>' for q in rep)
     h.append(f'<div class="tblwrap"><div class="tbt serif">반복 출제 문항 {len(rep)}개</div><table class="cmp"><thead><tr><th>출제연도</th><th>횟수</th><th>교수</th><th>문항</th><th>JB 괄호</th></tr></thead><tbody>{t}</tbody></table></div>')
-    for ed in A.NPAGES:
+    EDS_ = getattr(A, 'EDS', list(A.NPAGES)); EDL_ = lambda e: (getattr(S, 'ED_LABEL', {}) or {}).get(e) or f'JB {e}판'   # 12-10 3Q 판(26q3 … — '3Q JB 26판')도 · 원본 쪽 = 그 판에서 싣는 쪽(A.JBPAGES)
+    PG_ = getattr(A, 'JBPAGES', {e: list(range(1, n + 1)) for e, n in A.NPAGES.items()})
+    for ed in EDS_:
         R = [r for r in LEDGER if r['ed'] == ed]
         def st(r):
             if r['st'] == 'card': return '카드 ' + golink(r['to'][0], '열기')
             if r['st'] == 'dup': return '중복 → ' + ', '.join(golink(x, esc(_cut16(QMAP[x]['short']))) for x in r['to'])
             return 'JB에 미복원으로 표기' if r['st'] == 'lost' else '원본 쪽 참조'
         t = ''.join(f'<tr><td>{esc(r["sec"])}</td><td>{esc(r["num"])}</td><td><button class="link" data-jb="{ed}-{r["pg"]}">{r["pg"]}</button></td><td>{esc(r["first"])}</td><td>{st(r)}</td></tr>' for r in R)
-        h.append(f'<details class="tblwrap"><summary class="tbt serif">JB {ed}판 대조표 — 블록 {len(R)}개</summary><table class="cmp"><thead><tr><th>연도 칸</th><th>번호</th><th>쪽</th><th>첫 줄</th><th>처리</th></tr></thead><tbody>{t}</tbody></table></details>')
-    h.append('<details class="tblwrap"><summary class="tbt serif">학습부 멘트 원문</summary>' + ''.join(f'<div class="oh">JB {e}판</div><div class="pre">{esc(MENT[e])}</div>' for e in A.NPAGES) + '</details>')
-    h.append('<div class="panel"><div class="bt">JB 원본 쪽</div><div class="small">그림·밑줄·굵은 글씨까지 원본 그대로 확인하는 용도입니다.</div>' + ''.join(f'<div class="oh">JB {e}판</div><div class="pggrid">' + ''.join(f'<button class="btn sm" data-jb="{e}-{p}">{p}</button>' for p in range(1, n + 1)) + '</div>' for e, n in A.NPAGES.items()) + '</div>')
+        h.append(f'<details class="tblwrap"><summary class="tbt serif">{EDL_(ed)} 대조표 — 블록 {len(R)}개{" (치아경조직 질환 — 유연지·백승호 블록만)" if ed.endswith("q3") else ""}</summary><table class="cmp"><thead><tr><th>연도 칸</th><th>번호</th><th>쪽</th><th>첫 줄</th><th>처리</th></tr></thead><tbody>{t}</tbody></table></details>')
+    h.append('<details class="tblwrap"><summary class="tbt serif">학습부 멘트 원문</summary>' + ''.join(f'<div class="oh">{EDL_(e)}</div><div class="pre">{esc(MENT[e])}</div>' for e in EDS_) + '</details>')
+    h.append('<div class="panel"><div class="bt">JB 원본 쪽</div><div class="small">그림·밑줄·굵은 글씨까지 원본 그대로 확인하는 용도입니다.</div>' + ''.join(f'<div class="oh">{EDL_(e)}</div><div class="pggrid">' + ''.join(f'<button class="btn sm" data-jb="{e}-{p}">{p}</button>' for p in PG_[e]) + '</div>' for e in EDS_) + '</div>')
     return ''.join(h)
 
 if __name__ == '__main__':

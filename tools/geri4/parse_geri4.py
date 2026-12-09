@@ -72,6 +72,43 @@ def parse(ed, n):
         x['pg2'] = x['lp'][-1]
     return blocks
 NP = {'26': 20, '25': 18, '24': 20, '23': 19}   # 12-08 26판(2026 4Q JB — 2025·2024·2023·2022 칸 · 2025 칸은 교수마다 번호 새로)
+
+# ---------- 12-10 3Q JB 판(유연지 '노인환자의 치아경조직 질환의 진단과 치료' — 26 4Q로 옮겨 옴 · guide/handoff/GERI4_HARD_BRIEF.md) ----------
+# 26판 4Q JB 멘트 "4 쿼터의 명훈 교수님과 3 쿼터의 유연지 교수님 강의가 서로 교환되었습니다. 그렇기에 … 유연지 교수님 파트 문제를 3 쿼터 JB 에서 가져왔습니다."
+#   그러나 받은 4Q 26판(20쪽)엔 그 문제가 없음 → 3Q JB에서 직접: 판 코드 'NNq3'(화면 '3Q JB NN판' — subject.ED_LABEL) · 3Q 사이트(docs/3q · tools/geri)의 Y01~Y07과 같은 블록만
+#   23q3·24q3·25q3 = work/jb/GERI_20YY(3Q 추출본 — cloud-materials work/jb/GERI_*) 를 3Q 분해기 tools/geri/parse_geri.py 그대로(읽기만 · 3Q 규칙: 23·24판은 학번 칸 · 괄호 학번)
+#   26q3 = 3Q 26판(2026 3Q JB) — 추출본이 없어 tools/geri4/jbq3_26.json(3Q 보관 팩 카드 글 — 원본 쪽 그림과 대조)
+Q3 = {'26q3': 21, '25q3': 16, '24q3': 24, '23q3': 26}   # 3Q 판 → 쪽 수(3Q assemble NPAGES)
+Q3KEEP = {('25q3', '2024', '1', '유연지'),   # Y01 정식 · 아래는 백승호(전임) 칸 — 24판 2022·2021 칸 · 23판 2022·2021·2020 칸
+          ('24q3', '2022', '1'), ('24q3', '2022', '2'), ('24q3', '2022', '3'), ('24q3', '2022', '4'), ('24q3', '2022', '5'), ('24q3', '2022', '6'), ('24q3', '2021', '1'), ('24q3', '2021', '2'),
+          ('23q3', '2022', '23'), ('23q3', '2022', '24'), ('23q3', '2022', '25'), ('23q3', '2022', '26'), ('23q3', '2022', '27'), ('23q3', '2022', '28'),
+          ('23q3', '2021', '25'), ('23q3', '2021', '26'), ('23q3', '2020', '22'), ('23q3', '2020', '23'), ('23q3', '2020', '24')}
+Q3PROF = {'24q3': '백승호', '23q3': '백승호'}   # 24·23판 칸 머리 '[백승호 교수님]'(3Q parse 블록 prof — 들일 때 확인)
+_P3 = None
+def _p3():
+    global _P3
+    if _P3 is None:
+        import importlib.util as _iu
+        f_ = _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), 'geri', 'parse_geri.py')
+        sp_ = _iu.spec_from_file_location('_parse_geri_q3', f_); _P3 = _iu.module_from_spec(sp_); sp_.loader.exec_module(_P3)
+    return _P3
+def q3dir(ed): return f'{BASE}GERI_20{ed[:2]}'
+def parse_q3(ed):
+    """3Q 판 블록 중 Q3KEEP만 — 블록 꼴은 4Q parse와 같게('ed'를 'NNq3'로 · 'lp' = 줄마다 쪽)"""
+    if ed == '26q3':
+        src = json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'jbq3_26.json'), encoding='utf-8'))
+        return [{'ed': ed, 'sec': b['sec'], 'prof': b['prof'], 'num': str(b['num']), 'pg': b['pg'], 'pg2': b['pg2'], 'lines': list(b['lines']), 'lp': [b['pg']] * len(b['lines']), 'q3': True} for b in src['blocks']]
+    if not _os.path.exists(f'{q3dir(ed)}/1.txt'): raise SystemExit(f'GERI4 3Q 판 {ed}: {q3dir(ed)} 없음 — 클라우드면 sh tools/cloud_materials.sh GERI (3Q 추출본 work/jb/GERI_20YY)')
+    out = []
+    for x in _p3().parse(ed[:2], Q3[ed]):
+        k3 = (ed, x['sec'], str(x['num']))
+        if not ((k3 + (x['prof'],)) in Q3KEEP or (k3 in Q3KEEP and x['prof'] == Q3PROF.get(ed))): continue
+        ls = list(x['lines'])
+        while len(ls) > 1 and not ls[-1].strip(): ls.pop()
+        out.append({'ed': ed, 'sec': x['sec'], 'prof': x['prof'], 'num': str(x['num']), 'pg': x['pg'], 'pg2': x['pg2'], 'lines': ls, 'lp': [x['pg']] * len(ls), 'q3': True})
+    got = {(b['ed'], b['sec'], b['num']) for b in out}; want = {k[:3] for k in Q3KEEP if k[0] == ed}
+    assert got == want, ('3Q 판 블록이 다름', ed, sorted(want - got), sorted(got - want))
+    return out
 if __name__ == '__main__':
     allb = {}
     for ed, n in NP.items():
@@ -82,3 +119,5 @@ if __name__ == '__main__':
         for s_, nums in cnt.items(): print(f'  {s_}: {len(nums)} {nums}')
         if '-v' in _sys.argv:
             for x in b: print(f"   {x['sec']}|{x['prof'][:3]:3}|{x['num']:>4}|p{x['pg']:<2}-{x['pg2']:<2}| {x['lines'][0][:60]}")
+    for ed in Q3:   # 12-10 3Q 판(유연지·백승호 치아경조직 블록만)
+        b = parse_q3(ed); print(f'=== {ed}(3Q 판): {len(b)} blocks', [(x['sec'], x['num'], x['prof'], x['pg']) for x in b])

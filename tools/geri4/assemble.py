@@ -22,6 +22,13 @@ for ed, n in NPAGES.items():
     for x in P.parse(ed, n):
         x['text'] = '\n'.join(x['lines']).strip(); out.append(x)
     blocks[ed] = out
+# 12-10 3Q 판(유연지 '노인환자의 치아경조직 질환의 진단과 치료' — 26 4Q로 옮겨 옴 · parse_geri4 Q3 · 판 코드 'NNq3' = 화면 '3Q JB NN판'(subject.ED_LABEL))
+for ed in P.Q3:
+    out = []
+    for x in P.parse_q3(ed):
+        x['text'] = '\n'.join(x['lines']).strip(); out.append(x)
+    blocks[ed] = out
+EDS = list(NPAGES) + list(P.Q3)   # 대조표·멘트·원본 쪽 차례(4Q 판 → 3Q 판)
 ANSRE = re.compile(r'^\s*\[?답\]?\s*[:：)]|^\s*답\s*$')
 def stem_of(t):
     out = []
@@ -46,12 +53,25 @@ def tag_years(text):
         if not vs or not all(9 <= v <= 26 for v in vs): continue
         ys |= vs; raw.append('(' + g.strip() + ')')
     return ys, raw
+def tag_years_q3(text, ed, sec):
+    """12-10 3Q 판 괄호 연도 = 3Q assemble.tag_years 그대로(tools/geri/assemble.py — 23·24판 괄호는 학번 → +2 · 칸 해와 같은 값만 그 칸 자신 · 23판 p.1·24판 p.1 '괄호로 써있는 연도도 출제연도가 아니라 출제 학번')"""
+    ys, raw = set(), []
+    secy = int(sec) % 100
+    for m in re.finditer(r'\(([^()]*)\)', stem_of(text)):
+        g = m.group(1)
+        g2 = re.sub(r'(반짤반탈|짤 변형|짤|탈|년도|년|NEW|’|\'|~|\.|번과 유사|유사|학번)', ' ', g).replace('，', ',')
+        if not re.fullmatch(r'\s*(20\d\d|\d\d)(\s*[,、\-]\s*(20\d\d|\d\d)?)*\s*', g2): continue
+        vs = [int(v) % 100 for v in re.findall(r'20\d\d|\d\d', g2)]
+        if not vs or not all(5 <= v <= 26 for v in vs): continue
+        if '-' in g2 and len(vs) == 2: vs = list(range(min(vs), max(vs) + 1))
+        ys |= {(v if v == secy else v + 2) if ed[:2] in ('24', '23') else v for v in vs}; raw.append('(' + g.strip() + ')')
+    return ys, raw
 def secyear(sec): m = re.fullmatch(r'(20\d\d)', sec or ''); return int(m.group(1)) % 100 if m else None
 def seclabel(sec, prof=''):
     if secyear(sec): return f'{sec}년 칸 · {prof}' if prof else f'{sec}년 칸'
     return f'과거 외과 모음 · {sec.split("·")[-1]}'
 BMAP = {}
-for ed in NPAGES:
+for ed in EDS:
     for x in blocks[ed]:
         k_ = (ed, x['sec'], str(x['num'])); assert k_ not in BMAP, k_; BMAP[k_] = x
 def find(ed, sec, num):
@@ -59,8 +79,8 @@ def find(ed, sec, num):
 
 # ---------- 2. canonical questions ----------
 # 강의별 담당(26 담당 · 26 자료가 없는 강의는 25 담당 — RULES 13 10-26 'LK_PROF = 26 담당')
-LK_PROF = {'ARA': '조영단', 'SYS': '조영단', 'PER': '이용무', 'BIO': '오규영', 'DEN': '임영준', 'PRO': '곽재영', 'OMF': '명훈', 'OSC': '김성민'}
-QPROF = {f'L{i:02d}': '류인철' for i in range(1, 5)}   # 전임 교수 문항(강의 연결 교수와 다름 — 3Q GERI 조현재 꼴)
+LK_PROF = {'HARD': '유연지', 'ARA': '조영단', 'SYS': '조영단', 'PER': '이용무', 'BIO': '오규영', 'DEN': '임영준', 'PRO': '곽재영', 'OMF': '명훈', 'OSC': '김성민'}
+QPROF = {**{f'L{i:02d}': '류인철' for i in range(1, 5)}, **{f'Y{i:02d}': '백승호' for i in range(2, 7)}}   # 12-10 Y02~Y06 = 전임 백승호 출제(22~19 — 3Q 카드 교수 그대로 · 강의 연결 교수 유연지)   # 전임 교수 문항(강의 연결 교수와 다름 — 3Q GERI 조현재 꼴)
 KC, KM = '외과모음·김성민', '외과모음·명훈'
 G = [
     # ---- B 노화의 생물학(이재일) — 25판 2024 칸만("작년에 처음 출제되어서 1개년 기출밖에 없습니다")
@@ -106,6 +126,14 @@ G = [
     ('R05', 'PRO', 'A', ['25|2023|5', '24|2023|15', '26|2023|5', '26|2025|곽재영 1']),   # 26판 2025 칸 '(25,23,20)'   # high VD와 low VD (23,20)
     ('R06', 'PRO', 'A', ['24|2021|14-1', '23|2021|14-1', '23|2022|17-1', '23|2020|9']),   # 교합고경 높을 때 (20) — 21·22 칸 임영준 해설 "아래에 곽재영 교수님 문제를 가져왔습니다"
     ('R07', 'PRO', 'A', ['23|2020|12']), ('R08', 'PRO', 'A', ['23|2020|13']),
+    # ---- Y 노인환자의 치아경조직 질환의 진단과 치료(HARD 유연지 — 12-10 3Q에서 옮겨 옴 · id·블록 짝·차례 = 3Q tools/geri/assemble.py CANON26·CANON·OTHER26·OTHER 그대로 · 3Q 판만 — 4Q JB엔 없음)
+    #   Y07 = 3Q 26판 2025 칸 유연지 1(25년 첫 출제) · Y01 = 3Q 25판 2024 칸 유연지 1(정식) + 26판 2024 칸 사본(앞면 자동) + 백승호 칸 사본 · Y02~Y06 = 백승호(전임) 24·23판 학번 칸(22·21·20 = 20·19·18학번)
+    ('Y07', 'HARD', 'A', ['26q3|2025|1']),
+    ('Y01', 'HARD', 'A', ['25q3|2024|1', '26q3|2024|1', '24q3|2022|1', '24q3|2021|1', '23q3|2022|23', '23q3|2021|25', '23q3|2020|22']),
+    ('Y02', 'HARD', 'A', ['24q3|2022|2', '23q3|2022|24']), ('Y03', 'HARD', 'A', ['24q3|2022|3', '23q3|2022|25']),
+    ('Y04', 'HARD', 'A', ['24q3|2022|4', '24q3|2021|2', '23q3|2022|26', '23q3|2021|26', '23q3|2020|24']),   # 22년 'chemomechanical caries removal' · 21·20·19년 'chemomechanical management 4가지'
+    ('Y05', 'HARD', 'A', ['24q3|2022|5', '24q3|2022|6', '23q3|2022|27', '23q3|2022|28']),   # 6·28 = '5번(27번) 문제의 중복 복원'
+    ('Y06', 'HARD', 'A', ['23q3|2020|23']),   # Dental erosion intrinsic source (17) — 학번 → 2019
     # ---- M 노인성 외과 질환(명훈 — 12-08 26판 멘트 "4 쿼터의 명훈 교수님과 3 쿼터의 유연지 교수님 강의가 서로 교환되었습니다. 그렇기에 명훈 교수님 파트 문제는 제외" → 26 4Q 강의 아님 · tier C 기출 참고) — 24·23판 과거 외과 모음(25판에서 뺌 — 멘트 "명훈 교수님께서 4년간 문제 출제하시지 않으시고")
     ('M01', 'OMF', 'C', ['24|' + KM + '|1', '23|' + KM + '|1']), ('M02', 'OMF', 'C', ['24|' + KM + '|2', '23|' + KM + '|2']), ('M03', 'OMF', 'C', ['24|' + KM + '|3', '23|' + KM + '|3']),
     ('M04', 'OMF', 'C', ['24|' + KM + '|4', '23|' + KM + '|4']), ('M05', 'OMF', 'C', ['24|' + KM + '|5', '23|' + KM + '|5']), ('M06', 'OMF', 'C', ['24|' + KM + '|6', '23|' + KM + '|6']),
@@ -136,6 +164,7 @@ for cid, lk, tier, bs in G:
 assert len({c for c, *_ in CANON}) == len(CANON), '같은 id 두 번'
 def blk_years(ed, sec, x):
     """블록 하나의 출제 해 = 괄호 해 ∪ 실린 칸 해 — 딸린 블록 'N-1'에 제 괄호가 있으면(24판 22 칸 14-1 '(21,20)' · 21 칸 14-1 '(20)' — 해설에 붙인 옛 JB 문항) 제 괄호 해만"""
+    if x.get('q3'): return set(tag_years_q3(x['text'], ed, sec)[0]) | {secyear(sec)}   # 12-10 3Q 판 = 3Q 규칙(괄호 학번 +2 ∪ 칸 해)
     ty = tag_years(x['text'])[0]
     if x.get('sub') and ty: return set(ty)
     return set(ty) | ({secyear(sec)} if secyear(sec) else set())
@@ -143,13 +172,13 @@ CROPS = {}
 Q = []
 for cid, ed, sec, num in CANON:
     x = find(ed, sec, num); assert x, (cid, ed, sec, num)
-    t = x['text']; ty, raw = tag_years(t)
+    t = x['text']; ty, raw = tag_years_q3(t, ed, sec) if x.get('q3') else tag_years(t)
     yrs = blk_years(ed, sec, x)
     for (e2, s2, n2) in OTHER.get(cid, []):
         yrs |= blk_years(e2, s2, find(e2, s2, n2))
     short = re.sub(r'^★?\s*\d{1,2}(\s*-\s*\d{1,2})?\s*[.．]?\s*', '', t.split('\n')[0]).strip()
     Q.append({'id': cid, 'ed': ed, 'sec': sec, 'num': num, 'pg': x['pg'], 'pg2': x['pg2'], 'text': t, 'tier': TIER[cid], 'prof': QPROF.get(cid, LK_PROF[LK[cid]]),
-              'src': f'JB {ed}판 · {seclabel(sec, "" if x["prof"] and str(num).startswith(x["prof"]) else x["prof"])} {num}번', 'short': short[:52], 'jbtag': ' '.join(dict.fromkeys(raw)), 'base': sorted(yrs, reverse=True),
+              'src': f'{getattr(S, "ED_LABEL", {}).get(ed) or f"JB {ed}판"} · {seclabel(sec, "" if x["prof"] and str(num).startswith(x["prof"]) else x["prof"])} {num}번', 'short': short[:52], 'jbtag': ' '.join(dict.fromkeys(raw)), 'base': sorted(yrs, reverse=True),
               'secy': secyear(sec), 'tal': bool(re.search(r'\([^()]*\d\d\s*탈[^()]*\)|\(\s*탈[^()]*\)', stem_of(t))), 'pick': ''})
 
 # ---------- 3. annotations ----------
@@ -220,6 +249,12 @@ for _pf, _fn in (('pred.txt', ''), ('final.txt', '1')):   # 10-29 사용자 '최
 def b64(im, q):
     b = io.BytesIO(); im.save(b, 'JPEG', quality=q, optimize=True); return 'data:image/jpeg;base64,' + base64.b64encode(b.getvalue()).decode()
 IMG = {'jb': {}, 'lec': {}, 'crop': {}}
+# 12-10 3Q 판 원본 쪽 = 3Q 보관 팩 그림(docs/3q/packs/GERI.img.jbNN.js — 3Q 사이트와 같은 JPEG 바이트 · 쓰는 쪽만) · 쪽 목록 JBPAGES(대조표 '원본 쪽' 칸)
+JBPAGES = {ed: list(range(1, n + 1)) for ed, n in NPAGES.items()}
+for ed in P.Q3:
+    pg_ = sorted({p for x in blocks[ed] for p in range(x['pg'], x['pg2'] + 1)}); JBPAGES[ed] = pg_
+    _s = open(os.path.join(J.ROOT, 'docs', '3q', 'packs', f'GERI.img.jb{ed[:2]}.js'), encoding='utf-8').read(); _o = json.loads(_s[_s.index('{'):_s.rindex('}') + 1])['jb']
+    for p in pg_: IMG['jb'][f'{ed}-{p}'] = _o[f'{ed[:2]}-{p}']
 for ed, n in NPAGES.items():
     dj = P.jbdir(ed)
     man = json.load(open(f'{dj}/manifest.json'))
@@ -236,7 +271,7 @@ idmap = {(q['ed'], q['sec'], str(q['num'])): q['id'] for q in Q}
 rev = {}
 for cid, lst in OTHER.items():
     for (e2, s2, n2) in lst: rev.setdefault((e2, s2, str(n2)), []).append(cid)
-for ed in NPAGES:
+for ed in EDS:
     for x in blocks[ed]:
         key = (ed, x['sec'], str(x['num'])); first = x['text'].split('\n')[0][:70]
         if key in idmap: st, to = 'card', [idmap[key]]
@@ -249,8 +284,11 @@ def ment(ed, pages):
         s = P.rd(f'{P.jbdir(ed)}/{p}.txt'); t += '\n'.join(l for l in s.split('\n') if '무단인쇄' not in l and l.strip()) + '\n'
     return t.strip()
 MENT = {ed: ment(ed, [1, 2]) for ed in NPAGES}   # 판 머리 멘트(p.1) + 수업 표(p.2)
+for ed in P.Q3:   # 12-10 3Q 판 멘트(3Q assemble MENT와 같은 쪽 — 23·24·25판 p.1 · 26판 p.1-2 = jbq3_26.json)
+    if ed == '26q3': MENT[ed] = json.load(open(DIR + '/jbq3_26.json', encoding='utf-8'))['ment']
+    else: MENT[ed] = '\n'.join(l for l in open(f'{P.q3dir(ed)}/1.txt', 'rb').read().decode('utf-8', 'replace').replace('\r', '').replace('\x02', '').split('\n') if '무단인쇄' not in l and l.strip()).strip()
 if __name__ == '__main__':
     print('Q', len(Q), '블록', sum(len(b) for b in blocks.values()), '숨김 자리 Z', sum(1 for q in Q if q['id'].startswith('Z')))
     for q in Q: print(q['id'], q['tier'], q['lk'], q['prof'], q['yrs'], q['jbtag'], '|', q['short'][:40], '| other', len(q['other']))
     print('ledger', {s_: sum(1 for r in LEDGER if r['st'] == s_) for s_ in ('card', 'dup', 'ref')}, [(r['ed'], r['sec'], r['num'], r['first'][:28]) for r in LEDGER if r['st'] == 'ref'])
-    for e_ in NPAGES: print(f'{e_}판 블록', len(blocks[e_]), {s_: sum(1 for r in LEDGER if r['ed'] == e_ and r['st'] == s_) for s_ in ('card', 'dup', 'ref')})
+    for e_ in EDS: print(f'{e_}판 블록', len(blocks[e_]), {s_: sum(1 for r in LEDGER if r['ed'] == e_ and r['st'] == s_) for s_ in ('card', 'dup', 'ref')})

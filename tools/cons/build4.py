@@ -29,6 +29,8 @@ Q = A.Q; QMAP = {q['id']: q for q in Q}; PRED = [p_ for p_ in A.PRED if p_['k'] 
 #  rel=Q01,Q02   관련 문항 여러 개(반대쪽 카드에도 자동으로 보임 — 공통-2)
 #  subject.py JBFIX = {카드 id 또는 '판|칸|번호': [(옛, 새), …]} — 줄바꿈이 띄어쓰기로 남은 것·뭉친 나열·답 끝에 붙은 다음 문항 머리글(공통-8·9 — 공백 말고 JB 글자는 그대로)
 ANNX = getattr(A, 'ANN', {}) or {}
+EDLBL = getattr(S, 'ED_LABEL', {}) or {}   # 12-10 판 코드 → 화면 판 이름(GERI4 '26q3' → '3Q JB 26판' — 다른 쿼터 JB 판) · 없으면 'JB <판>판'(옛 꼴 그대로)
+def edl(ed): return EDLBL.get(str(ed)) or f'JB {ed}판'
 def _ax(i, k): return str((ANNX.get(i) or {}).get(k, '') or '').strip()
 _JBFIX_MISS = []
 for _k, _subs in (getattr(S, 'JBFIX', {}) or {}).items():
@@ -111,7 +113,7 @@ for q in Q:   # front= · 자동 앞면 · prev=
         newtag = [m_.group(0) for m_ in _YRTAG.finditer(head_) if len(m_.group(1)) <= 30 and re.search(r'(?<!\d)(?:20)?\d{2}(?!\d)', m_.group(1))]   # 표시용 'JB 괄호 …'(연도는 assemble이 이미 셈)
         q['jbtag'] = ' '.join(dict.fromkeys([t_ for t_ in newtag if t_ not in (q.get('jbtag') or '')] + ([q['jbtag']] if q.get('jbtag') else [])))
         _secl = f'{v_["sec"]}년 칸' if re.fullmatch(r'20\d\d', str(v_['sec'])) else v_['sec']   # ANAT·GERI·PHARM 칸 이름 = 연도 숫자 → '2025년 칸'(옛 출처 꼴)
-        q.update(ed=v_['ed'], sec=v_['sec'], num=v_['num'], pg=v_['pg'], pg2=v_.get('pg2', v_['pg']), text=v_['text'], src=f'JB {v_["ed"]}판 · {_secl} {v_["num"]}번', fronted='auto' if q['id'] in AUTOFRONT else True)
+        q.update(ed=v_['ed'], sec=v_['sec'], num=v_['num'], pg=v_['pg'], pg2=v_.get('pg2', v_['pg']), text=v_['text'], src=f'{edl(v_["ed"])} · {_secl} {v_["num"]}번', fronted='auto' if q['id'] in AUTOFRONT else True)
         q['qsame'] = _qsame(_qcore_raw(old['text']), _qcore_raw(v_['text']))   # 문제 글이 (연도 괄호·번호·구두점·머리줄 말고) 같음 → '이전 출제 꼴' 상자 없음
         def _lrow(ed__, sec__, num__): return [r_ for r_ in getattr(A, 'LEDGER', []) if r_['ed'] == ed__ and str(r_['num']) == str(num__) and str(r_['sec']) in (str(sec__), str(sec__) + '년')]
         for r_ in _lrow(v_['ed'], v_['sec'], v_['num']): r_['st'] = 'card'; r_['to'] = [q['id']]   # 기출 대장: 새 앞면 블록 = 카드 · 옛 앞면 블록 = 중복(CONS 담당 10-25)
@@ -731,6 +733,8 @@ def first_sent(t):
     return t
 def src_short(q):
     """ux2 F04 출처 한 줄: 'JB 25판 · 2024년 칸 · 처방전과 금연요법 1번' → '2024년 칸 1번'(판 연도는 표시하지 않음 — 전체는 title)"""
+    lb_ = next((l_ for l_ in EDLBL.values() if (q['src'] or '').startswith(l_)), '')   # 12-10 다른 쿼터 판(ED_LABEL — '3Q JB 26판')은 판 이름을 남김(4Q 판과 헷갈리지 않게)
+    if lb_: return lb_ + ' · ' + src_short({'src': (q['src'] or '')[len(lb_):].lstrip(' ·')})
     s_ = re.sub(r'^\s*JB\s*\d{2}(?:q4)?\s*판\s*·?\s*', '', q['src'] or '').strip()   # 10-25 '23q4판'(PHARM 4Q JB)도
     m = re.match(r'^(\d{4}년 칸)\s*·\s*.*?(\d+번)\s*$', s_)
     return f'{m.group(1)} {m.group(2)}' if m else s_
@@ -770,7 +774,7 @@ def prev_answers(q, at):
     if not out: return '', set()
     sl = lambda v_: f'{v_["sec"]}년 칸' if re.fullmatch(r'20[0-9][0-9]', str(v_['sec'])) else str(v_['sec'])
     pb = lambda v_: ''.join(f'<button class="btn sm" data-jb="{v_["ed"]}-{p_}">JB 원본 {p_}쪽</button>' for p_ in range(v_['pg'], max(v_['pg'], v_.get('pg2') or v_['pg']) + 1))   # 11-10 라벨 통일 — 같은 동작(JB 원본 쪽 창) = 같은 이름 'JB 원본 n쪽'(앞면 단추·📜 이전 답·다른 판본)
-    body = ''.join(f'<div class="pv"><div class="pvh noann">JB {esc(v_["ed"])}판 · {esc(sl(v_))} {esc(v_["num"])}번 {pb(v_)}</div><div class="lines">{reflow.render(va)}</div></div>' for v_, va in out)
+    body = ''.join(f'<div class="pv"><div class="pvh noann">{esc(edl(v_["ed"]))} · {esc(sl(v_))} {esc(v_["num"])}번 {pb(v_)}</div><div class="lines">{reflow.render(va)}</div></div>' for v_, va in out)
     return f'<details class="ab pans"><summary class="noann">📜 이전 답 <small>{len(out)}건 · 위 답이 가장 최신 판 — 이전 판·이전 해 답은 참고</small></summary>{body}</details>', {id(v_) for v_, _ in out}
 def _lblfix(h):   # 12-05 검수 보고: annot 'M: 앞 p.N:'·'M: 뒤 p.N:' 라벨이 쪽 번호가 칩으로 빠져 '앞:'·'뒤:'만 남던 것 → '앞 쪽:'·'뒤 쪽:'(4Q)
     if _QS0.frozen(_QS0.quarter_of(SID)): return h
@@ -811,7 +815,7 @@ def qcard(q, idx):
         h[-1] = h[-1][:len(h[-1]) - len(figq)] + _img(_cur); figq = _img([k for k in _fk if k not in _cur]); _figprev = bool(figq)
         if not _figprev: figq = _img(_cur)
     for v_ in [v_ for v_ in q.get('other', []) if v_.get('prev')]:   # 10-25 공통-3 '이전 출제 꼴' — 앞면이 가장 최근 판이면 옛 앞면의 문제·보기를 바로 아래(펼친 채) · 답은 '다른 판본'에
-        pq_, _ = split_qa({'id': q['id'], 'text': v_['text']}); _pl = v_.get('src') or f'JB {v_["ed"]}판 · {v_["sec"]}{"년 칸" if re.fullmatch(r"20[0-9][0-9]", str(v_["sec"])) else ""} {v_["num"]}번'
+        pq_, _ = split_qa({'id': q['id'], 'text': v_['text']}); _pl = v_.get('src') or f'{edl(v_["ed"])} · {v_["sec"]}{"년 칸" if re.fullmatch(r"20[0-9][0-9]", str(v_["sec"])) else ""} {v_["num"]}번'
         _pa = '답은 아래 ‘📜 이전 답’에' if id(v_) in pans_k else '답은 위 JB 답안과 같음' if _sim(_acore(split_qa({'id': q['id'], 'text': v_['text']})[1]), _acore(at), 4000) >= 0.97 and _ahead(split_qa({'id': q['id'], 'text': v_['text']})[1]) == _ahead(at) else '답은 ‘다른 판본’에'
         h.append(f'<div class="qprev"><div class="qph noann">이전 출제 꼴 · {esc(_pl)} <small>{_pa}</small></div><div class="lines">{reflow.render(pq_, True, choices=True)}</div>{figq if _figprev else ""}</div>'); _figprev = False
     if q.get('jbc') == 'absent' and not figq: h.append('<div class="small">🖼 그림 문항 — 문제의 사진·그림은 JB에 실려 있지 않습니다(문제 글만 복원됨).</div>')   # jb_crops.json nofig (tools/jbfig.py 검수)
@@ -867,7 +871,7 @@ def qcard(q, idx):
         a.append(f'<details class="ab lk"><summary><span class="lkt">📖 «{esc(c_["ko"])}»</span>{m1_}<button class="chip lec" data-golec="{k}:{j}">{esc(lname(k))} 정리본 →</button></summary><div class="lkey"><div class="ct">🔑 핵심 <small>{esc(lname(k))}</small></div>{''.join(lecparse.render_keybox(x_, ctx) for x_ in keys_) if keys_ else lecparse.inline(c_["gist"], ctx)}</div>{("<div class=\"lkey lmem\"><div class=\"ct\">⚡ 암기</div><ul class=\"lrec\">" + rec_ + "</ul></div>") if rec_ else ""}</details>')
     a.append('<div class="acts acts2 noann"><button class="btn sm mk ok" data-mk="ok">✓ 맞음</button><button class="btn sm mk ng" data-mk="ng">✗ 틀림</button><button class="btn sm mk bm" data-mk="bm">★</button><button class="btn sm" data-fold="1">답 접기 ▲</button></div>')
     if q['other']:
-        o = ''.join(f'<div class="oh">JB {v["ed"]}판 · {esc(v["sec"])}{"년 칸" if re.fullmatch(r"20[0-9][0-9]", str(v["sec"])) else ""} {esc(v["num"])}번 <button class="btn sm" data-jb="{v["ed"]}-{v["pg"]}">JB 원본 {v["pg"]}쪽</button></div><div class="lines box0">{reflow.render(v["text"], True)}</div>' for v in q['other'])
+        o = ''.join(f'<div class="oh">{esc(edl(v["ed"]))} · {esc(v["sec"])}{"년 칸" if re.fullmatch(r"20[0-9][0-9]", str(v["sec"])) else ""} {esc(v["num"])}번 <button class="btn sm" data-jb="{v["ed"]}-{v["pg"]}">JB 원본 {v["pg"]}쪽</button></div><div class="lines box0">{reflow.render(v["text"], True)}</div>' for v in q['other'])
         a.append(f'<details class="oth"><summary>다른 연도 칸·다른 판본에 실린 같은 문제 {len(q["other"])}건 (원문 그대로)</summary>{o}</details>')
     a.append('</div>'); h.append(''.join(a)); h.append('</article>')
     return ''.join(h)
