@@ -132,7 +132,7 @@ R: **임플란트 수요** | Increasing demand for dental implants 10항목 | �
 R: **과제 요약 표** | 합병증 · 건수 · 비율(%) · 주요 진단명 | Peri-implantitis 53 {r:60.23} / 기계적 13 14.77 / Nerve Injury 12 13.64 / Sinusitis 6 6.82 / 기타 4 4.55 | {n:힐링 빠짐 = complication 아님(체결 잘못)} | —
 R: **Contents — 합병증 3군** | 1. 시술 중의 합병증 4 / 2. 술후 초기 합병증 6 / 3. 술후 지연성 합병증 5 | 시술 중 = ① 출혈 ② 상악동, 비강 천공 ③ 신경 손상 ④ 기구 삼킴 또는 흡인 | p.52 같은 목차 | {jb:C05} 서술(25·22·20·19) — 수술 도중 합병증 4
 R: **출혈 — 문헌 표** | Coumadin persistent bleeding {r:2%} · 발치 + 식립 4.8% / Mandibular Bleeding · Lateral Window Bleeding 2% · Ecchymosis 24% | 하악 최다 부위 {r:canine > incisor > first premolar} / 최다 동맥 {r:Sublingual artery}(lingual perforation) | 상악 lateral window = {n:posterior superior alveolar a.} / {n:최근 가이드라인은 단약을 하지 않는 경우가 종종 있어서 수술 후 출혈 관리에 유의(26 수업)} | {jb:C06} 단답(21) — 견치 부위 동맥
-R: **Anti-thrombic agents** | Anti-platelet agents 5계열 / Anti-coagulant agents(Vitamin K antagonist · Direct thrombin · Factor Xa · Heparins · Fibrinolytics · Others) | {r:Aspirin} · {r:Warfarin} · {r:Dabigatran} · {r:Apixaban} · Clopidogrel · Cilostazol · Edoxaban · Rivoraxaban | aspirin = 항혈소판제 칸(발문 '항응고제') | {jb:C01} 넘버링(25·24·23·22) — 항응고제 4가지 이상
+R: **Anti-thrombic agents** | Anti-platelet agents 5계열 / Anti-coagulant agents(Vitamin K antagonist · Direct thrombin · Factor Xa · Heparins · Fibrinolytics · Others) | {r:Warfarin} · {r:Dabigatran} · {r:Apixaban} · {r:Rivoraxaban} · Aspirin · Clopidogrel · Cilostazol · Edoxaban | 기출 답 4 = 넷 다 항응고제 칸 / aspirin = 항혈소판제 칸(이전 판 답에만 · 발문 '항응고제') | {jb:C01} 넘버링(25·24·23·22) — 항응고제 4가지 이상
 R: **Common Anticoagulants(TABLE 7.1)** | Coumadin · Pradaxa · Xarelto · Eliquis × 7항목 | Modification for implant surgery: warfarin {r:Not recommended} / NOAC 3 {r:MD consult; usually discontinuation} | warfarin half-life 20–60 hr · PT/INR · Diet 많음 | {jb:C07} 넘버링(20) — 주의할 약물(수술 조정 4줄)
 R: **Bridging therapy — Warfarin** | 3~5일 전 중단 · PT INR 1.5 이하 진행 / high risk → IV heparin or LMWH bridging / low risk bleeding → OAC change 없이 | high risk 5 = AF CHA2DS2-VASc score ≥ 4 · Mechanical heart valve or very recent tissue valve · Mitral valvular repair (within 3mon) · Recent venous TE (within 3 mon) · Thrombophilia | {n:INR 2.0 이하면 그냥 함} | 변형 대비 {jb:C07}
 R: **NOAC** | 3가지 평가 항목 a 어떤 NOAC · b 신기능 · c 예정된 수술(시술)의 bleeding risk | Dental interventions = minor bleeding risk(Extraction of 1–3 teeth · Paradontal surgery · Incision of abscess · Implant positioning) | No bridging with LMWH/UFH | {jb:C04} 서술(23) — NOAC 예시 = Dabigatran, Apixaban-Edoxaban-Rivaroxaban
@@ -170,18 +170,18 @@ N: 변형 대비: 2열·3열 통째 나열 · '술후 초기 합병증이 아닌
 
 #TBL Anti-thrombic agents — 항혈소판제 vs 항응고제 | k=COMP | src=[[COMP:7]]
 H: 갈래 | 계열 | 약물(형광 = 굵게) | 필기
-R: Anti-platelet agents(항혈소판제) | Cyclo-oxygenenase-1 (COX1) inhibitors | **{r:Aspirin}** {jb:C01} · Triflusal | {n:aspirin + clopidogrel 함께가 대부분(스텐트 후 1년)}
+R: Anti-platelet agents(항혈소판제) | Cyclo-oxygenenase-1 (COX1) inhibitors | **{r:Aspirin}** · Triflusal | {n:aspirin + clopidogrel 함께가 대부분(스텐트 후 1년)}
 R: Anti-platelet agents | P2T12 inhibitors | Ticlopidine · **Clopidogrel (plavix)** · Prasugrel · Ticagrelor | —
 R: Anti-platelet agents | Phosphodiesterase (PDE)-3 inhibitor | **Cilostazol** · Dipyridamole · Triflusal | {n:cliostazol, trifulsal도 종종}
 R: Anti-platelet agents | Glycoprotein (GP) Iib/IIIa inhibitors | Abciximab · Eptifibatide · tirofiban | —
 R: Anti-platelet agents | Protease-activated receptor (PAR)-1 inhibitors | Atopaxar · Vorapaxar | —
 R: Anti-coagulant agents(항응고제) | Vitamin K antagonist | **{r:Warfarin}** {jb:C01} | {n:반드시 INR 모니터링} / {n:Vit. K dependent · onset·소실 2-3일}
 R: Anti-coagulant agents | Direct thrombin inhibitors | **{r:Dabigatran (Pradaxa)}** {jb:C01} {jb:C04} · Bivalirudin · Argatroban | {n:CrCl 30 이하 안 씀}
-R: Anti-coagulant agents | Factor Xa inhibitors | **{r:Apixaban (Eliquis)}** {jb:C01} {jb:C04} · Edoxaban (Lixiana) · **Rivoraxaban (Xarelto)** | {n:onset 빠르고 끊으면 효과 빨리 사라짐}
+R: Anti-coagulant agents | Factor Xa inhibitors | **{r:Apixaban (Eliquis)}** {jb:C01} {jb:C04} · Edoxaban (Lixiana) · **{r:Rivoraxaban (Xarelto)}** {jb:C01} | {n:onset 빠르고 끊으면 효과 빨리 사라짐}
 R: Anti-coagulant agents | Heparins | Unfractionated heparin · Enoxaparin, dalteparin, bemiparin, nadroparin,parnaparin | —
 R: Anti-coagulant agents | Fibrinolytics · Others | Ateplase, urokinase, tenecteplase · Defibroride, fondaparinus | —
 N: 출처 Lee JK. Dental management of patients on anti-thrombotic agents. 2018;44:143-150 · {jb:C07} 답 뒷부분 = 이 표 전체.
-N: 변형 대비: {jb:C01} '항응고제 4가지'는 aspirin(항혈소판제)까지 포함한 JB 답 · '항혈소판제만'·'Factor Xa inhibitors만' 물으면 행 하나 통째.
+N: 변형 대비: {jb:C01} '항응고제 4가지' JB 답(26판 수정본) = 항응고제 칸 넷(warfarin · dabigatran · apixaban · rivaroxaban — 이전 판 답의 aspirin은 항혈소판제 칸) · '항혈소판제만'·'Factor Xa inhibitors만' 물으면 행 하나 통째.
 
 #TBL TABLE 7.1 Common Anticoagulants — warfarin vs NOAC 3 | k=COMP | src=[[COMP:8]]
 H: 항목 | Coumadin (warfarin) | Pradaxa (dabigatran) | Xarelto (rivaroxaban) | Eliquis (apixapan)

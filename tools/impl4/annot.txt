@@ -75,18 +75,19 @@ A: 정답 요지 — "1) (A-P distance) 정의 주고 빈칸빵 2) 처음 1년�
 M: 함정: 3Q 치과임플란트학 JB 2020-3Q 9번 "임플란트 지지 의치의 후방 연장은 전후방 거리의 ( )배 이하가 되어야 한다." 답 "2.5배"(JB 참고 '(필기)230905_임영준_진단과 치료계획(implant biomechanics) p.35') / 이 문항 9) 권호범 교수님 논문 빈칸 답은 "(2)배" — 3Q 사이트에서 같은 주제를 볼 때 두 답을 섞지 않음
 N: JB 앞면 = 23판 2020년 칸 14번(가장 최신 판 · 칸 머리 '[이젠 안들어오시는 교수님 범위]' · 괄호 없음) · 다른 판·칸에 없음
 @C01 | v=ok | lec=COMP:7
-K: 정답: aspirin, warfarin, dabigatran, apixaban 등 — p.7 Anti-thrombic agents 표에서 칸마다 하나씩 고른 꼴(항혈소판제 1 + 항응고제 3).
-K: 외울 것: ① {r:Aspirin} — Anti-platelet · COX1 inhibitors ② {r:Warfarin} — Vitamin K antagonist ③ {r:Dabigatran (Pradaxa)} — Direct thrombin inhibitors ④ {r:Apixaban (Eliquis)} — Factor Xa inhibitors(+ Edoxaban · Rivoraxaban · Clopidogrel · Cilostazol도 표에 있음).
-K: ⚠ 함정: 발문은 '항응고제'지만 JB 답의 aspirin은 표의 항혈소판제(Anti-platelet agents) 칸 — 표 제목 Anti-thrombic agents(항혈전제) 전체에서 4가지 이상.
-A: 일치 — 1) aspirin: p.7 Anti-platelet agents "Cyclo-oxygenenase-1 (COX1) inhibitors {r:Aspirin} Triflusal"(형광) / 26 필기(p.7) "대개 aspirin, clopidogrel(plavix) 두 개를 같이 먹는 경우가 대부분". [[COMP:7]]
-A: 일치 — 2) warfarin: p.7 Anti-coagulant agents "Vitamin K antagonist {r:Warfarin}"(형광) / 26 필기(p.7) "warfarin은 반드시 INR 모니터링 필수". [[COMP:7]]
-A: 일치 — 3) dabigatran: p.7 "Direct thrombin inhibitors {r:Dabigatran (Pradaxa)} Bivalirudin Argatroban". [[COMP:7]]
-A: 일치 — 4) apixaban: p.7 "Factor Xa inhibitors {r:Apixaban (Eliquis)} Edoxaban (Lixiana) Rivoraxaban (Xarelto)". [[COMP:7]]
+K: 정답: warfarin, dabigatran, apixaban, rivaroxaban 등 — p.7 Anti-thrombic agents 표의 Anti-coagulant agents(항응고제) 칸에서 고른 꼴(Vitamin K antagonist 1 + Direct thrombin inhibitors 1 + Factor Xa inhibitors 2).
+K: 외울 것: ① {r:Warfarin} — Vitamin K antagonist ② {r:Dabigatran (Pradaxa)} — Direct thrombin inhibitors ③ {r:Apixaban (Eliquis)} — Factor Xa inhibitors ④ {r:Rivoraxaban (Xarelto)} — Factor Xa inhibitors(슬라이드 철자 · JB 답 철자 rivaroxaban)(+ Edoxaban (Lixiana)도 Factor Xa 칸 · Aspirin · Clopidogrel · Cilostazol은 항혈소판제 칸).
+K: ⚠ 함정: 이전 판(25·24·23판) 답 'aspirin, warfarin, dabigatran, apixaban 등'의 aspirin은 표의 항혈소판제(Anti-platelet agents) 칸 — 26판 수정본 답은 aspirin을 빼고 rivaroxaban(Factor Xa inhibitors)을 넣음 · 발문 '항응고제'면 Anti-coagulant agents 칸에서 4가지 이상.
+A: 일치 — 1) warfarin: p.7 Anti-coagulant agents "Vitamin K antagonist {r:Warfarin}"(형광) / 26 필기(p.7) "warfarin은 반드시 INR 모니터링 필수". [[COMP:7]]
+A: 일치 — 2) dabigatran: p.7 "Direct thrombin inhibitors {r:Dabigatran (Pradaxa)} Bivalirudin Argatroban". [[COMP:7]]
+A: 일치 — 3) apixaban: p.7 "Factor Xa inhibitors {r:Apixaban (Eliquis)} Edoxaban (Lixiana) Rivoraxaban (Xarelto)". [[COMP:7]]
+A: 일치 — 4) rivaroxaban: p.7 Factor Xa inhibitors "Apixaban (Eliquis) Edoxaban (Lixiana) {r:Rivoraxaban (Xarelto)}"(형광 · 'xa'에 동그라미 — 슬라이드 철자 Rivoraxaban) / p.8 TABLE 7.1 머리 "Xarelto (rivaroxaban)" = JB 답 철자. [[COMP:7]] [[COMP:8]]
+A: 이전 판 답 — aspirin(25·24·23판 답에 있던 약 · 26판 수정본 답에서 빠짐): p.7 Anti-platelet agents "Cyclo-oxygenenase-1 (COX1) inhibitors {r:Aspirin} Triflusal"(형광) / 26 필기(p.7) "대개 aspirin, clopidogrel(plavix) 두 개를 같이 먹는 경우가 대부분". [[COMP:7]]
 M: 슬라이드 7: Anti-platelet agents 5계열 — COX1 inhibitors(Aspirin · Triflusal) / P2T12 inhibitors(Ticlopidine · {r:Clopidogrel (plavix)} · Prasugrel · Ticagrelor) / PDE-3 inhibitor({r:Cilostazol} · Dipyridamole · Triflusal) / GP Iib/IIIa inhibitors(Abciximab · Eptifibatide · tirofiban) / PAR-1 inhibitors(Atopaxar · Vorapaxar). [[COMP:7]]
 M: 슬라이드 7: Anti-coagulant agents — Vitamin K antagonist / Direct thrombin inhibitors / Factor Xa inhibitors / Heparins(Unfractionated heparin · Enoxaparin, dalteparin, bemiparin, nadroparin,parnaparin) / Fibrinolytics(Ateplase, urokinase, tenecteplase) / Others(Defibroride, fondaparinus). [[COMP:7]]
 M: 26 필기(p.7): 항혈소판제제 — aspirin + clopidogrel(plavix) 함께가 대부분(스텐트 후 1년 간 표준 regimen) · cliostazol, trifulsal도 종종 / warfarin 외에는 DOAC 많이 복용. [[COMP:7]]
 M: 변형 대비: 같은 표를 행으로 바꿔 물으면 — '항혈소판제 계열 5'·'Factor Xa inhibitors 3가지'·'상품명(Pradaxa · Eliquis · Lixiana · Xarelto · plavix)' / 다음 쪽 TABLE 7.1(p.8)의 임플란트 수술 조정(warfarin Not recommended · NOAC MD consult; usually discontinuation). [[COMP:8]]
-N: JB 앞면 = 26판 2025년 칸 2번(가장 최신 판 · 12-08 · 26판 괄호 (23’,24’,25’) · 참고 261110 p.7) · 이전 판 25판 2024년 칸 8번 · 괄호 (23’,24’) · 24판 2023년 칸 13번 · 24판·23판 2022년 칸 1번 같은 글 · 같은 축의 2020년 칸 2번(주의할 약물 — 답이 다름)은 따로.
+N: JB 앞면 = 26판 2025년 칸 2번(가장 최신 판 · 12-08 · 답 = 26판 수정본(261209) 'warfarin, dabigatran, apixaban, rivaroxaban 등' — 이전 판 답 'aspirin, warfarin, dabigatran, apixaban 등' · 26판 괄호 (23’,24’,25’) · 참고 261110 p.7) · 이전 판 25판 2024년 칸 8번 · 괄호 (23’,24’) · 24판 2023년 칸 13번 · 24판·23판 2022년 칸 1번 같은 글 · 같은 축의 2020년 칸 2번(주의할 약물 — 답이 다름)은 따로.
 N: JB '참고:' 쪽 = 251111 p.7 · 241112 5p · 2301107 5p(옛 파일 쪽) → 26 자료 p.7(25와 같은 슬라이드).
 @C02 | v=ok | lec=COMP:14
 K: 정답(JB 답 '해설 참고' → 해설): 상악동 천공 → {r:흡수성 차폐막}, {r:조직접착제} 등으로 천공부위 폐쇄 / 천공부 {r:5mm} 이상이면 수술 중단 → 약 {r:2~3개월} 후 재수술 고려 / 상악동염 동반 가능.
@@ -144,7 +145,7 @@ N: JB 앞면 = 24판 2021년 칸 7번(가장 최신 판 — 25·26판엔 없음)
 @C07 | v=ok | lec=COMP:8
 K: 정답: JB 답 1)~4) = TABLE 7.1 'Modification for implant surgery' 줄의 4약 — Coumadin(warfarin) {r:not recommended} / Pradaxa(dabigatran) · Xarelto(rivaroxaban) · Eliquis(apixapan) {r:MD consult; usually discontinuation} / 그 뒤에 p.7 표 전체(1)Anti-platelet agents · 2)Anti-coagulation agent).
 K: 외울 것: warfarin {r:Not recommended} ↔ NOAC 3 {r:MD consult; usually discontinuation} — warfarin만 PT/INR 검사 · Diet restrictions 많음 · half-life 20–60 hr · reversal Vitamin K · plasma.
-K: ⚠ 함정: 같은 항응고제 축의 다른 문항(22~24 출제)은 답이 aspirin, warfarin, dabigatran, apixaban 등(p.7) — 이 문항 답은 p.8 표 4약과 수술 조정.
+K: ⚠ 함정: 같은 항응고제 축의 다른 문항(C01 · 22~25 출제)은 답이 warfarin, dabigatran, apixaban, rivaroxaban 등(p.7 · 26판 수정본 — 이전 판 답은 aspirin 포함) — 이 문항 답은 p.8 표 4약과 수술 조정.
 A: 일치 — 1) Coumadin(warfarin): p.8 TABLE 7.1 Common Anticoagulants "Coumadin (warfarin) … Modification for implant surgery {r:Not recommended}". [[COMP:8]]
 A: 일치 — 2)~4) Pradaxa(dabigatran) · Xarelto(rivaroxaban) · Eliquis(apixapan): p.8 "Pradaxa (dabigatran) · Xarelto (rivaroxaban) · Eliquis (apixapan) … {r:MD consult; usually discontinuation}" — JB 답의 'apixapan' 철자는 p.8 표 머리 철자 그대로(p.7 표는 'Apixaban (Eliquis)'). [[COMP:8]]
 A: 일치 — 뒷부분 표: p.7 Anti-thrombic agents 표 글 그대로(1)Anti-platelet agents … 2)Anti-coagulation agent … Others Defibroride, fondaparinus). [[COMP:7]]
