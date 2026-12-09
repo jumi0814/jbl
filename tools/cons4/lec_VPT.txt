@@ -106,7 +106,7 @@ F: 11
 U: 같은 2008년인데 Trope(우식 노출 → 근관치료)와 Bogen(9년 95%)이 상반 — 차이를 만든 것은 MTA(다음 카드).
 M: 연구 대상: 40 patients (aged {r:7 to 45 years}) / no more severe than {r:reversible pulpitis} after cold testing, radiographic examination
 M: 술식 4단계: ① {r:Removed caries using a caries detector dye} ② {r:NaOCl solution for hemostasis} ③ {r:Placed MTA over the exposures & surrounding dentin} ④ {r:Restored the teeth provisionally}
-M: 평가 항목: ① reparative dentin formation ② pulpal calcification ③ continued normal root development ④ evidence of pathosis
+M: 평가 항목: ① {r:reparative dentin formation} ② {r:pulpal calcification} ③ {r:continued normal root development} ④ {r:evidence of pathosis}
 M: 성공률: {n:5년 98% · 9년 95% · 이전 연구 65%}
 
 ## Ca(OH)₂ Problems vs MTA · Age and Root Apex | Ca(OH)₂의 문제점과 MTA — 성공률을 가르는 것은 재료의 sealing | 12-14 | 65.5% · Problems list 5 · 나이·apex 근거 약함 | jb=V02
@@ -138,8 +138,8 @@ P: {e:"MTA도 수화 시 Ca(OH)₂를 생성하지만 sealing ability가 훨씬 
 # 나이·root apex와 VPT(Aguilar & Linsuwanont — Systematic Review · JOE 2011;37(5):581-587)
 - 제목: Vital Pulp Therapy in Vital Permanent Teeth with Cariously Exposed Pulp: A Systematic Review.
 - 결론 인용:
-  - "In short, the relevant literature illustrates the **weakness** of the evidence"
-  - "regarding the effect of the **patients' age and the status of the root apex** on the outcome of vital pulp therapy."
+  - "In short, the relevant literature illustrates the {r:weakness} of the evidence"
+  - "regarding the effect of the {r:patients' age and the status of the root apex} on the outcome of vital pulp therapy."
   - "The limited information from the relevant studies did not indicate that vital pulp therapy could not be performed successfully in old patients."
 - {n:open apex에 대해서만 VPT를 indication으로 가르쳐 왔는데 그럴 필요가 없다는 이야기가 나오기 시작 — 그 중심에는 MTA}.
 - {n:Open apex에 국한된 게 아니라 노인까지도 VPT 가능 · 선택이 아니라 선제적으로 시도해 볼 만한 treatment}.
@@ -149,7 +149,7 @@ U: Dycal 쪽 문제 5개는 전부 '새는 것(microleakage)'으로 묶임 — �
 M: Ca(OH)₂ Problems list: ① {r:Presence of tunnels in dentin barrier} ② {r:Extensive dentin formation} ③ {r:High solubility in oral fluids} ④ {r:Lack of adhesion} ⑤ {r:Degradation after acid etching}
 M: Ca(OH)₂ pulpotomy: larger-than-pinpoint carious exposure = lowest success rate ({r:65.5%}) / Mechanically exposed 88.5 · Cariously exposed 1 86.2 · Total 79.7
 M: 성공률을 가르는 것: {n:재료의 sealing ability — MTA가 훨씬 우수}
-M: 나이·apex: weakness of the evidence(patients' age · status of the root apex) / {n:open apex에만 제한할 이유 없음 · 고령은 성공률 낮아질 가능성}
+M: 나이·apex: {r:weakness} of the evidence({r:patients' age} · {r:status of the root apex}) / {n:open apex에만 제한할 이유 없음 · 고령은 성공률 낮아질 가능성}
 
 @G ③ MTA·bioceramic 재료학
 ## MTA — Portland Cement · Components · Indication | MTA의 정체 — 포틀랜드 시멘트, 성분과 쓰임 | 15-19 | ProRoot · 70-80% · C3S · bismuth 20% · gypsum 10%
@@ -185,7 +185,7 @@ M: MTA 정체: {n:Portland cement를 치과로 — 중금속 빼고 radiopacity 
 M: MTA Components: ① Portland cement {r:70-80 %}(C3S · C2S · C3A · C4AF) ② Bismuth Oxide {r:20%} ③ Calcium Sulfate Dihydrate (gypsum) {r:10%}
 M: 주성분: {r:Tricalcium Silicate (C3S)} / {n:방사선불투과 bismuth oxide → 최근 zirconium oxide}
 M: 가장 중요한 특성: {n:물이 있어야 setting되는 hydraulic cement}
-M: Indication 6: ① Pulp Capping ② Pulpotomy & Pulp Regeneration ③ Furcation Perforation Repair ④ Lateral Perforation Repair ⑤ Root Resorption Repair ⑥ Apicoectomy
+M: Indication 6: ① {r:Pulp Capping} ② {r:Pulpotomy & Pulp Regeneration} ③ Furcation Perforation Repair ④ Lateral Perforation Repair ⑤ Root Resorption Repair ⑥ Apicoectomy
 
 ## MTA Drawbacks in Handling · Hydration | MTA의 조작상 단점 3과 물이 만드는 경화 | 20-22, 33 | 단점 3 · Manipulation · water · CSH gel
 > MTA의 약점은 '다루기' — 오래 굳고, 물과 섞으면 뭉치지 않고, 씻겨 나간다
@@ -240,10 +240,10 @@ F: 24
 - {n:입자를 줄이면 물과 접촉하는 비표면적이 늘어 setting이 빨라짐 · 최근 5분 이내 ultra-fast setting 제품 · 적절한 setting time → 치료 시간·환자 불편 감소}.
 F: 25
 # Setting time 가속 4가지
-- {u:① Gypsum Omission — Gypsum(calcium sulfate): setting time ↑ · Require superplasticizers}.
-- {u:② Hydration accelerators — Ca(Cl)2, (Ca(NO3)2) Ca(HCO2)2 · Sealing ability & handling ↑ without harming biocompatibility · often decrease compressive strength}.
-- {u:③ Finer particles — Smaller particles ⇒ increase surface area and accelerate hydration · Initial reaction ↑, but not always final set}.
-- {u:④ Calcium aluminate — Compressive strength ↓ · Calcium sulfate for calcium sulfoaluminate ⇒ strength ↑}.
+- {u:① {r:Gypsum Omission} — Gypsum(calcium sulfate): setting time ↑ · Require superplasticizers}.
+- {u:② {r:Hydration accelerators} — Ca(Cl)2, (Ca(NO3)2) Ca(HCO2)2 · Sealing ability & handling ↑ without harming biocompatibility · often decrease compressive strength}.
+- {u:③ {r:Finer particles} — Smaller particles ⇒ increase surface area and accelerate hydration · Initial reaction ↑, but not always final set}.
+- {u:④ {r:Calcium aluminate} — Compressive strength ↓ · Calcium sulfate for calcium sulfoaluminate ⇒ strength ↑}.
 - {u:Figure 2 제품: MTA Angelus · Proto A · Tech Biosealer · Biodentine · CEM-Cement · Endo-CPM sealer · BioRoot RCS · MTA Plus · Nano Fast Cement (NFC) · EndoBinder · Capasio}.
 - {n:제품별 세부 조성보다 기존 시멘트의 개량 원리가 중요}.
 F: 26
@@ -259,7 +259,7 @@ F: 165
 U: 가속 4가지는 서로 대가가 있음 — 가속제·aluminate는 압축강도↓, 입자 작게는 '초기만 빠름'.
 M: 개선 5방향: {u:① Setting time ② Mechanical properties ③ Handling improvement ④ Discoloration improvement ⑤ Biocompatibility & regenerative potential}
 M: Long setting time: {u:Treatment duration ↑ → Patient discomfort ↑ · Risk of reinfection ↑} / {u:Ideal setting time {r:3~10 min}}
-M: Setting 가속 4: {u:① Gypsum Omission(superplasticizers 필요) ② Hydration accelerators(CaCl2 — 압축강도↓) ③ Finer particles(초기만 ↑) ④ Calcium aluminate(강도↓ → sulfoaluminate로 ↑)}
+M: Setting 가속 4: {u:① {r:Gypsum Omission}(superplasticizers 필요) ② {r:Hydration accelerators}(CaCl2 — 압축강도↓) ③ {r:Finer particles}(초기만 ↑) ④ {r:Calcium aluminate}(강도↓ → sulfoaluminate로 ↑)}
 M: Fast setting 표: ProRoot initial {r:78 ± 5} · final {r:261 ± 21} min / Endocem {r:2 · 4} ± 30 seconds / IRM 6 · 10 ± 30 seconds
 M: Setting reaction: {u:C3S·C2S + water → calcium silicate hydrate + calcium hydroxide / C3A + gypsum + water → ettringite}
 
@@ -320,10 +320,10 @@ F: 31, 32, 34
 - {n:기존 MTA의 경조직 관련 gene expression·조직 반응이 손상되지 않았고 일부 지표는 개선 경향 → 조작성 개선을 넘어 생물학적 기능도 유지}.
 F: 35
 # Handling improvement 4전략
-- {u:① Superplasticizers — Viscosity, setting time ↓ · Adhesion to dentine, mechanical properties ↑ · e.g. Polycarboxylate in Biodentine}.
-- {u:② Thickening agents — Create paste or putty forms · Excessive amounts delay setting · e.g. propylene glycol}.
-- {u:③ Premixed formulation — Homogenous consistency · Reduce waste & moisture from surrounding tissues to set · e.g. iRoot BP, EndoSequence, TotalFill, Neosealer/NeoPutty}.
-- {u:④ Particle size modification — Improve flow · Finer particles ⇒ smoother, more moldable consistency · e.g. MTA HP, MTA Flow}.
+- {u:① {r:Superplasticizers} — Viscosity, setting time ↓ · Adhesion to dentine, mechanical properties ↑ · e.g. Polycarboxylate in Biodentine}.
+- {u:② {r:Thickening agents} — Create paste or putty forms · Excessive amounts delay setting · e.g. propylene glycol}.
+- {u:③ {r:Premixed formulation} — Homogenous consistency · Reduce waste & moisture from surrounding tissues to set · e.g. iRoot BP, EndoSequence, TotalFill, Neosealer/NeoPutty}.
+- {u:④ {r:Particle size modification} — Improve flow · Finer particles ⇒ smoother, more moldable consistency · e.g. MTA HP, MTA Flow}.
 - {n:물을 줄이는 첨가제·PVA·methylcellulose 같은 점성 조절 고분자·premixed putty 등 — 기존 MTA의 중요한 수화·생물학적 반응을 해치지 않는 범위에서 moldability를 높이는 것이 핵심}.
 F: 36
 U: '찰지게 했는데 굳는 반응은 그대로인가' — 이 연구의 질문과 답(2주 Ca(OH)₂ peak 유지)이 한 줄로 이어짐.
@@ -331,13 +331,13 @@ M: Previous study 첨가제: {r:methyl-cellulose} · {r:calcium chloride}(Ber 20
 M: PVA 성질: Hydrophilicity · Good chemical and sticky properties · Biocompatibility
 M: Purpose(Modification of MTA): ① not disturbing existing setting reaction ② stable after setting ③ More moldable viscous property ④ Increased fluidity
 M: PVA 결과: initial setting WMTA {r:92.2} → P3 {r:115.2} · P5 {r:114.4} min / 7일 압축강도 46.18 → 36.88 · 34.87 MPa / 2 weeks {r:Ca(OH)2 peaks newly detected}
-M: Handling improvement 4: {u:① Superplasticizers ② Thickening agents ③ Premixed formulation ④ Particle size modification}
+M: Handling improvement 4: {u:① {r:Superplasticizers} ② {r:Thickening agents} ③ {r:Premixed formulation} ④ {r:Particle size modification}}
 
 ## Biomineralization · Bioactivity · Immune Response | MTA의 생물학적 장점 — biomineralization·bioactive·biointeractive·면역 | 37-40, 151-152 | Reyes-Carmona · Rathbinam 2015 · 면역 4편
 > MTA는 막기만 하는 게 아니라, 상아질 세관 안에 광물 마개를 만들고 치수세포에 경조직 신호를 준다
 = Biomineralization: {n:MTA의 Ca²⁺ + tubular fluid의 phosphate → apatite-like crystal(mineral tag) → sealing ability} / {n:bioactive(세포 없이 apatite) vs biointeractive(세포와 상호작용해 gene expression)}
 # Biomineralization(Reyes-Carmona, Felippe & Felippe — JOE Volume 36, Number 2)
-- "The Biomineralization Ability of Mineral Trioxide Aggregate and Portland Cement on Dentin Enhances the Push-out Strength" — SEM A~D.
+- "The {r:Biomineralization} Ability of Mineral Trioxide Aggregate and Portland Cement on Dentin Enhances the Push-out Strength" — SEM A~D.
 - {n:Biomineralization이라는 용어 · MTA 가장 큰 장점 중 하나 = sealing · hydrophilicity가 높은 dentin과의 계면에서 process를 형성하며 tubule 안으로 들어감 = bioactive}.
 - {n:MTA를 썼는데 마치 레진택 같은 게 tubule 안에 다 생김 → microleakage가 잘 생기지 않음 · Calcium과 phosphate가 만나 apatite}.
 - {n:MTA와 dentin을 접촉시킨 뒤 분리하면 dentinal tubule 안에 resin tag와 유사한 mineral tag} / {n:Ca²⁺와 phosphate → apatite-like crystal · 시간이 지나며 결정이 자라고 밀폐력↑} / {n:= biomineralization → MTA의 우수한 sealing ability 설명}.
@@ -360,7 +360,7 @@ F: 39
 - {u:댐 벽에 매달린 산양 사진} — {n:이탈리아 북부 댐 · 콘크리트 내부의 물과 함께 이동해 표면에 쌓인 염류를 핥아 미네랄 보충 → bioceramic도 치수에 무기질 공급원이 될 수 있음}.
 F: 40
 U: 'sealing이 좋다'의 정체 = 세관 안 apatite 마개(biomineralization) — p.13의 Ca(OH)₂ 문제(새는 것)와 짝.
-M: Biomineralization: {n:Ca²⁺(MTA) + phosphate(tubular fluid) → apatite-like crystal = mineral tag → sealing ability}
+M: {r:Biomineralization}: {n:Ca²⁺(MTA) + phosphate(tubular fluid) → apatite-like crystal = mineral tag → sealing ability}
 M: 생물학적 성질: {n:bioactive = 세포 없이 apatite / biointeractive = 세포와 상호작용해 gene expression}
 M: 면역 반응 연구: ① Pulp Cell Apoptosis and Proliferation(J Endod 2005) ② neutrophil recruitment — IL1-β, MIP-2, LTB4(2008) ③ Adaptive Immune Response(J Endod 2008) ④ Bioceramic Putty — FGFR(JDR 2014)
 
@@ -473,16 +473,16 @@ F: 51
 F: 52=Contraindications for direct pulp capping
 E: V04 | 25년 서술(그림) "(아래 그림을 보고) MTA를 이용한 Vital pulp therapy 과정 서술하시오(6 점)" → 1) Caries detector dye를 이용하여 우식조직을 제거한다. 2) 변성된 치수조직 및 혈류 공급이 불량한 치수조직을 제거한다(Partial pulpotomy). 3) 건전한 치수조직(fresh vital pulp)이 노출되었는지 확인한다. 4) NaOCl solution을 이용하여 지혈한다. 5) 노출된 치수 및 주변 상아질에 MTA를 적용한다. 6) 치아를 수복하여 밀폐한다. — 그림 = p.52 Contraindications for direct pulp capping(dark · avascular · deconstructed · pale) · ②③ = p.53 Partial Pulpotomy → Sound surgical wound · Clean after hemostasis · ①④⑤⑥ = p.8 Bogen 4단계 ⚠ 함정: 금기 조직 사진이면 그 위에 바로 MTA를 덮는 4단계({jb:V01})로 끝내지 않음 — partial pulpotomy·fresh pulp 확인을 넣은 6단계
 # Partial Pulpotomy(같은 논문)
-- G(보라 상자): {r:* Dentin fragments displaced into a barely vascular pulp} · {r:* Surrounding soft dentin}
+- G(보라 상자): * Dentin fragments displaced into a {r:barely vascular} pulp · * Surrounding {r:soft dentin}
 - 처치(초록 화살표): **{r:* Partial Pulpotomy}**
-- H(빨간 상자): {r:* Sound surgical wound} · {r:* Clean after hemostasis}
+- H(빨간 상자): * {r:Sound surgical wound} · * {r:Clean after hemostasis}
 - {n:Degeneration된 tissue 제거 뒤 fresh한 pulp가 노출되면 여기에 bioceramic application}.
 - {n:soft dentin·치수 안으로 밀려 들어간 dentin fragment·혈류가 불량한 조직을 제거 → 필요하면 partial pulpotomy로 clean surgical wound와 fresh tissue를 노출 → 지혈 → bioceramic}.
 F: 53=Partial Pulpotomy
-E: V01 | 24년 서술(그림) "MTA를 이용한 Vital pulp therapy 과정" → 4단계(Bogen) — 26판 학습부: 이 카드 p.52 그림(V01 답 아래에 덧붙인 그림 — 문제 그림은 p.125 실험 도식)은 direct pulp capping의 금기증, 그 그림으로 쓰는 과정은 {jb:V04}
+E: V01 | 24년 서술(그림) "MTA를 이용한 Vital pulp therapy 과정" → 4단계(Bogen) — 26판 학습부: 이 카드 p.52 그림(24년 문항 답 아래에 덧붙인 그림 — 문제 그림은 p.125 실험 도식)은 direct pulp capping의 금기증, 그 그림으로 쓰는 과정은 {jb:V04}
 # To What Extent?
-- {r:* Removal of inflamed pulp tissue only} → {r:* Expect to preserve & protect the Vitality of the remaining pulp tissue}.
-- {r:* To What Extent?} → {r:* Complete removal of inflamed/infected tissue -> Until the intact pulp tissue appears}.
+- * {r:Removal of inflamed pulp tissue only} → * Expect to preserve & protect the Vitality of the remaining pulp tissue.
+- * To What Extent? → * {r:Complete removal of inflamed/infected tissue} -> {r:Until the intact pulp tissue appears}.
 - {n:healthy vital pulp를 노출시키기 위해 degeneration된 tissue, 심지어 pulp까지 제거해야 하는 숙제}.
 - {n:contemporary VPT의 원칙 = inflamed/infected tissue를 완전히 제거하되 남은 vital pulp를 가능한 한 보존 · direct capping보다 pulpotomy가 유리한 사례도 있지만 건전 치수를 불필요하게 제거할 필요는 없음}.
 F: 54
@@ -518,12 +518,12 @@ M: Koli 2021: {r:MTA pulpotomy on vital canal} · {r:RCT on necrotic canal} / 12
 - {n:임상적 irreversible pulpitis 진단과 조직학적 치수 손상 범위가 항상 일치하지는 않음 · 염증·괴사가 우식 침범 부위에 국한되고 나머지 치수는 건전할 수 있음}.
 F: 57
 # 증례 — 상악 제3대구치·상악 소구치
-- {r:* Maxillry 3rd molar (30-year-old man)}(슬라이드 철자 그대로) · {r:* Irreversible pulpitis — severe spontaneous pain} · 조직 C~F.
+- * Maxillry 3rd molar (30-year-old man)(슬라이드 철자 그대로) · * {r:Irreversible pulpitis} — severe spontaneous pain · 조직 C~F.
 - {n:caries가 심해 irreversible pulpitis를 가진 치아 중 발치된 것을 보면 실제론 일부 tissue만 total necrosis · 나머지는 intact · 여기서 capping은 위험하지만 (pulpo)tomy면 indication이 되는 케이스}.
-- C 확대: {r:* Necrotic pulp horn -> heavily colonized by bacteria}(초록) · {r:* Contralateral pulp horn -> completely normal}(빨강).
+- C 확대: * Necrotic pulp horn -> heavily colonized by bacteria(초록) · * {r:Contralateral pulp horn -> completely normal}(빨강).
 - {n:lingual pulp horn에만 문제 · buccal 쪽은 intact → capping만 하기엔 찜찜 → lingual pulp horn 쪽만 pulpotomy로 fresh pulp preservation} / {n:한쪽 pulp horn은 세균 침범으로 necrotic이어도 반대쪽은 정상 → 국한된 염증이면 그 부위만 제거}.
-- {r:* Irreversible pulpitis, clinically} 상악 소구치(방사선 빨간 원 · 조직 B~F) — {n:교정을 위해 발치한 소구치 사진 · 큰 우식 밑에 fresh tissue · 큰 우식·심한 자발통이 있던 상악 소구치에서도 염증이 국소적}.
-- D {r:* Coronal pulp tissue -> inflamed state}(초록) · F {r:* Radicular pulp tissue Beyond the orfice of inflamed pulp -> completely normal}(빨강, 슬라이드 철자 그대로).
+- * {r:Irreversible pulpitis}, clinically 상악 소구치(방사선 빨간 원 · 조직 B~F) — {n:교정을 위해 발치한 소구치 사진 · 큰 우식 밑에 fresh tissue · 큰 우식·심한 자발통이 있던 상악 소구치에서도 염증이 국소적}.
+- D * Coronal pulp tissue -> {r:inflamed state}(초록) · F * Radicular pulp tissue Beyond the orfice of inflamed pulp -> {r:completely normal}(빨강, 슬라이드 철자 그대로).
 - {n:caries 때문에 pulpitis가 있어도 total necrosis가 아니면 그 부분만 제거해 VPT로 갈 수 있는 케이스가 많음 · coronal portion을 제거한 뒤 bioceramic을 적용하는 pulpotomy로 치수 보존}.
 F: 58, 59, 60, 61
 # Ricucci 2019 — 264 teeth · 757 cases
@@ -533,12 +533,12 @@ F: 58, 59, 60, 61
 - {n:histopathology/histobacteriology 기반 — 조직학적 염증과 세균 침범 범위를 보면 치수의 국소 손상과 보존 가능한 부분을 구분}.
 F: 62
 # 국소 염증 ≠ 전체 괴사
-- {r:* Mandibular 3rd molar (25-year-old female)} · {r:* Reversible pulpitis, clinically}:
-  - * mesial pulp horn -> micro-abscess / * inflammatory cells -> mononuclear cells / {r:* distal pulp horn -> normal state}.
-- {r:* Maxillary second premolar}:
+- * Mandibular 3rd molar (25-year-old female) · * {r:Reversible pulpitis}, clinically:
+  - * mesial pulp horn -> micro-abscess / * inflammatory cells -> mononuclear cells / * distal pulp horn -> {r:normal state}.
+- * Maxillary second premolar:
   - * Superficial portion of the pulp -> necrotic -> {r:separated from underlying vital pulp tissue by a clear demarcation line} / * Underlying vital pulp -> normal state.
-- {r:* Mandibular first molar} — {r:* Half of the pulp chamber was necrotic with an abscess}.
-- {r:* coronal pocket of necrotic tissue faded into vital tissue}(Ricucci D, Siqueira F et al., Journal of Dentistry, 2019:86;41-52).
+- * Mandibular first molar — * {r:Half of the pulp chamber} was necrotic with an abscess.
+- * coronal pocket of necrotic tissue {r:faded into vital tissue}(Ricucci D, Siqueira F et al., Journal of Dentistry, 2019:86;41-52).
 - {n:국소 염증이 치수 전체의 괴사를 의미하지 않음 · 괴사층 제거 뒤 건전 조직이 확인되면 VPT} / {n:pulp chamber 일부에 abscess·necrosis가 있어도 잔존 vital tissue → 국소 감염 영역을 충분히 제거} / {n:total necrosis가 아니면 현미경으로 건전 조직과 fresh bleeding 확인 → 지혈·밀폐}.
 F: 63, 64, 65, 66
 P: {e:"국소 감염 영역을 충분히 제거하는 것이 중요하다"}(26 필기 p.65)
@@ -600,7 +600,7 @@ M: Masuda-Murakami 2010: apoptotic cells around the periphery of MTA · {r:Perha
 
 ## Mg-complex Bioceramic Cement | 차세대 Mg 기반 bioceramic — pH를 낮추고 생물 반응은 유지 | 73-77 | WMTA pH 12 vs Mg 8~9 · Mg(OH)₂ · Ca²⁺ influx
 > Ca 대신 Mg — pH를 8~9로 낮추면서 경조직 유전자 발현은 MTA만큼
-= Mg-complex bioceramic cement: pH WMTA {r:약 12} vs Mg {r:8~9} · XRD Ca(OH)₂ 대신 {r:Mg(OH)₂} / {u:The developed MTA increased intracellular Ca2+}
+= Mg-complex bioceramic cement: pH WMTA {r:약 12} vs Mg {r:8~9} · XRD Ca(OH)₂ 대신 {r:Mg(OH)2} / {u:The developed MTA increased intracellular Ca2+}
 # pH(Evaluation of physicochemical and biological properties of Mg-complex bioceramic cement)
 | Day | 0 | 3 | 7 | 14 | 21 |
 | WMTA | {u:10.97} | {u:12.04} | {u:12.08} | {u:12.11} | {u:12.1} |
@@ -609,7 +609,7 @@ M: Masuda-Murakami 2010: apoptotic cells around the periphery of MTA · {r:Perha
 F: 73
 # XRD — 수화 생성물
 - {u:ProRoot MTA: ■ Ca(OH)2 · ▼ CaSiO4 · ▽ Bi2O3 · □ Ca3SiO5(Day 3 · Day 14)}.
-- {u:Mg-complex cement: ◆ Mg(OH)2 · ◇ ZrO2}.
+- {u:Mg-complex cement: ◆ {r:Mg(OH)2} · ◇ ZrO2}.
 - {n:Ca(OH)₂ 대신 Mg(OH)₂ 형성이 주요 차이 — calcium base를 Mg base로 바꿔 pH를 조절하는 전략}.
 F: 74
 # 세포독성·유전자 발현
@@ -626,8 +626,8 @@ F: 75, 76
 - {n:Mg 기반 재료는 calcium-binding receptor 관련 경로를 공유해 세포 내 Ca²⁺ influx를 유발할 수 있음 · Ca를 Mg로 대체해도 유사한 signaling pathway가 작동할 가능성 · 현재 동물 실험 진행 중}.
 F: 77
 U: 앞 카드의 문제(pH 12~13 → 초기 괴사)에 대한 이 강의의 답 — 'Ca를 Mg로 바꿔 pH 8~9'.
-M: pH 비교: {u:WMTA 10.97 → 12.04 → 12.1(21일)} / {u:OA 9.67 → 8.9(21일)} — {n:WMTA 약 pH 12 · Mg 기반 8~9}
-M: XRD: {u:ProRoot MTA = Ca(OH)2 · CaSiO4 · Bi2O3 · Ca3SiO5} / {u:Mg-complex = Mg(OH)2 · ZrO2}
+M: pH 비교: {u:WMTA 10.97 → 12.04 → {r:12.1}(21일)} / {u:OA 9.67 → {r:8.9}(21일)} — {n:WMTA 약 pH 12 · Mg 기반 8~9}
+M: XRD: {u:ProRoot MTA = Ca(OH)2 · CaSiO4 · Bi2O3 · Ca3SiO5} / {u:Mg-complex = {r:Mg(OH)2} · ZrO2}
 M: Mg cement 목표: {n:pH↓ + 생체적합성 유리 + 경조직 gene expression 유지}
 M: Intracellular Ca2+: {u:The developed MTA increased intracellular Ca2+ into the cytoplasm}(hDPSCs · G-GECO1)
 

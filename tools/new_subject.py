@@ -42,7 +42,7 @@ PARSE = '''import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_
 본보기: tools/cons/parse_cons.py(교수별 괄호형·26판 앞뒤) · tools/esth/parse_esth.py(연도 칸형) — 블록 수·번호 검증(RULES 0-1)"""
 import re, json
 BASE = J.JBX
-def rd(p): return open(p, 'rb').read().decode('utf-8', 'replace').replace('\\r', '').replace('\\x02', '')
+def rd(p): return open(p, 'rb').read().decode('utf-8', 'replace').replace('\\r', '').replace('\\x02', '-')   # 12-09 \\x02 = 줄 끝 하이픈(원본 글자 — 지우면 'beta-lactam' → 'betalactam')
 def parse(ed, n):
     return []   # 아직 JB 없음 — work/jb/{sid}_20<ed>/<쪽>.txt를 읽어 블록으로
 '''

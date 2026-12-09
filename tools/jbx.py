@@ -41,7 +41,7 @@ def extract(src, out):
     os.makedirs(out, exist_ok=True)
     if zipfile.is_zipfile(src):
         zipfile.ZipFile(src).extractall(out); return
-    # 텍스트 = pdfium(기존 팩을 만든 변환과 같은 줄·띄어쓰기·\r\n, 줄끝 하이픈은 \x02 → 파서 rd()가 지움), 쪽 이미지 = pymupdf
+    # 텍스트 = pdfium(기존 팩을 만든 변환과 같은 줄·띄어쓰기·\r\n, 줄끝 하이픈은 \x02 → 파서 rd()가 '-'로(12-09 — 4Q · 3Q 보관 과목 파서는 옛 그대로 지움)), 쪽 이미지 = pymupdf
     doc = pymupdf.open(src); txt = pypdfium2.PdfDocument(src); pages = []
     for i, pg in enumerate(doc, 1):
         open(f'{out}/{i}.txt', 'w', encoding='utf-8', newline='').write(txt[i - 1].get_textpage().get_text_range().replace('\ufffe', '\x02'))
