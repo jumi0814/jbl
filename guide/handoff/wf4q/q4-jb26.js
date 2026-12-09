@@ -33,6 +33,8 @@ const SAVED = {
   PRED8: { stage: 'pred', subjects: S8 },
   JBA: { stage: 'all', subjects: [{ sid: 'ANAT4', dir: 'anat4', ko: '임상두경부해부학', groups: [['HN']], note: 'ANAT4 = 교과서 참고 강의 과목(LL·UL·SPL·HN) + 기출 참고 MH · 기존 판 폴더 ANAT4_2024의 원본 이름은 "2024_2025 4Q …"(= 25년까지 든 판) — 새 판과 겹치는 범위를 먼저 확인' }] },
   JBC: { stage: 'all', subjects: [{ sid: 'CONS4', dir: 'cons4', ko: '임상치과보존학', groups: [['IRR', 'SFA', 'SFB'], ['TEMS', 'REP']] }] },
+  JBCj: { stage: 'jb', subjects: [{ sid: 'CONS4', dir: 'cons4', ko: '임상치과보존학', groups: [['IRR', 'SFA', 'SFB'], ['TEMS', 'REP']], note: '(12-09) 같은 날 새 26 자료 VPT(손원준 261208 · 176쪽)가 와서 LECMAP VPT = 26 · VPT5 = 25로 연결만 해 둠 — VPT 정리본은 이 JB 단계가 끝난 뒤 따로 씀: VPT는 아직 자리 표시(annot만) · EMS·IMP도 자리 표시' }] },   // 12-09 CONS4 26판 — JB 단계만(예상은 VPT 정리본 뒤 PRC)
+  PRC: { stage: 'pred', subjects: [{ sid: 'CONS4', dir: 'cons4', ko: '임상치과보존학', groups: [['IRR', 'SFA', 'SFB'], ['TEMS', 'REP'], ['VPT']], note: '(12-09) VPT = 26 정리본 방금 끝(예상 조각은 정리본 단계 초안 — 26판 반영 회차로 다시 봄)' }] },
 }
 // 12-08 이 컨테이너는 run 하나에 담당 2명까지(CPU 4 → 상한 2) — 8과목을 한 run에 넣으면 2과목씩 차례 → 2과목씩 run 넷으로 나눠 나란히(JBa~JBd · 예상 PRa~PRd)
 const pick8 = ks => S8.filter(s => ks.includes(s.sid))

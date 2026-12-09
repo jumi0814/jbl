@@ -8,7 +8,7 @@ LECMAP = {'AUG': ('AUGi', '위축된 상악 구치부 증강(26)'),   # 261103 �
           'COMP': ('COMPi', '임플란트 식립의 합병증과 대책(26)'), 'COMP5': ('COMP5i', '임플란트 식립의 합병증과 대책(25)'),   # 251111 서미현(53쪽 · 수업 표 23·24 '외과적 합병증 및 그 대책') — 26 자료 대기
           'EDEN': ('EDENi', '완전 무치악 환자의 보철수복(26)'), 'EDEN5': ('EDEN5i', '완전 무치악 환자의 보철수복(25)'),   # 12-07 26 = 261117 김명주(35쪽 · 25와 같은 덱에 17쪽 표시 차이)   # 251118 김명주(35쪽 · 수업 표 '완전 무치악 환자를 위한 치료계획') — 26 자료 대기
           'SOFT': ('SOFTi', 'Tissue management for everlasting implant(26)'), 'SOFT5': ('SOFT5i', 'Soft tissue management for implant surgery(25)'),   # 12-07 26 = 261124 조영단(62쪽 — 김성태 → 조영단 · 덱이 다름)   # 251125 김성태pf(86쪽 · 25년부터 구영 교수님 파트를 김성태 교수님 — 25판 멘트) — 26 자료 대기
-          'PERI': ('PERIi', 'Peri-implantitis(25)'),   # 251202 구기태(106쪽 · 수업 표 'Peri-implantitis & implant maintenance') — 26 자료 대기
+          'PERI': ('PERIi', 'Peri-implantitis(26)'), 'PERI5': ('PERI5i', 'Peri-implantitis(25)'),   # 12-09 26 = 261208 구기태(106쪽 · 25와 같은 덱 — 쪽 그림 103쪽이 거의 같음 · 글층(필기) 차이)   # 251202 구기태(106쪽 · 수업 표 'Peri-implantitis & implant maintenance') — 26 자료 대기
           'PROG': ('PROGi', '임플란트의 보철적 예후(26)'), 'PROG5': ('PROG5i', '임플란트의 보철적 예후(25)'),   # 12-07 26 = 261201 박지만(140쪽 · 25와 거의 같은 덱 — 1쪽만 다름)   # 251209 박지만(140쪽 · 수업 표 '임플란트 보철의 예후 및 합병증과 대책') — 26 자료 대기
           'SURG': ('SURGi', 'Implant surgery(25)'),   # 251216 설양조(98쪽 · 수업 표 'Implant surgery case presentation') — 26 자료 대기
           'PAST': (None, '이젠 안 들어오시는 교수님 범위 — 올해 강의 없음(기출 참고)')}   # 23판 '[이젠 안들어오시는 교수님 범위]'(2022 칸 12-16 · 2020 칸 7-14) 중 지금 강의에 같은 내용이 없는 것(한중석 prosthodontic treatment options · 허성주 장기적 예후 · 이종호 골이식 생리 · 권호범 논문) — 정리본 없음(작성 담당이 '자료 없음' 안내 카드 하나)
@@ -19,7 +19,7 @@ def lec_img_path(k, p):
     return f'{LEC_IMG_ROOT}{d}/{p}.jpg' if d else None
 FORCE_PAGES = {}
 PAGE_LABEL = {}
-IMG_ALIAS = {'COMP5': 'COMP', 'EDEN5': 'EDEN', 'SOFT5': 'SOFT', 'PROG5': 'PROG'}   # 25 보조 키 → 26 키(RULES 14 b) · 11-29 26 자료 도착 강의만 — 4Q는 25 쪽을 기출 근거 ⭐ 줄(📜)에서만
+IMG_ALIAS = {'COMP5': 'COMP', 'EDEN5': 'EDEN', 'SOFT5': 'SOFT', 'PROG5': 'PROG', 'PERI5': 'PERI'}   # 25 보조 키 → 26 키(RULES 14 b) · 11-29 26 자료 도착 강의만 — 4Q는 25 쪽을 기출 근거 ⭐ 줄(📜)에서만
 NOIMG_PAGES = {}   # 교수님 본인 연락처 쪽(RULES 8) — 7개 파일 글층·OCR에서 전자우편·전화·연락처 글 0(11-16 검색) · 쪽 그림 정독은 작성 담당(보고 5절)
 PROF_LEC = {'명훈': ['AUG'], '서미현': ['COMP'], '김명주': ['EDEN'], '조영단': ['SOFT'], '김성태': ['SOFT'], '구영': ['SOFT'], '구기태': ['PERI'], '이용무': ['PERI'], '박지만': ['PROG'], '설양조': ['SURG'],
             '한중석': ['PAST'], '허성주': ['PAST', 'PERI', 'PROG'], '이종호': ['PAST', 'AUG'], '권호범': ['PAST']}   # 구영 = SOFT 전임(~24년) · 이용무 = PERI 전임(19년 참고 파일) · 한중석·허성주·이종호·권호범 = '이젠 안들어오시는 교수님 범위'(tier C — 같은 내용이 있는 지금 강의에 lk, 없으면 PAST)

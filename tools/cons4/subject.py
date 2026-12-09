@@ -14,7 +14,7 @@ LECMAP = {'IRR': ('IRRi', 'Current Updated Concept of Root Canal Irrigation(26)'
           'EMS': ('EMSi', 'Endodontic Microsurgery(25)'),
           'TEMS': ('TEMSi', 'Targeted Endodontic MicroSurgery (TEMS)(26)'), 'TEMS5': ('TEMS5i', 'Targeted Endodontic MicroSurgery (TEMS)(25)'),
           'REP': ('REPi', '치아재식술 및 치아이식술(26)'), 'REP5': ('REP5i', '치아재식술 및 치아이식술(25)'),   # 12-07 26 = 261201 금기연(89쪽 · 25 101쪽과 덱이 많이 다름)
-          'VPT': ('VPTi', 'Current Updated Concept of Vital Pulp Therapy(25)'),
+          'VPT': ('VPTi', '생활치수치료의 최신지견(26)'), 'VPT5': ('VPT5i', 'Current Updated Concept of Vital Pulp Therapy(25)'),   # 12-09 26 = 261208 손원준(176쪽 · 25 128쪽에서 크게 늘어남 — 글층이 같은 쪽 46)
           'IMP': ('IMPi', '근관치료 관점에서 본 임플란트 프로토콜(25)')}
 LEC_ORDER = ['IRR', 'SFA', 'SFB', 'EMS', 'TEMS', 'REP', 'VPT', 'IMP']   # 26 수업 차례(261103 IRR · 261110 SFA) + 26이 아직 없는 강의는 25 차례(요인 2 251118 · TEMS 251125 · 재식 251202 · VPT 251209 · IMP 251216) · EMS(25 첫 주 251104 — 26 첫 주는 IRR)는 요인 2 뒤·TEMS 앞(수술 강의끼리)
 LEC_IMG_ROOT = J.work('CONS4', 'lec') + '/'
@@ -23,7 +23,7 @@ def lec_img_path(k, p):
     return f'{LEC_IMG_ROOT}{d}/{p}.jpg' if d else None
 FORCE_PAGES = {}
 PAGE_LABEL = {}
-IMG_ALIAS = {'SFA5': 'SFA', 'SFB5': 'SFB', 'TEMS5': 'TEMS', 'REP5': 'REP'}   # 25 보조 키 → 26 키 — 4Q는 25 쪽을 기출 근거 ⭐ 줄(📜)에서만(RULES 14)
+IMG_ALIAS = {'SFA5': 'SFA', 'SFB5': 'SFB', 'TEMS5': 'TEMS', 'REP5': 'REP', 'VPT5': 'VPT'}   # 25 보조 키 → 26 키 — 4Q는 25 쪽을 기출 근거 ⭐ 줄(📜)에서만(RULES 14)
 PROF_LEC = {'손원준': ['IRR', 'VPT', 'IMP', 'REP'], '이우철': ['SFA', 'SFB'], '유연지': ['EMS'], '금기연': ['TEMS', 'REP']}   # REP: 24부터 금기연(25판 "복원된 금기연 교수님 출제 문제가 없습니다") · 2023 손원준(옛 담당 — JB 기출 1)
 PROF_ORDER = ['손원준', '이우철', '유연지', '금기연']   # 26 수업 차례(261103 손원준 · 261110 이우철) → 25 차례
 COVER = {'이우철': 11, '손원준': 16, '금기연': 19, '유연지': 22}   # 교수 칸 괄호 연도의 가장 이른 해(기준선) · 유연지 = 2023 첫 강의(24판 멘트 "작년 수업이 첫 강의였어서 완탈") → 2022를 기준선으로 두어 2023 문항을 탈로
