@@ -11,6 +11,8 @@ mkdir -p work
 if [ "$1" = "--q" ]; then set -- $(python3 tools/quarters.py sids "$2"); fi
 if [ $# -gt 0 ]; then
   P=""; for S in "$@"; do for x in "work/$S" $(git ls-tree --name-only FETCH_HEAD work/jb/ 2>/dev/null | grep "^work/jb/${S}_"); do git cat-file -e "FETCH_HEAD:$x" 2>/dev/null && P="$P $x"; done; done
+  # 12-10 GERI4 유연지 강의(HARD — 3Q에서 4Q로 옴): 기출은 3Q JB 판(work/jb/GERI_20YY) · 쪽 그림은 3Q 추출본(work/GERI/mat/250904_…)에서 — tools/geri4/subject.py lec_img_path·parse_geri4 '23q3'~
+  case " $* " in *" GERI4 "*) for x in $(git ls-tree --name-only FETCH_HEAD work/jb/ 2>/dev/null | grep "^work/jb/GERI_") "work/GERI/mat/250904_유연지_노인_환자의_치아경조직_질환"; do git cat-file -e "FETCH_HEAD:$x" 2>/dev/null && P="$P $x"; done ;; esac
   git cat-file -e "FETCH_HEAD:work/num/src4q" 2>/dev/null && P="$P work/num/src4q"   # 12-08 넘버링 자료(materials/4Q/넘버링 — tools/num_push.py)
   [ -n "$P" ] && git archive FETCH_HEAD $P | tar -x -C . || echo "cloud-materials에 그 과목 추출본 없음: $*"
 else
