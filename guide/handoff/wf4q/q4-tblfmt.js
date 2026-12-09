@@ -53,6 +53,6 @@ const res = await parallel(A.subjects.map(s => () => agent(`${B0}
 지시문 = guide/handoff/JB26_AUDIT_BRIEF.md 전부.
 
 과목 ${s.sid}(tools/${s.dir}/ · ${s.ko}) — **26판 JB 최종 감사 담당(JA · 독립)**: 지시문 항목 1~8 전부. 보고 work/${s.sid}/jb26/A_FINAL.md(끝나면 guide/handoff/trend4q/${s.sid}_A_FINAL.md로 복사).
-26판 쪽 그림은 전부 다시 봄(누락 감사가 첫째) · 고칠 수 있는 것은 지시문이 정한 파일에 직접 고침 · 문제가 없으면 '없음'.
+26판 쪽 그림은 전부 다시 봄(누락 감사가 첫째) · 고칠 수 있는 것은 지시문이 정한 파일에 직접 고침 · 문제가 없으면 '없음'.${s.note ? '\n과목 메모(이번 회차에 더 볼 것): ' + s.note : ''}
 최종 답 = schema(done = 항목 1~8·끝 검사까지 끝 · summary = 항목마다 '본 것 n · 문제 m · 고침 k' + ✗ 누락·✗ 글자(있으면 문항·쪽) · main_items = 메인 몫(누락·글자·표 {jb:}·공통 코드)·사용자 확인).`, O({ label: `JA:${s.sid}`, phase: 'JA', schema: DS })).then(r => ({ sid: s.sid, ok: !!(r && r.done), summary: r && r.summary.slice(0, 1200), main: (r && r.main_items || []).slice(0, 14) }))))
 return res.map((r, i) => r || { sid: A.subjects[i].sid, ok: false, summary: '실패(한도·오류) — 같은 args로 resume' })
