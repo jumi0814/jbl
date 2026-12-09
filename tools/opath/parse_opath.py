@@ -13,7 +13,7 @@ parse(ed, n) → 블록 [{'ed','sec','prof','num','pg','pg2','lines','skey','yr'
 import re, json, os
 BASE = J.JBX
 NPAGES = {'26': 37, '25': 32, '24': 16, '23': 39}   # 12-08 26판(2025 4Q 시험까지) — work/OPATH/jb26/R_JB26.md
-def rd(p): return open(p, 'rb').read().decode('utf-8', 'replace').replace('\r', '').replace('\x02', '')
+def rd(p): return open(p, 'rb').read().decode('utf-8', 'replace').replace('\r', '').replace('\x02', '-')   # 12-09 \x02 = 원본의 하이픈(추출본이 특수 하이픈을 이 글자로 냄 — 지우면 'beta-lactam' → 'betalactam')
 FOOT = {'임상구강악안면병리학', '-2026 4Q JB-', '-2025 4Q JB-', '-2024 4Q JB-', '-2023 4Q JB-'}
 def load(ed, n):
     lines = []

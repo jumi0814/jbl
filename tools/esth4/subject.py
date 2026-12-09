@@ -109,8 +109,6 @@ JBFIX = {
     '26|2025-4Q|22': _nl('강의자료 4 페이지의'),
     '26|2025-4Q|14': _nl('distolabial facet 를 파고', 'mesial groove 를 파고') + [('\ndistoproximal plate mesial groove 에 닿게', f'\n{_H}distoproximal plate\n{_H}mesial groove 에 닿게')],
 }
-JBFIX['26|2025-4Q|2'] = JBFIX.get('26|2025-4Q|2', []) + [('leucitereinforced', 'leucite-reinforced')]   # 12-09 26판 p.3 쪽 그림 = 'leucite-⏎reinforced' — 글층이 줄 끝 하이픈을 잃음(JB 원본 글자로 되돌림 · 공백 말고 글자를 고치는 단 한 곳 — 아래 _CHR_OK)
-_CHR_OK = {('leucitereinforced', 'leucite-reinforced')}
 import re as _re
 for _k, _v in JBFIX.items():   # 글자 불변 확인(공백·줄바꿈·U+2063 빼고 같아야 함)
-    for _o, _n in _v: assert (_o, _n) in _CHR_OK or _re.sub('[\\s' + _H + ']+', '', _o) == _re.sub('[\\s' + _H + ']+', '', _n), f'JBFIX 글자가 바뀜: {_k} {_o[:30]!r}'
+    for _o, _n in _v: assert _re.sub('[\\s' + _H + ']+', '', _o) == _re.sub('[\\s' + _H + ']+', '', _n), f'JBFIX 글자가 바뀜: {_k} {_o[:30]!r}'

@@ -365,6 +365,18 @@ def prof_inline(q):
         else: runs.append((p, [y]))
     if len(runs) == 1: return f'<b>{esc(runs[0][0])}</b>'
     return '<i class="yps">·</i>'.join(f'<b>{esc(p_)}</b><i class="ypy">{"·".join(str(y % 100).zfill(2) for y in ys_)}</i>' for p_, ys_ in runs)
+def prof_sum(q):
+    """12-09 기출 한눈표 '출제' 칸 글 — 출제한 해의 교수(연도별 표 YEAR_PROF가 강의 연결 교수와 다를 때만 바뀜 · 그 밖엔 전과 같은 글자)
+    PHARM4 DI: 26 담당 = 김우진이지만 25까지 출제 = 이윤실 — 한눈표 21행이 모두 '김우진'으로 뜨던 것(둘째 감사)"""
+    base = (q.get('prof') or '').split('(')[0].strip(); yp = [(y, p) for y, p in yp_of(q) if p]
+    if _prof_unknown(q): return ''
+    if not yp or all(p == base for _, p in yp): return esc(q['prof'])
+    runs = []
+    for y, p in yp:
+        if runs and runs[-1][0] == p: runs[-1][1].append(y)
+        else: runs.append((p, [y]))
+    if len(runs) == 1: return esc(runs[0][0])
+    return ' · '.join(f'{esc(p_)} {"·".join(str(y % 100).zfill(2) for y in ys_)}' for p_, ys_ in runs)
 def prof_chip(q):
     """교수 칩(굵게) — 해마다 교수가 다르면 '교수 25·24 · 교수 22'(최근 해 먼저)"""
     h = prof_inline(q)
@@ -1781,7 +1793,7 @@ for n_, L in enumerate(LEC + [None]):
         lk_ = (f'<button class="chip lec sumlk noann" data-golec="{Q2CARD[q["id"]][0]}:{Q2CARD[q["id"]][1]}" aria-label="정리본 카드로"></button>') if q['id'] in Q2CARD else ''
         vc_ = f"<div><span class='chip v-{q['v']}'>{VNAME[q['v']]}</span></div>" if q['v'] in ('diff', 'part', 'none') else ''
         nt_ = "<div class='note'>⚠ 아래 JB 답은 강의자료와 어긋납니다 — 문제를 눌러 ‘강의자료 대조’를 확인하세요.</div>" if q['v'] == 'diff' else ''
-        return (f'<tr class="{heat(len(q["yrs"]))}{" rep" if len(q["yrs"]) >= 2 else ""}" data-id="{q["id"]}"><th data-col="yr">{ybadge_sum(q)}<div class="small">{esc(q["prof"])}</div><span class="smk noann"><i class="mdot"></i><button data-smk="ok" aria-label="맞음"></button><button data-smk="ng" aria-label="틀림"></button><button data-smk="bm" aria-label="북마크"></button></span></th>'
+        return (f'<tr class="{heat(len(q["yrs"]))}{" rep" if len(q["yrs"]) >= 2 else ""}" data-id="{q["id"]}"><th data-col="yr">{ybadge_sum(q)}<div class="small">{prof_sum(q)}</div><span class="smk noann"><i class="mdot"></i><button data-smk="ok" aria-label="맞음"></button><button data-smk="ng" aria-label="틀림"></button><button data-smk="bm" aria-label="북마크"></button></span></th>'
                 f'<td class="qs" data-col="q">{go(q["id"], st_, cls="link sq", src="sum")}{bd_}{lk_}{vc_}</td><td data-col="ans">{nt_}<div class="lines">{ans_core(q)}</div></td></tr>')
     tr = ''.join(srow(q) for q in rows)
     sid_ = 'sm-' + (k if k else 'none'); SUMCHIPS.append((sid_, (sname_(L) if L else '대응 쪽 없음'), len(rows)))

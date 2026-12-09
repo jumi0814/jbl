@@ -13,7 +13,7 @@ import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.dir
 import re, json
 BASE = J.JBX
 NPAGES = {'24': 18, '23': 26}
-def rd(p): return open(p, 'rb').read().decode('utf-8', 'replace').replace('\r', '').replace('\x02', '')
+def rd(p): return open(p, 'rb').read().decode('utf-8', 'replace').replace('\r', '').replace('\x02', '-')   # 12-09 \x02 = 원본의 하이픈(추출본이 특수 하이픈을 이 글자로 냄 — 지우면 'beta-lactam' → 'betalactam')
 # 글층에 없는 그림 글(쪽 그림에서 읽음 — 표는 pdfium이 표 칸을 읽는 차례처럼 한 칸 한 줄)
 IMGTXT = {('24', 18): ['23. 입꼬리를 위로 올릴 때 작용하는 근육들을 쓰시오.',
                        'Levator anguli oris m.', 'Zygomaticus minor m.', 'Zygomaticus major m.',

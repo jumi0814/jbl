@@ -1337,7 +1337,7 @@ A: 보강 — p.38 중추억제의 중복 "벤조디아제핀 — GABAA 수용�
 M: 슬라이드 10: 상가작용(Additive effect) 1 + 1 = 2 — 같은 '합쳐짐'의 결과 축 이름. [[DI:10]]
 M: 변형 대비: 가장 위험한 조합 = 벤조디아제핀 + 오피오이드(호흡억제의 상가작용 — p.38) / 결과 축 = 상가(summation) · 기전 축 = 약력학적 — 두 이름 동시에(p.9). [[DI:38]] [[DI:9]]
 N: 24년 2번(괄호 (24)) · JB 앞면 = 26판 2024년 칸 2번(가장 최신 판) · 25판 해설 "Diazepam과 Zolpidem 모두 BDZ receptor에 결합해 CNS depression을 증가" — 답 같음.
-@DI03 | v=ok | lec=DI:11
+@DI03 | v=ok | lec=DI:11 | rel=DI13
 K: 정답: synergism — 페니실린이 {r:세포벽 합성 억제} → 아미노글리코사이드가 {r:리보솜에 도달} → 1 + 1 > 2.
 K: ⚠ 함정: 같은 쌍(젠타마이신 + 앰피실린)을 같은 수액에 섞으면 불활성 복합체 = 제제학적 상호작용({jb:DI13}).
 A: 일치 — 정답 요지 "synergism": p.11 상승작용(Synergism) 1 + 1 > 2 "두 약의 효과를 단순히 더한 것보다 큰 효과가 나타남 — 한 약이 다른 약의 작용을 가능하게 만들기 때문임" · 그림 "① 페니실린이 세포벽 합성 억제 · ② 아미노글리코사이드가 리보솜에 도달 → 단백질 합성 차단 → {r:정균 작용이 살균 작용으로 전환}됨". [[DI:11]]
@@ -1403,7 +1403,7 @@ A: 일치 — 정답 요지 "Histamine - Epinephrine": p.15 "아나필락시스 
 A: 보강 — p.13 ② 생리적 길항 "서로 다른 수용체에 작용하지만 결과가 반대임" 예 "히스타민 ↔ 에피네프린" · 이전 자료 "Epinephrine is an effective physiologic antidote to histamine overdose". [[DI:13]] [[DI5:31]]
 M: 변형 대비: 같은 쪽 다른 짝 = 심장 교감(β₁) ↔ 부교감(M₂) · 혈당 인슐린 ↔ 글루카곤·에피네프린({jb:DI18}) / 같은 히스타민이 같은 수용체에서 막히면 = 디펜히드라민(H₁ — 약력학적, p.36). [[DI:15]] [[DI:36]]
 N: 22년 8번(공통 보기 6쌍 · 괄호 없음) · 가장 최신 판 해설 = 이전 자료 p.3·31 — 답 같음.
-@DI12 | v=ok | lec=DI:12
+@DI12 | v=ok | lec=DI:12 | rel=DI17
 K: 정답: penicillin, beta lactamase inhibitor (보기에 없어 임의로 작성한 답안입니다.) — 'A 자체의 약리 작용은 없으나 B의 효용을 높임' = {r:증강작용(Potentiation)} 0 + 1 > 1.
 K: 구별: 상승작용은 둘 다 효과 있음(1 + 1 > 2) / 증강작용은 {r:한쪽만 효과} 있음.
 A: 일치 — 정답 요지 "penicillin, beta lactamase inhibitor": p.12 증강작용 "한쪽 약은 그 자체로는 효과가 없으나, 다른 약의 효과를 증가시킴 — 0 + 1 > 1의 관계임" · "클라불란산(clavulanic acid) 자체의 항균력은 거의 없음 → '0'에 해당하는 약물임". [[DI:12]]
@@ -1443,8 +1443,8 @@ A: 일치 — 정답 요지 "Antagonism(physiological)": p.15 "혈당 — 인슐
 A: 보강 — p.13 ② 생리적 길항 "서로 다른 수용체에 작용하지만 결과가 반대임 · 한쪽 계통이 올린 것을 다른 계통이 내림" 예 "인슐린 ↔ 글루카곤". [[DI:13]]
 M: 변형 대비: 같은 쪽 짝 = 심장 교감 β₁ ↔ 부교감 M₂ · 히스타민 ↔ 에피네프린({jb:DI11}) / 생리적(다른 수용체) vs 약력학적(같은 수용체) 구별. [[DI:15]] [[DI:16]]
 N: 21년 5번(괄호 없음) · 이전 자료(이윤실 25)에는 인슐린–글루카곤 예가 없음 — 26 p.13·15가 근거.
-@DI19 | v=ok | lec=DI:33
-K: 답의 뼈대: ① Penicillins + Probenecid — {r:Alteration of excretion}(세뇨관 분비 경쟁 → 반감기 증가) ② Warfarin + Barbiturate·Carbamazepine·Phenytoin — {r:Induction} of drug-metabolizing enzymes(와파린 농도 감소) ③ Diazepam + Cimetidine — {r:Inhibition of biotransformation}(디아제팜 축적·독성).
+@DI19 | v=ok | lec=DI:33 | rel=DI08,DI06,DI14
+K: 답의 뼈대: ① Penicillins + Probenecid — {r:Alteration of excretion}(세뇨관 분비 경쟁 → 반감기 증가) ② Warfarin + Barbiturate·Carbamazepine·Phenytoin — {r:Induction} of drug-metabolizing enzymes(와파린 농도 감소) ③ Diazepam + Cimetidine — {r:Inhibition of bio-transformation}(디아제팜 축적·독성).
 K: 외울 것: 표 꼴 = Drug A · Drug B · Mechanism · Procedures · Net effect on Drug A — '약물 A에 무슨 일이 생기나'를 쓰는 문항.
 A: 일치 — ① "Penicillins + Probenecid": p.32 "페니실린류 · 프로베네시드 · 유기산 수송체(OAT)를 두고 경쟁 → 페니실린의 세뇨관 분비가 억제됨 · 페니실린의 반감기 증가, 혈중 농도 상승". [[DI:32]]
 A: 일치 — ② "Warfarin + Barbiturate, Carbamazepine, Phenytoin": p.26 "기질 + 유도제 → 기질의 대사가 빨라짐 → 기질 농도 하강" · 유도제 "리팜핀, 카르바마제핀, 페니토인" · p.28 항경련제 "카르바마제핀, 페니토인, 페노바르비탈". [[DI:26]] [[DI:28]]

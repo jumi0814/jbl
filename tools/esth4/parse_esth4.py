@@ -10,7 +10,7 @@ parse(ed, n) → 블록 [{'ed','sec','prof','num','pg','pg2','lines'}] — sec =
 import re, json
 BASE = J.JBX
 NPAGES = {'26': 19, '25': 16, '24': 18, '23': 15}   # 12-08 26판(2025 4Q 시험까지 · 19쪽)
-def rd(p): return open(p, 'rb').read().decode('utf-8', 'replace').replace('\r', '').replace('\x02', '')
+def rd(p): return open(p, 'rb').read().decode('utf-8', 'replace').replace('\r', '').replace('\x02', '-')   # 12-09 \x02 = 원본의 하이픈(추출본이 특수 하이픈을 이 글자로 냄 — 지우면 'beta-lactam' → 'betalactam')
 def load(ed, n):
     lines = []
     for i in range(1, n + 1):

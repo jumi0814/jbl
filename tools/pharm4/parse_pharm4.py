@@ -10,7 +10,7 @@ import re, json
 BASE = J.JBX
 DIRS = {'26': 'PHARM4_2026', '25': 'PHARM4_2025', '24': 'PHARM4_2024', '23': 'PHARM4_2023', '25q3': 'PHARM_2025', '24q3': 'PHARM_2024', '23q3': 'PHARM_2023'}
 def jbdir(ed): return f'{BASE}{DIRS[ed]}'
-def rd(p): return open(p, 'rb').read().decode('utf-8', 'replace').replace('\r', '').replace('\x02', '')
+def rd(p): return open(p, 'rb').read().decode('utf-8', 'replace').replace('\r', '').replace('\x02', '-')   # 12-09 \x02 = 원본의 하이픈(추출본이 특수 하이픈을 이 글자로 냄 — 지우면 'beta-lactam' → 'betalactam')
 def load(ed, n):
     lines = []
     for i in range(1, n + 1):

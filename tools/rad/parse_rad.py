@@ -14,7 +14,7 @@ import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.dir
 import re, json
 BASE = J.JBX
 NPAGES = {'26': 37, '25': 30, '24': 48, '23': 58}
-def rd(p): return open(p, 'rb').read().decode('utf-8', 'replace').replace('\r', '').replace('\x02', '')
+def rd(p): return open(p, 'rb').read().decode('utf-8', 'replace').replace('\r', '').replace('\x02', '-')   # 12-09 \x02 = 원본의 하이픈(추출본이 특수 하이픈을 이 글자로 냄 — 지우면 'beta-lactam' → 'betalactam')
 def load(ed, n=None):
     lines = []
     for i in range(1, (n or NPAGES[ed]) + 1):
