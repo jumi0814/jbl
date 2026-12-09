@@ -69,7 +69,7 @@ MENT_ALL = ('22년 멘트: "2019년까지 있던 윤혜정 교수님의 상악�
             '24년 멘트: "전통적으로 4큐에만 기말고사를 보았던 과목이었고 전반적으로 짤 경향이 강합니다" · "의대 내과 교수님들이 했던 강의들이 올해 강의계획 목록에는 증례 토의로 써져 있어" / '
             '25년 멘트: "수업 구성이 작년과는 꽤나 달라졌습니다" · "전반적으로 복원 상태가 좋지 않고 미복원 문제가 많은 것으로 추정됩니다. 따라서 번호 순서대로 복원하는 것은 의미가 없다고 판단, 수업별로 문제를 묶어서 정리했습니다" · '
             '"이외 교수님들도 과거 기출에서 종종 출제하는 것으로 파악되어 과거 기출까지 남겨두었습니다" / '
-            '26년 멘트: "26년 교수님이 전반적으로 수정되었습니다" · "이에 전반적으로 탈이 예상됩니다" · "4Q에는 JB 제작 시점까지 1회밖에 수업하지 않았습니다. 다만 학습에 도움이 되도록 기존 JB 문제는 남겨두도록 하였습니다" · '
+            '26년 멘트: "교수님이 전반적으로 수정되었습니다" · "이에 전반적으로 탈이 예상됩니다" · "4Q에는 JB 제작 시점까지 1회밖에 수업하지 않았습니다. 다만 학습에 도움이 되도록 기존 JB 문제는 남겨두도록 하였습니다" · '
             '"(탈문제의 대부분은 복원상태가 굉장히 불량합니다. 별도의 서술이 없어도 짤이 아닌경우 학습부 임의제작문제라고 생각하시면 되겠습니다.)"')
 NOIMG_PAGES = {}   # 12-05 사용자 '묻지 말고 그냥 다 공개' — 보류 풀림(옛 ODT5 1) · 옛 글: 11-29 ODT = 26 파일 → 25 표지는 ODT5 p.1(26 표지는 작성 담당이 다시 확인)
 #   # 교수님 본인 연락처 쪽(RULES 8) — 25 Odontogenic tumor 표지에 이삭 교수님 전자우편 주소(글·OCR 검색 '@'·전화·Tel·010 — 다른 쪽 없음) · 공개 여부는 사용자 확인
@@ -116,7 +116,12 @@ JBFIX = {'D02': [('다음 질문에\n답하시오.(21,19,17)', '다음 질문에
          'D03': _nl('Multilocular radiolucency: Ameloblastoma', 'Unilocular radiolucency: Unicystic', 'Uni- or multilocular radiolucency with'),
          'C02': _nl('1 Thin', '2 Uniform', '3 Palisaded', '4 Flattened', '5 Flat interface', '6 Small satellite') + [('epithelial cells:\ncorrugated appearance', 'epithelial cells: corrugated appearance')],
          'C03': [('보기: periapical cyst\nresidual cyst\ndentigerous cyst\nameloblastoma\ngingival cyst\nnasopalatine canal cyst\nnasolabial cyst\n답',
-                  f'보기: periapical cyst\n{_H}residual cyst\n{_H}dentigerous cyst\n{_H}ameloblastoma\n{_H}gingival cyst\n{_H}nasopalatine canal cyst\n{_H}nasolabial cyst\n답')] + _nl('가성 –', '치성 -', '비치성 –')}
+                  f'보기: periapical cyst\n{_H}residual cyst\n{_H}dentigerous cyst\n{_H}ameloblastoma\n{_H}gingival cyst\n{_H}nasopalatine canal cyst\n{_H}nasolabial cyst\n답')] + _nl('가성 –', '치성 -', '비치성 –'),
+         # 12-09 JA(26판 최종 감사) — 공백·줄바꿈만: 26판 p.8 답 세 줄(정의 / 임상명 / 조직병리학적 특징)이 한 줄로 뭉침 · 24판 사본도 같은 꼴
+         'O01': _nl('가장 빈번한 병소의 임상명', '가장 많은 병소의 임상명', '조직병리학적 특징 : hyperkeratosis, acanthosis', '가장 빈번한 질환 : Leukoplakia'),
+         # 12-09 JA — 26판 p.10-11 답 아래 세포 이름 머리 줄이 앞 줄 끝에 붙음('…전반 Foreign body giant cell' · '…등 Touton giant cells') · 📜 과거 칸 사본 '보기 n)' 머리도
+         'G01': _nl('Foreign body giant cell', 'Langerhans giant cell', 'Touton giant cells', 'Reed Sternberg cell', 'Osteoclast type giant cell',
+                    'Warthin-Finkeldey giant cell', '보기 4)', '보기 3)', '보기 6)', '> 종류')}
 
 # 11-16 JBV — 깨진 글자: 23판 p.16-17 M07 사본 글머리 U+100093(쪽 그림 □) · 24판 p.6 I05 사본 '؀리성'(U+0600 · 쪽 그림·25판 같은 자리 = 박리성) — build4 SYMPUA에 더해짐
 SYMPUA = {'\U00100093': '□', '\u0600': '박'}

@@ -18,7 +18,12 @@ def parse(p):
         elif l.startswith('R:'): cur['R'].append([c.strip() for c in l[2:].split(' | ')])
         elif l.startswith('N:'): cur['N'].append(l[2:].strip())
     return T
-nz = lambda c: re.sub(r'\s+', '', re.sub(r'\s+[/·]\s+', '', c))
+MK = re.compile(r'\{[rnuek]:|\}(?!\})|\*\*|==')   # 12-09 표시를 닫고 다시 연 것({n:A · B} → {n:A} / {n:B})은 낱말이 그대로 — 표시 기호는 빼고 견줌({jb:}·{f:}·[[…]]는 그대로 견줌)
+KEEP = re.compile(r'\{(?:jb|f):[^{}]*\}')
+def nz(c):
+    hold = []; c = KEEP.sub(lambda m: hold.append(m.group(0)) or f'\x00{len(hold) - 1}\x00', c)
+    c = MK.sub('', c); c = re.sub(r'\x00(\d+)\x00', lambda m: hold[int(m.group(1))], c)
+    return re.sub(r'\s+', '', re.sub(r'\s+[/·]\s+', '', c))
 def kind(o, n):
     if o == n: return 'same'
     if nz(o) == nz(n): return 'fmt'
