@@ -16,6 +16,7 @@ for S in SIDS:
             for a, b in zip(L, L[1:]):
                 if not a or not b or reflow.STARTER.match(b) or reflow.LABEL.match(b): continue
                 if re.search(r'[.?!:：;)\]”"…]$', a): continue
+                if re.match(r'^\((?:이전|과거|옛)\s*답\s*[:：]', b): continue   # 12-10 '(이전 답:' = 옛 답 묶음의 머리 줄(새 줄이 맞음 — GERI4 3Q JB 24판 Y01·Y02·Y04: 앞 줄은 출처 줄)
                 if CONT_END.search(a) or re.match(r'^[a-z「『(]', b): k = '이어질 줄'
                 else: continue
                 if (S, q, a, b) in seen: continue   # 12-08 같은 카드의 같은 글 쌍은 한 번만(새 판 사본 상자가 늘 때마다 같은 나열·표 줄이 다시 세어지던 것 — ESTH4 C06·P07)
