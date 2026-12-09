@@ -20,11 +20,11 @@
 # 표지
 - Advances and New Approaches in Endodontic Microsurgery : Targeted Endodontic Micro-Surgery {u:(TEMS)}
 - Department of Conservative Dentistry · {u:Kee-Yeon Kum, DDS, PhD} · SNUDH(그림: 계획 소프트웨어 — 3D 모형 위 원통 · CBCT 단면의 trephine 경로).
-- {n:TEMS는 CBCT와 디지털 스캔으로 수술 위치·방향·깊이를 미리 설정하고, 가이드와 trephine bur로 표적 치근단에 접근하는 술식 · 전통적 치근단 수술부터 TEMS의 근거와 한계까지}.
+- {n:TEMS는 CBCT와 디지털 스캔으로 수술 위치·방향·깊이를 미리 설정하고, 가이드와 trephine bur로 표적 치근단에 접근하는 술식}.
 F: 1
 # Lecture Outlines
 - ① Historical evolution of endodontic surgery ② {u:Traditional- vs. Micro-surgery vs. TEMS} ③ {u:TEMS technique: Literatures review} ④ {u:Stress distribution on resected root end after TEMS: FEA study} ⑤ {u:Clinical case presentation} ⑥ Concluding remarks
-- {n:강의 흐름: 근관 수술의 역사 → 전통적 수술·현미경 수술·TEMS 비교 → 가이드 제작과 정확도 연구 → 실제 증례 → 치근단 절제 후 응력 분포(FEA) → 임상적 전망 · 각 술식의 차이와 적용 증례를 구분할 것}.
+- {n:강의 흐름: 근관 수술의 역사 → 전통적 수술·현미경 수술·TEMS 비교 → 가이드 제작과 정확도 연구 → 실제 증례 → 치근단 절제 후 응력 분포(FEA) → 임상적 전망}.
 F: 2
 M: 정의: TEMS = {r:Targeted Endodontic Micro-Surgery} — {n:CBCT·디지털 스캔으로 위치·방향·깊이를 미리 정하고 가이드·trephine bur로 표적 치근단 접근}
 M: 목차 6: ① Historical evolution of endodontic surgery ② {u:Traditional- vs. Micro-surgery vs. TEMS} ③ {u:TEMS technique: Literatures review} ④ {u:Stress distribution on resected root end after TEMS: FEA study} ⑤ {u:Clinical case presentation} ⑥ Concluding remarks
@@ -76,7 +76,7 @@ F: 7
 - ① {r:Ultrasonic instrumentation} ② {r:Micro-instruments} ③ {r:Surgical microscope} ④ {r:Calcium silicate cement} ⑤ {r:Surgical handpiece} ⑥ {r:CBCT machine}
 - 사진: ultrasonic tip 6개 · micro mirror · 수술현미경 · EndoSequence BioCeramic Root Repair Material · surgical handpiece(Air · H2O) · CBCT 장비.
 - 같은 과목 다른 강의(임플란트 프로토콜) 22년 기출 {jb:I02} 'endodontic surgery의 evolutionary event에 기여한 것' 답 = Microscope · Ultrasonic surgery tip · MTA · Cone-Beam CT — 이 6개 중 4개와 같은 축.
-- {n:초음파 팁·미세수술기구·수술현미경·calcium silicate cement(MTA 등)·전용 핸드피스·CBCT의 도입이 현대 치근단 미세수술의 정확도와 예후를 향상 · 교수님 설명: 최근 단기 성공률 90% 이상 보고}.
+- {n:초음파 팁·미세수술기구·수술현미경·calcium silicate cement(MTA 등)·전용 핸드피스·CBCT의 도입이 현대 치근단 미세수술의 정확도와 예후를 향상 · 최근 단기 성공률은 90% 이상}.
 F: 8
 M: 역형성 비교: Traditional = {r:Bur} · bevel {r:45°} / Micro = {r:Ultrasonic} tip · bevel {r:6°} · 역와동 {r:4 mm}
 M: New Golden Age 6: ① Ultrasonic instrumentation ② Micro-instruments ③ Surgical microscope ④ Calcium silicate cement ⑤ Surgical handpiece ⑥ CBCT machine
@@ -148,7 +148,7 @@ F: 13
 F: 14
 # Microsurgery Case
 - Post-op → {u:Post-15 Yrs}(하악 구치 치근단 치유).
-- {n:현미경 수술에서 치근단 절제면을 관찰하며 필요 시 염색해 crack·isthmus·미처리 근관을 찾음 · 정확한 역와동 형성과 MTA 역충전 뒤 15년 경과 치유}.
+- {n:현미경 수술에서 치근단 절제면을 관찰하며 필요 시 염색해 crack·isthmus·미처리 근관을 찾음 · 정확한 역와동 형성과 MTA 역충전 후 15년 장기 추적에서 치유가 확인된 증례}.
 F: 15
 M: Bevel 의의: {r:acute bevel}에 노출된 dentinal tubules = {r:reinfection route}(근관에 infection source가 남을 때)
 M: Incorrect root end preparation 3: ① {r:Incomplete root resection} ② {r:Acute bevel} ③ {u:Wrong retro-preparation}
@@ -176,7 +176,7 @@ P: {e:{n:"[시험 출제 언급] Traditional vs Microsurgery vs TEMS 비교표�
   - {u:Comparison of Traditional Root-end Surgery and Endodontic Microsurgery"}
   - {u:Frank C. Setzer · Sweta B. Shah · Meetu R. Kohli · Bekir Karabucak · Syngcuk Kim · J Endod 2010;36:1757–1765}
 - {u:"Success rates showed 59% positive outcome for traditional root-end surgery and 94% for Microsurgery."}
-- {n:전통적 수술은 골삭제 약 10 mm·bevel 45~65°·bur/아말감 등 · EMS와 TEMS는 보통 골삭제 4 mm 미만·bevel 10° 미만·초음파/MTA 등 · 성공률 약 59% vs 94% 및 TEMS ≥94%}.
+- {n:전통적 수술은 골삭제 약 10 mm·bevel 45~65°·bur/아말감 등 · EMS와 TEMS는 보통 골삭제 4 mm 미만·bevel 10° 미만·초음파/MTA 등 · 성공률: Traditional 약 59%, EMS 94%, TEMS ≥94%}.
 E: T01 | 25·24·23·21·19년 서술 "Endodontic microsurgery 와 TEM 을 비교하시오 (10 점)"(24년까지 'Conventional endo, microsurgical technique, targeted endodontic microsurgery를 비교하시오') → 세 술식(Traditional (macro) surgery · Microsurgery · TEMS) 10행: ① Ostectomy size: Large (10mm) · Small (<4mm) · Small (<4mm), One block removal ② Bevel angle degree: Large (45~65°) · Small (<10°) · Half-circle ③ Root surface inspection: None · Always · Always ④ Isthmus identification: Nearly impossible · Easy · Easy ⑤ Retro preparation: Microhandpiece (bur) · Ultrasonic tip · Ultrasonic tip ⑥ Root end filling: Imprecise · Precise · Precise ⑦ Obturation material: Amalgam/Super EBA/resin · MTA/Bioceramics · MTA/Bioceramics ⑧ Sutures: 4-0 silk/1 week removal · 5-0 monofilament/2~3 days removal · 5-0 monofilament/2~3 days removal ⑨ Success rate: 59% · 94% · ≥ 94% ⑩ X-ray type/mode: Periapical/panorama · Small FOV CBCT · Medium FOV CBCT/splint — 위 표 10행과 같음(26 슬라이드 글 그대로) · 24·25년은 TEMS와 Microsurgery 둘만 비교(JB 25·26판 학습부 메모) ⚠ 함정: JB 답만 ⑦ Traditional 칸에 'resin'을 더함(슬라이드 Amalgam/Super EBA) · TEMS bevel은 각도 수치가 아니라 Half-circle
 F: 16
 # 변형 대비 — 두 술식씩
@@ -331,10 +331,10 @@ M: 그 밖 수치: Clinical measurement time 85 → 39 s · Total operation time
 = 한계: ① {r:Limited intraoral space}(Only straight path · 가이드 두께 · 입술·뺨 · 구치부) ② {r:Improper irrigation} → irrigation port ③ {r:Accuracy of surgical template}(CBCT 산란 · alginate 기포) ④ {r:expensive treatment fee} ⑤ {r:Small cavity opening}
 # Targeted Endodontic Micro-Surgery(TEMS) — 가이드
 - 사진: 모형 위 가이드(옆 원통 port) · 가이드 단독(아래 port · 열린 홈) — Implant Planning 화면 위.
-- {n:CBCT의 DICOM 데이터와 구강 스캔의 STL 데이터를 중첩해 수술 가이드 제작 · 모델·가이드·drill port = trephine이 들어갈 진입점과 방향을 일정하게 유지}.
+- {n:CBCT의 DICOM 데이터와 구강 스캔의 STL 데이터를 중첩해 수술 가이드 제작 · 가이드의 drill port는 trephine의 진입점과 방향을 일정하게 유지}.
 F: 28
 - 26 수업 화면 촬영 3쪽: CBCT 계획 화면(병소 · 피질골 · trephine 경로 · 2.43mm · 1.00mm 거리 표시) · 3D 모형 위 원통 · 가이드 모형 사진.
-- {n:CBCT 상에서 치근단 병소와 피질골을 확인하고 trephine 접근 경로·방향·예상 깊이를 가상 설정 · 3차원에서 진입점과 치근단 위치를 함께 확인 · 원통형 포트 = trephine 이동 방향 제한 · 하단 개방 부위 = 냉각·세척 통로}.
+- {n:CBCT 상에서 치근단 병소와 피질골을 확인하고 trephine 접근 경로를 가상으로 설정 · 단면 영상에서 드릴의 방향과 예상 깊이를 계획 · 3차원에서 진입점과 치근단 위치를 함께 확인 · 원통형 포트 = trephine 이동 방향 제한 · 하단 개방 부위 = 냉각·세척 통로}.
 F: 29, 30, 31
 # Limitations of TEMS — 공간·세척
 - ① Limited intraoral space for the surgical guide and the handpiece:
@@ -372,7 +372,7 @@ M: 한계 비용·창: {r:expensive treatment fee}(CBCT · 3D software · 3D pri
 = TEMS surgery case at lower left first premolar failed by {r:C-shaped root canal} — {u:5 Yrs F/U} / {n:수술 순서: CBCT 계획 → 가이드 장착·trephine 단계적 절삭 → 원형 경계 → 블록 들어냄 → 절단면 근관·isthmus 확인 → 역충전}
 # 증례 — 5 Yrs F/U
 - TEMS surgery case at lower left first premolar failed by {r:C-shaped root canal}: 방사선 사진 {u:5 Yrs F/U}.
-- {n:하악 좌측 제1소구치의 C-shaped 근관과 연관된 실패 증례를 TEMS로 수술 · 이어지는 동영상 사진에서 수술 가이드 적용·trephine 절제·블록 제거·절제면 처리를 확인}.
+- {n:하악 좌측 제1소구치의 C-shaped 근관과 연관된 실패 증례를 TEMS로 수술 · 5년 추적 증례 · 수술 순서: 가이드 적용 → trephine 절제 → 블록 제거 → 절제면 처리}.
 F: 35
 # {n:수술 동영상 장면 풀이(26 수업 화면 촬영 11쪽)}
 - 3D 영상(CBCT 단면) — 병소의 위치와 피질골 두께를 먼저 확인 → 가이드와 trephine으로 접근할 위치 계획(p.36).
@@ -385,7 +385,7 @@ F: 35
 - 절단면 확대 관찰 — 남은 감염 조직과 역와동 형성 위치 · 근관 연결 부위를 역와동 형성 때 함께 고려(p.43).
 - 절제면·주변 육아조직 정리 → 역충전 부위 준비 — TEMS라도 one-block 절제만으로 끝나지 않고 절단면 확인·세척·역충전이 뒤따름(p.44).
 - MTA 등 calcium silicate cement 역충전 — 치근단 밀폐가 수술 성공을 좌우(p.45).
-- 수술 후 영상 — 이후 방사선 추적 검사로 치유를 장기 평가(p.46).
+- 수술 후 방사선 영상 — 이후 방사선 추적 검사로 치유를 장기 평가(p.46).
 F: 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46
 M: 증례: lower left first premolar failed by {r:C-shaped root canal} → TEMS → {u:5 Yrs F/U}
 M: 26 필기(p.36-46): ① CBCT로 접근 위치 계획 ② 가이드 장착·trephine 단계적 절삭(irrigation) ③ 원형 경계 확인 ④ 블록 들어냄(osteotomy + root-end resection 한 블록) ⑤ 절단면 근관·isthmus 확인 ⑥ 육아조직 정리·역와동 ⑦ MTA 역충전 ⑧ 방사선 추적
