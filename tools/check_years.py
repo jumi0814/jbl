@@ -15,7 +15,7 @@ def cand(g):
     if re.search(r'\d\s*-\s*\d', g2) and len(vs) == 2: vs = list(range(min(vs), max(vs) + 1))
     return vs
 
-KNOWN = {('RAD', 'D02'): {'10', '11'}}   # 11-16 RAD D02 '(10)의 측정은 최대화하고 (11)의 측정은 최소화' = 빈칸 번호(연도 아님 · 24·23판 사본도) — JBV 확인
+KNOWN = {('RAD', 'D02'): {'10', '11'}, ('GERI4', 'Y01'): {'18, 17', '17'}, ('GERI4', 'Y04'): {'18, 17', '17'}, ('GERI4', 'Y06'): {'17'}}   # 11-16 RAD D02 '(10)의 측정은 최대화하고 (11)의 측정은 최소화' = 빈칸 번호(연도 아님 · 24·23판 사본도) — JBV 확인 · 12-10 GERI4 Y(3Q JB 23판 괄호 = 학번 → +2 = 20·19 — 3Q GERI와 같은 '학번?' · assemble tag_years_q3)
 
 def main(sids):
     bad = 0
