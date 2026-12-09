@@ -1474,8 +1474,34 @@ def cell(c):
     fh = ('<div class="tfigs noann">' + ''.join(_tfig(m) for m in figs_) + '</div>') if figs_ else ''
     if figs_ and not c: return fh
     parts = lecparse._rebalance(lecparse.split_top(c, ' / '))   # 괄호·{r:…} 안의 ' / '는 나누지 않고, 조각을 넘는 표시는 짝을 맞춤
-    if len(parts) <= 1: return lecparse.inline(c, ctx) + fh
-    return ''.join(f'<div class="ci">{lecparse.inline(x, ctx)}</div>' for x in parts) + fh
+    # 12-09 사용자 '정리표가 … 너무 줄바꿈 없어서 읽기 쉽지 않아' — 칸 안 ①②③ 나열(차례대로 · 괄호·{…} 밖)은 번호마다 한 줄(글자는 그대로 — 원고는 안 바꿈)
+    lines = []
+    for x in parts:
+        e = _cell_enum(x)
+        if e: lines += [(y, 'ci cin' if y[:1] in CIRC_ALL20 else ('ci cit' if len(parts) == 1 else 'ci')) for y in e]
+        else: lines.append((x, 'ci'))
+    if len(lines) <= 1: return lecparse.inline(c, ctx) + fh
+    return ''.join(f'<div class="{k}">{lecparse.inline(x, ctx)}</div>' for x, k in lines) + fh
+CIRC_ALL20 = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳'
+def _cell_enum(x):
+    """칸 글 x에서 ①②③…이 차례대로(①부터 · 앞이 빈칸이거나 맨 앞 · 괄호·{…}·[[…]] 밖) 2개 이상이면 [머리말?, ① …, ② …] — 아니면 None. 짧은 나열(① A ② B ③ C)은 한 줄 그대로."""
+    pos = []; want = 0; dp = 0; par = 0; sq = 0
+    for i, ch in enumerate(x):
+        if ch == '{': dp += 1
+        elif ch == '}': dp = max(0, dp - 1)
+        elif ch == '(': par += 1
+        elif ch == ')': par = max(0, par - 1)
+        elif ch == '[': sq += 1
+        elif ch == ']': sq = max(0, sq - 1)
+        elif want < 20 and ch == CIRC_ALL20[want] and not dp and not par and not sq and (i == 0 or x[i - 1] == ' ') and not (i + 1 < len(x) and x[i + 1] in CIRC_ALL20):
+            pos.append(i); want += 1
+    if len(pos) < 2: return None
+    its = [x[a:b].strip() for a, b in zip(pos, pos[1:] + [len(x)])]; head = x[:pos[0]].strip()
+    pl = [len(lecparse._plain(re.sub(r'\[\[[^\]]*\]\]', '', y))) for y in its]
+    if max(pl) <= 12 and sum(pl) <= 52: return None   # 낱말 나열은 한 줄이 더 읽기 좋음
+    if len(its) == 2 and sum(pl) < 40: return None
+    out = lecparse._rebalance(([head] if head else []) + its)
+    return out if len(out) == len(its) + (1 if head else 0) else None
 def cell0(c):
     """12-08 표 첫 칸(행 머리 — 영상 표의 '병소' 칸)에도 표 칸 그림 — 글은 옛 그대로 inline, 그림은 뒤에(첫 칸은 ' / ' 줄 나눔을 하지 않던 그대로)"""
     if '{f:' not in c: return lecparse.inline(c, ctx)

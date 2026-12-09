@@ -3,7 +3,7 @@
 <title>JBL 허브 · 3학년 4쿼터</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="JBL 허브"><meta name="theme-color" content="#FFFFFF"><link rel="apple-touch-icon" href="icon-192.png">
 <script>window.__RK_LOADED=true;/* 예전 HUB로 열어도 도구가 이중으로 뜨지 않게 함 — 이 파일은 도구를 내장 */
-window.__JBLQ=[];window.JBLHUB={build:"4e86ce63",register:function(p){__JBLQ.push(['p',p]);},images:function(i,o,c){__JBLQ.push(['i',i,o,c]);},legacy:function(i,o){__JBLQ.push(['l',i,o]);}};</script>
+window.__JBLQ=[];window.JBLHUB={build:"91b82840",register:function(p){__JBLQ.push(['p',p]);},images:function(i,o,c){__JBLQ.push(['i',i,o,c]);},legacy:function(i,o){__JBLQ.push(['l',i,o]);}};</script>
 
 <style>
 :root{--paper:#F4F1ED;--card:#FFFFFF;--ink:#1A1815;--sub:#706C65;--line:#E0DCD7;--hero1:#0F4B4A;--hero2:var(--hero1);--acc:#0F5C5A;--accbg:#F1EEEA;--accb:#D8D4CE;--acct:#393734;
@@ -96,7 +96,7 @@ h4.sh{font-size:15px;font-weight:800;color:var(--head);margin:16px 0 6px;padding
 /* 표 */
 .tblwrap{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:18px}.tbt{font-size:18px;font-weight:700;margin-bottom:10px}summary.tbt{cursor:pointer}.tscroll{overflow-x:auto}
 table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px}th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}tr>*:first-child{border-left:1px solid var(--line)}thead th{border-top:1px solid var(--line);background:var(--accbg);color:var(--acct);font-size:13px}
-tbody th{background:#FAF8F4;font-weight:700;min-width:104px}tbody tr:nth-child(even) td{background:#FFFFFF}.ci{position:relative;padding-left:11px;margin:2px 0}.ci::before{content:"";position:absolute;left:1px;top:.72em;width:4px;height:4px;border-radius:50%;background:#B5B1AA}
+tbody th{background:#FAF8F4;font-weight:700;min-width:104px}tbody tr:nth-child(even) td{background:#FFFFFF}.ci{position:relative;padding-left:11px;margin:2px 0}.ci::before{content:"";position:absolute;left:1px;top:.72em;width:4px;height:4px;border-radius:50%;background:#B5B1AA}.ci.cin{padding-left:1.4em;text-indent:-1.4em}.ci.cin::before{display:none}.ci.cin>*{text-indent:0}td>.ci.cit{padding-left:0}td>.ci.cit::before{display:none}
 table.sum tr.h2 th{background:#F9E3DF}table.sum tr.h1 th{background:#FBF1D2}td.qs{font-weight:600}.only-rep tr:not(.rep){display:none}.only-rep thead tr{display:table-row}
 
 #stage.wide{max-width:1560px}
@@ -2762,7 +2762,7 @@ function toastErr(it){const w=$('#toasterr');if(!w)return;if(it.id){const o=docu
 /* build4가 docs/packs에 있는 팩 목록으로 바꿔 넣음 — 없는 팩은 불러오지 않음(404 방지) · null이면 전부 시도 */
 const READY=["OMS2", "CONS4", "IMPL4", "ANAT4", "HINS", "GERI4", "PHARM4", "RAD", "OPATH", "ESTH4"];
 /* 판 — HUB_BUILD(허브 코드 지문)는 모든 팩의 p.build와 같아야 함. PV = 팩 내용 지문(?v= 캐시 무효화 · F5) */
-const HUB_BUILD="4e86ce63",PV={"OMS2": "6e5e81f6", "CONS4": "865cf590", "IMPL4": "a7334e85", "ANAT4": "fa16dbb6", "HINS": "d6bcf347", "GERI4": "c112fc56", "PHARM4": "36a2e853", "RAD": "3568da37", "OPATH": "7a8e5d9c", "ESTH4": "d91dd503"},PSZ={"OMS2": 3.5, "CONS4": 3.5, "IMPL4": 3.7, "ANAT4": 2.8, "HINS": 10.3, "GERI4": 3.5, "PHARM4": 6.2, "RAD": 8.9, "OPATH": 8.2, "ESTH4": 5.3};   /* PSZ = 팩 크기(MB, 첫 방문 진행 표시) */let STALE=false;
+const HUB_BUILD="91b82840",PV={"OMS2": "59b5cfcd", "CONS4": "37d4d96f", "IMPL4": "55e49801", "ANAT4": "07db71ca", "HINS": "98661079", "GERI4": "184771f8", "PHARM4": "1ff8b64f", "RAD": "c431679d", "OPATH": "1e27a3e2", "ESTH4": "10f065ed"},PSZ={"OMS2": 3.5, "CONS4": 3.5, "IMPL4": 3.7, "ANAT4": 2.8, "HINS": 10.3, "GERI4": 3.5, "PHARM4": 6.2, "RAD": 8.9, "OPATH": 8.2, "ESTH4": 5.3};   /* PSZ = 팩 크기(MB, 첫 방문 진행 표시) */let STALE=false;
 const SUBJECTS=QC.subjects;   /* ux3 G3 셋째 값 = 짧은 이름(메뉴·홈 표·달력) */
 const PACKS={},IMGS={},imgWait={},LOADED={},IMGCH={},IMGNET={},IMGUSE=[];   /* 11-11 W3 IMGCH 묶음 → 그 묶음이 넣은 키 · IMGNET 네트워크로 받은 묶음(다시 받을 수 있는 것만 비움) · IMGUSE 최근에 쓴 강의 묶음(앞이 최근) */let CUR={s:null,d:null,t:null},MK={ok:{},ng:{},bm:{}};
 /* 채점 기록 mk.<S> = {ok:{id:1}, ng:{…}, bm:{…}} — 옛 형식({ok,ng}만)·깨진 값도 안전하게 */
