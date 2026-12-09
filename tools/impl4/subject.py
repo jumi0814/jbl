@@ -85,4 +85,14 @@ _AC = _nl('Cyclo-oxygenenase-1', 'Aspirin', 'P2T2 inhibitors', 'Ticlopidine', 'P
           '2)Anti-coagulation', 'Vitamin K antagonist', 'Warfarin', 'Direct thrombin', 'Dabigatran', 'pardax', 'Factor Xa inhibitors', 'Apixaban', 'Heparins', 'Unfractionated', 'Fibrinolytics', 'Ateplase')
 # 12-08 JR: G02 앞면(26판 2025년 18번) 답 네 칸이 '(2)' 뒤에서 끊김 → 칸마다 한 줄(공백·줄바꿈만)
 _G02 = [('(old bone), (2)\nSecondary stability(new bone), (3) Stability\ndip, (4) Total', f'(old bone),\n{_H}(2) Secondary stability(new bone),\n{_H}(3) Stability dip,\n{_H}(4) Total')]
-JBFIX = {'C01': _AC, 'C07': _AC, 'G02': _G02}
+# 12-09 JA: C01 앞면(26판 2025년 2번) 해설 표가 글층에서 열을 잃어 한 덩어리 → 표 한 행 = 한 줄(계열 머리 + 약 이름 · 공백·줄바꿈만 — 26판 2쪽 그림 행 그대로)
+#   · P08(26판 2025년 16번) 문제 '(B)⏎surgery로' 문장 중간 끊김 → 이어 붙임. '26|2025|2'는 'C01'(_AC — 25판 표)보다 앞에 둠(먼저 26판 글을 고쳐야 _AC가 건드리지 않음)
+_C01_26_ROWS = [['구분 작용 기전 / 약물', '군', '주요 약물명'], ['1) Anti-platelet', 'agents', '(항혈소판제)'], ['COX-1 inhibitors Aspirin, Triflusal'],
+                ['P2Y12 inhibitors Ticlopidine,', 'Clopidogrel', '(Plavix), Prasugrel,', 'Ticagrelor'], ['PDE-3 inhibitors Cilostazol,', 'Dipyridamole'],
+                ['GP IIb/IIIa', 'inhibitors', 'Abciximab,', 'Eptifibatide,', 'Tirofiban'], ['PAR-1 inhibitors Atopaxar,', 'Vorapaxar'], ['2) Anticoagulation', 'agents', '(항응고제)'],
+                ['Vitamin K', 'antagonist', 'Warfarin'], ['Direct thrombin', 'inhibitors', 'Dabigatran', '(Pradaxa),', 'Bivalirudin,', 'Argatroban'],
+                ['Factor Xa', 'inhibitors', 'Apixaban (Eliquis),', 'Edoxaban (Lixiana),', 'Rivaroxaban', '(Xarelto)'],
+                ['Heparins Unfractionated', 'heparin,', 'Enoxaparin,', 'Dalteparin,', 'Bemiparin,', 'Nadroparin,', 'Parnaparin'],
+                ['Fibrinolytics &', 'Others', 'Alteplase,', 'Urokinase,', 'Tenecteplase,', 'Defibrotide,', 'Fondaparinux']]
+_C01_26 = [('\n'.join(l for r in _C01_26_ROWS for l in r), '\n'.join((_H if i else '') + ' '.join(r) for i, r in enumerate(_C01_26_ROWS)))]
+JBFIX = {'26|2025|2': _C01_26, 'C01': _AC, 'C07': _AC, 'G02': _G02, 'P08': [('와 (B)\nsurgery 로', '와 (B) surgery 로')]}

@@ -249,7 +249,10 @@ def card_alt(k, j): return ' '.join([aid(k + ':c%d' % j)] + [a for a in ALTS[(k,
 
 for q in Q:
     L0 = reflow.reflow(q['text'])
-    if L0: q['stem'] = re.sub(r'^\s*\d{1,3}(-\d)?(?:\s?[.)]\s*|\s+)', '', L0[0]).strip(); q['short'] = q['stem'][:78]   # 10-25 번호 뒤 . ) 빈칸이 있을 때만 뗌(ANAT V01 '18,19년도에는' 보존)
+    if L0:
+        q['stem'] = re.sub(r'^\s*\d{1,3}(-\d)?(?:\s?[.)]\s*|\s+)', '', L0[0]).strip()
+        if not q['stem'] and len(L0) > 1: q['stem'] = re.sub(r'^\s*(?:\(?\d{1,2}\)|[①-⑳])\s*', '', L0[1]).strip()   # 12-09 첫 줄이 번호뿐인 묶음 문항('9.' · '22.' — ESTH4 P03·G19)은 다음 줄에서(관련 문항 줄 제목이 빈칸이던 것)
+        q['short'] = q['stem'][:78]   # 10-25 번호 뒤 . ) 빈칸이 있을 때만 뗌(ANAT V01 '18,19년도에는' 보존)
 # ---- 문항 → 강의 카드 위치
 PROF_LEC = S.PROF_LEC
 cand = {}
@@ -286,13 +289,15 @@ for q in Q:
 import trend
 FMTC = {'서술형': 'es', '넘버링': 'nu', '단답형': 'sh', '빈칸': 'bl', '객관식': 'mc', 'T/F': 'tf'}   # 10-26 사용자 '문제 유형 … 서술형, 단답형, 객관식, tf 이런걸 선택할 수 있게 … multiple 선택' — 카드 data-fmt
 COVER = S.COVER
-trend.analyze(Q, Q2CARD, LEC, COVER)
 def _yp_x(q, y):   # 그 해 교수를 연도별 표가 적었으면 그 이름(강의 연결 교수로 채우지 않음)
     Qd = getattr(S, 'YEAR_PROF_Q', {}).get(q['id'], {}) or {}; Ld = getattr(S, 'YEAR_PROF', {}).get(q.get('lk') or '', {}) or {}
     for d in (Qd, Ld):
         for k in (y, 2000 + y if y < 100 else y, y % 100):
             if d.get(k): return d[k]
     return ''
+for q in Q:
+    if getattr(S, 'FMT_Q', {}).get(q['id']): q['fmtf'] = S.FMT_Q[q['id']]   # 12-09 형식 손 지정
+trend.analyze(Q, Q2CARD, LEC, COVER, _yp_x)
 for q in Q:   # 10-25 '짤 · 교수 바뀜'은 두 해의 출제 교수가 연도별 표에 같게 적혀 있으면 떼기(ANAT U14·V01)
     for a_ in ((q.get('st') or {}).get('app') or []):
         if a_.get('pc') and a_.get('from'):
@@ -795,7 +800,7 @@ def qcard(q, idx):
         if not _figprev: figq = _img(_cur)
     for v_ in [v_ for v_ in q.get('other', []) if v_.get('prev')]:   # 10-25 공통-3 '이전 출제 꼴' — 앞면이 가장 최근 판이면 옛 앞면의 문제·보기를 바로 아래(펼친 채) · 답은 '다른 판본'에
         pq_, _ = split_qa({'id': q['id'], 'text': v_['text']}); _pl = v_.get('src') or f'JB {v_["ed"]}판 · {v_["sec"]}{"년 칸" if re.fullmatch(r"20[0-9][0-9]", str(v_["sec"])) else ""} {v_["num"]}번'
-        _pa = '답은 아래 ‘📜 이전 답’에' if id(v_) in pans_k else '답은 위 JB 답안과 같음' if _sim(_acore(split_qa({'id': q['id'], 'text': v_['text']})[1]), _acore(at), 4000) >= 0.97 else '답은 ‘다른 판본’에'
+        _pa = '답은 아래 ‘📜 이전 답’에' if id(v_) in pans_k else '답은 위 JB 답안과 같음' if _sim(_acore(split_qa({'id': q['id'], 'text': v_['text']})[1]), _acore(at), 4000) >= 0.97 and _ahead(split_qa({'id': q['id'], 'text': v_['text']})[1]) == _ahead(at) else '답은 ‘다른 판본’에'
         h.append(f'<div class="qprev"><div class="qph noann">이전 출제 꼴 · {esc(_pl)} <small>{_pa}</small></div><div class="lines">{reflow.render(pq_, True, choices=True)}</div>{figq if _figprev else ""}</div>'); _figprev = False
     if q.get('jbc') == 'absent' and not figq: h.append('<div class="small">🖼 그림 문항 — 문제의 사진·그림은 JB에 실려 있지 않습니다(문제 글만 복원됨).</div>')   # jb_crops.json nofig (tools/jbfig.py 검수)
     elif q.get('jbc') == 'crop' and q['fig'] and not figq and figa: h.append('<div class="small">🖼 그림 문항 — JB의 그림은 답 쪽에 실려 있어(답이 함께 보임) ‘답·해설’ 안에 붙였습니다.</div>')
@@ -803,7 +808,7 @@ def qcard(q, idx):
     sd = [f'<div class="qsub"><span class="prov noann" title="{esc(q["src"] or "")}">{" · ".join(x for x in prov if x)}</span>{"".join(sub)}</div>']
     if q['yrsnote']: sd.append(f'<div class="note">연도 표기 근거: {esc(q["yrsnote"])}</div>')
     _rl = RELS.get(q['id'], []) + [x_ for x_ in REVREL.get(q['id'], []) if x_ not in RELS.get(q['id'], [])]   # 10-25 공통-2 관련 문항 양방향(적은 쪽 + 가리킨 쪽)
-    for r in (QMAP[x_] for x_ in _rl): sd.append(f'<div class="note">{"같은 해의 관련 문항(별개 카드 — 같은 문항의 다른 복원일 수 있음)" if set(r["yrs"]) & set(q["yrs"]) and r["yrs"][:1] == q["yrs"][:1] else "다른 해의 관련 문항(별개 출제)"}: {go(r["id"], ("·".join(YR(y) for y in r["yrs"]) + "년 · " if r["yrs"] else "") + esc(cut_bal(r["short"], 78)))}</div>')   # 10-25 같은 해끼리(CONS Q57·Q63·Q64)는 '같은 해'
+    for r in (QMAP[x_] for x_ in _rl): sd.append(f'<div class="note">{"같은 해의 관련 문항(별개 카드)" if set(r["yrs"]) & set(q["yrs"]) and r["yrs"][:1] == q["yrs"][:1] else "다른 해의 관련 문항(별개 출제)"}: {go(r["id"], ("·".join(YR(y) for y in r["yrs"]) + "년 · " if r["yrs"] else "") + esc(cut_bal(r["short"], 78)))}</div>')   # 10-25 같은 해끼리(CONS Q57·Q63·Q64)는 '같은 해'
     for p_ in ([PAIRS[q['id']]] if q['id'] in PAIRS else []) + [x_ for x_ in REVPAIR.get(q['id'], []) if x_ != PAIRS.get(q['id'])]: sd.append(f'<div class="note">같은 내용이 JB의 다른 연도 칸에도 실려 있음: {go(p_, esc(QMAP[p_]["src"]))}</div>')
     h.append(f'<details class="srcd"><summary class="noann">출처·연도 근거</summary>{"".join(sd)}</details>')
     jbb = ''.join(f'<button class="btn sm" data-jb="{q["ed"]}-{p}">JB 원본 {p}쪽</button>' for p in range(q['pg'], q['pg2'] + 1))

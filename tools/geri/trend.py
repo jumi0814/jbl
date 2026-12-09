@@ -17,6 +17,7 @@ def mc_choices(L):
     return len(ch) >= 4 or (len(ch) >= 3 and '다음 중' in (L[0] if L else ''))
 def fmt_of(q):
     """문제 형식(문제 부분만 봄): 명시 라벨([서술형]·(단답형)·[객]) → T/F → 번호 빈칸 → 보기(줄·한 줄) → 문두 단서 (10-16 — 26판 25년 객관식·T/F가 단답형으로 세어지던 것 고침)"""
+    if q.get('fmtf'): return q['fmtf']   # 12-09 subject.py FMT_Q = {문항 id: 형식} — 번호 꼴이 흐트러진 복원(HINS B27 '1 …5 ' 괄호 없는 5지)의 형식을 손으로
     lab = (q.get('lab24') or '')
     L = q_lines(q); stem = ' '.join(L[:4]); qp = ' '.join(L)
     src = lab + ' ' + stem
@@ -51,7 +52,7 @@ def jb_mark(q):
     if re.search(r'\(탈\)|형 탈|\s탈\b|탈,', src): return '탈'
     if re.search(r'\(짤\)|형 짤|\s짤\b|짤,', src): return '짤'
     return ''
-def analyze(Q, Q2CARD, LEC, PROF_COVER):
+def analyze(Q, Q2CARD, LEC, PROF_COVER, yprof=None):
     """PROF_COVER: {교수: 자료가 커버하는 가장 이른 시험연도} — 그 해의 문항은 짤/탈 판정 불가(기준선)"""
     by_card = {}
     for q in Q:
@@ -65,7 +66,8 @@ def analyze(Q, Q2CARD, LEC, PROF_COVER):
         app = []
         for y in sorted(q['yrs']):
             if any(y2 < y for y2 in q['yrs']): app.append({'y': y, 'kind': '짤', 'from': max(y2 for y2 in q['yrs'] if y2 < y), 'pc': y <= base}); continue   # 10-25 사용자 '괄호에 더 이른 해가 있으면 짤로, 다만 교수님 바뀌었음 표기' — 지금 교수 자료가 커버하는 첫 해 이하의 짤 = 이전 교수 시절 기출(pc)
-            if y <= base: app.append({'y': y, 'kind': '기준선'}); continue
+            yp_ = (yprof(q, y) if yprof else '') or ''   # 12-09 기준선은 그 해 출제 교수의 자료 시작 해로(26 새 담당 강의 — GERI4 BIO 오규영·IMPL4 SOFT 조영단·OMS2 양훈주 — 의 옛 교수 문항이 모두 '기준선'으로 뜨던 것)
+            if y <= (PROF_COVER.get(yp_, base) if yp_ and yp_ != '-' else base): app.append({'y': y, 'kind': '기준선'}); continue
             c = Q2CARD.get(q['id']); prior = False
             if c:
                 for q2 in by_card.get(c, []):
