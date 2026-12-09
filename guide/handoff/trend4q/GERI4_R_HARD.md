@@ -41,3 +41,44 @@
 | Y07 | 같음 | 같음 | 2025 같음 | 0 = 0 | 0 → 0 | 탈 = 탈 | 같음 | 3Q JB 26판 · 2025년 칸 1번 |
 - 📜 이전 답이 준 까닭(글자 문제 아님): 4Q 공통 코드의 11-27 규칙('옛 답이 새 답 안에 통째로 있으면 이전 답 아님' — 3Q는 11-04 동결이라 이 규칙 전 판) · Y03 23판 2022 칸 25번 답 = 24판 답 + 해설 한 줄 안에 통째로 · Y04 23판 2021 칸 26번 답 = 23판 2022 칸 26번 해설 안에 통째로. 두 사본 모두 '다른 판본'에는 그대로 있음.
 - 하이픈 `\x02`: 3Q 판 Y 블록 20개에 `\x02` 0개(3Q 분해기는 '' · 4Q는 '-'로 바꾸지만 해당 없음) → 차이 없음.
+
+## ④ 해설 annot(12-10 — tools/geri4/annot.txt 직접)
+- Y01~Y07 블록 = 3Q annot 그대로 옮김(머리 lec=HARD:쪽·v= 그대로 · Y07 rel=Y04 그대로 — 4Q에 있는 id) · 판 이름을 '3Q JB NN판'으로(N·A 줄 12곳) · 3Q 기준 말 고침: Y07 N '유연지 교수님 26년 수업 없음' → '26년엔 3Q 수업 없음 → 4Q로 옮겨 옴(261210 · 4Q 26판 멘트 인용)' · Y01 N '이 과목 최다 출제' → '이 강의 최다 출제'(4Q 과목엔 P06 7회가 있음) + 'JB 앞면 = 3Q JB 26판 2024년 칸 1번 · 이전 앞면 = 3Q JB 25판' · N 머리에 '— 3Q 시험'.
+- 더한 연결: Y02(백악질 변화) rel=P12,P01(이용무 '노화에 따라 백악질 두께 감소 T/F'·'백악질 일생동안 침착' — 같은 사실, 다른 강의 · 별개 출제) · L02(류인철 경화상아질 — JB 해설 "답안은 3Q 범위") M 한 줄: 그 3Q 강의가 4Q로 왔음 · 25 유연지 자료엔 JB 답 목록 없음 · 경화상아질 필기 p.7 · 상아질 노화 p.10(쪽 그림 직접 봄) — v=none 그대로.
+
+## ⑤ 정리본·표·예상(12-10)
+- `lec_HARD.txt`(406줄 · 카드 16) = 3Q 승인본 그대로 + 머리만 4Q 꼴: #LEC(제목 = 26 수업 표 '노인환자의 …' · 파일 칸 '(25년도, 45쪽 — 3Q 자료 · 26 자료 대기)') · @TIP('직전 2년 기출 먼저 — 25년 관리 4단계 · 24년 치근우식 특징 3' 앞에 · 나머지 낱말 그대로) · `@UPD 25 자료 임시 — 26 수업 뒤 26 기준으로 다시(…)`(RULES 14 b) · `!` 3줄(자료 줄 '26 4Q 수업 261210 예정 … 임시본' · 담당 변화 줄 '26년엔 유연지 교수님 수업 없음' → 4Q로 옮겨 옴 + 4Q 26판 멘트 인용 + '25년까지 기출은 모두 3Q 시험' · 예고 줄 '24 JB 멘트' → '3Q JB 24년 멘트') · JB 경향 줄 수치 그대로.
+  - 4Q 원고 규칙 때문에 바꾼 것: 별 기호 ★ 5줄 뺌(@MAP 4곳 · 카드 제목 4장 'Cementum · Pulp Stone'·'Root Caries Features'·'Management of Primary Root Caries'·'Chemomechanical Management' · 머리 칸 '기출 5회 ★ 최다' → '기출 5회 · 최다'·'기출 4회 ★' → '기출 4회') — check_lec 4Q ★ ✗ · ⭐ 줄 하나(Y04)의 '23판 답은' → '3Q JB 23판 답은'(4Q 23판과 헷갈림 — 덧붙임만).
+  - 다른 3Q 강의를 가리키는 쪽 칩·{jb:}·'○○ 강의 참고' = 0(전부 HARD·Y) · 쪽 범위·그림 쪽 그대로(같은 45쪽 PDF — 표본 10쪽 p.7·10·12·16·26·27·28·32·33·42 쪽 그림 Read로 확인: 원고 글·필기와 같음).
+- 표 7(tables.txt 끝) = 3Q HARD 표 · 칸 줄바꿈만 31칸(TBL_FMT 1절 — 라벨 여럿 칸 · {n:A · B} → {n:A} / {n:B} · 번호 목록 1.~7. · 사실 여러 개 칸) · `tbl_fmtcheck GERI4 HARD` ✗0(바뀜 0 · 사라짐 0 · 기준본 work/GERI4/tblfmt/before/tables_HARD.txt) · '— 필기:'·'→' 앞은 나누지 않음.
+- 예상 14(pred.txt 끝 · 활성 11 · 보관 x=1 3) = 3Q HARD 블록 글자 그대로 · why의 '· 26 수업 없음' 11곳 → '· 26 자료 대기'(4Q엔 수업이 있음) · **pr는 3Q 값(전부 하) 그대로 — 4Q 순위(c ⑥ 8)·새 문항은 예상 단계 몫**(지금 HARD 상 0 · 중 0 · 하 11).
+- LECMAP 이름: 지시문 '(25 — 3Q 자료 · 26 자료 대기)' → **'노인환자의 치아경조직 질환의 진단과 치료(25)'** — 이름에 '26'이 있으면 check_25only·check_lec가 26 강의로 읽어 25 임시본 판정이 틀어짐(check_25only (a) p25 2줄 ✗ 거짓 · '@UPD 25 임시 머리가 남음'). '3Q 자료 · 26 자료 대기'는 #LEC 파일 칸·! 줄에 있음.
+
+## ⑥ 검사(마지막 빌드 work/_tmp/b_geri4_hard3.log)
+- build4: ⚠ 0 · 'JBFIX 못 찾음' 0 · 앞면 자동 41(front= 0) · '⭐ 다뤄지지 않은' [] · '연결 안 된' [] · '없는 문항' [] · 카드 aid HARD 신규 16 · JB id 잠금 81(새 7 — 첫 빌드 · 이후 0) · 예상 활성 150.
+- check_lec GERI4 ✓(HARD 카드 16 · ⭐ 11 · 그림 42 · ⚡ 48 · 쪽 45 — · 경고 2: 170자 줄 108(3Q 승인 U: 줄) · 카드15 빨강 36% — 3Q 그대로) · check_years 0(**KNOWN에 GERI4 Y01·Y04·Y06 학번 괄호 (18, 17)·(17) 더함** — 3Q GERI도 '학번?'로 걸리던 것 · tools/check_years.py) · check_eyears 0 · check_abbr 새 2(RMGI — 슬라이드 p.32·3Q JB 24판 · GERD — 3Q JB 23판 Y06 답: 3Q JB가 검사 모음(work/jb/GERI4_*)에 없어 걸림 — 근거 있음) · check_yearprof ✗0 △0 · link_audit ✗0 △0 · pred_check ✗0 △1(DEN 줄 370 — 기존) · fmt_audit PASS(Y 70문항 안 · 어긋남 0) · check_25only (a) 0 · HARD = 임시 강의 · @UPD 25 임시 있음 · check_breaks_jb 0 · scan_render 결함 0 · jblock.lock_errors GERI4 `[('GERI4.js', 81, [])]` · tests4/q_hyphen PASS · sync_common --check OK 17사본.
+- 공통 코드 중립 확인: OPATH build4 → docs/packs/OPATH.js 바뀜 0(ED_LABEL 없는 과목 출력 같음).
+
+## ⑦ 화면(work/_tmp/geri_hard/ — qsite 로컬 · 콘솔 오류 0)
+- learn: 사이드바 '유연지 - 노인환자의 치아경조직 질환의 진단과 치료'(DEN 뒤·김성민 앞) · 강의 틀 '25 → 26 바뀐 점' 알약(@UPD 임시) · 교수님 예고 상자 · 출제 경향 '2025년 1문항 · 탈 1' · 카드 16. 기출 탭 7 · 예상 11 · 비교표 5.
+- card_Y01: 배지 2024·2022·2021·2020·2019 · 교수 유연지 24 · 백승호 22·21·20·19 · 답 = 3Q JB 26판 · 📜 이전 답 2건 머리 '3Q JB 24판 · 2022년 칸 1번'·'3Q JB 23판 · 2022년 칸 23번' · 다른 판본 6건 머리 '3Q JB 25판 …'~'3Q JB 23판 · 2020년 칸 22번' · 출처 '3Q JB 26판 · 2024년 칸 1번 · JB 괄호 (22,24)'.
+- ledger: '3Q JB 26판/25판/24판/23판 대조표 — 블록 n개 (치아경조직 질환 — 유연지·백승호 블록만)' · 학습부 멘트 원문·원본 쪽 칸도 3Q 판(쓰는 쪽만).
+- 과목 홈 교수별 경향: 유연지 행(2025 · 1문항 · 0/1 · 서술형 + TREND_NOTE 주석).
+- JB 원본 창(Y07): 3Q 26판 p.5 그림 뜸 — **창 제목은 'JB 26q3판 원본 5쪽'**(shell.html이 판 코드를 그대로 씀 — 아래 메인 몫).
+
+## ⑧ 바꾼 파일
+tools/geri4/{parse_geri4.py, assemble.py, subject.py, build2.py, annot.txt, lec_HARD.txt(새), tables.txt, pred.txt, jbq3_26.json(새), jb_lock.json(+7), jb_move.json(+Y01), img_lock.json} · tools/cons/build4.py(+sync 17사본 — ED_LABEL/edl · src_short) · tools/check_years.py(KNOWN) · tools/matx.py(SRC HARDi) · docs/packs/GERI4.js · docs/packs/img/GERI4/(HARD-1~45 · jb23q3·24q3·25q3·26q3 15장) · docs/index.html(PV) · guide/과목노트_GERI4.md · guide/handoff/로컬에서_할_일.md · 이 보고.
+
+## 메인 몫
+- shell.html JB 원본 창 제목 `'JB '+ed+'판 원본'` → 'JB 26q3판 원본 5쪽'(허브 코드 — 넘버링 담당 워크트리와 겹쳐 손대지 않음): 판 코드 → 이름(팩에 ED_LABEL을 싣거나 `/^(\d\d)q3$/` → '3Q JB $1판') 한 줄.
+- 다음 세션 재현: cloud_materials `--q 4q`·`GERI4`는 work/jb/GERI4_*만 받음 → GERI4 빌드엔 `sh tools/cloud_materials.sh GERI4 GERI` 필요(3Q JB work/jb/GERI_20YY · 쪽 그림 work/GERI/mat/250904_… — subject.lec_img_path가 HARDi 없으면 그 폴더를 씀). cloud_materials.sh가 GERI4에 GERI_를 같이 받게 고칠지 결정.
+- 예상 HARD 14 순위(c ⑥ 8 — 지금 전부 하)·4Q 새 문항·N제(final.txt에 HARD 없음) · TREND·프로필(guide/prof/유연지.md 있는지)·PROF_NOTE 손질은 예상·경향 담당.
+- 공통 build4 변경은 다른 워크트리 build4와 합칠 때 겹칠 수 있음(edl 정의 1줄 + 판 이름 4곳 + src_short 2줄).
+
+## 사용자 확인 거리
+① **3Q HARD의 공부 기록(형광펜·빈칸·메모·✓/✗·★)은 4Q HARD로 옮겨지지 않음**(3Q·4Q 저장 이름이 따로 — 정체성 규칙) — 옮기기를 원하면 따로 작업.
+② 받은 4Q 26판(20쪽)엔 유연지 문제가 없음(세 번째 확인) — 다른 파일이 있으면 받기. 지금은 3Q JB 23~26판에서 가져옴(카드 출처 '3Q JB NN판').
+③ Y02(백승호 '노화에 따른 백악질 변화') ↔ P12·P01(이용무 백악질 T/F) 관련 문항 링크 · L02 경화상아질(류인철 — "3Q 범위") 카드에 HARD 쪽 칩 — 강의 연결(lk)을 SYS → HARD로 옮길지는 사용자 결정(지금 SYS · tier B 그대로).
+④ 26 수업(261210) 자료가 오면 전면(RULES 14 b) — 그 전까지 25 임시본.
+
+상태: 끝(①~⑧ · 12-10).
