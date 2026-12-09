@@ -21,12 +21,13 @@ const S = { root: null, app: 'make', sj: '', cfg: null, items: [], by: new Map()
 const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', nbsp: ' ', '#39': "'" };
 const plain = h => String(h || '').replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|div|li|tr)>/gi, '\n').replace(/<\/t[dh]>/gi, ' ').replace(/<[^>]+>/g, '').replace(/&(#?\w+);/g, (m, k) => ENT[k] != null ? ENT[k] : k[0] === '#' ? String.fromCharCode(k[1] === 'x' ? parseInt(k.slice(2), 16) : +k.slice(1)) : m);
 const norm = s => String(s || '').replace(/[\s ]+/g, '').replace(/[(){}\[\].,·:;!?~\-–—'"“”‘’/<>*]/g, '').toLowerCase();
-const YTAG = /^\s*(?:(?:20)?\d{2}\s*(?:년도?)?\s*(?:탈|짤|매칭|객관식|객|빈칸|서술|기출|출제\s*예고|탈\s*대비|수업\s*강조|강조)?\s*[’']?\s*\??|과거\s*\S*|옛날\s*\S*|탈|짤|탈\s*대비\??|매칭|NEW|new|짤\s*변형)\s*$/;
-const qKey = h => norm(plain(h).replace(/^\s*\d{1,2}(?:-\d)?\s*[.)]\s*/, '').replace(/\(([^()]{0,60})\)/g, (m, x) => x.split(/[,，]/).every(t => YTAG.test(t)) ? '' : m));   /* 번호와 '(24,22)·(25탈)·(과거)'처럼 연도·꼬리표만 있는 괄호만 빼고 비교 — '(10 mm)'·'(전방 탈구)'는 남김 */
+const YTAG = /^\s*(?:(?:20)?\d{2}\s*(?:년도?)?\s*(?:탈|짤|매칭|객관식|객|빈칸|서술|기출|출제\s*예고|탈\s*대비|수업\s*강조|강조)?\s*[’']?\s*\??|(?:20)?\d{2}\s*[’']?\s*[-~]\s*(?:20)?\d{2}\s*[’']?|\d{1,2}\s*점|출제\s*[년연]도\s*\S*|과거\s*\S*|옛날\s*\S*|탈|짤|탈\s*대비\??|매칭|NEW|new|짤\s*변형)\s*$/;   /* 12-10 B-7 '(25-21,19)'·'(5점)'·'(출제년도 미상)'도 꼬리표(실제 자료 — 같은 문제가 이 괄호 하나로 '비슷함'이 되던 것) */
+const qKey = h => norm(plain(h).replace(/^[\s★☆]*(?:\d{1,2}(?:-\d)?\s*[.)]\s*)?[\s★☆]*/, '').replace(/\(([^()]{0,60})\)/g, (m, x) => x.split(/[,，]/).every(t => YTAG.test(t)) ? '' : m));   /* 번호와 '(24,22)·(25탈)·(과거)'처럼 연도·꼬리표만 있는 괄호만 빼고 비교 — '(10 mm)'·'(전방 탈구)'는 남김 · 12-10 앞머리 ★도 뺌('★ 1. …') */
 const keyOK = k => k && k.length >= 8 && !/미복원|복원불충분|복원부실/.test(k);   /* 너무 짧거나 '미복원' 같은 자리표는 글로 같다고 보지 않음 */
 const isEmpty = h => !/<img\b/i.test(h || '') && !plain(h).replace(/\s/g, '');
 function bigrams(s) { const m = new Map(); for (let i = 0; i < s.length - 1; i++) { const g = s.substr(i, 2); m.set(g, (m.get(g) || 0) + 1); } return m; }
 function dice(a, b) { if (a === b) return 1; if (a.length < 2 || b.length < 2) return 0; const A = bigrams(a); let n = 0; for (let i = 0; i < b.length - 1; i++) { const g = b.substr(i, 2), c = A.get(g); if (c) { n++; A.set(g, c - 1); } } return 2 * n / (a.length + b.length - 2); }
+function cover(a, b) { if (a.length < 2 || b.length < 2) return 0; const [s, l] = a.length <= b.length ? [a, b] : [b, a], L = bigrams(l); let n = 0; for (let i = 0; i < s.length - 1; i++) { const g = s.substr(i, 2), c = L.get(g); if (c) { n++; L.set(g, c - 1); } } return n / (s.length - 1); }   /* 12-10 짧은 쪽 글이 긴 쪽에 얼마나 들어 있나(답 하나가 다른 답의 요약일 때도 높음) */
 const yrsTxt = y => (y || []).slice().sort((a, b) => b - a).join(' · ');
 const parseYrs = s => [...new Set((String(s || '').match(/\d{2,4}/g) || []).map(x => +x < 100 ? 2000 + +x : +x).filter(y => y >= 2005 && y <= 2035))].sort((a, b) => b - a);
 const stOf = it => it.done ? 2 : isEmpty(it.st) ? 0 : 1;
@@ -329,6 +330,7 @@ const ICO = {
   check: '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m7 10.2 2.1 2.1L13.2 8"/></svg>',
   lib: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4.2h3.4v11.6H4zM8.6 4.2H12v11.6H8.6zM13.2 4.9l3-.8 3 11.2-3 .8z" transform="translate(-.6 0)"/></svg>',
   hist: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.6 10a6.4 6.4 0 1 0 1.9-4.5M3.5 3.8v2.6h2.6"/><path d="M10 6.6V10l2.4 1.6"/></svg>',
+  ovl: '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3.2" y="3.2" width="9.4" height="9.4" rx="1.6"/><rect x="7.4" y="7.4" width="9.4" height="9.4" rx="1.6"/></svg>',   /* 12-10 겹침 검토 */
 };
 const STYLE = `
 body.v-num #side,body.v-num #sideopen,body.v-num #navbg{display:none!important}
@@ -572,6 +574,7 @@ body:has(#retpill.on) #numv .nm-top{bottom:84px}   /* 10-25 점검 C4 ↩ 돌아
 #numv .nm-irow .m{display:flex;flex-wrap:wrap;gap:4px;margin:3px 0 0;font-size:12px;align-items:center}
 #numv .nm-irow.dup{background:#F7F4EF}#numv .nm-irow.dup .t{color:#706C65}
 #numv .nm-irow .add{font-size:12.5px;padding:3px 9px;min-height:30px}
+#numv .nm-irow .m>.nm-chip,#numv .nm-irow .m>.nm-ivb{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:top}   /* 12-10 폰에서 긴 강의 이름 칩이 행 밖으로 잘리던 것 — 줄을 넘기고, 한 칩이 줄보다 길면 말줄임(전체 글 = 마우스 title) */
 #numv .nm-irow .t[data-iview]{cursor:pointer}#numv .nm-irow .t[data-iview]:hover{color:var(--acc,var(--brand,#1A1815))}#numv .nm-irow.open .t{-webkit-line-clamp:unset;display:block}
 #numv .nm-ivb{border:1px solid transparent;background:#F4F1ED;color:#393734;border-radius:999px;font-family:inherit;font-size:12px;font-weight:600;line-height:19px;padding:0 8px;cursor:pointer}
 #numv .nm-ians{margin:0 10px 8px 46px;padding:6px 10px 8px;border:1px solid #E0DCD7;border-radius:6px;background:#FFFFFF;font-size:13.5px}#numv .nm-ians>b{display:block;font-size:11px;color:#706C65;margin:0 0 2px}#numv .nm-ians .nm-c{font-size:13.5px;line-height:1.55}
@@ -592,6 +595,12 @@ body:has(#retpill.on) #numv .nm-top{bottom:84px}   /* 10-25 점검 C4 ↩ 돌아
 #numv .nm-llec{display:flex;align-items:center;gap:6px;font-size:12px;color:#5B5853}#numv .nm-llec select{max-width:240px;min-height:30px;padding:3px 6px;font-size:13px}
 #numv .nm-lchk{display:inline-flex;align-items:center;gap:5px;font-size:13px;color:var(--ink);white-space:nowrap}#numv .nm-lchk input{width:16px;height:16px}
 #numv .nm-chip.pri{border-color:#CFCAC3;background:#F4F1ED;color:#1A1815;font-weight:700}
+#numv .nm-ovp{grid-column:1/-1;margin:0 10px 8px 46px;display:grid;grid-template-columns:minmax(0,1fr);gap:6px;min-width:0}#numv .nm-ovp .nm-body{margin-left:0;background:#fff}#numv .nm-ovp .nm-col{min-width:0;padding:6px 10px 8px;display:grid;grid-template-columns:minmax(0,1fr);gap:3px;align-content:start}#numv .nm-ovp .nm-col+.nm-col{border-left:1px solid #E0DCD7}
+#numv .nm-ovp .nm-c{font-size:13.5px;line-height:1.55;max-height:240px;overflow:auto;overflow-wrap:anywhere}#numv .nm-ovp .nm-lab{font-size:11px;color:#706C65;font-weight:700;margin:2px 0 0}#numv .nm-ovp .m{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px;font-size:12px}
+#numv .nm-ovp .nm-chip{white-space:normal;max-width:100%;overflow-wrap:anywhere}#numv .nm-ovn{font-size:12.5px;color:#5B5853;line-height:1.5}#numv .nm-ovb{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#numv .nm-ovb .nm-ovmg{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:12.5px;color:#393734;width:100%}#numv .nm-ovb .nm-ovmg select{min-height:30px;padding:2px 6px;font-size:13px}
+#numv .nm-ovr{border-bottom:1px solid #E9E5DF}#numv .nm-ovr .nm-irow{border-bottom:0;grid-template-columns:minmax(0,1fr) auto}#numv .nm-ovr .nm-irow .t{-webkit-line-clamp:1}#numv .nm-ovr.on .nm-irow .t{-webkit-line-clamp:unset;display:block}#numv .nm-ovr .nm-ovp{margin-left:10px}
+#numv .nm-ovx{font-size:12px;color:#706C65}
+@media (max-width:640px){#numv .nm-ovp{margin-left:10px}#numv .nm-ovp .nm-body{grid-template-columns:minmax(0,1fr)}#numv .nm-ovp .nm-col+.nm-col{border-left:0;border-top:1px solid #E0DCD7}#numv .nm-ovr .nm-irow{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){#numv .nm-lsec{grid-template-columns:28px minmax(0,1fr)}#numv .nm-llec{grid-column:2}#numv .nm-llec select{max-width:100%}#numv .nm-lrow{grid-template-columns:28px minmax(0,1fr)}#numv .nm-lbt{grid-column:2;flex-direction:row;flex-wrap:wrap}}
 #numv .nm-prev{border:1px solid #E0DCD7;border-radius:6px;padding:8px 10px;background:#fff;color:#1A1815;margin:4px 0 0}
 #numv .nm-prev .nm-body{margin-left:0}#numv .nm-prev .nm-note{margin-left:0}
@@ -951,7 +960,7 @@ function sideHTML() {
     + `<button type="button" class="nm-ssec nm-ljh" data-act="ljt" aria-expanded="${!lc}" title="강의 목록 접기·펼치기">강의 바로 가기<small>누르면 그 위치로</small><span class="cv" aria-hidden="true">▾</span></button><div class="nm-ljl"${lc ? ' hidden' : ''}>${ljl}</div>`
     + `<button type="button" class="nm-si nm-rail" data-act="ctx" title="강의 바로 가기" aria-label="강의 바로 가기">${ICO.list}</button>`
     + `<div class="nm-ssec">ChatGPT · 인쇄</div><button type="button" class="nm-si" data-act="aiout" title="ChatGPT에 넘버링 스토리를 맡길 문제를 파일(JSON)로 — 스토리 없는 문제만·고른 문제·강의·필터 결과">${ICO.aiout}<span class="l">ChatGPT로 내보내기</span></button><button type="button" class="nm-si" data-act="aiin" title="ChatGPT가 쓴 스토리 파일 넣기 — 바뀌는 것을 먼저 보고 고른 것만">${ICO.aiin}<span class="l">ChatGPT 결과 가져오기</span></button><button type="button" class="nm-si" data-act="print" title="인쇄 · PDF 저장(A4) · Word(.docx) 저장 — 범위·내용 고르기 (⌘/Ctrl P)">${ICO.print}<span class="l">인쇄 · PDF · Word</span></button>`
-    + `<div class="nm-ssec">문제</div><button type="button" class="nm-si pri" data-act="new" title="새 문제 만들기">${ICO.plus}<span class="l">새 문제</span></button><button type="button" class="nm-si" data-act="imp" title="JB 기출·강의 예상문제에서 불러오기">${ICO.imp}<span class="l">기존 문제 불러오기</span></button><button type="button" class="nm-si" data-act="file" title="Word(.docx) 넘버링 파일에서 가져오기 — 미리 보고 고른 뒤 넣음">${ICO.file}<span class="l">Word 파일 가져오기</span></button>${libSideBtn()}`
+    + `<div class="nm-ssec">문제</div><button type="button" class="nm-si pri" data-act="new" title="새 문제 만들기">${ICO.plus}<span class="l">새 문제</span></button><button type="button" class="nm-si" data-act="imp" title="JB 기출·강의 예상문제에서 불러오기">${ICO.imp}<span class="l">기존 문제 불러오기</span></button><button type="button" class="nm-si" data-act="file" title="Word(.docx) 넘버링 파일에서 가져오기 — 미리 보고 고른 뒤 넣음">${ICO.file}<span class="l">Word 파일 가져오기</span></button>${libSideBtn()}${ovSideBtn()}`
     + `<div class="nm-sfoot"><div data-sfoot="1">${footHTML(k)}</div><div class="nm-sf2"><span>자동 저장 · 원본은 그대로</span><button type="button" class="nm-bk" data-bkpop="1" title="백업 · 기기 옮기기 — 넘버링도 백업 파일에 함께 들어가요">백업</button></div></div>`;
 }
 function footHTML(k) { const p = k.n ? Math.round(k.c[2] / k.n * 100) : 0; return `완성 <b>${k.c[2]}</b> / ${k.n}${k.n ? ` · ${p}%` : ''}<div class="nm-pg" aria-hidden="true"><i style="width:${p}%"></i></div>작성 중 ${k.c[1]} · 미작성 ${k.c[0]}`; }
@@ -1505,7 +1514,10 @@ function detOpen(it) {
   d.addEventListener('click', e => { const b = e.target.closest('[data-det]'); if (!b) return; const k = b.dataset.det, i = +b.dataset.i;
     if (k === 'close') { d.remove(); return; }
     if (k === 'open') { jumpOrig(it.src[i]); return; }
-    if (k === 'unsrc') { ask('이 출처 연결을 끊을까요? (원본 문제는 그대로)', { ok: '끊기' }).then(y => { if (!y) return; it.src.splice(i, 1); touch(it); put(it); refreshItem(it, true); }); return; }
+    if (k === 'unsrc') { const s0 = it.src[i], ov = !!(s0 && s0.id && /^(jb|pred|word)$/.test(s0.t));   /* 12-10 B-6 연결이 틀렸을 때 — 그 출처에서만 온 연도도 빼고 '다른 문제'로 기억(자료의 JB 연결 · 겹침 판정 모두 다시 잇지 않음) */
+      ask('이 출처 연결을 끊을까요? (원본 문제는 그대로)' + (ov ? '\n이 출처에서만 온 출제 연도도 빠지고, 다른 문제로 기억해 다시 잇거나 겹침으로 묻지 않아요(겹침 검토 \'내가 정한 것\'에서 되돌림).' : ''), { ok: '끊기' }).then(y => { if (!y) return; const z = srcCut(it, i); touch(it); put(it);
+        if (ov && z) { const lid = (it.src.find(v => v.t === 'word' && v.lib) || {}).id, P = [[it.id, srcCid(z)]]; if (lid && z.t === 'jb' && lid !== it.id) P.push([lid, srcCid(z)]); ovPut(it.s, P.map(q => q.concat([{ k: 'diff' }]))); }
+        refreshItem(it, true); }); return; }
     if (k === 'srcadd') { const inp = d.querySelector('[data-det-in=srcadd]'); const v = inp.value.trim(); if (!v) return; it.src.push({ t: 'user', s: it.s, lab: v, yrs: [] }); touch(it);   /* 출처 이름의 숫자는 출제 연도로 넣지 않음(연도는 '출제 연도' 칸에서만) */ put(it); refreshItem(it, true); return; }
     if (k === 'rvok' || k === 'rvundo') { it.rvok = k === 'rvok'; touch(it); put(it); refreshItem(it, true); applyFilter(); } });
 }
@@ -1648,7 +1660,7 @@ function jbList(sj) {
     const kind = p.t || (a.querySelector('.ybadge i') || {}).textContent || '';
     out.push({ t: 'pred', s: sj, id: p.aid || a.dataset.aid, mk: 'P:' + (p.aid || a.dataset.aid), lec: p.k, yrs: [], prof: '', fmt: a.dataset.fmt || '', q, a: box ? srcClean(lnHTML(box, 'h5'), sj) : '', note: kind ? '예상문제 · ' + kind : '예상문제', pm: pmOf(sj, p) });
   });
-  out.forEach(x => { x.ty = FMTM[x.fmt] || qType(x.q, x.a); x.key = qKey(x.q); x.txt = (plain(x.q) + ' ' + plain(x.a)).toLowerCase(); });
+  out.forEach(x => { x.ty = FMTM[x.fmt] || qType(x.q, x.a); x.key = qKey(x.q); x.cid = (x.t === 'jb' ? 'jb:' : 'pr:') + x.id; x.txt = (plain(x.q) + ' ' + plain(x.a)).toLowerCase(); });
   PARSED.set(sj, out); return out;
 }
 async function itemsOfSubject(sj) {   /* 다른 과목에 넣을 때의 중복 확인용 */
@@ -1658,21 +1670,61 @@ async function itemsOfSubject(sj) {   /* 다른 과목에 넣을 때의 중복 �
   for (const r of R.values()) L.push(mkRec(sj, r));
   return L;
 }
-function dupOf(c, items) {   /* 같은 출처 = 이미 있음(뺀 문제면 다시 넣기) · 문제 글이 같음 = 같은 문제(출처만 잇기) · 비슷함(0.75↑) = 사용자 확인 */
-  for (const it of items) if (it.src.some(s => s.t === c.t && s.id === c.id)) return { k: it.del ? 'back' : 'have', it };
+/* ---------- 12-10 겹침(충돌) 판정 — 사용자 "넘버링 자료의 문제랑 너가 만든 넘버링이나 예상문제, 기출이 충돌하는 경우가 있는데, 이게 누락, 오류 없게끔 … 충돌하더라도 내가 둘다 올리거나 해당 문제를 찾아서 해결할 수 있게끔"
+   원칙: 틀리게 합치는 것(누락)이 두 번 들어오는 것보다 나쁨 → 자동으로 건너뛰는 것은 '같은 출처(이미 넣음)'뿐 · 자동 '같은 문제'(출처만 잇기)는 엄격하게 · 나머지는 겹침으로 남겨 사용자가 고름
+   dupOf(후보 c, 내 문제들, 결정 D) — c = {t 출처 종류, id 출처 id, cid 넘버링 id 자리(jb:·pr:·lb:…), key 문제 글 키, q, a}
+     have  = 그 출처를 가진 문제가 있음(뺀 문제면 back) — 건너뜀
+     same  = 문제 글 키가 같고 · 짧거나 그림·표를 가리키는 문제가 아니고 · 답이 뚜렷이 다르지 않음(답 두 개가 다 12자↑인데 겹치는 글이 30% 아래면 '다름') — 또는 사용자가 '같은 문제'로 정한 쌍(w 'me')
+     sim   = 글 키는 같지만 위 조건에 걸림(w 'img'·'gen'·'ans' · d 1) · 문제 글 비슷 0.75↑ · 문제 글 0.5↑이면서 답이 거의 같음(0.8↑ · w 'ansim')
+     사용자가 '다른 문제임'·'둘 다 두기'로 정한 쌍(num.x.<과목>.dp)은 어느 창에서도 다시 겹침으로 보지 않음 */
+const DM = new Map();   /* 12-10 창 메모리(이 화면 안에서만) — 불러오기·넘버링 자료·겹침 검토 창의 스크롤 자리·펼친 답안·고른 문제 */
+const OVK = (a, b) => (a < b ? a + '|' + b : b + '|' + a);
+const ovDec = sj => { const x = idx(sj); return x.dp && typeof x.dp === 'object' ? x.dp : {}; };
+const IMGQ = /<img\b/i, GENQ = /그림|도표|사진|빈칸|다음중|보기/;
+const ansN = h => norm(plain(h).replace(/(?:2026\s*)?참고:[\s\S]*/, '')).slice(0, 600);   /* 답 비교 키(앞 600자 · '참고:' 뒤는 뺌 — 감사 담당 ansscan과 같음) */
+const ansK = it => (it._akS === it.a ? it._ak : (it._akS = it.a, it._ak = ansN(it.a)));
+const qkA = it => (it._qkS === it.q ? it._qk : (it._qkS = it.q, it._qk = ansN(it.q)));
+function ansRel(x, y) { if (x.length < 12 || y.length < 12 || x === y) return 0; const c = cover(x, y); return c < 0.3 || (x.length >= 30 && y.length >= 30 && dice(x, y) < 0.3) ? -1 : 0; }   /* -1 = 답이 뚜렷이 다름(짧은 쪽 글이 긴 쪽에 30%도 없음 · 또는 둘 다 30자↑인데 dice 0.3 아래 — 감사 제안 3-①) · 0 = 모름/비슷 */
+/* 12-10 감사 제안 2 — 물음 낱말(장점↔단점·적응증↔금기·높은↔낮은 …) 집합이 다르면 '비슷함'에서 뺌(제목 머리만 같은 다른 문제 — 실제 자료 ⓑ 18쌍 중 12쌍 · 같은 sim 48쌍은 안 빠짐) */
+const QW = ['장단점', '장점', '단점', '특징', '적응증', '금기', 'contraindication', 'indication', 'disadvantage', 'advantage', '높은', '낮은', '정의', '종류', '원인', '치료', '방법', '용어'];
+function qWords(it) { if (it._qwS === it.q) return it._qw; let q = plain(it.q).toLowerCase().replace(/-/g, ''); const o = []; for (const w of QW) if (q.indexOf(w) >= 0) { o.push(w); q = q.split(w).join(' '); } if (/\bhigh\b/.test(q)) o.push('high'); if (/\blow\b/.test(q)) o.push('low'); it._qwS = it.q; return (it._qw = o.join('|')); }
+function dupOf(c, items, D) {   /* 같은 출처 = 이미 있음(뺀 문제면 다시 넣기) · 같은 문제(엄격) = 출처만 잇기 · 겹침(비슷함) = 따로 넣고 검토함에 */
+  let bk = null; for (const it of items) if (it.src.some(s => s.t === c.t && s.id === c.id)) { if (!it.del) return { k: 'have', it }; bk = bk || it; }   /* 합쳐서 뺀 문제에도 같은 출처가 남아 있음 — 살아 있는 문제가 먼저 */
+  if (bk) return { k: 'back', it: bk };
   if (!keyOK(c.key)) return null;
-  for (const it of items) if (!it.del && kOf(it) === c.key) return { k: 'same', it };
-  let best = null, bs = 0; for (const it of items) { if (it.del) continue; const k2 = kOf(it); if (!keyOK(k2)) continue; if (Math.abs(k2.length - c.key.length) > Math.max(k2.length, c.key.length) * 0.5) continue; const d = dice(k2, c.key); if (d > bs) { bs = d; best = it; } }
+  D = D || {}; const dec = it => (c.cid && it.id !== c.cid ? D[OVK(c.cid, it.id)] : null), off = it => { const r = dec(it); return !!(r && (r.k === 'diff' || r.k === 'both')); };
+  for (const it of items) if (!it.del) { const r = dec(it); if (r && r.k === 'same') return { k: 'same', it, w: 'me' }; }
+  const ca = c.a != null ? ansN(c.a) : null, cimg = c.q != null && IMGQ.test(c.q), gen = c.key.length < 14 || (c.key.length < 30 && GENQ.test(c.key));
+  let hold = null;
+  for (const it of items) {
+    if (it.del || it.id === c.cid || off(it) || kOf(it) !== c.key) continue;
+    const w = cimg || IMGQ.test(it.q || '') ? 'img' : gen ? 'gen' : ca != null && ansRel(ca, ansK(it)) < 0 ? 'ans' : '';
+    if (!w) return { k: 'same', it }; if (!hold) hold = { k: 'sim', it, d: 1, w };
+  }
+  if (hold) return hold;
+  const lk = c.lk || (c.t === 'pred' && c.s ? (prLinks(c.s).rev.get(c.id) || null) : null);   /* 12-10 넘버링 자료 ↔ 예상문제 '사실상 같음' 표(lib_pr.json) — 자동 합침이 아니라 겹침(확인) */
+  if (lk && lk.length) { const L = new Set(lk); for (const it of items) { if (it.del || it.id === c.cid || off(it)) continue; if (L.has(it.id) || (it.src || []).some(z => L.has(srcCid(z)))) return { k: 'sim', it, d: 1, w: 'pr' }; } }
+  let best = null, bs = 0, alt = null; const cw = qWords({ q: c.q != null ? c.q : c.key }), cq = c.q != null ? ansN(c.q) : c.key;
+  for (const it of items) {
+    if (it.del || it.id === c.cid || off(it)) continue; const k2 = kOf(it); if (!keyOK(k2)) continue;
+    const d = dice(k2, c.key); if (d > bs && (d < 0.75 || qWords(it) === cw)) { bs = d; best = it; }
+    if (!alt || alt.d < 0.75) {   /* 감사 제안 3-② 같은 문제인데 문제 글을 달리 적은 것·Word 표에서 문제·답이 뒤바뀐 것 — 답 dice 0.75↑(둘 다 30자↑) 또는 문제↔답 교차 dice 0.7↑ → 겹침(확인 · 자동 합침 아님) */
+      const ia = ansK(it), iq = qkA(it), lr = (x, y) => Math.min(x.length, y.length) / Math.max(x.length, y.length, 1), ad = ca && ca.length >= 30 && ia.length >= 30 && lr(ca, ia) >= 0.6 ? dice(ca, ia) : 0, cx = Math.max(cq.length >= 30 && lr(cq, ia) >= 0.53 ? dice(cq, ia) : 0, ca && ca.length >= 30 && lr(ca, iq) >= 0.53 ? dice(ca, iq) : 0);   /* 길이 비가 모자라면 dice가 그 값에 못 미침 — 계산 건너뜀 */
+      const v = Math.max(ad >= 0.75 ? ad : 0, cx >= 0.7 ? cx : 0); if (v && (!alt || v > alt.d)) alt = { it, d: v, w: ad >= 0.75 ? 'ansim' : 'swap' }; }
+  }
   if (bs >= 0.75) return { k: 'sim', it: best, d: bs };
+  if (alt) return { k: 'sim', it: alt.it, d: alt.d, w: alt.w };
   return null;
 }
+const OVW = { pr: '넘버링 자료가 이 예상문제와 사실상 같은 문제로 표시해 둠(lib_pr)', img: '그림이 든 문제라 글만으로는 몰라요', gen: '문제 글이 짧거나 그림·표를 가리켜요', ans: '문제 글은 같은데 답이 많이 달라요', ansim: '문제 글은 다르지만 답이 거의 같아요', swap: '한쪽의 문제 글이 다른 쪽의 답과 거의 같아요(Word 표 칸이 뒤바뀐 꼴)', jb: '넘버링 자료가 이 기출과 같은 문제로 이어 둠', me: '내가 같은 문제로 정함' };
+const ovLab = z => !z ? '' : z.k === 'have' ? '이미 넣음' : z.k === 'back' ? '뺀 문제' : z.k === 'same' ? '같은 문제' : z.w === 'ans' ? '글 같음 · 답 다름' : z.w === 'pr' ? '같은 예상문제(확인)' : '비슷함 ' + Math.round(z.d * 100) + '%';
 /* 10-22 사용자 '기출 문제 가져올 때는 기본적으로는 각 교수님별로 출제연도 순으로 정렬' — 교수(JB = 그 문제 최근 출제 교수 · 예상 = 강의 교수) 자리 = 그 교수의 첫 강의 순서 → 그 교수 JB 먼저(최근 출제 해 → 출제 횟수) → 예상문제 */
 function sortPY(L, sj) { const lect = ((H.PACKS[sj] || {}).lect) || [], R = new Map(), lk = new Map(lect.map((l, i) => [l.k, i])); lect.forEach((l, i) => String(l.prof || '').split(/[·,()]/).map(x => x.trim()).filter(Boolean).forEach(n => { if (!R.has(n)) R.set(n, i); }));
   const pr = x => (x.t === 'jb' && x.prof && R.has(x.prof)) ? R.get(x.prof) : (lk.has(x.lec) ? lk.get(x.lec) : 999), my = x => Math.max(0, ...(x.yrs || []));
   return L.map((x, i) => [x, i]).sort((a, b) => pr(a[0]) - pr(b[0]) || (a[0].t === 'pred') - (b[0].t === 'pred') || my(b[0]) - my(a[0]) || (b[0].yrs || []).length - (a[0].yrs || []).length || a[1] - b[1]).map(z => z[0]); }
-function planOf(L, target) {   /* 고른 순서대로 — 앞에서 새로 넣기로 한 문제도 뒤의 같은 문제와 비교(한 묶음 안 중복 방지) */
-  const pool = target.slice(), plan = [];
-  for (const x of L) { const d = dupOf(x, pool), p = { x, d }; if (!d) { p.ni = { id: (x.t === 'jb' ? 'jb:' : 'pr:') + x.id, q: x.q, _k: x.key, src: [{ t: x.t, id: x.id }], del: false, yrs: [], _plan: true }; pool.push(p.ni); } plan.push(p); }
+function planOf(L, target, sj) {   /* 고른 순서대로 — 앞에서 새로 넣기로 한 문제도 뒤의 같은 문제와 비교(한 묶음 안 중복 방지) · 12-10 겹침(sim)으로 따로 넣을 문제도 뒤의 후보와 견줌 */
+  const pool = target.slice(), plan = [], D = ovDec(sj || S.sj);
+  for (const x of L) { const d = dupOf(x, pool, D), p = { x, d }; if (!d || d.k === 'sim') { p.ni = { id: x.cid || (x.t === 'jb' ? 'jb:' : 'pr:') + x.id, q: x.q, a: x.a, _k: x.key, src: [{ t: x.t, id: x.id }], del: false, yrs: [], _plan: true }; pool.push(p.ni); } plan.push(p); }
   return plan;
 }
 /* 10-22d 사용자 '기출을 보다가 기출에 해당하는 넘버링으로 가고 싶으면 다 홈페이지로 나가서 다시 넘버링으로 가야' — JBL 카드의 '✎ 넘버링'
@@ -1680,81 +1732,112 @@ function planOf(L, target) {   /* 고른 순서대로 — 앞에서 새로 넣�
 function findSrc(f) { let d = null; for (const it of S.items) if ((it.src || []).some(z => z.t === f.t && z.id === f.id)) { if (!it.del) return it; d = d || it; } return d; }
 function addOne(sj, f) {
   const x = jbList(sj).find(z => z.t === f.t && z.id === f.id); if (!x) return null;
-  const plan = planOf([x], S.items), p = plan[0];
+  const plan = planOf([x], S.items, sj), p = plan[0];
   if (p.d && p.d.k === 'have') return p.d.it;
-  const sim = p.d && p.d.k === 'sim' ? [p] : [], r = addMany(plan, sim, new Set(sim.length ? [0] : []), sj);
+  const sim = p.d && p.d.k === 'sim' ? [p] : [], r = addMany(plan, sim, new Set(), sj);   /* 12-10 비슷한 문제는 따로 넣고 겹침 검토함에(옛: 비슷한 문제에 출처를 바로 이음 — 다른 문제면 사용자가 알 길이 없었음) */
   if (r.err) { H.toast('넘버링에 넣지 못했어요 — ' + r.err, { level: 'error', id: 'nmone' }); return null; }
-  const it = findSrc(f); if (it) it._added = r.add ? 'add' : 'link'; return it;
+  const it = findSrc(f); if (it) it._added = r.ask ? 'ask' : r.add ? 'add' : 'link'; return it;
+}
+/* 12-10 A 사용자 '기존 문제 불러오기 창을 켰다 껐다 하는 일이 많은데 그때의 분류창 즉 어떤 강의자료 어떤 교수님 창이었는지 그게 리셋되지 않고 떠있으면' — 두 창의 거르기 기억
+   LS num.fcfg(이 기기 화면 설정 · 동기화 안 함 — num.cfg·num.rcfg·num.pcfg와 같은 꼴):
+     i = 기존 문제 불러오기 {at: {from 넘버링 과목, sj 창에서 고른 과목}, by: {<과목>: {lec, src, yr, ty, pr, bm, so, q}}}
+     l = 넘버링 자료 {at: {<과목>: 마지막으로 열어 둔 자료 id('' = 목록)}, by: {<자료 id>: {sj, prof, sec, tag, stt, q, open, sw}}}
+   세션 안(DM): 목록 스크롤 자리 · 펼친 답안·겹침 · 고른 문제 — 닫고 다시 열면 보던 자리 */
+const FCD = { i: { lec: '', src: '', yr: '', ty: 'ess', pr: '', bm: '', so: 'prof', q: '' }, l: { sj: '', prof: '', sec: '', tag: '', stt: 'new', q: '', open: false, sw: false } };
+const fcfg = () => { const c = H.LS.get('num.fcfg', null); return c && typeof c === 'object' ? c : {}; };
+function fcGet(kind, key) { const b = ((fcfg()[kind] || {}).by || {})[key], o = Object.assign({}, FCD[kind]); if (b && typeof b === 'object') for (const k in FCD[kind]) if (b[k] != null && typeof b[k] === typeof FCD[kind][k]) o[k] = b[k]; return o; }
+function fcPut(kind, key, v, at) { const c = fcfg(), K = c[kind] = c[kind] && typeof c[kind] === 'object' ? c[kind] : {}; if (key) { K.by = Object.assign({}, K.by); const o = {}; for (const k in FCD[kind]) o[k] = v[k]; K.by[key] = o; } if (at !== undefined) K.at = at; H.LS.set('num.fcfg', c); }
+const fcDef = (kind, v) => Object.keys(FCD[kind]).every(k => k === 'sj' || v[k] === FCD[kind][k]);
+function dmOf(k) { let m = DM.get(k); if (!m) { m = { y: 0, by: 0, chk: null, op: new Set(), ov: new Set() }; DM.set(k, m); } return m; }
+function dmScroll(ov, m) {   /* 스크롤 자리 = 목록(넓은 화면) · 창 본문(폰 — 목록이 늘어남) 둘 다 */
+  const L = ov.querySelector('.nm-ilist'), B = ov.querySelector('.nm-dlg .bd'), D = ov.querySelector('.nm-dlg');
+  const put = () => { if (L) L.scrollTop = m.y; if (B) B.scrollTop = m.by; if (D) D.scrollTop = m.dy || 0; };
+  put(); requestAnimationFrame(put);
+  if (L) L.addEventListener('scroll', () => { m.y = L.scrollTop; }, { passive: true }); if (B) B.addEventListener('scroll', () => { m.by = B.scrollTop; }, { passive: true }); if (D) D.addEventListener('scroll', () => { m.dy = D.scrollTop; }, { passive: true });
 }
 async function importDlg(o0) {
   o0 = o0 || {}; const jbl = subjects().filter(s => s.jbl && H.PACKS[s.id]);
   if (!jbl.length) { H.toast('과목 자료(JB)를 아직 불러오는 중이에요 — 잠시 뒤 다시 눌러 주세요'); return; }
-  let sj = jbl.some(s => s.id === S.sj) ? S.sj : jbl[0].id;
-  const st = { sj, lec: o0.lec && H.PACKS[sj] && H.PACKS[sj].lect.some(l => l.k === o0.lec) ? o0.lec : '', src: '', yr: '', ty: 'ess', pr: '', bm: '', so: 'prof', q: '', chk: new Set() };   /* 10-22d 강의 탭 '넘버링'에서 = 그 강의를 골라 둔 채 */
-  const ov = dlg('기존 문제 불러오기 — JB 기출 · 강의 예상문제', `<div class="flt"><select data-if="sj" aria-label="과목">${jbl.map(s => `<option value="${s.id}"${s.id === sj ? ' selected' : ''}>${esc(s.t)}</option>`).join('')}</select><select data-if="lec" aria-label="강의"></select><select data-if="src" aria-label="출처"><option value="">JB 기출 + 예상문제</option><option value="jb">JB 기출만</option><option value="pred">강의 예상문제만</option></select><select data-if="yr" aria-label="출제 연도"></select><select data-if="ty" aria-label="문제 유형"><option value="ess" selected>서술형·넘버링형만</option><option value="">전체 문제</option>${Object.keys(TYPES).map(k => `<option value="${k}">${TYPES[k]}만</option>`).join('')}</select><select data-if="pr" aria-label="출제 우선순위(예상문제)" title="예상문제 출제 우선순위 — 상·중을 고르면 예상문제만 보여요"><option value="">우선순위 전체</option><option value="상">우선 상만</option><option value="상중">우선 상+중</option></select><select data-if="bm" aria-label="★ 표시" title="JBL JB 기출·예상문제 카드에서 ★ 표시한 문제"><option value="">★ 상관없이</option><option value="1">★ 표시한 것만</option></select><select data-if="so" aria-label="정렬" title="가져오는 순서도 이대로"><option value="prof" selected>교수별 · 최근 출제 순</option><option value="">자료 순서</option><option value="pr">우선순위 높은 순</option></select><input type="search" data-if="q" placeholder="문제·답 검색" aria-label="검색"></div><div class="nm-warn" data-if-info="1"></div><div class="nm-ilist" data-ilist="1"></div>`,
+  try { await libIndex(); } catch (e) {}   /* 12-10 자료 ↔ 예상문제 표(prl)를 겹침 판정에 */
+  const at = (fcfg().i || {}).at || {}, has = s => jbl.some(x => x.id === s);
+  const sj = o0.lec ? (has(S.sj) ? S.sj : jbl[0].id) : at.from === S.sj && has(at.sj) ? at.sj : has(S.sj) ? S.sj : jbl[0].id;   /* 강의를 지정해 열면(강의 탭 '✎ 넘버링'·'이 강의 문제 불러오기') 그 강의가 이김 */
+  const st = Object.assign({ sj }, fcGet('i', sj)); let m = dmOf('i:' + sj);
+  if (o0.lec) { st.lec = o0.lec; m.y = m.by = m.dy = 0; }
+  st.chk = m.chk || (m.chk = new Set());
+  const ov = dlg('기존 문제 불러오기 — JB 기출 · 강의 예상문제', `<div class="flt"><select data-if="sj" aria-label="과목">${jbl.map(s => `<option value="${s.id}"${s.id === sj ? ' selected' : ''}>${esc(s.t)}</option>`).join('')}</select><select data-if="lec" aria-label="강의"></select><select data-if="src" aria-label="출처"><option value="">JB 기출 + 예상문제</option><option value="jb">JB 기출만</option><option value="pred">강의 예상문제만</option></select><select data-if="yr" aria-label="출제 연도"></select><select data-if="ty" aria-label="문제 유형"><option value="ess">서술형·넘버링형만</option><option value="">전체 문제</option>${Object.keys(TYPES).map(k => `<option value="${k}">${TYPES[k]}만</option>`).join('')}</select><select data-if="pr" aria-label="출제 우선순위(예상문제)" title="예상문제 출제 우선순위 — 상·중을 고르면 예상문제만 보여요"><option value="">우선순위 전체</option><option value="상">우선 상만</option><option value="상중">우선 상+중</option></select><select data-if="bm" aria-label="★ 표시" title="JBL JB 기출·예상문제 카드에서 ★ 표시한 문제"><option value="">★ 상관없이</option><option value="1">★ 표시한 것만</option></select><select data-if="so" aria-label="정렬" title="가져오는 순서도 이대로"><option value="prof">교수별 · 최근 출제 순</option><option value="">자료 순서</option><option value="pr">우선순위 높은 순</option></select><input type="search" data-if="q" placeholder="문제·답 검색" aria-label="검색"><button type="button" class="nm-btn" data-if="clr" title="강의·출처·연도·유형·우선순위·★·정렬·검색을 처음대로(닫았다 열어도 거르기는 이 과목에 기억돼요)">거르기 초기화</button></div><div class="nm-warn" data-if-info="1"></div><div class="nm-ilist" data-ilist="1"></div>`,
     `<span data-if-sum="1" style="font-size:13.5px"></span><span style="flex:1"></span><button type="button" class="nm-btn" data-ib="sel">고른 것 추가</button><button type="button" class="nm-btn" data-ib="lec">이 강의 전체</button><button type="button" class="nm-btn" data-ib="flt">거른 결과 전체</button><button type="button" class="nm-btn" data-ib="all">과목 전체</button>`);
   if (!ov) return;
   let target = await itemsOfSubject(st.sj), list = [];
   const P = () => H.PACKS[st.sj];
+  const save = () => fcPut('i', st.sj, st, { from: S.sj, sj: st.sj });
+  const sel = () => { ['src', 'ty', 'pr', 'bm', 'so'].forEach(k => { const e = ov.querySelector(`[data-if=${k}]`); if (e) e.value = st[k]; }); const q = ov.querySelector('[data-if=q]'); if (q) q.value = st.q; const c = ov.querySelector('[data-if=clr]'); if (c) c.disabled = fcDef('i', st); };
   const fill = () => {
     const L = jbList(st.sj), lecs = P().lect;
+    if (st.lec && !lecs.some(l => l.k === st.lec)) st.lec = '';   /* 기억한 강의·연도가 팩에서 사라졌으면 조용히 '모든 강의' */
+    const ys = [...new Set(L.flatMap(x => x.yrs))].sort((a, b) => b - a); if (st.yr && !ys.includes(+st.yr)) st.yr = '';
     ov.querySelector('[data-if=lec]').innerHTML = `<option value="">모든 강의</option>` + lecs.map(l => `<option value="${esc(l.k)}"${l.k === st.lec ? ' selected' : ''}>${esc(lecDisp(l.prof, l.title))}</option>`).join('');
-    const ys = [...new Set(L.flatMap(x => x.yrs))].sort((a, b) => b - a);
     ov.querySelector('[data-if=yr]').innerHTML = `<option value="">모든 연도</option>` + ys.map(y => `<option value="${y}"${String(y) === st.yr ? ' selected' : ''}>${y}년 출제</option>`).join('');
+    sel();
   };
   const lecT = k => { const l = P().lect.find(x => x.k === k); return l ? lecDisp(l.prof, l.title) : k; };
   const filt = () => { const ws = st.q.toLowerCase().split(/\s+/).filter(Boolean), BM = bmSet(st.sj); const r = jbList(st.sj).filter(x => (!st.bm || !!BM[x.mk]) && (!st.lec || x.lec === st.lec) && (!st.src || x.t === st.src) && (!st.yr || x.yrs.includes(+st.yr)) && (!st.ty || (st.ty === 'ess' ? essayish(x.ty) : x.ty === st.ty)) && (!st.pr || (x.pm && st.pr.indexOf(x.pm.pr || '-') >= 0)) && ws.every(w => x.txt.indexOf(w) >= 0)); return ord(r); };
   const ord = L => st.so === 'prof' ? sortPY(L, st.sj) : st.so === 'pr' ? L.map((x, i) => [x, i]).sort((a, b) => ((PRN[(b[0].pm || {}).pr] || 0) - (PRN[(a[0].pm || {}).pr] || 0)) || a[1] - b[1]).map(z => z[0]) : L;
-  let DT = null, DC = new Map(); const dupC = x => { if (DT !== target) { DT = target; DC = new Map(); } const k = x.t + '|' + x.id; if (!DC.has(k)) DC.set(k, dupOf(x, target)); return DC.get(k); };   /* 11-11 F3 dupOf를 (후보, 대상 판)으로 기억 — 거를 때마다 후보 × 내 문제 전부를 다시 견주던 것(대상 = 내 넘버링 목록을 다시 읽으면 새 판) */
+  let DT = null, DC = new Map(); const dupC = x => { if (DT !== target) { DT = target; DC = new Map(); } const k = x.t + '|' + x.id; if (!DC.has(k)) DC.set(k, dupOf(x, target, ovDec(st.sj))); return DC.get(k); };   /* 11-11 F3 dupOf를 (후보, 대상 판)으로 기억 — 거를 때마다 후보 × 내 문제 전부를 다시 견주던 것(대상 = 내 넘버링 목록을 다시 읽으면 새 판) */
+  const chipsOf = x => `<span class="nm-chip k-${x.t}">${x.t === 'jb' ? 'JB 기출' + (x.prof ? ' · ' + esc(x.prof) : '') : '예상문제'}</span>${x.yrs.length ? `<span class="nm-chip yr">${esc(yrsTxt(x.yrs))}</span>` : ''}<span class="nm-chip">${esc(lecT(x.lec))}</span>`;
+  const ansP = x => `<div class="nm-ians" data-ians="1"><b>답안</b><div class="nm-c">${x.a || '<span class="nm-ph">답안 없음</span>'}</div></div>`;
+  const ovP = x => x.dup ? `<div data-iovp="${esc(x.id)}">${ovPairHTML(['내 문제', ovMine(x.dup.it)], ['가져올 문제', { q: x.q, a: x.a, chips: chipsOf(x) }], ovPreActs(x.dup, { a: x.a }, x.dup.it), ovNote(x.dup))}</div>` : '';
+  const ovB = d => { if (!d) return ''; const t = plain(d.it.q).replace(/\s+/g, ' ').trim(); return `<button type="button" class="nm-ivb" data-iov="1" aria-expanded="false" title="겹침 — 내 넘버링의 '${esc(t.slice(0, 120))}' · 누르면 나란히 보고 정해요">겹침: ${esc(ovLab(d))} · ${esc(t.slice(0, 18))}${t.length > 18 ? '…' : ''}</button>`; };
   const draw = () => {
     list = filt();
     const box = ov.querySelector('[data-ilist]');
-    box.innerHTML = list.length ? list.map(x => { const d = dupC(x); x.dup = d; return `<div class="nm-irow${d && (d.k === 'have' || d.k === 'same') ? ' dup' : ''}" data-ix="${esc(x.id)}"><input type="checkbox" data-ick="1"${st.chk.has(x.id) ? ' checked' : ''}${d && d.k === 'have' ? ' disabled' : ''} aria-label="고르기"><div><div class="t" data-iview="1" title="누르면 답안 보기">${esc(plain(x.q))}</div><div class="m"><button type="button" class="nm-ivb" data-iview="1" aria-expanded="false">답안 보기</button>${bmSet(st.sj)[x.mk] ? '<span class="nm-chip bm" title="JBL에서 ★ 표시한 문제">★</span>' : ''}<span class="nm-chip k-${x.t}">${x.t === 'jb' ? 'JB 기출' + (x.prof ? ' · ' + esc(x.prof) : '') : '예상문제'}</span>${pmChips(x.pm)}${x.yrs.length ? `<span class="nm-chip yr">${esc(yrsTxt(x.yrs))}</span>` : ''}<span class="nm-chip">${esc(TYPES[x.ty])}</span><span class="nm-chip">${esc(lecT(x.lec))}</span>${x.ph ? '<span class="nm-chip rv" title="JB 원문이 복원되지 않은 문제 — 묶어 넣기(이 강의·거른 결과·과목 전체)에서는 빠져요. 직접 고르면 넣을 수 있어요">원문 미복원</span>' : ''}${d ? `<span class="nm-chip ${d.k === 'sim' ? 'rv' : 's2'}" title="${esc(plain(d.it.q).slice(0, 200))}">${d.k === 'have' ? '이미 있음' : d.k === 'back' ? '뺀 문제 → 다시 넣기' : d.k === 'same' ? '같은 문제 있음 → 출처만 연결' : '비슷한 문제 있음(' + Math.round(d.d * 100) + '%)'}</span>` : ''}</div></div><button type="button" class="nm-btn add" data-iadd="1"${d && d.k === 'have' ? ' disabled' : ''}>${d && d.k === 'same' ? '출처 연결' : d && d.k === 'back' ? '다시 넣기' : '추가'}</button></div>`; }).join('') : '<div class="nm-empty">조건에 맞는 문제가 없어요.</div>';
+    box.innerHTML = list.length ? list.map(x => { const d = dupC(x); x.dup = d; const oa = m.op.has(x.id), oo = d && m.ov.has(x.id); return `<div class="nm-irow${d && (d.k === 'have' || d.k === 'same') ? ' dup' : ''}${oa ? ' open' : ''}" data-ix="${esc(x.id)}"><input type="checkbox" data-ick="1"${st.chk.has(x.id) ? ' checked' : ''}${d && d.k === 'have' ? ' disabled' : ''} aria-label="고르기"><div><div class="t" data-iview="1" title="누르면 답안 보기">${esc(plain(x.q))}</div><div class="m"><button type="button" class="nm-ivb" data-iview="1" aria-expanded="${oa}">${oa ? '답안 접기' : '답안 보기'}</button>${bmSet(st.sj)[x.mk] ? '<span class="nm-chip bm" title="JBL에서 ★ 표시한 문제">★</span>' : ''}<span class="nm-chip k-${x.t}">${x.t === 'jb' ? 'JB 기출' + (x.prof ? ' · ' + esc(x.prof) : '') : '예상문제'}</span>${pmChips(x.pm)}${x.yrs.length ? `<span class="nm-chip yr">${esc(yrsTxt(x.yrs))}</span>` : ''}<span class="nm-chip">${esc(TYPES[x.ty])}</span><span class="nm-chip" title="${esc(lecT(x.lec))}">${esc(lecT(x.lec))}</span>${x.ph ? '<span class="nm-chip rv" title="JB 원문이 복원되지 않은 문제 — 묶어 넣기(이 강의·거른 결과·과목 전체)에서는 빠져요. 직접 고르면 넣을 수 있어요">원문 미복원</span>' : ''}${ovB(d).replace('aria-expanded="false"', `aria-expanded="${!!oo}"`)}</div></div><button type="button" class="nm-btn add" data-iadd="1"${d && d.k === 'have' ? ' disabled' : ''}>${d && d.k === 'same' ? '출처 연결' : d && d.k === 'back' ? '다시 넣기' : '추가'}</button></div>${oa ? ansP(x) : ''}${oo ? ovP(x) : ''}`; }).join('') : '<div class="nm-empty">조건에 맞는 문제가 없어요.</div>';
     sum();
   };
-  const sum = () => { const n = list.length, nh = list.filter(x => x.dup && x.dup.k === 'have').length; ov.querySelector('[data-if-sum]').innerHTML = `보이는 ${n}문제(이미 있음 ${nh}) · 고른 것 <b>${st.chk.size}</b>`; ov.querySelector('[data-if-info]').textContent = st.ty === 'ess' ? '서술형·넘버링형만 보는 중 — 판정은 문제 글(서술·설명·~가지 등)과 답 모양으로 해요. 빠진 문제가 있으면 유형을 \'전체 문제\'로 바꿔 직접 고르세요.' : ''; };
-  fill(); draw();
-  const on = (sel, ev, f) => ov.querySelector(sel).addEventListener(ev, f);
-  on('[data-if=sj]', 'change', async e => { st.sj = e.target.value; st.lec = ''; st.yr = ''; st.chk.clear(); target = await itemsOfSubject(st.sj); fill(); draw(); });
-  on('[data-if=lec]', 'change', e => { st.lec = e.target.value; draw(); });
-  on('[data-if=src]', 'change', e => { st.src = e.target.value; draw(); });
-  on('[data-if=yr]', 'change', e => { st.yr = e.target.value; draw(); });
-  on('[data-if=ty]', 'change', e => { st.ty = e.target.value; draw(); });
-  on('[data-if=pr]', 'change', e => { st.pr = e.target.value; draw(); });
-  on('[data-if=bm]', 'change', e => { st.bm = e.target.value; draw(); });
-  on('[data-if=so]', 'change', e => { st.so = e.target.value; draw(); });
-  let qt = 0; on('[data-if=q]', 'input', e => { clearTimeout(qt); qt = setTimeout(() => { st.q = e.target.value; draw(); }, 200); });
+  const sum = () => { const n = list.length, nh = list.filter(x => x.dup && x.dup.k === 'have').length, no = list.filter(x => x.dup && x.dup.k !== 'have').length; ov.querySelector('[data-if-sum]').innerHTML = `보이는 ${n}문제(이미 있음 ${nh}${no ? ' · 겹침 ' + no : ''}) · 고른 것 <b>${st.chk.size}</b>`; ov.querySelector('[data-if-info]').textContent = st.ty === 'ess' ? '서술형·넘버링형만 보는 중 — 판정은 문제 글(서술·설명·~가지 등)과 답 모양으로 해요. 빠진 문제가 있으면 유형을 \'전체 문제\'로 바꿔 직접 고르세요.' : ''; };
+  const redraw = () => { save(); sel(); draw(); };
+  fill(); save(); draw(); dmScroll(ov, m);
+  const on = (s, ev, f) => ov.querySelector(s).addEventListener(ev, f);
+  on('[data-if=sj]', 'change', async e => { st.sj = e.target.value; Object.assign(st, fcGet('i', st.sj)); m = dmOf('i:' + st.sj); st.chk = m.chk || (m.chk = new Set()); target = await itemsOfSubject(st.sj); DT = null; fill(); save(); draw(); });   /* 과목마다 따로 기억 — 그 과목에서 보던 강의로 */
+  ['lec', 'src', 'yr', 'ty', 'pr', 'bm', 'so'].forEach(k => on(`[data-if=${k}]`, 'change', e => { st[k] = e.target.value; redraw(); }));
+  on('[data-if=clr]', 'click', () => { Object.assign(st, FCD.i); fill(); redraw(); });
+  let qt = 0; on('[data-if=q]', 'input', e => { clearTimeout(qt); qt = setTimeout(() => { st.q = e.target.value; redraw(); }, 200); });
   ov.querySelector('[data-ilist]').addEventListener('change', e => { const r = e.target.closest('[data-ix]'); if (!r || !e.target.matches('[data-ick]')) return; if (e.target.checked) st.chk.add(r.dataset.ix); else st.chk.delete(r.dataset.ix); sum(); });
-  ov.querySelector('[data-ilist]').addEventListener('click', e => {
+  const after = row => { let n = row.nextElementSibling; const o = {}; while (n && !n.matches('[data-ix]')) { if (n.matches('[data-ians]')) o.ans = n; if (n.matches('[data-iovp]')) o.ov = n; n = n.nextElementSibling; } return o; };
+  ov.querySelector('[data-ilist]').addEventListener('click', async e => {
+    const pa = e.target.closest('[data-iovp] [data-ova]'); if (pa) { const id = pa.closest('[data-iovp]').dataset.iovp, x = list.find(y => y.id === id); if (!x || !x.dup) return; pa.disabled = true;
+      const r = await ovPre(pa.dataset.ova, { sj: st.sj, cid: x.cid, it: x.dup.it, cand: { a: x.a, lab: x.t === 'jb' ? 'JB 기출 답' + (x.yrs.length ? ' (' + yrsTxt(x.yrs) + ')' : '') : '예상문제 답' }, back: () => importDlg(),
+        add: async () => { const tg = await itemsOfSubject(st.sj), res = addMany(planOf([x], tg, st.sj), [], new Set(), st.sj); if (res.err) { H.toast('넣지 못했어요 — ' + res.err, { level: 'error', id: 'nmimp' }); return null; } H.toast(ovSum(st.sj, res), { level: 'result', id: 'nmimpok' }); return res; } });
+      if (!ov.isConnected) return; if (r) { m.ov.delete(id); if (r === 'redraw') target = await itemsOfSubject(st.sj); DT = null; const y = ov.querySelector('[data-ilist]').scrollTop; draw(); ov.querySelector('[data-ilist]').scrollTop = y; } else pa.disabled = false; return; }
+    const ob = e.target.closest('[data-iov]'); if (ob) { const row = ob.closest('[data-ix]'), x = list.find(y => y.id === row.dataset.ix), a = after(row); if (a.ov) { a.ov.remove(); m.ov.delete(x.id); ob.setAttribute('aria-expanded', 'false'); return; } if (x && x.dup) { (a.ans || row).insertAdjacentHTML('afterend', ovP(x)); m.ov.add(x.id); ob.setAttribute('aria-expanded', 'true'); } return; }   /* 12-10 겹침 칩 = 나란히 보기(답안 보기와 같은 꼴) */
     const wb = e.target.closest('[data-iwhy]'); if (wb) { const row = wb.closest('[data-ix]'), x = list.find(y => y.id === row.dataset.ix), ex = row.querySelector('.nm-iwhy'); if (ex) { ex.remove(); wb.setAttribute('aria-expanded', 'false'); wb.classList.remove('on'); return; } if (x && x.pm) { row.querySelector('.m').insertAdjacentHTML('afterend', `<div class="nm-iwhy"><b>근거</b> ${esc(x.pm.why || '—')}${pmYrs(x.pm).length ? ` <span class="nm-iwy">· 관련 기출 ${esc((x.pm.b || []).map(b => b.id + (b.y && b.y.length ? '(' + b.y.join('·') + ')' : '')).join(', '))}</span>` : ''}</div>`); wb.setAttribute('aria-expanded', 'true'); wb.classList.add('on'); } return; }   /* S3 '근거'는 펼쳐서(기본 접힘) */
-    const v = e.target.closest('[data-iview]'); if (v) { const row = v.closest('[data-ix]'), x = list.find(y => y.id === row.dataset.ix), nx = row.nextElementSibling, open = !(nx && nx.matches('[data-ians]')); if (!open) nx.remove(); else if (x) row.insertAdjacentHTML('afterend', `<div class="nm-ians" data-ians="1"><b>답안</b><div class="nm-c">${x.a || '<span class="nm-ph">답안 없음</span>'}</div></div>`); row.classList.toggle('open', open); const vb = row.querySelector('.nm-ivb'); if (vb) { vb.textContent = open ? '답안 접기' : '답안 보기'; vb.setAttribute('aria-expanded', String(open)); } return; }   /* 10-10 사용자 '문제들이 다 나열되어있는데 클릭하면 답안을 볼 수 있게' */
-    const b = e.target.closest('[data-iadd]'); if (!b) return; const r = b.closest('[data-ix]'); const x = list.find(y => y.id === r.dataset.ix); if (x) confirmAdd([x], st.sj, ov, async () => { target = await itemsOfSubject(st.sj); draw(); }); });
+    const v = e.target.closest('[data-iview]'); if (v) { const row = v.closest('[data-ix]'), x = list.find(y => y.id === row.dataset.ix), a = after(row), open = !a.ans; if (!open) { a.ans.remove(); m.op.delete(row.dataset.ix); } else if (x) { row.insertAdjacentHTML('afterend', ansP(x)); m.op.add(x.id); } row.classList.toggle('open', open); const vb = row.querySelector('.nm-ivb[data-iview]'); if (vb) { vb.textContent = open ? '답안 접기' : '답안 보기'; vb.setAttribute('aria-expanded', String(open)); } return; }   /* 10-10 사용자 '문제들이 다 나열되어있는데 클릭하면 답안을 볼 수 있게' */
+    const b = e.target.closest('[data-iadd]'); if (!b) return; const r = b.closest('[data-ix]'); const x = list.find(y => y.id === r.dataset.ix); if (x) confirmAdd([x], st.sj, ov, async () => { target = await itemsOfSubject(st.sj); DT = null; draw(); }); });
   ov.querySelector('footer').addEventListener('click', e => { const b = e.target.closest('[data-ib]'); if (!b) return; const k = b.dataset.ib, all = jbList(st.sj);
     const L0 = k === 'sel' ? all.filter(x => st.chk.has(x.id)) : k === 'lec' ? (st.lec ? all.filter(x => x.lec === st.lec && (!st.ty || (st.ty === 'ess' ? essayish(x.ty) : x.ty === st.ty))) : null) : k === 'flt' ? list : all;
     const L = L0 && ord(k !== 'sel' ? L0.filter(x => !x.ph) : L0);   /* '미복원' 자리표 문제는 묶어 넣기에서 뺌 · 넣는 순서 = 고른 정렬(기본 교수별 · 최근 출제 순) */
     if (L == null) { H.toast('강의를 먼저 고르세요(강의 선택 칸)'); return; }
     if (!L.length) { H.toast(k === 'sel' ? '고른 문제가 없어요 — 왼쪽 네모를 눌러 고르세요' : '넣을 문제가 없어요'); return; }
-    confirmAdd(L, st.sj, ov, async () => { st.chk.clear(); target = await itemsOfSubject(st.sj); draw(); }); });
+    confirmAdd(L, st.sj, ov, async () => { st.chk.clear(); target = await itemsOfSubject(st.sj); DT = null; draw(); }); });
 }
 function confirmAdd(L, sj, ov, after) {
   itemsOfSubject(sj).then(target => {
-    const plan = planOf(L, target);
+    const plan = planOf(L, target, sj);
     const nMeta = plan.filter(p => p.d && p.d.k === 'have' && !p.d.it._plan && p.x.t === 'pred' && p.x.pm && p.d.it.src.some(z => z.t === 'pred' && z.id === p.x.id) && !pmSame(p.d.it.pm, p.x.pm)).length;   /* S3 이미 있는 예상문제 — 우선순위·근거만 새로 */
     const nNew = plan.filter(p => !p.d || p.d.k === 'back').length, nHave = plan.filter(p => p.d && p.d.k === 'have').length - nMeta, nSame = plan.filter(p => p.d && p.d.k === 'same').length, sim = plan.filter(p => p.d && p.d.k === 'sim');
     const box = document.createElement('div'); box.className = 'nm-ov'; box.style.zIndex = 70;
-    box.innerHTML = `<div class="nm-dlg" style="width:min(760px,100%)"><header><h3>${esc(subjT(sj))} 넘버링에 넣기 — 확인</h3></header><div class="bd"><div>고른 문제 <b>${L.length}</b> · 새로 넣을 문제 <b>${nNew + sim.length}</b> · 이미 있음(건너뜀) <b>${nHave}</b>${nMeta ? ` · 이미 있음(우선순위·근거만 새로 — 문제·답안·스토리는 그대로) <b>${nMeta}</b>` : ''} · 같은 문제(출처·연도만 연결) <b>${nSame}</b>${sim.length ? ` · 비슷한 문제 <b>${sim.length}</b>` : ''}</div>${sim.length ? `<div class="nm-warn">비슷한 문제는 기본으로 따로 넣어요. 같은 문제라면 체크해 출처만 연결하세요.</div><div class="nm-ilist" style="max-height:40vh">${sim.map((p, i) => `<label class="nm-irow" style="grid-template-columns:28px minmax(0,1fr)"><input type="checkbox" data-sim="${i}"><div><div class="t">${esc(plain(p.x.q))}</div><div class="m"><span class="nm-chip rv">비슷 ${Math.round(p.d.d * 100)}%</span><span class="t" style="-webkit-line-clamp:1">이미 있는 문제: ${esc(plain(p.d.it.q))}</span></div></div></label>`).join('')}</div>` : ''}</div><footer><span style="flex:1"></span><button type="button" class="nm-btn" data-cf2="no">취소</button><button type="button" class="nm-btn pri" data-cf2="ok"${nNew + sim.length + nSame + nMeta ? '' : ' disabled'}>넣기</button></footer></div>`;
+    box.innerHTML = `<div class="nm-dlg" style="width:min(760px,100%)"><header><h3>${esc(subjT(sj))} 넘버링에 넣기 — 확인</h3></header><div class="bd"><div>고른 문제 <b>${L.length}</b> · 새로 넣을 문제 <b>${nNew}</b> · 이미 있음(건너뜀) <b>${nHave}</b>${nMeta ? ` · 이미 있음(우선순위·근거만 새로 — 문제·답안·스토리는 그대로) <b>${nMeta}</b>` : ''} · 같은 문제(출처·연도만 연결) <b>${nSame}</b>${sim.length ? ` · 겹침(따로 넣고 확인) <b>${sim.length}</b>` : ''}</div>${sim.length ? `<div class="nm-warn">겹치는(비슷한) 문제는 기본으로 따로 넣고 '겹침 검토'에 남겨요 — 나중에 나란히 보고 합치거나 둘 다 둘 수 있어요. 지금 같은 문제라고 확실하면 체크해 출처만 연결하세요.</div><div class="nm-ilist" style="max-height:40vh">${sim.map((p, i) => `<label class="nm-irow" style="grid-template-columns:28px minmax(0,1fr)"><input type="checkbox" data-sim="${i}"><div><div class="t">${esc(plain(p.x.q))}</div><div class="m"><span class="nm-chip rv"${p.d.w ? ` title="${esc(OVW[p.d.w] || '')}"` : ''}>${esc(ovLab(p.d))}</span><span class="t" style="-webkit-line-clamp:1">내 문제: ${esc(plain(p.d.it.q))}</span></div></div></label>`).join('')}</div>` : ''}</div><footer><span style="flex:1"></span><button type="button" class="nm-btn" data-cf2="no">취소</button><button type="button" class="nm-btn pri" data-cf2="ok"${nNew + sim.length + nSame + nMeta ? '' : ' disabled'}>넣기</button></footer></div>`;
     (ov || $('#numv')).appendChild(box);
     const refocus = () => { const d = ov && ov.isConnected && ov.querySelector('.nm-dlg'); if (d) d.focus({ preventScroll: true }); };   /* 10-25 점검 C7 확인 상자를 닫은 뒤 포커스가 body로 빠져 Esc가 안 먹던 것 */
     box.addEventListener('click', e => { const b = e.target.closest('[data-cf2]'); if (!b) return; if (b.dataset.cf2 === 'no') { box.remove(); refocus(); return; }
       const simMerge = new Set($$('[data-sim]:checked', box).map(c => +c.dataset.sim));
       const r = addMany(plan, sim, simMerge, sj); box.remove(); refocus();
       if (r.err) { H.toast('넣다가 멈췄어요 — 기존 넘버링은 그대로예요: ' + r.err, { level: 'error', id: 'nmimp' }); return; }
-      H.toast(`${subjT(sj)} — 새 문제 ${r.add} · 출처 연결 ${r.link}${r.meta ? ' · 우선순위·근거만 새로 ' + r.meta : ''}${r.skip ? ' · 건너뜀 ' + r.skip : ''}`, { level: 'result', action: sj !== S.sj ? { label: '보기', fn: () => { dlgClose(); switchSubject(sj); } } : null });
+      H.toast(ovSum(sj, r), { level: 'result', id: 'nmimpok', actions: [sj !== S.sj ? { label: '보기', fn: () => { dlgClose(); switchSubject(sj); } } : null, (r.ask || r.link) && sj === S.sj ? { label: '검토', fn: () => ovBox() } : null].filter(Boolean) });
       if (after) after(); });
   });
 }
 function addMany(plan, sim, simMerge, sj) {   /* 한 번에 — 기록은 사본에 먼저 만들고, 쓰다가 실패하면 이번에 쓴 키를 모두 쓰기 전 값으로(기존 문제 손상 없음) */
-  const t = now(), live = sj === S.sj, before = new Map(), apply = []; let add = 0, link = 0, skip = 0, meta = 0;
+  const t = now(), live = sj === S.sj, before = new Map(), apply = [], dp = []; let add = 0, link = 0, skip = 0, meta = 0, ask = 0;   /* dp = 12-10 겹침 결정 기록([넘버링 id, 넘버링 id, {k}]) — 다 쓴 뒤에 num.x.<과목>.dp로 */
   let o = (live ? S.items.reduce((m, it) => Math.max(m, it.o || 0), -1) : 1e6) + 1;
   const lab = x => x.t === 'jb' ? 'JB 기출' + (x.prof ? ' · ' + x.prof : '') : '예상문제';
   const out = new Map();   /* id → {rec, fin} — 같은 문제에 출처를 여럿 이을 때도 사본 하나 */
@@ -1770,22 +1853,25 @@ function addMany(plan, sim, simMerge, sj) {   /* 한 번에 — 기록은 사본
     const x = p.x, d = p.d, si = sim.indexOf(p);
     if (d && d.k === 'have') { const it = d.it; if (x.t === 'pred' && x.pm && !it._plan && !out.has(it.id) && it.src.some(z => z.t === 'pred' && z.id === x.id) && !pmSame(it.pm, x.pm)) { const c = Object.assign({}, it, { pm: x.pm, u: t }); out.set(it.id, { c, fin: () => { it.pm = x.pm; it.u = t; } }); meta++; } else skip++; continue; }   /* S3 다시 가져오기 = 출처 메타(우선순위·근거·관련 기출)만 새로 — 문제·답·스토리·복습 기록은 그대로 */
     if (d && d.k === 'back') { const it = d.it, pm = x.t === 'pred' && x.pm ? x.pm : it.pm, c = Object.assign({}, it, { del: false, u: t, pm }); out.set(it.id, { c, fin: () => { it.del = false; it.u = t; it.pm = pm; } }); add++; continue; }   /* 뺐던 문제 = 다시 넣기(스토리 그대로) */
-    if (d && (d.k === 'same' || (d.k === 'sim' && simMerge.has(si)))) { const tg = d.it._plan ? made.get(d.it) : d.it; if (tg && linkTo(tg, x)) link++; else skip++; continue; }
+    if (d && (d.k === 'same' || (d.k === 'sim' && simMerge.has(si)))) { const tg = d.it._plan ? made.get(d.it) : d.it; if (p.ni && tg) made.set(p.ni, tg);   /* 따로 넣기로 했던 자리표를 이었으면 뒤의 후보도 그 문제로 */
+      if (tg && linkTo(tg, x)) { link++; dp.push([x.cid || (x.t === 'jb' ? 'jb:' : 'pr:') + x.id, tg.id, d.k === 'same' && d.w !== 'me' ? { k: 'link', s: x.t + ':' + x.id, w: d.w || '' } : { k: 'same' }]); } else skip++; continue; }
     const it = { id: (x.t === 'jb' ? 'jb:' : 'pr:') + x.id, s: sj, kind: x.t, lec: x.lec, q: x.q, a: x.a, st: '', note: x.note || '', tags: [], yrs: x.yrs.slice(), src: [srcOf(x)], ref: { t: x.t, s: x.s, id: x.id }, done: false, o: o++, c: t, u: t, del: false, rv: [], rvok: false, prev: null, pm: x.pm && Object.keys(x.pm).length ? x.pm : null, _new: 1 };
     if (p.ni) made.set(p.ni, it);
-    out.set(it.id, { c: it, fin: () => { delete it._new; if (live && !S.by.has(it.id)) { S.items.push(it); S.by.set(it.id, it); } } }); add++;
+    if (d && d.k === 'sim') { const tg = d.it._plan ? made.get(d.it) : d.it; if (tg) dp.push([it.id, tg.id, { k: 'ask', d: Math.round(d.d * 100) / 100, w: d.w || '' }]); ask++; } else add++;   /* 겹침 = 따로 넣고 검토함에 */
+    out.set(it.id, { c: it, fin: () => { delete it._new; if (live && !S.by.has(it.id)) { S.items.push(it); S.by.set(it.id, it); } } });
   }
   try {
     for (const [id, e] of out) { const k = keyI(sj, id); if (!before.has(k)) before.set(k, sGet(k)); const r = toRec(e.c); delete r._new; sSet(k, JSON.stringify(r)); }
+    const xk = 'num.x.' + sj; before.set(xk, sGet(xk)); const X = ovApply(idx(sj), dp, t); X.u = now(); sSet(xk, JSON.stringify(X));   /* 과목 정보 u도 새로(bumpIdx와 같음) + 겹침 기록 */
   } catch (e) {
     for (const [k, v] of before) { try { sPut(k, v); } catch (_) {} }
     return { err: e && (e.name === 'QuotaExceededError' || e.code === 22) ? '이 기기 저장 공간이 부족해요' : String(e && e.message || e) };
   }
   lqDrop([...before.keys()]);   /* 다 쓴 뒤에만 대기열에서 뺌 */
   for (const e of out.values()) e.fin();
-  if (live && S.root && document.getElementById('numv')) render({ pos: topItem() });
-  bumpIdx(sj); saveState('ok');
-  return { add, link, skip, meta };
+  if (live && S.root && document.getElementById('numv')) { render({ pos: topItem() }); sideRender(); }
+  saveState('ok');
+  return { add, link, skip, meta, ask, n: plan.length, before };
 }
 
 /* ---------- Word 파일 가져오기(미리 보고 고른 뒤) ---------- */
@@ -1872,30 +1958,60 @@ function libLecDefault(sj, sec, L) {   /* 묶음 → 넣을 강의: build_lib �
 }
 /* 12-08 사용자 'jb 작업하면서 기존의 내가 넘버링 자료 올려놓은거에 문제가 겹치면 이걸 26년도 표시까지 태그 추가' — 자료 문제 y.jb = 같은 문제인 JB 카드 id(tools/num/lib_jb.json → build_lib)
    넣을 때 JB 출처({t:'jb', id: aid})도 함께 → 출제 연도가 JB 화면을 따라감(jbYrsSync — 26판의 25년 포함) · JB 카드 '✎ 넘버링'이 이 문제로 옴 · 이미 넣은 자료 문제도 과목을 열 때 한 번 맞춤(libJbSync) */
-function libJbSrc(sid, y) {
+function libJbSrc(sid, y, D) {   /* 12-10 B-6 사용자가 '이 기출과 다른 문제임'으로 끊은 연결(dp[자료 문제 id | jb:<aid>].k 'diff')은 뺌 — 연도 배지도 따라 빠짐 */
   const m = y && y.jb && y.jb.length ? jbMaps(sid) : null; if (!m) return [];
-  const rev = new Map(); m.cid.forEach((cid, aid) => rev.set(cid, aid));
-  return y.jb.map(c => rev.get(c)).filter(Boolean).map(aid => ({ t: 'jb', s: sid, id: aid, lec: '', yrs: (m.yr.get(aid) || []).slice(), lab: 'JB 기출' }));
+  const rev = new Map(); m.cid.forEach((cid, aid) => rev.set(cid, aid)); D = D || ovDec(sid);
+  return y.jb.map(c => rev.get(c)).filter(Boolean).filter(aid => { const r = D[OVK(y.id, 'jb:' + aid)]; return !(r && r.k === 'diff'); }).map(aid => ({ t: 'jb', s: sid, id: aid, lec: '', yrs: (m.yr.get(aid) || []).slice(), lab: 'JB 기출' }));
 }
+function libDup(sj, x, y, pool, D, q, a) {   /* 넘버링 자료 문제 하나의 겹침 — dupOf + 자료가 이어 둔 JB 문제(lib_jb)를 이미 넣어 둠 = 같은 문제(w 'jb') */
+  q = q != null ? q : y.q; let z = dupOf({ t: 'word', id: y.id, cid: y.id, key: qKey(q), q, a: a != null ? a : y.a, lk: sj === x.sid ? libPrCids(sj, y.pr) : null }, pool, D);
+  if ((!z || z.k === 'sim') && y.jb && sj === x.sid) { const js = libJbSrc(sj, y, D), h = js.length && pool.find(it => { if (it.del || it.id === y.id || !(it.src || []).some(v => v.t === 'jb' && js.some(j => j.id === v.id))) return false; const r = D[OVK(y.id, it.id)]; return !(r && (r.k === 'diff' || r.k === 'both')); }); if (h) z = { k: 'same', it: h, w: 'jb' }; }
+  return z;
+}
+function libYrs(sj, x, y, D) {   /* 자료 문제의 출제 연도 — JB 연결을 끊었으면 자료에 적힌 연도(y0)만 + 남은 연결의 연도 */
+  if (!y.jb || !y.jb.length || sj !== x.sid) return (y.yrs || []).slice();
+  const js = libJbSrc(sj, y, D), all = libJbSrc(sj, y, {}); if (js.length === all.length) return (y.yrs || []).slice();
+  const cut = new Set(all.filter(j => !js.some(k => k.id === j.id)).flatMap(j => j.yrs)), keep = new Set(js.flatMap(j => j.yrs));
+  const base = y.y0 || (y.yrs || []).filter(v => !cut.has(v) || keep.has(v));
+  return [...new Set(base.concat([...keep]))].sort((a, b) => b - a);
+}
+/* 12-10 자료 ↔ 예상문제 표 — 목록 lib.js의 prl(자료 문제 id → 예상문제 aid) · 팩에 없는 예상문제(보관 x=1 · 글이 바뀌어 aid가 바뀜)는 조용히 뺌 */
+function prLinks(sj) {
+  const L = window.JBLNUM_LIB || [], P = H.PACKS[sj], k = L.length + '|' + (P ? 1 : 0); PRL.m = PRL.m || new Map(); const o = PRL.m.get(sj); if (o && o.k === k && o.P === P) return o;
+  const live = new Set(P ? jbList(sj).filter(x => x.t === 'pred').map(x => x.id) : []), fwd = new Map(), rev = new Map();
+  for (const x of L) { if (x.sid !== sj || !x.prl) continue; for (const id in x.prl) { const a = (x.prl[id] || []).filter(v => live.has(v)); if (!a.length) continue; fwd.set(id, a); a.forEach(v => { if (!rev.has(v)) rev.set(v, []); rev.get(v).push(id); }); } }
+  const r = { k, P, fwd, rev }; PRL.m.set(sj, r); return r;
+}
+const PRL = {};
+const libPrCids = (sj, pr) => { if (!pr || !pr.length || !H.PACKS[sj]) return null; const live = new Set(jbList(sj).filter(x => x.t === 'pred').map(x => x.id)), a = pr.filter(v => live.has(v)); return a.length ? a.map(v => 'pr:' + v) : null; };
+function itemLinks(sj, it) {   /* 내 문제 하나의 표 연결(겹침 찾기) — 자료 문제면 같은 예상문제 · 예상문제면 같은 자료 문제 */
+  const m = prLinks(sj), o = [];
+  for (const z of it.src || []) { if (z.t === 'word' && m.fwd.has(z.id)) m.fwd.get(z.id).forEach(v => o.push('pr:' + v)); if (z.t === 'pred' && m.rev.has(z.id)) m.rev.get(z.id).forEach(v => o.push(v)); }
+  return o.length ? o : null;
+}
+function ovSum(sj, r, lib) { return `${subjT(sj)} ${lib ? '넘버링에 넣었어요 — ' : '— '}새 문제 ${r.add}${r.back ? ' · 다시 넣음 ' + r.back : ''}${r.link ? ' · 같은 문제 출처 연결 ' + r.link + (r.fill ? '(빈 스토리 채움 ' + r.fill + ')' : '') : ''}${r.ask ? ' · 겹쳐서 확인 필요 ' + r.ask + '(따로 넣음)' : ''}${r.meta ? ' · 우선순위·근거만 새로 ' + r.meta : ''}${r.skip ? ' · 이미 있음 ' + r.skip : ''}`; }
 async function libJbSync(sj) {
   const fids = new Set(); for (const it of S.items) for (const z of it.src || []) if (z.t === 'word' && z.lib) fids.add(z.lib);
   if (!fids.size) return;
-  const L = await libIndex(); let n = 0;
+  const L = await libIndex(); let n = 0; const D = ovDec(sj);
   for (const fid of fids) {
     const x = L.find(o => o.id === fid); if (!x || x.sid !== sj || !x.njb) continue;
     let d = null; try { d = await libOf(fid); } catch (e) { continue; } if (!d || S.sj !== sj) return;
     const by = new Map(d.items.map(y => [y.id, y]));
     for (const it of S.items) {
       const z = (it.src || []).find(v => v.t === 'word' && v.lib === fid), y = z && by.get(z.id); if (!y || !y.jb) continue;
-      const add = libJbSrc(sj, y).filter(j => !it.src.some(v => v.t === 'jb' && v.id === j.id)); if (!add.length) continue;
+      const add = libJbSrc(sj, y, D).filter(j => !it.src.some(v => v.t === 'jb' && v.id === j.id) && !(D[OVK(it.id, 'jb:' + j.id)] && D[OVK(it.id, 'jb:' + j.id)].k === 'diff')); if (!add.length) continue;
       add.forEach(j => { j.yrs = []; it.src.push(j); }); jbYrsSync([it]); put(it); if (S.root && !it.del) refreshItem(it, true); n++;
     }
   }
   return n;
 }
-async function libDlg() {
-  const L = await libIndex();
+const libAt = fid => { const c = fcfg(), at = Object.assign({}, (c.l || {}).at); at[S.sj] = fid; fcPut('l', null, null, at); };   /* 12-10 A 이 과목에서 마지막으로 열어 둔 자료('' = 목록) */
+async function libDlg(o) {
+  o = o || {}; const L = await libIndex();
   if (!L.length) { H.toast('아직 올라온 넘버링 자료가 없어요 — 맥 materials/4Q/넘버링/에 넣고 git pull && sh tools/push_materials.sh 를 돌린 뒤 알려 주세요', { level: 'error', id: 'nmlib' }); return; }
+  if (o.list) libAt('');
+  else { const f = ((fcfg().l || {}).at || {})[S.sj], x0 = f && L.find(v => v.id === f); if (x0) { let d0 = null; try { d0 = await libOf(f); } catch (e) {} if (d0) { libPreview(x0, d0); return; } } }   /* 닫을 때 보던 자료 창 그대로(거르기·스크롤 자리 포함) — '← 자료 목록'으로 목록 */
   const sj = S.sj, target = await itemsOfSubject(sj), seed = (window.JBLNUM_SEED || {})[sj];
   const row = x => { const a = libIn(target, x.id).size, P = [...new Set(x.secs.map(s => s.prof).filter(Boolean))], pr = libPri(x);
     return `<div class="nm-irow nm-lrow" data-lf="${esc(x.id)}"><span class="nm-lico" aria-hidden="true">${ICO.lib}</span><div><div class="t" data-lopen="1" title="누르면 묶음·문제를 보고 골라 넣어요">${esc(x.t)}</div><div class="m"><span class="nm-chip">${x.n}문제</span>${x.secs.length > 1 ? `<span class="nm-chip">묶음 ${x.secs.length}</span>` : ''}${x.ns ? `<span class="nm-chip s1">스토리 있음 ${x.ns}</span>` : '<span class="nm-chip s0">스토리 없음</span>'}${P.slice(0, 5).map(p => `<span class="nm-chip">${esc(p)}</span>`).join('')}${P.length > 5 ? `<span class="nm-chip">교수 +${P.length - 5}</span>` : ''}${pr.slice(0, 4).map(p => `<span class="nm-chip pri">${esc(p)}</span>`).join('')}${x.njb ? `<span class="nm-chip k-jb" title="JB 기출과 같은 문제 — 출제 연도가 붙어요">JB 기출 ${x.njb}</span>` : ''}${x.by ? `<span class="nm-chip s0">by ${esc(x.by)}</span>` : ''}${a ? `<span class="nm-chip s2">넣음 ${a}/${x.n}</span>` : ''}</div><div class="nm-lpath">${esc(x.path)}</div></div><div class="nm-lbt"><button type="button" class="nm-btn pri add" data-lopen="1">보기 · 고르기</button>${a < x.n ? `<button type="button" class="nm-btn add" data-lall="1" title="이 자료에서 아직 안 넣은 문제를 모두 넣어요 — 강의는 묶음마다 자동으로 맞춤(교수·제목)">${a ? '나머지' : '전체'} 넣기</button>` : ''}</div></div>`; };
@@ -1918,36 +2034,41 @@ async function libDlg() {
   };
   ov.addEventListener('click', e => { const r = e.target.closest('[data-lf]'); if (e.target.closest('[data-lsall]')) { go(mine.map(x => x.id), true); return; } if (!r) return; if (e.target.closest('[data-lall]')) { go([r.dataset.lf], true); return; } if (e.target.closest('[data-lopen]')) go([r.dataset.lf], false); });
 }
-async function libRun(jobs, sj, sw) {   /* jobs = [{x 목록 항목, d 자료, pick 넣을 문제, lm 묶음 → 강의 키('__new' = 새 강의)}] */
+async function libRun(jobs, sj, sw, o) {   /* o.stay = 창을 닫지 않음(겹침 나란히 보기에서 하나만 넣을 때) · o.quiet = 알림 없음 */
+  o = o || {};   /* jobs = [{x 목록 항목, d 자료, pick 넣을 문제, lm 묶음 → 강의 키('__new' = 새 강의)}] */
   const t = now(), before = new Map(), subjBefore = sGet('num.subj');
   try {
     const target = await itemsOfSubject(sj), pool = target.slice(), X = JSON.parse(JSON.stringify(idx(sj))); X.ul = X.ul || []; let xNew = false;
-    let o = target.reduce((m, it) => Math.max(m, it.o || 0), -1) + 1, add = 0, back = 0, link = 0, fill = 0, skip = 0; const recs = new Map();
+    let o = target.reduce((m, it) => Math.max(m, it.o || 0), -1) + 1, add = 0, back = 0, link = 0, fill = 0, skip = 0, ask = 0, n = 0; const recs = new Map(), dp = [], D = ovDec(sj);
     for (const { x, d, pick, lm } of jobs) {
       const newLec = {};
       const lecK = y => { const v = lm[y.lec]; if (v != null && v !== '__new') return v; if (!newLec[y.lec]) { const s = d.secs.find(z => z.k === y.lec), nm = ((s && s.t) || x.t).slice(0, 80), hit = X.ul.find(l => l.t === nm); if (hit) newLec[y.lec] = hit.k; else { const k = 'U' + t.toString(36) + String(y.lec || 'L').replace(/[^\w-]/g, ''); X.ul.push({ k, t: nm }); xNew = true; newLec[y.lec] = k; } } return newLec[y.lec]; };
       for (const y of pick) {
         const q = sanitize(y.q), a = sanitize(sw ? y.st : y.a), st = sanitize(sw ? y.a : y.st), sec = d.secs.find(z => z.k === y.lec);
-        const jsrc = sj === x.sid ? libJbSrc(sj, y) : [], jhit = jsrc.length ? pool.find(it => !it.del && it.id !== y.id && (it.src || []).some(z => z.t === 'jb' && jsrc.some(j => j.id === z.id))) : null;   /* 같은 JB 문제를 이미 넣어 둠(기존 문제 불러오기) = 같은 문제 */
-        let dd = dupOf({ t: 'word', id: y.id, key: qKey(q) }, pool); if (jhit && (!dd || dd.k === 'sim')) dd = { k: 'same', it: jhit };
-        const src = { t: 'word', s: sj, id: y.id, lib: x.id, lab: '넘버링 자료: ' + x.t + (sec && sec.t && sec.t !== x.t ? ' · ' + sec.t : '') + (y.lab ? ' · ' + y.lab : ''), yrs: (y.yrs || []).slice() };
+        n++;
+        const dd = libDup(sj, x, y, pool, D, q, a);
+        const jsrc = sj === x.sid ? libJbSrc(sj, y, D) : [];
+        const src = { t: 'word', s: sj, id: y.id, lib: x.id, lab: '넘버링 자료: ' + x.t + (sec && sec.t && sec.t !== x.t ? ' · ' + sec.t : '') + (y.lab ? ' · ' + y.lab : ''), yrs: libYrs(sj, x, y, D) };
         if (dd && dd.k === 'have') { skip++; continue; }
         if (dd && dd.k === 'back') { const it = recs.get(dd.it.id) || Object.assign({}, dd.it); it.del = false; it.u = t; it.o = o++; recs.set(it.id, it); back++; continue; }
-        if (dd && dd.k === 'same') { const it = recs.get(dd.it.id) || Object.assign({}, dd.it, { src: dd.it.src.map(z => Object.assign({}, z)), yrs: dd.it.yrs.slice() }); if (!it.src.some(z => z.t === 'word' && z.id === y.id)) { it.src.push(src); it.yrs = [...new Set(it.yrs.concat(src.yrs))].sort((p1, p2) => p2 - p1); } jsrc.forEach(j => { if (!it.src.some(z => z.t === 'jb' && z.id === j.id)) { it.src.push(j); it.yrs = [...new Set(it.yrs.concat(j.yrs))].sort((p1, p2) => p2 - p1); } }); if (isEmpty(it.st) && !isEmpty(st)) { it.st = st; fill++; } it.u = t; recs.set(it.id, it); link++; continue; }
-        const it = { id: y.id, s: sj, kind: 'word', lec: lecK(y), q, a, st, note: y.note || '', tags: (y.tags || []).concat(sec && sec.pri ? sec.pri.filter(p => !(y.tags || []).includes(p)) : []), yrs: [...new Set((y.yrs || []).concat(jsrc.flatMap(j => j.yrs)))].sort((p1, p2) => p2 - p1), src: [src].concat(jsrc), ref: null, done: false, o: o++, c: t, u: t, del: false,
-          rv: (y.rv || []).concat(dd && dd.k === 'sim' ? [{ k: 'sim', m: '비슷한 문제가 이미 있어 따로 넣음(' + Math.round(dd.d * 100) + '%) — 같은 문제면 하나를 빼세요: ' + plain(dd.it.q).slice(0, 80) }] : []), rvok: false, prev: null, pm: null };
-        recs.set(it.id, it); pool.push(it); add++;
+        if (dd && dd.k === 'same') { const it = recs.get(dd.it.id) || Object.assign({}, dd.it, { src: dd.it.src.map(z => Object.assign({}, z)), yrs: dd.it.yrs.slice() }); if (!it.src.some(z => z.t === 'word' && z.id === y.id)) { it.src.push(src); it.yrs = [...new Set(it.yrs.concat(src.yrs))].sort((p1, p2) => p2 - p1); } jsrc.forEach(j => { if (!it.src.some(z => z.t === 'jb' && z.id === j.id)) { it.src.push(j); it.yrs = [...new Set(it.yrs.concat(j.yrs))].sort((p1, p2) => p2 - p1); } }); const f1 = isEmpty(it.st) && !isEmpty(st); if (f1) { it.st = st; fill++; } it.u = t; recs.set(it.id, it); link++;
+          dp.push([y.id, it.id, dd.w === 'me' ? { k: 'same' } : { k: 'link', s: 'word:' + y.id, w: dd.w || '', f: f1 ? 1 : 0 }]); continue; }   /* 12-10 자동으로 이은 것도 기록 — 겹침 검토 '자동으로 이은 것'에서 '다른 문제임 — 떼어 내기' */
+        const it = { id: y.id, s: sj, kind: 'word', lec: lecK(y), q, a, st, note: y.note || '', tags: (y.tags || []).concat(sec && sec.pri ? sec.pri.filter(p => !(y.tags || []).includes(p)) : []), yrs: [...new Set(src.yrs.concat(jsrc.flatMap(j => j.yrs)))].sort((p1, p2) => p2 - p1), src: [src].concat(jsrc), ref: null, done: false, o: o++, c: t, u: t, del: false,
+          rv: (y.rv || []).slice(), rvok: false, prev: null, pm: null };   /* 12-10 겹침(비슷함)은 ⚠ 검토 대신 겹침 검토함(num.x.dp 'ask') — 나란히 보고 합치기·둘 다 두기 */
+        recs.set(it.id, it); pool.push(it);
+        if (dd && dd.k === 'sim') { dp.push([it.id, dd.it.id, { k: 'ask', d: Math.round(dd.d * 100) / 100, w: dd.w || '' }]); ask++; } else add++;
       }
     }
     if (!recs.size) { H.toast(`넣을 문제가 없어요${skip ? ' — 이미 넣은 문제 ' + skip : ''}`); return null; }
     for (const [id, it] of recs) { const k = keyI(sj, id); if (!before.has(k)) before.set(k, sGet(k)); sSet(k, JSON.stringify(toRec(it))); }
-    const xk = 'num.x.' + sj; before.set(xk, sGet(xk)); X.u = now(); sSet(xk, JSON.stringify(X));
+    const xk = 'num.x.' + sj; before.set(xk, sGet(xk)); ovApply(X, dp, t); X.u = now(); sSet(xk, JSON.stringify(X));
     lqDrop([...before.keys()]);
-    dlgClose();
+    if (!o.stay) dlgClose();
     const undo = () => { for (const [k, v] of before) { try { sPut(k, v); } catch (_) {} } lqDrop([...before.keys()]); switchSubject(sj, { force: true }); H.toast('넣기 전으로 되돌렸어요', { level: 'result', id: 'nmlibu' }); };
-    H.toast(`${subjT(sj)} 넘버링에 넣었어요 — 새 문제 ${add}${back ? ' · 다시 넣음 ' + back : ''}${link ? ' · 같은 문제 출처 연결 ' + link + (fill ? '(빈 스토리 채움 ' + fill + ')' : '') : ''}${skip ? ' · 이미 있음 ' + skip : ''}${xNew ? ' · 새 강의도 만들었어요' : ''}`, { level: 'result', id: 'nmlibok', action: { label: '되돌리기', fn: undo } });
-    await switchSubject(sj, { force: sj === S.sj });
-    return { add, back, link, fill, skip };
+    const r = { add, back, link, fill, skip, ask, n };
+    if (!o.quiet) H.toast(ovSum(sj, r, true) + (xNew ? ' · 새 강의도 만들었어요' : ''), { level: 'result', id: 'nmlibok', action: { label: '되돌리기', fn: undo }, actions: (ask || link) && sj === S.sj ? [{ label: '겹침 검토', fn: () => ovBox() }] : [] });
+    if (!o.stay || sj === S.sj) await switchSubject(sj, { force: sj === S.sj });
+    return r;
   } catch (e) {
     for (const [k, v] of before) { try { sPut(k, v); } catch (_) {} }
     try { sPut('num.subj', subjBefore); } catch (_) {}
@@ -1957,23 +2078,36 @@ async function libRun(jobs, sj, sw) {   /* jobs = [{x 목록 항목, d 자료, p
 }
 function libPreview(x, d) {
   const subs = subjects(), sec = k => d.secs.find(s => s.k === k) || { k, t: '', prof: '', pri: [] };
-  const tagsOf = y => [...new Set((y.tags || []).concat(sec(y.lec).pri || [], x.pri || [], y.jb ? ['JB 기출'] : [], !y.jb && y.jr ? ['JB 관련 기출'] : []))];
-  const profs = [...new Set(d.secs.map(s => s.prof).filter(Boolean))], tags = [...new Set(d.items.flatMap(tagsOf))];
-  const st = { sj: x.sid && subs.some(s => s.id === x.sid) ? x.sid : S.sj, prof: '', sec: '', tag: '', stt: 'new', q: '', open: false, sw: false, chk: new Set(), lm: {} };
+  const profs = [...new Set(d.secs.map(s => s.prof).filter(Boolean))];
+  const st = Object.assign(fcGet('l', x.id), { chk: null, lm: {} }), m = dmOf('l:' + x.id);   /* 12-10 A 이 자료에서 고른 거르기(과목·교수·묶음·꼬리표·넣었는지·검색·펼치기·칸 읽기) 그대로 */
+  if (!st.sj || !subs.some(s => s.id === st.sj)) st.sj = x.sid && subs.some(s => s.id === x.sid) ? x.sid : S.sj;
+  if (st.prof && !profs.includes(st.prof)) st.prof = ''; if (st.sec && !d.secs.some(s => s.k === st.sec)) st.sec = '';
+  const jbOn = y => !!(y.jb && y.jb.length && (st.sj !== x.sid || libJbSrc(st.sj, y).length));   /* '이 기출과 다른 문제임'으로 끊으면 JB 기출 칩·연도도 빠짐 */
+  const yrsOf = y => libYrs(st.sj, x, y, ovDec(st.sj));
+  const tagsOf = y => [...new Set((y.tags || []).concat(sec(y.lec).pri || [], x.pri || [], jbOn(y) ? ['JB 기출'] : [], !y.jb && y.jr ? ['JB 관련 기출'] : []))];
+  const tags = [...new Set(d.items.flatMap(tagsOf))]; if (st.tag && !tags.includes(st.tag)) st.tag = '';
+  const save = () => { fcPut('l', x.id, st); libAt(x.id); };
   let target = [], dup = new Map(), Lc = [];
   const load = async () => { target = await itemsOfSubject(st.sj); dup = new Map(); const seed = (window.JBLNUM_SEED || {})[st.sj]; Lc = lectures(st.sj, seed); d.secs.forEach(s => { st.lm[s.k] = libLecDefault(st.sj, s, Lc); }); };
-  const dOf = y => { if (!dup.has(y.id)) { let z = dupOf({ t: 'word', id: y.id, key: qKey(y.q) }, target); if ((!z || z.k === 'sim') && y.jb && st.sj === x.sid) { const js = libJbSrc(st.sj, y), h = js.length && target.find(it => !it.del && it.id !== y.id && (it.src || []).some(v => v.t === 'jb' && js.some(j => j.id === v.id))); if (h) z = { k: 'same', it: h }; } dup.set(y.id, z); } return dup.get(y.id); };
+  const dOf = y => { if (!dup.has(y.id)) dup.set(y.id, libDup(st.sj, x, y, target, ovDec(st.sj), y.q, st.sw ? y.st : y.a)); return dup.get(y.id); };
   const have = y => { const z = dOf(y); return !!(z && z.k === 'have'); };
   const ws = () => st.q.toLowerCase().split(/\s+/).filter(Boolean);
   const vis = y => { const s = sec(y.lec), w = ws(); return (!st.prof || s.prof === st.prof) && (!st.sec || y.lec === st.sec) && (!st.tag || tagsOf(y).includes(st.tag)) && (!st.stt || (st.stt === 'new' ? !have(y) : have(y))) && (!w.length || w.every(t => (plain(y.q) + ' ' + plain(y.a) + ' ' + plain(y.st)).toLowerCase().indexOf(t) >= 0)); };
   const lopt = s => `<option value="">강의 미분류</option>` + Lc.filter(l => l.k).map(l => `<option value="${esc(l.k)}"${st.lm[s.k] === l.k ? ' selected' : ''}>${esc(l.d || l.t)}</option>`).join('') + `<option value="__new"${st.lm[s.k] === '__new' ? ' selected' : ''}>+ 새 강의: ${esc((s.t || x.t).slice(0, 40))}</option>`;
-  const ov = dlg('넘버링 자료 — ' + x.t, `<div class="nm-g2"><label class="nm-fld"><span>넣을 과목</span><select data-lp="sj">${subs.map(s => `<option value="${esc(s.id)}"${s.id === st.sj ? ' selected' : ''}>${esc(s.t)}</option>`).join('')}</select></label><label class="nm-fld"><span>칸 읽기</span><select data-lp="sw"><option value="">답안 = ${x.layout === 'qrow' ? '오른쪽 칸' : '정답 칸'} · 스토리 = ${x.layout === 'qrow' ? '왼쪽 칸' : '암기법 칸'}(자동)</option><option value="1">답안 ↔ 스토리 바꾸기</option></select></label></div>`
-    + `<div class="flt">${profs.length > 1 ? `<select data-lp="prof" aria-label="교수"><option value="">모든 교수</option>${profs.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join('')}</select>` : ''}${d.secs.length > 1 ? `<select data-lp="sec" aria-label="묶음"><option value="">모든 묶음(${d.secs.length})</option>${d.secs.map(s => `<option value="${esc(s.k)}">${esc(lecDisp(s.prof, s.t).slice(0, 50))} (${s.n})</option>`).join('')}</select>` : ''}${tags.length ? `<select data-lp="tag" aria-label="꼬리표·우선순위"><option value="">꼬리표·우선순위 전체</option>${tags.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join('')}</select>` : ''}<select data-lp="stt" aria-label="넣었는지"><option value="new" selected>아직 안 넣은 문제</option><option value="">모든 문제</option><option value="have">이미 넣은 문제</option></select><input type="search" data-lp="q" placeholder="문제·답·스토리 검색" aria-label="검색"><label class="nm-lchk"><input type="checkbox" data-lp="open"> 모두 펼치기</label></div>`
+  const O = (v, cur, t) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(t)}</option>`;
+  const ov = dlg('넘버링 자료 — ' + x.t, `<div class="nm-g2"><label class="nm-fld"><span>넣을 과목</span><select data-lp="sj">${subs.map(s => O(s.id, st.sj, s.t)).join('')}</select></label><label class="nm-fld"><span>칸 읽기</span><select data-lp="sw"><option value="">답안 = ${x.layout === 'qrow' ? '오른쪽 칸' : '정답 칸'} · 스토리 = ${x.layout === 'qrow' ? '왼쪽 칸' : '암기법 칸'}(자동)</option><option value="1"${st.sw ? ' selected' : ''}>답안 ↔ 스토리 바꾸기</option></select></label></div>`
+    + `<div class="flt">${profs.length > 1 ? `<select data-lp="prof" aria-label="교수">${O('', st.prof, '모든 교수')}${profs.map(p => O(p, st.prof, p)).join('')}</select>` : ''}${d.secs.length > 1 ? `<select data-lp="sec" aria-label="묶음">${O('', st.sec, '모든 묶음(' + d.secs.length + ')')}${d.secs.map(s => O(s.k, st.sec, lecDisp(s.prof, s.t).slice(0, 50) + ' (' + s.n + ')')).join('')}</select>` : ''}${tags.length ? `<select data-lp="tag" aria-label="꼬리표·우선순위">${O('', st.tag, '꼬리표·우선순위 전체')}${tags.map(p => O(p, st.tag, p)).join('')}</select>` : ''}<select data-lp="stt" aria-label="넣었는지">${O('new', st.stt, '아직 안 넣은 문제')}${O('', st.stt, '모든 문제')}${O('have', st.stt, '이미 넣은 문제')}</select><input type="search" data-lp="q" placeholder="문제·답·스토리 검색" aria-label="검색" value="${esc(st.q)}"><label class="nm-lchk"><input type="checkbox" data-lp="open"${st.open ? ' checked' : ''}> 모두 펼치기</label><button type="button" class="nm-btn" data-lp="clr" title="교수·묶음·꼬리표·넣었는지·검색·펼치기를 처음대로(닫았다 열어도 거르기는 이 자료에 기억돼요)">거르기 초기화</button></div>`
     + `<div class="nm-lmeta">${x.secs.length} 묶음 · ${x.n}문제 · 스토리 있음 ${x.ns || 0}${x.img ? ' · 그림 ' + x.img : ''}${x.nrv ? ' · ⚠ 검토 ' + x.nrv : ''} · <span class="nm-lpath">${esc(x.path)}</span></div>${(x.flags || []).length ? `<div class="nm-warn">${x.flags.map(esc).join('<br>')}</div>` : ''}<div class="nm-ilist" style="max-height:52vh" data-lplist="1"></div>`,
     `<span data-lpsum="1" style="font-size:13.5px"></span><span style="flex:1"></span><button type="button" class="nm-btn" data-lpb="vis">보이는 것만 고르기</button><button type="button" class="nm-btn" data-lpb="none">모두 풀기</button><button type="button" class="nm-btn" data-lpb="back">← 자료 목록</button><button type="button" class="nm-btn pri" data-lpb="go">넣기</button>`);
   if (!ov) return;
-  const box = ov.querySelector('[data-lplist]');
-  const cell = y => { const z = dOf(y), h = !!(z && z.k === 'have'); return `<div class="nm-irow${h ? ' dup' : ''}${st.open ? ' open' : ''}" data-li="${esc(y.id)}"><input type="checkbox" data-lck="1"${st.chk.has(y.id) ? ' checked' : ''}${h ? ' disabled' : ''} aria-label="넣기"><div><div class="t" data-lview="1" title="누르면 답안·스토리 보기">${esc(plain(y.q))}</div><div class="m">${y.yrs && y.yrs.length ? `<span class="nm-chip yr">${esc(yrsTxt(y.yrs))}</span>` : ''}${tagsOf(y).filter(t => t !== 'JB 관련 기출').map(t => `<span class="nm-chip${t === 'JB 기출' ? ' k-jb' : (sec(y.lec).pri || []).includes(t) || (x.pri || []).includes(t) ? ' pri' : ''}"${t === 'JB 기출' ? ` title="JB의 같은 문제 ${esc((y.jb || []).join(' · '))} — 출제 연도는 JB를 따라가요"` : ''}>${esc(t)}</span>`).join('')}${y.jr && y.jr.length ? `<span class="nm-chip" title="같은 주제의 JB 기출(묻는 범위·꼴이 다름) — ${esc(y.jr.map(r => r.id + (r.yrs.length ? ' ' + yrsTxt(r.yrs) : '')).join(' · '))}">관련 기출 ${esc(yrsTxt([...new Set(y.jr.flatMap(r => r.yrs))]) || y.jr.length + '')}</span>` : ''}${isEmpty(y.st) ? '<span class="nm-chip s0">스토리 없음</span>' : '<span class="nm-chip s1">스토리 있음</span>'}${y.rv && y.rv.length ? `<span class="nm-chip rv" title="${esc(y.rv.map(v => v.m).join('\n'))}">⚠ 검토</span>` : ''}${z ? `<span class="nm-chip ${z.k === 'sim' ? 'rv' : 's2'}" title="${esc(plain(z.it.q).slice(0, 200))}">${z.k === 'have' ? '이미 넣음' : z.k === 'back' ? '뺀 문제 → 다시 넣기' : z.k === 'same' ? '같은 문제 있음 → 출처 연결' + (isEmpty(z.it.st) && !isEmpty(y.st) ? '·스토리 채움' : '') : '비슷한 문제 있음(' + Math.round(z.d * 100) + '%)'}</span>` : ''}</div></div><button type="button" class="nm-btn add" data-lview="1" aria-expanded="${st.open}">${st.open ? '접기' : '자세히'}</button></div>${st.open ? prevHTML(y) : ''}`; };
+  save();
+  const box = ov.querySelector('[data-lplist]'), clrSet = () => { const c = ov.querySelector('[data-lp=clr]'); if (c) c.disabled = fcDef('l', st); };
+  const ovLib = (z, y) => { if (!z) return ''; const t = plain(z.it.q).replace(/\s+/g, ' ').trim(), f = z.k === 'same' && isEmpty(z.it.st) && !isEmpty(st.sw ? y.a : y.st), tail = z.k === 'same' ? ' → 출처 연결' + (f ? '·스토리 채움' : '') : z.k === 'back' ? ' → 다시 넣기' : ' · ' + t.slice(0, 18) + (t.length > 18 ? '…' : ''); return `<button type="button" class="nm-ivb" data-lov="1" aria-expanded="${m.ov.has(y.id)}" title="겹침 — 내 넘버링의 '${esc(t.slice(0, 120))}'${z.w && OVW[z.w] ? ' · ' + esc(OVW[z.w]) : ''} · 누르면 나란히 보고 정해요">겹침: ${esc(ovLab(z))}${esc(tail)}</button>`; };
+  const jbBtn = y => { if (!jbOn(y)) return ''; const js = st.sj === x.sid ? libJbSrc(st.sj, y) : []; return `<button type="button" class="nm-ivb" data-ljb="1" aria-expanded="${m.jb && m.jb.has(y.id) ? 'true' : 'false'}" title="넘버링 자료가 JB의 같은 문제 ${esc((y.jb || []).join(' · '))}로 이어 둠 — 출제 연도가 JB를 따라가요 · 누르면 나란히 보고 '다른 문제임'으로 끊을 수 있어요">JB 기출${js.length ? ' ' + esc(yrsTxt([...new Set(js.flatMap(j => j.yrs))])) : ''}</button>`; };
+  const yView = y => ({ q: y.q, a: st.sw ? y.st : y.a, chips: (isEmpty(st.sw ? y.a : y.st) ? '<span class="nm-chip s0">스토리 없음</span>' : '<span class="nm-chip s1">스토리 있음</span>') + (yrsOf(y).length ? `<span class="nm-chip yr">${esc(yrsTxt(yrsOf(y)))}</span>` : '') + `<span class="nm-chip">${esc(sec(y.lec).t || x.t)}</span>` });
+  const ovP = y => { const z = dOf(y); return z ? `<div data-lovp="${esc(y.id)}">${ovPairHTML(['내 문제', ovMine(z.it)], ['넘버링 자료 문제', yView(y)], ovPreActs(z, { a: st.sw ? y.st : y.a, st: st.sw ? y.a : y.st }, z.it), ovNote(z))}</div>` : ''; };
+  const jbP = y => { const js = libJbSrc(st.sj, y), L = jbList(st.sj); return js.map(j => { const c = L.find(v => v.t === 'jb' && v.id === j.id); return `<div data-ljbp="${esc(y.id)}" data-aid="${esc(j.id)}">${ovPairHTML(['넘버링 자료 문제', yView(y)], ['JB 기출', c ? { q: c.q, a: c.a, chips: `<span class="nm-chip k-jb">JB 기출${c.prof ? ' · ' + esc(c.prof) : ''}</span>${c.yrs.length ? `<span class="nm-chip yr">${esc(yrsTxt(c.yrs))}</span>` : ''}` } : { q: '<p>' + esc(j.id) + '</p>', a: '' }], [['jbok', '같은 문제 맞아요'], ['jbcut', '이 기출과 다른 문제임'], ['keep', '그대로 두기']], esc('넘버링 자료가 이 JB 문제와 같은 문제로 이어 둠 — 넣으면 JB 출처·출제 연도가 함께 붙어요'))}</div>`; }).join(''); };
+  const cell = y => { const z = dOf(y), h = !!(z && z.k === 'have'), yr = yrsOf(y); return `<div class="nm-irow${h ? ' dup' : ''}${st.open ? ' open' : ''}" data-li="${esc(y.id)}"><input type="checkbox" data-lck="1"${st.chk.has(y.id) ? ' checked' : ''}${h ? ' disabled' : ''} aria-label="넣기"><div><div class="t" data-lview="1" title="누르면 답안·스토리 보기">${esc(plain(y.q))}</div><div class="m">${yr.length ? `<span class="nm-chip yr">${esc(yrsTxt(yr))}</span>` : ''}${jbBtn(y)}${tagsOf(y).filter(t => t !== 'JB 관련 기출' && t !== 'JB 기출').map(t => `<span class="nm-chip${(sec(y.lec).pri || []).includes(t) || (x.pri || []).includes(t) ? ' pri' : ''}">${esc(t)}</span>`).join('')}${y.jr && y.jr.length ? `<span class="nm-chip" title="같은 주제의 JB 기출(묻는 범위·꼴이 다름) — ${esc(y.jr.map(r => r.id + (r.yrs.length ? ' ' + yrsTxt(r.yrs) : '')).join(' · '))}">관련 기출 ${esc(yrsTxt([...new Set(y.jr.flatMap(r => r.yrs))]) || y.jr.length + '')}</span>` : ''}${isEmpty(y.st) ? '<span class="nm-chip s0">스토리 없음</span>' : '<span class="nm-chip s1">스토리 있음</span>'}${y.rv && y.rv.length ? `<span class="nm-chip rv" title="${esc(y.rv.map(v => v.m).join('\n'))}">⚠ 검토</span>` : ''}${ovLib(z, y)}</div></div><button type="button" class="nm-btn add" data-lview="1" aria-expanded="${st.open || m.op.has(y.id)}">${st.open || m.op.has(y.id) ? '접기' : '자세히'}</button></div>${st.open || m.op.has(y.id) ? prevHTML(y) : ''}${z && m.ov.has(y.id) ? ovP(y) : ''}${m.jb && m.jb.has(y.id) ? jbP(y) : ''}`; };
   const prevHTML = y => `<div class="nm-prev" data-lprev="1"><div class="nm-q"><div class="nm-c">${disp(sanitize(y.q))}</div></div><div class="nm-body"><section class="nm-col"><div class="nm-lab">답안</div><div class="nm-c">${disp(sanitize(st.sw ? y.st : y.a)) || '<span class="nm-ph">없음</span>'}</div></section><section class="nm-col"><div class="nm-lab">넘버링 스토리</div><div class="nm-c">${disp(sanitize(st.sw ? y.a : y.st)) || '<span class="nm-ph">없음</span>'}</div></section></div>${y.note ? `<div class="nm-note">참고: ${esc(y.note)}</div>` : ''}${y.rv && y.rv.length ? `<div class="nm-warn">${y.rv.map(v => esc(v.m)).join('<br>')}</div>` : ''}</div>`;
   const draw = () => {
     const html = d.secs.map(s => { const its = d.items.filter(y => y.lec === s.k && vis(y)); if (!its.length) return ''; const nOn = its.filter(y => st.chk.has(y.id)).length, nH = d.items.filter(y => y.lec === s.k && have(y)).length;
@@ -1981,30 +2115,215 @@ function libPreview(x, d) {
       + (() => { const lone = d.items.filter(y => !d.secs.some(s => s.k === y.lec) && vis(y)); return lone.length ? `<div class="nm-lsec"><div class="lt"><b>묶음 없음</b></div></div>` + lone.map(cell).join('') : ''; })();
     box.innerHTML = html || '<div class="nm-empty">조건에 맞는 문제가 없어요.</div>';
     $$('[data-lsk]', box).forEach(c => { const k = c.closest('[data-ls]').dataset.ls, its = d.items.filter(y => y.lec === k && vis(y) && !have(y)), n = its.filter(y => st.chk.has(y.id)).length; c.indeterminate = n > 0 && n < its.length; });
-    sum();
+    sum(); clrSet();
   };
-  const sum = () => { const n = st.chk.size, nv = d.items.filter(vis).length, hid = [...st.chk].filter(id => { const y = d.items.find(z => z.id === id); return y && !vis(y); }).length; ov.querySelector('[data-lpsum]').innerHTML = `고른 문제 <b>${n}</b> / ${d.items.length}${hid ? ` <small>(지금 안 보이는 ${hid} 포함)</small>` : ''} · 보이는 ${nv}`; };
-  const reset = () => { st.chk = new Set(d.items.filter(y => !have(y)).map(y => y.id)); };
+  const sum = () => { const n = st.chk.size, nv = d.items.filter(vis).length, no = d.items.filter(y => { const z = dOf(y); return z && z.k !== 'have'; }).length, hid = [...st.chk].filter(id => { const y = d.items.find(z => z.id === id); return y && !vis(y); }).length; ov.querySelector('[data-lpsum]').innerHTML = `고른 문제 <b>${n}</b> / ${d.items.length}${hid ? ` <small>(지금 안 보이는 ${hid} 포함)</small>` : ''} · 보이는 ${nv}${no ? ' · 겹침 ' + no : ''}`; };
+  const reset = () => { st.chk = new Set(d.items.filter(y => !have(y)).map(y => y.id)); m.chk = st.chk; };
+  const ch = () => { save(); draw(); };
   const on = (sel, ev, f) => { const el = ov.querySelector(sel); if (el) el.addEventListener(ev, f); };
-  on('[data-lp=sj]', 'change', async e => { st.sj = e.target.value; await load(); reset(); draw(); });
-  on('[data-lp=sw]', 'change', e => { st.sw = e.target.value === '1'; draw(); });
-  ['prof', 'sec', 'tag', 'stt'].forEach(k => on('[data-lp=' + k + ']', 'change', e => { st[k] = e.target.value; draw(); }));
-  on('[data-lp=open]', 'change', e => { st.open = e.target.checked; draw(); });
-  let qt = 0; on('[data-lp=q]', 'input', e => { clearTimeout(qt); qt = setTimeout(() => { st.q = e.target.value; draw(); }, 200); });
+  on('[data-lp=sj]', 'change', async e => { st.sj = e.target.value; await load(); reset(); ch(); });
+  on('[data-lp=sw]', 'change', e => { st.sw = e.target.value === '1'; dup = new Map(); ch(); });
+  ['prof', 'sec', 'tag', 'stt'].forEach(k => on('[data-lp=' + k + ']', 'change', e => { st[k] = e.target.value; ch(); }));
+  on('[data-lp=open]', 'change', e => { st.open = e.target.checked; ch(); });
+  on('[data-lp=clr]', 'click', () => { Object.assign(st, { prof: '', sec: '', tag: '', stt: 'new', q: '', open: false }); ['prof', 'sec', 'tag'].forEach(k => { const e = ov.querySelector('[data-lp=' + k + ']'); if (e) e.value = ''; }); ov.querySelector('[data-lp=stt]').value = 'new'; ov.querySelector('[data-lp=q]').value = ''; ov.querySelector('[data-lp=open]').checked = false; ch(); });
+  let qt = 0; on('[data-lp=q]', 'input', e => { clearTimeout(qt); qt = setTimeout(() => { st.q = e.target.value; ch(); }, 200); });
   box.addEventListener('change', e => {
-    if (e.target.matches('[data-lck]')) { const id = e.target.closest('[data-li]').dataset.li; if (e.target.checked) st.chk.add(id); else st.chk.delete(id); draw(); return; }
-    if (e.target.matches('[data-lsk]')) { const k = e.target.closest('[data-ls]').dataset.ls; d.items.filter(y => y.lec === k && vis(y) && !have(y)).forEach(y => { if (e.target.checked) st.chk.add(y.id); else st.chk.delete(y.id); }); draw(); return; }
+    if (e.target.matches('[data-lck]')) { const id = e.target.closest('[data-li]').dataset.li; if (e.target.checked) st.chk.add(id); else st.chk.delete(id); const y = box.scrollTop; draw(); box.scrollTop = y; return; }
+    if (e.target.matches('[data-lsk]')) { const k = e.target.closest('[data-ls]').dataset.ls; d.items.filter(y => y.lec === k && vis(y) && !have(y)).forEach(y => { if (e.target.checked) st.chk.add(y.id); else st.chk.delete(y.id); }); const y = box.scrollTop; draw(); box.scrollTop = y; return; }
     if (e.target.matches('[data-lsl]')) st.lm[e.target.dataset.lsl] = e.target.value;
   });
-  box.addEventListener('click', e => { const b = e.target.closest('[data-lview]'); if (!b) return; const row = b.closest('[data-li]'), y = d.items.find(z => z.id === row.dataset.li); const nx = row.nextElementSibling; if (nx && nx.matches('[data-lprev]')) { nx.remove(); row.classList.remove('open'); row.querySelector('.add').textContent = '자세히'; return; } if (y) { row.insertAdjacentHTML('afterend', prevHTML(y)); row.classList.add('open'); row.querySelector('.add').textContent = '접기'; } });
+  const redraw = async () => { await load(); const y = box.scrollTop; draw(); box.scrollTop = y; };
+  box.addEventListener('click', async e => {
+    const ja = e.target.closest('[data-ljbp] [data-ova]'); if (ja) { const p = ja.closest('[data-ljbp]'), id = p.dataset.ljbp, aid = p.dataset.aid, act = ja.dataset.ova, y = d.items.find(z => z.id === id); if (!y) return;   /* 12-10 B-6 자료가 이어 둔 JB 연결 확인·끊기 */
+      if (act === 'keep') { m.jb.delete(id); const s = box.scrollTop; draw(); box.scrollTop = s; return; }
+      ovPut(st.sj, [[id, 'jb:' + aid, { k: act === 'jbok' ? 'same' : 'diff' }]]);
+      if (act === 'jbcut') { const its = (st.sj === S.sj ? S.items : []).filter(it => (it.src || []).some(z => z.t === 'word' && z.id === id)); for (const it of its) { const i = it.src.findIndex(z => z.t === 'jb' && z.id === aid); if (i >= 0 && 'jb:' + aid !== it.id) { srcCut(it, i); touch(it); put(it); if (S.root) refreshItem(it, true); } } H.toast('이 JB 기출과의 연결을 끊었어요 — 넣을 때 JB 출처·연도가 붙지 않아요(겹침 검토 \'내가 정한 것\'에서 되돌림)', { level: 'result', id: 'nmljb' }); }
+      m.jb.delete(id); await redraw(); return; }
+    const pa = e.target.closest('[data-lovp] [data-ova]'); if (pa) { const id = pa.closest('[data-lovp]').dataset.lovp, y = d.items.find(z => z.id === id), z = y && dOf(y); if (!z) return; pa.disabled = true;
+      const r = await ovPre(pa.dataset.ova, { sj: st.sj, cid: y.id, it: z.it, cand: { a: st.sw ? y.st : y.a, st: st.sw ? y.a : y.st, lab: '넘버링 자료 답' }, back: () => libDlg(),
+        add: () => libRun([{ x, d, pick: [y], lm: Object.assign({}, st.lm) }], st.sj, st.sw, { stay: 1 }) });
+      if (!ov.isConnected) return; if (r) { m.ov.delete(id); st.chk.delete(id); await redraw(); } else pa.disabled = false; return; }
+    const jb = e.target.closest('[data-ljb]'); if (jb) { const row = jb.closest('[data-li]'), id = row.dataset.li; m.jb = m.jb || new Set(); if (m.jb.has(id)) m.jb.delete(id); else m.jb.add(id); const s = box.scrollTop; draw(); box.scrollTop = s; return; }
+    const ob = e.target.closest('[data-lov]'); if (ob) { const id = ob.closest('[data-li]').dataset.li; if (m.ov.has(id)) m.ov.delete(id); else m.ov.add(id); const s = box.scrollTop; draw(); box.scrollTop = s; return; }   /* 12-10 겹침 칩 = 나란히 보기 */
+    const b = e.target.closest('[data-lview]'); if (!b) return; const row = b.closest('[data-li]'), id = row.dataset.li, y = d.items.find(z => z.id === id); const nx = row.nextElementSibling; if (nx && nx.matches('[data-lprev]')) { nx.remove(); row.classList.remove('open'); row.querySelector('.add').textContent = '자세히'; m.op.delete(id); return; } if (y) { row.insertAdjacentHTML('afterend', prevHTML(y)); row.classList.add('open'); row.querySelector('.add').textContent = '접기'; m.op.add(id); } });
   ov.querySelector('footer').addEventListener('click', async e => { const b = e.target.closest('[data-lpb]'); if (!b) return; const k = b.dataset.lpb;
-    if (k === 'vis') { st.chk = new Set(d.items.filter(y => vis(y) && !have(y)).map(y => y.id)); draw(); return; }
+    if (k === 'vis') { st.chk = m.chk = new Set(d.items.filter(y => vis(y) && !have(y)).map(y => y.id)); draw(); return; }
     if (k === 'none') { st.chk.clear(); draw(); return; }
-    if (k === 'back') { libDlg(); return; }
+    if (k === 'back') { libDlg({ list: 1 }); return; }
     const pick = d.items.filter(y => st.chk.has(y.id)); if (!pick.length) { H.toast('넣을 문제를 하나 이상 고르세요'); return; }
-    await libRun([{ x, d, pick, lm: Object.assign({}, st.lm) }], st.sj, st.sw); });
-  load().then(() => { reset(); draw(); });
+    const r = await libRun([{ x, d, pick, lm: Object.assign({}, st.lm) }], st.sj, st.sw); if (r) { m.chk = null; m.y = m.by = m.dy = 0; libAt(''); } });   /* 다 넣었으면 다음엔 자료 목록부터 */
+  load().then(() => { if (m.chk && m.sj === st.sj) st.chk = m.chk; else reset(); m.sj = st.sj; draw(); dmScroll(ov, m); });
 }
+/* ---------- 12-10 겹침 검토 — 한 문법: 겹침 칩(답안 보기와 같은 알약 단추) → 나란히 보기(내 문제 │ 상대) → 동작 단추 · 결정은 num.x.<과목>.dp에(백업·합치기·기기 동기화 — 쌍마다 더 최근 t)
+   dp[OVK(넘버링 id, 넘버링 id)] = {k, t, d 비슷함, w 까닭, s 이은 출처 't:id', f 스토리를 채웠음}
+     k: 'ask' 겹쳐서 따로 넣음(확인 필요) · 'link' 같은 문제로 보고 출처를 자동으로 이음(맞는지 확인) · 'same' 내가 같은 문제로 정함(합침·이음) · 'diff' 다른 문제임 · 'both' 둘 다 둠 · '' 결정 지움(다시 묻기)
+   넘버링 id 자리: 내 문제 id · 넣기 전 후보 = 넣으면 받을 id(JB 'jb:<aid>' · 예상 'pr:<aid>' · 넘버링 자료 'lb:…') — 그래서 넣기 전·넣은 뒤가 같은 쌍 */
+function ovApply(X, dp, t) {
+  X.dp = Object.assign({}, X.dp && typeof X.dp === 'object' ? X.dp : {});
+  for (const [a, b, r] of dp) { if (!a || !b || a === b) continue; const k = OVK(a, b), o = X.dp[k]; if ((r.k === 'link' || r.k === 'ask') && o && o.k && o.k !== 'link' && o.k !== 'ask') continue; X.dp[k] = Object.assign({ t: t || now() }, r); }   /* 자동 기록은 사용자 결정을 덮지 않음 */
+  return X;
+}
+function ovPut(sj, dp) { const X = idx(sj); ovApply(X, dp, now()); idxPut(sj, X); if (sj === S.sj && S.root && S.app !== 'rev') sideRender(); }
+function ovList(sj) {   /* 검토함 목록 — 지금 과목(S.items)에서 살아 있는 쌍만 */
+  const D = ovDec(sj), out = { ask: [], link: [], mine: [] }, by = S.by;
+  for (const key in D) { const r = D[key]; if (!r || !r.k) continue; const [a, b] = key.split('|'); const A = by.get(a), B = by.get(b);
+    if (r.k === 'ask') { if (A && B && !A.del && !B.del) out.ask.push({ key, r, A, B }); continue; }
+    if (r.k === 'link') { const it = A && !A.del && (A.src || []).some(z => z.t + ':' + z.id === r.s) ? A : B && !B.del && (B.src || []).some(z => z.t + ':' + z.id === r.s) ? B : null; if (it) out.link.push({ key, r, it, cid: it === A ? b : a }); continue; }
+    out.mine.push({ key, r, A, B, a, b }); }
+  out.ask.sort((x, y) => y.r.t - x.r.t); out.link.sort((x, y) => y.r.t - x.r.t); out.mine.sort((x, y) => y.r.t - x.r.t);
+  return out;
+}
+const ovCount = () => { if (!S.sj || !S.items.length) return 0; const L = ovList(S.sj); return L.ask.length + L.link.length; };
+function ovSideBtn() { const n = ovCount(); return n ? `<button type="button" class="nm-si" data-act="ovl" title="겹치는 문제 — 넘버링 자료·JB·예상·직접 쓴 문제가 서로 겹친 것을 나란히 보고 합치기·둘 다 두기·떼어 내기">${ICO.ovl}<span class="l">겹침 검토</span><span class="nm-sbadge">${n}</span></button>` : ''; }
+const srcLabs = it => [...new Set((it.src || []).map(z => z.lab || KIND[z.t] || z.t))];
+function ovSide(lab, o) {   /* 나란히 보기 한 칸 — o = {q, a, st(없으면 칸 안 씀), chips} */
+  const ph = '<span class="nm-ph">없음</span>';
+  return `<section class="nm-col"><div class="nm-lab">${esc(lab)}</div><div class="nm-c">${disp(sanitize(o.q || '')) || ph}</div><div class="nm-lab">답안</div><div class="nm-c">${disp(sanitize(o.a || '')) || ph}</div><div class="m">${o.chips || ''}</div></section>`;
+}
+const ovMine = it => ({ q: it.q, a: it.a, chips: (isEmpty(it.st) ? '<span class="nm-chip s0">스토리 없음</span>' : '<span class="nm-chip s1">스토리 있음</span>') + (it.yrs && it.yrs.length ? `<span class="nm-chip yr">${esc(yrsTxt(it.yrs))}</span>` : '') + srcLabs(it).map(l => `<span class="nm-chip">${esc(l)}</span>`).join('') + (it.lec ? `<span class="nm-chip">${esc(lecName(it.lec))}</span>` : '') });
+const lecName = k => { const l = (S.lecs || []).find(x => x.k === k); return l ? (l.d || l.t) : k; };
+function ovPairHTML(L, R, acts, note) {
+  return `<div class="nm-ovp" data-ovp="1">${note ? `<div class="nm-ovn">${note}</div>` : ''}<div class="nm-body">${ovSide(L[0], L[1])}${ovSide(R[0], R[1])}</div><div class="nm-ovb">${acts.map(x => typeof x === 'string' ? x : `<button type="button" class="nm-btn${x[2] ? ' ' + x[2] : ''}" data-ova="${x[0]}">${esc(x[1])}</button>`).join('')}</div></div>`;
+}
+const ovNote = z => z ? esc((z.k === 'same' ? '같은 문제로 봄' : z.k === 'sim' ? (z.w === 'ans' ? '문제 글은 같은데 답이 많이 달라요' : z.w === 'pr' ? '사실상 같은 문제(자료 ↔ 예상문제 표)' : '비슷한 문제(' + Math.round(z.d * 100) + '%)') : z.k === 'have' ? '이미 넣은 문제' : '뺀 문제') + (z.w && OVW[z.w] && z.w !== 'ans' ? ' — ' + OVW[z.w] : '')) : '';
+/* 넣기 전 겹침(불러오기·넘버링 자료 목록의 행) — 나란히 보기 + 동작 */
+function ovPreActs(z, cand, it) {
+  if (z.k === 'have' || z.k === 'back') return [['go', '내 문제로 가기']];
+  const A = [['keep', '그대로 두기'], ['both', '따로 넣기(둘 다)'], ['link', '출처만 잇기']];
+  const fa = isEmpty(it.a) && !isEmpty(cand.a), fs = cand.st != null && isEmpty(it.st) && !isEmpty(cand.st);
+  if (fa || fs) A.push(['fill', '빈 칸만 채우기(' + [fa ? '답안' : '', fs ? '스토리' : ''].filter(Boolean).join('·') + ')']);
+  else if (!isEmpty(it.a) && !isEmpty(cand.a) && ansN(it.a) !== ansN(cand.a)) A.push(['app', '답안 덧붙이기']);
+  A.push(['go', '내 문제로 가기']); return A;
+}
+async function ovPre(act, o) {   /* o = {sj, cid, it 내 문제, cand {a, st, lab}, add: async () => 넣기(지금 결정 그대로)} → 'redraw' | 'close' | null */
+  if (act === 'keep') return 'close';
+  if (act === 'go') { ovGo(o.sj, o.it.id, o.back); return null; }
+  ovPut(o.sj, [[o.cid, o.it.id, { k: act === 'both' ? 'both' : 'same' }]]);
+  const r = await o.add(); if (!r) return 'redraw';
+  if (act === 'fill' || act === 'app') recEdit(o.sj, o.it.id, x => {
+    if (act === 'fill') { if (isEmpty(x.a) && !isEmpty(o.cand.a)) x.a = sanitize(o.cand.a); if (o.cand.st != null && isEmpty(x.st) && !isEmpty(o.cand.st)) x.st = sanitize(o.cand.st); }
+    else x.a = (x.a || '') + `<p><b>＋ ${esc(o.cand.lab || '가져온 답')}</b></p>` + sanitize(o.cand.a);
+  });
+  return 'redraw';
+}
+function recEdit(sj, id, f) {   /* 문제 하나 고치기(지금 과목이면 화면 문제 그대로 · 다른 과목이면 저장 기록) — 고친 칸은 '마지막 수정 전으로'에 남김 */
+  const it = sj === S.sj ? S.by.get(id) : null;
+  if (it) { const a0 = it.a, s0 = it.st; f(it); if (it.a !== a0) it.prev = { f: 'a', h: a0, at: now() }; else if (it.st !== s0) it.prev = { f: 'st', h: s0, at: now() }; touch(it); put(it); if (S.root) refreshItem(it, true); return; }
+  let r = null; try { r = JSON.parse(sGet(keyI(sj, id))); } catch (e) {} if (!r) return; f(r); r.u = now(); rawPut(keyI(sj, id), r);
+}
+function ovGo(sj, id, back) {   /* 내 문제로 가기 — 창을 닫고 그 문제로 · 알림 '↩ 겹침 창으로'(거르기·자리 기억 그대로 다시 열림) */
+  dlgClose(); const it = S.by.get(id);
+  const ret = back ? { label: '↩ 창으로 돌아가기', fn: back } : null;
+  if (sj !== S.sj) { switchSubject(sj, { flash: id }); if (ret) H.toast('그 문제로 왔어요', { level: 'result', id: 'nmovgo', action: ret }); return; }
+  if (!it || it.del) { H.toast('그 문제는 목록에서 뺀 문제예요 — 맨 아래 \'목록에서 뺀 문제\'에서 다시 넣을 수 있어요', { level: 'result', id: 'nmovgo', action: ret }); return; }
+  flash(id); H.toast('그 문제로 왔어요', { level: 'result', id: 'nmovgo', action: ret });
+}
+/* 내 문제 ↔ 내 문제(따로 넣은 겹침) — 합치기: 남길 문제 = 먼저 있던 것(B) · 답안·스토리는 고른 쪽 또는 둘 다 이어 붙임 · 다른 쪽은 '뺀 문제'(되돌리기·다시 넣기) */
+function ovMergeHTML(A, B) {
+  const sel = (f, nm) => { const a = A[f], b = B[f]; if (isEmpty(a) && isEmpty(b)) return ''; if (isEmpty(a) || isEmpty(b) || ansN(a) === ansN(b)) return ''; return `<label>${nm} <select data-ovmf="${f}"><option value="B">먼저 있던 문제 것</option><option value="A">새로 넣은 문제 것</option><option value="AB">둘 다 이어 붙이기</option></select></label>`; };
+  const s = sel('a', '답안') + sel('st', '스토리');
+  return `<div class="nm-ovmg" data-ovmg="1" hidden><span>합치면 출처·연도·JB 칩·태그는 모두 모아요.${s ? '' : ' 답안·스토리는 비어 있는 칸만 채워요.'}</span>${s}<button type="button" class="nm-btn pri" data-ova="mergego">합치기</button><button type="button" class="nm-btn" data-ova="mergeno">취소</button></div>`;
+}
+function ovMerge(sj, keep, drop, mf, key) {
+  const t = now(), ks = [keyI(sj, keep.id), keyI(sj, drop.id), 'num.x.' + sj], before = new Map(ks.map(k => [k, sGet(k)]));
+  const pick = (f, m) => { const a = keep[f], b = drop[f]; if (isEmpty(a)) return b; if (isEmpty(b)) return a; return m === 'A' ? b : m === 'AB' ? a + `<p><b>＋ 합친 문제의 ${f === 'a' ? '답안' : '스토리'}</b></p>` + b : a; };
+  const a0 = keep.a, s0 = keep.st;
+  keep.a = pick('a', mf.a); keep.st = pick('st', mf.st);
+  if (keep.a !== a0) keep.prev = { f: 'a', h: a0, at: t }; else if (keep.st !== s0) keep.prev = { f: 'st', h: s0, at: t };
+  drop.src.forEach(s => { if (!keep.src.some(z => z.t === s.t && z.id === s.id && z.lab === s.lab)) keep.src.push(Object.assign({}, s)); });
+  keep.yrs = [...new Set(keep.yrs.concat(drop.yrs))].sort((a, b) => b - a); keep.tags = [...new Set((keep.tags || []).concat(drop.tags || []))]; if (!keep.pm && drop.pm) keep.pm = drop.pm;
+  drop.del = true; touch(keep); touch(drop);
+  if (!put(keep) || !put(drop)) { for (const [k, v] of before) { try { sPut(k, v); } catch (_) {} } switchSubject(sj, { force: true }); H.toast('합치지 못했어요 — 저장 공간이 부족해요(그대로 두었어요)', { level: 'error', id: 'nmovm' }); return false; }
+  ovPut(sj, [[keep.id, drop.id, { k: 'same', m: 1 }]]);
+  render({ flash: keep.id }); sideRender();
+  H.toast('하나로 합쳤어요 — 다른 쪽은 맨 아래 \'목록에서 뺀 문제\'에 있어요', { level: 'result', id: 'nmovm', action: { label: '되돌리기', fn: () => { for (const [k, v] of before) { try { sPut(k, v); } catch (_) {} } lqDrop([...before.keys()]); ovUndo(sj); H.toast('합치기 전으로 되돌렸어요', { level: 'result', id: 'nmovm' }); } } });
+  return true;
+}
+/* 자동으로 이은 것 떼어 내기 — 그 출처를 내 문제에서 빼고(그 출처에서만 온 연도도) '다른 문제'로 기억한 뒤 그 문제를 따로 넣음(누락 없이) */
+async function ovUndo(sj) { const open = !!document.querySelector('#numv .nm-ov [data-ovlist]'); dlgClose(); await switchSubject(sj, { force: true }); if (open) ovBox(); }   /* 되돌리기 — 다시 읽고, 겹침 검토함이 열려 있었으면 새로 그려서 다시 엶 */
+function srcCut(it, i) {   /* 출처 하나 빼기 + 그 출처에서만 온 연도 빼기 → 뺀 출처 */
+  const s = it.src.splice(i, 1)[0]; if (!s) return null;
+  const keep = new Set(it.src.flatMap(z => z.yrs || [])), gone = (s.yrs || []).filter(y => !keep.has(y));
+  if (gone.length) it.yrs = it.yrs.filter(y => !gone.includes(y));
+  return s;
+}
+const srcCid = s => s.t === 'jb' ? 'jb:' + s.id : s.t === 'pred' ? 'pr:' + s.id : s.id;
+async function ovSplit(sj, it, sKey) {
+  const i = it.src.findIndex(z => z.t + ':' + z.id === sKey); if (i < 0) return false;
+  const s = it.src[i], cid = srcCid(s), ks = [keyI(sj, it.id), keyI(sj, cid), 'num.x.' + sj], before = new Map(ks.map(k => [k, sGet(k)]));
+  let y = null, x = null, d = null;
+  if (s.t === 'word' && s.lib) { try { d = await libOf(s.lib); } catch (e) {} y = d && d.items.find(z => z.id === s.id); x = (window.JBLNUM_LIB || []).find(o => o.id === s.lib); }
+  srcCut(it, i);
+  if (y) { const js = libJbSrc(sj, y); it.src = it.src.filter((z, j) => !(z.t === 'jb' && js.some(q => q.id === z.id) && 'jb:' + z.id !== it.id)); const rec = ovDec(sj)[OVK(cid, it.id)]; if (rec && rec.f && it.st === sanitize(y.st)) it.st = ''; }   /* 그 자료 문제가 데려온 JB 출처·채운 스토리도 같이 */
+  touch(it); put(it); ovPut(sj, [[cid, it.id, { k: 'diff' }]]);
+  let r = null;
+  if (y && x) r = await libRun([{ x, d, pick: [y], lm: Object.fromEntries(d.secs.map(z => [z.k, libLecDefault(sj, z, lectures(sj, S.seed))])) }], sj, false, { stay: 1, quiet: 1 });
+  else if (s.t === 'jb' || s.t === 'pred') { const c = jbList(sj).find(z => z.t === s.t && z.id === s.id); if (c) r = addMany(planOf([c], S.items, sj), [], new Set(), sj); }
+  if (S.root) { render({ flash: it.id }); sideRender(); }
+  H.toast(r && !r.err ? '떼어 내서 따로 넣었어요 — 이 쌍은 다시 겹침으로 묻지 않아요' : '연결을 끊었어요 — 원래 문제를 찾지 못해 따로 넣지는 못했어요(불러오기에서 다시 넣을 수 있어요)', { level: 'result', id: 'nmovs', action: { label: '되돌리기', fn: () => { for (const [k, v] of before) { try { sPut(k, v); } catch (_) {} } lqDrop([...before.keys()]); ovUndo(sj); H.toast('떼어 내기 전으로 되돌렸어요', { level: 'result', id: 'nmovs' }); } } });
+  return true;
+}
+/* 이미 들어온 것 중 겹침 찾기 — 같은 과목 문제끼리 같은 판정(dupOf) → 아직 정하지 않은 쌍은 'ask'로 */
+function ovScan(sj) {
+  const L = S.items.filter(it => !it.del), D = ovDec(sj), seen = [], dp = [];
+  for (const it of L) { const k = kOf(it); if (keyOK(k) && seen.length) { const z = dupOf({ t: '-', id: '-', cid: it.id, key: k, q: it.q, a: it.a, lk: itemLinks(sj, it) }, seen, D); if (z && (z.k === 'same' || z.k === 'sim') && z.w !== 'me') { const r = D[OVK(it.id, z.it.id)]; if (!r || !r.k) dp.push([it.id, z.it.id, { k: 'ask', d: z.k === 'same' ? 1 : Math.round(z.d * 100) / 100, w: z.k === 'same' ? 'scan' : (z.w || '') }]); } } seen.push(it); }
+  if (dp.length) ovPut(sj, dp); return dp.length;
+}
+OVW.scan = '문제 글이 같아요(내 넘버링에서 찾음)';
+async function ovBox(o) {   /* 겹침 검토함 — 확인 필요(따로 넣은 겹침) · 자동으로 이은 것 · 내가 정한 것 */
+  o = o || {}; if (!S.root || S.app === 'rev') return; const sj = S.sj; const mem = DM.get('o:' + sj) || { open: new Set(), y: 0 }; DM.set('o:' + sj, mem); if (o.id) mem.focus = o.id;
+  const ov = dlg('겹침 검토 — ' + subjT(sj), `<div class="nm-lnote">넘버링 자료·JB 기출·예상문제·직접 쓴 문제가 서로 겹친 것이에요. 자동으로는 <b>같은 출처(이미 넣음)</b>만 건너뛰고, 나머지는 여기서 나란히 보고 정해요 — 정한 쌍은 어느 창에서도 다시 묻지 않아요.</div><div class="nm-ilist" data-ovlist="1" style="max-height:64vh"></div>`,
+    `<span data-ovsum="1" style="font-size:13.5px"></span><span style="flex:1"></span><button type="button" class="nm-btn" data-ovb="scan" title="같은 과목 문제끼리 같은 문제·비슷한 문제를 찾아 확인 목록에 올려요">내 넘버링에서 겹치는 문제 찾기</button><button type="button" class="nm-btn" data-x="1">닫기</button>`);
+  if (!ov) return;
+  const box = ov.querySelector('[data-ovlist]');
+  const row = (key, title, sub, chip) => `<div class="nm-ovr${mem.open.has(key) ? ' on' : ''}" data-ovk="${esc(key)}"><div class="nm-irow"><div><div class="t">${esc(title)}</div><div class="m">${chip}<span class="nm-ovx">↔ ${esc(sub)}</span></div></div><button type="button" class="nm-ivb" data-ovv="1" aria-expanded="${mem.open.has(key)}">${mem.open.has(key) ? '접기' : '나란히 보기'}</button></div>${mem.open.has(key) ? panel(key) : ''}</div>`;
+  let OL = ovList(sj);
+  const find = key => OL.ask.find(p => p.key === key) || OL.link.find(p => p.key === key) || OL.mine.find(p => p.key === key);
+  const candOf = cid => { if (/^(jb|pr):/.test(cid)) { const c = jbList(sj).find(z => z.cid === cid); if (c) return { q: c.q, a: c.a, chips: `<span class="nm-chip k-${c.t}">${c.t === 'jb' ? 'JB 기출' + (c.prof ? ' · ' + esc(c.prof) : '') : '예상문제'}</span>${c.yrs.length ? `<span class="nm-chip yr">${esc(yrsTxt(c.yrs))}</span>` : ''}` }; } return null; };
+  const panel = key => { const p = find(key); if (!p) return '';
+    if (p.r.k === 'ask') { const [A, B] = p.A.c >= p.B.c ? [p.A, p.B] : [p.B, p.A];   /* B = 먼저 있던 문제 */
+      return ovPairHTML(['먼저 있던 문제', ovMine(B)], ['새로 넣은 문제', ovMine(A)], [['both', '둘 다 두기'], ['diff', '다른 문제임'], ['merge', '같은 문제 — 합치기', 'pri'], ['goB', '먼저 있던 문제로 가기'], ['goA', '새로 넣은 문제로 가기'], ovMergeHTML(A, B)], ovNote({ k: 'sim', d: p.r.d || 0, w: p.r.w })); }
+    if (p.r.k === 'link') { const s = p.it.src.find(z => z.t + ':' + z.id === p.r.s), c = candOf(p.cid);
+      return ovPairHTML(['내 문제(출처를 이음)', ovMine(p.it)], ['이어 붙인 출처', c || { q: '<p>' + esc((s && s.lab) || p.cid) + '</p>', a: '', chips: `<span class="nm-chip">${esc((s && s.lab) || '')}</span>` }], [['ok', '맞아요(같은 문제)', 'pri'], ['split', '다른 문제임 — 떼어 내서 따로 넣기'], ['go', '내 문제로 가기']], esc('같은 문제로 보고 출처만 이었어요' + (p.r.w && OVW[p.r.w] ? ' — ' + OVW[p.r.w] : '') + (p.r.f ? ' · 비어 있던 스토리를 채웠어요' : ''))); }
+    const sideOf = (it, id) => it ? ovMine(it) : candOf(id) || { q: '<p>' + esc(id) + '</p>', a: '' };
+    return ovPairHTML(['한쪽', sideOf(p.A, p.a)], ['다른 쪽', sideOf(p.B, p.b)], [['undo', '결정 지우기(다시 묻기)']], esc('내가 정함: ' + ({ same: '같은 문제', diff: '다른 문제', both: '둘 다 둠' }[p.r.k] || p.r.k) + ' · ' + new Date(p.r.t).toLocaleString('ko-KR')));
+  };
+  const tt = it => plain(it.q).replace(/\s+/g, ' ').trim() || '(문제 글 없음)';
+  const draw = () => {
+    OL = ovList(sj);
+    const ask = OL.ask.map(p => { const [A, B] = p.A.c >= p.B.c ? [p.A, p.B] : [p.B, p.A]; return row(p.key, tt(A), tt(B), `<span class="nm-chip rv">${esc(p.r.w === 'ans' ? '글 같음 · 답 다름' : p.r.w === 'pr' ? '같은 예상문제' : p.r.d >= 1 ? '같은 글' : '비슷함 ' + Math.round((p.r.d || 0) * 100) + '%')}</span>`); }).join('');
+    const link = OL.link.map(p => { const s = p.it.src.find(z => z.t + ':' + z.id === p.r.s); return row(p.key, tt(p.it), (s && s.lab) || p.cid, '<span class="nm-chip s2">출처 이음</span>'); }).join('');
+    const mine = OL.mine.map(p => row(p.key, p.A ? tt(p.A) : p.a, p.B ? tt(p.B) : p.b, `<span class="nm-chip">${esc({ same: '같은 문제', diff: '다른 문제', both: '둘 다 둠' }[p.r.k] || p.r.k)}</span>`)).join('');
+    box.innerHTML = (ask ? `<div class="nm-lsech">확인 필요 ${OL.ask.length} <small>— 겹쳐서 따로 넣은 문제 · 같은 문제면 합치고, 아니면 '둘 다 두기'·'다른 문제임'</small></div>` + ask : '')
+      + (link ? `<div class="nm-lsech">자동으로 이은 것 ${OL.link.length} <small>— 같은 문제로 보고 출처만 이음 · 다르면 떼어 내기</small></div>` + link : '')
+      + (!ask && !link ? '<div class="nm-empty">확인할 겹침이 없어요. 아래 \'내 넘버링에서 겹치는 문제 찾기\'로 이미 들어온 문제끼리도 찾아볼 수 있어요.</div>' : '')
+      + (mine ? `<details class="nm-lother"${mem.mineOpen ? ' open' : ''} data-ovmine="1"><summary>내가 정한 것 ${OL.mine.length} <small>(같은 문제·다른 문제·둘 다 둠 — 지우면 다시 물어요)</small></summary>${mine}</details>` : '');
+    ov.querySelector('[data-ovsum]').textContent = `확인 필요 ${OL.ask.length} · 자동으로 이은 것 ${OL.link.length}`;
+    sideRender();
+  };
+  draw();
+  if (mem.focus) { const k = [...OL.ask, ...OL.link].find(p => p.key.split('|').includes(mem.focus)); mem.focus = null; if (k) { mem.open.add(k.key); draw(); const e = box.querySelector(`[data-ovk="${CSS.escape(k.key)}"]`); if (e) e.scrollIntoView({ block: 'start' }); } }
+  else if (mem.y) box.scrollTop = mem.y;
+  box.addEventListener('scroll', () => { mem.y = box.scrollTop; }, { passive: true });
+  ov.addEventListener('toggle', e => { if (e.target.matches && e.target.matches('[data-ovmine]')) mem.mineOpen = e.target.open; }, true);
+  const back = () => ovBox();
+  box.addEventListener('click', async e => {
+    const r = e.target.closest('[data-ovk]'); if (!r) return; const key = r.dataset.ovk;
+    if (e.target.closest('[data-ovv]')) { if (mem.open.has(key)) mem.open.delete(key); else mem.open.add(key); const y = box.scrollTop; draw(); box.scrollTop = y; return; }
+    const b = e.target.closest('[data-ova]'); if (!b) return; const act = b.dataset.ova, p = find(key); if (!p) return;
+    const [a, c] = key.split('|'), y = box.scrollTop, done = () => { if (!ov.isConnected) return; mem.open.delete(key); draw(); box.scrollTop = y; const dd = ov.querySelector('.nm-dlg'); if (dd && !dd.contains(document.activeElement)) dd.focus({ preventScroll: true }); };   /* 다시 그린 뒤에도 Esc가 먹게 */
+    if (act === 'both' || act === 'diff' || act === 'ok') { ovPut(sj, [[a, c, { k: act === 'ok' ? 'same' : act }]]); done(); return; }
+    if (act === 'undo') { ovPut(sj, [[a, c, { k: '' }]]); if (p.r.k === 'diff' && /^jb:/.test(c + '|' + a)) libJbSync(sj).catch(() => {}); done(); return; }
+    if (act === 'merge') { const m = r.querySelector('[data-ovmg]'); if (m) { m.hidden = false; b.hidden = true; } return; }
+    if (act === 'mergeno') { const m = r.querySelector('[data-ovmg]'); if (m) m.hidden = true; const mb = r.querySelector('[data-ova=merge]'); if (mb) mb.hidden = false; return; }
+    if (act === 'mergego') { const [A, B] = p.A.c >= p.B.c ? [p.A, p.B] : [p.B, p.A], mf = {}; $$('[data-ovmf]', r).forEach(s => { mf[s.dataset.ovmf] = s.value === 'A' ? 'A' : s.value === 'AB' ? 'AB' : 'B'; }); if (ovMerge(sj, B, A, mf, key)) done(); return; }
+    if (act === 'goA' || act === 'goB') { const [A, B] = p.A.c >= p.B.c ? [p.A, p.B] : [p.B, p.A]; ovGo(sj, (act === 'goA' ? A : B).id, back); return; }
+    if (act === 'go') { ovGo(sj, p.it.id, back); return; }
+    if (act === 'split') { b.disabled = true; await ovSplit(sj, p.it, p.r.s); if (ov.isConnected) done(); return; }
+  });
+  ov.querySelector('footer').addEventListener('click', e => { if (!e.target.closest('[data-ovb=scan]')) return; const n = ovScan(sj); draw(); H.toast(n ? `겹치는 문제 ${n}쌍을 찾았어요 — '확인 필요'에서 나란히 보고 정하세요` : '새로 찾은 겹침이 없어요', { level: 'result', id: 'nmovscan' }); });
+}
+
 /* ---------- ChatGPT 주고받기(파일 · JSON — 따로 AI 연결 없음) ----------
    내보내기: 문제·답안 원문 글(줄바꿈·번호·표 칸 살린 맨글) + 문제마다 고유 id + 내보낼 때 스토리 지문 s0 · 강의로 묶음 · 기본은 스토리 빼고(토큰 절약) · 많으면 나눠 받기
    가져오기: id로만 연결(번호·정렬과 무관) · 넘버링 스토리만 바꿈(문제·답안·출처·연도 그대로) · 바로 덮어쓰지 않고 미리 보기 → 고른 것만
@@ -2404,7 +2723,7 @@ function batch(k, btn) {
     const withSt = L.filter(x => !isEmpty(x.st)); if (withSt.length > 1) { ask('스토리가 있는 문제가 ' + withSt.length + '개라 합칠 수 없어요 — 한 문제에는 스토리 하나만 둬요.\n하나만 남기고 다시 해 주세요.', { only: true, ok: '알겠어요' }); return; }
     ask(`${L.length}개를 첫 문제(${plain(tgt.q).slice(0, 40)}…) 하나로 합칠까요?\n출처·연도·태그를 모으고, 나머지는 목록에서 빼요(원본은 그대로).`, { ok: '합치기' }).then(y => { if (!y) return;
     rest.forEach(x => { x.src.forEach(s => { if (!tgt.src.some(z => z.t === s.t && z.id === s.id && z.lab === s.lab)) tgt.src.push(s); }); tgt.yrs = [...new Set(tgt.yrs.concat(x.yrs))].sort((a, b) => b - a); tgt.tags = [...new Set((tgt.tags || []).concat(x.tags || []))]; if (isEmpty(tgt.st) && !isEmpty(x.st)) tgt.st = x.st; x.del = true; touch(x); put(x); });
-    touch(tgt); put(tgt); S.sel.clear(); render({ flash: tgt.id }); }); return;
+    touch(tgt); put(tgt); ovPut(S.sj, rest.map(x => [tgt.id, x.id, { k: 'same', m: 1 }])); S.sel.clear(); render({ flash: tgt.id }); }); return;   /* 12-10 합친 쌍은 기억(겹침으로 다시 묻지 않음) */
   }
 }
 
@@ -2875,7 +3194,7 @@ function bind() {
       if (k === 'vopt') { voOpen(!S.vo); return; }
       if (k === 'fclr') { keepPos(() => fClear()); return; }
       if (k === 'ctx') { if (innerWidth <= 860 && !a.closest('.nm-side')) drawer(true); else lecMenu(a); return; }
-      if (S.drawer && (k === 'new' || k === 'imp' || k === 'file' || k === 'lib' || k === 'aiout' || k === 'aiin' || k === 'print')) drawer(false);
+      if (S.drawer && (k === 'new' || k === 'imp' || k === 'file' || k === 'lib' || k === 'ovl' || k === 'aiout' || k === 'aiin' || k === 'print')) drawer(false);
       if (k === 'aiout') { aiExportDlg(a.dataset.sc); return; }
       if (k === 'aiin') { aiImportDlg(); return; }
       if (k === 'print') { printDlg(a.dataset.sc); return; }
@@ -2883,6 +3202,7 @@ function bind() {
       if (k === 'imp') { importDlg(); return; }
       if (k === 'file') { fileImport(); return; }
       if (k === 'lib') { libDlg(); return; }
+      if (k === 'ovl') { ovBox(); return; }
       if (k === 'selm') { S.selMode = !S.selMode; S.vo = false; if (!S.selMode) S.sel.clear(); render({ pos: topItem() }); return; }
       if (k === 'undel') { const id = a.closest('[data-id]').dataset.id, x = S.by.get(id); if (x) { x.del = false; touch(x); put(x); render({ flash: x.id }); } return; }
     }
@@ -3009,7 +3329,7 @@ async function open(root, o, host) {
     if (it) { if (it.del) { it.del = false; touch(it); put(it); }
       if (S.cfg.f.lec && S.cfg.f.lec !== (lecKeys().has(it.lec) ? it.lec : '')) { S.cfg.f.lec = ''; cfgSave(); }
       render({ pos: { id: it.id, off: Math.round(innerHeight * 0.22) }, hl: it.id });
-      if (!was) H.toast(it._added === 'link' ? '비슷한 넘버링 문제에 이 출처를 이었어요 — 그 문제로 왔어요' : '이 문제를 넘버링에 넣었어요 — 스토리를 바로 써 보세요', { level: 'result', id: 'nmone' });
+      if (!was) H.toast(it._added === 'link' ? '같은 넘버링 문제에 이 출처를 이었어요 — 그 문제로 왔어요(다르면 겹침 검토에서 떼어 낼 수 있어요)' : it._added === 'ask' ? '비슷한 넘버링 문제가 있어 따로 넣었어요 — 같은 문제면 겹침 검토에서 합치세요' : '이 문제를 넘버링에 넣었어요 — 스토리를 바로 써 보세요', { level: 'result', id: 'nmone', action: it._added === 'ask' || it._added === 'link' ? { label: '겹침 검토', fn: () => ovBox({ id: it.id }) } : null });
       delete it._added; return; }
     H.toast('이 문제를 넘버링에서 찾지 못했어요');
   }
@@ -3018,5 +3338,5 @@ async function open(root, o, host) {
   render({ pos: o.y != null || o.lec ? null : H.LS.get(posKey(sj), null), y: o.y, resume: o.y == null && !o.lec, lec: hasL ? o.lec : '' });
   if (o.lec && !hasL) H.toast('이 강의는 아직 넘버링 문제가 없어요', { level: 'result', id: 'nmlec', action: { label: '이 강의 문제 불러오기', fn: () => importDlg({ lec: o.lec }) } });
 }
-window.JBLNUM = { open, leave, flush, side, _jbList: jbList, _aiParse: aiParse, _toText: toText, _hsh: hsh, _printHTML: printHTML, state: () => Object.assign(S.app === 'rev' ? { num: 1, rev: 1, sj: S.sj } : { num: 1, sj: S.sj }, S.npos ? { npos: S.npos } : {}),   /* npos = JB 문제로 가기 전 이 문제(뒤로·↩ 돌아가기 = 그 문제로) */ _S: S, _RV: RV, _app: a => appSet(a), _H: () => H, _qType: qType, _sanitize: sanitize, _plain: plain, _qKey: qKey, _qDisp: qDisp, _put: put };
+window.JBLNUM = { open, leave, flush, side, _jbList: jbList, _imp: importDlg, _ovBox: ovBox, _dupOf: dupOf, _qKey: qKey, _aiParse: aiParse, _toText: toText, _hsh: hsh, _printHTML: printHTML, state: () => Object.assign(S.app === 'rev' ? { num: 1, rev: 1, sj: S.sj } : { num: 1, sj: S.sj }, S.npos ? { npos: S.npos } : {}),   /* npos = JB 문제로 가기 전 이 문제(뒤로·↩ 돌아가기 = 그 문제로) */ _S: S, _RV: RV, _app: a => appSet(a), _H: () => H, _qType: qType, _sanitize: sanitize, _plain: plain, _qKey: qKey, _qDisp: qDisp, _put: put };
 })();

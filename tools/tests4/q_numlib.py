@@ -148,7 +148,9 @@ async def main():
         except Exception: pass
         badge = await pg.evaluate(f"""(()=>{{const r=document.querySelector('#numv .nm-ov [data-lf="{g["id"]}"]');return r?r.innerText:''}})()""")
         ok('넣음 2/4' in badge and '나머지 넣기' in badge, f"④ 목록 '넣음 2/4' · 나머지 넣기 {badge[:160]!r}")
-        await pg.click(f'#numv .nm-ov [data-lf="{g["id"]}"] [data-lopen].nm-btn'); await pg.wait_for_selector('#numv .nm-ov [data-ls]', timeout=10000); await pg.wait_for_timeout(300)
+        await pg.click(f'#numv .nm-ov [data-lf="{g["id"]}"] [data-lopen].nm-btn'); await pg.wait_for_selector('#numv .nm-ov [data-lp=clr]', timeout=10000); await pg.wait_for_timeout(300)
+        pm = await pg.evaluate("document.querySelector('#numv .nm-ov [data-lp=prof]').value"); ok(pm == '곽재영', f'④ 12-10 다시 열면 고른 교수 그대로(거르기 기억) {pm!r}')
+        await pg.click('#numv .nm-ov [data-lp=clr]'); await pg.wait_for_selector('#numv .nm-ov [data-ls]', timeout=10000); await pg.wait_for_timeout(200)
         v2 = await pg.evaluate("[document.querySelectorAll('#numv .nm-ov [data-li]').length, document.querySelectorAll('#numv .nm-ov [data-lck]:checked').length]")
         ok(v2 == [2, 2], f"④ '아직 안 넣은 문제' = 남은 2 {v2}")
         jc = await pg.evaluate("(()=>{const r=[...document.querySelectorAll('#numv .nm-ov [data-li]')].find(x=>x.innerText.indexOf('총의치')>=0);return r?r.innerText.replace(/\\s+/g,' '):''})()")
@@ -162,10 +164,11 @@ async def main():
         sid_ = await pg.evaluate(f"""(()=>{{const t=Date.now(),id='u:test1';localStorage.setItem('{NS}num.i.GERI4.'+id,JSON.stringify({{id,k:'user',lec:'',q:'<p>노인 무치악 환자 총의치 고려사항을 쓰시오</p>',a:'<p>x</p>',st:'',note:'',tags:[],yrs:[],src:[{{t:'user',s:'GERI4',lab:'직접'}}],o:999,c:t,u:t}}));
             const k=Object.keys(localStorage).find(k=>k.indexOf('num.i.GERI4.lb:')>=0&&localStorage.getItem(k).indexOf('전신')>=0);const r=JSON.parse(localStorage.getItem(k));r.del=1;r.u=t;localStorage.setItem(k,JSON.stringify(r));return r.id}})()""")
         await pg.reload(); await pg.wait_for_selector('#numv .nm-side', timeout=60000); await pg.wait_for_timeout(1500)
-        await pg.click('#numv .nm-si[data-act=lib]'); await pg.wait_for_selector('#numv .nm-ov [data-lf]', timeout=10000)
-        await pg.click(f'#numv .nm-ov [data-lf="{g["id"]}"] [data-lopen].nm-btn'); await pg.wait_for_selector('#numv .nm-ov [data-ls]', timeout=10000); await pg.wait_for_timeout(300)
+        await pg.click('#numv .nm-si[data-act=lib]'); await pg.wait_for_selector('#numv .nm-ov [data-lp=clr]', timeout=10000); await pg.wait_for_timeout(300)   # 12-10 닫을 때 보던 자료 창(거르기 '이미 넣은 문제') 그대로 다시 열림
+        sm = await pg.evaluate("document.querySelector('#numv .nm-ov [data-lp=stt]').value"); ok(sm == 'have', f'④ 12-10 새로고침 뒤에도 그 자료 창·거르기 그대로 {sm!r}')
+        await pg.click('#numv .nm-ov [data-lp=clr]'); await pg.wait_for_selector('#numv .nm-ov [data-ls]', timeout=10000); await pg.wait_for_timeout(300)
         ch = await pg.evaluate("[...document.querySelectorAll('#numv .nm-ov [data-li]')].map(r=>r.innerText.replace(/\\s+/g,' '))")
-        ok(any('같은 문제 있음 → 출처 연결·스토리 채움' in c for c in ch) and any('뺀 문제 → 다시 넣기' in c for c in ch), f'⑤ 같은 문제 = 출처 연결·스토리 채움 · 뺀 문제 = 다시 넣기 {[c[-40:] for c in ch]}')
+        ok(any('겹침: 같은 문제 → 출처 연결·스토리 채움' in c for c in ch) and any('겹침: 뺀 문제 → 다시 넣기' in c for c in ch), f'⑤ 같은 문제 = 출처 연결·스토리 채움 · 뺀 문제 = 다시 넣기 {[c[-40:] for c in ch]}')
         await pg.click('#numv .nm-ov [data-lpb=go]'); await pg.wait_for_timeout(2500)
         u1 = await pg.evaluate(f"JSON.parse(localStorage.getItem('{NS}num.i.GERI4.u:test1'))")
         ok(u1 and '지구교' in u1['st'] and any(z.get('lib') == g['id'] for z in u1['src']), '⑤ 같은 문제 = 빈 스토리 채움 + 자료 출처 연결(따로 넣지 않음)')
@@ -189,10 +192,24 @@ async def main():
         sy = await pg.evaluate(f"JSON.parse(localStorage.getItem('{NS}num.i.GERI4.{lid}'))")
         ok(sy and any(z['t'] == 'jb' and z['id'] == JBA for z in sy['src']) and set(JBY) <= set(sy['yrs']), f"⑦ 옛 기록(자료 문제)도 열면 JB 출처·연도 맞춤 {sy and sy['yrs']}")
         n4 = await pg.evaluate("document.querySelectorAll('#numv .nm-it').length"); ok(n4 == n0 + 3, f'⑦ 새로고침 뒤 문제 {n4} = 처음 {n0} + 자료 2 + 직접 만든 시험 문제 1')
+        # ⑧ 12-10 B-6 자료가 이어 둔 JB 연결이 틀렸을 때 — 미리 보기 'JB 기출' 알약 → 나란히 보기 → '이 기출과 다른 문제임' = 연결 끊김(내 기기 결정) · 연도도 자료 연도로 · 이미 넣은 문제의 JB 출처·연도도 빠짐
+        await pg.click('#numv .nm-si[data-act=lib]'); await pg.wait_for_timeout(1200)
+        if await pg.evaluate("!!document.querySelector('#numv .nm-ov [data-lf]')"): await pg.click(f'#numv .nm-ov [data-lf="{g["id"]}"] [data-lopen].nm-btn'); await pg.wait_for_timeout(600)
+        await pg.select_option('#numv .nm-ov [data-lp=stt]', ''); await pg.wait_for_timeout(300)
+        row = f'#numv .nm-ov [data-li="{lid}"]'
+        await pg.click(row + ' [data-ljb]'); await pg.wait_for_selector('#numv .nm-ov [data-ljbp] [data-ova=jbcut]', timeout=8000)
+        SH = os.path.join(ROOT, 'work', '_tmp', 'num1210'); os.makedirs(SH, exist_ok=True); await pg.screenshot(path=os.path.join(SH, 'lib_jbpair_1366.png'))
+        await pg.click('#numv .nm-ov [data-ljbp] [data-ova=jbcut]'); await pg.wait_for_timeout(1200)
+        cj = await pg.evaluate(f"(()=>{{const r=document.querySelector('{row}');return r?[!!r.querySelector('[data-ljb]'),r.innerText.replace(/\\s+/g,' ')]:null}})()")
+        sy2 = await pg.evaluate(f"JSON.parse(localStorage.getItem('{NS}num.i.GERI4.{lid}'))")
+        dpx = await pg.evaluate(f"(JSON.parse(localStorage.getItem('{NS}num.x.GERI4')||'{{}}').dp||{{}})")
+        ok(cj and not cj[0] and str(JBY[0]) not in cj[1].split('JB')[0] and not any(z['t'] == 'jb' for z in sy2['src']) and sy2['yrs'] == [2024, 2022] and any(v.get('k') == 'diff' for k, v in dpx.items() if lid in k), f"⑧ '이 기출과 다른 문제임' = JB 칩·연도 빠짐 · 넣은 문제 JB 출처 빠짐 · 결정 기억 {cj and cj[1][:80]!r} {sy2['yrs']}")
+        await pg.keyboard.press('Escape'); await pg.wait_for_timeout(300)
         await pg.set_viewport_size({'width': 393, 'height': 800}); await pg.click('#numv [data-act=lib]') if await pg.evaluate("!!document.querySelector('#numv .nm-empty [data-act=lib]')") else None
         await pg.evaluate("(()=>{const b=document.querySelector('#numv .nm-si[data-act=lib]');if(b)b.click()})()"); await pg.wait_for_timeout(800)
         if await pg.evaluate("!!document.querySelector('#numv .nm-ov [data-lf]')"):
             await pg.click(f'#numv .nm-ov [data-lf="{g["id"]}"] [data-lopen].nm-btn'); await pg.wait_for_timeout(600)
+        if await pg.evaluate("!!document.querySelector('#numv .nm-ov [data-lp=stt]')"):
             await pg.select_option('#numv .nm-ov [data-lp=stt]', ''); await pg.wait_for_timeout(200)
         wx = await pg.evaluate("(()=>{const ov=document.querySelector('#numv .nm-ov .nm-dlg');return ov?[ov.scrollWidth,ov.clientWidth,document.documentElement.scrollWidth]:null})()")
         ok(wx and wx[0] <= wx[1] + 1 and wx[2] <= 393 + 1, f'⑦ 폰 393px 미리 보기 가로 넘침 0 {wx}')

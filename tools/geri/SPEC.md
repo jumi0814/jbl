@@ -764,3 +764,21 @@ M: ⚡ 암기 줄({r:} 포함)
 - `tools/audit_design.py`: 과목·강의 목록(3Q)이 지금 분기에 하나도 없으면 '…는 내용 없음 — 건너뜀' 한 줄로 끝남(종료 0) — 3Q 감사는 `JBL_Q=3q`.
 - 검사: `v3_palette --check` PASS · 지킴이 결과·전후 수치 = DONE_W7.md.
 - 새 색을 쓰기 전·뒤: `.venv/bin/python tools/design/snap_neutral.py tools/cons/shell.html tools/num/num.js --dry`(사다리 밖 회색) · `tools/design/snap_sem.py … --dry`(대표 값 밖 의미 색 글자) = '바꾼 곳 0'이어야 함(`--dry`를 빼면 그 자리에서 모음 · `--tests` = 테스트가 옛 값을 박아 둔 곳 찾기). 자리 지킴이 `q_pos`의 `BLIP` = 예상 새로고침 직후 100ms 흔들림(전부터 있던 것 — 1.5초 잼이 제자리일 때만 KNOWN).
+
+## 12-10 넘버링 — 불러오기 창 거르기 기억 + 겹침(충돌) 검토(사용자 12-10 · 지시 guide/handoff/num1210/NUM_CONFLICT_BRIEF.md · 보고 R_CODE.md · num.js '12-10' 주석 · 회귀 tests4/q_numdup.py · q_numlib.py ④⑧)
+- **거르기 기억(A)**: LS `num.fcfg`(이 기기 화면 설정 — `num.cfg`·`num.rcfg`·`num.pcfg`와 같은 꼴 · SYNCK 밖 · 저장 이름은 허브 `LS`로만) = `{i: {at: {from, sj}, by: {<과목>: {lec, src, yr, ty, pr, bm, so, q}}}, l: {at: {<넘버링 과목>: 마지막 자료 id | ''}, by: {<자료 id>: {sj, prof, sec, tag, stt, q, open, sw}}}}`. 강의를 지정해 연 경우(`importDlg({lec})`) 그 강의가 이기고 새 기억이 됨 · 팩에 없는 강의·연도는 조용히 ''. 세션 메모리 `DM`(창 키 → 스크롤·펼친 답안·펼친 겹침·고른 문제). 넘버링 자료는 닫을 때 보던 자료 창으로 다시 열림('← 자료 목록' 또는 넣기를 마치면 목록부터). '거르기 초기화' = 기존 `nm-btn`.
+- **판정 `dupOf(c, items, D)`** — c = {t, id, cid(넣으면 받을 넘버링 id: `jb:<aid>`·`pr:<aid>`·`lb:…`), key, q, a}:
+
+| 결과 | 조건 | 일괄 넣기 동작 | 기록(dp) |
+|---|---|---|---|
+| have | 살아 있는 문제에 같은 출처(합쳐서 뺀 문제보다 먼저) | 건너뜀 | — |
+| back | 같은 출처가 뺀 문제에만 | 다시 넣음 | — |
+| same | 문제 키 같음 + 그림 없음 + 짧은/일반 물음 아님(키 14자↑, 30자 아래면 그림·도표·사진·빈칸·다음중·보기 없음) + 답이 뚜렷이 다르지 않음 · 또는 사용자 '같은 문제'(w me) · 또는 자료의 lib_jb가 이 JB와 같다고 한 문제(w jb) | 출처만 잇기(자료는 빈 스토리만 채움) | `link`(s 이은 출처 · f 스토리 채움) / me = `same` |
+| sim | 키 같은데 위 조건에 걸림(w img·gen·ans · d 1) · 문제 dice ≥ 0.75이고 물음 낱말 집합(QW — 장단점·장점·단점·특징·적응증·금기·contraindication·indication·(dis)advantage·높은·낮은·정의·종류·원인·치료·방법·용어 · high/low 낱말)이 같음 · 답 dice ≥ 0.75(둘 다 30자↑ · w ansim) · 문제↔답 교차 dice ≥ 0.7(w swap — Word 표 칸 뒤바뀜) | 따로 넣음 | `ask`(d·w) |
+| 없음 | 그 밖 · 사용자 '다른 문제임'(diff)·'둘 다 둠'(both)으로 정한 쌍 | 새로 | — |
+  답이 뚜렷이 다름 = 두 답(참고: 뒤는 뺀 앞 600자) 12자↑인데 짧은 쪽 bigram이 긴 쪽에 30% 아래(cover) 또는 둘 다 30자↑인데 dice < 0.3. qKey 꼬리표 괄호에 `(25-21)`·`(5점)`·`(출제년도 미상)` · 앞머리 ★ 더함.
+  실제 자료(333 × JB 308·예상 885 — `tools/num/dup_eval.py` → work/_tmp/num1210/EVAL_dupOf.md): same 28 전부 맞음(틀린 합침 0) · sim 110 중 같은 문제 96 · 다른(대부분 '관련') 14 = 사용자 확인.
+- **결정 저장 `num.x.<과목>.dp`**: `{OVK(id, id): {k, t, d?, w?, s?, f?, m?}}` · OVK = 두 넘버링 id를 글자 순으로 '|' · k = ask(확인 필요) · link(자동 이음) · same · diff · both · ''(지움 — 합집합이라 지우지 않고 빈 k). 자동 기록(ask·link)은 사용자 결정을 덮지 않음(`ovApply`). 백업 = num.x 그대로 · 허브 `mergeData` num.x 갈래에 dp 합집합(쌍마다 더 최근 t) — 기기 동기화도 이 갈래(syncMerge3가 num.x를 모름 → mergeData). 옛 자료·옛 판: dp 없으면 빈 것 · 레코드(num.i) 꼴은 그대로.
+- **화면 한 문법**: 겹침 알약(`.nm-ivb` — '답안 보기'와 같은 꼴) '겹침: 이미 넣음/같은 문제/글 같음 · 답 다름/비슷함 n% · <내 문제 앞머리>' → 나란히 보기(`.nm-ovp` = 기존 `.nm-body` 두 `.nm-col` · 폰 640px 아래 위아래) + 동작(`nm-btn`): 넣기 전 = 그대로 두기 · 따로 넣기(둘 다)(both) · 출처만 잇기(same) · 빈 칸만 채우기/답안 덧붙이기(same + 고침 — '마지막 수정 전으로' 남김) · 내 문제로 가기(창 닫고 flash · 알림 '↩ 창으로 돌아가기') / 넘버링 자료 'JB 기출' 알약 = 같은 문제 맞아요(same) · 이 기출과 다른 문제임(diff → `libJbSrc`가 뺌 · 연도 = 자료 연도 y0(build_lib) · 이미 넣은 문제의 JB 출처·그 출처에서만 온 연도도 뺌). 검토함 `ovBox`(사이드바 '겹침 검토 n' = ask + link · 0이면 숨김 · 알림 '검토'): 확인 필요(둘 다 두기 · 다른 문제임 · 같은 문제 — 합치기(답안·스토리 = 먼저 있던 것/새로 넣은 것/둘 다 이어 붙이기 · 출처·연도·태그 합침 · 다른 쪽 del · 되돌리기) · 두 문제로 가기) · 자동으로 이은 것(맞아요 · 다른 문제임 — 떼어 내서 따로 넣기 `ovSplit` · 되돌리기) · 내가 정한 것(결정 지우기) · '내 넘버링에서 겹치는 문제 찾기'(`ovScan` — 같은 과목 문제끼리 dupOf → ask). ⋯ '출처·연도·태그·참고' 연결 끊기 = 그 출처에서만 온 연도도 빼고 diff 기억. 여러 개 선택 '합치기'도 same 기억.
+- 알림: 허브 toast가 `actions`(단추 여럿)를 그림(넘버링 '되돌리기'·'겹침 검토').
+- (12-10 2차) 자료 ↔ 예상문제 표 `tools/num/lib_pr.json` → build_lib `pr`(자료 문제)·`prl`(lib.js 목록) → num.js `prLinks`(팩 jbList에 없는 aid 뺌) → dupOf c.lk 단계(same·hold 다음 · dice 앞) = sim w 'pr'. 폰 불러오기 행 칩 = max-width 100% 말줄임. shell `jbEdLab` — JB 원본 쪽 창 제목의 다른 쿼터 판 코드 'NNqK' = 'KQ JB NN판'.

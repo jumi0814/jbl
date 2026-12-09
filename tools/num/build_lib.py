@@ -112,6 +112,10 @@ def jb_links():
     """tools/num/lib_jb.json(자료 문제 id → JB 문항 id들 — '~id' = 같은 축이지만 다른 문제(관련 기출 표시만)) · tools/num/lib_match.py가 만듦"""
     p = os.environ.get('JBL_LIB_JB') or os.path.join(NUM, 'lib_jb.json')   # 시험은 JBL_LIB_JB로 다른 파일
     return json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
+def pr_links():
+    """12-10 tools/num/lib_pr.json(자료 문제 id → 예상문제 id(aid — 넘버링 출처 id)들 · 사실상 같은 문제 — 화면은 자동 합침이 아니라 '겹침(확인)'으로) · 감사 담당 cfg pred_same을 화면 담당이 쌍마다 읽고 확정"""
+    p = os.environ.get('JBL_LIB_PR') or os.path.join(NUM, 'lib_pr.json')
+    return json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
 _CY = {}
 def card_yrs(sid):
     """그 과목 팩 JB 카드 id → 출제 연도(data-yrs — 26판 반영 뒤엔 25년 포함)"""
@@ -131,7 +135,7 @@ async def main():
     names = subj_names()
     os.makedirs(IMG, exist_ok=True); os.makedirs(WK, exist_ok=True)
     from playwright.async_api import async_playwright
-    LINKS = jb_links()
+    LINKS = jb_links(); PRL = pr_links()
     keep_img = set(); index = []; review = ['# 넘버링 자료 검토 목록(tools/num/build_lib.py)', '']; skipped = []
     async with async_playwright() as p:
         b = await p.chromium.launch(); pg = await b.new_page(); errs = []
@@ -181,8 +185,9 @@ async def main():
                 lnk = LINKS.get(o['id']) or []; CY = card_yrs(sid) if sid else {}
                 same = [x for x in lnk if not x.startswith('~') and x in CY]; jrel = [x[1:] for x in lnk if x.startswith('~') and x[1:] in CY]
                 if same:   # 12-08 JB와 같은 문제 = 출제 연도(팩 data-yrs — 26판의 25년 포함)를 자료 문제에도 · 화면은 넣을 때 팩에서 다시 읽음(늘 지금 연도)
-                    o['jb'] = same; o['yrs'] = sorted(set(o['yrs']) | {y for c in same for y in CY[c]}, reverse=True)
+                    o['jb'] = same; o['y0'] = list(o['yrs']); o['yrs'] = sorted(set(o['yrs']) | {y for c in same for y in CY[c]}, reverse=True)   # 12-10 y0 = 자료에 적힌 연도만 — 화면에서 '이 기출과 다른 문제임'으로 끊으면 연도도 y0으로
                 if jrel: o['jr'] = [{'id': c, 'yrs': CY[c]} for c in jrel]
+                if PRL.get(o['id']): o['pr'] = list(PRL[o['id']])   # 12-10 같은 예상문제(aid) — 없어도 되는 필드
                 out.append(o)
             meta = {'id': fid, 'sid': sid, 't': title, 'by': nfc(r.get('author') or ''), 'file': fname, 'path': rel, 'legend': r['legend'], 'layout': r['layout'], 'n': len(out), 'pri': fpri,
                     'flags': [x['m'] for x in r['flags']], 'img': len(r['images'])}
@@ -190,7 +195,7 @@ async def main():
             open(os.path.join(OUT, f'lib.{fid}.js'), 'w', encoding='utf-8').write('window.JBLNUM_LIBD=window.JBLNUM_LIBD||{};JBLNUM_LIBD[' + js(fid) + ']=' + js(body) + ';\n')
             index.append(dict(meta, v=hashlib.md5(js(body).encode()).hexdigest()[:8],
                               secs=[{'k': s['k'], 't': s['t'], 'prof': s['prof'], 'lab': s['lab'], 'pri': s['pri'], 'n': s['n']} for s in secs],
-                              ns=sum(1 for o in out if TXT(o['st'])), nrv=sum(1 for o in out if o.get('rv')), njb=sum(1 for o in out if o.get('jb'))))
+                              ns=sum(1 for o in out if TXT(o['st'])), nrv=sum(1 for o in out if o.get('rv')), njb=sum(1 for o in out if o.get('jb')), **({'prl': {o['id']: o['pr'] for o in out if o.get('pr')}} if any(o.get('pr') for o in out) else {})))   # 12-10 prl = 이 자료의 '같은 예상문제' 표(목록에도 — 예상문제를 넣을 때 반대 방향 겹침)
             review += [f'## {rel}', f'- 과목 {sid or "⚠ 못 정함(화면에서 고름)"} · 제목 「{title}」 by {meta["by"] or "-"} · 범례 {r["legend"]} · 형식 {r["layout"]} · 묶음 {len(secs)} · 문제 {len(out)} · 스토리 있음 {index[-1]["ns"]} · 그림 {len(r["images"])} · 검토 표시 {index[-1]["nrv"]}'
                        + (f' · 파일 꼬리표 {fpri}' if fpri else '')]
             for s in secs: review.append(f'  - 묶음 「{s["t"]}」 교수 {s["prof"] or "-"} · {s["lab"] or ""} {s["pri"] or ""} · {s["n"]}문제 → 강의 {s.get("lk", "(새 강의)")}')

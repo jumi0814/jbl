@@ -3,7 +3,7 @@
 <title>JBL 허브 · 3학년 4쿼터</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="JBL 허브"><meta name="theme-color" content="#FFFFFF"><link rel="apple-touch-icon" href="icon-192.png">
 <script>window.__RK_LOADED=true;/* 예전 HUB로 열어도 도구가 이중으로 뜨지 않게 함 — 이 파일은 도구를 내장 */
-window.__JBLQ=[];window.JBLHUB={build:"9c0c7bb8",register:function(p){__JBLQ.push(['p',p]);},images:function(i,o,c){__JBLQ.push(['i',i,o,c]);},legacy:function(i,o){__JBLQ.push(['l',i,o]);}};</script>
+window.__JBLQ=[];window.JBLHUB={build:"2e67ceb0",register:function(p){__JBLQ.push(['p',p]);},images:function(i,o,c){__JBLQ.push(['i',i,o,c]);},legacy:function(i,o){__JBLQ.push(['l',i,o]);}};</script>
 
 <style>
 :root{--paper:#F4F1ED;--card:#FFFFFF;--ink:#1A1815;--sub:#706C65;--line:#E0DCD7;--hero1:#0F4B4A;--hero2:var(--hero1);--acc:#0F5C5A;--accbg:#F1EEEA;--accb:#D8D4CE;--acct:#393734;
@@ -2744,6 +2744,7 @@ const LS={get(k,d){if(LSQ.has(k)){try{return JSON.parse(LSQ.get(k));}catch(e){re
    · 대기열: 한 번에 하나씩 차례로(뒤에 기다리는 것이 있으면 지금 것은 info 0.7초·result 3초 뒤 넘김 · 같은 글은 한 번만) · info 2.5초 · result 6초 + [보기]
    · error = 닫을 때까지 남는 빨간 띠(#toasterr, 대기열과 따로 — 다른 알림을 막지 않음) · 위치 = 도구 막대 위(팝업이 열려 있으면 팝업 아래) · 최근 20개 sessionStorage 'toasts' */
 const TQ={q:[],cur:null,t:0,at:0};
+function jbEdLab(ed){const m=/^(\d{2})q(\d)$/i.exec(String(ed||''));return m?m[2]+'Q JB '+m[1]+'판':'JB '+ed+'판';}   /* 12-10 다른 쿼터 판 코드('26q3') = '3Q JB 26판' · 그 밖은 'JB 26판' 그대로 */
 function toast(t,o){o=(typeof o==='number')?{ms:o}:(o||{});const lv=(o.level==='result'||o.level==='error')?o.level:'info';const it={t:String(t==null?'':t),lv,ms:+o.ms||(lv==='result'?6000:2500),act:o.action||null,acts:Array.isArray(o.actions)?o.actions:null,id:o.id||'',kind:o.kind||'',at:Date.now()};
  try{const k=NS+'toasts',L=JSON.parse(sessionStorage.getItem(k)||'[]');L.unshift({t:it.t,lv,at:it.at});sessionStorage.setItem(k,JSON.stringify(L.slice(0,20)));}catch(e){}
  if(lv==='error'){toastErr(it);return;}
@@ -2752,7 +2753,7 @@ function toast(t,o){o=(typeof o==='number')?{ms:o}:(o||{});const lv=(o.level==='
  if((TQ.cur&&TQ.cur.t===it.t&&!TQ.q.length)||TQ.q.some(x=>x.t===it.t))return;TQ.q.push(it);if(TQ.q.length>6)TQ.q.splice(0,TQ.q.length-6);toastNext();}
 function toastNext(){const e=$('#toast');if(!e)return;if(TQ.cur){if(TQ.q.length){clearTimeout(TQ.t);TQ.t=setTimeout(toastEnd,Math.max(0,(TQ.cur.kind==='undo'&&!TQ.cur.act?0:TQ.cur.lv==='result'?3000:700)-(Date.now()-TQ.at)));}return;}   /* ux4f B33 되돌리기 알림(버튼 없는 것)은 다음 동작 알림에 곧바로 자리를 내줌 */
  const it=TQ.q.shift();if(!it)return;TQ.cur=it;TQ.at=Date.now();e.className='t-'+it.lv;e.textContent='';const s=document.createElement('span');s.textContent=it.t;e.appendChild(s);
- if(it.act&&typeof it.act.fn==='function'){const b=document.createElement('button');b.type='button';b.className='tact';b.textContent=it.act.label||'보기';b.onclick=()=>{toastEnd();try{it.act.fn();}catch(_){}};e.appendChild(b);}
+ [it.act].concat(it.acts||[]).forEach(a=>{if(!a||typeof a.fn!=='function')return;const b=document.createElement('button');b.type='button';b.className='tact';b.textContent=a.label||'보기';b.onclick=()=>{toastEnd();try{a.fn();}catch(_){}};e.appendChild(b);});   /* 12-10 단추 여럿(actions — 넘버링 '되돌리기'·'겹침 검토') */
  e.style.display='block';toastPos(e);clearTimeout(TQ.t);TQ.t=setTimeout(toastEnd,TQ.q.length?(it.kind==='undo'&&!it.act?0:it.lv==='result'?3000:700):it.ms);}   /* ux2 fixB flow V03: 결과 알림은 뒤에 기다리는 것이 있어도 3초는 읽을 수 있게 */
 function toastEnd(){clearTimeout(TQ.t);TQ.cur=null;const e=$('#toast');if(e)e.style.display='none';toastNext();}
 function toastPos(e){const P=[...document.querySelectorAll('.pop.on')].map(x=>x.getBoundingClientRect()).filter(r=>r.height>0);if(P.length&&e.id==='toast'){const b=Math.max(...P.map(r=>r.bottom));if(b+60<innerHeight){e.classList.add('atpop');e.style.top=(b+8)+'px';return;}}e.classList.remove('atpop');e.style.top='';}
@@ -2762,7 +2763,7 @@ function toastErr(it){const w=$('#toasterr');if(!w)return;if(it.id){const o=docu
 /* build4가 docs/packs에 있는 팩 목록으로 바꿔 넣음 — 없는 팩은 불러오지 않음(404 방지) · null이면 전부 시도 */
 const READY=["OMS2", "CONS4", "IMPL4", "ANAT4", "HINS", "GERI4", "PHARM4", "RAD", "OPATH", "ESTH4"];
 /* 판 — HUB_BUILD(허브 코드 지문)는 모든 팩의 p.build와 같아야 함. PV = 팩 내용 지문(?v= 캐시 무효화 · F5) */
-const HUB_BUILD="9c0c7bb8",PV={"OMS2": "279a7680", "CONS4": "f2cbc068", "IMPL4": "015761e6", "ANAT4": "b7d98bd0", "HINS": "c91c90b8", "GERI4": "dd1c49b3", "PHARM4": "7dce9d44", "RAD": "62188fbe", "OPATH": "e55c132a", "ESTH4": "11023de3"},PSZ={"OMS2": 3.5, "CONS4": 4.4, "IMPL4": 4.4, "ANAT4": 2.8, "HINS": 10.4, "GERI4": 4.1, "PHARM4": 7.0, "RAD": 8.9, "OPATH": 8.3, "ESTH4": 5.3};   /* PSZ = 팩 크기(MB, 첫 방문 진행 표시) */let STALE=false;
+const HUB_BUILD="2e67ceb0",PV={"OMS2": "d7381e11", "CONS4": "dfc95f6d", "IMPL4": "1bd3460a", "ANAT4": "4ae3d373", "HINS": "88dcd636", "GERI4": "a856961a", "PHARM4": "c463fb3f", "RAD": "0e653d23", "OPATH": "bf5916e4", "ESTH4": "ff2d3ede"},PSZ={"OMS2": 3.5, "CONS4": 4.4, "IMPL4": 4.4, "ANAT4": 2.8, "HINS": 10.4, "GERI4": 4.1, "PHARM4": 7.0, "RAD": 8.9, "OPATH": 8.3, "ESTH4": 5.3};   /* PSZ = 팩 크기(MB, 첫 방문 진행 표시) */let STALE=false;
 const SUBJECTS=QC.subjects;   /* ux3 G3 셋째 값 = 짧은 이름(메뉴·홈 표·달력) */
 const PACKS={},IMGS={},imgWait={},LOADED={},IMGCH={},IMGNET={},IMGUSE=[];   /* 11-11 W3 IMGCH 묶음 → 그 묶음이 넣은 키 · IMGNET 네트워크로 받은 묶음(다시 받을 수 있는 것만 비움) · IMGUSE 최근에 쓴 강의 묶음(앞이 최근) */let CUR={s:null,d:null,t:null},MK={ok:{},ng:{},bm:{}};
 /* 채점 기록 mk.<S> = {ok:{id:1}, ng:{…}, bm:{…}} — 옛 형식({ok,ng}만)·깨진 값도 안전하게 */
@@ -2918,7 +2919,7 @@ function tGoal(d){const v=+tGoalDay()[d||day()];return v>=30&&v<=960?v:tGoalBase
 function sjName(k){return PACKS[k]?PACKS[k].title:((SUBJECTS.find(x=>x[0]===k)||[])[1]||k);}
 /* ux3 R3 과목 색 한 가지 — 모든 화면(메뉴 점·홈 과목표·과목 홈 hero·강의 카드·--acc·달력·통계·이어서·검색·내 표시)이 sjColor(k) 하나만 씀. 팩 color(tools/<sid>/subject.py COLOR)와 SJC는 같은 값(audit_design '과목 색 한 가지'가 검사) · 흰 글자 hero·종이 바탕 글자 대비 ≥4.5 · 빨간 핵심어(#B3261E)와 다른 색상.
    옛 V03 — 시간·메뉴 표시용 과목 색(과목 머리 테마색 PACKS[k].color와 따로) — 보라 둘(보존·두경부해부)·청록 둘(구강외과1·약물치료)이 거의 같아 통계 막대·달력·메뉴 점으로 구별되지 않던 것. 이웃 ΔE>20 · 흰 바탕 대비 ≥3:1 */
-const NUMV='0cad3d89';   /* 10-10 넘버링 모듈(docs/num/) 판 — tools/num/build_num.py가 docs/num 파일의 해시로 바꿔 씀(캐시 갱신) */
+const NUMV='40feced1';   /* 10-10 넘버링 모듈(docs/num/) 판 — tools/num/build_num.py가 docs/num 파일의 해시로 바꿔 씀(캐시 갱신) */
 const SJC=QC.colors;
 function sjColor(k){return (PACKS[k]&&PACKS[k].color)||SJC[k]||'#89857F';}
 const NOSTUDY=/^_(home|marks|led)$/;   /* 공부 시간 목록에서 뺄 비학습 화면(과목 홈·내 표시·기출 대장) */
@@ -4299,7 +4300,7 @@ function openImg(kind,key,o){o=o||{};const s=CUR.s;let tm=0;if(!imgF(s)&&!imgUrl
    if(tc){const seen={};card=$$('figure[data-fig]',tc).filter(f=>{const kk=f.dataset.fig;if(seen[kk]||!U(kk))return false;seen[kk]=1;return true;}).map(f=>[U(f.dataset.fig),lab(f.dataset.fig),cap(f),f.dataset.fig]);}
    all.forEach(x=>{const f=tc&&tc.querySelector('figure[data-fig="'+x[3]+'"]');if(f)x[2]=cap(f);});
    if(card&&card.length){MSC={card,all,mode:'card'};SEQ=card;}else SEQ=all;MI=Math.max(0,SEQ.findIndex(x=>x[3]===key));}
-  else{const ed=key.split('-')[0],ks=imgKeys(s,'jb').filter(x=>x.indexOf(ed+'-')===0).sort((a,b)=>+a.split('-')[1]-+b.split('-')[1]);if(!ks.length){mclose();toast('이 판의 JB 원본 그림이 없어요');return;}SEQ=ks.map(x=>[U(x),'JB '+ed+'판 원본 '+x.split('-')[1]+'쪽','',x]);let mi=ks.indexOf(key);
+  else{const ed=key.split('-')[0],ks=imgKeys(s,'jb').filter(x=>x.indexOf(ed+'-')===0).sort((a,b)=>+a.split('-')[1]-+b.split('-')[1]);if(!ks.length){mclose();toast('이 판의 JB 원본 그림이 없어요');return;}SEQ=ks.map(x=>[U(x),jbEdLab(ed)+' 원본 '+x.split('-')[1]+'쪽','',x]);let mi=ks.indexOf(key);
    if(mi<0){const pg=+key.split('-')[1]||0;let bd=1e9;ks.forEach((x,i)=>{const dd=Math.abs((+x.split('-')[1]||0)-pg);if(dd<bd){bd=dd;mi=i;}});toast('그 쪽('+pg+'쪽) 원본이 없어 '+ks[mi].split('-')[1]+'쪽을 열었어요',{level:'result'});}   /* 11-10 A18 없는 쪽을 말없이 1쪽으로 열던 것 → 가장 가까운 있는 쪽 + 알림 · 쪽이 하나도 없으면 닫고 알림 */
    MI=mi;}mshow();},()=>clearTimeout(tm));}
 $('#mscope').onclick=()=>{if(!MSC)return;const cur=SEQ[MI]&&SEQ[MI][3];MSC.mode=MSC.mode==='card'?'all':'card';SEQ=MSC[MSC.mode];MI=Math.max(0,SEQ.findIndex(x=>x[3]===cur));mshow();};
@@ -5020,7 +5021,7 @@ function mergeData(data,opt){opt=opt||{};data=dcutData(data);   /* 10-04 D1 옛 
    else if(key==='time'||key==='timed'||key==='tadj'){const m=tMax(a,b);P(k,JSON.stringify(m));n++;}
    else if(key==='tseg'||key==='trest'){P(k,JSON.stringify(tMerge(key,a,b)));n++;}   /* ux3 I7 tseg (s|S|D|종류) 합집합·e 큰 값·x가 이김 · trest 큰 값 */
    else if(key.indexOf('num.i.')===0){if(!isObj(a)||(+b.u||0)>(+a.u||0)){P(k,inc);n++;cnt('numu');}}   /* 10-10 넘버링: 문제마다 더 최근에 고친 것(u)이 이김 */
-   else if(key.indexOf('num.x.')===0){if(!isObj(a)){P(k,inc);n++;continue;}const nw=(+b.u||0)>(+a.u||0),m=Object.assign({},nw?a:b,nw?b:a),U=[].concat(Array.isArray(a.ul)?a.ul:[],Array.isArray(b.ul)?b.ul:[]),seen={};m.ul=U.filter(l=>l&&l.k&&!seen[l.k]&&(seen[l.k]=1));m.lt=Object.assign({},nw?a.lt:b.lt,nw?b.lt:a.lt);m.u=Math.max(+a.u||0,+b.u||0);const sm=JSON.stringify(m);if(sm!==cur){P(k,sm);n++;}}   /* 과목 정보: 내가 만든 강의는 두 기기 것을 합침(같은 k는 하나) · 이름 바꿈은 최근 것 */
+   else if(key.indexOf('num.x.')===0){if(!isObj(a)){P(k,inc);n++;continue;}const nw=(+b.u||0)>(+a.u||0),m=Object.assign({},nw?a:b,nw?b:a),U=[].concat(Array.isArray(a.ul)?a.ul:[],Array.isArray(b.ul)?b.ul:[]),seen={};m.ul=U.filter(l=>l&&l.k&&!seen[l.k]&&(seen[l.k]=1));m.lt=Object.assign({},nw?a.lt:b.lt,nw?b.lt:a.lt);{const da=isObj(a.dp)?a.dp:{},db=isObj(b.dp)?b.dp:{},dp=Object.assign({},da);for(const q in db){const x=db[q],y=dp[q];if(isObj(x)&&(!isObj(y)||(+x.t||0)>(+y.t||0)))dp[q]=x;}if(Object.keys(dp).length)m.dp=dp;}m.u=Math.max(+a.u||0,+b.u||0);const sm=JSON.stringify(m);if(sm!==cur){P(k,sm);n++;}}   /* 과목 정보: 내가 만든 강의는 두 기기 것을 합침(같은 k는 하나) · 이름 바꿈은 최근 것 · 12-10 겹침 결정 dp = 쌍마다 더 최근 t(합집합 — '다른 문제임'이 다른 기기에서도 남음) */
    else if(key.indexOf('num.r.')===0){if(!isObj(a)){P(k,inc);n++;continue;}const u=(x,y,f)=>{const m={};[].concat(Array.isArray(x)?x:[],Array.isArray(y)?y:[]).forEach(e=>{if(e&&e.t)m[f(e)]=e;});return Object.values(m).sort((p,q)=>p.t-q.t);};const hm={};[].concat(Array.isArray(a.h)?a.h:[],Array.isArray(b.h)?b.h:[]).forEach(e=>{if(!e||typeof e!=='object'||!e.t)return;const hk=e.s?'s'+e.s:'t'+e.t,o=hm[hk];if(!o||e.t>o.t||(e.t===o.t&&e.x&&!o.x))hm[hk]=e;});   /* 11-11 C2 회차(s)마다 가장 최근 t가 이김 · 지움 표시 {t,s,x:1}도 한 줄(num.js hNorm과 같은 규칙) — 옛: t|s 합집합이라 지운 평가가 되살아나고 바꾼 평가가 두 줄로 남았음 */
     const h=Object.values(hm).sort((p,q)=>p.t-q.t).slice(-30),w=u(a.w,b.w,e=>e.s+'|'+e.t).slice(-10),lv=h.filter(e=>!e.x),la=lv[lv.length-1],m2=Object.assign({},a,{h,w,u:Math.max(+a.u||0,+b.u||0)});if(la){m2.m=la.m;m2.d=la.t;}else if(h.length){delete m2.m;delete m2.d;}const sm=JSON.stringify(m2);if(sm!==cur){P(k,sm);n++;cnt('numr');}}   /* 10-11 넘버링 복습 기록: 평가·지난 답안 이력은 합집합(시각 순 · 최근 30·10) · 최근 평가 = 가장 늦은 것 */
    else if(key.indexOf('num.rl.')===0){if(Array.isArray(a)&&Array.isArray(b)){const m=a.slice();b.forEach(x=>{if(x&&x.sid&&!m.some(y=>y&&y.sid===x.sid))m.push(x);});if(m.length!==a.length){m.sort((p,q)=>(+p.t0||0)-(+q.t0||0));P(k,JSON.stringify(m.slice(-200)));n++;}}}   /* 회차 기록 = 합집합 */
