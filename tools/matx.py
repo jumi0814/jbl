@@ -107,6 +107,13 @@ def run(sid, pool):
         if low.endswith('.pptx'):
             n = pptx_job(src, out); idx[fid(fn)] = {'file': nfc(fn), 'pages': n, 'kind': 'pptx'}; continue
         doc = pymupdf.open(src); n = len(doc)
+        try:   # 12-09 같은 이름으로 고쳐 넣은 PDF(필기·쪽이 바뀜) — 원본이 이미 뽑은 쪽 그림보다 새것이면 그림·OCR을 지우고 다시 뽑음(전엔 글층만 새로 쓰고 그림은 옛것 그대로)
+            old = sorted(x for x in os.listdir(f'{out}/i') if x.endswith('.jpg'))
+            if old and os.path.getmtime(src) > max(os.path.getmtime(f'{out}/i/{x}') for x in old) + 1:
+                for s_ in ('i', 'o', 't'):
+                    for x in os.listdir(f'{out}/{s_}'): os.remove(f'{out}/{s_}/{x}')
+                print(f'  {sid} 고친 파일 — 다시 뽑음: {nfc(fn)}', flush=True)
+        except Exception as e_: print(f'  (고친 파일 확인 건너뜀: {e_})', flush=True)
         jobs = [(src, out, i, len(doc[i - 1].get_text().strip()) < 150) for i in range(1, n + 1)]
         pool.map(page_job, jobs, chunksize=2)
         idx[fid(fn)] = {'file': nfc(fn), 'pages': n, 'kind': 'pdf', 'ocr': sum(1 for j in jobs if j[3])}

@@ -34,6 +34,11 @@ git worktree add -q --no-checkout --detach "$TMP" "$REV"
 trap 'cd "$ROOT"; git worktree remove --force "$TMP" 2>/dev/null || true' EXIT
 git -C "$TMP" read-tree "$REV"   # 파일은 풀지 않고 목록(index)만 — 이미 올린 추출본은 그대로 둠
 N=0
+changed() {   # $1 = 이 컴퓨터의 추출 폴더 · $2 = 브랜치 안 경로 → 파일 목록이나 내용(git blob)이 올린 것과 다르면 참(12-09 고쳐 넣은 자료·JB)
+  ( cd "$1" && find . -type f ! -name '.DS_Store' | sed 's|^\./||' | LC_ALL=C sort > "$TMP/.locn" && sed "s|^|$(pwd -P)/|" "$TMP/.locn" | git hash-object --no-filters --stdin-paths | paste "$TMP/.locn" - ) > "$TMP/.loc" 2>/dev/null
+  git -C "$TMP" -c core.quotepath=off ls-tree -r "$REV:$2" 2>/dev/null | awk -F'\t' '{split($1,a," "); print $2 "\t" a[3]}' | LC_ALL=C sort > "$TMP/.rem"
+  ! cmp -s "$TMP/.loc" "$TMP/.rem"
+}
 for S in $SIDS; do
   [ -d "$ROOT/work/$S/mat" ] || continue
   for D in "$ROOT/work/$S/mat"/*/; do
@@ -42,6 +47,9 @@ for S in $SIDS; do
     if ! git -C "$TMP" cat-file -e "$REV:work/$S/mat/$F/t" 2>/dev/null; then
       echo "  + $S  $F ($(ls "$D/i" 2>/dev/null | wc -l | tr -d ' ')쪽)"; N=$((N+1))
       if [ $DRY = 0 ]; then mkdir -p "$TMP/work/$S/mat"; cp -R "${D%/}" "$TMP/work/$S/mat/$F"; NEW="$NEW $S"; ADD="$ADD work/$S/mat/$F"; fi
+    elif changed "$D" "work/$S/mat/$F"; then   # 12-09 같은 이름으로 고쳐 넣은 자료(쪽 그림·글이 올린 것과 다름) — 통째로 바꿔 올림
+      echo "  ~ $S  $F ($(ls "$D/i" 2>/dev/null | wc -l | tr -d ' ')쪽 · 고친 파일)"; N=$((N+1))
+      if [ $DRY = 0 ]; then git -C "$TMP" rm -r -q --cached -- "work/$S/mat/$F" >/dev/null 2>&1 || true; mkdir -p "$TMP/work/$S/mat"; rm -rf "$TMP/work/$S/mat/$F"; cp -R "${D%/}" "$TMP/work/$S/mat/$F"; NEW="$NEW $S"; ADD="$ADD work/$S/mat/$F"; fi
     fi
   done
 done
@@ -53,6 +61,9 @@ for S in $JBS; do   # 10-07 새 과목·새 JB 판본: work/jb/<SID>_20xx(jbx.py
     if ! git -C "$TMP" cat-file -e "$REV:work/jb/$F/manifest.json" 2>/dev/null; then
       echo "  + JB  $F"; N=$((N+1))
       if [ $DRY = 0 ]; then mkdir -p "$TMP/work/jb"; cp -R "${D%/}" "$TMP/work/jb/$F"; NEW="$NEW $S"; ADD="$ADD work/jb/$F"; JBN=1; fi
+    elif changed "$D" "work/jb/$F"; then   # 12-09 같은 해 판을 고쳐 넣은 JB(수정본) — 전엔 '이미 올린 판'으로 건너뜀
+      echo "  ~ JB  $F (고친 판)"; N=$((N+1))
+      if [ $DRY = 0 ]; then git -C "$TMP" rm -r -q --cached -- "work/jb/$F" >/dev/null 2>&1 || true; mkdir -p "$TMP/work/jb"; rm -rf "$TMP/work/jb/$F"; cp -R "${D%/}" "$TMP/work/jb/$F"; NEW="$NEW $S"; ADD="$ADD work/jb/$F"; JBN=1; fi
     fi
   done
 done
