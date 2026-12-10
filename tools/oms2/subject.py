@@ -5,7 +5,7 @@ PROFS = '최진영 · 양훈주 · 박주영 · 서병무'
 BUILT = '2026-11-16'
 # 키: (쪽 이미지 폴더 work/OMS2/lec/<폴더> — tools/matx.py SRC, 강의 이름) · 26 자료 = 양훈주 심미수술 I 하나뿐 → 나머지 = 25 임시본('(25)' — RULES 14 b)
 # 자료 없는 키(폴더 None): CMP 서병무 합병증 = 25 수업 표 12/15(예정)인데 25 자료 없음(기출만 · tier A) · FG·RHN·LOAD = 올해 강의 없음(기출 참고 · tier C)
-LECMAP = {'OSA': ('OSAi', 'Surgical Treatment of OSA(25)'),
+LECMAP = {'OSA': ('OSAi', '코골이와 폐쇄성 수면무호흡증(26)'), 'OSA5': ('OSA5i', 'Surgical Treatment of OSA(25)'),   # 12-10 26 = 261116 양훈주(38쪽 — 26판 멘트 '올해 최진영 교수님 모든 강의 양훈주 교수님이') · 25 = 251103 최진영(79쪽 · 보조 키 OSA5 — 기출 근거 📜)
           'AES': ('AESi', '악안면영역의 심미수술 I — Facial Skeletal Contouring(26)'),
           'MMA': ('MMAi', 'MMA(Maxillo-Mandibular Advancement)(25)'),
           'POPA': ('POPAi', 'New Paradigm in the treatment of dentofacial deformity: POPA(25)'),
@@ -16,15 +16,15 @@ LECMAP = {'OSA': ('OSAi', 'Surgical Treatment of OSA(25)'),
           'FG': (None, 'Orthognathic Surgery and Facial Bone Reconstruction Using FACEGIDE System — 올해 강의 없음(기출 참고)'),
           'RHN': ('RHNi', '악안면영역의 심미수술 II — Rhinoplasty · Blepharoplasty · Fat grafting · Liposuction · Scar revision(26)'),   # 12-05 261111 양훈주 32쪽 — 옛 '강의 없는 키 RHN(Rhinoplasty 보형물 · 최진영 20년 기출 R01)'이 26 심미수술 II 강의가 됨(키 그대로 — 기록 유지)
           'LOAD': (None, 'Loading Protocol(한정준 — 2022년 4Q 수업 · 지금은 3Q 구강악안면외과학 1) — 4Q 강의 없음(기출 참고)')}
-LEC_ORDER = ['OSA', 'AES', 'RHN', 'MMA', 'POPA', 'SOFT', 'BONE', 'TE', 'CMP', 'FG', 'LOAD']   # 26 수업 날(AES 11/09)·25 수업 표(11/03 OSA · 11/10 MMA · 11/17 POPA · 11/24 연조직 · 12/01 골조직 · 12/08 조직공학 · 12/15 합병증) 날짜 차례 · 강의 없는 키는 끝
+LEC_ORDER = ['AES', 'RHN', 'OSA', 'MMA', 'POPA', 'SOFT', 'BONE', 'TE', 'CMP', 'FG', 'LOAD']   # 26 수업 날(AES 11/09)·25 수업 표(11/03 OSA · 11/10 MMA · 11/17 POPA · 11/24 연조직 · 12/01 골조직 · 12/08 조직공학 · 12/15 합병증) 날짜 차례 · 강의 없는 키는 끝
 LEC_IMG_ROOT = J.work('OMS2', 'lec') + '/'
 def lec_img_path(k, p):
     d = LECMAP[k][0]
     return f'{LEC_IMG_ROOT}{d}/{p}.jpg' if d else None
 FORCE_PAGES = {}
 PAGE_LABEL = {}
-IMG_ALIAS = {'SOFT5': 'SOFT'}   # 25 보조 키 → 26 키 — 26 자료가 오면 <KEY>5(RULES 14 b · SKILL C) · AES는 25 자료 없음(26 새 강의)
-PROF_LEC = {'최진영': ['OSA', 'MMA', 'POPA', 'FG', 'AES', 'RHN'], '양훈주': ['AES', 'RHN'], '박주영': ['SOFT', 'BONE', 'TE'], '서병무': ['CMP'],
+IMG_ALIAS = {'SOFT5': 'SOFT', 'OSA5': 'OSA'}   # 25 보조 키 → 26 키 — 26 자료가 오면 <KEY>5(RULES 14 b · SKILL C) · AES는 25 자료 없음(26 새 강의)
+PROF_LEC = {'최진영': ['OSA', 'MMA', 'POPA', 'FG', 'AES', 'RHN'], '양훈주': ['AES', 'RHN', 'OSA'], '박주영': ['SOFT', 'BONE', 'TE'], '서병무': ['CMP'],
             '황순정': ['SOFT'], '한정준': ['LOAD']}   # 최진영 AES·RHN = 옛 '악안면영역 심미수술'(2020년까지) 출제 · 황순정 = 2018년까지 연조직·골이식(2019부터 박주영) · 한정준 = 2022 4Q Loading Protocol
 PROF_ORDER = ['최진영', '양훈주', '박주영', '서병무', '한정준', '황순정']
 COVER = {'최진영': 13, '양훈주': 26, '박주영': 19, '서병무': 20, '황순정': 13, '한정준': 22}   # JB 괄호·칸의 그 교수 첫 해(최진영 심미수술 (2020, 2013) · 박주영 2019 첫 강의 · 서병무 "2020 부터 복원됨" · 양훈주 = 기출 없음)
