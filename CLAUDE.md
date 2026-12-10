@@ -12,6 +12,7 @@
 - **도구 쿼터**: `$JBL_Q`(없으면 등록표 current · tools/tests 안 = 3q) · `rehub.py [--q 4q] [--site <폴더>] [--q 3q --stage]` · `full_check.sh`는 `JBL_Q`의 과목만(3q = tools/tests 회귀 · 그 밖 = tools/tests4) · `jbx.py`는 `20YY 4Q <과목> JB.pdf`도 · 4Q 강의자료 = `materials/4Q/<과목>/`.
 - **4Q 새 JB 판(12-08 — 26판 8과목 넣음 · CONS4는 JB가 오면)**: `guide/handoff/wf4q/q4-jb26.js`(`args: 'JBC:opus'`) + `guide/handoff/JB26_4Q_BRIEF.md` · 넘버링 자료 ↔ JB = `tools/num/lib_match.py` → `lib_jb.json` → `build_lib.py` → `build_num.py` — 스킬 `jbl-update` SKILL.md '4Q 새 JB 판'.
 - **GERI4 유연지 강의 HARD(12-10 — 3Q에서 4Q로 옴)**: 기출 Y01~Y07 = 3Q JB 판(판 코드 `23q3`~`26q3` · 화면 '3Q JB NN판' — subject.py `ED_LABEL` · 26q3은 `tools/geri4/jbq3_26.json`) · 쪽 그림 = 3Q 추출본(`cloud_materials.sh`가 GERI4와 함께 받음) · 지시문 `guide/handoff/GERI4_HARD_BRIEF.md` · 보고 `guide/handoff/trend4q/GERI4_R_HARD.md`·`GERI4_V_HARD.md` · 26 자료(261210)가 오면 전면.
+- **표 보강(12-10 — 전 과목 새 표 119)**: 정리표·비교표는 그 교수 기출 꼴에 맞춰(총정리표 `sum=1` · 객관식 보기 판정표 · 수치·목록·짝 표) · 있는 표는 지우지 않고 더하기만 — 규칙 `guide/handoff/TBL_UP_BRIEF.md` · 워크플로 `guide/handoff/wf4q/q4-tblup.js` · 검사 `tools/tbl_fmtcheck.py` ✗ 0 · 기록 `guide/handoff/tblup/` · 스킬 RULES 5절.
 - **4Q 내용 규칙** = `.claude/skills/jbl-update/RULES.md` 14절(26 PPT가 본문 · 25 전용 내용은 JB 기출 근거 `📜 25 기출 근거` ⭐ 줄만 · 26이 아직 없으면 25 임시본 → 26이 오면 전면·기출 무관 25 내용은 지움 · 교수 프로필 `guide/prof/` · 3Q 적중 분석 · 과목마다 🎯 최종 N제) · 검사 `tools/check_25only.py`.
 
 ## 폴더
