@@ -24,17 +24,17 @@ def parse(p):
     return T
 ATOM = re.compile(r'\{(?:jb|f):[^{}]*\}|\[\[[^\]]*\]\]')
 MK = re.compile(r'\{[rnuek]:|\}|\*\*|==')
-LEAD = re.compile(r'^[\s①-⑳㉑-㉟⑴-⒇·•\-–—▶▸◦○●■□※]+')
+LEAD = re.compile(r'^[\s/①-⑳㉑-㉟⑴-⒇·•\-–—▶▸◦○●■□※]+')   # 12-10 '/' — 칩 뒤 ' / ' 조각 앞에 남는 빗금(거짓 ✗)
 def strip(c): return MK.sub('', c)
 def nz(c): return re.sub(r'\s+', '', c)
 def cells(t): return t['H'] + [c for r in t['R'] for c in r] + t['N']
 def pieces(c):
     """칸 하나 → (원자 토큰들, 낱말 조각들)"""
     at = ATOM.findall(c); c = strip(ATOM.sub(' / ', c))
-    ps = [LEAD.sub('', x).strip() for x in re.split(r'\s+[/·]\s+|\s*\|\s*|(?=[①-⑳])', c)]
+    ps = [LEAD.sub('', x).strip(' /·') for x in re.split(r'\s+[/·]\s+|\s+[/·]$|\s*\|\s*|(?=[①-⑳])', c)]
     return at, [x for x in ps if len(re.sub(r'[\W_]+', '', x)) >= 2]
 def subs(x): return [y for y in (LEAD.sub('', z).strip(' .,;:)(') for z in re.split(r'\s*[:=→←↔—–()（）\[\]「」,;]\s*|\s+-\s+|\s+vs\s+', x)) if len(re.sub(r'[\W_]+', '', y)) >= 2]
-def text(t): return nz(strip(' '.join([t['title']] + cells(t))))
+def text(t): return nz(strip(ATOM.sub('', ' '.join([t['title']] + cells(t)))))
 tot = dict(same=0, edit=0, struct=0, new=0, moved=0, split=0, fig=0, bad=0)
 for k in keys:
     p = os.path.join(PD, f'tables_{k}.txt'); b = os.path.join(BD, f'tables_{k}.txt')
@@ -44,7 +44,7 @@ for k in keys:
     if not os.path.exists(b) or not os.path.exists(p): print(f'{sid} {k}: 기준본 또는 조각 없음'); continue
     O, N = parse(b), parse(p); nb = {}; c = dict.fromkeys(tot, 0); out = [f'# 표 보존 대조 {sid} {k} — 기준본 ↔ 지금', '']
     for t in N: nb.setdefault(t['title'], t)
-    alltx = nz(strip(' '.join(' '.join([t['title']] + cells(t)) for t in N))); allraw = '\n'.join(l for t in N for l in t['raw'])
+    alltx = nz(strip(ATOM.sub('', ' '.join(' '.join([t['title']] + cells(t)) for t in N)))); allraw = '\n'.join(l for t in N for l in t['raw'])
     oldf = sum(len(re.findall(r'\{f:', l)) for t in O for l in t['raw']); c['fig'] = sum(len(re.findall(r'\{f:', l)) for t in N for l in t['raw']) - oldf
     ot = {t['title'] for t in O}; c['new'] = sum(1 for t in N if t['title'] not in ot)
     for o in O:
