@@ -1492,6 +1492,7 @@ def cell(c):
     figs_ = []
     def _take(m): figs_.append(m); return ''
     c = TFIG.sub(_take, c).strip() if '{f:' in c else c
+    if figs_: c = re.sub(r'^(?:[/·]\s*)+|(?:\s*[/·])+$', '', c).strip()   # 12-10 사진을 떼어 낸 뒤 칸 글 머리·끝에 홀로 남는 ' / '·' · '(화면에 '/ p.11-13'으로 보이던 것 — 새 총정리표 '사진 / 쪽' 칸)
     fh = ('<div class="tfigs noann">' + ''.join(_tfig(m) for m in figs_) + '</div>') if figs_ else ''
     if figs_ and not c: return fh
     parts = lecparse._rebalance(lecparse.split_top(c, ' / '))   # 괄호·{r:…} 안의 ' / '는 나누지 않고, 조각을 넘는 표시는 짝을 맞춤
