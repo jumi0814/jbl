@@ -1,0 +1,384 @@
+# 정리표·비교표 그림 넣기 + 행·열 틀 검토(12-10 밤 — 31차) — 넣은 그림·바꾼 틀 목록
+
+규칙 = `guide/handoff/TBL_FIG_BRIEF.md` · 워크플로 `guide/handoff/wf4q/q4-tblfig.js`(강의마다 표 담당 G → 독립 검수 GR · 보고 같은 폴더 `<과목>_G_<강의>.md`·`_GR_`) · 검사 `tools/tbl_keepcheck.py` ✗ 0(낱말·칩·그림·표 제목 보존).
+새 그림 합계 227
+
+## OMS2 — 새 그림 34
+- AES · 「Genioplasty 술식 4 — 무엇을 어떻게 옮기나」
+  - AES p.8 — Chin shield genioplasty
+  - AES p.9 — T-genioplasty
+  - AES p.10 — Inverted-V genioplasty
+- AES · 「Mandibuloplasty 술식 3 — 측면 vs 정면 폭 vs V-line」
+  - AES p.15 — 하악 우각부 절제술
+  - AES p.16 — 하악 외측 피질골절제술
+  - AES p.18 — 하악 하연 절제술
+- AES · 「관골융기의 분석법 5 — 기준 선과 이상적 위치」
+  - AES p.30 — Hinderer 분석법
+  - AES p.31 — Powell 분석법
+  - AES p.32 — Silver and Guilden 분석법
+  - AES p.33 — Wilkinson 분석법
+  - AES p.34 — Schoenrock 분석법
+- AES · 「Malarplasty 접근 — 26 PPT 절개 vs 옛 기출 답 4접근」
+  - AES p.36 — Pitanguy's line
+- MMA · 「전체정리표 MMA ① OSA 수술 속 MMA — 분류·근거·단계 수술·적응증·논문 근거」
+  - MMA p.3 — Phased Surgery 도식
+- MMA · 「외모 — 좋아지는 환자 vs 나빠지는 환자 vs 위험군」
+  - MMA p.43 — 왼쪽 서양환자 · 오른쪽 동양환자
+- OSA · 「Friedman 분류 — FPP · TGr · Modified Friedman staging」
+  - OSA p.21 — Friedman tongue position
+  - OSA p.22 — Tonsil grading
+- OSA · 「상기도 분류 — Fujita type ↔ Phase I 술식 ↔ Summary」
+  - OSA p.12 — B 연구개
+  - OSA p.12 — C 혀의 후방부와 연구개
+  - OSA p.12 — A 혀의 후방부
+- OSA · 「비수술적 치료 — 행동요법 · PAP 3종 · MAD」
+  - OSA p.28 — CPAP
+  - OSA p.28 — Bi-level
+  - OSA p.28 — Auto
+- OSA · 「술식별 Rationale·Indication — 같은 틀 비교」
+  - OSA p.33 — UPPP
+  - OSA p.33 — Partial glossectomy
+  - OSA p.34 — GA
+- RHN · 「전체정리표 악안면영역의 심미수술II ① 총론·Rhinoplasty·Blepharoplasty — 평가·코·눈」
+  - RHN p.5 — 그림 Nasal bone · Upper lateral catilages · Alar cartilages
+  - RHN p.9 — 그림 tripod concept (Anderson)
+  - RHN p.11 — 그림 Caucasian vs Asian
+- SOFT · 「전체정리표 연조직이식 — 피부/점막이식」
+  - SOFT p.16 — 공여부 그림 p.16
+  - SOFT p.19 — 피부의 층 구조 p.19
+  - SOFT p.20 — 부분층 피부이식과 전층 피부이식 p.20
+  - SOFT p.30 — Tie over dressing 사진 p.30
+  - SOFT p.29 — Tie over dressing 그림 (A)(B)(C) p.29
+- SOFT · 「STSG 채취 — Dermatome vs Free hand」
+  - SOFT p.27 — Skin harvesting using dermatome p.27
+
+## CONS4 — 새 그림 37
+- IRR · 「전체정리표 Current Updated Concept of Root Canal Irrigation ① 왜 세」
+  - IRR p.8 — Phase diagram H2O — Path 1 · Path 2
+- IRR · 「세정 방식 — streaming(moving instrument) vs 기포(bubbles)」
+  - IRR p.7 — Cleaning with moving instrument
+  - IRR p.7 — Cleaning with bubbles
+- IRR · 「물 → 증기 두 길과 gas vs vapor bubble」
+  - IRR p.10 — Weak pressure wave
+  - IRR p.10 — Strong pressure wave
+- IRR · 「Insert-free 장비 3 — GentleWave vs PIPS·SWEEPS vs RINSE」
+  - IRR p.45 — RINSE 구조
+- IRR · 「RINSE 연구 모형 — 조건·비교군·결과」
+  - IRR p.55 — Apical extrusion — Syringe vs RINSE
+- SFA · 「전체정리표 근관치료의 성공과 실패에 영향을 주는 요인 Part1 ② MTA — 성분·천공·성질·임상 적용·p」
+  - SFA p.64 — ③ Placement of MTA
+  - SFA p.94 — Strip perforation시 MTA 충전 — Dangerous!!! · MTA · GP cone
+- SFA · 「치유 판정 용어 — Rud 4분류와 success·survival·healing·healed·function」
+  - SFA p.16 — 치료전 · 치료 직후 · 5년후
+  - SFA p.30 — #46 근관충전 직후 → 4년후 recall
+- SFB · 「전체정리표 근관치료와 치근단 수술의 치유에 영향을 주는 요인 — 치근의 형태 및 주위 환경」
+  - SFB p.23 — 사진 — ML 근관
+- SFB · 「C형 근관 발생률·분류」
+  - SFB p.22 — 횡단면 C1~C5
+  - SFB p.20 — 종단면
+- SFB · 「상악 제2대구치 근관 변이」
+  - SFB p.90 — Variant 1~6
+- SFB · 「VRF — sign 4·원인 7·확인 단서」
+  - SFB p.113 — J-shaped radiolucency
+- TEMS · 「전체정리표 Targeted Endodontic Micro-Surgery (TEMS) — 역사·분류·세 술식 」
+  - TEMS p.13 — Apical Bevel
+  - TEMS p.49 — Experimental design
+- TEMS · 「Traditional vs. Micro vs. TEMS — 세 술식 비교 10행」
+  - TEMS p.7 — 6° · 45°
+  - TEMS p.50 — Half-circle cut
+  - TEMS p.7 — Bur
+  - TEMS p.7 — Ultrasonic
+- TEMS · 「Modern Classification of Endodontic Surgery · EMS 8단계」
+  - TEMS p.10 — One block cut by TEMS
+- TEMS · 「TEMS 가이드·임상 적용·증례」
+  - TEMS p.19 — trephine drill · 4~6 mm
+- REP · 「전체정리표 Transplantation or Intentional Replantation — PDL·IR 술」
+  - REP p.3 — Fig. 1 Experimental design — Group 7·8
+  - REP p.87 — Possible molecular mechanisms — ankylosis · resorption
+- REP · 「총정리표 목록 ② 이식(CARP)·결론 — 몇 가지·무엇·헷갈리는 이웃 목록」
+  - REP p.69 — Criss-cross suture · X suture
+  - REP p.69 — Over-crown suture
+- REP · 「Intentional Replantation vs Auto-transplantation — 정의·PDL·술식」
+  - REP p.2 — Replantation — 55% · 45%
+  - REP p.2 — Transplantation — 55% · No PDL
+- REP · 「CARP vs Conventional Transplantation — 시간·간격·장점·성적」
+  - REP p.45 — CARP
+  - REP p.45 — Conventional Transplantation
+- VPT · 「VPT 과정 — Bogen 4단계 · 금기 조직 그림 6단계 · 증례 #24」
+  - VPT p.125 — Methods — Indirect Pulp Capping · Direct Pulp Capping
+  - VPT p.52 — Contraindications for direct pulp capping A~F
+- VPT · 「건전 치수 vs direct pulp capping 금기 조직 — 노출면 판단」
+  - VPT p.53 — H — Sound surgical wound
+  - VPT p.53 — G — Dentin fragments displaced into a barely vascular pulp
+- VPT · 「MTA 세포독성·pH 연구 — 무엇을 보았나」
+  - VPT p.68 — (a) High pH · (b) reparative dentinogenesis zone
+
+## IMPL4 — 새 그림 35
+- AUG · 「전체정리표 위축된 상악 구치부 증강 ① 해부·분류·금기 — 상악 구치부·SA 분류·상악동」
+  - AUG p.3 — SA 분류 도식
+  - AUG p.4 — Subantral 1 그림
+  - AUG p.8 — Guidelines for posterior maxilla 그래프
+  - AUG p.12 — Sinusitis
+  - AUG p.16 — Bloody supply · Risk Zone 도식
+- AUG · 「전체정리표 위축된 상악 구치부 증강 ② Sinus lifting — Lateral·Transcrestal·골」
+  - AUG p.33 — Transcrestal approach 도식
+- AUG · 「Block bone graft 공여부 — Symphysis vs Ramus buccal shelf」
+  - AUG p.40 — Block bone graft 두개골 그림
+  - AUG p.42 — Ramus block graft 절단선
+- COMP · 「총정리표 합병증 15가지 ① 시술 중 4 · 술후 초기 6 — 원인·조건 ↔ 대책 한눈에」
+  - COMP p.15 — Case 2 — drilling mode로 식립
+  - COMP p.30 — 가이드 써서 미리 위치 확인 — 신경과의 안전 마진
+  - COMP p.34 — 치실 감아두기 · 반지에 걸어두기 · 개구기에 걸어두기
+- EDEN · 「arch form별 임플란트 개수 — 상악 고정성·overdenture · 하악 bar」
+  - EDEN p.32 — 하악 U-arch 15~25 mm symmetric
+  - EDEN p.32 — 하악 V-arch parallel<5°
+- EDEN · 「무치악 치료 선택지 — CD부터 IARPD까지」
+  - EDEN p.11 — gold cap을 씌우고 자석을 붙인 것
+- PROG · 「총정리표 기계적 합병증 — 고정성·가철성 열거 × 원인·해결방법·예방법 한눈에(23·24·25 같은 축)」
+  - PROG p.83 — Fractures mechanism in Astra family
+  - PROG p.84 — 임플란트-지대주 연결 부위 a b
+- PROG · 「합병증 6가지 — 원인·예방·처치(슬라이드 근거)」
+  - PROG p.64 — 양호한 Biomechanic 환경
+- PROG · 「골유착·실패율·표면 — Fixture Failure · Osseointegration · Success Ra」
+  - PROG p.31 — INSERTION TORQUE VS. HEALING 그래프
+- PROG · 「골 소실 — 수치·디자인·Crown/Root ratio」
+  - PROG p.46 — Cylinder type vs Screw type 그래프
+  - PROG p.47 — Effect of microthread — ST vs TB
+- PROG · 「보철물 합병증 — 가철성 attachment·하이브리드 해결」
+  - PROG p.107 — O ring attachment
+  - PROG p.108 — Hader bar attachment
+- SOFT · 「전체정리표 Tissue management for everlasting implant ① 필수요건·Part 」
+  - SOFT p.18 — a~d 도식(K-incision)
+- SOFT · 「ARP vs ARA — 발치 즉시 보존 vs 이미 흡수된 곳 증강」
+  - SOFT p.4 — ARP 그림
+  - SOFT p.4 — ARA 그림
+- SOFT · 「Collagen membrane vs Collagen matrix — ARP 덮개와 비글 실험(Han 202」
+  - SOFT p.11 — Tissue regeneration with collagen matrix 그림
+- SOFT · 「전정 깊이·각화 잇몸 얻기 — APF vs FGG vs Periosteal fenestration」
+  - SOFT p.38 — Periosteal fenestration technique 1)~3)
+- SOFT · 「Periodontium·Biotype — 치주조직 구분과 자연치 vs 임플란트」
+  - SOFT p.41 — Periodontium 그림
+  - SOFT p.42 — Fenestration · Dehiscence 모식도
+  - SOFT5 p.36 — 치아 vs 임플란트 단면(25)
+- PERI · 「전체정리표 Peri-implantitis ① 정의·진단·원인·위치 오류·비수술 처치」
+  - PERI p.19 — Gingibrush(electrical interdental brush)
+- PERI · 「전체정리표 Peri-implantitis ② 치료 protocol·수술 3방법·재생·decontaminati」
+  - PERI p.29 — 2. Surgical treatment 두 갈래
+  - PERI p.67 — Access or Resective surgery(빨강) · Regenerative surgery(초록)
+  - PERI p.71 — ④ Transmucosal GBR using bone filler and a barrier membrane
+- PERI · 「치료 흐름도 — ITI 2004 · Explantation 기준」
+  - PERI p.91 — Diagnosis → Explantation 흐름도
+
+## ANAT4 — 새 그림 10
+- HN · 「전체정리표 두경부 문제 뱅크 — 강의 전체」
+  - HN p.249 — 그림 3-12 입주위의 근육
+  - HN p.309 — 그림 4-3 턱관절의 구조
+  - HN p.420 — 그림 5-37 위턱동맥의 경과 및 가지
+  - HN p.505 — 그림 6-27 혀의 신경분포
+  - HN p.738 — 그림 8-7 머리부분의 부교감신경
+  - HN p.924 — 그림 11-86 목삼각의 구분
+- HN · 「후두절개술 vs 기관절개술」
+  - HN p.556 — 그림 6-79 기관절개술시 아래방패정맥
+- HN · 「위턱신경 vs 아래턱신경 — 삼차신경 둘째·셋째가지」
+  - HN p.599 — 그림 7-46 위턱신경과 가지
+  - HN p.616 — 그림 7-60 아래턱신경의 뒤줄기와 가지
+- HN · 「목삼각 — 경계 · 내용물 비교」
+  - HN p.1012 — 그림 11-152 뒤목삼각의 경계와 다섯개 바닥근육
+
+## HINS — 새 그림 10
+- BEM · 「혈액관리법·응급의료법·마약류관리법 전체정리 — 혈액관리법 → 응급의료에 관한 법률 → 마약류관리에 관한 법률」
+  - BEM p.56 — 허가·지정 표
+- HSYS · 「보건의료체계 개념틀 세 가지 — WHO · Dynamics Framework · 구강 비교 모형」
+  - HSYSS p.6 — System building blocks → Goals/outcomes
+  - HSYSS p.7 — Health System Dynamics Framework
+  - HSYSS p.10 — 그림 15-1 구강보건의료체계의 비교 모형
+- INS · 「전체정리표 의료제공체계·건강보험제도 — 강의 전체」
+  - INSS p.5 — 그림 11-9 보건의료서비스 제공의 단계
+  - INSS p.6 — 그림 11-10 합리적인 구강보건의료 제공체계
+- INS · 「그릴 줄 알아야 할 그림 두 장 — 건강보장제도 구조 · 국민건강보험제도 체계」
+  - INSS p.11 — 그림 14-3 건강보장 제도의 구조와 기능
+  - INSS p.14 — 그림 10-1 국민건강보험제도의 체계
+- MED · 「법령 체계와 위계 — 헌법에서 자치법규까지 · 의료법 3단」
+  - MEDS p.5 — 법령의 위계
+- NHI · 「전체정리표 국민건강보험 — 강의 전체」
+  - NHI p.7 — 우리나라 건강보험 운영체계
+
+## GERI4 — 새 그림 22
+- PER · 「전체정리표 노인환자의 치주치료 — 노화의 영향·평가·치료 원칙·치주병」
+  - PER p.27 — 치주병 그래프 — 건강치주 · 치주염 · 치아상실
+- SYS · 「전체정리표 전신질환과 치주질환 — 치주질환·NCD·연관·후성유전」
+  - SYS p.6 — 건강 → 치은염 → 치주염
+- SYS · 「구강 세균 ↔ 질환 — P. gingivalis 공통」
+  - SYS p.22 — Noncommunicable Diseases
+- SYS · 「치주질환 × NCD 3 — 심혈관·당뇨·암」
+  - SYS p.24 — Direct · Indirect
+  - SYS p.27 — Links of Periodontal disease and Diabetes
+- SYS · 「Genetics vs Epigenetics — 바뀌는 것」
+  - SYS p.35 — Genetics (유전학) — Mutations
+  - SYS p.35 — Epigenetics (후성유전학) — Alterations · 병인론적 연관성
+- SYS · 「Heterochromatin vs Euchromatin — 발현 여부」
+  - SYS p.35 — Heterochromatin
+  - SYS p.35 — Euchromatin
+- BIO · 「전체정리표 Hallmarks of Aging — 12 hallmarks · 세 묶음 · 통합」
+  - BIO p.4 — 그림 — Inactive telomerase → Shortened telomeres → Senescent cell
+  - BIO p.9 — 그림 — DNA damage → p53 response → Mitochondria → Apoptosis
+- BIO · 「24년 기출 축 — 용어 짝과 조로증(25 자료 = 기출 근거)」
+  - BIO5 p.15 — 그림 — Wild · Protected · Maximal life span
+  - BIO5 p.16 — 그림 — 1900 · 1990 · Ideal · Trauma
+- PRO · 「Willis gauge — 측정부위·방법·목적·동양인」
+  - PRO p.21 — Willis gauge 사진
+- PRO · 「노인 교합 — 교합평면 · 변화 · 재구성」
+  - PRO p.12 — 기준선 도식 — F.H. · Camp. 2 · Camp. 1 · HIP · Occ. 1 · Occ. 2
+- PRO · 「국소의치 — Rigid vs Flexible · 유지장치」
+  - PRO p.17 — 도식 — 5cm · 2mm 이내 · 이게 telescopic
+- DEN · 「전체정리표 노인 무치악 환자의 보철 치료 — 진단·고려사항·수직고경·CR·구치·교육」
+  - DEN p.18 — 그림 — VDO · VDR · Interocclusal Rest Space
+- DEN · 「교합고경 낮을 때 vs 높을 때 — Excessive vs Inadequate Interocclusal Re」
+  - DEN p.19 — 사진
+  - DEN p.20 — 사진
+- DEN · 「무교두 치아(nonanatomic teeth) — 추천 · 적응 · 장점 6 · 단점 4」
+  - DEN p.30 — 그림 A~D — 골흡수가 심할수록 무교두 치아가 좋다
+- HARD · 「새로 생긴 상아질 vs 노화 백악질 — 22 백악질 문항의 짝」
+  - HARD p.10 — 조직 사진 — 반응성 상아질 · 원래의 상아질 구조
+- HARD · 「전체정리 — 치근우식 관리 4단계와 수복법」
+  - HARD p.35 — 그림 — Non-retentive · Retentive
+
+## PHARM4 — 새 그림 19
+- DS · 「전체정리표 살균제와 소독제 — 정의·10종·기전·농도·정리표」
+  - DS p.13 — Antiplaque ① Reduced protein adsorption
+  - DS p.14 — Antiplaque ② Interfering bacterial adsorption
+  - DS p.15 — Antiplaque ③ Competing with Ca2+
+- DS · 「Mode of Action 비교 — 10종 기전」
+  - DS p.12 — Antibacterial Action of Chlorhexidine — Cell Lysis
+- HOR · 「전체정리표 생식샘 호르몬과 길항제 — 합성·estrogen·progesterone·피임제·androgen·길」
+  - HOR p.2 — Biosynthetic Relationship among Steroid Hormones
+- HOR · 「스테로이드 탄소 수와 합성 효소」
+  - HOR p.3 — Cholesterol → Dihydroxycholesterol → Pregnenolone · ACTH
+  - HOR p.4 — aromatase · 5α-reductase · Blue = Enzyme
+- HOR · 「남성 생식기 분화 — Internal vs External · 가성반음양」
+  - HOR p.35 — Testosterone → DHT(5-alpha reductase) → External male genitalia
+  - HOR p.36 — Deficiency of the steroid 5-α-reductase
+  - HOR p.36 — Androgen insensitivity syndrome
+- LA · 「전체정리표 국소마취제 — 구조·제형·기전·결정 요인·약동학·전신독성·합병증」
+  - LA p.18 — 작용 부위에 따른 분류 그림
+- LA · 「구조 분류 비교 — Ester vs Amide」
+  - LA p.4 — 구조 세 부분 — Procaine · Lidocaine
+  - LA p.6 — 대표 국소마취제의 구조식
+- LA · 「전신독성 비교 — CNS 독성 vs 심혈관 독성」
+  - LA p.39 — Lidocaine blood levels — 심혈관 · CNS
+- SED · 「전체정리표 진정수면제 — 경구·흡입 N2O·정주(BZD·propofol·ketamine·dexmedetomi」
+  - SED p.35 — GABA 수용체 — General anaesthetics site · Benzodiazepine site
+  - SED p.55 — Narrow vs Wide therapeutic margin
+  - SED p.53 — 혈장 농도와 효과처 농도 — Propofol · Midazolam
+  - SED p.72 — Remimazolam 상황민감성 반감기
+- DI · 「총정리표 약물 쌍 ① 결과 축 — 쌍을 보면 상가·상승·증강(합쳐지는 쌍)」
+  - DI p.11 — 아미노글리코사이드 단독 ↔ 페니실린 + 아미노글리코사이드
+
+## RAD — 새 그림 1
+- IMP · 「임플란트 영상검사 권고 — 식립 전 · 식립 후 · 감각이상 · CT가 필요한 경우」
+  - IMP p.66 — 치근단 — 임플란트 PA 2장
+
+## OPATH — 새 그림 4
+- IMM · 「전체정리표 📜 25 기출 근거 ③ 옛 구강점막질환(1) — 백색해면상모반 · 백색부종 · 유전성 질환」
+  - MUC1 p.13 — 임상 — 주름진 백색병소
+  - MUC1 p.20 — 임상 — 반투명성 피막 형태
+- INFX · 「HSV vs VZV — 원발·재발·잠복 신경절·구강 병소·조직」
+  - INFX p.7 — 도식 — 헤르페스 바이러스 감염 · 신경절(잠복)
+  - INFX p.12 — 도식 — 수두 · 잠복기 · 대상포진
+
+## ESTH4 — 새 그림 55
+- CAD · 「전체정리표 CAD, CAM — 강의 전체」
+  - CAD p.8 — Crown morphology · Aesthetics · Functional aspect
+- CAD · 「총정리표 순서 — 강의에 나온 단계·흐름 한 장에(AI CAD · 잘 맞는 보철물 · 구개면 디자인 · 프린」
+  - CAD p.29 — Specimen preparation 도식
+- CAD · 「세라믹 3D 프린팅 변수 · 소결」
+  - CAD p.27 — Loose Powder → Final Stage · 15~25%
+- CER · 「전체정리표 심미수복재료 – 도재 — 강의 전체」
+  - CER p.25 — Margin Design
+- CER · 「치아 삭제량 — 금속-도재·전부도재·지르코니아」
+  - CER p.33 — 금속-도재관
+  - CER p.34 — 전부도재관
+  - CER p.35 — Veneered zirconia restoration
+  - CER p.35 — Monolithic zirconia restoration
+- CER · 「Framework Design — 대합치·인접치·지지」
+  - CER p.29 — Freestanding porcelain
+- CER · 「Crack 7종 — 글자·이름·자리」
+  - CER p.42 — Fracture modes
+  - CER p.42 — 브릿지
+- DIG · 「Digital Dental Workflow — 단계·사진·전통 방식」
+  - DIG p.10 — Intraoral Scanning
+  - DIG p.10 — CAD
+  - DIG p.10 — CAM
+- DIG · 「Full vs Partial Digital Workflow — 그림 20-1 흐름도」
+  - DIG p.11 — 그림 20-1
+- DIG · 「치아 형태 그림 라벨 — 전치(p.17)·상악중절치(p.18)」
+  - DIG p.17 — 치아 형태 라벨
+  - DIG p.18 — Labial View · Proximal View
+- PER · 「정상 치은 구조 — 모식도 칸별」
+  - PER p.3 — Normal gingival architecture 모식도
+- PER · 「생물학적 폭경과 수치 모음」
+  - PER p.4 — 생물학적 폭경 도해
+- PER · 「BW 침범 — 두 가지 반응」
+  - PER p.15 — Biologic width violation
+- PER · 「Gingival recession — Miller 분류」
+  - PER p.50 — class I
+  - PER p.50 — class II
+  - PER p.50 — class III
+  - PER p.50 — class IV
+- RBR · 「유지형 수복 vs 접착형 수복」
+  - RBR p.4 — Maryland bridge — Wing
+- RBR · 「치과용 시멘트의 결합 기전 3」
+  - RBR p.12 — Non-adhesive luting
+  - RBR p.13 — Micromechanical bonding
+  - RBR p.18 — 레진 시멘트 접착형 — layer
+- RPD · 「전체정리표 가철성 보철물을 이용한 심미개선 — 강의 전체」
+  - RPD p.7 — McCartney clasp 도해
+- RPD · 「클래스프를 심미적으로 — 방법별 비교」
+  - RPD p.4 — A conventional · B modified — 검은 실선 최대풍융부
+- RPD · 「Attachment 사진 — 이름·쪽·특징」
+  - RPD p.20 — Sterngold G/A — 틈
+  - RPD p.21 — Sterngold G/L
+  - RPD p.22 — ESI Back
+  - RPD p.23 — Biloc and Plasta att.
+  - RPD p.24 — Dalbo 그림 D — FEMALE · SPRING · MALE
+  - RPD p.27 — Stern ERA Retention Cap 사진
+- RPD · 「Bar attachment — Dolder bar vs Hader bar」
+  - RPD p.28 — Dolder bar — 단면 모양이 D
+  - RPD p.29 — Hader-EDS Bars — 지하철 철로 같은 단면
+- SMI · 「Facial Profile — Angular(Powell)·Linear Projection 한국인 vs 백인」
+  - SMI p.10 — Angular Projection of the Facial Profile
+  - SMI p.11 — Linear Projection of the Facial Profile
+- SMI · 「Aesthetic smile 8가지 component — 사진 표시 · 세부 쪽 요점」
+  - SMI p.18 — 사진
+  - SMI p.18 — 사진
+  - SMI p.18 — 사진
+  - SMI p.18 — 사진
+  - SMI p.18 — 사진
+  - SMI p.18 — 사진
+  - SMI p.18 — 사진
+  - SMI p.18 — 사진
+- SMI · 「Facial Aesthetics — Facial Content · Facial Frames」
+  - SMI p.45 — Aesthetic units — FC · AFF · PFF
+- LAM · 「절단부 단면 그림 셋 — 26 p.8 그림 자리와 22년 JB 이름」
+  - LAM p.8 — 그림
+  - LAM p.8 — 그림
+  - LAM p.8 — 그림
+- MCP · 「전체정리표 금속-도재 보철수복을 위한 지대치 형성 — 강의 전체」
+  - MCP p.11 — Paralleling the slopes
+- MCP · 「plane 수와 margin — 구치 기능·비기능 · 전치 순면·설면」
+  - MCP p.14 — half-moon shape · 2-plane surface (non-functional)
+  - MCP p.15 — Bucco-palatal paralleling
+
+## 틀(행·열)을 바꾼 표 — 그 표에 해 둔 형광펜·빈칸은 다시 자리를 찾아야 할 수 있음
+
+- OMS2 OSA 「Friedman 분류 — FPP · TGr · Modified Friedman staging」 — H 단계 | Friedman tongue position(FTP) — 입을 벌렸을 때 보이는 것 | Tonsil grading → 단계 | Friedman tongue position(FTP) — 입을 벌렸을 때 보이는 것 | Tonsil grading · 행 5 → 6
+- HINS HSYS 「보건의료체계 개념틀 세 가지 — WHO · Dynamics Framework · 구강 비교 모형」 — H 모형 | 왼쪽(재료·구성) | 가운데 | 오른쪽(목표) | 바탕·맥락 | 기출 → 모형 | 왼쪽(재료·구성) | 가운데 | 오른쪽(목표) | 바탕·맥락 | 기출 | 그림 · 행 3 → 3
+- RAD IMP 「임플란트 인접 해부학적 구조물 ② 하악 — mandibular canal · mental foramen · incisive · lingual vascular canal · 설측 천공」 — H 구조물 | 슬라이드 | 위험·수치 | 26 필기 | 영상 | 기출 → 구조물 | 슬라이드 | 위험·수치 | 26 필기 | 영상 · 행 5 → 5
+- RAD PTO 「치아와 관련 없는 불투과상 — torus·exostoses·pseudocyst·타석·혀·골이식재」 — H 이름(p.2) | 이 강의 사진 | 소견(필기) | 의미·처치(필기) | ★ 시험 → 이름(p.2) | 이 강의 사진 | 소견(필기) · 의미·처치(필기) | ★ 시험 · 행 8 → 8
+- OPATH BX 「생검의 종류 6 — 정의·크기·고정·장점 비교」 — H 생검 | 무엇(슬라이드) | 크기·기구 | 고정·염색 | 장점·한계 | 기출 → 생검 | 무엇(슬라이드) | 크기·기구 | 고정·염색 | 장점·한계 · 행 6 → 6
+- OPATH BX 「고정액·처치 — 조직 · 면역형광 · FNAB」 — H 경우 | 고정액·처치(슬라이드) | 필기 풀이 | 쪽 | 기출 → 경우 | 고정액·처치(슬라이드) | 필기 풀이 | 쪽 · 행 4 → 4
+- OPATH BX 「수치·기준 모음 — 빈칸으로 나올 숫자와 헷갈리는 이웃 값 한눈에」 — H 무엇의 수치 | 값(슬라이드) | 헷갈리는 이웃 값 | 쪽 | 기출 → 무엇의 수치 | 값(슬라이드) | 헷갈리는 이웃 값 | 쪽 · 행 10 → 10
+- OPATH CYS 「Case 영상 → 감별(그림 기출 꼴)」 — H Case | 부위 · 증상 · 처치 | 방사선 소견(슬라이드) | D. Dx(슬라이드) | 단원 · 필기 | 기출 → Case | 부위 · 증상 · 처치 | 방사선 소견(슬라이드) | D. Dx(슬라이드) | 단원 · 필기 · 행 9 → 9
+- OPATH REQ 「채취 부위 표기 — 병소 종류별 기준·예」 — H 병소 | 표기 기준(슬라이드) | 예(슬라이드) | 필기 풀이 → 병소 | 표기 기준(슬라이드) | 예(슬라이드) · 행 6 → 6
+- OPATH REQ 「암 보고서 진단 8항목 — S-24-01982」 — H 항목(보고서) | 이 보고서 값(p.21) | 필기 풀이 → 항목(보고서) | 이 보고서 값(p.21) · 행 8 → 8
+- ESTH4 CER 「Crack 7종 — 글자·이름·자리」 — H 글자 | 이름(슬라이드) | 자리·묶음 | 기출 → 글자 | 이름(슬라이드) | 자리·묶음 | 기출 · 행 7 → 8
