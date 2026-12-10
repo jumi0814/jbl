@@ -7,7 +7,7 @@ R: **상용 AI CAD** | Digital dentistry made simple — AI functions minimize t
 R: **AI 크라운 비교 설계** | Conventional CAD(human-based) vs Deep learning-based(as-generated · optimized) | 평가 3 = {r:Crown morphology} · {r:Functional aspect} · {r:Aesthetics} / → DL은 functional aspect만 경고(Correction by dental technician) | 마진 · 교합 · contact · 치축경사 · 색상(기공사 trained eye) → 정량적 판단 기준 | —
 R: **연구 1 — DB · DM · NC** | DB = DL as-generated / DM = DL technician-modified / NC = conventional CAD | 평가 = Crown morphology · Incisal path · Esthetic properties | 기공 의뢰 = 재료 · shade · 치축 · contact · 교합 접촉 · incisal edge | —
 R: **디자인 기준 7** | clinically acceptable outcome parameters | margin {r:0.08-mm} · {r:50-degree} / emergence labial straight · palatal convex / occlusal {r:0-μm} · proximal {r:– 20 μm} / cementation 1.0 mm no gap · {r:40-μm} · {r:50-μm} | 잘 맞으려면 프렙 · 인상 · 바이트 → 교합기 상에서 조정 | —
-R: **구개면 · 전방유도** | Artex CR condylar angle {r:35°} · Bennett angle {r:10°} · immediate side shift {r:0 mm} / palatal surface만 수정 · labial not modified | 'Dynamic Occlusion' 0-mm / average occlusal plane(중절치 incisal edge + 제1대구치 mesiopalatal cusp tips) | 전치부 평가 = 전방유도(절치 유도) / incisal guidance에 직접 영향 = 상악전치의 구개면 | —
+R: **구개면 · 전방유도** | Artex CR condylar angle {r:35°} · Bennett angle {r:10°} · immediate side shift {r:0 mm} / palatal surface만 수정 · labial not modified | 'Dynamic Occlusion' 0-mm / average occlusal plane(중절치 incisal edge + 제1대구치 mesiopalatal cusp tips) | 전치부 평가 = 전방유도(절치 유도) / incisal guidance에 직접 영향 = 상악전치의 구개면 / condylar guidance와 조화 못 하면 fracture · 튕겨져 나옴 · implant failure · mechanism complication | —
 R: **연구 1 결과 · 결론** | DL → clinically acceptable morphology·aesthetics / optimal anterior guidance엔 technician 수정 필요할 수 있음(volumetric · linear · incisal path deviations) | Fig. 6 Linear deviation in crown morphology = root mean square · positive average · negative average — DB–NC vs DM–NC 비교는 {r:palatal} 부위만 / DB vs DM incisal path 유의차 없음 / DB·DM·NC 심미 수치 유의차 없음 | — | —
 R: **연구 2 — DD · DA vs CC** | DD = Dentbird Crown / DA = Automate / CC = conventional human-based | 기능·심미 similar → {r:clinically acceptable baseline design quality} | 어쨌든 구개면이 중요! / AI는 교합을 모름 / trained eye로 보면 심미적으로 떨어짐 → technician input | —
 R: **3D printing · 재료** | 3D printing in Digital Prosthetic Dentistry 3가지 | ① Unlimited variety of shapes ② {r:customization} ③ More quickly, easily, at lower cost / 재료 Ceramics · Metal · Resin | 밀링 = 소재 낭비 · 블록 shade 한계 / 밀링은 깎고 프린팅은 쌓음 | —
@@ -17,6 +17,27 @@ R: **세라믹 프린팅 공정** | Resin recipe for ceramic suspension · Techn
 R: **밀링 vs 프린팅 지르코니아 연구** | AM-DLP-3YZ · AM-SLA-3YZ · SM-4YZ · SM-5YZ(각 n = 14) | trueness → aging {r:120,000} chewing cycles → wear → load-to-failure / 5 kg · 1.5 Hz · 5°C - 55°C | — | —
 R: **증례 · 결론** | (p.31 필기 쪽) | — | 전치부 변색 · 짧은 치관 · 파절 → 라미네이트 · 크라운 · 교정 동반 · gingivectomy 고민 / 예전 imp → diagnostic wax up · model → 요즘은 디지털로 쉽게 / 기대치 어긋남은 색조·외형(교합보다 흔함) / 결과물 책임 → 최소 퀄리티를 보장받는 방법(ai 등)이면 도움 / color graded block(어디는 a2 · 어디는 a3 채도 다르게) / 지르코니아 붓 컬러링 → 광학적 특성 부족(feldspathic porcelain · lithium disilicate 대비) / 결론 = 기술 수준 + principle(치아삭제·교합) | —
 N: 시험 열 = 이 강의에 걸린 기출 전부({jb:K01} — 21년 한중석 교수 도재 강의 문항 · 윤형인 교수 기출은 아직 없음). 필기 요점 열은 25 학습부 필기. [[CAD:24]]
+
+#TBL 총정리표 수치 — 같은 숫자(50 · 0 · 40 · 1)가 어느 자리인가(디자인 기준 7 · 가상 교합기 · 프린팅 변수) | k=CAD | sum=1 | src=[[CAD:10]] [[CAD:12]] [[CAD:28]]
+H: 숫자 | 크라운 디자인 기준 7(p.10) | 가상 교합기 · 구개면 수정(p.12) | 프린팅 변수(p.28) | 단위로 가르기
+R: **{r:50}** | 3) margin line adaptation — {r:50-degree} angle / 7) cementation space — {r:50-μm} additional gap | — | Support parameter — Maximum support angle: {r:50-deg} / Slice parameter — Layer thickness: {r:50 μm} | degree · deg = margin line angle · support angle / μm = additional gap · layer thickness
+R: **{r:0}** | 5) occlusal contacts — {r:0-μm} intensity(lingual fossa or marginal ridge) | immediate side shift of {r:0 mm} / 'Dynamic Occlusion' tool intensity {r:0-mm}(eliminate interference) | Build angle: occlusal area ({r:0-deg}) | μm = occlusal contacts / mm = immediate side shift · Dynamic Occlusion / deg = build angle
+R: **{r:40}** | 7) cementation space — {r:40-μm} gap on the inner surface | — | Slice parameter — X-Y resolution: 40.32 μm (4K) | inner surface {r:40-μm} ↔ additional {r:50-μm} / 40.32 μm (4K) = X-Y resolution
+R: **{r:1}** | 7) cementation space — no gap to {r:1.0 mm} from the margin | — | Support parameter — Minimum distance: {r:1mm}(distance between supports) | 1.0 mm = margin에서 no gap / 1mm = supports 사이 distance
+R: 그 밖의 수치 | 3) offset {r:0.08-mm} / 6) proximal contact {r:– 20 μm} intensity | condylar angle {r:35°} · Bennett angle {r:10°} | Contact diameter: {r:0.4mm} (thin) / Wavelength: {r:405nm} · Curing time: 4.3sec/layer · Blade speed: 150mm/s / Build size: 120mm x 80mm | —
+N: 보는 법 — 슬라이드 세 쪽(p.10 · p.12 · p.28)에 같은 숫자가 단위만 바꿔 되풀이됨(50 = 4자리 · 0 = 4자리) → 수치 빈칸·짝 맞히기에서 숫자 → 자리를 한 행에서 가름. 자리별 표는 앞 '크라운 디자인 기준 7'·'세라믹 3D 프린팅 변수 · 소결'. 다른 쪽 수치 = p.25 overcuring 10–35% · p.27 수축 15~25% · p.29 5 kg · 120,000 · 1.5 Hz · 5°C - 55°C('세라믹 3D 프린팅 변수 · 소결'·'밀링(SM) vs 프린팅(AM)' 표). [[CAD:10]] [[CAD:12]] [[CAD:28]]
+
+#TBL 총정리표 순서 — 강의에 나온 단계·흐름 한 장에(AI CAD · 잘 맞는 보철물 · 구개면 디자인 · 프린팅 공정 · 연구 흐름) | k=CAD | sum=1 | src=[[CAD:6]] [[CAD:7]] [[CAD:10]] [[CAD:12]] [[CAD:22]] [[CAD:27]] [[CAD:29]] [[CAD:30]]
+H: 흐름 | 단계(순서대로) | 짚을 자리
+R: **AI CAD 5단계**(p.6) | ① Data import ② Auto margin detection ③ AI design suggestion ④ Milling ⑤ Export to CAM SW | ③ 화면 'Generate Crown' → 'Crown generated' / 자동화 이유 = Consistent · Fast · Scalable · Cost-effective [[CAD:7]]
+R: **AI 화면 3단계**(p.6) | Auto Prep Detection → Auto Margin Line Detection → AI Design Suggestion | —
+R: **주문에서 승인까지**(p.7) | ① Upload your order ② Review and approve your design ③ Option to modify and edit your design | 사용 안내 6 = General overview · Reviewing the design · Using bulk review · Downloading your design · Setting the margin before import · Location of the manufacturing directory
+R: **wax-up · casting → CAD**(필기 p.6-7) | {n:크라운 wax-up → casting → del — 데이터가 쌓일 수가 없었다} [[CAD:6]] / {n:CAD — 역으로 왁스 밀링해서 끼워넣고 캐스팅, 딜리버리 → 왁스업 필요없다} [[CAD:7]] | {n:치과영역에서도 데이터 쌓이는 시대 = digitally assisted dentistry}
+R: **보철물이 잘 맞으려면**(필기 p.10) | {n:프렙(마진 형성) → 인상 → 바이트 → 모형 → 마운팅 → 왁스업 → 보철물 제작 → 끼움 → 교합기 상에서 조정} | {n:AI 결과물도 조정할 수 있는 부분이 어딘가를 cad 상에서 확인}
+R: **구개면 디자인 5단계**(p.12) | ① DB crown STL → {r:exocad DentalCAD 3.1 Rijeka}('Anatomic Wax-up' tool) / ② semi-adjustable digital articulator(Artex CR)에 average occlusal plane 기준 mounting / ③ adjacent central incisor의 {r:anterior guidance}(protrusive) 확인 / ④ technician이 {r:palatal surface} 수정 — 'Dynamic Occlusion' tool intensity {r:0-mm} / ⑤ continuous contact 눈으로 확인 → palatal surface design 완성 | labial surface는 {r:not modified} / {n:incisal guidance에 직접 영향 = 상악전치의 구개면}
+R: **세라믹 프린팅 공정**(p.22 · p.27) | 3 mol% yttria-stabilized zirconia ({r:3Y-TZP}) / SLA · DLP · Selective laser sintering · Binder Jetting / → Post-processing: {r:debinding + sintering} (scaling factor) [[CAD:22]] / 소결 = Loose Powder → Initial Stage → Intermediate Stage → Final Stage [[CAD:27]] | 소결 수축 {r:15~25%} · Different degree btw X,Y, and Z direction → {r:Printing rescaling factor} [[CAD:27]]
+R: **밀링 vs 프린팅 지르코니아 연구**(p.29) | Specimen preparation(AM-DLP-3YZ · AM-SLA-3YZ · SM-4YZ · SM-5YZ — n = 14) → Data acquisition with digital scanner / → Trueness measurement by superimposition analysis / → Artificial aging {r:120,000} chewing cycles with thermocycling (n = 7/group) / → Wear measurement by three dimensional superimposition analysis / → {r:Load-to-failure} test using universal testing machine → Microscopic evaluation of fractured surfaces | trueness 4 areas = Inner surface · Occlusal area · Margin area · Axial area [[CAD:30]]
+N: 보는 법 — 순서 배열 꼴(같은 과목 DIG 23년 기계 순서 문항 — C 구강 스캐너 → A 3D 디자인 프로그램 → B 밀링 머신) 대비로 강의 여러 카드에 흩어진 단계를 한 장에. 단계 글은 슬라이드 글 그대로 · 필기는 ✍ 표시 · 행 쪽 = 그 단계가 실린 쪽. [[CAD:6]] [[CAD:12]] [[CAD:29]]
 
 #TBL 심미 원칙 6 — 치열을 포함한 안모의 분류 | k=CAD | src=[[CAD:3]]
 H: 원칙 | 내용(슬라이드)
@@ -121,6 +142,14 @@ R: **파절 양상(crack)** | Far field crack = cementation surface beneath the 
 R: **심미 보철·재료 선택·임상 성적** | 심미 보철 = 형태(morphology) · 색상·채도·명도 · 투광도 / 재료 선택 6 = 마진 빛 투과성 · 지대치 · 치은 · 재료 투과성 · 강도 · 대합치·인접치 수복 재료 | SC 5년 생존율 Metal-ceramic {r:95.7%} · Leucit or lithium-disilicate {r:96.6%} · Zirconia {r:91.2%} / monolithic zirconia 98% at 5-year / monolithic lithium disilicate 96.5% at 10-year | {e:{n:심미에서는 형태가 가장 중요}}(25년도에도 강조함) / {n:2015년 논문이라 상황이 다를 수 있음} | —
 N: 변형 대비: 기출 15문항 전부 이 표 시험 열에(25년 새 3문항 = {jb:C13} 구조 설계 행 · {jb:C14} Challenges 행 · {jb:C15} Clinical convenience 행 · + CAD 강의 주 문항 {jb:K01} — p.10 필기 overmill) · 조준호 24년 4문항은 metal-ceramic 구역(p.20-28)과 All-ceramic 단점(p.32) · 한중석 21·22년 문항 중 강의자료에 근거가 있는 것은 crack 7종(p.42)뿐. [[CER:42]]
 
+#TBL 총정리표 재료별 — 강도·코어 결합·대합치 마모·투광도·생존율 한눈에 | k=CER | sum=1 | src=[[CER:6]] [[CER:9]] [[CER:12]] [[CER:15]] [[CER:22]] [[CER:39]] [[CER:45]] [[CER:49]]
+H: 재료(행 차례 = 대합치 마모가 심한 순) | 결정상·강도·적응증 | Core CTE·Core와의 결합 | 대합치 마모(p.22) | 투광도 TP(p.39) | 생존율(p.45-46 · p.49) | ★ 시험
+R: **① Feldspathic porcelain(Metal-Ceramic System · Veneering porcelain)** | 장석 유리 + leucite {r:17~25%} / Excellent mechanical properties · Gold standard(기공실 {r:63%}) | Core CTE 13.8–15.5 ×10⁻⁶/K · Veneer CTE 금속과 거의 동일 / 산화층과의 화학적 결합 + 기계적 결합 / {n:지르코니아 올릴 때는 화학 결합이 없는 반면 PFM은 산화처리해서 산화막을 형성시킨 다음 포세린이 하부 금속에 화학적으로 결합하게 한다.} | Linear {r:8.914} µm · Volumetric 0.273 mm³ / {r:Highest enamel wear} / {n:대합치가 자연치인 경우 자연치가 마모된다. feldspathic porcelain에서 특히 심하다.} | — | Metal-ceramic SC {r:95.7%} · FDP {r:94.4%} / ≠ Feldspathic/silica-based ceramic SC 90.7% | {jb:C14} 마모 가장 심함(25 순서 나열 첫째) / {jb:C01}(24) · {jb:C15}(25) Metal-ceramic 한계·수리
+R: **② Leucite-reinforced glass-ceramic(IPS Empress Esthetic · Empress CAD)** | IPS-Empress(IPS Empress Esthetic) = 백류석(leucite) 결정: {r:40~50%} · 투과성 좋음 / 굴곡강도 {r:120 MPa} / 인레이 · 온레이 · 라미네이트 · 심미적 부위의 단관 | — | 수치 칸 빈칸 / Less than feldspathic but more than lithium disilicate | IPS Empress CAD A2-LT 18.8 · A2-HT 21.7 | Leucit or lithium-disilicate reinforced glass ceramic SC {r:96.6%}(③과 한 묶음) | {jb:C14} 마모 둘째
+R: **③ Lithium disilicate glass-ceramic(IPS e.max Press · IPS e.max CAD)** | e.max Press = lithium disilicate {r:70%} + lithium orthophosphate · {r:350 MPa} / e.max CAD = {r:Blue state} · {r:40%} of lithium metasilicates · {r:130~150 MPa} → 결정화 {r:840°C 20~25 min} → {r:70%} · {r:360MPa} · {r:2.25 MPa·m1/2} / 전치부 3-unit 가공의치 · 구치부 단관 | Core CTE ~{r:10.25} ×10⁻⁶/K · Veneer CTE 코어와 동일 또는 약간 낮음 / {r:유리상 공유}를 통한 화학적 결합/융합 / {n:silica base에 lithium disilicate 결정이 들어가있다. veneer 포세린도 silica base라 화학적으로 결합이 가능하다.} | Linear 0.018 µm · Volumetric 0.018 mm³ / Low enamel wear, especially when polished | IPS e.max CAD A2-LT 17.8 · A2-MT 19.8 · A2-HT {r:21.9} | Leucit or lithium-disilicate SC {r:96.6%} · Reinforced glass ceramic FDP 89.1% / Monolithic lithium disilicate crown {r:96.5% at 10-year} | {jb:C13} 결합 = 화학적(25 단답) / {jb:C14} 마모 셋째
+R: **④ Zirconia(3Y-TZP · 4Y-PSZ · 5Y-PSZ)** | Polycrystalline ceramic · flexural strength {r:500~1200 MPa} · toughness {r:5~10 MPa·m1/2} / 3Y-TZP Tetragonal phase: 98% or almost 100% / 4Y-PSZ Cubic phase: about 30% · 5Y-PSZ Cubic phase: about 50% | Core CTE ~{r:10.5–11.0} ×10⁻⁶/K · Veneer CTE {r:코어보다 0.5–1.0 낮음} / {r:주로 기계적 결합}. Liner 처리를 통한 화학적 결합은 매우 제한적 / {n:glass가 없고 결정들만 치밀하게 모여 있어서 veneer 포세린과 화학적 결합은 불가능하고 기계적 결합을 한다.} | Linear 0.257 µm · Volumetric 0.014 mm³ / {r:Least enamel wear}, especially when polished | 3Y Katana ML A2 {r:13.0} · Lava Plus 13.3 / 4Y Katana STML A2 14.6 / 5Y Katana UTML A2 15.7 · Lava Esthetic A2 13.8 | Densely sintered zirconia SC {r:91.2%} · FDP 90.4% / Zirconia FDP ceramic chipping {r:19.5%} · ceramic fractures {r:14.5%} / Monolithic zirconia crown {r:98% at 5-year} | {jb:C13} 결합 = 주로 기계적(25 단답) / {jb:C08}(23·22·20) Veneer CTE · Bonding: porcelain-zirconia
+N: 쓰는 법: 행 차례가 곧 25년 {jb:C14} 순서(Feldspathic porcelain > Leucite-reinforced glass-ceramic > Lithium disilicate glass-ceramic · Zirconia를 넣으면 맨 끝 — Least) · 같은 열을 위아래로 훑으면 변형 대비 — 결합 열 = 화학적(①·③) ↔ 주로 기계적(④)({jb:C13}의 PFM 칸 · CTE 칸 바꿔 묻기) · 강도 열 = 120 → 350·360 → 500~1200 MPa · 투광도 열 = {n:이 표에서도 glass가 투광도가 확실히 높은 것을 확인할 수 있음}(②·③ > ④) · 생존율 열 = {n:2015년 논문이라 상황이 조금 다를수도 있지만, 다 90% 확률로 5년 이상 생존한 것을 확인할 수 있다.}. [[CER:15]] [[CER:22]] [[CER:39]] [[CER:45]]
+
 #TBL Metal-ceramic vs All-ceramic — 장점·단점·한계 | k=CER | src=[[CER:19]] [[CER:20]] [[CER:21]] [[CER:22]] [[CER:32]] [[CER:41]]
 H: 항목 | Metal-ceramic system | All-ceramic system | 기출
 R: 비교 목록(p.19) | {r:Predictable structural performance}(single unit porcelain cracking & bulk failure 5-10% at 6yrs · porcelain-related structural issues 3~4% at 10yrs) / {r:No special knowledge required}(routine use) | No light-blocking metal / Wide range of translucency / Better soft tissue health with reduced plaque accumulation / {r:Supragingival margin} / Reduced overcontouring of the emergence profile | {jb:C05}(옛 답 장점 축)
@@ -128,7 +157,7 @@ R: 장점 쪽 | Gold standard(기공실 {r:63%}) · Excellent mechanical propert
 R: 단점·한계(JB 답) | {r:Limited esthetics} · {r:Masking ability} · {r:Porcelain chipping or fracture}(p.20 아래 세 줄) | {r:Low tensile strength} · {r:Fracture risk} · {r:Antagonist wear}(p.32 아래 3줄) | {jb:C01} {jb:C03} {jb:C05}
 R: 더 긴 목록 | Challenges 6(p.21-22): Porcelain chipping or fracture / Dark metal line visible at margin / Possible bluish appearance / Wear on opposing teeth / Significant tooth reduction required / Time-consuming and labor-intensive laboratory procedures | Limitations 5(p.41): Fracture or chipping problems / Increased connector dimension / Space restricted / Cantilever prosthesis questionable / Heavy bruxism or parafunctional activity | {jb:C01}(배점에 따라 다른 답)
 R: 대합치 마모(p.22) | Veneering 포세린 = Feldspathic porcelain linear {r:8.914} µm · volumetric 0.273 mm³ · Highest enamel wear | Leucite-reinforced glass-ceramic = Less than feldspathic but more than lithium disilicate(수치 칸 빈칸) / Lithium disilicate 0.018 µm(Low) · volumetric 0.018 mm³ / Zirconia volumetric 0.014 mm³(Least) · linear 0.257 µm | {jb:C14}(25 나열 — 대합치 마모가 심한 순: Feldspathic porcelain > Leucite-reinforced glass-ceramic > Lithium disilicate glass-ceramic)
-R: 수리·조정(p.23) | 교합지 잘 찍혀 조정 쉬움 · proximal contact 추가 · repair with resin / {n:#11 PFM 절단연이 깨진 경우. 입안에서 불산 처리하고 레진 수복해줬다.} | — | {jb:C15}(25 서술 — PFM 전치부, silica based 전치부에서 incisal chipping 시 구강내 수리방법 → p.23 Repair with resin is possible)
+R: 수리·조정(p.23) | 교합지 잘 찍혀 조정 쉬움 · proximal contact 추가 · repair with resin / {n:#11 PFM 절단연이 깨진 경우. 입안에서 불산 처리하고 레진 수복해줬다.} / Implant-supported metal-ceramic restoration — Repair is possible if the restoration is {r:not too old} / Tooth-supported metal-ceramic restoration — {r:Repair with resin} is possible / {n:임플란트는 꺼내면 되기 때문에 수리가 용이하고, 자연치도 레진으로 수리가 가능하긴 하다.} / {n:repair kit로 입안에서 불산 처리 후 레진 수복해주는 방법도 있지만 경계부위에 검은 띠가 보일 수 있다.}(p.21) | — | {jb:C15}(25 서술 — PFM 전치부, silica based 전치부에서 incisal chipping 시 구강내 수리방법 → p.23 Repair with resin is possible) / 변형: Implant-supported ↔ Tooth-supported 수리 짝 · 경계부위 검은 띠
 N: 변형 대비: 24년엔 Metal-ceramic 한계(1번)와 All-ceramic 한계(3번)를 한 시험에 짝으로 냄 → 남은 칸(각 장점 · Challenges 6 · Limitations 5 · p.19 비교 목록)을 같은 꼴로 바꿔 물을 수 있음 · '한계점' 답은 두 쪽 다 떠올리기. [[CER:20]] [[CER:32]] [[CER:41]]
 
 #TBL Heat-pressed vs Machinable — 제품별 결정상·강도 | k=CER | src=[[CER:9]] [[CER:10]] [[CER:12]] [[CER:14]]
@@ -213,6 +242,21 @@ R: **접착 그림** | Dentin/Enamel: 1 H2O · 2 AIR! · 3 Mix Multilink Primer 
 R: **제조사 지시** | 치아의 전처치: 사용하는 재료에 따라 제조사에서 지시한 내용에 따라 / 샌드블라스트: 제조사에서 지시한 내용에 따르도록 한다 | — | {n:사실 임상에서는 사용하는 시멘트 및 보철물 제조사의 지시를 따르는게 제일 중요함}(p.23) | —
 N: 출처 — 26 최순영 PDF(261127) p.19-26(PDF 슬라이드 p.19·21·23·25 + 26 수업 화면 p.20·22·24·26) · 이 구역 기출 = 25년 {jb:D06}(resin cement 빈칸 두 개 — 문장 복원 안 됨) · {n:26 수업 — 접착과정 슬라이드는 "쭉 읽어주셨습니다."}
 
+#TBL 총정리표 접착과정 낱말·수치 — 빈칸 낱말마다 든 슬라이드 문장 한눈에 | k=DIG | sum=1 | src=[[DIG:19]] [[DIG:20]] [[DIG:21]] [[DIG:23]] [[DIG:25]]
+H: 낱말·수치 | 든 슬라이드 문장(그대로) | 재료 · 단계 · 쪽 | 헷갈리는 이웃(자료) | ★ 시험
+R: **{r:레진시멘트}** | "④ 레진시멘트로 접착 시행" / "1) 레진시멘트를 보철물의 내면에 적용한 후 치아에 접착" / "일반적으로 레진시멘트를 사용하여 접착 시행" / "레진시멘트를 사용하여 접착을 시행할 경우" / "레진시멘트를 보철물 내면에 적용한 후 치아에 접착한다." | Lithium disilicate ④(p.21 — 한 쪽에 두 번) / Zirconia ③ 시멘트(p.23) / Zirconia 레진시멘트일 때(p.25 — 한 쪽에 두 번) | RMGI 시멘트(Zirconia — 유지가 좋은 경우) / {n:보통 레진 시멘트 사용 -> "접착"의 개념}(p.23) | {jb:D06} 25 resin cement 빈칸 두 개
+R: **{r:RMGI 시멘트}** | "지대치 치질의 양이 충분하여 제작된 보철물의 유지가 좋은 경우에는 RMGI 시멘트를 이용하여 접착하여도 특별한 문제가 없다." | Zirconia ③ 시멘트(p.23) — Lithium disilicate엔 없음 | 레진시멘트("일반적으로 레진시멘트를 사용하여 접착 시행" p.23) / {n:RMGI 시멘트 (ex. Fuji cem) 사용 가능 → "합착"의 개념}(p.23) / {n:RMGI를 사용할 경우: 치아 전처치 필요없음}(p.25) / {n:지르코니아는 자체로 강도가 강해서 RMGI 사용 가능함}(p.23) | —
+R: **{r:불산}** | "1) 불산으로 전처치" | Lithium disilicate ② 보철물 내면(p.19) | Zirconia 보철물 내면 = 샌드블라스트로 전처치 | —
+R: **{r:실란}** | "2) 실란 도포, 바람으로 건조, 가능하다면 헤어드라이어 등을 이용하여 따뜻한 바람으로 건조시켜 주는 것이 접착에 더 도움이 된다." / {u:26 화면 "2) 실란 도포, 강한 바람으로 건조, 가능하다면 따뜻한 바람으로 건조"} | Lithium disilicate ② 보철물 내면(p.19 · p.20) | 불산 다음 차례(1) 불산 → 2) 실란) / {e:실란은 건조시키는 과정이 꼭 필요}(26 수업 p.19) | —
+R: **{r:샌드블라스트}** · {r:50 ㎛} · {r:2 bar} | "샌드블라스트로 전처치" / "50 ㎛ 알루미나파우더, 2 bar의 압력" / "제조사에서 지시한 내용에 따르도록 한다." | Zirconia ② 보철물 내면(p.23) | Lithium disilicate 보철물 내면 = 불산 → 실란 / 그림 Restoration: 1 Sandblast · 2 H2O · 3 AIR! · 4 Metal/Zirconia Primer 180 sec(p.25) | —
+R: **{r:자가부식 프라이머}** · {r:20~30초} | "자가부식 프라이머 (self-etching primer)가 포함된 접착 시스템" / ": 법랑질표면에서 시작하여 20~30초 동안 마이크로브러시를 사용하여 전체 결합 표면에 적용" / "치아의 전처치 · 자가부식 프라이머 (self-etching primer)" | Lithium disilicate ③ 치아의 전처치(p.19) / Zirconia 레진시멘트일 때(p.25) | 그림 Dentin/Enamel: 3 Mix Multilink Primer A+B 1:1 · 4 15 sec application / {n:레진시멘트를 사용할 경우: 치아 전처치 필수}(p.25) | —
+R: **{r:Oxygen inhibition layer}** | "3) Oxygen inhibition layer의 생성을 막아주기 위해 마진부위에 젤을 적용" | Lithium disilicate ④ 레진시멘트로 접착 시행(p.21) | 앞 줄 "2) 과잉의 시멘트 제거" / {n:시멘트 적용 후 1~2초 curing(tack curing) 후 excess 제거 · 마진부 젤 적용 후 마무리 curing}(p.21) | —
+R: **{r:chipping}** · 압력 | "가벼운 압력으로 시행" / {u:26 화면 "매우 가벼운 압력으로 시행"} / "강한 압력은 마진부위에서 chipping 일어나거나 크라운의 파절이 일어날 수 있다." | Lithium disilicate ① 도재보철물 시적(p.19 · p.20) | {n:Lithium disilicate보다 강도가 훨씬 높아서 시적시 chipping 되는일은 거의 없음}(Zirconia p.23) | —
+R: **인접면 접촉 · 마진의 정확도 · 교합의 정확도** | "인접면 접촉, 마진의 정확도, 교합의 정확도를 평가" / "인접면 접촉, 마진의 정확도, 교합의 정확도 평가" | Lithium disilicate ① 시적(p.19) / Zirconia ① 보철물 시적(p.23) — 두 재료 같은 세 가지 | — | —
+R: **제조사 지시** | "사용하는 재료에 따라 제조사에서 지시한 내용에 따라" / "제조사에서 지시한 내용에 따르도록 한다." | Lithium disilicate ③ 치아의 전처치(p.19) / Zirconia ② 보철물 내면(p.23) | {n:사실 임상에서는 사용하는 시멘트 및 보철물 제조사의 지시를 따르는게 제일 중요함}(p.23) | —
+N: 쓰는 법 — 25 {jb:D06}은 같은 낱말(레진시멘트)이 빈칸 두 개에 함께 들어간 문장 → 한 쪽에 두 번 나오는 낱말(p.21 · p.25 레진시멘트)과 짝 낱말(레진시멘트 ↔ RMGI 시멘트 · 불산·실란 ↔ 샌드블라스트)을 행으로 훑음 · 문장은 PDF 슬라이드 글 그대로(26 화면이 바뀐 말은 NEW 26 표시).
+N: 변형 대비 — 같은 꼴로 불산 · 실란 · 샌드블라스트 · 자가부식 프라이머 · Oxygen inhibition layer · RMGI 시멘트 낱말 빈칸 / 수치 빈칸 20~30초 · 50 ㎛ · 2 bar.
+
 #TBL Digital Dental Workflow — 단계·사진·전통 방식 | k=DIG | src=[[DIG:4]] [[DIG:9]] [[DIG:10]] [[DIG:11]]
 H: 차례 | 단계(슬라이드 화살표) | 사진 캡션 | 26 화면 장비 | 대신하는 전통 과정(필기) | 기출 보기
 R: **①** | {r:Intraoral Scanning} | Dentsply Sirona | {u:디지털스캔 (scanner, digitizer)} | 인상체 → 구강스캐너 | C 구강 스캐너 {jb:D03}
@@ -254,7 +298,9 @@ R: **강도·시적** | 가벼운 압력({u:26 화면 '매우 가벼운'}) — �
 R: **보철물 내면** | {r:불산} → {r:실란} 도포 · 건조 | {r:샌드블라스트} — 50 ㎛ 알루미나파우더 · 2 bar | p.19 · p.23
 R: **시멘트** | 레진시멘트 | 일반적으로 레진시멘트 / 유지 좋으면 {r:RMGI} — {n:지르코니아는 자체로 강도가 강해서} | p.21 · p.23
 R: **그림 — 보철물 전처치** | — | Restoration: 1 Sandblast · 2 H2O · 3 AIR! · 4 Metal/Zirconia Primer 180 sec | p.25
+R: **📜 25 기출 근거 — Machinable Ceramics** | (1) IPS e.max CAD : {r:Lithium disilicate} | (2) {r:Zirconia} (3mol% Yttria-stabilized tetragonal zirconia polycrystals) | [[DIG5:13]] {jb:D05}
 N: {n:p.23 필기 — 전부도재보철물은 강도가 약하기 때문에 레진시멘트를 써야 충분한 강도가 나와서 원래 레진시멘트만 사용가능하지만, 지르코니아는 자체로 강도가 강해서 RMGI 사용 가능함}
+N: 📜 행 = 25 자료(26 자료엔 없는 쪽 — 쪽 아래 '고정성치과보철학 제3판') = 기출 근거 {jb:D05} 25 machinable ceramic 재료 2가지 → Lithium disilicate, Zirconia.
 N: 변형 대비 — 표 12-1 Base 맞바꾸기(Modified feldspathic glass ↔ Polycrystalline ceramics) · 'Ant. 3-unit bridges까지 쓰는 행' · 보철물 내면 처리 맞바꾸기(불산·실란 ↔ 샌드블라스트) · 'RMGI도 쓸 수 있는 쪽과 그 까닭' · 26 화면 이름 'Glass-ceramic'은 어느 쪽.
 
 #TBL 전부도재관 접착과정 — Lithium disilicate vs Zirconia 단계 | k=DIG | src=[[DIG:19]] [[DIG:20]] [[DIG:21]] [[DIG:22]] [[DIG:23]] [[DIG:24]] [[DIG:25]] [[DIG:26]]
@@ -312,6 +358,17 @@ R: **Creeping attachment** | Creeping Attachment · Creeping Attachment – adja
 R: **치주치료 = 심미치료** | Periodontal therapy = Esthetic Therapy ? | {n:스케일링·SRP만 해도 잇몸 색 회복} | {n:병적인 잇몸은 예쁠 수 없음} | —
 N: 변형 대비: 기출 19문항 전부 시험 열에(25년 묶음 도해·BW 침범 {jb:G19} = 정상 치은 구조·BW 침범 행) · 25 자료 근거 없음 = 대구개동맥 · 강제 치아 맹출술(교과서 Ch.37) · probing depth(2021 강의) · 20년 '치은열구 깊이' 문항(답 없음). [[PER:4]] [[PER:50]]
 
+#TBL 총정리표 치관연장술 — 골 상방 3 mm 원리 → 골 삭제 → BW 침범 두 반응 → 못 할 때(강제 맹출) 한 흐름 | k=PER | sum=1 | src=[[PER:4]] [[PER:6]] [[PER:7]] [[PER:9]] [[PER:15]] [[PER:16]] [[PER:20]] [[PER:23]] [[PER:25]]
+H: 단계 | 언제·상황 | 무엇을 | 수치 | 함정·안 하면 | ★ 시험
+R: **① 원리 — 골 상방 높이** | 정상 치아(p.4 그림) | 생물학적 폭경 = {r:접합상피} + {r:결합조직} / {n:BW 위에 gingival sulcus까지 1mm 더해서 골 상방으로 총 3mm} | 0.97 + 1.07 = {r:2.04} / {n:BW 2mm + sulcus 1mm = 3mm} | 치은열구는 폭경에 넣지 않음 | {jb:G06} 25·23·22 생물학적 폭경이란 / {jb:G11} 21 T/F 폭경은 치은열구 포함 → F
+R: **② 치은 높이 설계** | {n:잇몸은 건강하나 이가 좀 짧아 보인다 · 답답해 보여요} / {n:정상적인 경우 상악치아가 하악치아보다 좀 더 길다} | {n:probe로 height of contour 점 찍기} / {n:원하는 contour를 그려 한칼에 incision} | {n:평균적으로 중절치와 견치의 높이가 같음 · 측절치는 1mm 정도 낮음} / {n:중절치 약간 distal 부위에 zenith 형성됨} | — | —
+R: **③ 골 삭제** | {n:내가 finally 원하는 치아의 outline이 있으면 (gingival margin)} | {n:flap 젖혀서 3mm 정도 뼈 높이를 낮춤 → 거기서부터 BW, sulcus가 형성되도록 유도} | {n:원하는 margin 아래 {r:3mm} = sulcus 1mm + 접합상피 1mm + 결합조직 1mm} | {n:그대로 자르고 꿰매면 BW는 유지되므로 잇몸이 그대로 자라 올라온다 — 자른 대로 잇몸 형성되지 않아요!!} / BW만 쓰면 2mm — sulcus 1mm까지 3mm | {jb:G16} 20 최종변연이 alveolar crest에서 최소 몇 mm → 3mm
+R: **④ 정확히 자르기·재수복(증례)** | {n:잇몸높이에 맞춰 크라운을 했는데 더 늘려주고 싶음} / {n:attrition이 심해서 치아가 짧아짐} | {n:diagnostic wax-up → resin mock-up = surgical stent → 대고 incision} / {n:힐링 끝나고 크라운도 새로 제작(새로운 마진 따라서)} | {n:원하는 라인에서 3mm(sulcus, connective tissue, junctional epi) 아래에 alveolar crest} | {n:p.20 글층 필기 = CEJ에서부터 4mm(sulcus 2mm + biologic width 2mm)} — 다른 쪽 필기(3mm)와 다른 셈 | —
+R: **⑤ bone level이 이미 낮으면** | {n:이미 bone level이 낮으면} | {n:그냥 gingivectomy만 하면 됨} | — | — | —
+R: **⑥ 수복 margin이 BW 침범** | {n:크라운 margin을 너무 깊게(bone crest와 같은 높이)} | Biologic width violation — Two different responses | {n:Dento-gingival junction attachment 최소 2mm 필요} | ① {r:remained bone level} + {r:persistent inflammation} / ② {r:bone loss} + {r:gingival recession} / 짝을 바꾸지 말 것 | {jb:G09} 25·22·21 반응 두 가지 / {jb:G19} 25·22·21 묶음 2)
+R: **⑦ 치관연장술을 못 할 때** | 치아우식이나 치아파절 · 수술로 인한 주변 지지조직 상실과 비심미성 문제(JB 문제 글) | 교정력에 의한 강제 치아 맹출술 (forced tooth eruption) | 본 술식(치관확장술): 치조골정과 파절선이나 우식병소 사이는 최소한 4mm의 건강치질이 노출 / 치유동안 골상방으로 치근의 2~3mm를 연조직이 덮게 되어 / 치은 위로 1~2mm의 치질만이 남게 된다(JB 해설 — 치주과학 교과서 7판 p.566) | 25 자료 없음 — 교과서 '최소 4mm 건강치질' ≠ 강의 '3mm 골 삭제' / 같은 낱말 Forced eruption = Esthetic smile 강의 [[SMI:33]] [[SMI:36]] | {jb:G03} 25·24 빈칸 → 강제 치아 맹출술
+N: 한 흐름: 원리(BW 2 + sulcus 1 = 3mm) → 설계 → 3mm 골 삭제 → {n:뼈 치지 않고 잇몸만 잘라 내면 그 두 가지 반응} · 수복 margin 침범도 두 반응 → 못 하면 강제 맹출 · 수치 셋 가르기 = 강의 3mm(p.9·16·23) · p.20 필기 4mm(CEJ에서) · 교과서 4mm(치조골정 ~ 파절선 건강치질 — JB 해설). [[PER:9]] [[PER:15]] [[PER:25]]
+
 #TBL 정상 치은 구조 — 모식도 칸별 | k=PER | src=[[PER:3]] [[PER:4]]
 H: 구조(위 → 아래) | 각화 | 치아·뼈에 붙음 | 색·가동성 | 기출
 R: **Gingival sulcus**(치은구) | — | {n:붙어 있지 않음(sulcus)} | {n:정상치아는 잇몸에 딱 붙어 있는 게 아니라 sulcus가 있다} · 그림 0.5~1.0mm | {jb:G11}
@@ -336,6 +393,9 @@ R: **Interpositional wedge** | {n:보통 2~3mm 확장} | {n:p.36 필기} | —
 R: **Semilunar 적응증** | {n:recession 3mm 이내} | {n:p.56 필기} | —
 R: **Creeping attachment** | {n:1~2mm(1년에 1.5mm)} | {n:p.85-86 필기} | {jb:G07}
 R: **멜라닌 재발** | {n:grinding 6개월(~1년)} / {n:통째 절제 2~3년(3~4년 뒤 또)} | {n:p.28·30·32 필기} | {jb:G05}
+R: **치은 높이(전치)** | {n:중절치 ≈ 견치 · 측절치 약 1mm 아래} | {n:p.7 필기} | —
+R: **BW 침범 — 붙을 자리** | {n:Dento-gingival junction attachment 최소 2mm} | {n:p.15 필기} | {jb:G09}
+R: **치관확장술 — 건강치질 노출(교과서)** | 치조골정과 파절선이나 우식병소 사이는 최소한 4mm | JB 해설(치주과학 교과서 7판 p.566 — 본 술식 = 치관확장술 · 못 하면 강제 치아 맹출술) — 25 자료 없음 · 강의 3mm 골 삭제와 다른 수치 | {jb:G03}
 N: 변형 대비: 0.97 · 1.07 · 2.04 · 5 · 56% · 37% · 3mm 빈칸 · '생물학적 폭경은 치은열구를 포함' × · 'BW = 3mm' × · p.20 글층 필기 'CEJ에서부터 4mm(sulcus 2mm + biologic width 2mm)'는 다른 쪽 필기와 다른 셈. [[PER:4]] [[PER:20]]
 
 #TBL BW 침범 — 두 가지 반응 | k=PER | src=[[PER:15]]
@@ -409,6 +469,18 @@ R: **제 7 세대** | 제 7 세대 상아질 접착제 = {r:Self etched resin ce
 R: **증례 — peg lateralis · partial laminate veneer** | 증례 사진 | — | 에나멜 본딩 → enamel과 한 몸 / #12 partial laminate veneer = 프렙 없이 0.1mm(권장 술식 아님 · '학생용 아님') | —
 R: **증례 — 낮은 치관·작은 치아** | 증례 사진 | {n:임상적으로 3mm height} | 3mm 채 안 되면 retentive type cement로 못 버팀 → 레진 시멘트(chemical bonding) / 접착력에만 의존 X → 프렙·정밀한 보철물 | —
 N: 시험 열 = 이 강의 기출 {jb:R01}(옛 교수 이재현 24·23 — 26 자료 근거 없음) · 25년 여인성 첫 출제 {jb:R02}(종류 행 — Maryland bridge) · {jb:R03}(시멘트 행 — Resin cement) · {jb:L03}은 다른 강의(Laminate · 이창하 22 — 26은 여인성 Porcelain laminate veneers 강의) 기출로 enamel bonding 축만 이어 둠. 같은 교수(여인성) 3Q 심미치과학 20·21년 3축 = adhesive type 보철물 고르기(종류 행) · adhesive type cement 고르기(시멘트 5종·분류 행) · 두 계면 처리 빈칸(층·전처리 행).
+
+#TBL 총정리표 유지형 vs 접착형 — 보기 하나가 어느 type인가(보철물·시멘트·기전·세대·재료·중합) | k=RBR | sum=1 | src=[[RBR:3]] [[RBR:4]] [[RBR:6]] [[RBR:7]] [[RBR:10]] [[RBR:15]] [[RBR:17]] [[RBR:19]] [[RBR:23]] [[RBR:25]] [[RBR:28]] [[RBR:29]]
+H: 축 | 유지형(Retentive type) | 접착형(Adhesive type) | 함정·구별 | ★ 시험
+R: **보철물(수복)** | {n:cast gold restoration · metal ceramic restoration · all ceramic = full veneer restoration} / {n:고정성 보철 = bridge(nn-X-nn 형태)} | {r:Rochette bridge} · {r:Maryland bridge} · {r:Cast mesh fixed partial denture} · {r:Virginia bridge} / {n:고정성 보철 = laminate veneer(porcelain laminate veneer)} | {n:Maryland bridge = Resin bonded metal restoration의 informal한 이름 · prep할 때 form을 만들지 않기 때문에 retentive type이 아님} / 25 보기 all metal · full veneer cast metal · partial veneer cast metal restoration = {n:여태 배운 retentive type} | {jb:R02}(25 — Adhesive type인 것? → 1) Maryland bridge)
+R: **시멘트** | {r:인산아연} · {r:폴리카복실레이트} · {r:글라스 아이오노머} · {r:레진 강화형 글라스 아이오노머} | {r:레진 시멘트} 하나 | {n:Retentive에도 레진 시멘트를 쓸 수는 있음 — 치아와 화학적 결합을 하는 것은 레진 시멘트뿐} / [참고] {r:산화아연-유지놀계} = {n:임시접착제} | {jb:R03}(25 — Adhesive type cement는? → 1) Resin cement)
+R: **결합 기전** | ① {r:Nonadhesive luting} ② {r:Micromechanical bonding} / {n:물리적 interlocking — retentive type에서는 위 두 개밖에 기댈 게 없음} | ③ {r:Molecular adhesion} / {n:진정한 화학적 bonding — 레진 시멘트에서만} | {n:Adhesive type도 micromechanical bonding · nonadhesive luting 다 하지만 chemical bonding이 핵심} / {e:26 수업 '3가지 중에 이게 가장 중요'}(Molecular adhesion) | —
+R: **유지 방식 · 프렙** | {n:삭제한 form의 resistance & retention form으로 버팀} / {n:Vital tooth의 prep은 마취부터} | {n:resistance form 없이 수복물과 치아 사이 접착에 의해서만 유지} / {n:Enamel상에서 삭제 → 마취 X · 치질 보존} | {n:border line은 반드시 enamel bonding} / {n:교합력이 너무 강한 곳에서는 사용 X} | —
+R: **상아질 접착제 세대** | 제 7 세대 {r:Self etched resin cement}({r:Rely X Unicem (3M ESPE)}) / {n:레진시멘트지만 retentive type · 치아 전처리 없이} | 제 4 세대({r:3-bottle system}) · 제 5 세대({r:2-bottle system}) / {n:4,5세대만 권장} | {n:제 6 세대 = PLV 접착시엔 쓰지 말아라} / {n:7세대 = adhesive type 에서는 권장하지 않는다는 걸 기억} / p.15 필기는 '4~6세대를 사용' ↔ p.23 필기 '4,5세대만 권장' | —
+R: **수복물 재료(도재)** | {n:지르코니아(코어 도재) = 아직까지는 retentive type이라고 보는 게 좋음} / {n:p.29 증례 = retentive type(지르코니아) — retentive type, 7세대 이런 것 써도 괜찮음} | {n:(PLV기준) 유리형 도재 전처리가 핵심}(lithium disilicate · Emax — 불산 → silane coupling agent) / 지르코니아보다는 lithium disilicate가 투명도·접착 등에서 PLV에 더 나음 | {n:지르코니아 도재로는 adhesive type을 제작하지 않음} / {n:all ceramic이라고 해서 무조건 심미적이라고 할 수 없음} | —
+R: **중합** | {n:retentive를 쓰는 metal crown 등은 어차피 광중합이 안 되기 때문에 자가중합} | {n:이중중합을 가장 잘 쓰는 건 porcelain laminate(광중합이 매우 중요)} / {n:다른 해 필기 — PLV는 주로 광중합} | {n:Maryland bridge(adhesive)도 wing metal에 광이 안 들어가 자가중합이나 다른 옵션} | —
+R: **치관 높이(증례)** | {n:임상적으로 3mm height는 되어야 retentive type cement에 의존} | {n:3mm 채 안 되면 레진 시멘트(chemical bonding)} | {n:Crown height가 너무 낮은 경우 retentive라고 해도 chemical의 도움을 받아야} | —
+N: 보는 법: 보기 하나(보철물·시멘트·기전·세대·재료)를 보고 같은 행에서 유지형 ↔ 접착형 칸을 바로 고름 — 25 여인성 2문항({jb:R02} 보철물 행 · {jb:R03} 시멘트 행)과 3Q 같은 교수 축(adhesive type 보철물 고르기 · adhesive type cement 고르기)이 모두 '어느 type인가' 꼴. 함정 = 이름은 레진 시멘트인데 retentive(7세대) · 접착형인데 자가중합(Maryland) · all ceramic인데 retentive(지르코니아). [[RBR:3]] [[RBR:15]] [[RBR:25]]
 
 #TBL 유지형 수복 vs 접착형 수복 | k=RBR | src=[[RBR:1]] [[RBR:3]] [[RBR:4]] [[RBR:7]] [[RBR:8]] [[RBR:15]]
 H: 구분 | 종류·대표 수복물 | 시멘트 | 유지 방식(필기) | 프렙·장단점(필기)
@@ -494,6 +566,22 @@ R: **Bar attachment(Dolder·Hader)** | Bar attachment (Dolder bar) · Hader bar 
 R: **심미적인 총의치** | 심미적 조화 고려사항 / Occlusal plane = camper's line ? / 발음 · Lip support, Stability( Not move) / 자연스런 의치상 형성 ; 채색 | ① 치아 크기와 형태 ② 치아 색상 ③ {r:치아 위치} ④ 배경 | {n:치아 위치도 심미에 결정적 · 교합평면을 차트에 기록} | —
 N: 변형 대비: 기출 11문항 전부 시험 열에 · 목록 나열 축(서베이어 5 · 환자 평가 7 · Staubi 7줄)은 한 줄 빈칸·순서로 · 사진 이름 축은 같은 단원 다른 사진(Sterngold · Dalbo · Dolder · Hader). [[RPD:18]] [[RPD:20]]
 
+#TBL 총정리표 목록 나열 — 슬라이드 목록 머리·개수·차례 한눈에 | k=RPD | sum=1 | src=[[RPD:3]] [[RPD:4]] [[RPD:5]] [[RPD:9]] [[RPD:11]] [[RPD:12]] [[RPD:13]] [[RPD:15]] [[RPD:16]] [[RPD:17]] [[RPD:18]] [[RPD:27]] [[RPD:30]] [[RPD:31]]
+H: 목록 머리(슬라이드) | 쪽 · 개수 | 차례대로(슬라이드 글) | 함정·구별 · 필기 | ★ 시험
+R: **서베이어의 기능** | p.3 · {r:5} | ① {r:삽입로 결정} ② 인접면 형성 ③ {r:적절한 언더컷} ④ 최대 {r:풍융부} 표시 : 과도한 릴리프 금지 ⑤ 재장착 참고점 | 넷째 줄은 '최대풍융부 표시'에 '과도한 릴리프 금지'까지 한 줄 | {jb:P01}(25·24·23 나열)
+R: **클래스프 위치 조정** | p.4 · 2 | {r:하방}, {r:후방} | 같은 쪽 Modified Akers clasp – 기준 숙지 / {n:Cervical에 위치해야 심미적} | —
+R: **Bar clasp : 적절한 형태 숙지할 것** | p.5 · 3 | ① {r:입술선이 높은 경우} ② 상악 {r:제1, 2 소구치}에 심미적 ③ 연결부는 지대치 {r:1-2개 치아 후방부}가 심미적 | 20년 물음 머리는 '클라스프를 가철성 국소의치에 부여하는 심미적 방법' — 답은 이 세 줄 | {jb:P10}(20 열거)
+R: **Combination clasp : 실제보다 직경 작게 보임** | p.9 · 2 | ① Casting + wrought wire clasp ② {r:더 작은 직경}, {r:둥근 단면}(빛 반사 감소) | 20년 'wrought wire가 심미적인 이유'의 답 = ②줄 | {jb:P08}(22 서술 — 구성요소와 특징) / {jb:P11}(20 서술 — wrought wire가 심미적인 이유)
+R: **의치상 변연과 심미 · 인공치 심미** | p.11 · 2 / p.12 · 3 | 의치상 — ① 순측 변연의 조절 : 의치상 말단 위치 ② {r:색소침착, 착색} 시도 / 인공치 — ① 인접 자연치와 형태, 크기, 색조, 모양 비슷 ② 착색 가능 ③ 광중합 레진 이용한 수정-{r:microfilled resin} | {n:인공치는 wax denture try-in 때 체크} / {n:착색 페인트는 heat cure 전} | —
+R: **그외의 심미적 고려사항 – 총체적 환자 상태 평가** | p.13 · {r:7} | ① 환자의 심미적 요구 ② 환자의 기대 수준 ③ 비 정상적 잇몸 상태 ④ 비정상적 환자 요구, 기대수준 ⑤ 가능한 정도 환자와 상의필요 ⑥ {r:기능과 심미의 타협} ⑦ 충분한 {r:기록과 설명} | 필기 "설명하면 졸릴 것 같으니 읽어보세요~" 쪽인데 네 해 출제 / 머리가 다른 목록 — p.17 선택시 고려사항 5 · p.30 심미적 조화 고려사항 4 | {jb:P02}(25·24·22·21 나열)
+R: **회전 삽입로를 이용한 국소의치** | p.15 · 3 | ① {r:전치부 클래스프 생략} 방법 ② 임상, 기공과정 숙련 필요 ③ {r:치아지지}에만 사용 | {n:요즘 아무도 사용하지 않음} | —
+R: **국소의치 attachment – 종류** | p.16 · 4 | ① 정밀형 : {r:0.01mm} 정밀성, 특수금속 ② 반정밀형 : 주조, 경제성, 제작용이, 다양한 합금사용 ③ 치관내-탄성, 비탄성 ④ 치관외-탄성, 비탄성 | {n:치관외를 많이 사용함} / {n:치관내는 잘못 하면 치수 침범} | —
+R: **Attachment – 선택시 고려사항** | p.17 · 5 | ① 수복물에 필요한 기능 고려 ② 해부, 개인적, 생역학적 필요성 : {r:짧은 치아(X)} crown lengthening ③ 기공사의 숙련도, 비용 ④ 장기적인 유지 관리면, 위생 고려 ⑤ {r:심미적인 면} | 머리가 다른 목록 — p.13 총체적 환자 상태 평가 7 / {e:{n:attachment는 높이가 가장 중요하다.}(25년도에도 강조함)} | —
+R: **Staubi P. – Classification of attachments** | p.18 · 7줄(class 1a~6) | ① class 1a Solid rigid, {r:nonresilient} ② class 1b Solid rigid, {r:lockable with U-pin or screw} ③ class 2 {r:Vertical} resilient ④ class 3 {r:Hinge} resilient ⑤ class 4 {r:Vertical and hinge} resilient ⑥ class 5 {r:Rotational and vertical} resilient ⑦ class 6 {r:Universal omniplanar} | 1a·1b 둘 다 Solid rigid — 1b만 lockable with U-pin or screw / 숫자가 커질수록 움직일 수 있는 범위가 커짐(JB 해설) / p.19 Mensor(1973) Coronal · Radicular · Accessory({n:문제 안냄}) | {jb:P04}(25·24·23·22·21 나열)
+R: **Stern ERA att. – Retention Cap Color Code** | p.27 · 4 | ① White – {r:light} ② Orange – {r:moderate} ③ Blue – {r:heavy} ④ Grey – {r:very heavy} | {n:검정색 = 기공용} / {n:임상에서 가장 retention이 센 것은 회색 — 검은색 아님(26 필기)} | {jb:P05}(25 사진 이름 · 기공소에서 사용하는 것 · retention 강한 순서 / 24 사진 이름)
+R: **심미적인 총의치 – 심미적 조화 고려사항** | p.30-31 · 4 | ① 치아 크기와 형태 ② 치아 색상 ③ {r:치아 위치} ④ 배경 | 머리가 다른 목록 — p.13 총체적 환자 상태 평가 7 / {n:치아 위치도 심미에 결정적} | —
+N: 곽재영 교수 꼴 = 슬라이드 목록 나열(25·24년 각 다섯 문항 중 셋 — 서베이어의 기능 · 총체적 환자 상태 평가 · Staubi 분류) — 머리 → 개수 → 차례로 외움 · 기출 없는 목록(클래스프 위치 조정 · 회전 삽입로 · attachment 종류·선택시 고려사항 · 총의치 조화 고려사항)도 같은 꼴로 바꿔 물을 수 있음. [[RPD:13]] [[RPD:17]] [[RPD:30]]
+
 #TBL 클래스프를 심미적으로 — 방법별 비교 | k=RPD | src=[[RPD:4]] [[RPD:5]] [[RPD:6]] [[RPD:7]] [[RPD:8]] [[RPD:9]] [[RPD:14]] [[RPD:15]] [[RPD:25]]
 H: 방법 | 슬라이드 | 어디서·어떻게 | 필기: 주의·단점 | 기출
 R: **클래스프 위치 조정** | 클래스프 {r:위치} 조정 : {r:하방}, {r:후방} | {n:cervical(최대풍융부 아래)에 — 입술이 덮음} | 언더컷은 occlusal 1/3인데 클래스프를 cervical 1/3에 만들면 발치겸자 | —
@@ -572,6 +660,16 @@ R: **지대치·레스트** | 레스트 시트 위치변경 – 심미적인 위
 R: **필기 강조** | {n:wax denture try-in 때 인공치 체크} / {n:착색 페인트는 heat cure 전} / {n:환자가 예쁘다고 해야 — 차트에 기록} / {e:{n:가공치·잇몸 색도 생각보다 중요한 요소(25년도에도 강조함)}} / {n:환자가 원하는 것 — 정상 범위 안에서(26 필기)} | {n:치아 위치도 심미에 결정적 · 교합평면을 차트에 기록해두기!!!} / {n:입 벌릴 때 각도·경사 · 발음으로 정상 위치 · 입술 다문 모습도(26 필기)} | —
 N: 변형 대비: 환자 평가 7(21·22·24·25년)의 '옳지 않은 것' 보기에 총의치 조화 고려사항 4를 섞을 수 있음 — 머리(총체적 환자 상태 평가 vs 심미적 조화 고려사항)로 가름. [[RPD:13]] [[RPD:30]]
 
+#TBL Retention 색 — Stern ERA cap vs Hader bar clip | k=RPD | src=[[RPD:27]] [[RPD:29]]
+H: 항목 | Stern ERA att.(p.27) | Hader bar(p.29) | 기출
+R: **슬라이드** | Retention Cap Color Code: White – {r:light} · Orange – {r:moderate} · Blue – {r:heavy} · Grey – {r:very heavy} / Retention Ring Pattern – cast with crown | 그림 라벨 Metal Housing · Clips | {jb:P05}
+R: **색과 retention** | {n:채도 점점 짙은 색이 retention이 세다} / {n:흰색 주황색 파랑색 회색 검정색 순} | {n:얘도 색 따라 리텐션 다름} / {n:흰색에서 빨간색으로 갈수록 retention이 강해진다(26 필기)} | {jb:P05}(25 retention 강한 순서)
+R: **임상에서 가장 센 것** | {n:회색 — 검은색 아님(26 필기)} | — | {jb:P05}(25 환자에게 사용하는 것 중)
+R: **검은색** | {n:기공용 — 탄성이 하나도 없는 딱딱한 플라스틱(26 필기)} / {n:섬뜩한 일 — 기공용 어태치먼트를 껴서 가져옴} | {n:검은색 끼워져 있으면 기공문제} / {n:검은색은 기공용} / {n:기공시 끼고 나중에 빼버려야 한다} | {jb:P05}(25 기공소에서 사용하는 것)
+R: **환자에게** | {n:환자가 못 빼겠다 하면 옅은 색으로 바꿔 주기} | — | —
+R: **유지** | Retention Ring Pattern – cast with crown | {n:언더컷 + 플라스틱 클립으로 리텐션(똑딱 단추처럼)} | —
+N: 변형 대비: 25년 ERA 꼴(기공소에서 사용하는 것 · retention 강한 순서)을 같은 단원 Hader clip 색으로 바꿔 물을 수 있음 — 두 쪽 모두 검은색 = 기공용 · 임상 가장 센 색은 ERA 회색. [[RPD:27]] [[RPD:29]]
+
 #TBL 전체정리표 Esthetic smile — 강의 전체 | k=SMI | sum=1 | src=[[SMI:1]] [[SMI:4]] [[SMI:7]] [[SMI:10]] [[SMI:12]] [[SMI:14]] [[SMI:16]] [[SMI:18]] [[SMI:20]] [[SMI:22]] [[SMI:23]] [[SMI:25]] [[SMI:27]] [[SMI:29]] [[SMI:31]] [[SMI:35]] [[SMI:38]] [[SMI:43]] [[SMI:45]] [[SMI:46]]
 H: 항목 | 핵심(슬라이드) | 외울 목록·수치 | 필기 요점 | ★ 시험
 R: **교정 치료의 목표** | ① to establish a {r:functional} dento-skeletal complex ② to achieve optimal {r:soft tissue aesthetics} | 한류 평균 미인 얼굴(얼굴 사진 3 — 고대 안암병원 성형외과 이승철 교수) | function 좋으면서도 facial aesthetic이 예쁜 얼굴 / 평균적인 얼굴과 미인의 얼굴은 매우 다름 / 한국인 얼굴은 중국·일본과도 다름 | —
@@ -637,10 +735,10 @@ N: 필기 "활짝 웃는건 lip elevation에 따라 다르게 나타난다."(p.1
 
 #TBL Aesthetic smile 8가지 component — 사진 표시 · 세부 쪽 요점 | k=SMI | src=[[SMI:18]] [[SMI:19]] [[SMI:23]] [[SMI:24]] [[SMI:25]] [[SMI:27]] [[SMI:28]] [[SMI:29]] [[SMI:30]]
 H: 번호 | Component(p.18 라벨) | 사진 표시(p.18) | 슬라이드 요점(세부 쪽) | 기출
-R: 1 | {r:Incisor & gingival display} | 두 가로선 사이 세로 화살표 | Upper lip : length and elevation · Vertical maxillary and dentoalveolar height · Incisor inclination and crown height / 정상 Relaxed {r:2-4 mm} · Smile gingival {r:1-2 mm}(p.19-20) | {jb:S01}
+R: 1 | {r:Incisor & gingival display} | 두 가로선 사이 세로 화살표 | Upper lip : length and elevation · Vertical maxillary and dentoalveolar height · Incisor inclination and crown height / 정상 Relaxed {r:2-4 mm} · Smile gingival {r:1-2 mm}(p.19-20) / → 다음 쪽 Causes of gummy smile 4(p.22) | {jb:S01}
 R: 2 | {r:Upper lip curvature (Smile type)} | 윗입술 선 + 가운데 위 화살표 | Muscle-driven position · might not be affected by orthodontic treatment / Depend on the position of mouth corner(upward/straight/downward)(p.23) | {jb:S01}
 R: 3 | {r:Smile symmetry} | 가로선 + 세로 정중선 | Parallelism of the commissural and pupillary lines(p.24) | {jb:S01}
-R: 4 | {r:Smile arc} | 상악 절단연을 잇는 곡선 | Attrition or Over-intrusion of the max. incisors · Cant of occlusal plane · Incisor inclination · Oral habit(p.25) | {jb:S01}
+R: 4 | {r:Smile arc} | 상악 절단연을 잇는 곡선 | Attrition or Over-intrusion of the max. incisors · Cant of occlusal plane · Incisor inclination · Oral habit(p.25) / Guideline for Setting of the Smile Arc (Insignia) 3 · Br. Position Deep bite {r:4.5–5.5mm} · Open bite {r:6.5–7.5mm}(p.26) | {jb:S01}
 R: 5 | {r:Buccal corridor} | 양쪽 입꼬리 안쪽 세로선 | Ext. vs Non-ext., Maxillary expansion, Arch form / AP position of the maxilla relative to the lip drape / Excessive transverse lip extension in smiling(p.27) | {jb:S01}
 R: 6 | {r:Frontal Occlusal plane}(JB 답 Occlusal frontal plane) | 가로선 한 줄 | a line running from the right canine tip to the left canine tip(p.28) | {jb:S01}
 R: 7 | {r:Dental components} | 치아마다 장축 선 | size, shape, color, alignment, tip of the teeth · midline/arch symmetry(p.29) | {jb:S01}
@@ -707,6 +805,15 @@ R: **Cementation** | {r:Adhesive type} · {r:Resin cement} | 처리할 면 2: �
 R: **임상 증례(Clinical Case)** | 사진(p.14-19) · At a dental laboratory | {n:뒷면까지 깔끔하게 prep하려면 training이 필요} / {n:기공물은 뒤쪽이 비춰보일정도로 얇게} | {n:black trangle이 더 가려지면 환자가 좋아했을 듯} | —
 N: 출처 — 26 여인성 PPT p.1-19(25 같은 강의 파일 없음 — 22·23 이창하 'Laminate를 이용한 전치부 심미수복' 자료는 받은 자료에 없음) · 시험 열 = 22년 이창하 세 문항({jb:L01} 26 근거 없음 · {jb:L02} 그림만 26 · {jb:L03} 첫 줄만 26).
 
+#TBL 총정리표 PLV = Adhesive type — 보기 낱말 하나가 PLV 것인가(같은 교수 금속-도재·Resin Bonded 낱말과 가르기) | k=LAM | sum=1 | src=[[LAM:2]] [[LAM:3]] [[LAM:12]] [[LAM:13]] [[MCP:2]] [[MCP:3]] [[MCP:4]] [[RBR:1]] [[RBR:3]] [[RBR:4]] [[RBR:5]] [[RBR:19]]
+H: 축 | PLV — 이 강의(26) | 보기로 섞이는 다른 강의 낱말 | 갈리는 까닭(필기) | ★ 기출·예상
+R: **형성 type · 유지** | Tooth preparation {r:Adhesive type}(p.3) / Cementation {r:Adhesive type}(p.13) | 금속-도재: {n:대부분의 complete crown은 adhesive type가 아니라 retentive type} [[MCP:4]] / {n:metal crown은 접착제의 chemical bonding에 의존하지 않고 form 자체의 parellelism 등에 의존} [[MCP:3]] | {n:porcelain laminate veneer도 prep을 생각해 봐도 resistance form이 없고 cement로 유지} [[RBR:3]] / {n:Adhesive type의 고정성 보철 = laminate veneer} [[RBR:4]] | 예상 옳은 것 ① 「retentive type」 ×
+R: **마취** | {r:Unnecessary anesthesia}(p.3) / {e:{n:중요한 건 enamel bonding이기 때문에 마취가 필요없다}} | Resin Bonded: {n:Vital tooth의 prep은 마취부터 시작} [[RBR:4]] | {n:adhesive type은 마취 시행하지 않음(∵ Enamel상에서 삭제)} [[RBR:4]] / {n:adhesive type prep 중 환자가 시리다고 하면 dentin이 노출된 것} [[RBR:5]] | 예상 빈칸 (3) {r:Unnecessary}(상) / 예상 옳은 것 ② 「마취가 꼭 필요」 ×
+R: **margin · 붙는 면** | {r:Enamel margin}(p.2) · {r:Enamel bonding}(p.3) / {e:{n:dentin에는 안 붙는다}} | Resin Bonded 퀴즈: bonding agent는 enamel/dentin/pulp 중 어디에 잘 붙는 게 좋을까? → 정답 Enamel [[RBR:4]] | {n:상아질 접착제가 7세대까지 나왔어도 결론적으로 Enamel bonding이 훨씬 강력} / {n:특히 border line은 반드시 enamel bonding} [[RBR:4]] | {jb:L03} 22 금기증 첫 줄 {r:Hardly enamel bonding} / 예상 옳은 것 ⑤ 「dentin」 ×
+R: **재료** | Materials ① {r:Lithium disilicate glass} ② {r:Feldspathic porcelain}(p.12) / {n:재료는 lithium disilicate 만 쓴다} | 금속-도재 Materials 4: ① {r:Gold alloy} ② {r:Metal-ceramic; feldspathic porcelain} ③ {r:Lithium disilicate} ④ {r:Monolithic zirconia} [[MCP:2]] | {n:지르코니아 도재로는 adhesive type을 제작하지 않음} / {n:지르코니아는 아직 retentive type으로 보는 게 좋음} [[RBR:19]] | 예상 옳은 것 ④ 「Monolithic zirconia와 Gold alloy」 × / 낱말: PLV = Lithium disilicate glass · 금속-도재 = Lithium disilicate
+R: **시멘트 · 면 처리** | {r:Resin cement} → ① {r:Tooth surface} ② {r:Restoration surface}(p.13) / {n:포세린은 불산 etching 후 silane 처리} | Resin Bonded 접착제 5가지: ① Zinc phosphate cement ② Zinc polycarboxylate cement ③ Gi cement ④ Rmgi cement ⑤ Composite Resin cement [[RBR:1]] | {n:이 중 retentive type이 아닌 접착형은 레진 시멘트밖에 없음} [[RBR:1]] / {n:PLV 접착시엔 6세대는 쓰지 말아라} [[RBR:23]] | 예상 옳은 것 ③ 「Cementation은 adhesive type으로 resin cement를 쓴다」 ○(정답)
+N: 보는 법: 보기 낱말 하나를 이 표의 행에서 찾아 PLV 칸(○)인지 다른 강의 칸(×)인지 가름 — 같은 교수 여인성 꼴(고르기 객관식 · 빈칸 — 25 Resin Bonded 2문항 = 'Adhesive type인 것'·'Adhesive type cement' 고르기)이 '어느 type인가' 축. 형성 목록 6의 다른 강의 낱말은 아래 '형성 목록' 표. 예상 = 이 강의 예상문제(옳은 것 고르기 · 빈칸).
+
 #TBL 절단부 단면 그림 셋 — 26 p.8 그림 자리와 22년 JB 이름 | k=LAM | src=[[LAM:8]]
 H: 26 p.8 그림 자리 | 22년 문제 그림 | 이름(JB 답) | 그림 모양(화살표 자리) | 필기 풀이
 R: **위 왼쪽** | C | {r:Feather edge} | 순면만 덮고 절단 끝에서 끝남 | —
@@ -752,6 +859,22 @@ R: **설면 삭제** | Lingual axial reduction / Lingual reduction for {r:occlus
 R: **인접면·절단 bevel** | Proximal reduction: {r:L₀} bur · convergence angle of {r:6°} | {r:Incisal bevel for aesthetics} | 인접면 bur = 구치부와 같은 L₀ | —
 R: **완성 확인·임상 전후** | Finished preparation for metal ceramic restoration → Check room for {r:aesthetic porcelain build-up} | marginal depth · mesio-distal paralleling · half moon shape | {n:심미적으로 하면 #12처럼 티가 덜 남 · #13은 티가 많이 남} | —
 N: 출처 — 26 여인성 PPT p.1-38(p.1 표지 · p.8 = p.9 가린 판 · p.19 = p.18 흐린 판 · p.37 흔들린 사진) · 25 자료 없음(26 새 강의) · 이 강의 JB 기출 없음 — 시험 열 '관련'은 '심미수복재료 – 도재' 강의 24년 문항(같은 주제).
+
+#TBL 총정리표 수치·bur — 값 하나·bur 하나가 어느 면·단계인가(#25 vs #12) | k=MCP | sum=1 | src=[[MCP:7]] [[MCP:9]] [[MCP:10]] [[MCP:12]] [[MCP:13]] [[MCP:23]] [[MCP:25]] [[MCP:28]] [[MCP:29]] [[MCP:30]] [[MCP:31]] [[MCP:32]] [[MCP:33]] [[MCP:34]]
+H: 값·bur | 구치부 #25(Maxillary premolar) | 전치부 #12(Maxillary lateral incisor) | 함정·구별
+R: **{r:1.2–1.5 mm}** | Finished depth orientation groove: functional cusp, 1.2–1.5 mm reduction [[MCP:9]] | — | 같은 슬라이드 non-functional cusp = 0.8–1.0 mm / 전치 Incisal reduction = 1.5–2.0 mm
+R: **{r:0.8–1.0 mm}** | Finished depth orientation groove: non-functional cusp, 0.8–1.0 mm reduction [[MCP:9]] | Labial reduction: 0.8–1.0 mm of heavy chamfer margin [[MCP:30]] | 기능 교두 1.2–1.5 ↔ 비기능 교두 0.8–1.0 / 순면 heavy chamfer 0.8–1.0 ↔ 설면 축면 chamfer 0.3–0.5
+R: **{r:0.7–0.8 mm}** | Buccal reduction: 2-plane reduction, {e:0.7–0.8 mm of depth} [[MCP:12]] | Preparation of the depth orientation grooves — 0.7–0.8 mm of depth [[MCP:23]] | {n:cervical 1.5mm는 현실적으로 어려워 보통 0.7-0.8mm} / {n:metal 0.2-0.3mm + porcelain 0.5mm}
+R: **{r:1.5–2.0 mm}** | — | Incisal reduction: 1.5–2.0 mm reduction by 10G or 5RG bur [[MCP:25]] | 구치 functional cusp 1.2–1.5 mm보다 큼
+R: **{r:0.3–0.5 mm}** | — | Lingual axial reduction: 0.3–0.5 mm chamfer [[MCP:31]] | 순면 = 0.8–1.0 mm heavy chamfer / 설면 축면 = 0.3–0.5 mm chamfer
+R: **{r:6°}** | — | Proximal reduction: convergence angle of 6° [[MCP:34]] | 인접면 bur = 구치·전치 모두 L₀ [[MCP:13]] [[MCP:33]]
+R: **{r:10G}** | Depth orientation groove: non-functional cusp, functional cusp bevel [[MCP:7]] / Finished depth orientation groove [[MCP:9]] / Occlusal reduction [[MCP:10]] | Incisal reduction — 10G or 5RG [[MCP:25]] | 교합면(구치) = 10G / 절단(전치) = 10G or 5RG
+R: **{r:5RG}** | Buccal reduction: depth orientation groove → 2-plane reduction [[MCP:12]] | Preparation of the depth orientation grooves [[MCP:23]] / Incisal reduction — 10G or 5RG [[MCP:25]] / Labial reduction [[MCP:28]] / Axial reduction [[MCP:29]] / Lingual axial reduction [[MCP:31]] | 설면 축면 = 5RG ↔ 설면 = football-shaped diamond bur
+R: **{r:L₀}** | Proximal reduction: L₀ bur [[MCP:13]] | Proximal reduction: L₀ bur [[MCP:33]] | 인접면 bur = 구치부와 같은 L₀
+R: **{r:football-shaped diamond bur}** | — | Lingual reduction: football-shaped diamond bur [[MCP:32]] / Lingual reduction for occlusal clearance [[MCP:33]] | 설면(Lingual reduction)만 / 인접면 = L₀ / 설면 축면 = 5RG
+N: 보는 법 — 앞 '단계별 삭제량·bur' 표가 단계 → 값이면, 이 표는 값·bur → 어느 면·단계(역방향). '옳지 않은 것' 보기가 값·bur를 다른 면 것과 맞바꿀 때 한 행에서 갈림.
+N: 슬라이드 수치·bur 라벨만(그림 위 bur 상자 글 — 쪽 그림 확인) · Incisal bevel for aesthetics [[MCP:34]]은 bur 사진만(라벨 없음) · 필기 수치(metal 0.2-0.3 · porcelain 0.5 · 최소 1mm · 2mm)는 '금속-도재 두께와 opaque porcelain' 표.
+N: 이 강의 JB 기출 없음(26 새 강의) — 예상 꼴 = 빈칸(수치)·옳지 않은 것/옳은 것(값·bur 맞바꾸기 — 여인성 3Q 고르기·빈칸 꼴).
 
 #TBL 단계별 삭제량·bur — 구치부(#25) vs 전치부(#12) | k=MCP | src=[[MCP:6]] [[MCP:7]] [[MCP:9]] [[MCP:10]] [[MCP:11]] [[MCP:12]] [[MCP:13]] [[MCP:14]] [[MCP:15]] [[MCP:22]] [[MCP:23]] [[MCP:25]] [[MCP:28]] [[MCP:30]] [[MCP:31]] [[MCP:32]] [[MCP:33]] [[MCP:34]] [[MCP:35]] [[MCP:36]]
 H: 단계 | 구치부 #25(Maxillary premolar) | 전치부 #12(Maxillary lateral incisor) | bur
