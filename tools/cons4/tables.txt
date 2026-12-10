@@ -4,7 +4,7 @@ R: **근관계의 복잡성** | Files only touch {r:50 to 65%} of root canal sur
 R: **Goal of Root Canal Irrigation** | Remove the {r:various component} from the root canal space to reduce {r:pulpal and periapical inflammation} | 제거 대상 3: ① {r:Biofilm} (Live&Dead) ② {r:Necrotic tissue} ③ {r:Smear Layer} (Mixed) | {n:사균 잔사도 염증 원인} / {n:smear layer는 dentinal tubule을 막음} | —
 R: **Classic Concept** | Vibrating Device 4: Piezon Master 700 + ESI tip · ENDOSONIC Blue · EDDY · Endo Activator | Mode of Action = {r:Streaming Action} / 고속 촬영 ◎A사 · ◎B사 · ◎C사 · ◎Project(500 μm · 20배 저속 재생) | {n:기포 = 포획된 gas bubble일 수 있음} / {n:기포가 보인다고 cavitation 단정 금지} / {e:{n:debris 제거를 주도하는 기전 구분}}(26 강조) | —
 R: **Boundary Layer** | {r:Region near a solid boundary where fluid velocity becomes low} / Streaming may still {r:not be sufficient} to detach 'small' particles in the boundary layer | Moving instrument: Speed near wall {r:(<<V)} / Bubbles: Speed {r:(~rf, ↑)} | {n:실제로 일을 하는 기포를 만드는 것이 새 세정의 핵심} | —
-R: **Phase Change from Water to Vapor** | Phase diagram: 물질은 {r:온도, 압력}에 따라 액체, 기체, 고체 상태로 존재함 | {r:Path 1: heating → boiling} — vapor (1atm, 100°C) / {r:Path 2: depressing → cavitation} — vapor ({r:0.03 atm}(진공), 상온) / H₂O 상도 221.2 · 1.013 · 0.006 bar · 0.01 · 100 · 374.12 °C | {n:근관 안은 온도를 못 올림 → 압력파로 감압} | —
+R: **Phase Change from Water to Vapor** | Phase diagram: 물질은 {r:온도, 압력}에 따라 액체, 기체, 고체 상태로 존재함 | {r:Path 1: heating → boiling} — vapor (1atm, 100°C) / {r:Path 2: depressing → cavitation} — vapor ({r:0.03 atm}(진공), 상온) / H₂O 상도 221.2 · 1.013 · 0.006 bar · 0.01 · 100 · 374.12 °C {f:IRR:8@15,22,87,60=Phase diagram H2O — Path 1 · Path 2} | {n:근관 안은 온도를 못 올림 → 압력파로 감압} | —
 R: **Bubble generation** | Weak pressure wave → {r:gas bubbles} or nothing in degassed water / Strong pressure wave → {r:gas + vapor bubbles} or {r:vapor bubbles in degassed water} | 기준선 1 atm · {r:0.03 atm} / Kim, J. Fluid Mech. (2014) | {n:degassing → vapor bubble 활동성↑(교수님 연구)} | —
 R: **Pressure Wave in Liquid** | Pressure waves by vibrating devices ({r:ultrasonic transducer}) | {r:Rarefaction} · {r:compression} · Pressure maximum · Zero · Pressure minimum · One cycle · Wavelength / Characteristics: {r:frequency} and {r:intensity} | {n:frequency = 반복 빈도} / {n:intensity = 에너지/진폭} | —
 R: **Cleaning Effects of Bubbles** | High speed visualization: Translation of oscillating {r:gas bubbles}(Kim 2009) · Collapse of {r:vapor bubbles}(Park 2021) | Applications: microfluidic·MEMS device · semiconductor · Optical assemblies | {n:산업 세정 원리를 근관 debris 제거에 도입} | —
@@ -59,8 +59,8 @@ N: 변형 대비 — 행으로(이 장비의 Actuation·MoA는?) · 열로(Risk�
 
 #TBL 세정 방식 — streaming(moving instrument) vs 기포(bubbles) | k=IRR | src=[[IRR:4]] [[IRR:5]] [[IRR:6]] [[IRR:7]] [[IRR:13]]
 H: 방식 | 그림 라벨 | 벽 옆 속도 | 한계·핵심(슬라이드) | 해당 장비 | 필기 풀이
-R: **Cleaning with moving instrument** | Moving instrument · Speed (V) · Boundary layer · biofilm | Speed near wall {r:(<<V)} | Streaming may still {r:not be sufficient} to detach 'small' particles in the {r:boundary layer} | Classic Vibrating Device = {r:Streaming Action} | 벽면 가까이에서 속도가 낮아 세정 한계 · 고압 세차 비유
-R: **Cleaning with bubbles** | Pressure waves · bubbles · biofilm | Speed {r:(~rf, ↑)} | — | Modern Insert free Device = {r:Cavitation} · {r:Shock Wave} | 압력파가 활성화한 기포가 벽면 부근에서 움직이거나 붕괴 → 미세 오염물을 떼어낼 가능성
+R: **Cleaning with moving instrument** | Moving instrument · Speed (V) · Boundary layer · biofilm {f:IRR:7@13.5,14.5,48,61=Cleaning with moving instrument} | Speed near wall {r:(<<V)} | Streaming may still {r:not be sufficient} to detach 'small' particles in the {r:boundary layer} | Classic Vibrating Device = {r:Streaming Action} | 벽면 가까이에서 속도가 낮아 세정 한계 · 고압 세차 비유
+R: **Cleaning with bubbles** | Pressure waves · bubbles · biofilm {f:IRR:7@50,14.5,85,61=Cleaning with bubbles} | Speed {r:(~rf, ↑)} | — | Modern Insert free Device = {r:Cavitation} · {r:Shock Wave} | 압력파가 활성화한 기포가 벽면 부근에서 움직이거나 붕괴 → 미세 오염물을 떼어낼 가능성
 N: Boundary layer 정의(p.6) = Region near a solid boundary where fluid velocity becomes low.
 N: 변형 대비 — 'boundary layer 안 small particles가 안 떨어지는 까닭' = 벽 옆 유속이 낮음(<<V) · '기포 세정의 벽 옆 속도' = ~rf · {n:새 세정의 핵심 = 유체 흐름 자체보다 실제로 일을 하는 기포}.
 
@@ -68,8 +68,8 @@ N: 변형 대비 — 'boundary layer 안 small particles가 안 떨어지는 까
 H: 구분 | 슬라이드 | 조건 | 결과·움직임 | 필기 풀이 | 쪽
 R: **Path 1** | {r:heating → boiling} | 물 (1atm, 상온) → vapor (1atm, {r:100°C}) | 끓는 비커 사진(Path 1 (heating)) | 근관 내 온도를 크게 올릴 수는 없음 | p.8-9
 R: **Path 2** | {r:depressing → cavitation} | 물 (1atm, 상온) → vapor ({r:0.03 atm}(진공), {r:상온}) | 감압 비커 사진(Path 2 (depressing)) | 상온 가까이서도 vapor bubble · 음압이 생기는 압력파를 이용 | p.8-9
-R: **Gas bubbles** | Weak pressure wave → gas bubbles(or nothing in degassed water) / Gas bubbles ({r:non-degassed water}) | 약한 압력파에서도 생김(골이 0.03 atm 위) / 강한 파에서는 gas + vapor | 작게 커졌다 작아짐 / 가는 기포 사슬(+132.5000 ms) / 근관에 갇힌 gas bubbles(p.51) | 보인다고 강한 물리적 세정은 아님 / 갇힌 gas는 흐름을 방해 | p.10 · 46-48 · 51
-R: **Vapor bubbles** | Strong pressure wave → gas + vapor bubbles(or vapor bubbles in degassed water) / Vapor bubbles ({r:degassed water}) | 강한 압력파(골이 {r:0.03 atm} 아래) | 점 → 큰 원 → 점 / 큰 하얀 덩어리(000.31 s) | 생성·팽창·수축·붕괴 / 더 활발한 수축·붕괴 → biofilm·잔사를 떨어뜨리는 동력 | p.10 · 46-48
+R: **Gas bubbles** | Weak pressure wave → gas bubbles(or nothing in degassed water) / Gas bubbles ({r:non-degassed water}) | 약한 압력파에서도 생김(골이 0.03 atm 위) / 강한 파에서는 gas + vapor {f:IRR:10@17,8.5,51.5,27=Weak pressure wave} | 작게 커졌다 작아짐 / 가는 기포 사슬(+132.5000 ms) / 근관에 갇힌 gas bubbles(p.51) | 보인다고 강한 물리적 세정은 아님 / 갇힌 gas는 흐름을 방해 | p.10 · 46-48 · 51
+R: **Vapor bubbles** | Strong pressure wave → gas + vapor bubbles(or vapor bubbles in degassed water) / Vapor bubbles ({r:degassed water}) | 강한 압력파(골이 {r:0.03 atm} 아래) {f:IRR:10@52,8.5,88.5,27=Strong pressure wave} | 점 → 큰 원 → 점 / 큰 하얀 덩어리(000.31 s) | 생성·팽창·수축·붕괴 / 더 활발한 수축·붕괴 → biofilm·잔사를 떨어뜨리는 동력 | p.10 · 46-48
 N: 교수님 논문 — Comparing cleaning effects of gas and vapor bubbles in ultrasonic fields(Ultrasonics Sonochemistry 76 (2021) 105618) · Collapse of vapor bubbles (Park et al, Ultrasonics Sonochemistry, 2021)(p.12).
 N: 변형 대비 — 'Path 2의 이름' = cavitation · '근관세척이 Path 2를 쓰는 까닭' = {n:근관 안 온도를 크게 올릴 수 없음} · 'degassed water에서 생기는 기포' = vapor bubbles · 'Weak pressure wave + degassed water' = nothing · RS with degassing vs without degassing(p.51) — {n:갇힌 비활성 gas를 줄이는 것도 중요}.
 
@@ -77,7 +77,7 @@ N: 변형 대비 — 'Path 2의 이름' = cavitation · '근관세척이 Path 2�
 H: 장비 | Actuation(p.72) | Mode of Action | 장비·구조(슬라이드) | 근거 연구(슬라이드) | 필기 풀이
 R: **GentleWave System** | {r:Microjet impingement} | {r:Cavitation}(p.13) / Fluid Dynamics · Acoustics · Chemistry(p.15) | Portable · touch pad · sterile "handpiece" · {r:Single use treatment kit} | 97% tissue debris / lower smear layer scores / free of tissue debris / 12 Month Success 97.3% | 치관측 연결·밀폐 필요 / {e:활성 기포의 역할에 주목}(26 강조)
 R: **SWEEPS (PIPS)** | {r:Pulsed laser} | {r:Shock Wave}(p.13) · Shock waves(p.72) | {r:Photon-Induced Photoacoustic Streaming} / SHEATH → SHEATH STRIPPED AWAY → TAPERED TIP | Er:YAG fiber-tip geometries(2012) / Penetration depth(MDA · EDDY · PUI · PIPS · SWEEPS) | 좁고 굽은 근관에 전달 가능성 / apical third 확증 보고 제한적
-R: **RINSE** | {r:High power ultrasonic transducer} | {r:Cavitation}(p.13) | Remotely generated Irrigation with Non-invasive Sound field Enhancement / Transducer · Ultrasonic horn · Acoustic reflector · Irrigation nozzle / {r:Single use handpiece component} | isthmus hydrogel · extrusion · curved · multi-root · chip SEM · Cleaning Efficacy | 교수님 연구 장비 · 최근 국내 도입 · vapor bubble
+R: **RINSE** | {r:High power ultrasonic transducer} | {r:Cavitation}(p.13) | Remotely generated Irrigation with Non-invasive Sound field Enhancement / Transducer · Ultrasonic horn · Acoustic reflector · Irrigation nozzle / {r:Single use handpiece component} {f:IRR:45@20,37,81.5,60=RINSE 구조} | isthmus hydrogel · extrusion · curved · multi-root · chip SEM · Cleaning Efficacy | 교수님 연구 장비 · 최근 국내 도입 · vapor bubble
 N: 세 장비 공통 = Insert free Device(p.13) · Summary Key feature = Insert-free type(p.72) · GentleWave와 RINSE의 장비 글 4줄은 넷째 줄만 다름(treatment kit for posterior or anterior cases ↔ handpiece component).
 N: 변형 대비 — 'laser로 압력파' = PIPS · '치관측 handpiece 안 초음파 음장' = RINSE · 'Microjet impingement + 세 원(Fluid Dynamics · Acoustics · Chemistry)' = GentleWave · Summary Cost: PIPS·Gentle waves high · RINSE Medium.
 
@@ -97,7 +97,7 @@ N: 변형 대비 — '97%' = 조직 debris 제거(p.19) ↔ '97.3%' = 12개월 S
 #TBL RINSE 연구 모형 — 조건·비교군·결과 | k=IRR | src=[[IRR:49]] [[IRR:50]] [[IRR:52]] [[IRR:53]] [[IRR:54]] [[IRR:55]] [[IRR:56]] [[IRR:58]] [[IRR:60]] [[IRR:62]] [[IRR:66]] [[IRR:68]] [[IRR:70]] [[IRR:71]]
 H: 실험 | 모형·조건(슬라이드) | 비교군 | 결과(슬라이드·그림) | 필기 풀이 | 쪽
 R: **PC model(simulated isthmus)** | Coronal reservoir 4×5.1×4 mm / Root canals {r:18 mm, #20/.04} / Isthmus {r:2×0.40×4 mm} / biofilm-mimicking hydrogel | SI · EA · UAI · RS | % removed hydrogel: {r:RS} 가장 높음 · UAI 다음 · SI·EA 낮음 | RS = 위 → 아래 · PUI/UAI = 아래 → 위 / 갇힌 gas를 줄이는 것도 중요 | p.49-52
-R: **irrigant extrusion** | Apical pressure {r:15 mmHg(~2 kPa)} / Needle ~300 μm (24 gauge) (not side-vented) / Velocity ~6 m/s | RS(Ultrasound · Irrigant jet) vs NI(30G side-vented · 3mm from WL · 3 mL/min) | Syringe 30 Gauge (side-vented) = 유출 흔적 / RINSE 30 Gauge = 거의 없음 | {e:NaOCl이 근단 밖으로 나오지 않도록 바늘 위치·분사압 유의}(26 강조) / 위험 0은 아님 | p.53-55
+R: **irrigant extrusion** | Apical pressure {r:15 mmHg(~2 kPa)} / Needle ~300 μm (24 gauge) (not side-vented) / Velocity ~6 m/s | RS(Ultrasound · Irrigant jet) vs NI(30G side-vented · 3mm from WL · 3 mL/min) | Syringe 30 Gauge (side-vented) = 유출 흔적 / RINSE 30 Gauge = 거의 없음 {f:IRR:55@12,24,69,67=Apical extrusion — Syringe vs RINSE} | {e:NaOCl이 근단 밖으로 나오지 않도록 바늘 위치·분사압 유의}(26 강조) / 위험 0은 아님 | p.53-55
 R: **Minimal Invasive Curved Root canal** | 만곡 단근관 taper {r:#20/0.02} · 근관 길이 11 mm / 입구 400 μm · 치근단부 200 μm / Calcipex 2 | SI(30-gauge side vented needle) · PSI(Endoactivator) · PUI(Irrisafe tip, #20/0.00) · Rinse | 영상 시간 SI 29s · PSI 23s 15 · PUI 1m 32s · Rinse 1m 27s 53 / 장면(사진): SI · PSI · PUI는 만곡부에 오염 물질 남음 / Rinse는 위·가운데가 밝게 비고 아래 만곡부는 아직 회색(PUI보다 옅음) | 삽입형 팁이 벽에 닿아 진동 약해짐 / {e:최소침습 근관형성과 세정 기술의 병행}(26 강조) | p.56-58
 R: **Multi-Root Canals** | 다근관 길이 {r:15 mm} / 입구 800~1000 μm · 치근단 300~400 μm / 12 배속 재생 | 오염전 근관 → 세정 영상 | {n:한 번에 여러 근관 세정}(영상) / 장면(사진): p.60 세정 영상은 대부분 밝고 한 근관 아래쪽만 아직 어두움 | Ca(OH)₂ 등 약제 제거 · 팁 삽입 없이 | p.59-60
 R: **Novel Evaluation Model** | Cavity · Curved canal · Wafer region / Well-Cleaned Area as the Root Canal–Exposed Region({r:200 μm}) / Dentinal Tubule Mimicking Chip | Calcipex · Syringe-needle · RINSE · Sonic irrigation - Endoactivator / Control · SI · PUI · RS | SEM: RINSE 구멍 뚜렷 / Cleaning efficiency: {r:RS} 최고 · Curved canal은 RS만 높음 | {e:활동성 vapor bubble이 작은 구멍 안쪽까지}(26 강조) | p.61-68
@@ -139,11 +139,11 @@ R: **What is MTA** | mineral trioxide aggregate | Tricalcium Oxide · Silicate O
 R: **Clinical Applications** | MTA 임상 응용 7(p.48 — p.91·95 다시) | Root end filling · Furcal perforation repair · {r:Extraradicular perforation} · Apexification · Internal resorptive defects · {r:Pulp capping} · pulpotomy | perforation 두 가지 · pulp 두 가지 빠뜨리지 않기 | {jb:L12}
 R: **천공 — 이상적 수복재** | 1993년도 S-J Lee & Torabinejad — Sealing ability of MTA for repair of lateral root perforations / "Perforation"은 endo 실패의 원인 | Ideal material 6: Bacteriostatic · Biocompatible · Provide an adequate seal · Promotes osteo- and cementogenesis · Can be replaced by new bone · Radiopaque | 사용 가능한 재료 7: Gutta-percha · Zinc Oxide Eugenol · Calcium Hydroxide · Cavit · Amalgam · Tricalcium Phosphate · Indium Foil | {jb:V03}
 R: **천공 수복 실험** | {u:백승호교수님 연구 at U Penn (1997)} / Furcation perforation 즉시 수복(barrier Calcium Sulfate or Collatape) | MTA = PMNs 2/4 · Abcess {r:0/4} · Foreign Body Giant Cells {r:0/4} · Capsulation {r:0/4} · {r:New Cementum} | 결론: Post > furcation · {r:Immediate > Delayed} · {r:Conventional > Surgical} · {r:MTA > Super EBA > Ketac Silver} / {e:{n:생체적합성·조직 재생 반응}}(26 강조) | —
-R: **천공 수복 술식** | Perforation Repair 모식도 | ① Measurement with {r:Paper Points} ② Selection of a {r:Plugger} ③ Placement of MTA(Moist cotton pellet) ④ {u:Setting 확인} | {n:MTA는 수분으로 경화 · 너무 얇으면 불안정} | —
+R: **천공 수복 술식** | Perforation Repair 모식도 | ① Measurement with {r:Paper Points} ② Selection of a {r:Plugger} ③ Placement of MTA(Moist cotton pellet) ④ {u:Setting 확인} {f:SFA:64@33,23.5,82,60=③ Placement of MTA} | {n:MTA는 수분으로 경화 · 너무 얇으면 불안정} | —
 R: **MTA 특장점** | MTA의 특장점(Torabinejad et al, 1993& 1995) | Sealing ability > amalgam, IRM, Super EBA / Excellent adaptation · Significantly less microleakage / Not adversely affected by {r:blood contamination} : {r:Hydrophilic nature} / Less cytotoxic · Osteogenic · Cementogenic | Microleakage 그래프 amalgam > EBA > MTA / {e:{n:특장점·MTA–dentin 계면 밀착}}(26 강조) | {jb:L10}(출혈에도 setting)
 R: **MTA 한계·개선** | Disadvantages… | {r:Difficult to manipulate} · {r:Difficult to apply} · {r:Extended setting time} → {r:Putty type MTA}로 단점 개선 | {e:{n:개선된 전달 시스템 활용}}(26 강조) / 변색의 단점 | —
 R: **경화시간** | Setting time | Amalgam 4min · Super EBA 9min · IRM 6min(+/- 30s) · MTA {r:2hrs 45min +/- 5min} | 경화촉진을 위해 {r:CaCl2} 첨가 → accelerated MTA(2008 J Endod) / {u:경화촉진제 사용 기성품 — 개봉후 → liquid {r:5 drops} → amalgamator trituration {r:30초} → 말랑말랑한 초기 점도} | —
-R: **측방·strip 천공** | Lateral perforation repair · Strip perforation시 MTA 충전 | 천공부 {r:MTA} + 근관 {r:GP cone} | {n:천공 발생 자체가 최종 실패는 아님} / 25년 strip perforation 원인(JB 답) = 근관 형성 중 치근이개부 방향 얇은 근관벽 과삭제 | {jb:L26}
+R: **측방·strip 천공** | Lateral perforation repair · Strip perforation시 MTA 충전 | 천공부 {r:MTA} + 근관 {r:GP cone} {f:SFA:94@24,26,74,47=Strip perforation시 MTA 충전 — Dangerous!!! · MTA · GP cone} | {n:천공 발생 자체가 최종 실패는 아님} / 25년 strip perforation 원인(JB 답) = 근관 형성 중 치근이개부 방향 얇은 근관벽 과삭제 | {jb:L26}
 R: **MTA apexification** | MTA Apexification — {r:수산화칼슘 apexification에 비해 장점} | Open Apex 성인 환자 → MTA 충전 → 1mo · 4mo → 5년 recall | 장점 문장은 JB 답(교과서): 수분 환경에서 경화(25판까지 '출혈이 있어도 setting')·apical plug / 기간 단축·높은 성공률 / calcium hydroxide 장기간 → 치근 약화·파절 | {jb:L10}
 R: **MTA obturation·premix 실러** | 최근 경향 MTA obturation(Bogen G & Kuttler S 2009 J Endod) → MTA를 Sealer 처럼 → {r:Endoseal MTA} pre-mix | Premixing injection type 실러 4: Calcium silicate based sealer · Premixing for inject type · {r:Setting with moisture} · {r:Single-cone or lateral compaction recommended} | MTA 적용 방법 4(JB 답 — 25 자료 기출 근거): MTA obturation · with open apex – immediate apexification · before & during surgery · for internal resorption | {jb:L13} {jb:L14}
 R: **Premix EndoCEM·One-Fil** | Premix regular type · Pre-mixed light type EndoCEM MTA · One-Fil putty injectable type | 근관이 과도하게 넓혀져있는 경우 → 엔도셈 Light / {u:80 size 이상 → MTA 주입} / C 형 근관 충전 | light type 2일뒤: {u:셋팅·채움은 아주 좋은듯 · 아주 강한 셋팅은 아닌듯} / {u:결론: 재료를 '잘' 사용} | {jb:L14}
@@ -191,10 +191,10 @@ N: 변형 대비: '임상적 기준 아닌 것'에 방사선 항목(PDL space)�
 #TBL 치유 판정 용어 — Rud 4분류와 success·survival·healing·healed·functional | k=SFA | src=[[SFA:14]] [[SFA:18]] [[SFA:20]] [[SFA:30]] [[SFA:36]] [[SFA:41]]
 H: 용어 | 슬라이드 | 증례·쪽 | 필기 풀이 | 기출
 R: **Complete healing** | Rud 4분류 1 | — | — | —
-R: **Incomplete healing (scar)** | Rud 4분류 2 · 이 경우는 실패가 아니라 scar! | 상악 전치 치료전 → 5년후 남은 투과상(p.16·17) | 모든 잔존 투과상이 지속 감염·실패는 아님 | {jb:L08} {jb:L16} {jb:L15}
+R: **Incomplete healing (scar)** | Rud 4분류 2 · 이 경우는 실패가 아니라 scar! | 상악 전치 치료전 → 5년후 남은 투과상(p.16·17) {f:SFA:16@10.5,13,96,62=치료전 · 치료 직후 · 5년후} | 모든 잔존 투과상이 지속 감염·실패는 아님 | {jb:L08} {jb:L16} {jb:L15}
 R: **Uncertain healing** | Rud 4분류 3 · 1 yr · 1 yr 8mo "uncertain" 판정! | re-endo 하악 대구치(p.19·20) | 짧은 추적의 잔존 병소를 곧바로 실패로 보지 않음 | —
 R: **Unsatisfactory healing (fail)** | Rud 4분류 4 — 넷 중 fail은 이것뿐 | — | — | —
-R: **Healing / Healed** | 'healed'(완치)는 아닌듯해서 'healing' 즉, 치유중! | #46 근관충전 직후 → 4년후 recall(p.30) | healing = 치유 진행 중 · healed = 완료 | {jb:L20}
+R: **Healing / Healed** | 'healed'(완치)는 아닌듯해서 'healing' 즉, 치유중! | #46 근관충전 직후 → 4년후 recall(p.30) {f:SFA:30@9,16.5,94,66=#46 근관충전 직후 → 4년후 recall} | healing = 치유 진행 중 · healed = 완료 | {jb:L20}
 R: **Survival** | 1 yr RC 그리고 … 8 yr RC 이정도면 성공아닐까?? → survival | #34 두번 재치료(p.33~36) / Ng 2011 2-10 yr survival 86 ~ 93% | 영상 치유가 완벽하지 않아도 통증 없이 유지·기능 | —
 R: **Functional** | 11년 Functional | #37 11년전 endo · 증상 없으나 mobility + buccal 뾰루지(p.37~41) | 완전 치유는 아니지만 발치하지 않고 기능 | —
 R: **Success** | primary root canal Tx success rate 68 ~ 85%(Ng 2007) | — | 영상상 완전 치유 — survival과 같지 않음 | {jb:L06}(보기 1)
@@ -242,14 +242,14 @@ N: 변형 대비: 제품 → 쓰임(넓은 근관 = light · C 형 근관) · re
 
 #TBL 전체정리표 근관치료와 치근단 수술의 치유에 영향을 주는 요인 — 치근의 형태 및 주위 환경 | k=SFB | sum=1 | src=[[SFB:2]] [[SFB:3]] [[SFB:4]] [[SFB:6]] [[SFB:7]] [[SFB:11]] [[SFB:17]] [[SFB:20]] [[SFB:22]] [[SFB:23]] [[SFB:28]] [[SFB:31]] [[SFB:54]] [[SFB:58]] [[SFB:67]] [[SFB:69]] [[SFB:77]] [[SFB:83]] [[SFB:90]] [[SFB:94]] [[SFB:101]] [[SFB:111]] [[SFB:112]] [[SFB:120]] [[SFB:123]] [[SFB:127]] [[SFB:130]] [[SFB:132]] [[SFB:139]] [[SFB:141]] [[SFB:145]]
 H: 항목 | 핵심(슬라이드) | 외울 목록·수치 | 함정·구별 | ★ 시험
-R: **성공·실패 요인 6** | 근관치료의 성공과 실패에 영향을 주는 요인 | ① 치아(치근)의 {r:morphology}(치아의위치 · 근관의 수 · 형태 및 폭경 · 근관의 석회화) ② 치아의 생활력(괴사조직의 불완전 제거 · 근관장 측정) ③ 치근단 병소의 유무 ④ 근관충전 방법(충전 level) ⑤ 감별진단 "POOR PAST" ⑥ 치아에 가해진 {r:스트레스}: Crack or VRF | 마무리(p.146): morphology · 스트레스 → {r:인접치아나 환경의 변화} | —
+R: **성공·실패 요인 6** | 근관치료의 성공과 실패에 영향을 주는 요인 | ① 치아(치근)의 {r:morphology}(치아의위치 · 근관의 수 · 형태 및 폭경 · 근관의 석회화) / ② 치아의 생활력(괴사조직의 불완전 제거 · 근관장 측정) / ③ 치근단 병소의 유무 / ④ 근관충전 방법(충전 level) / ⑤ 감별진단 "POOR PAST" / ⑥ 치아에 가해진 {r:스트레스}: Crack or VRF | 마무리(p.146): morphology · 스트레스 → {r:인접치아나 환경의 변화} | —
 R: **POOR PAST** | 과거 불완전한 것이 실패의 원인이라는 의미 부여 | {r:Perforation} · {r:Obturation level} · {r:Overfill} · {r:Root canal missed} · {r:Perio disease} · {r:Another tooth} · {r:Splitted tooth} · {r:Trauma} | 23년 '아닌 것' 꼴 — 보기 {r:overinstrumentation}(정답) / JB 답 표기 Obturation level(25판까지 Obturation) · Periodontal disease | {jb:L21}
 R: **과충전·과잉충전·저충전** | {u:Overfill vs. short filling} | 과충전 = apical stop 부적절 · master cone 잘못 선택 / 과잉충전 = GP cone 근단공 넘어 + 근관벽과 cone 사이 {r:틈새} / 저충전 = 하방 {r:빈공간} → 미생물 증식 | {n:과충전은 넘어갔어도 밀폐 유지 가능 ↔ 과잉충전은 내부 충전 불완전} / 다른 강의(Part1) 24년 '과충전 상황' 객관식 {jb:L11}의 원인 문장 = 과충전 정의(apical stop · master cone) | —
 R: **실패 시 계획** | 근관치료 실패시 치료 계획 수립 과정의 결론은? / '재치료'의 정의 | 결론: {r:재치료}(외과적 · 비외과적) · {r:발치} / 재치료법 선택 기준 7: 환자의 전신 상태 · 치아 상태 · 근관충전에 사용된 재료의 종류 · 병소의 크기 · {r:해부학적 구조와의 근접} · 환자의 협조도 · 치료 비용 | 재치료 = 근관충전 물질 {r:제거} → 다시 세정 및 성형 → 충전 | —
 R: **morphology 중 특별한 형태** | {u:치아(치근)의 morphology 중 특별한 형태!} / {u:파일 부러진 #46은 멀쩡한데..} / {u:분명 정상치아처럼 보이는데..} | 46/F #47 {r:vertical mobility ++} → 해당치아의 특이점은? → {n:발치한 치아는 치근이 완전히 나뉘지 않음} | {n:한 곳만 심한 골소실 = 치주만으로 설명 안 됨 → 치근 형태 의심} | —
 R: **C형 근관 발생률** | Incidence of C-shaped canal | Caucasian {r:8%}(Cooke & Cox 1979) / Lebanese 19%(Haddad 1999) / Burmese 22%(Gulabivala 2001) / Chinese {r:31.5%}(1988논문) / Korean {r:33%}(2004 IEJ) | {n:호발 = 하악 제2대구치 · 양측성 가능 — 그러나 항상 양측성은 아님(p.31)} | {jb:L24}
 R: **C형 근관 분류** | 종단면 vs 횡단면 · 종단면을 분류하기도 · 횡단면에 따른 분류 | 횡단면: {r:68% semi-colon} · 16% continuous · 16% separate(그림 C1~C5) / 종단면(Micro CT & 3-D reconstruction): 32% merging · 38% symmetrical · 28% asymmetrical | 횡단면 68·16·16 ↔ 종단면 32·38·28 섞지 않기 | {jb:L23}
-R: **semi-colon의 ML** | {u:Semi-colon type의 경우 ML 근관을 놓치기 쉽다} / 근관입구찾기의 복병 ML | 사진 라벨 D · B · M · {r:ML} · {u:ML canal 찾기 시작} | {n:큰 근관만 형성하지 말고 떨어진 설측 영역 탐색} | {jb:L22}
+R: **semi-colon의 ML** | {u:Semi-colon type의 경우 ML 근관을 놓치기 쉽다} / 근관입구찾기의 복병 ML | 사진 라벨 D · B · M · {r:ML} · {u:ML canal 찾기 시작} {f:SFB:23@49.5,36,86,73.5=사진 — ML 근관} | {n:큰 근관만 형성하지 말고 떨어진 설측 영역 탐색} | {jb:L22}
 R: **실패율 높은 이유** | 근관치료시 실패율 높은 이유 / {u:형성 후 근관내에서 bleeding 되는 경우} | {u:근관 형성 완료 후 근관 세척 시행} → {u:세척 과정에서 {r:bleeding} 관찰됨} → {u:papaer point dry 과정에서도 bleeding 관찰} | {n:불규칙한 isthmus — 기계적 형성만으로 제거 어려움 → 화학적 세척} / JB 답 = MB ML Canal 사이의 {r:isthmus} · Isthmus 처리 실패 | {jb:L22} {jb:L19}
 R: **C형 증례 확인** | {u:좌우 다른 경우} · 좌우양쪽 같은 위치 다른 모양 / CT · 3D · 발치 표본 / C shape 충전 case · C-shaped canal 충전 방법 | 파노라마 → CT 횡단면(높이마다) → 3D 재구성 → 발치 표본 | {n:형태가 복잡해도 세척·형성·충전 후 치유 가능 — 형태 자체가 항상 실패는 아님} | —
 R: **상악 제2대구치** | {u:상악 제2대구치도 그럴까?} / 근관치료 해야하는 이유들.. / {u:상악 제2 대구치 특} | 이유 4: Difficulty in Tooth brushing · Abutment for Bridge · {u:Decay due to 3rd molar Food packing} · {u:Retreatment} / {u:AO도 크지않고 {r:MB DB 입구 모여있다}} | {n:MB·DB·P 배열만 기대 → 불필요한 치질 삭제} | —
@@ -289,11 +289,11 @@ R: **발생률** | Lebanese population | 19% | Haddad 1999 | —
 R: **발생률** | Burmese | 22% | Gulabivala 2001 | —
 R: **발생률** | Chinese population | {r:31.5%} | 1988논문 | —
 R: **발생률** | Korean population | {r:33%} | 2004 IEJ(큰 노란 글자) | {jb:L24}
-R: **횡단면 분류** | semi-colon | {r:68%} | 그림 칸 C1~C5 / ML 근관 놓치기 쉬움(p.23) | {jb:L23}
+R: **횡단면 분류** | semi-colon | {r:68%} | 그림 칸 C1~C5 / ML 근관 놓치기 쉬움(p.23) {f:SFB:22@49,43,89.5,77=횡단면 C1~C5} | {jb:L23}
 R: **횡단면 분류** | continuous | 16% | 그림 칸 C1~C5 | {jb:L23}
 R: **횡단면 분류** | separate | 16% | 그림 칸 C1~C5 | {jb:L23}
 R: **종단면 분류** | merging type | 32% | Micro CT & 3-D reconstruction / '… et al. J Endod 2006'(앞 글자 판독 불확실) | —
-R: **종단면 분류** | symmetrical type | {r:38%} | 같은 쪽 모식도 3 | —
+R: **종단면 분류** | symmetrical type | {r:38%} | 같은 쪽 모식도 3 {f:SFB:20@59,53.5,90,77.5=종단면} | —
 R: **종단면 분류** | asymmetrical type | 28% | 같은 쪽 모식도 3 | —
 N: 흐린 글(p.17): Among 1,400,000,000 Chinese people, how many C~~? · {n:양측성으로 나타날 수 있어 하악 제2대구치 치료에서 C-shaped canal을 적극 의심(p.17)}.
 N: 변형 대비: 한국 33% ↔ 중국 31.5% · 백인 8% 보고(Cooke & Cox 1979) · 가장 흔한 횡단면 = semi-colon(68%) · 종단면 중 가장 많은 것 = symmetrical(38%).
@@ -302,7 +302,7 @@ N: 변형 대비: 한국 33% ↔ 중국 31.5% · 백인 8% 보고(Cooke & Cox 19
 H: 유형 | 빈도 | Hartwell | 슬라이드·그림 | 임상 주의
 R: **2치근 2 canals** | {r:6.9%} | {r:8%} by Hartwell | Variant 1~6 그림(p.77) / 2근관 상악제2대구치 현미경 사진(p.80-82) | {n:DB 근관이 반드시 따로 존재하는 것은 아님}
 R: **1치근 1 canal** | {r:3.1%} | {r:0.1%} by Hartwell | 같은 Variant 그림(p.83) / '•MTA 충전'(p.84) | {n:모르고 추가 근관을 찾으면 천공 위험} / {n:GP cone이 맞지 않으면 충전 방법 조정}
-R: **{u:상상도 못하는 경우}** | {u:{r:1.4%}} | — | 같은 Variant 그림(p.90) | {n:드문 근관 형태 변이도 존재하므로 치료 시 현재 치아의 형태를 확인}
+R: **{u:상상도 못하는 경우}** | {u:{r:1.4%}} | — | 같은 Variant 그림(p.90) {f:SFB:90@17.5,42,92,82.5=Variant 1~6} | {n:드문 근관 형태 변이도 존재하므로 치료 시 현재 치아의 형태를 확인}
 R: **네 치근** | — | — | 네 치근 상악 제2대구치 표본 사진(p.91) | {n:방사선에서 예상한 치근 수와 발치 표본의 치근 수가 다를 수 있음}
 R: **입구가 모인 형태** | — | — | {u:AO도 크지않고 MB DB 입구 모여있다}(p.69) / {u:치근과 근관이 모여있는? 특징}(p.70) | {n:MB·DB·P 배열만 기대하면 불필요한 치질 삭제}
 N: 근관치료 해야하는 이유 4(p.66·67): Difficulty in Tooth brushing · Abutment for Bridge · {u:Decay due to 3rd molar Food packing} · {u:Retreatment}.
@@ -312,7 +312,7 @@ N: 변형 대비: 빈도 빈칸(6.9 · 8 · 3.1 · 0.1 · 1.4%) · Hartwell 수�
 H: 구분 | 슬라이드(26) | 증례·그림 | 필기 풀이 | 기출
 R: **sign ① probing** | 한곳에 국한된 깊은 probing이 확인될때 | {u:한곳에 국한되는 Probing depth ≥ {r:12 mm}}(p.120) / probing 사진(p.114) | 좁고 깊은 치주낭 = VRF의 중요한 단서 | {jb:L09}
 R: **sign ② mobility** | {r:Vertical mobility} | — (p.11 #47 vertical mobility ++는 치근 morphology 증례 — VRF 증례 아님) | — | {jb:L09}
-R: **sign ③ J-shape** | {r:J-shape lesion} | 치근 측면 J자 투과상 + 화살표(p.113) | 병소가 근단에만 국한되지 않음 / 투과상 또는 치주인대강 확대 | {jb:L09}
+R: **sign ③ J-shape** | {r:J-shape lesion} | 치근 측면 J자 투과상 + 화살표(p.113) {f:SFB:113@15,15.5,62,68=J-shaped radiolucency} | 병소가 근단에만 국한되지 않음 / 투과상 또는 치주인대강 확대 | {jb:L09}
 R: **sign ④ post + fistula** | {r:Post}가 있으면서 {r:fistula}가 있다면 일단 의심 | PA 2장(post — p.112) / Pre-operative 부종(p.119) | 기존 근관치료치에 부종·누공 → VRF도 감별 | {jb:L09}
 R: **Incidence** | {r:2-5%} of the teeth / {r:11-20%} of endo treated extracted teeth | 'Tamse Endo…'(끝 가림) | 조사 대상 정의에 따라 차이 | —
 R: **방사선 함정** | VRF확진 했지만 방사선 사진어디에서도 찾아볼 수 없는 VRF / 각도만 바꾸었을 뿐인데 | 발치 후 확인(p.123) / 각도 바꾼 PA + 분리된 치근(p.124) | 영상 소견이 없다고 VRF를 배제하지 않음 | {jb:L09}
@@ -338,7 +338,7 @@ R: **역사** | Farrar 1884 "the most heroic and interesting of all the operatio
 R: **역형성·새 도구** | Root-end preparation: Traditional {r:Bur} vs Micro {r:Ultrasonic} | 절단 각도 45° vs 6° · 역와동 4 mm / New Golden Age 6(Ultrasonic · Micro-instruments · microscope · Calcium silicate cement · handpiece · CBCT) | 다른 강의 22년 기출 'evolutionary event' 답 4(Microscope · Ultrasonic surgery tip · MTA · Cone-Beam CT)와 겹침 | —
 R: **현대 분류·EMS 단계** | Surgical Fistulation · Root-end surgery (Apicoectomy) · Periradicular surgery | EMS 8: Flap · Ostectomy & {u:Pathologic tissue} · Resection · Inspection · Retro-Prep · Retro-Fill · GTR if necessary · Suture | TEMS = ②+③ {r:One block cut} / {u:Combined with CBCT images: Construction of a surgical guide} | —
 R: **치료 결정·증례** | Non-surgical or Surgical or Implant ? | 21세 through-through lesion 1.5 cm → Ca(OH)2 3 Mn → MTA filling → Post-11 Yrs | {n:병소 크기만 보고 바로 수술하지 말 것} | —
-R: **bevel 의의·잘못된 역형성** | acute bevel의 exposed dentinal tubules = {r:reinfection route} | Incorrect root end preparation 3: Incomplete root resection · Acute bevel · {u:Wrong retro-preparation} | 재수술 Old MTA → New MTA · {u:Post-4 Yrs} / Microsurgery Case {u:Post-15 Yrs} | —
+R: **bevel 의의·잘못된 역형성** | acute bevel의 exposed dentinal tubules = {r:reinfection route} {f:TEMS:13@50.2,20,94.5,64.1=Apical Bevel} | Incorrect root end preparation 3: Incomplete root resection · Acute bevel · {u:Wrong retro-preparation} | 재수술 Old MTA → New MTA · {u:Post-4 Yrs} / Microsurgery Case {u:Post-15 Yrs} | —
 R: **세 술식 비교표** | {u:Traditional vs. Micro vs. TEMS} 10행 / {e:{n:[시험 출제 언급] 비교표가 중요}}(25년도에도 강조함) | Ostectomy {r:10 mm} · {r:< 4 mm} · < 4 mm One block removal / Bevel {r:45~65°} · {r:<10°} · {r:Half-circle} / Success {r:59%} · {r:94%} · {r:≥ 94%} | TEMS vs Micro 다른 행 4(Ostectomy · Bevel · Success · X-ray Medium FOV CBCT/splint) / JB 답만 Obturation에 'resin' | {jb:T01}
 R: **가이드 설계·제작** | Surgical guide a~h · Static Guidance | CBCT taking · Digital scan ➔STL · inspection · access 방향 계획 · designing · Final design · printing · 입안 사용 / {r:$100~300/guide}(2-3 guides) · impression · Try-in | {u:trephine burs → root-end of target tooth} | —
 R: **임상 적용** | TEMS in Clinical Situation | predictable direction, angulation, and depth / small lesion ∅{r:4~6 mm} / CBCT 가이드 {u:more} precise & safe | 제한: shallow vestibule · {u:hypertrophy of masticatory muscles} · mouth opening disorder | —
@@ -347,7 +347,7 @@ R: **정확도 연구(Pinsky 2007)** | CAD/CAM guidance vs freehand(periodontal 
 R: **시뮬레이션(Hawkins 2019)** | TEMS vs EMS | Surgical time 254 vs 859 s / bevel 6.0 vs 10.6 degree / over resection 1.7 vs 9.2 mm³ | 제거 부피(전체·골) 유의차 없음 / {u:deviation from target site P < 0.05} | —
 R: **한계** | Limitations of TEMS 5 | 공간(Only straight path · lips and cheek · posterior) / irrigation port / 정확도(CBCT 산란 · alginate 기포 → special impression tray + radiopaque marker) / 비용 · Small cavity opening | {u:large periapical lesions} 육아조직 curettage 어려움 | —
 R: **C-shaped 증례** | lower left first premolar failed by C-shaped root canal | {u:5 Yrs F/U} · 수술 장면 11쪽 | {n:블록 들어냄 → 절단면 근관·isthmus → MTA 역충전} | —
-R: **FEA(2022)** | Stress Distribution on Trephine-Resected Root-end | MTA (3mm) · PDL 200 μm · 100N · 모형 6 | {u:flat 무이식 least · curved + bone highest} / curved → circumference 집중 · {u:should be flattened} | —
+R: **FEA(2022)** | Stress Distribution on Trephine-Resected Root-end {f:TEMS:49@7.3,21.6,66,70=Experimental design} | MTA (3mm) · PDL 200 μm · 100N · 모형 6 | {u:flat 무이식 least · curved + bone highest} / curved → circumference 집중 · {u:should be flattened} | —
 R: **성과·Why endodontists** | Buniag 2021 24 cases | {r:91.7%}({u:>1 year}) = endodontic microsurgery와 비슷 | sinus · incisive foramen · mandibular canal 병소만 oral surgeon과 | —
 R: **앞날·CARP 이식** | Future 3 · TET combined with CARP-model tooth | autotransplantation using surgical guide · drilling depth & path by CBCT · neck dimension of donor tooth | 장점 3·block bone = 25 자료 그림(📜) · 26판 답 장점 4·한계점 3(재식·이식 p.43~46, 50) | {jb:T02}
 N: 25 자료 = 기출 근거 — CARP 이식 장점·한계 목록은 25 자료 그림만(26 같은 제목 쪽엔 없음) [[TEMS5:57]]
@@ -355,10 +355,10 @@ N: 25 자료 = 기출 근거 — CARP 이식 장점·한계 목록은 25 자료 
 #TBL Traditional vs. Micro vs. TEMS — 세 술식 비교 10행 | k=TEMS | src=[[TEMS:16]] [[TEMS:7]]
 H: Parameter | Traditional(Macro) surgery | Microsurgery | TEMS | 시험
 R: Ostectomy size | Large ({r:10 mm}) | Small ({r:< 4 mm}) | Small (< 4 mm) · {r:One block removal} | {jb:T01} / TEMS vs Micro: 다름(One block removal) / ⚠ EMS 23 기출 {jb:M03}: Osteotomy Large(10mm) · Small(5mm)
-R: Bevel angle degree | Large ({r:45~65°}) | Small ({r:<10°}) | {r:Half-circle} | {jb:T01} / TEMS vs Micro: 다름(Half-circle) / 이유: acute bevel의 exposed dentinal tubules = {r:reinfection route} [[TEMS:13]] / ⚠ {jb:M03}: Acute(45°) · Shallow(<10°)
+R: Bevel angle degree | Large ({r:45~65°}) {f:TEMS:7@5.5,14.8,47,62=6° · 45°} | Small ({r:<10°}) | {r:Half-circle} {f:TEMS:50@31,10.7,52,38.8=Half-circle cut} | {jb:T01} / TEMS vs Micro: 다름(Half-circle) / 이유: acute bevel의 exposed dentinal tubules = {r:reinfection route} [[TEMS:13]] / ⚠ {jb:M03}: Acute(45°) · Shallow(<10°)
 R: Root surface inspection | None | Always | Always | {jb:T01} / TEMS vs Micro: 같음 / ⚠ {jb:M03}: Difficult · Easy
 R: Isthmus identification | Nearly impossible | Easy | Easy | {jb:T01} / TEMS vs Micro: 같음 / ⚠ {jb:M03}: Impossible · Easy
-R: Retro preparation | Micro-handpiece (bur) | ultrasonic tip | ultrasonic tip | {jb:T01} / TEMS vs Micro: 같음 / p.7 {r:Bur} vs {r:Ultrasonic} · 역와동 4 mm [[TEMS:7]] / ⚠ {jb:M03}: Approximate · Coaxial to root
+R: Retro preparation | Micro-handpiece (bur) {f:TEMS:7@48.6,42.7,70.4,77.6=Bur} | ultrasonic tip {f:TEMS:7@71,42.7,94.1,77.6=Ultrasonic} | ultrasonic tip | {jb:T01} / TEMS vs Micro: 같음 / p.7 {r:Bur} vs {r:Ultrasonic} · 역와동 4 mm [[TEMS:7]] / ⚠ {jb:M03}: Approximate · Coaxial to root
 R: Root end filling | Imprecise | Precise | Precise | {jb:T01} / TEMS vs Micro: 같음
 R: Obturation material | Amalgam/Super EBA | MTA/Bioceramics | MTA/Bioceramics | {jb:T01} / TEMS vs Micro: 같음 / ⚠ JB 답 Traditional 칸 = Amalgam/Super EBA/resin
 R: Sutures | 4-0 silk/ 1 week removal | 5-0 monofilament · 2-3 days removal | 5-0 monofilament · 2-3 days removal | {jb:T01} / TEMS vs Micro: 같음
@@ -381,7 +381,7 @@ H: 갈래 | 하위 항목 | TEMS와의 관계
 R: Surgical Fistulation | Incision & Drainage / Cortical Trephination | —
 R: Root-end surgery (Apicoectomy) | Osteotomy / Periradicular curettage / Root-end resection (Retro-resection) / Root-end preparation (retro-preparation) / Root-end filling (retrograde filling) | {r:Targeted Endodontic Micro-Surgery (TEMS)}가 이 갈래 안(빨간 글씨)
 R: Periradicular surgery | Intentional replantation / Auto-transplantation / Diagnostic surgery: VRF / Surgical repositioning / Endoosseous implant / Marsupialization | —
-R: EMS 8단계 | ① Flap ② Ostectomy & {u:Pathologic tissue} ③ Resection ④ Inspection ⑤ Retro-Prep ⑥ Retro-Fill ⑦ GTR if necessary ⑧ Suture | ②·③ = {r:One block cut by TEMS}
+R: EMS 8단계 | ① Flap ② Ostectomy & {u:Pathologic tissue} ③ Resection ④ Inspection ⑤ Retro-Prep ⑥ Retro-Fill ⑦ GTR if necessary ⑧ Suture | ②·③ = {r:One block cut by TEMS} {f:TEMS:10@6.4,19,93.6,56=One block cut by TEMS}
 R: Pre-surgical preparation | Cast model or intraoral scanning(교합면·연조직 형태) | {u:Combined with CBCT images: Construction of a surgical guide}
 
 #TBL TEMS 가이드·임상 적용·증례 | k=TEMS | src=[[TEMS:17]] [[TEMS:18]] [[TEMS:19]] [[TEMS:20]] [[TEMS:21]] [[TEMS:22]]
@@ -389,7 +389,7 @@ H: 항목 | 슬라이드 | 수치·조건
 R: 가이드 제작 a~h | CBCT taking · Impression by Digital scan ➔STL file · Inspection of CBCT and Digital scan file / Planning of the direction of the access · Guide designing · Final design / Guide printing · Use in the mouth of the patient | —
 R: Static Guidance | analog or digital impression · Try-in appointment preferred / {u:trephine burs → root-end of target tooth} | {r:$100~300/guide} · complex cases 2-3 guides
 R: TEMS 장점 | easy & efficient targeted ostectomy / predictable direction, angulation, and depth / CBCT 가이드 {u:more} precise & safe than freehand | —
-R: 권장 병소 | small lesion(trephine drill) — excessive removal of alveolar bone 위험 | ∅{r:4~6 mm}
+R: 권장 병소 | small lesion(trephine drill) — excessive removal of alveolar bone 위험 | ∅{r:4~6 mm} {f:TEMS:19@48.2,41.6,93.2,77.4=trephine drill · 4~6 mm}
 R: 제한 환자 | shallow vestibule depth / excessive {u:hypertrophy of masticatory muscles} / mouth opening disorder | —
 R: 증례 1 상악 우측 제2대구치 구개근 | preserve greater palatine artery / complete root resection / avoid maxillary sinus perforation | trephine {r:4 mm} · guide port 최소 {r:7 mm} · {u:Motor speed} 1200 rpm
 R: 증례 2 상악 좌측 제1대구치 DB-P fused root | angulation to the fused DB-P | {r:5mm} outer-diameter trephine · {r:11mm depth}
@@ -436,7 +436,7 @@ N: 25 자료 = 기출 근거 — 장점·한계 4줄은 25 자료 그림 'Compar
 #TBL 전체정리표 Transplantation or Intentional Replantation — PDL·IR 술식·흡수·CARP·발치·결론 | k=REP | sum=1 | src=[[REP:2]] [[REP:4]] [[REP:5]] [[REP:7]] [[REP:13]] [[REP:15]] [[REP:20]] [[REP:22]] [[REP:26]] [[REP:28]] [[REP:30]] [[REP:31]] [[REP:38]] [[REP:40]] [[REP:44]] [[REP:45]] [[REP:46]] [[REP:63]] [[REP:71]] [[REP:78]] [[REP:83]] [[REP:86]] [[REP:89]]
 H: 항목 | 핵심(슬라이드) | 외울 목록·수치 | 함정·구별 | ★ 시험
 R: **재식 vs 이식** | Replantation = PDL preservation in both {u:root} and extraction socket / Transplantation = only in {u:root surface} | 발치 직후 PDL 치근 {r:55%} · 소켓 {r:45%} | {r:Root surface PDL viability is more important} | {jb:R01} 23년 객관식 — 선지 2) = 맞는 설명
-R: **원숭이 실험(Andreasen 1981)** | {u:PDL cell viability of root surface is more important than that of socket} | replacement resorption: 소켓 PDL 제거 {r:3.8%} · 치근면 PDL 제거 {r:90.8%} / 치아 18분·소켓 120분 {r:12.8%} · 치아 120분·소켓 18분 {r:81.8%} | 건조 시간을 맞바꾼 Group 7·8이 핵심 | {jb:R01} 23년 객관식 — 선지 2) 'root surface > socket'
+R: **원숭이 실험(Andreasen 1981)** | {u:PDL cell viability of root surface is more important than that of socket} {f:REP:3@7,39,92.5,61.5=Fig. 1 Experimental design — Group 7·8} | replacement resorption: 소켓 PDL 제거 {r:3.8%} · 치근면 PDL 제거 {r:90.8%} / 치아 18분·소켓 120분 {r:12.8%} · 치아 120분·소켓 18분 {r:81.8%} | 건조 시간을 맞바꾼 Group 7·8이 핵심 | {jb:R01} 23년 객관식 — 선지 2) 'root surface > socket'
 R: **IR 정의** | Intentional removal of a tooth and its reinsertion into the socket {u:after resection of the diseased root tips and retrograde obturation}(Grossman 1988) | {u:only when every other possible technique has failed or is impractical}(Weine 1989) | — | —
 R: **적응증·증례** | Indication 5 | ① no other treatment(strategic tooth) ② {u:diagnostic surgery for VRF/EICR} ③ {u:Calcified canal (with broken file/post)} ④ {u:Deep subgingival fracture margin} ⑤ {u:near an anatomically vital structure} | 증례: #47 {u:Post-5 Yrs} · {u:lingual fistula} · Ni-Ti fracture · calcified canal {u:Post- 9 Yrs} · #37 · {u:EICR(GI cement)} | —
 R: **금기증** | Contraindication 4 | ① Unrestorable, fractured, or non-strategic tooth ② periodontal disease ③ Irregular root structure ④ Lack of patience compliance | Anatomical problem = 발치 중 치근 파절 | —
@@ -452,7 +452,7 @@ R: **안전한 발치·봉합** | Atraumatic Safe Extraction · Forcep Only ? | 
 R: **지연 이식·제3대구치** | Delayed Transplantation = 2-stage(Nethander 1988) | #37 mob;+++ → 발치 → #38 to #37 after {r:1MN} / immature #38 {u:22 Yrs F/U} / 제3대구치 생존율 74~100% | sinus floor elevation과 동시 이식(J Endod 2011) | —
 R: **CARP 임상 팁·Suggestions** | Clinical tips for CARP transplantation 5 | {r:Two-three weeks} semi-rigid splint / donor intact PDL / recipient bone healthy & bulky / flap well approximated / RCT before or within {r:2 weeks} | closed apex RCT within 2-3 weeks / retro-filling during the transplant procedure / donor without periodontal disease only when not in function | {jb:R01} 23년 객관식 → 3 — 선지 3) '공여치 발치를 쉽게 하려고 교정력을 가하면 치근파절 위험은 감소하지만 PDL volume은 감소'가 틀림(JB 해설: 교정력을 주면 PDL volume이 늘고 extraction damage는 감소 — 교정력 내용은 26 자료에 근거 없음) / 선지 4) ⚠ 함정: 26 자료는 Two-three weeks — JB 해설(옛 담당 자료)의 '2-3 months'와 다름
 R: **장점·근거·보존과** | What's good for auto-transplantation 5 | Proprioceptor · gingival contour · lateral or rotating forces · Biological PDL attachment · Less expensive | CARP success {u:80-91%} · survival {u:95-100%} · conventional {u:79%} / 보존과가 하는 이유 4 | —
-R: **실패 분자 기전** | {u:Tooth ankylosis — fused · PDL disappears} / {u:Replacement resorption — partially replaced by the bone} | elevated Wnt signaling → ankylosis / RANKL/RANK → resorption / OPG가 막음 | {n:Wnt 관련 골형성 신호 증가로 PDL 영역 골화 · RANKL-RANK 신호는 파골세포 분화와 흡수 촉진} | —
+R: **실패 분자 기전** | {u:Tooth ankylosis — fused · PDL disappears} / {u:Replacement resorption — partially replaced by the bone} | elevated Wnt signaling → ankylosis / RANKL/RANK → resorption / OPG가 막음 {f:REP:87@19,6.5,92.5,60.5=Possible molecular mechanisms — ankylosis · resorption} | {n:Wnt 관련 골형성 신호 증가로 PDL 영역 골화 · RANKL-RANK 신호는 파골세포 분화와 흡수 촉진} | —
 R: **결론** | Key factors 5 | PDL viability / extra-oral time {r:< 10 min} / {u:The more} intimate gap / Atraumatic extraction / {u:Keep the endodontic treatment principles} | 시간 수치: < 10 min · {u:< 8 mins} · {u:7.5 mins} | {jb:R01} 23년 객관식 — 선지 1) dry time 최소화 = 결론 < 10 min
 N: 시험 열 = 23년 객관식(옛 담당 손원준 '자가치아이식술 틀린 것') 선지 근거 행 · CARP 장점 행 = 금기연 교수님 다른 강의(TEMS) 기출과 같은 내용 · 25 자료 행 없음(26 자료만).
 
@@ -483,7 +483,7 @@ R: **Comparisons of CARP over Conventional** (p.45) | 3 | ① Better fitness of 
 R: **CARP Surgical Procedures** (p.46) | 7 | ① CBCT image measurement: selection of proper donor tooth ② Model fabrication of donor tooth & recipient bone by {r:3D printing} ③ Pre-surgical model surgery ④ Surgery; recipient bone preparation & model tooth adaptation ⑤ Extraction & transplant of donor tooth into prepared bony socket ⑥ X-figure Suture or resin-wire splint ⑦ Post-op care | IR 술식 9와 구별 / ①·②·③ = 26판 답 한계점 ①·② 근거 | {jb:T02} 25 한계점 근거
 R: **모형 만드는 법** (p.49~53) | 3 | A. Computerized machine fabrication(Rapid Prototyping) / B. Manual — wax model by {r:CT image} → resin duplicate / C. Manual — wax model by {r:2-X-ray & cast image} | 오차 RT and CARP Total {r:291 ± 287} μm(p.50 — 26판 답 한계점 ③ 평균 0.29 mm) / C 계산 X = {r:17.6mm} | {jb:T02} 25 한계점 ③
 R: **Pre-surgical model surgery** (p.54) | 5 | ① Size ② Depth ③ Direction ④ Fittability ⑤ Occlusion | 도구: {r:CEJ dimension} calculation of donor tooth with {r:ligature wire} | —
-R: **Suture** (p.69) | 3 | ① {r:Over-crown} ② {r:X-figure} ③ {r:Criss-cross} suture | + {r:Semi-rigid splint, if needed} / IR Step 7: X-figure suture only | —
+R: **Suture** (p.69) | 3 | ① {r:Over-crown} ② {r:X-figure} ③ {r:Criss-cross} suture {f:REP:69@9.5,33.5,42.5,82.5=Criss-cross suture · X suture} {f:REP:69@44,43.5,94,83=Over-crown suture} | + {r:Semi-rigid splint, if needed} / IR Step 7: X-figure suture only | —
 R: **Clinical tips for CARP** (p.78) | 5 | ① {r:Two-three weeks} of semi-rigid splint ② Donor tooth should have {r:intact periodontal ligament} ③ Recipient bone {r:healthy and bulky enough} ④ Surgical flap {r:well approximated} ⑤ RCT of donor tooth {r:before transplant procedure} or {r:within 2 weeks} after | Suggestions와 다른 수치: 팁 ⑤ within {r:2 weeks} ↔ Suggestions RCT within {r:2-3 weeks} | {jb:R01} 보기 4) splint = ①
 R: **Suggestions** (p.79~82) | 5 | ① Donor perio should be intact ② Recipient bone healthy and bulky enough(recently extracted better) ③ Flap well approximated ④ RCT/retro-filling should be done during the transplant procedure or within 2-3 weeks(p.79·80·82) / p.81: RCT should be done before the transplant procedure or within 2-3 weeks, in cases of closed apex ⑤ Select a donor tooth {r:without periodontal disease} {r:only when not in function}! | 팁 ②③④ = Suggestions ①②③(같은 줄) / 팁에 없는 것: recently extracted better · ⑤ donor 선택 | —
 R: **What's good for auto-transplantation** (p.83) | 5 | ① Natural chewing feeling ({r:Proprioceptor}) ② Natural gingival contour (Attached gingiva, Interdental papilla) ③ Resistance to {r:lateral or rotating} occlusal forces ④ {r:Biological PDL attachment}; shorter root acceptable ⑤ {r:Less expensive} than Implant or RPD | CARP 장점(p.44·45 — conventional보다)과 구별: 이쪽 = 자가이식 자체의 장점(Implant·RPD보다) | —
@@ -495,7 +495,7 @@ N: 금기연 교수님 꼴 = 서술(장점·한계 목록) — T02(25·21·20·1
 H: 항목 | Intentional Replantation | Auto-transplantation
 R: 정의 | Intentional removal of a tooth and its reinsertion into the socket {u:after resection of the diseased root tips and retrograde obturation}(Grossman 1988) | embedded, impacted or erupted teeth from one site to another in the same individual into extraction sites or surgically prepared bony sockets
 R: PDL preservation | in both {u:root} and extraction socket | only in {u:root surface}
-R: 발치 직후 PDL | 치근 {r:55%} · 소켓 {r:45%} | 치근 {r:55%} · 소켓 {n:No PDL}
+R: 발치 직후 PDL | 치근 {r:55%} · 소켓 {r:45%} {f:REP:2@10,7,63.5,43=Replantation — 55% · 45%} | 치근 {r:55%} · 소켓 {n:No PDL} {f:REP:2@10,47.5,63.5,78=Transplantation — 55% · No PDL}
 R: 핵심 | {r:Root surface PDL viability is more important} | 같음 — {n:수용부 PDL이 없어도 donor 치근면 PDL이 치유를 주도}
 R: 적용·선택 | {u:only when every other possible technique has failed or is impractical}(Weine 1989) / 적응증 5 · 금기 4 | donor: intact PDL · without periodontal disease, only when not in function / recipient bone healthy & bulky
 R: 술식 | 9단계: Diagnosis → Obturation → Pre-Surgical Preparation → Extraction → Root End Sealing → Repositioning → Splint → Follow-up → Post-operative Care | CARP 7단계: CBCT measurement → 3D printing 모형 → model surgery → bone preparation → extraction & transplant → suture/splint → post-op care
@@ -545,7 +545,7 @@ N: 변형 대비: 특징 하나를 주고 흡수 형 고르기(shallow·apical =
 H: 항목 | CARP | Conventional | 시험
 R: 방법 | model tooth로 소켓을 먼저 형성 | {n:실제 치아를 반복해서 넣었다 빼며 형성} | —
 R: Extra-oral time · surgery time | extra-oral time {u:{r:< 8 mins}}(p.44) / surgery time {u:mean:{r:7.5 mins}}(2001 · p.45) | — | {jb:T02}
-R: 치아–골 간격(방사선) | DC 0.5 · MC 0.5 · DA 1.5 · MA 1.0 mm | 2.0 · 1.0 · 2.5 · 2.0 mm | —
+R: 치아–골 간격(방사선) | DC 0.5 · MC 0.5 · DA 1.5 · MA 1.0 mm {f:REP:45@12,8.5,50,43.5=CARP} | 2.0 · 1.0 · 2.5 · 2.0 mm {f:REP:45@50,8.5,87,43.5=Conventional Transplantation} | —
 R: fitness | Better fitness of donor tooth — less mobility → {u:no splint} | — | {jb:T02}
 R: blood & nutrient supply | Better — due to less gap (distance) | — | {jb:T02}
 R: PDL viability | Better — {u:due to less surgery time (mean:7.5 mins)} / Reduce damage of donor root surface | — | {jb:T02}
@@ -683,14 +683,14 @@ R: 건전 치수 확인 | — | ③ 건전한 치수조직(fresh vital pulp)이 
 R: 지혈 | {r:NaOCl solution for hemostasis} | ④ {r:NaOCl} solution을 이용하여 지혈 | {u:0.5% Chlorhexidine → uncontrolled hemostasis} / {u:hemostasis within {r:5 minutes}}
 R: 재료 | Placed {r:MTA} over the exposures & surrounding dentin | ⑤ 노출된 치수 및 주변 상아질에 MTA를 적용 | {u:bioceramic application — {r:Biodentine}} / {u:wet cotton pellet}
 R: 수복 | Restored the teeth provisionally | ⑥ 치아를 수복하여 밀폐 | {u:Glass Ionomer base → selective enamel etching → Composite Resin → finishing → polishing}(당일)
-R: 그림 | (JB 24 — 도식) | p.52 Contraindications for direct pulp capping · p.53 Partial Pulpotomy | 증례 화면
+R: 그림 | (JB 24 — 도식) {f:VPT:125@8,25,89,80=Methods — Indirect Pulp Capping · Direct Pulp Capping} | p.52 Contraindications for direct pulp capping · p.53 Partial Pulpotomy {f:VPT:52@17.5,24.5,87,84.5=Contraindications for direct pulp capping A~F} | 증례 화면
 R: 시험 | {jb:V01} 24년 서술(그림) | {jb:V04} 25년 서술(그림) — 6 점 | —
 N: 변형 대비: 그림이 금기 조직(dark · avascular · deconstructed · pale)이면 ②③을 넣음 · 지혈이 안 되면 더 제거하고 다시 확인(증례 p.87~89) · 지혈 약제(NaOCl · 0.5% Chlorhexidine)·재료(MTA · Biodentine) 이름 · 'provisionally'(연구) vs 당일 최종 수복(증례).
 
 #TBL 건전 치수 vs direct pulp capping 금기 조직 — 노출면 판단 | k=VPT | src=[[VPT:50]] [[VPT:51]] [[VPT:52]] [[VPT:53]] [[VPT:54]]
 H: 항목 | 덮어도 되는 치수(healthy) | 덮으면 안 되는 조직(contraindication)
 R: 슬라이드 표현 | {r:Fresh Pulp tissue with bleeding sign} / a continuous blood-filled tissue surrounded by clean sound dentin | A {r:dark, avascular} · B·C {r:deconstructed, avascular} · D·F {r:avascular} · E {r:pale, deconstructed}
-R: 함께 보이는 것 | Sound surgical wound · Clean after hemostasis(H) | Dentin fragments displaced into a barely vascular pulp · Surrounding soft dentin(G) / necrotic tissue · dentin debris · yellow areas
+R: 함께 보이는 것 | Sound surgical wound · Clean after hemostasis(H) {f:VPT:53@62,29.5,96,65.5=H — Sound surgical wound} | Dentin fragments displaced into a barely vascular pulp · Surrounding soft dentin(G) / necrotic tissue · dentin debris · yellow areas {f:VPT:53@3.5,29.5,39.5,67.5=G — Dentin fragments displaced into a barely vascular pulp}
 R: 처치 | bioceramic(MTA) 적용 → 수복 | {r:Partial Pulpotomy} — Complete removal of inflamed/infected tissue → Until the intact pulp tissue appears → reassess
 R: 확인 방법 | Pulp status evaluation under microscopy(magnification) | {n:따로 indicator 없음 — 현미경으로 확인}
 R: 원칙 | Expect to preserve & protect the Vitality of the remaining pulp tissue | Removal of inflamed pulp tissue only
@@ -707,7 +707,7 @@ R: **Superplasticizers** | {u:Viscosity, setting time ↓ · Adhesion to dentine
 R: **Thickening agents** | {u:Create paste or putty forms} | {u:Excessive amounts delay setting} | {u:propylene glycol}
 R: **Premixed formulation** | {u:Homogenous consistency · Reduce waste} | {u:moisture from surrounding tissues to set} | {u:iRoot BP · EndoSequence · TotalFill · Neosealer/NeoPutty}
 R: **Particle size modification** | {u:Improve flow · Finer particles ⇒ smoother, more moldable consistency} | — | {u:MTA HP · MTA Flow}
-R: **결과(표)** | ProRoot initial {r:78 ± 5} · final {r:261 ± 21} min | Endocem {r:2 ± 30 seconds} · {r:4 ± 30 seconds} | IRM 6 · 10 ± 30 seconds
+R: **결과(표)** | ProRoot initial {r:78 ± 5} · final {r:261 ± 21} min / Endocem {r:2 ± 30 seconds} · {r:4 ± 30 seconds} / IRM 6 · 10 ± 30 seconds | — | —
 N: 목표 = {u:Ideal setting time 3~10 min}(Long setting time → Treatment duration↑ · Patient discomfort↑ · Risk of reinfection↑) · setting time 요인 {u:composition · type of chemical reaction · particle size · crystallinity · pH · temperature} · 앞 4행 = Setting time(p.26) · 다음 4행 = Handling improvement(p.36) · 가속 4행의 제품 칸 = p.26 Figure 2 캡션 a~k(a MTA Angelus · b Proto A · c Tech Biosealer · d Biodentine · e CEM-Cement · f Endo-CPM sealer · g BioRoot RCS · h MTA Plus · i Nano Fast Cement (NFC) · j EndoBinder · k Capasio)을 그림 속 전략 아이콘 옆 배치로 나눈 것(판독 불확실 — 캡션에 전략별 짝은 없음) · Biodentine의 CaCl₂만 26 필기(p.90)로 확인.
 
 #TBL PVA-MTA 연구 — DW · P3 · P5 비교 | k=VPT | src=[[VPT:30]] [[VPT:32]] [[VPT:155]] [[VPT:162]] [[VPT:164]]
@@ -724,7 +724,7 @@ N: Purpose: Modification of MTA — not disturbing existing setting reaction · 
 #TBL MTA 세포독성·pH 연구 — 무엇을 보았나 | k=VPT | src=[[VPT:67]] [[VPT:68]] [[VPT:69]] [[VPT:70]] [[VPT:71]] [[VPT:72]] [[VPT:73]]
 H: 연구 | 모델 | 소견 | 뜻
 R: Cytotoxicity of MTA | Exposed Pulp tissue | {r:Directly contact with Unset-MTA} → MTA initiates the setting reaction in direct contact with Living Tissue | {n:성공률이 100%가 아닌 이유 — 초기 높은 pH}
-R: Bakland & Andreasen 2012 | 치수 모식도 | (a) {r:High pH} → wound healing signals · hydroxyapatite layer · {r:narrow zone of coagulation necrosis (Co)} / (b) {r:reparative dentinogenesis zone} | {n:pH 12~13 · 과하면 total necrosis}
+R: Bakland & Andreasen 2012 | 치수 모식도 | (a) {r:High pH} → wound healing signals · hydroxyapatite layer · {r:narrow zone of coagulation necrosis (Co)} / (b) {r:reparative dentinogenesis zone} {f:VPT:68@6.5,23.5,93.5,67=(a) High pH · (b) reparative dentinogenesis zone} | {n:pH 12~13 · 과하면 total necrosis}
 R: Corneal healing | Alkaline injury model(D6) | PBS(n=4) vs A7-1(n=5): Closed eyelid 3 vs 2 · conjunctiva 4 vs 1 · Corneal opacity 3 vs 0 | {n:강알칼리 손상 · 치수는 회복하는 경우가 많음}
 R: De Deus 2005 | human ECV 304 endothelial cells(In Vitro) | MTA after 24h {r:high cytotoxicity · general cellular death} → after 72h {r:decreased gradually · repair} | {n:초기 pH 자극을 줄이는 것이 개량 목표}
 R: Lopes 2019 | rat molar pulpotomy(In Vivo) | 24hr·48hr {r:Necrosis} · Inflammatory Infiltrate → 72hr Inflammatory Infiltrate | {n:면역 약하면 total necrosis 가설}

@@ -2,7 +2,7 @@
 H: 항목 | 조직 기원 · 정의 | 영상 · 임상 | 조직병리 | Case(필기) | ★ 시험
 R: **악골에서 관찰되는 조직** | ① Bone ② Bone marrow ③ Cartilage ④ Blood vessel ⑤ Nerve tissue ⑥ Odontogenic epithelium | {f:BNT:2@77,23,99,54.5=Mandibular Canal} | 그림 = 골 단면(Periosteum · Compact bone · Cancellous bone) · 골수 조직 · Mandibular Canal(Inferior Alveolar Nerve & Artery) · 연골(Fibrocartilage layer · Hyaline-like cartilage layer) {f:BNT:2@30,35,49.5,85=골 단면} {f:BNT:2@50,23,76.5,51.5=골수 조직} {f:BNT:2@50,56,88.5,87=연골} | {n:종양 = 비정상적인 조직이 가득 자라는 것} / {n:치관 형성 뒤 남은 상피가 악골 내에 남으면 치성 종양} / {n:오늘 치성관련 종양은 딱 하나} | —
 R: **Osteoma 골종** | 골 · 턱뼈의 표면 또는 내부에서 발생하는 {r:피질골} 또는 {r:해면골}의 {r:결절성 종양} | 위치: 표면 = {r:periosteal osteoma}(골막 골종) / 내부 = {r:endosteal osteoma}(내골 골종) {f:BNT:4@51,12,70.5,35=Periosteal osteoma} {f:BNT:4@72,12,99,35=Endosteal osteoma} | 층판상의 피질골 = {r:피질골종 compact osteoma} / 해면골 = {r:해면골종 cancellous osteoma} {f:BNT:4@50.5,63.5,74.5,88=Compact osteoma} {f:BNT:4@75,63.5,99,88=Cancellous osteoma} | {n:Case 1 하악하연 표면에서 발생하는 mass} / {n:경화가 된 피질골 = periosteal osteoma} {f:BNT:3@8.5,35,48,73=Case 1 방사선} {f:BNT:3@56.5,35,97,73=Case 1 조직} | {jb:T08} · 📜 {jb:T01} {jb:T05} {jb:T06} {jb:T07} {jb:T09} {jb:T12}
-R: **Gardner syndrome 가드너 증후군** | 골(다발성 골종) · {r:상염색체 우성} 유전질환 / {r:APC}(adenomatous polyposis coli) {u:종양억제유전자} 돌연변이 | 임상 3: ① {r:다발성 골종} ② 다수의 {r:미맹출치}, {r:과잉치} 및 {r:치아종} ③ {r:다발성 장내 용종}: 악성전환 가능성 높음 {f:BNT:6@50,37.5,68,62.5=CT} {f:BNT:6@68.5,37.5,97.5,62.5=파노라마} {f:BNT:6@64.5,63.5,97.5,88.5=장내 용종} | — | {n:Case 2 Multiple osteomas — 한 부위가 아니니 genetic factor 전신적 이슈} / {n:Adenocarcinoma 전환 가능성 → 제거 · 장내시경} {f:BNT:5@10.5,29.5,89.5,80=Case 2 Multiple osteomas} | {jb:T02} · 📜 {jb:T04}
+R: **Gardner syndrome 가드너 증후군** | 골(다발성 골종) · {r:상염색체 우성} 유전질환 / {r:APC}(adenomatous polyposis coli) {u:종양억제유전자} 돌연변이 | 임상 3: ① {r:다발성 골종} / ② 다수의 {r:미맹출치}, {r:과잉치} 및 {r:치아종} / ③ {r:다발성 장내 용종}: 악성전환 가능성 높음 {f:BNT:6@50,37.5,68,62.5=CT} {f:BNT:6@68.5,37.5,97.5,62.5=파노라마} {f:BNT:6@64.5,63.5,97.5,88.5=장내 용종} | — | {n:Case 2 Multiple osteomas — 한 부위가 아니니 genetic factor 전신적 이슈} / {n:Adenocarcinoma 전환 가능성 → 제거 · 장내시경} {f:BNT:5@10.5,29.5,89.5,80=Case 2 Multiple osteomas} | {jb:T02} · 📜 {jb:T04}
 R: **Osteosarcoma 골육종** | 골 · {r:가장 흔한 악성 골종양} | 경계가 불분명한 광범위한 {r:파괴성 병소}(방사선불투과성 골형성 부위) / {r:햇살 모양}의 {r:골막반응} {f:BNT:8@74,14,98,48=CT} | 다른 육종과의 감별점: {r:악성 결합조직세포}가 형성한 {r:비정상적인 유골(osteoid)} 또는 골조직 {f:BNT:8@62.5,49.5,98,87.5=조직 — N 정상 뼈 O 비정상적인 유골 B 석회화} | {n:Case 3 Lingual쪽 sunray appearance} / {n:pleomorphic · 뼈가 되기 전의 osteoid} / {e:{n:뼈를 닮음 · 악성이니까 pleomorphic — 이 정도만 기억}} {f:BNT:7@10.5,35,45.5,73=Case 3 CT — sunray appearance} {f:BNT:7@56.5,35,97,73=Case 3 조직 — osteoid} | {jb:T10}
 R: **Burkitt lymphoma 버킷 림프종** | 골수·B세포 · {r:어린이의 턱뼈}에서 호발하는 {r:B세포} 기원의 {r:고등급(high-grade)} 림프종 / {r:EBV} 연관 / 염색체 전위 → {r:MYC} 종양유전자 과발현 | {f:BNT:10@75,20.5,98,52.5=CT} | 밤하늘의 별({r:"starry-sky" appearance}) — 판상 증식 비정형 림프구(=sky · {r:CD20} 양성) 사이 탐식한 {r:대식세포}(=stars) {f:BNT:10@66,54,98,88=조직 — starry-sky} {f:BNT:10@44,66.5,65.5,88=CD20} | {n:Case 4 'starry sky appearance' → Burkitt lymphoma} {f:BNT:9@8,35,48.5,73=Case 4 방사선} {f:BNT:9@56.5,35,97,73=Case 4 조직 — starry sky} | —
 R: **Multiple myeloma 다발성 골수종** | 골수·B세포 · 최종적으로 {r:형질세포(plasma cell)}로 분화되는 골수의 B세포에서 기원하는 림프종 | 여러 뼈 {r:골 용해성 병소} — 특히 {r:두개관}({r:"punched-out" appearance} 투과상) / {r:아밀로이드} 침착 · {r:벤스-존스 단백} {f:BNT:12@78.6,20,99,54=두개관 — Punched out} | 비정형 형질세포({r:핵 편심}) 판상 증식 / {r:단클론성} 면역글로불린 {f:BNT:12@67.5,54,99,88=조직} {f:BNT:12@50,54,67.5,71=Kappa} | {n:Case 5 악골 내부 크고 작은 구멍} / {n:핵이 치우친 plasma cell · kappa or lambda 중 하나만} {f:BNT:11@1,38,55.5,70=Case 5 파노라마 — 크고 작은 구멍} {f:BNT:11@56.5,35,97,73=Case 5 조직 — plasma cell} | —
@@ -79,7 +79,7 @@ N: 변형 대비 — '햇살 모양 골막반응이 보이는 두 병소' · 파
 #TBL 전체정리표 Benign Nonodontogenic Tumors ① 골성 융기 · 골모세포 계열 · 혈관·신경·연골·조직구 | k=BNT | sum=1 | src=[[BNT5:3]] [[BNT5:4]] [[BNT5:5]] [[BNT5:6]] [[BNT5:10]] [[BNT5:13]] [[BNT5:20]] [[BNT5:21]]
 H: 항목 | 핵심(슬라이드) | 외울 목록·수치 | 함정·구별 | ★ 시험
 R: **Exostoses and Tori** | Etiology {r:unknown}(hereditary basis 의심) / Eskimos, American Indians, and Asians / on any surface of the jaw bones / Torus palatines = {r:midline of the palate} / Torus mandibularis = {r:lingual surface of the mandible} {f:BNT5:3@44,46,83,69=임상} {f:BNT5:6@15.5,62.5,86,89.5=방사선} {f:BNT5:5@58.5,71.5,81,97.5=조직} | 25% · 여성 2배 ↔ 7% · no predilection / Buccal exostoses 0.09~19% / Palatal exostosis = maxillary tuberosities / very small = compact bone · large = 가운데 cancellous bone | Neither of pathological nor of clinical significance(except speech · prosthetic appliances) / 방사선 osteosclerosis와 혼동 — torus mandibularis는 almost always bilaterally | {jb:T01} {jb:T11}
-R: **Gardner syndrome — 유전·구성** | {r:Autosomal dominant} / chrom.# {r:5q21-22} · gene {r:APC} / familial colorectal polyposis | ① Multiple osteomas(jaws · long bones · skull) ② multiple adenomatous polyps of the large intestine ③ multiple epidermoid cysts of skin ④ desmoid (fibrous) tumors of skin ⑤ impacted supernumerary and permanent teeth | 조직 = compact osteoma / potentially-malignant adenomatous polyps 3 = FAP · Gardner's · Turcot's | {jb:T02}
+R: **Gardner syndrome — 유전·구성** | {r:Autosomal dominant} / chrom.# {r:5q21-22} · gene {r:APC} / familial colorectal polyposis | ① Multiple osteomas(jaws · long bones · skull) / ② multiple adenomatous polyps of the large intestine / ③ multiple epidermoid cysts of skin / ④ desmoid (fibrous) tumors of skin / ⑤ impacted supernumerary and permanent teeth | 조직 = compact osteoma / potentially-malignant adenomatous polyps 3 = FAP · Gardner's · Turcot's | {jb:T02}
 R: **Central hemangioma** | {r:Benign vascular neoplasm within bone} / vertebrae and skull · rare in the jaws {f:BNT5:21@51.5,63,87.5,97.5=방사선} {f:BNT5:20@61,66.5,86,100=조직} | {r:posterior region of the mandible} / children and teenagers · 여성 2배 / Pulsating lesion / classic multilocular radiolucency · {r:honeycomb or soap bubble} | {r:great surgical risk} · {n:sclerosing agent 먼저} / '성장이 멈추면 줄어듦'은 자료에 없음 | {jb:T03} {jb:S04}
 R: **Osteoid osteoma** | femur, tibia, phalanges / rare in jaw / well circumscribe radiolucency with sclerotic surroundings / {r:1cm 이하}/ In or near the cortex · {r:radiopaque nidus}(osteoid tissue containing trabeculae) - target-like appearance [[BNT5:15]] | {r:nocturnal pain(PGE2) - salicyate} / Intense pain which is out of proportion to the size of the lesion / 85%가 30세 이전/ 남성이 2배 호발 [[BNT5:14]] | osteoblastoma와 Histologically identical — site, size, symptom으로 구분 / {n:2cm 이하이면 osteoid osteoma · 이보다 크면 osteoblastoma} | {jb:T13}
 N: 25 자료 = 기출 근거 — 25 이재일 PDF(251024 · 보조 키 BNT5) p.3-6 · 10 · 13 · 20-21 중 26 오규영 덱에 없는 기출 근거 행만 남김(목차 · Osteoma · Gardner 임상·치료 · Osteoblastoma · Cementoblastoma · Neurogenic Tumors·Chondroma · Langerhans Cell Disease 행은 지움 — 26 골종·가드너·혈관기형·신경섬유종은 위 26 전체정리표) · 시험 열 {jb:T01}(22·20·19) · {jb:T02}(22·21·20·19·18 — 문제 글 'Chrom# 5q21-22'의 근거) · {jb:T03}(22·20·19·16) · 다른 강의 참고 기출 {jb:S04} · 12-08 26판 25년 {jb:T11}(tori) · {jb:T13}(Osteoid osteoma — 행 다시 넣음 · p.14-15).
@@ -90,7 +90,7 @@ H: 항목 | 핵심(슬라이드) | 외울 목록·수치 | 함정·구별 | ★ 
 R: **Cherubism** | {r:Familial fibrous dysplasia} / {r:Autosomal dominant} / spontaneous mutation / Bilateral posterior mandibular swelling → Cherub {f:BNT5:29@70.3,38,87.5,80.5=임상} {f:BNT5:30@17.2,6,55.5,53=방사선} {f:BNT5:30@57.5,56,81,85.5=조직} | {r:7세} · Mandibular angle & ramus · {r:Bilateral & symmetric} · eye upturn to heaven / {r:expansile, multilocular radiolucency} · Laboratory WNL | 조직 = Isolated giant cell granuloma와 동일 / Unpredictable — remission & involution after puberty / 문제 글 유전자 SH3BP3는 이 강의 자료엔 없음 — Giant cell lesion 강의 '원인유전자: SH3BP3' [[GCL:30]] | {jb:T04} {jb:G01} {jb:T14}
 R: **Simple bone cyst (Traumatic bone cyst)** | Relatively common / {r:Trauma-hemorrhage theory} / Association with cemento-osseous dysplasia {f:BNT5:32@74.5,36,86.5,67.5=방사선} {f:BNT5:33@61,20.5,85,49.5=조직} | {r:10~20세}(35세 이전) · 주로 Mandible · Male 60% · Molar & premolar / 1~10cm · {r:Scalloping between teeth} / Empty (1/3) or serosanguinous fluid(2/3) | No tissue recovered · Thin fibrous wall / New bone formation이 surgery 이후 · Biopsy는 필요 | {jb:T06}
 R: **Aneurysmal bone cyst** | Long bone이나 vertebra에 흔함(30세 이전) · 악골에는 매우 드물다 {f:BNT5:34@18.5,65.5,43,94=방사선} {f:BNT5:35@58.5,47.5,83,76=조직} | 악골 = {r:20세 이전} · 하악골 · 구치부 / Facial swelling (develop rapidly) · pain / Marked cortical expansion | {r:Sever bleeding upon surgery} / No endothelial lined blood-filled space + multinucleated giant cells / Curettage · {r:50% recurrence} | {jb:T06} {jb:G01}
-R: **Fibro-osseous lesion — 분류** | {r:replacement of normal bone by fibrous tissue} | ① Fibrous dysplasia ② Cemento-osseous dysplasia(periapical · focal · florid · Familial gigantiform cementoma) ③ Ossifying (cemento-ossifying) fibroma | {n:Fibrous dysplasia와 Cemento-osseous dysplasia도 비슷한 형태} | {jb:T07}
+R: **Fibro-osseous lesion — 분류** | {r:replacement of normal bone by fibrous tissue} | ① Fibrous dysplasia / ② Cemento-osseous dysplasia(periapical · focal · florid · Familial gigantiform cementoma) / ③ Ossifying (cemento-ossifying) fibroma | {n:Fibrous dysplasia와 Cemento-osseous dysplasia도 비슷한 형태} | {jb:T07}
 R: **Fibrous dysplasia** | {r:Developmental tumor-like lesion} / monostotic(80~85%) & polyostotic(Jaffe type) · McCune-Albright syndrome {f:BNT5:37@64.3,18.8,86,43.5=임상} {f:BNT5:37@64,44.5,86.5,70=방사선} {f:BNT5:40@60.5,60,85.5,88.5=조직 — Chinese character} | Jaw most common · {r:20세 이전} · maxilla / {r:'ground glass' radiopacity} with ill-defined border / polyostotic = pathologic fracture · Hockey stick deformity / café-au-lait spot · sexual precocity | 조직 = immature bone trabecula in fibrous stroma · {r:Chinese character} · metaplastic bone / Cosmetic facial deformity · {r:radiation contraindicated} | {jb:T05} {jb:T07} {jb:T18} {jb:T17}
 R: **Periapical cemento-osseous dysplasia** | fibro-osseous lesion in tooth bearing areas / cementum-like calcification {f:BNT5:43@16.3,62,54.5,92=방사선} {f:BNT5:44@69.5,52,86.5,99.5=방사선} | {r:lower anterior teeth} · vital tooth / female {r:14:1} · 30~50세 / early radiolucent → end-stage {r:radiopaque w/ radiolucent rim} / 1cm 이하 | no treatment · biopsy not required · {n:PA lesion으로 엔도하면 안 됨} / JB 해설 '4:1'은 슬라이드 14:1 | {jb:T09} {jb:T07} {jb:T15} {jb:T16}
 N: 25 자료 = 기출 근거 — 25 이재일 PDF(251024 · 보조 키 BNT5) p.29-44 중 기출 근거 행만 남김(Central giant cell granuloma · Giant cell tumor · Focal·Florid cemento-osseous dysplasia · Familial gigantiform cementoma · Ossifying fibroma·Juvenile 행은 지움) · 26 오규영 덱엔 이 표의 병소가 하나도 없음(정리본 골종·가드너 카드 📜 줄) · 시험 열 {jb:T04}(22) · {jb:T06}(21) · {jb:T07}(21) · {jb:T05}(22·20·19) · {jb:T09}(20·19) + 다른 강의 기출 {jb:G01}(Giant cell lesion — Cherubism · Aneurysmal bone cyst 칸).
@@ -160,8 +160,8 @@ R: **Biopsy 정의·유용성** | Collecting a {r:representative sample} from th
 R: **통증·부종·합병증** | Camacho-Alonso · Lopez-Jornet "Study of pain and swelling after oral mucosal biopsy" / {u:Fig. 2 Oral complications/symptoms post biopsy from days 1-7 (%)} | 통증 최고 Floor of mouth {r:2.4} · 최저 Tongue {r:0.3} / 부종 최고 Lip {r:4.2} · Cheek mucosa · Gums · Palate 0 | {n:Tongue = 통증 적지만 부종 큼} / {n:buccal mucosa · gingiva = 부담 없이} / {u:Others = altered sensation · avoiding activities and solid foods · liquid foods — all reversible} | {jb:B05} 25 단답 — 생검부위의 동통과 종창을 고려할 때 일반의가 생검하기 쉬운 생검부위 2가지 → Buccal mucosa, gum
 R: **구강조직검사의 종류** | ① 절개 생검(incisional biopsy) ② 절제 생검(excisional biopsy) ③ 동결절편 검사(frozen section) ④ 세포진단검사(cytology) | 세포진단검사 = 1) 흡인 생검(aspiration biopsy); FNAB (22-23 gauge) / 2) 탈락세포검사(exfoliative cytology); Smear | {n:흡인생검 = 접근하기 어려운 부위} / {n:exfoliative = 간편하게} | —
 R: **생검 전 7가지 질문** | ① 적응증 ② 생검능력 ③ {r:고정액 보유여부} ④ 생검의 종류 ⑤ 생검부위 결정 ⑥ 잔존병소의 가능성 ⑦ {r:의뢰서 작성}(슬라이드 별표) | {n:(3) 고정액이 없으면 saline에 담궈서 의뢰} | {n:(5) representative area에서 채취 — 부위에 따라 negative·positive} / {e:7번 별표}(25년도에도 강조함) / {n:의뢰서를 꼼꼼하게} | —
-R: **적응증·금기증** | 적응증 6: 특별한 이유 없이 {r:3주 이상} · 자극원 제거에도 안 낫는 염증성 · 기능 방해 · 원인 모르는 대부분의 백색 patch · {r:모든 적색 patch} · 악성의 징후 | 금기증 3: 매우 깊은 곳 · 복잡한 외과적 기술·주변 구조물 손상 위험 · 과도한 출혈 | 백색 patch는 '대부분' · 적색 patch는 '모든' / {n:금기증은 외과로} | —
-R: **생검 기구** | Local anesthetics · Scalpel with {r:No. 15 blade} · Sharp-pointed scissors · Fine tissue forceps · Suture materials & Needle holder · {r:Chalazion clamp} · Sterile gauze and saline · Biopsy pot containing 10% formalin · Pathology form {f:BX:12@14,58.5,88,82=Chalazion clamp — 안검 시술} | 9가지 / {u:Miltex Skin Biopsy Forceps 2.0 · 3.0 · 4.0 · 5.0 · 6.0 · 8.0 mm} | {n:Chalazion clamp = 한쪽 뚫림 · 한쪽 metal surface → 시야 확보 + 조직 고정 · 주로 안검 시술} | —
+R: **적응증·금기증** | 적응증 6: 특별한 이유 없이 {r:3주 이상} / 자극원 제거에도 안 낫는 염증성 / 기능 방해 / 원인 모르는 대부분의 백색 patch / {r:모든 적색 patch} / 악성의 징후 | 금기증 3: 매우 깊은 곳 · 복잡한 외과적 기술·주변 구조물 손상 위험 · 과도한 출혈 | 백색 patch는 '대부분' · 적색 patch는 '모든' / {n:금기증은 외과로} | —
+R: **생검 기구** | Local anesthetics · Scalpel with {r:No. 15 blade} · Sharp-pointed scissors / Fine tissue forceps · Suture materials & Needle holder · {r:Chalazion clamp} / Sterile gauze and saline · Biopsy pot containing 10% formalin · Pathology form {f:BX:12@14,58.5,88,82=Chalazion clamp — 안검 시술} | 9가지 / {u:Miltex Skin Biopsy Forceps 2.0 · 3.0 · 4.0 · 5.0 · 6.0 · 8.0 mm} | {n:Chalazion clamp = 한쪽 뚫림 · 한쪽 metal surface → 시야 확보 + 조직 고정 · 주로 안검 시술} | —
 R: **절개생검 1~3** | 마취 = 가능하면 전달마취 · 최소한 1㎝ 떨어진 곳 / 조직의 고정 = 조직을 적절히 고정하여야 정확하게 원하는 부위를 채취 가능 / 절개 = 수술칼(전기수술기구는 변형) · 타원형 V자형 · 병소의 깊이보다 다소 깊게 {f:BX:15@36,0,88,19.5=상피+하방 connective tissue까지} | Deep enough at least {u:{r:3-4 mm}}(basement membrane · underlying connective tissue) / Length minimally {u:{r:3-6mm}}(3 times the width) | {n:병소에 직접 마취 → 병소 변형} / {n:병소와 주변 정상 조직을 함께 → 비교} | —
 R: **절개생검 4~7 — 표본의 처치** | 조직의 취급(눌려서 손상 X) / 변연부의 표시(봉합사) / 표본은 채취 즉시 {u:혈액을 제거하고} 표본의 약 10배 이상의 {u:10% 포르말린}에 완전히 잠기도록 / 봉합 | {r:약 10배 이상} · {u:{r:10% 포르말린}} | FNAB = 95% ethyl alcohol(p.19) / 기출 '조직고정 방법' 답 = 6. 표본의 처치 — 2. 조직의 고정(p.15)과 다른 항목 | {jb:B02} 23·22·21·20 서술 — 생검 후 조직고정 방법 → 표본의 약 10 배 이상의 10% 포르말린에 완전히 잠기도록
 R: **절제생검** | Removal of the {r:entire lesion} with a small margin of normal tissue / small lesion({r:<1cm}) · presumed benign / Both curative and diagnostic / usually performed in GP {f:BX:17@66,0,95.5,51.5=하방으로 쐐기모양} {f:BX:18@50,17,92,58.5=Small benign lesions 임상} {f:BX:18@31,58,90.5,85=Small benign lesions 임상} | Surgical Tip: Suture placed beneath the lesion · Elliptical incision / Small benign lesions 5 | {n:행위 자체가 치료} / {n:하방으로 쐐기 모양} | —
@@ -174,7 +174,7 @@ N: 변형 대비 — 조직고정은 'FNAB는?'(고정액 짝) · 수치(약 10�
 
 #TBL 전체정리표 Biopsy & Diagnostic Procedures ② 의뢰서·구강병리과에서 하는 일·염색 | k=BX | sum=1 | src=[[BX:24]] [[BX:25]] [[BX:27]] [[BX:28]] [[BX:29]] [[BX:30]] [[BX:31]] [[BX:32]] [[BX:33]] [[BX:34]] [[BX:35]] [[BX:36]] [[BX:38]] [[BX:39]]
 H: 항목 | 핵심(슬라이드) | 외울 목록·수치 | 함정·구별 | ★ 시험
-R: **의뢰서 기재사항** | 과거검사유무 · 과거 검사 병리번호 · {r:채취부위} · 수술명 · 수술소견 · 병력 및 임상소견 · {r:임상진단} · {r:감염성 질환 이환 여부} | 감염성 질환: HIV, TB, HBV, HCV / VDRL (Venereal Disease Research Laboratory test) / CJD (Creutzfeldt-Jakob disease) | {n:이런 내용을 써서 보내십쇼(넘어감)} | {jb:Q01}(참고 기출)
+R: **의뢰서 기재사항** | 과거검사유무 · 과거 검사 병리번호 · {r:채취부위} / 수술명 · 수술소견 / 병력 및 임상소견 · {r:임상진단} · {r:감염성 질환 이환 여부} | 감염성 질환: HIV, TB, HBV, HCV / VDRL (Venereal Disease Research Laboratory test) / CJD (Creutzfeldt-Jakob disease) | {n:이런 내용을 써서 보내십쇼(넘어감)} | {jb:Q01}(참고 기출)
 R: **Information to accompany oral biopsies** | ① Patient demographic data ② Previous biopsy number ③ The site of the biopsy ④ The radiographic findings ⑤ Description of the clinical appearance of the lesion and suspected diagnosis | ⑥ The relationship of the lesion to restoration ⑦ A detailed drug history ⑧ Medical history ⑨ Smoking and alcohol consumption | ⑥~⑧ 슬라이드에서 다른 색 / {e:{n:charting이 매우 중요 — 치과의사 보호 · 진단·치료에 도움}} | —
 R: **(1) 육안검사** | 육안관찰 기록: 사진촬영 · Gross finding 기술(윤곽, 표면특성, 색, 경도) · 조직 절편 처리(고정, 절제, 탈회) | {r:윤곽, 표면특성, 색, 경도} / {r:고정, 절제, 탈회} | {n:모든 부위를 쪼갤 수 없음 → 가장 안 좋아 보이거나 critical한 부위 선별} | —
 R: **(2) 슬라이드 제작** | 수세 · 파라핀 포매 및 파라핀 블록 제작 · 조직 절편 제작 · 염색(H&E) · 봉입(Mounting) | 순서: 수세 → 파라핀 포매·블록 → 절편 → 염색 → 봉입 | {n:Tissue processor로 수분을 날림} / {n:파라핀 묻은 시편은 staining 전 incubator에서 녹여 제거} | —
@@ -188,22 +188,22 @@ N: 출처 — 26 윤혜정 PDF(260904) p.23-40 · 시험 열 = 이 구역 기출
 N: 변형 대비 — 특수염색은 '염색 ↔ 보는 것' 양쪽 방향 · 면역형광은 '질환 ↔ 침착' 양쪽 방향 · 염색 네 묶음(기본 · 특수 · 면역조직화학 · 면역형광) 섞은 보기 · 의뢰서는 기재사항 8 ↔ 동반 정보 9 맞바꾸기로 물을 수 있음.
 
 #TBL 생검의 종류 6 — 정의·크기·고정·장점 비교 | k=BX | src=[[BX:5]] [[BX:15]] [[BX:16]] [[BX:17]] [[BX:19]] [[BX:20]] [[BX:21]] [[BX:22]]
-H: 생검 | 무엇(슬라이드) | 크기·기구 | 고정·염색 | 장점·한계 | 기출
-R: **1. 절개생검**(incisional) | 병소의 하연부를 포함하도록 깊게 절개 / {n:병소와 주변 정상 조직을 함께} / {n:병소가 클 때 일부만} {f:BX:15@36,0,88,19.5=상피+하방 connective tissue까지} | Deep enough at least {u:{r:3-4 mm}} / Length minimally {u:{r:3-6mm}}(3 times the width) / 수술칼 | 채취 즉시 {u:혈액을 제거하고} 약 10배 이상의 {u:{r:10% 포르말린}} | 전기수술기구는 조직 변형 / {n:병소에 직접 마취 X(변형)} | {jb:B02}
-R: **2. 절제생검**(excisional) | Removal of the {r:entire lesion} with a small margin of normal tissue {f:BX:17@66,0,95.5,51.5=하방으로 쐐기모양} {f:BX:17@50,61.5,93,92.5=Suture placed beneath the lesion} | small lesion({r:<1cm}) / Elliptical incision · Suture placed beneath the lesion | — | Both curative and diagnostic / usually performed in GP / presumed benign | —
-R: **3. FNAB** | 흡인 생검(aspiration biopsy) / extraoral soft tissue mass(경부 림프절 · 타액선 (특히 이하선)) {f:BX:19@62.3,16.5,93.3,41=FNAB 시술} {f:BX:19@62.3,41.5,93.3,86=세포} | 10mL disposable syringe with {r:23 gauge} needle / p.5 '22-23 gauge' | {r:95% ethyl alcohol} fixation / {r:Papanicolaou} stains | more convenient / false-negative/ false-positive | —
-R: **4. Smear Biopsy** | 탈락세포검사(exfoliative cytology) / BRUSH BIOPSY = Complete Transepithelial Tissue Sample {f:BX:20@8,16,63,71=BRUSH BIOPSY (OralCDx)} {f:BX:20@65.3,17,91,72=면봉} | OralCDx Brush Biopsy Instrument · 면봉 | — | 판정 4(Negative · Atypical · Positive · Inadequate) / {n:신속·급할 때 장점} / {n:표층만이라 확진엔 부정확} | —
-R: **5. Punch Biopsy** | circular blade → full thickness of the mucosa(epithelium + connective tissue) / {n:Incisional biopsy에 속함} {f:BX:21@12,53.5,84,81=circular blade — full thickness of the mucosa} | Tissue cylinders {r:2-8mm} in diameter (4-5mm*) | — | Rapid, simple, safe, inexpensive / {r:Reducing artifacts} / Some limitations depending on the anatomy | —
-R: **6. Frozen biopsy** | 동결표본(frozen slide) 제작 및 판독 / p.5 '동결절편 검사(frozen section)' {f:BX:22@47.8,50,77.3,80=동결절편 — HE staining으로 확인} | — | {n:HE staining으로 확인} | {n:safety margin 결정} / {n:상피세포 기원 악성종양 수술에 적합 · sarcoma엔 효과적이지 않음} | —
+H: 생검 | 무엇(슬라이드) | 크기·기구 | 고정·염색 | 장점·한계
+R: **1. 절개생검**(incisional) | 병소의 하연부를 포함하도록 깊게 절개 / {n:병소와 주변 정상 조직을 함께} / {n:병소가 클 때 일부만} {f:BX:15@36,0,88,19.5=상피+하방 connective tissue까지} | Deep enough at least {u:{r:3-4 mm}} / Length minimally {u:{r:3-6mm}}(3 times the width) / 수술칼 | 채취 즉시 {u:혈액을 제거하고} 약 10배 이상의 {u:{r:10% 포르말린}} {jb:B02} | 전기수술기구는 조직 변형 / {n:병소에 직접 마취 X(변형)}
+R: **2. 절제생검**(excisional) | Removal of the {r:entire lesion} with a small margin of normal tissue {f:BX:17@66,0,95.5,51.5=하방으로 쐐기모양} {f:BX:17@50,61.5,93,92.5=Suture placed beneath the lesion} | small lesion({r:<1cm}) / Elliptical incision · Suture placed beneath the lesion | — | Both curative and diagnostic / usually performed in GP / presumed benign
+R: **3. FNAB** | 흡인 생검(aspiration biopsy) / extraoral soft tissue mass(경부 림프절 · 타액선 (특히 이하선)) {f:BX:19@62.3,16.5,93.3,41=FNAB 시술} {f:BX:19@62.3,41.5,93.3,86=세포} | 10mL disposable syringe with {r:23 gauge} needle / p.5 '22-23 gauge' | {r:95% ethyl alcohol} fixation / {r:Papanicolaou} stains | more convenient / false-negative/ false-positive
+R: **4. Smear Biopsy** | 탈락세포검사(exfoliative cytology) / BRUSH BIOPSY = Complete Transepithelial Tissue Sample {f:BX:20@8,16,63,71=BRUSH BIOPSY (OralCDx)} {f:BX:20@65.3,17,91,72=면봉} | OralCDx Brush Biopsy Instrument · 면봉 | — | 판정 4(Negative · Atypical · Positive · Inadequate) / {n:신속·급할 때 장점} / {n:표층만이라 확진엔 부정확}
+R: **5. Punch Biopsy** | circular blade → full thickness of the mucosa(epithelium + connective tissue) / {n:Incisional biopsy에 속함} {f:BX:21@12,53.5,84,81=circular blade — full thickness of the mucosa} | Tissue cylinders {r:2-8mm} in diameter (4-5mm*) | — | Rapid, simple, safe, inexpensive / {r:Reducing artifacts} / Some limitations depending on the anatomy
+R: **6. Frozen biopsy** | 동결표본(frozen slide) 제작 및 판독 / p.5 '동결절편 검사(frozen section)' {f:BX:22@47.8,50,77.3,80=동결절편 — HE staining으로 확인} | — | {n:HE staining으로 확인} | {n:safety margin 결정} / {n:상피세포 기원 악성종양 수술에 적합 · sarcoma엔 효과적이지 않음}
 N: 강의 순서 = 1 절개생검 → 2 절제생검 → 3 FNAB → 4 Smear Biopsy → 5 Punch Biopsy → 6 Frozen biopsy(p.14-22) · p.5 분류는 4가지(절개 · 절제 · 동결절편 · 세포진단검사 — 흡인 생검 · 탈락세포검사).
 N: 변형 대비 — '조직 변형(artifact)이 적은 것 = Punch' · '치료 겸 진단 = 절제생검' · '95% 알코올 고정·Papanicolaou = FNAB' · '수술 중 safety margin = Frozen' · '판정 4단계 = Smear' · 'Punch는 Incisional biopsy에 속함'으로 이름 ↔ 특징을 바꿔 물을 수 있음.
 
 #TBL 고정액·처치 — 조직 · 면역형광 · FNAB | k=BX | src=[[BX:7]] [[BX:12]] [[BX:16]] [[BX:19]] [[BX:38]]
-H: 경우 | 고정액·처치(슬라이드) | 필기 풀이 | 쪽 | 기출
-R: **일반 생검 조직** | 표본은 채취 즉시 {u:혈액을 제거하고} 표본의 {r:약 10배 이상}의 {u:{r:10% 포르말린}}에 완전히 잠기도록 / Biopsy pot containing 10% formalin | — | p.16 · p.12 | {jb:B02}
-R: **FNAB(Cytology)** | {r:95% ethyl alcohol} fixation(빨간 밑줄) / Papanicolaou stains | 포르말린에 고정하지 않고 ethyl alcohol에 고정 | p.19 | —
-R: **고정액이 없을 때** | — | (3) 고정액이 없으면 saline에 담궈서 의뢰 | p.7 | —
-R: **외부수탁검사** | 생검을 시행한 검체를 10% 포르말린(포름알데히드) 고정액에 바로 고정 → 고정액병에 환자의 이름, 나이, 성별 등 표시 / 고정액을 보유하고 있지 않으면 본과로 연락 → 배송 | — | p.38 | —
+H: 경우 | 고정액·처치(슬라이드) | 필기 풀이 | 쪽
+R: **일반 생검 조직** | 표본은 채취 즉시 {u:혈액을 제거하고} 표본의 {r:약 10배 이상}의 {u:{r:10% 포르말린}}에 완전히 잠기도록 / Biopsy pot containing 10% formalin {jb:B02} | — | p.16 · p.12
+R: **FNAB(Cytology)** | {r:95% ethyl alcohol} fixation(빨간 밑줄) / Papanicolaou stains | 포르말린에 고정하지 않고 ethyl alcohol에 고정 | p.19
+R: **고정액이 없을 때** | — | (3) 고정액이 없으면 saline에 담궈서 의뢰 | p.7
+R: **외부수탁검사** | 생검을 시행한 검체를 10% 포르말린(포름알데히드) 고정액에 바로 고정 → 고정액병에 환자의 이름, 나이, 성별 등 표시 / 고정액을 보유하고 있지 않으면 본과로 연락 → 배송 | — | p.38
 N: 슬라이드 7가지 질문 ③ = '검체를 손상없이 의뢰할 수 있는가? (고정액 보유여부)'(p.7) · 면역형광 검체의 고정액은 26 자료 글에 없음(면역형광은 '염색 네 묶음'·'면역형광' 표).
 N: 구별 — 절개생검 2. 조직의 고정(p.15 "조직을 적절히 고정하여야 정확하게 원하는 부위를 채취가능")은 고정액 처치와 다른 항목 · 기출 '생검 후 조직고정 방법'의 답은 6. 표본의 처치(첫 행) [[BX:15]]
 N: 변형 대비 — 조직고정(20~23 짤)은 같은 물음이 23년 [객관식] 칸에도 나옴 · 'FNAB의 고정액'·'채취 즉시 혈액을 제거하고'·'약 10배'·'10%'를 바꾼 보기 · 빈칸으로 물을 수 있음.
@@ -260,17 +260,17 @@ N: BRUSH BIOPSY = Complete Transepithelial Tissue Sample(OralCDx Brush Biopsy In
 N: 변형 대비 — 판정 이름 ↔ 정의 맞바꾸기 · '채취가 제대로 안 된 경우 = Inadequate' · 'dysplasia or carcinoma = Positive' · 'uncertain diagnostic significance = Atypical'.
 
 #TBL 수치·기준 모음 — 빈칸으로 나올 숫자와 헷갈리는 이웃 값 한눈에 | k=BX | src=[[BX:5]] [[BX:9]] [[BX:13]] [[BX:15]] [[BX:16]] [[BX:17]] [[BX:19]] [[BX:21]] [[BX:38]]
-H: 무엇의 수치 | 값(슬라이드) | 헷갈리는 이웃 값 | 쪽 | 기출
-R: **적응증 ① 지속 기간** | 특별한 이유 없이 {r:3주 이상} 지속되는 병소 | — | p.9 | —
-R: **절개생검 1. 마취** | 가능하면 전달마취 / 절제해낼 부위에서 {r:최소한 1㎝} 정도 떨어진 곳에 주입 | 절제생검 small lesion(<1cm) | p.15 | —
-R: **절개생검 3. 절개 — 깊이** | Deep enough (at least {u:{r:3-4 mm}}) / including the basement membrane and underlying connective tissue | Length minimally {u:3-6mm} | p.15 | —
-R: **절개생검 3. 절개 — 길이** | Length (minimally {u:{r:3-6mm}}) / {r:3 times} that of the width | Deep enough at least {u:3-4 mm} | p.15 | —
-R: **6. 표본의 처치** | 표본은 채취 즉시 {u:혈액을 제거하고} / 표본의 {r:약 10배 이상}의 {u:{r:10% 포르말린}}에 완전히 잠기도록 | FNAB = 95% ethyl alcohol fixation | p.16 | {jb:B02} 23·22·21·20
-R: **절제생검 크기** | for small lesion({r:<1cm}) / presumed benign | 절개생검 마취 = 최소한 1㎝ 떨어진 곳 | p.17 | —
-R: **FNAB needle** | 10mL disposable syringe with {r:23 gauge} needle | p.5 분류 = FNAB (22-23 gauge) | p.19 · p.5 | —
-R: **FNAB 고정·염색** | {r:95% ethyl alcohol} fixation / Papanicolaou stains | 일반 생검 조직 = 10% 포르말린 | p.19 | {jb:B02} 해설
-R: **Punch Biopsy 지름** | Tissue cylinders {r:2-8mm} in diameter ({r:4-5mm*}) | {u:Miltex Skin Biopsy Forceps 2.0 · 3.0 · 4.0 · 5.0 · 6.0 · 8.0 mm}(p.13) | p.21 | —
-R: **외부수탁검사 소요** | 검체 도착 및 수납 완료 후 육안 검사, 슬라이드 제작, 현미경 검사에 {r:2~7일} 가량이 소요 / 10% 포르말린(포름알데히드) 고정액에 바로 고정 | — | p.38 | —
+H: 무엇의 수치 | 값(슬라이드) | 헷갈리는 이웃 값 | 쪽
+R: **적응증 ① 지속 기간** | 특별한 이유 없이 {r:3주 이상} 지속되는 병소 | — | p.9
+R: **절개생검 1. 마취** | 가능하면 전달마취 / 절제해낼 부위에서 {r:최소한 1㎝} 정도 떨어진 곳에 주입 | 절제생검 small lesion(<1cm) | p.15
+R: **절개생검 3. 절개 — 깊이** | Deep enough (at least {u:{r:3-4 mm}}) / including the basement membrane and underlying connective tissue | Length minimally {u:3-6mm} | p.15
+R: **절개생검 3. 절개 — 길이** | Length (minimally {u:{r:3-6mm}}) / {r:3 times} that of the width | Deep enough at least {u:3-4 mm} | p.15
+R: **6. 표본의 처치** | 표본은 채취 즉시 {u:혈액을 제거하고} / 표본의 {r:약 10배 이상}의 {u:{r:10% 포르말린}}에 완전히 잠기도록 {jb:B02} 23·22·21·20 | FNAB = 95% ethyl alcohol fixation | p.16
+R: **절제생검 크기** | for small lesion({r:<1cm}) / presumed benign | 절개생검 마취 = 최소한 1㎝ 떨어진 곳 | p.17
+R: **FNAB needle** | 10mL disposable syringe with {r:23 gauge} needle | p.5 분류 = FNAB (22-23 gauge) | p.19 · p.5
+R: **FNAB 고정·염색** | {r:95% ethyl alcohol} fixation / Papanicolaou stains {jb:B02} 해설 | 일반 생검 조직 = 10% 포르말린 | p.19
+R: **Punch Biopsy 지름** | Tissue cylinders {r:2-8mm} in diameter ({r:4-5mm*}) | {u:Miltex Skin Biopsy Forceps 2.0 · 3.0 · 4.0 · 5.0 · 6.0 · 8.0 mm}(p.13) | p.21
+R: **외부수탁검사 소요** | 검체 도착 및 수납 완료 후 육안 검사, 슬라이드 제작, 현미경 검사에 {r:2~7일} 가량이 소요 / 10% 포르말린(포름알데히드) 고정액에 바로 고정 | — | p.38
 N: 쓰임 — 4년 짤 {jb:B02}(23·22·21·20 — 23년엔 객관식 칸)의 빈칸·보기 바꿈 꼴 · 26 바뀐 수치(p.15 3-4 mm · 3-6mm)를 한 열로 훑음 · 1㎝(마취 거리) ↔ <1cm(절제생검) · 3-4 mm(깊이) ↔ 3-6mm(길이) · 10% 포르말린 ↔ 95% ethyl alcohol · 23 gauge ↔ 22-23 gauge처럼 이웃 값끼리 맞바꾼 보기에 대비.
 
 #TBL 전체정리표 Cystic lesions ① 총론 · 치성낭 · 비치성낭 · 가성낭 | k=CYS | sum=1 | src=[[CYS:2]] [[CYS:3]] [[CYS:4]] [[CYS:5]] [[CYS:6]] [[CYS:7]] [[CYS:8]] [[CYS:9]] [[CYS:10]] [[CYS:11]] [[CYS:12]] [[CYS:13]] [[CYS:14]] [[CYS:15]] [[CYS:16]] [[CYS:17]] [[CYS:18]] [[CYS:19]] [[CYS:20]] [[CYS:21]] [[CYS:22]] [[CYS:23]] [[CYS:24]] [[CYS:25]] [[CYS:26]] [[CYS:28]] [[CYS:29]] [[CYS:30]] [[CYS:31]] [[CYS:32]] [[CYS:33]]
@@ -374,16 +374,16 @@ R: 기출 | {jb:C02} {jb:C07} | — | {jb:C01}
 N: 변형 대비 — 조직 사진만 주고 이름(Quiz 꼴 = 21·18 OKC · 25 방사선 + 조직 사진 → OKC {jb:C07}) · '재발이 높아 follow-up' 두 병소 = OKC · GOC({n:필기 'OKC와 함께 재발률이 높은 병소'}) · 이름 변천(2005 WHO) · 부위(Mn. ramus and angle ↔ incisor and canine ↔ Mandible anterior).
 
 #TBL Case 영상 → 감별(그림 기출 꼴) | k=CYS | src=[[CYS:9]] [[CYS:13]] [[CYS:14]] [[CYS:17]] [[CYS:18]] [[CYS:22]] [[CYS:25]] [[CYS:29]] [[CYS:32]]
-H: Case | 부위 · 증상 · 처치 | 방사선 소견(슬라이드) | D. Dx(슬라이드) | 단원 · 필기 | 기출
-R: 38/M(p.9) | pain and swelling in Lt. Mn. posterior area | Well-defined radiolucency with scalloped margins {f:CYS:9@16,26,84,86=방사선 — 38/M} | — | OKC 단원 / {n:OKC 혹은 Ameloblastoma → 최종은 조직} | —
-R: 17/M(p.13) | swelling in Lt. Mn. anterior area | Unilocular well-defined radiolucency {f:CYS:13@16,26,84,86=방사선 — 17/M} | {r:Lateral Periodontal cyst} · {r:Ameloblastoma (unicystic)} · {r:OKC} | {n:치근 사이 이개 → Lateral periodontal cyst 먼저} | {jb:C04}
-R: 8/F(p.14) | swelling in Lt. Mx. anterior area / Cyst enucleation | Unilocular well-defined lesion with radiopaque area {f:CYS:14@16,28,84,88=방사선 — 8/F} | {r:AOT} · {r:Odontoma} · {r:CEOT} · {r:Ameloblastic fibrom-odontoma} | COC 단원 / {n:낭성 병소 중엔 COC도} | —
-R: 52/M(p.17) | {n:제 3 대구치 치관을 둘러쌈}(JB 문제 #48) | Unilocular well-defined radiolucency {f:CYS:17@16,24,84,88=방사선 — 52/M} | — | GOC 단원 / {n:Dentigerous cyst, OKC 등 → 생검 GOC} | {jb:C01}
-R: 45/M(p.18) | — | {n:비교적 거대한 투과성 병소} {f:CYS:18@16,25,80.5,93=방사선 — 45/M} | — | GOC 단원 | —
-R: 20/M(p.22) | swelling in anterior palatal area · #11 #21 pain / Cyst enucleation, apicoectomy | Unilocular well-defined radiolucency {f:CYS:22@16,28,84,88=방사선 — 20/M} | {r:Periapical cyst} · {r:Median palatal cyst} | Nasopalatine duct cyst 단원 / {n:NDC는 조금 더 후방 · 빈도 낮음} | —
-R: 15/M(p.25) | detected in routine check / Surgical exploration and curettage | Well-defined radiolucent defect {f:CYS:25@16,28,84,88=방사선 — 15/M} | — | Simple bone cyst 단원 / {n:Traumatic bone cyst 외 다른 병소 배제 못 함} | —
-R: 16/M(p.29) | pain and swelling | Well-defined radiolucent defect {f:CYS:29@16,26.5,84,86=방사선 — 16/M} | — | Aneurysmal bone cyst 단원 / {n:tooth bearing area와 떨어져 odontogenic 가능성 낮음} | —
-R: 58/M(p.32) | routine check-up · CT | Well-defined radiolucent defect {f:CYS:32@16,26,98.5,86=방사선 — 58/M} | — | Stafne bone cyst 단원 / {n:큰 이상 없으면 추적관찰} | —
+H: Case | 부위 · 증상 · 처치 | 방사선 소견(슬라이드) | D. Dx(슬라이드) | 단원 · 필기
+R: 38/M(p.9) | pain and swelling in Lt. Mn. posterior area | Well-defined radiolucency with scalloped margins {f:CYS:9@16,26,84,86=방사선 — 38/M} | — | OKC 단원 / {n:OKC 혹은 Ameloblastoma → 최종은 조직}
+R: 17/M(p.13) | swelling in Lt. Mn. anterior area | Unilocular well-defined radiolucency {f:CYS:13@16,26,84,86=방사선 — 17/M} | {r:Lateral Periodontal cyst} · {r:Ameloblastoma (unicystic)} · {r:OKC} | {n:치근 사이 이개 → Lateral periodontal cyst 먼저} {jb:C04}
+R: 8/F(p.14) | swelling in Lt. Mx. anterior area / Cyst enucleation | Unilocular well-defined lesion with radiopaque area {f:CYS:14@16,28,84,88=방사선 — 8/F} | {r:AOT} · {r:Odontoma} · {r:CEOT} · {r:Ameloblastic fibrom-odontoma} | COC 단원 / {n:낭성 병소 중엔 COC도}
+R: 52/M(p.17) | {n:제 3 대구치 치관을 둘러쌈}(JB 문제 #48) | Unilocular well-defined radiolucency {f:CYS:17@16,24,84,88=방사선 — 52/M} | — | GOC 단원 / {n:Dentigerous cyst, OKC 등 → 생검 GOC} {jb:C01}
+R: 45/M(p.18) | — | {n:비교적 거대한 투과성 병소} {f:CYS:18@16,25,80.5,93=방사선 — 45/M} | — | GOC 단원
+R: 20/M(p.22) | swelling in anterior palatal area · #11 #21 pain / Cyst enucleation, apicoectomy | Unilocular well-defined radiolucency {f:CYS:22@16,28,84,88=방사선 — 20/M} | {r:Periapical cyst} · {r:Median palatal cyst} | Nasopalatine duct cyst 단원 / {n:NDC는 조금 더 후방 · 빈도 낮음}
+R: 15/M(p.25) | detected in routine check / Surgical exploration and curettage | Well-defined radiolucent defect {f:CYS:25@16,28,84,88=방사선 — 15/M} | — | Simple bone cyst 단원 / {n:Traumatic bone cyst 외 다른 병소 배제 못 함}
+R: 16/M(p.29) | pain and swelling | Well-defined radiolucent defect {f:CYS:29@16,26.5,84,86=방사선 — 16/M} | — | Aneurysmal bone cyst 단원 / {n:tooth bearing area와 떨어져 odontogenic 가능성 낮음}
+R: 58/M(p.32) | routine check-up · CT | Well-defined radiolucent defect {f:CYS:32@16,26,98.5,86=방사선 — 58/M} | — | Stafne bone cyst 단원 / {n:큰 이상 없으면 추적관찰}
 N: 기출 꼴 — 22·21·19 '#48 파노라마 → 질환명 두 개'(52/M) · 20 '17/M → DDx 네 개' · 같은 꼴 다른 Case가 탈 자리 · 빈 D. Dx 칸은 단원 이름과 필기로.
 N: OKC 감별진단(p.10) — 매복치와 연관 = Dentigerous cyst · ameloblastoma · odontogenic myxoma · AOT · ameloblastic fibroma({n:80% 이상이 함치성낭}) / 무연관 = Cental giant cell granuloma · traumatic bone cyst · aneurysmal bone cyst · ameloblastoma · 다른 강의 기출 {jb:D01}(파노라마 → Ameloblastoma · Odontogenic myxoma · OKC).
 
@@ -644,8 +644,8 @@ N: 보기 고르기 꼴(24 {jb:I01} '보기에서 답 고르는 문제' · {jb:I
 
 #TBL 전체정리표 📜 25 기출 근거 ③ 옛 구강점막질환(1) — 백색해면상모반 · 백색부종 · 유전성 질환 | k=IMM | sum=1 | src=[[MUC1:7]] [[MUC1:10]] [[MUC1:12]] [[MUC1:13]] [[MUC1:19]] [[MUC1:20]] [[MUC1:24]] [[MUC1:25]] [[MUC1:28]] [[MUC1:32]] [[MUC1:33]] [[MUC1:36]] [[MUC1:37]]
 H: 항목 | 핵심(슬라이드) | 외울 목록·수치 | 함정·구별 | ★ 시험
-R: **White sponge nevus 백색해면상모반** | 무증상의 백색병소 · 흔히 주름진 형태 = thickened, white, corrugated plaque / 협점막, 혀, 치은, 구개부, 구강저 등 {r:다양한 부위에 광범위}(단일 병소 · 협점막 국한 ×) | 점막 각질 유전자 {r:K4와 K13} 돌연변이 / 항문 또는 비공 점막에서도 관찰 / 양성 병소로 치료가 필요하지 않다 | 3) '주로 단일 병소로 협점막에 국한된다' × / 같은 백색 판이라도 당기면 주름이 사라지면 백색부종 | {jb:M01}(24 객관식 — 틀린 것 → 3. '주로 단일 병소로 협점막에 국한된다') / {jb:M05}(22 단답 — Symmetric, thickened, white, corrugated plaque → White sponge nevus) / {jb:M09}(25 객관식 — 옳은 것 → 2 K4, K13 돌연변이)
-R: **Leukoedema 백색부종** | 극세포층 세포내에 액체가 축적되는 구강상피의 변화 / 일부 인종에서 흔해 질병이라기보다 {r:정상 범주의 변형} | {r:당겨지면 주름이 소실}(○) / 미약한 부전각화와 극세포증 / 생검과 치료는 필요하지 않다 / 아프리카계 미국인 85~95% > 백인 40~45% | 극세포 '아래'에 물이 차는 것 = {r:극세포분리증(acantholysis)} → 보통 천포창의 특징 | {jb:M02}(24 객관식 — 옳은 것 → 1 '잡아댕기면 주름 사라진다') / {jb:M06}(22·20·19 단답 → 백색부종(Leukoedema)) / {jb:M10}(25 객관식 — 옳은 것 → 3 양성 병소이므로 경과관찰)
+R: **White sponge nevus 백색해면상모반** | 무증상의 백색병소 · 흔히 주름진 형태 = thickened, white, corrugated plaque / 협점막, 혀, 치은, 구개부, 구강저 등 {r:다양한 부위에 광범위}(단일 병소 · 협점막 국한 ×) {f:MUC1:13@23,46.5,80,81=임상 — 주름진 백색병소} | 점막 각질 유전자 {r:K4와 K13} 돌연변이 / 항문 또는 비공 점막에서도 관찰 / 양성 병소로 치료가 필요하지 않다 | 3) '주로 단일 병소로 협점막에 국한된다' × / 같은 백색 판이라도 당기면 주름이 사라지면 백색부종 | {jb:M01}(24 객관식 — 틀린 것 → 3. '주로 단일 병소로 협점막에 국한된다') / {jb:M05}(22 단답 — Symmetric, thickened, white, corrugated plaque → White sponge nevus) / {jb:M09}(25 객관식 — 옳은 것 → 2 K4, K13 돌연변이)
+R: **Leukoedema 백색부종** | 극세포층 세포내에 액체가 축적되는 구강상피의 변화 / 일부 인종에서 흔해 질병이라기보다 {r:정상 범주의 변형} {f:MUC1:20@22,40,85.5,79=임상 — 반투명성 피막 형태} | {r:당겨지면 주름이 소실}(○) / 미약한 부전각화와 극세포증 / 생검과 치료는 필요하지 않다 / 아프리카계 미국인 85~95% > 백인 40~45% | 극세포 '아래'에 물이 차는 것 = {r:극세포분리증(acantholysis)} → 보통 천포창의 특징 | {jb:M02}(24 객관식 — 옳은 것 → 1 '잡아댕기면 주름 사라진다') / {jb:M06}(22·20·19 단답 → 백색부종(Leukoedema)) / {jb:M10}(25 객관식 — 옳은 것 → 3 양성 병소이므로 경과관찰)
 R: **Peutz-Jeghers syndrome** | 상염색체 우성 · {r:STK11 gene(LKB1)} Tumor suppressor gene / 입, 눈, 코, 항문 주위 피부에 주근깨 같은 {r:멜라닌 색소침착} + 다발성 장 용종 | 용종 = {r:회장(ileum)과 공장(jejunum)} · 20대에 뚜렷 · 장중첩 / 환자의 {r:2~3%}에서 {r:선암종(adenocarcinoma)}(흑색종 ×) / 구강·피부 색소침착 인지 → 위장관 병변 조기 발견 | 5) '2~3% 흑색종이 된다' × → 선암종(adenocarcinoma) / Pigmented lesions 강의 Diffuse 3에도 Peutz-Jeghers syndrome(STK11 mutation) | {jb:M03}(24 객관식 — 옳지 않은 것 → 5) / {jb:M14}(25 객관식 — 옳은 것 → 2(stk 11 변이))
 R: **Hypohidrotic ectodermal dysplasia** | 두 개이상의 ectodermally derived anatomic structures가 fail to develop / 유전 = {r:autosomal dominant, autosomal recessive, X-linked} / 모발이 없거나 솜털(lanugo) 같은 형태 · 땀샘의 위축이나 소실 → 체온조절 어려움 | 부분적인 선천 치아결손({r:hypodontia}) — {r:전체 무치증은 드물다} | 4) '전체무치증이 흔히 나타난다' × / JB "선지 미복원으로 4,5 번은 임의제작한 보기" — 정답 자리가 바뀔 수 있음 | {jb:M04}(24 객관식 — 옳지 않은 것 → 4) / {jb:M08}(25 단답 → hypohidrotic ectodermal dysplasia)
 R: **Pachyonychia congenita** | {r:AD inheritance} · {r:nail & oral lesion} · 200 예 이하의 발생 | nail - left up & loss · accum of kertinaceous materials · palmar plantar hyperkeratosis / Oral - {r:thick white plaque} | 문제 'lift up' = 옛 덱 글자 'left up' / 열쇠 = 손발톱 + 구강 두꺼운 백색 판 + 우성 유전 | {jb:M07}(21·18 단답 → pachyonychia congenita) / {jb:M11}(25 객관식 → 1(pachyonychia congenita))
@@ -1020,13 +1020,13 @@ R: **(머리 칸) 과거조직검사여부·번호** | 과거조직검사여부:
 N: 변형 대비: 다섯 칸 이름 빈칸 · 순서 · '필수 임상 정보가 아닌 것'(머리 칸·감염성 질환 이환 여부를 섞음) · 수술명 vs 수술소견 짝 · 예시 의뢰서를 주고 '누락된 정보' 찾기 / 표 제목의 '좋은 예·나쁜 예' = 26 '이외 작성 내용 우수'(p.16-17) · '누락된 정보'(p.13-15) [[REQ:4]] [[REQ:14]]
 
 #TBL 채취 부위 표기 — 병소 종류별 기준·예 | k=REQ | src=[[REQ:5]] [[REQ:6]]
-H: 병소 | 표기 기준(슬라이드) | 예(슬라이드) | 필기 풀이
-R: **치아 관련 병소** | 치아를 기준으로 위치 표기 | Periapical area, tooth #14; / Pericoronal area, tooth #48 | —
-R: **악골 병소** | 골 명칭(Maxilla, Mandible) / 위치({r:좌·우/전·후}) 표기 | Maxilla, anterior; / Mandible, right, posterior | —
-R: **두경부 내 특정 구조물** | Maxillary sinus · Parotid gland · Submandibular gland · Tonsil · Lymph node와 같이 해부학적 명칭을 적고 {r:좌·우} 표기 | — | —
-R: **점막 병소** | Tongue · Buccal mucosa · Labial mucosa · Palatal mucosa · {u:Vestibule}과 같이 해부학적 명칭을 적고 {r:좌·우} 표기 | Tongue, right, lateral; / Buccal mucosa, left | 병소 위치를 '정확히' 써서 보내 주세요(예시 참고)
-R: **치은 및 치조점막** | {r:Gingiva}와 {r:Alveolar mucosa/ridge}({r:무치악}인 경우) 구분 / {r:협·설} 표기 | Palatal gingiva, tooth #16; / Alveolar mucosa, upper, left, posterior | —
-R: **검체가 여러 개** | 각각의 부위를 의뢰서에 정확히 표기 | 예시 p.16 채취부위 1·2 = Interdental papilla area (buccal)·(lingual) between #34 and #35 | —
+H: 병소 | 표기 기준(슬라이드) | 예(슬라이드)
+R: **치아 관련 병소** | 치아를 기준으로 위치 표기 | Periapical area, tooth #14; / Pericoronal area, tooth #48
+R: **악골 병소** | 골 명칭(Maxilla, Mandible) / 위치({r:좌·우/전·후}) 표기 | Maxilla, anterior; / Mandible, right, posterior
+R: **두경부 내 특정 구조물** | Maxillary sinus · Parotid gland · Submandibular gland · Tonsil · Lymph node와 같이 해부학적 명칭을 적고 {r:좌·우} 표기 | —
+R: **점막 병소** | Tongue · Buccal mucosa · Labial mucosa · Palatal mucosa · {u:Vestibule}과 같이 해부학적 명칭을 적고 {r:좌·우} 표기 | Tongue, right, lateral; / Buccal mucosa, left / {n:병소 위치를 '정확히' 써서 보내 주세요(예시 참고)}
+R: **치은 및 치조점막** | {r:Gingiva}와 {r:Alveolar mucosa/ridge}({r:무치악}인 경우) 구분 / {r:협·설} 표기 | Palatal gingiva, tooth #16; / Alveolar mucosa, upper, left, posterior
+R: **검체가 여러 개** | 각각의 부위를 의뢰서에 정확히 표기 | 예시 p.16 채취부위 1·2 = Interdental papilla area (buccal)·(lingual) between #34 and #35
 N: 변형 대비: 원칙 2 = 정확한 해부학적 용어 · 검체가 여러 개면 각각의 부위 / 병소 종류 5 ↔ 표기 기준 짝 맞히기 · 예를 주고 어느 병소 꼴인지 [[REQ:5]] [[REQ:6]]
 
 #TBL 수술명 — 수술법의 종류와 구분해 쓸 짝 | k=REQ | src=[[REQ:7]]
@@ -1068,15 +1068,15 @@ R: **아래 줄** | 육안검사의 오규영 · 담당의 오규영 · 구강�
 N: 변형 대비: 진단 칸 = 부위, 수술(생검) 이름; 진단명(세 예 모두 같은 꼴) / 검사 칸 염색을 주고 무엇을 보려는지(PAS → fungal hyphae · Oral candidiasis — {jb:B01} · {jb:B03} 축) / 표 제목의 '누가 쓰나'는 26 슬라이드에 풀이 없음(칸 이름만) [[REQ:19]] [[REQ:20]]
 
 #TBL 암 보고서 진단 8항목 — S-24-01982 | k=REQ | src=[[REQ:21]]
-H: 항목(보고서) | 이 보고서 값(p.21) | 필기 풀이
-R: **1) size of tumor** | 3.4x2.9x1.4cm | —
-R: **2) regional lymph nodes** | no metastasis in all 26 regional lymph nodes | —
-R: **3) surgical resection margins** | i) anterior: 1.0cm(C) · posterior: 0.1cm(D1) / ii) lateral: 0.5cm(A2) · medial: 0.1cm(B2) / iii) inferior: 0.6cm(A2) / (frozen biopsy number: FS16-201) | —
-R: **4) involvement of the underlying bone** | present(B2) | —
-R: **5) perineural invasion** | not identified | —
-R: **6) vascular invasion** | not identified | —
-R: **7) Stage** | {r:pT4aN0cM0: Stage IVA} | Cancer 환자의 경우 TNM staging을 위해 이런 과정이 필요
-R: **8)** | no tumor.(E) | —
+H: 항목(보고서) | 이 보고서 값(p.21)
+R: **1) size of tumor** | 3.4x2.9x1.4cm
+R: **2) regional lymph nodes** | no metastasis in all 26 regional lymph nodes
+R: **3) surgical resection margins** | i) anterior: 1.0cm(C) · posterior: 0.1cm(D1) / ii) lateral: 0.5cm(A2) · medial: 0.1cm(B2) / iii) inferior: 0.6cm(A2) / (frozen biopsy number: FS16-201)
+R: **4) involvement of the underlying bone** | present(B2)
+R: **5) perineural invasion** | not identified
+R: **6) vascular invasion** | not identified
+R: **7) Stage** | {r:pT4aN0cM0: Stage IVA} / {n:Cancer 환자의 경우 TNM staging을 위해 이런 과정이 필요}
+R: **8)** | no tumor.(E)
 N: 표 제목의 번호는 옛 표 이름 그대로(표시 위치) — 26 예 = p.21 하악 SCC 보고서(진단 줄 머리 'Mandible, right, marginal mandibulectomy and neck dissection; Squamous cell carcinoma, well-differentiated, with' · 검사 8H&E, 6LN, 1p53, 1Ki-67 & 1CK-pan · 육안소견 기호 A~D = 병소와 lateral(green) · medial(balck) · anterior(yellow) · posterior(blue) margin과의 관계 · 경부 림프절 level Ia~III = LN1~LN6) [[REQ:21]]
 
 #TBL 헷갈리는 짝 — 의뢰서·결과보고서에서 갈리는 한 마디 | k=REQ | src=[[REQ:4]] [[REQ:7]] [[REQ:11]] [[REQ:20]] [[REQ:21]] [[REQ:23]]
@@ -1158,7 +1158,7 @@ N: 변형 대비: HHV-3 원발·재발({jb:X03})을 다른 행으로 바꿔 물�
 H: 구분 | HSV(HHV-1·2) | VZV(HHV-3)
 R: **원발성 감염** | 급성 원발성 헤르페스 치은구내염 — 대부분 임상증상 없음 / 일차 구강감염의 {r:1%} 급성증상 / 주로 어린아이(성인 = 인두편도염) | {r:수두(varicella)} — 소아 / HSV와 달리 {r:원발성 감염에서도 증상} {jb:X03}
 R: **원발 전신증상** | 발열 · 림프절병증 · 근육통 / 2~10일(건강하면 2~4일) | 발열 · 두통 · 권태감 · 인후통 / 피부 발진 → 수포/농포 → 딱지
-R: **잠복 자리** | 말초신경 감염 후 신경절(ganglion) / 재발 = {r:삼차신경절} 잠복 HSV | {r:후척수 신경절(dorsal root ganglion)} · 삼차신경절 · 무릎신경절(CN VII)
+R: **잠복 자리** | 말초신경 감염 후 신경절(ganglion) / 재발 = {r:삼차신경절} 잠복 HSV {f:INFX:7@60.5,50,99.5,84.5=도식 — 헤르페스 바이러스 감염 · 신경절(잠복)} | {r:후척수 신경절(dorsal root ganglion)} · 삼차신경절 · 무릎신경절(CN VII) {f:INFX:12@74,26,99.5,89=도식 — 수두 · 잠복기 · 대상포진}
 R: **재발** | 재발성 구순 헤르페스(가장 흔함 · cold sore) / 재발성 구내 헤르페스(대구개공 주변 구개부) | {r:대상포진(herpes zoster)} — 고령자 · 면역결핍 / 편측성 · T3~L3 · 삼차신경 V1 · V2 · V3 {jb:X03}
 R: **재발 촉발** | 스트레스 · 외상 · 발열 · 상기도 바이러스 감염 · 치과치료나 국소마취 / {n:면역이 떨어질 때(피로 등)} | VZV-특이 T세포 매개 면역반응 감소 · 면역체계 약화
 R: **구강 병소** | 다발성 소포 → 다발성 궤양 / 각화 또는 비각화 구강점막 | 수두 = 구강 내 {r:소수의} 수포 → 작은 궤양 / 대상포진 = 편측성(매우 뚜렷) 안면 및 구강병소
