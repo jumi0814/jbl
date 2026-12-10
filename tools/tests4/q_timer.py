@@ -170,6 +170,91 @@ with sync_playwright() as p:
         ts2 = ls(pg, 'tstate'); ok(ts2 and ts2['st'] == 'sess' and not band(pg).startswith('closed|'), f'다시 열림 → 세션 이어짐 · 닫힘 질문 없음 ({band(pg)[:20]!r})')
         ok(not pg._errs, f'pageerror 0 ({pg._errs[:2]})'); ctx.close()
 
+        # ---- 12-10 사용자 '공부한 걸 → 쉬는 시간으로' — 달력 그 날 줄 ☕(줄 전체)·✎ [☕ 이 시간만 휴식으로](일부)·시간대 없음 [☕ 휴식으로](분) · 되돌리기 · 새로고침 · 합치기
+        SHOT = os.path.join(ROOT, 'work', '_tmp', 'timer1210'); os.makedirs(SHOT, exist_ok=True)
+        NOW = T(2026, 11, 10, 14, 0, 0); now = int(NOW.timestamp() * 1000); DD = '2026-11-10'; CALU = U + '#/_cal'
+        ctx, pg = fresh(b, NOW)
+        LK = pg.evaluate("S=>{const p=S&&__h.PACKS[S];return p&&p.lect&&p.lect[0]?p.lect[0].k:''}", SJ); S2 = SJ or '기타'
+        pg.evaluate("([S,D,t])=>{__h.tRec(S,D,t-60*60000,t-30*60000,'a');__h.tRec('','',t-30*60000,t-20*60000,'ra')}", [S2, LK, now])
+        SNAP0 = pg.evaluate("N=>{const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.indexOf(N)===0)o[k]=localStorage.getItem(k);}return o}", N)
+        boot(pg, CALU)
+        def sums(pg):
+            return pg.evaluate("""([d,S,L])=>{const o=__h.tDay(d),st=Object.values(o).reduce((a,b)=>a+b,0),r=__h.restDay(d),lec=L?(+__h.tLec(d)[S+':'+L]||0):-1;
+              const c=document.querySelector('#calg .cc[data-cd="'+d+'"] .cv');return {st,r,sj:+o[S]||0,lec,cell:c?c.textContent:'',rows:(__h.CAL.rows||[]).map(x=>(x.r?'r':'s')+(x.e-x.s))}}""", [DD, S2, LK])
+        def toast_txt(pg): return pg.evaluate("(e=>e.style.display==='none'?'':e.textContent)(document.querySelector('#toast'))")
+        s0 = sums(pg)
+        ok(abs(s0['st'] - 30 * MIN) <= 1000 and abs(s0['r'] - 10 * MIN) <= 1000, f"바꾸기 전 공부 {s0['st'] / MIN:.1f}분 · 휴식 {s0['r'] / MIN:.1f}분 (30 · 10)")
+        si = pg.evaluate("[...document.querySelectorAll('#calday .crow')].findIndex(e=>!e.classList.contains('r')&&e.querySelector('[data-crr]'))")
+        ok(si >= 0 and pg.locator('#calday .crow.r [data-crr]').count() == 0, f'공부 줄에만 ☕ 단추 (줄 {si})')
+        pg.screenshot(path=os.path.join(SHOT, f'pc_before_{q}.png'), full_page=True)
+        # ① 줄 전체 ☕ → 공부 −30 · 휴식 +30 · 합 그대로
+        pg.locator('#calday [data-crr]').first.click(); pg.clock.run_for(300); s1 = sums(pg); tt = toast_txt(pg)
+        ok(abs((s0['st'] - s1['st']) - 30 * MIN) <= 1000 and abs((s1['r'] - s0['r']) - 30 * MIN) <= 1000 and abs((s0['st'] + s0['r']) - (s1['st'] + s1['r'])) <= 1000,
+           f"① ☕ 줄 전체 → 공부 {s0['st'] / MIN:.0f}→{s1['st'] / MIN:.0f}분 · 휴식 {s0['r'] / MIN:.0f}→{s1['r'] / MIN:.0f}분 · 합 같음")
+        ok(s1['rows'] and all(x.startswith('r') for x in s1['rows']), f"① 달력 줄 = 휴식만 {s1['rows']}")
+        ok('휴식으로 바꿨어요' in tt and '되돌리기' in tt, f'① 알림 {tt[:50]!r}')
+        # ③ 되돌리기(알림 — 기존 문법)
+        pg.evaluate("document.querySelector('#toast .tact').click()"); pg.clock.run_for(300); s2 = sums(pg)
+        ok(abs(s2['st'] - s0['st']) <= 1000 and abs(s2['r'] - s0['r']) <= 1000 and s2['rows'] == s0['rows'], f"③ 되돌리기 → 공부 {s2['st'] / MIN:.0f}·휴식 {s2['r'] / MIN:.0f}분 · 줄 {s2['rows']} (처음 {s0['rows']})")
+        # ② 일부만 — ✎ 열고 13:10–13:20만 [☕ 이 시간만 휴식으로]
+        pg.locator('#calday .crow:not(.r) [data-cre]').first.click(); pg.clock.run_for(200)
+        ok(pg.locator('#calday [data-cerest]').count() == 1 and '공부에서도 휴식에서도' in pg.inner_text('#calday .cedit'), '② ✎ 고치기 칸에 [☕ 이 시간만 휴식으로] + 🗑와 다름 안내')
+        pg.fill('#ceA', '13:10'); pg.fill('#ceB', '13:20')
+        pg.screenshot(path=os.path.join(SHOT, f'pc_edit_{q}.png'), full_page=True)
+        pg.locator('#calday [data-cerest]').click(); pg.clock.run_for(300); s3 = sums(pg)
+        ok(abs((s0['st'] - s3['st']) - 10 * MIN) <= 1000 and abs((s3['r'] - s0['r']) - 10 * MIN) <= 1000, f"② 10분만 → 공부 −{(s0['st'] - s3['st']) / MIN:.1f} · 휴식 +{(s3['r'] - s0['r']) / MIN:.1f}")
+        ok(s3['rows'] == ['s600', 'r600', 's600', 'r600'], f"② 줄 = 공부 10·휴식 10(바꾼 것)·공부 10·휴식 10(원래) {s3['rows']}")
+        if LK: ok(abs((s0['lec'] - s3['lec']) - 10 * MIN) <= 1000, f"⑤ 강의 합도 −10분 ({s0['lec'] / MIN:.0f}→{s3['lec'] / MIN:.0f})")
+        ok(abs((s0['sj'] - s3['sj']) - 10 * MIN) <= 1000, f"⑤ 과목 합도 −10분 ({s0['sj'] / MIN:.0f}→{s3['sj'] / MIN:.0f})")
+        ok(s3['cell'] == '0:20', f"⑤ 달력 칸 {s3['cell']!r} (0:20)")
+        ok('☕ 휴식' in pg.inner_text('#calday .cdh'), '⑤ 그 날 머리에 ☕ 휴식 합계')
+        pg.screenshot(path=os.path.join(SHOT, f'pc_after_{q}.png'), full_page=True)
+        # ④ 새로고침 뒤 그대로
+        boot(pg, CALU); s4 = sums(pg)
+        ok(abs(s4['st'] - s3['st']) <= 1000 and abs(s4['r'] - s3['r']) <= 1000 and sorted(s4['rows']) == sorted(s3['rows']), f"④ 새로고침 뒤 공부 {s4['st'] / MIN:.0f}·휴식 {s4['r'] / MIN:.0f}·줄 같음")
+        # ⑤ 통계 탭 — 이번 주 합계·고친 기록 '공부 → 휴식'
+        pg.locator('[data-caltab=stats]').click(); pg.clock.run_for(300); stx = pg.inner_text('#calbody')
+        ok('공부 → 휴식' in stx and '☕ 휴식' in stx, '⑤ 통계 탭 고친 기록에 공부 → 휴식(☕ 휴식 +)')
+        ok(pg.evaluate("d=>{const o=__h.tDay(d);return Object.values(o).reduce((a,b)=>a+b,0)}", DD) == s4['st'], '⑤ 통계·주간이 쓰는 tDay 합 = 달력 합')
+        pg.screenshot(path=os.path.join(SHOT, f'pc_stats_{q}.png'), full_page=True)
+        pg.locator('[data-caltab=cal]').click(); pg.clock.run_for(300)
+        # ⑥ 바꾸기 전 백업을 합쳐도(이 기기 · 기기 모드) 바꾼 것이 되살아나지 않음
+        pg.evaluate("d=>__h.mergeData(d)", SNAP0); pg.clock.run_for(200); s5 = sums(pg)
+        ok(abs(s5['st'] - s3['st']) <= 1000 and abs(s5['r'] - s3['r']) <= 1000, f"⑥ 바꾸기 전 백업 합치기 → 공부 {s5['st'] / MIN:.0f}·휴식 {s5['r'] / MIN:.0f} 그대로")
+        SNAP1 = pg.evaluate("N=>{const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.indexOf(N)===0)o[k]=localStorage.getItem(k);}return o}", N)
+        ok(not pg._errs, f'⑦ pageerror 0 ({pg._errs[:2]})')
+        # 다른 기기(동기화 T 묶음 = 기기 모드 합치기)
+        pb = ctx.new_page(); pb._errs = []; pb.on('pageerror', lambda e: pb._errs.append(str(e)[:200])); pg.close()
+        pb.evaluate("0"); pb.goto('about:blank')
+        pb.evaluate("0")
+        boot(pb, HOME); pb.evaluate("N=>{for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k.indexOf(N)===0)localStorage.removeItem(k)}localStorage.setItem(N+'tauto','false')}", N); boot(pb, HOME)
+        dev = {'id': 'devA1210', 'name': '맥', 'cut': ''}
+        pb.evaluate("([d,v])=>__h.mergeData(d,{dev:v})", [SNAP0, dev]); bs0 = pb.evaluate("d=>[Object.values(__h.tDay(d)).reduce((a,b)=>a+b,0),__h.restDay(d)]", DD)
+        pb.evaluate("([d,v])=>__h.mergeData(d,{dev:v})", [SNAP1, dev]); bs1 = pb.evaluate("d=>[Object.values(__h.tDay(d)).reduce((a,b)=>a+b,0),__h.restDay(d)]", DD)
+        pb.evaluate("([d,v])=>__h.mergeData(d,{dev:v})", [SNAP0, dev]); bs2 = pb.evaluate("d=>[Object.values(__h.tDay(d)).reduce((a,b)=>a+b,0),__h.restDay(d)]", DD)
+        ok(abs(bs0[0] - 30 * MIN) <= 1000 and abs(bs1[0] - 20 * MIN) <= 1000 and abs(bs1[1] - 20 * MIN) <= 1000 and bs2 == bs1,
+           f'⑥ 다른 기기 합치기: 공부/휴식 {bs0[0] / MIN:.0f}/{bs0[1] / MIN:.0f} → {bs1[0] / MIN:.0f}/{bs1[1] / MIN:.0f} · 옛 것 다시 와도 {bs2[0] / MIN:.0f}/{bs2[1] / MIN:.0f}')
+        ok(not pb._errs, f'⑦ pageerror 0 ({pb._errs[:2]})'); ctx.close()
+        # 시간대 없는 공부(옛 기록) — '시간대 없음' ± → [☕ 휴식으로] 분
+        ctx, pg = fresh(b, NOW)
+        pg.evaluate("([N,S,d])=>{localStorage.setItem(N+'time',JSON.stringify({[d]:{[S]:20*60000}}))}", [N, S2, DD]); boot(pg, CALU)
+        pg.locator('#calday [data-cnts]').first.click(); pg.clock.run_for(200); pg.fill('#cntsm', '5'); pg.locator('#calday [data-cntsgo=r]').click(); pg.clock.run_for(300); s6 = sums(pg)
+        ok(abs(s6['st'] - 15 * MIN) <= 1000 and abs(s6['r'] - 5 * MIN) <= 1000, f"시간대 없음 5분 → 공부 {s6['st'] / MIN:.0f} · 휴식 {s6['r'] / MIN:.0f} (15 · 5)")
+        pg.evaluate("document.querySelector('#toast .tact').click()"); pg.clock.run_for(300); s7 = sums(pg)
+        ok(abs(s7['st'] - 20 * MIN) <= 1000 and s7['r'] < 1000, f"시간대 없음 되돌리기 → {s7['st'] / MIN:.0f} · {s7['r'] / MIN:.0f}")
+        ok(not pg._errs, f'⑦ pageerror 0 ({pg._errs[:2]})'); ctx.close()
+        # ⑧ 폰 393 — ✎ 칸을 연 채 가로 넘침 0
+        ctx = b.new_context(viewport={'width': 393, 'height': 852}, timezone_id='Asia/Seoul', locale='ko-KR', has_touch=True, is_mobile=True, device_scale_factor=2); ctx.clock.install(time=NOW)
+        pg = ctx.new_page(); pg._errs = []; pg.on('pageerror', lambda e: pg._errs.append(str(e)[:200]))
+        boot(pg, HOME); pg.evaluate("N=>{localStorage.clear();localStorage.setItem(N+'tauto','false')}", N); boot(pg, HOME)
+        pg.evaluate("([S,D,t])=>{__h.tRec(S,D,t-60*60000,t-30*60000,'a');__h.tRec('','',t-30*60000,t-20*60000,'ra')}", [S2, LK, now]); boot(pg, CALU)
+        pg.locator('#calday .crow:not(.r) [data-cre]').first.click(); pg.clock.run_for(200)
+        pg.locator('#calday .cedit').scroll_into_view_if_needed(); pg.screenshot(path=os.path.join(SHOT, f'phone_edit_{q}.png'))
+        ow = pg.evaluate("document.documentElement.scrollWidth-innerWidth"); ok(ow <= 0, f'⑧ 폰 393 ✎ 칸 가로 넘침 {ow}px')
+        pg.locator('#calday [data-cex]').click(); pg.clock.run_for(100); pg.locator('#calday [data-crr]').first.click(); pg.clock.run_for(300)
+        pg.locator('#calday').scroll_into_view_if_needed(); pg.screenshot(path=os.path.join(SHOT, f'phone_after_{q}.png'))
+        ow = pg.evaluate("document.documentElement.scrollWidth-innerWidth"); ok(ow <= 0 and not pg._errs, f'⑧ 폰 ☕ 뒤 넘침 {ow}px · pageerror {pg._errs[:2]}'); ctx.close()
+
         # ---- T4 자동 줄임(tUnrec)은 (기기·날·과목·문서·종류) 한 줄에 누적 · 합치기 = 같은 id면 나중 것 · 옛 줄은 그대로
         ctx, pg = fresh(b, T(2026, 11, 10, 10, 0, 0))
         r = pg.evaluate("""([N,S,now])=>{const S2=S||'기타',old={i:'oldtrim1',at:now-9e5,d:__h.day(),S:S2,D:'',ms:-5000,k:'trim',g:null,x:0};localStorage.setItem(N+'tedit',JSON.stringify([old]));
