@@ -1,8 +1,8 @@
 """10-26 사용자 '예상문제도 횟수, 대조, 문제 집중 이런 기능 다 필요없고, 기출문제, 예상문제 정렬 칸을 심플하게 … 문제 유형,(넘버링 문제 따올떄 필터 정렬 기준처럼)
 서술형, 단답형, 객관식, tf 이런걸 선택할 수 있게 … multiple 선택' + '문제의 줄바꿈 및 답이 줄바꿈이 잘 안 이루어진 경우가 너무 많은데, 특히 예상문제란에서' 회귀.
  ① 막대 정돈: JB(과목·강의 기출)·예상 화면에 문제 집중(#ffocus)·출제 횟수(#fn)·대조(#fver)·상세 필터 단추(#fmore) 없음 · 옛 '문제 집중' 선호가 남아도 숨김 없음
- ② 유형 여러 개: JB 과목 문제 — 서술형+단답형을 켜면 보이는 카드 = 그 두 유형뿐(수 = 칸 숫자 합) · 하나 끄면 그것만 · [전체] = 풀림 · 새로고침해도 유지
-    예상 — 객관식+단답형 켜면 그 둘만 · 새로고침해도 유지 · [전체 보기]로 풀림
+ ② 유형 여러 개: JB 과목 문제 — 서술형+넘버링형(12-10 단답형 없음)을 켜면 보이는 카드 = 그 두 유형뿐(수 = 칸 숫자 합) · 하나 끄면 그것만 · [전체] = 풀림 · 새로고침해도 유지
+    예상 — 객관식+넘버링형 켜면 그 둘만 · 새로고침해도 유지 · [전체 보기]로 풀림
  ③ 예상 문제 줄: 보기(①… · 1) … · (1) … · 1. …)가 차례로 2개 넘게 있는 발문은 보기마다 줄(.ln.li) — 한 줄 안에 차례 보기 둘 이상 0(7과목)
  ④ 예상 답 줄: 한 줄 안에 ' · '로 이은 보기 풀이(… · ③ = … · ④ ✗ …) 0 · PHARM '①②③은 12조 ②, ① 단서, ③ 그대로'는 한 줄(엉뚱한 끊김 없음)
  ⑤ 폰 393: 유형 줄 한 줄(가로 밀기) · 화면 가로 넘침 0 · pageerror 0
@@ -33,7 +33,7 @@ with sync_playwright() as p:
     chips = pg.evaluate("[...document.querySelectorAll('#jbfmt [data-jfmt]')].filter(b=>b.dataset.jfmt).map(b=>[b.dataset.jfmt,+(b.querySelector('.qn')||{}).textContent||0])")
     ok(len(chips) >= 3, f'② JB 유형 칸 {chips}')
     n0 = pg.evaluate(VIS % '#cards .qc' + ".length")
-    W = dict(chips); pick = [k for k in ('es', 'sh', 'mc', 'tf', 'bl') if k in W][:2]
+    W = dict(chips); pick = [k for k in ('es', 'nu', 'mc', 'tf', 'bl') if k in W][:2]
     for k in pick: pg.click(f'#jbfmt [data-jfmt="{k}"]'); pg.wait_for_timeout(400)
     v = pg.evaluate(VIS % '#cards .qc' + ".map(c=>c.dataset.fmt)")
     ok(v and set(v) <= set(pick) and len(v) <= sum(W[k] for k in pick), f'② JB {pick} 켬 → 보이는 {len(v)}(칸 합 {sum(W[k] for k in pick)} · 전체 {n0}) 유형 {sorted(set(v))}')
@@ -49,7 +49,7 @@ with sync_playwright() as p:
     # ② 예상 유형
     go(pg, '#/PHARM/_pred/_pred', '#pfmt [data-pfmt]')
     pch = dict(pg.evaluate("[...document.querySelectorAll('#pfmt [data-pfmt]')].filter(b=>b.dataset.pfmt).map(b=>[b.dataset.pfmt,+(b.querySelector('.qn')||{}).textContent||0])"))
-    pk = [k for k in ('mc', 'sh', 'nu', 'es') if k in pch][:2]
+    pk = [k for k in ('mc', 'nu', 'es') if k in pch][:2]
     for k in pk: pg.click(f'#pfmt [data-pfmt="{k}"]'); pg.wait_for_timeout(400)
     pv = pg.evaluate(VIS % '#stage .pc:not(.px)' + ".map(c=>c.dataset.fmt)")
     ok(pv and set(pv) <= set(pk) and len(pv) == sum(pch[k] for k in pk), f'② 예상 {pk} 켬 → {len(pv)}(칸 합 {sum(pch[k] for k in pk)}) {sorted(set(pv))}')

@@ -289,7 +289,26 @@ for q in Q:
         q['auto'] = 1; q['v'] = 'ok' if q['v'] in ('', 'na') else q['v']
 
 import trend
-FMTC = {'서술형': 'es', '넘버링': 'nu', '단답형': 'sh', '빈칸': 'bl', '객관식': 'mc', 'T/F': 'tf'}   # 10-26 사용자 '문제 유형 … 서술형, 단답형, 객관식, tf 이런걸 선택할 수 있게 … multiple 선택' — 카드 data-fmt
+FMTC = {'서술형': 'es', '넘버링': 'nu', '빈칸': 'bl', '객관식': 'mc', 'T/F': 'tf'}   # 12-10 사용자 '단답형만 이라는 분류는 아예 없애고 다 서술형/넘버링에 편입' — trend.fmt_of가 단답형을 돌려주지 않음(옛 'sh' 없음) · 10-26 카드 data-fmt(화면 '유형' 여러 개 고르기)
+# 12-10 사용자 'jb예상문제들의 답안들이 글머리기호로 정리된 거 좋은데, 불필요하게 모든게 글머리 기호 사용하는데, 이건 적절히만 활용' — 답 목록 줄마다 글머리 여부(화면 CSS만 · li 글자·차례 그대로)
+#   글머리 = 나란한 보통 항목이 2개 이상일 때 그 항목에만 · 기호 없음(li.nb) = 번호가 이미 붙은 줄(①·1)·(1)·1.·A.·ㄱ.) · 라벨 줄('정답:'·'외울 것:'·'⚠ 함정:') · 메모 줄(✍·필기·함정·⚠·cf·참고·'26 강조 —')
+#   · 머리 줄 + 번호 목록(klead + ol.circ — 머리 '장점'은 기호 없이, 아래 ①②가 번호) · 보통 항목이 1개뿐인 목록은 전부 기호 없음(ul.nob)
+BUL_NUM = re.compile(r'^\s*(?:[①-⑳❶-❿]|\(\s*\d{1,2}\s*\)|\d{1,2}\s*[.)](?!\d)|[A-Ea-e]\s*[.)]\s|[ㄱ-ㅎ]\s*[.)]|[가-하]\s*[.)]\s|[ivx]{1,4}\)\s)')
+BUL_LAB = re.compile(r'^\s*(?:[^\w\s(]{1,2}\s*)?[^\s:：—–()]{1,10}(?:\s[^\s:：—–()]{1,8}){0,2}\s*[:：](?!\d)')
+BUL_NOTE = re.compile(r'^\s*(?:✍|💬|📌|※|⚠|▲|△|cf\.?\s|참고\s|필기|\d{2}\s*필기|기출\s*함정|함정|\d{2}\s*(?:함정|새\s|강조|필기))')
+def bul_kind(h):
+    """답 목록 li 하나(안쪽 HTML) → 'b'(글머리 후보) | 'n'(기호 없음)"""
+    if re.match(r'\s*<(?:div class="klead"|ul\b|ol\b)', h): return 'n'
+    t = html.unescape(re.sub(r'<[^>]+>', '', h)).strip()
+    return 'n' if (not t or BUL_NUM.match(t) or BUL_LAB.match(t) or BUL_NOTE.match(t)) else 'b'
+def bul_ul(items, cls=''):
+    """답 목록 <ul> — items = 안쪽 HTML 또는 (li class, 안쪽 HTML) · 글머리 후보가 2개 미만이면 전부 기호 없음(ul.nob)"""
+    it = [x if isinstance(x, tuple) else ('', x) for x in items]
+    ks = [bul_kind(h) for _, h in it]
+    if ks.count('b') < 2: ks = ['n'] * len(ks)
+    ucl = ' '.join(x for x in (cls, 'bx', '' if 'b' in ks else 'nob') if x)
+    li = lambda c, h, k: f'<li class="{" ".join(x for x in (c, "nb" if k == "n" else "") if x)}">{h}</li>' if (c or k == 'n') else f'<li>{h}</li>'
+    return f'<ul class="{ucl}">' + ''.join(li(c, h, k) for (c, h), k in zip(it, ks)) + '</ul>'
 COVER = S.COVER
 def _yp_x(q, y):   # 그 해 교수를 연도별 표가 적었으면 그 이름(강의 연결 교수로 채우지 않음)
     Qd = getattr(S, 'YEAR_PROF_Q', {}).get(q['id'], {}) or {}; Ld = getattr(S, 'YEAR_PROF', {}).get(q.get('lk') or '', {}) or {}
@@ -716,8 +735,8 @@ def mgroups(M):
         k = _mkind(m.group(1)) if m else prev
         G[k].append(x); prev = k
     used = [(k, t) for k, t in MKIND if G[k]]
-    if len(used) == 1 and used[0][0] == 'e': return '<ul>' + ''.join(f'<li>{y}</li>' for x in G['e'] for y in aitem_lis(x, 'M')) + '</ul>'
-    return ''.join(f'<div class="amg amg-{k}"><div class="amgh noann">{t}</div><ul>' + ''.join(f'<li>{y}</li>' for x in G[k] for y in aitem_lis(x, 'M')) + '</ul></div>' for k, t in used)
+    if len(used) == 1 and used[0][0] == 'e': return bul_ul([y for x in G['e'] for y in aitem_lis(x, 'M')])
+    return ''.join(f'<div class="amg amg-{k}"><div class="amgh noann">{t}</div>' + bul_ul([y for x in G[k] for y in aitem_lis(x, 'M')]) + '</div>' for k, t in used)
 ANS_REFONLY = re.compile(r'\(?\s*(?:해설|해답|아래|위)?\s*(?:참조|참고)\s*\)?\s*\.?')
 def ans_head(q):
     """JB 답 핵심 줄(참고·해설 앞) — (줄 목록, 라벨 뗀 핵심 글)"""
@@ -840,7 +859,7 @@ def qcard(q, idx):
     excore = not core_ or bool(ANS_REFONLY.fullmatch(core_))
     a = ['<div class="ans">', f'<section class="ab jbans{" excore" if excore else ""}"><h5>JB 답안 <small>글자는 원문 그대로 · 줄바꿈만 정리</small></h5><div class="lines">{ansh}</div>{exbtn}{figa}</section>', pans_h]
     if q.get('K'):   # 10-05 사용자 'jb 문제들만 봐도 진짜 이해하고 암기할 수 있게' — annot 'K:' = 🎯 요점(왜 이 답인지·외울 축 — 강의자료 근거) · 1단계(답·해설)부터 보임
-        a.append('<section class="ab key1"><h5 class="noann">🎯 요점 <small>왜 이 답인지 · 외울 것</small></h5><ul>' + ''.join(f'<li>{y}</li>' for x in q['K'] for y in aitem_lis(x, 'M')) + '</ul></section>')
+        a.append('<section class="ab key1"><h5 class="noann">🎯 요점 <small>왜 이 답인지 · 외울 것</small></h5>' + bul_ul([y for x in q['K'] for y in aitem_lis(x, 'M')]) + '</section>')
     a1 = ''
     if q['A'] and not q.get('auto'):
         pl = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', CITE_BTN.sub('', q['A'][0])))).strip()
@@ -854,8 +873,8 @@ def qcard(q, idx):
     if a1: a.append(f'<div class="a1 noann">{a1}</div>')
     if q['A']:
         hd_ = f'🔎 강의자료 대조 <small>{VNAME[q["v"]]}</small>'
-        lis_ = ''.join((f'<li class="auto">{auto_item(*x)}</li>' if q.get('auto') else ''.join(f'<li>{y}</li>' for y in aitem_lis(x, 'A'))) for x in q['A'])
-        a.append(f'<details class="ab chk v-{q["v"]}"><summary class="noann">{hd_}</summary><h5>{hd_}</h5><ul>{lis_}</ul>{"".join(f"<div class='note{" yr" if re.match(r'^\s*연도', html.unescape(re.sub(r'<[^>]+>', '', x))) else ""}'>{note_html(x)}</div>" for x in q["N"])}</details>')
+        lis_ = bul_ul([z for x in q['A'] for z in ([('auto', auto_item(*x))] if q.get('auto') else aitem_lis(x, 'A'))])   # 12-10 글머리는 나란한 항목에만(bul_ul)
+        a.append(f'<details class="ab chk v-{q["v"]}"><summary class="noann">{hd_}</summary><h5>{hd_}</h5>{lis_}{"".join(f"<div class='note{" yr" if re.match(r'^\s*연도', html.unescape(re.sub(r'<[^>]+>', '', x))) else ""}'>{note_html(x)}</div>" for x in q["N"])}</details>')
     elif q['tier'] == 'C':
         same = f' 같은 문제의 다른 수록본은 {go(q["same"], esc(QMAP[q["same"]]["short"]))}에서 강의자료와 대조했습니다.' if q.get('same') else ''
         a.append(f'<section class="ab chk v-na"><h5>🔎 강의자료 대조</h5><div class="small">받은 25·26년도 강의자료에는 이 교수님 파트에 대응하는 강의가 없어 대조하지 않았습니다(JB 원문만 수록).{same}</div></section>')
@@ -1602,7 +1621,7 @@ def pred_ans(v, ctx):
         lines.append(cur)
     one = lambda x: lecparse.render_block(x, ctx) if _pa_enum(x) else lecparse.inline(x, ctx)
     if len(lines) == 1: return one(lines[0])
-    return '<ul class="klist pal">' + ''.join(f'<li>{one(x)}</li>' for x in lines) + '</ul>'
+    return bul_ul([one(x) for x in lines], 'klist pal')
 # S3(10-16 · guide/handoff/S3_BRIEF 1 · PRED26_BRIEF 2-3·2-4) 머리줄 `@<KEY> | t= | pr=상|중|하 | b=ID,… | why= | f=<KEY>:<쪽>,… | oid=<옛 aid> | x=1 | m=x0,y0,x1,y1;…`
 #   oid → data-aid·data-id(채점·표시·플래시카드·넘버링 기록이 고쳐 쓴 문제로 이어짐) · x=1 = 보관(강의 예상 탭 맨 아래 접힘 — L.pred·개수·플래시카드·모아보기에서 빠짐, 기록은 그대로)
 #   우선순위 칩·유형(배지)·관련 기출(b 전부 — 하나면 '연도 · 요지', 여럿이면 연도만)·'근거'(why — 기본 접힘) · f = 강의 쪽 그림(figgrid — 지연 로드·그림 창) · t=그림빵 + m = 가릴 상자(%)
@@ -1620,6 +1639,14 @@ def pred_boxes(p):
         if len(v_) == 4 and v_[2] > v_[0] and v_[3] > v_[1]: out.append(v_)
     return out
 def pred_aid(p): return (p.get('oid') or '').strip() or aid(("F:" if p.get('fn') else "P:") + slug(p.get("q_raw") or p["q"]))   # 10-29 최종 N제(fn=1 — final.txt) = 따로 aid(F:) · 채점·★ 기록 키는 예상과 같은 'P:'+aid
+FMT_WORD = {'넘버링': '넘버링형', '서술형': '서술형', '빈칸': '빈칸', '객관식': '객관식', 'T/F': 'T/F'}
+def pred_fmt(p):
+    """예상문제 형식(기출과 같은 분류기 trend.fmt_of) — 12-10 답(a_raw)도 넘김: 옛 단답형 → 답이 여러 항목 나열이면 넘버링, 아니면 서술형"""
+    a_ = lecparse._plain(p.get('a_raw') or '') if p.get('a_raw') else html.unescape(re.sub(r'<[^>]+>', ' ', p.get('a') or ''))
+    return trend.fmt_of({'text': lecparse._plain(p['q']), 'lab24': p.get('t') or '', 'ans': a_})
+def pred_tfmt(t, f):
+    """12-10 유형 배지·title의 '단답'·'단답형'(원고 t= 꼬리표) → 그 카드의 형식 이름(넘버링형·서술형 …) — 화면에 '단답형' 분류가 남지 않게(원고 글은 그대로)"""
+    return re.sub(r'단답형?', FMT_WORD.get(f, '서술형'), t or '')
 def pred_tshort(t):
     """화면 유형 배지(짧게 — 전체는 title): '교수 형식(객관식)' → '객관식' · '26 새 내용' → '26 새' · '26에서 빠짐 · JB 대비' → 'JB 대비' · '교수 강조' → '강조'"""
     s_ = re.sub(r'교수 형식\(([^)]*)\)', r'\1', t or '').replace('26 새 내용', '26 새').replace('교수 강조', '강조')
@@ -1643,15 +1670,15 @@ for i, p in enumerate(PRED):
         _ms = ''.join(f'<button type="button" class="gbm" data-gbi="{j}" data-gbn="{_cn[j] if j < len(_cn) else j + 1}" style="left:{b[0]}%;top:{b[1]}%;width:{b[2] - b[0]:.2f}%;height:{b[3] - b[1]:.2f}%" aria-label="{j + 1}번 가림 — 누르면 보임">{_cn[j] if j < len(_cn) else j + 1}</button>' for j, b in enumerate(pred_boxes(p)))
         _wh = img_dims(_kk); fg = f'<div class="gbsc noann"><div class="gbfig" data-gbk="{_kk}"><img data-img="{_kk}" alt=""{f' width="{_wh[0]}" height="{_wh[1]}"' if _wh else ''}>{_ms}</div></div>' + (figgrid(p['k'], [(pg, '', None if fk == p['k'] else fk) for fk, pg in figs[1:]], gb=False) if len(figs) > 1 else '')
     attrs = f' data-pr="{pr}"' if pr in PRCL else ''
-    attrs += f' data-fmt="{FMTC.get(trend.fmt_of({"text": lecparse._plain(p["q"]), "lab24": p.get("t") or ""}), "")}"'   # 10-26 문제 유형(기출과 같은 분류기 trend.fmt_of — 화면 '유형' 여러 개 고르기)
+    _pf = pred_fmt(p); _tt = pred_tfmt(p['t'], _pf); attrs += f' data-fmt="{FMTC.get(_pf, "")}"'   # 10-26 문제 유형(기출과 같은 분류기 trend.fmt_of — 화면 '유형' 여러 개 고르기)
     attrs += ' data-x="1"' if arch else ''
     attrs += ' data-fb="1"' if fb else ''
     attrs += ' data-fn="1"' if p.get('fn') else ''   # 10-29 최종 N제 — 강의 예상 탭·과목 예상·플래시카드·그림빵에서 빠지고 과목 '🎯 최종 N제' 탭에만
-    ent = {'k': p['k'], 'aid': pa, 'html': f'<article class="pc{" px" if arch else ""}" data-ptype="{"v" if "짤" in p["t"] else "n"}"{attrs} data-aid="{pa}" data-id="P:{pa}" data-alt="{aid("P%d" % i)}"><div class="qhead"><span class="ybadge pr"><b>{"N제" if p.get("fn") else "예상"}</b><i{f' title="{esc(p["t"])}"' if pred_tshort(p["t"]) != p["t"] else ""}>{esc(pred_tshort(p["t"]))}</i></span>{prc}<span class="chip pf">{esc(LECNAME[p["k"]])}</span>{rel}{whyb}</div>{whyt}<div class="pq">{pq_lines(p["q"])}</div>{fg}<div class="acts"><button class="btn pri" data-tog="1">답 보기</button><button class="btn mk ok" data-mk="ok">✓ 맞음</button><button class="btn mk ng" data-mk="ng">✗ 틀림</button><button class="btn mk bm" data-mk="bm">★</button></div><div class="ans"><section class="ab jbans"><h5>답 <small>강의자료 문장으로만 구성</small></h5><div class="pre2">{pred_ans(p["a_raw"], ctx) if p.get("a_raw") else p["a"]}</div></section></div></article>'}
+    ent = {'k': p['k'], 'aid': pa, 'html': f'<article class="pc{" px" if arch else ""}" data-ptype="{"v" if "짤" in p["t"] else "n"}"{attrs} data-aid="{pa}" data-id="P:{pa}" data-alt="{aid("P%d" % i)}"><div class="qhead"><span class="ybadge pr"><b>{"N제" if p.get("fn") else "예상"}</b><i{f' title="{esc(_tt)}"' if pred_tshort(_tt) != _tt else ""}>{esc(pred_tshort(_tt))}</i></span>{prc}<span class="chip pf">{esc(LECNAME[p["k"]])}</span>{rel}{whyb}</div>{whyt}<div class="pq">{pq_lines(p["q"])}</div>{fg}<div class="acts"><button class="btn pri" data-tog="1">답 보기</button><button class="btn mk ok" data-mk="ok">✓ 맞음</button><button class="btn mk ng" data-mk="ng">✗ 틀림</button><button class="btn mk bm" data-mk="bm">★</button></div><div class="ans"><section class="ab jbans"><h5>답 <small>강의자료 문장으로만 구성</small></h5><div class="pre2">{pred_ans(p["a_raw"], ctx) if p.get("a_raw") else p["a"]}</div></section></div></article>'}
     if arch: ent['x'] = 1
     if p.get('fn'): ent['fn'] = 1
     if pr in PRCL: ent['pr'] = pr
-    if p['t']: ent['t'] = p['t']
+    if p['t']: ent['t'] = _tt   # 12-10 '단답' 꼬리표 → 형식 이름(pred_tfmt)
     if why: ent['why'] = why
     if bids: ent['b'] = bids
     if figs: ent['f'] = [f'{fk}-{pg}' for fk, pg in figs]

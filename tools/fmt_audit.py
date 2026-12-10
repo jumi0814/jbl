@@ -13,7 +13,7 @@ TOOLS = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, TOOLS)
 import jblpaths as J
 
 SIDS = J.sids()
-FMTS = ['객관식', 'T/F', '빈칸', '단답형', '넘버링', '서술형']   # fmt_of가 돌려주는 값(이 밖의 값이 나오면 뒤에 덧붙임)
+FMTS = ['객관식', 'T/F', '빈칸', '넘버링', '서술형']   # fmt_of가 돌려주는 값(12-10 단답형 없음 — 옛 단답형은 넘버링·서술형으로)(이 밖의 값이 나오면 뒤에 덧붙임)
 SUBDIRS = {os.path.join(TOOLS, s.lower()) for s in SIDS}
 
 # ---------- 불러오기 ----------
@@ -129,19 +129,19 @@ def suspects(T, q, fmt, pans=()):
     body = re.sub(r'^\s*(?:추\s*)?\d+(?:-\d+)?\s*[.)]\s*', '', qp)
     ch = [l for l in L[1:] if T.CHOICE.match(l)]; loose = [l for l in L[1:] if LOOSE_CH.match(l)]
     inline = len(INLINE_CH.findall(body)); circ = len(re.findall(r'[①②③④⑤]', qp))
-    labeled = bool(LABEL.search(src4))
+    labeled = bool(LABEL.search(src4)); raw = T.fmt_raw(q) if hasattr(T, 'fmt_raw') else fmt   # 12-10 옛 판정(단답형이었는지)
     R, S = [], []
     if UNREC.search(qp) and len(re.sub(r'\(.*?\)|[\s\d.\-]', '', body)) <= 12:
         R.append(f'미복원 문항 — 형식을 알 수 없는데 {fmt}로 셈')
-    elif fmt in ('단답형', '서술형') and not labeled:
+    elif (raw == '단답형' or fmt == '서술형') and not labeled:
         if len(ch) >= 3: R.append(f'보기 줄 {len(ch)}개인데 {fmt}')
         m = CUE_CHOICE.search(qp)
         if m: R.append(f"'{m.group(0)}' 있는데 {fmt}")
         m = CUE_BLANK.search(qp)
         if m and '고르' not in qp: R.append(f"'{m.group(0)}' 단서 있는데 {fmt}")
-        if fmt == '단답형' and '?' not in qp and not re.search(r'주관식', ' '.join(L[:4])) and not SHORT_CUE.search(allq):
-            R.append('형식 단서 없음(물음표·쓰시오 없음) — 기본값 단답형')
-        if fmt == '서술형' and not SHORT_CUE.search(allq) and not LONG_CUE.search(allq):
+        if raw == '단답형' and '?' not in qp and not re.search(r'주관식', ' '.join(L[:4])) and not SHORT_CUE.search(allq):
+            R.append(f'형식 단서 없음(물음표·쓰시오 없음) — 기본값(옛 단답 → {fmt})')
+        elif fmt == '서술형' and raw != '단답형' and not SHORT_CUE.search(allq) and not LONG_CUE.search(allq):
             R.append('형식 단서 없음 — 서술형 근거 불명')
     if fmt == '객관식' and not ch and not loose and inline < 3 and circ < 3:
         R.append('객관식인데 번호 붙은 보기 줄 없음' + (' (보기 미복원 표기)' if re.search(r'보기\s*미복원|선지', qp) else ''))

@@ -11,8 +11,9 @@ let H = null;   /* 허브가 넘겨 줌: LS·NS·LSQ·toast·PACKS·SUBJECTS·sj
 const $ = (s, e) => (e || document).querySelector(s), $$ = (s, e) => [...(e || document).querySelectorAll(s)];
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const now = () => Date.now();
-const TYPES = { num: '넘버링형', essay: '서술형', blank: '빈칸형', mc: '객관식', tf: 'T/F', short: '단답형' };
-const FMTM = { es: 'essay', nu: 'num', sh: 'short', bl: 'blank', mc: 'mc', tf: 'tf' };   /* 10-26 JB·예상 카드의 data-fmt(허브 유형 줄과 같은 분류 trend.fmt_of) → 불러오기 유형 — 같은 문제가 두 곳에서 다른 유형으로 보이지 않게 */
+const TYPES = { num: '넘버링형', essay: '서술형', blank: '빈칸형', mc: '객관식', tf: 'T/F' };   /* 12-10 사용자 '단답형만 이라는 분류는 아예 없애고 다 서술형/넘버링에 편입' — 'short' 없음(옛 판정·옛 설정의 'short'는 qType이 넘버링형·서술형으로 · 저장된 거르기 값은 tyCfg로 무시) */
+const tyCfg = v => v === 'ess' || TYPES[v] ? v : '';   /* 저장된 거르기에 남은 옛 값('short')은 무시 */
+const FMTM = { es: 'essay', nu: 'num', bl: 'blank', mc: 'mc', tf: 'tf' };   /* 12-10 옛 팩의 'sh'는 없음 → qType(넘버링형/서술형) */   /* 10-26 JB·예상 카드의 data-fmt(허브 유형 줄과 같은 분류 trend.fmt_of) → 불러오기 유형 — 같은 문제가 두 곳에서 다른 유형으로 보이지 않게 */
 const STN = ['미작성', '작성 중', '완성'];
 const KIND = { seed: 'Word 자료', jb: 'JB 기출', pred: '예상문제', user: '직접 추가', word: 'Word 가져옴' };
 const S = { root: null, app: 'make', sj: '', cfg: null, items: [], by: new Map(), lecs: [], seed: null, ed: null, q: '', sel: new Set(), selMode: false, tok: 0, saveSt: '', idxLoaded: null };
@@ -42,7 +43,7 @@ function qType(q, a) {
   const n = Math.max((A.match(/^\s*(?:\d{1,2}\s*[.)]|[①-⑳]|\(\d{1,2}\)|[a-zA-Z]\s*[.)]|[-•▪◦➢*]|[가-하]\s*[.)])\s*\S/gm) || []).length, (A.match(/(?:^|[\s,;])(?:\d{1,2}\s*[.)]|[①-⑳])\s*\S/g) || []).length);   /* 한 줄에 '1. … 2. …'로 이어 쓴 답도 셈 */
   if (/\d+\s*가지|몇\s*가지|나열|열거|모두\s*(?:쓰|적|기술)|종류|분류|단계|순서|요소|조건|원인|증상|소견|합병증|적응증|금기|부작용|주의\s*사항|특징|방법|목표|이유|목적|고려\s*사항|변화/.test(Q) && n >= 2 || n >= 3) return 'num';
   if (write || /비교|이유|목적|기전|차이|정의|의의|어떻게|왜/.test(Q) || A.replace(/\s/g, '').length >= 150) return 'essay';
-  return 'short';
+  return n >= 2 || /\d+\s*가지|두\s*가지|[2-9]\s*개/.test(Q) ? 'num' : 'essay';   /* 12-10 옛 '단답형' → 답이 2항목 이상 나열이거나 n가지를 물으면 넘버링형, 아니면 서술형 */
 }
 const essayish = t => t === 'num' || t === 'essay';
 
@@ -191,7 +192,7 @@ const sSet = (k, s) => { if (H.st) H.st.set(k, s); else localStorage.setItem(H.N
 const sDel = k => { if (H.st) H.st.del(k); else { try { localStorage.removeItem(H.NS + k); } catch (e) {} } };
 const sPut = (k, v) => { if (v == null) sDel(k); else sSet(k, v); };   /* 되돌리기 — 쓰기 전 값(없었으면 지움) */
 const sKeys = pre => { if (H.st) return H.st.keys(pre); const o = []; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.indexOf(H.NS + pre) === 0) o.push(k.slice(H.NS.length)); } } catch (e) {} return o; };
-function cfg() { if (!S.mkc) { const c = H.LS.get('num.cfg', null) || {}; S.mkc = { sj: c.sj || '', mode: c.mode === 'all' ? 'all' : 'grp', sort: c.sort || 'lec', f: Object.assign({ lec: '', type: '', st: '', src: '', yr: '', pr: '' }, c.f || {}), hide: Object.assign({ a: false, st: false }, c.hide || {}), side: c.side === 'c' ? 'c' : '', ljc: !!c.ljc }; } if (!S.rvc) S.rvc = rcfgLoad(); S.cfg = S.app === 'rev' ? S.rvc : S.mkc; return S.cfg; }   /* 내 넘버링(num.cfg)·넘버링 복습(num.rcfg) 보기 설정은 따로 */
+function cfg() { if (!S.mkc) { const c = H.LS.get('num.cfg', null) || {}; S.mkc = { sj: c.sj || '', mode: c.mode === 'all' ? 'all' : 'grp', sort: c.sort || 'lec', f: Object.assign({ lec: '', type: '', st: '', src: '', yr: '', pr: '' }, c.f || {}, { type: tyCfg((c.f || {}).type) }), hide: Object.assign({ a: false, st: false }, c.hide || {}), side: c.side === 'c' ? 'c' : '', ljc: !!c.ljc }; } if (!S.rvc) S.rvc = rcfgLoad(); S.cfg = S.app === 'rev' ? S.rvc : S.mkc; return S.cfg; }   /* 내 넘버링(num.cfg)·넘버링 복습(num.rcfg) 보기 설정은 따로 */
 function cfgSave() { H.LS.set(S.app === 'rev' ? 'num.rcfg' : 'num.cfg', S.cfg); }
 function idx(sj) { const x = H.LS.get('num.x.' + sj, null); return x && typeof x === 'object' ? x : { v: 1, ul: [], lt: {} }; }
 function idxPut(sj, x) { x.u = now(); H.LS.set('num.x.' + sj, x); }
@@ -306,7 +307,7 @@ function jbYrsSync(items) {
 const lecOf = k => S.lecs.find(l => l.k === k) || S.lecs[S.lecs.length - 1];
 const lecIdx = k => { const i = S.lecs.findIndex(l => l.k === k); return i < 0 ? S.lecs.length - 1 : i; };
 function txt(it) { if (!it._t) it._t = (plain(it.q) + '\n' + plain(it.a) + '\n' + plain(it.st) + '\n' + it.note + '\n' + it.src.map(s => s.lab || '').join(' ') + ' ' + (KIND[it.kind] || '') + '\n' + lecOf(it.lec).t + ' ' + (it.tags || []).join(' ')).toLowerCase(); return it._t; }
-function tyOf(it) { if (!it._ty) it._ty = qType(it.q, it.a); return it._ty; }
+function tyOf(it) { if (!it._ty) it._ty = qType(it.q, it.a); return it._ty; }   /* 유형은 저장하지 않고 글·답 모양으로 판정(옛 판의 'short' 저장값이 있어도 읽지 않음) */
 
 /* ---------- 화면 ---------- */
 /* 10-10 '내 넘버링' 개편: JBL 메뉴 대신 넘버링 전용 사이드바(접기 = 아이콘 줄 · 좁은 화면 = 서랍) · 위 막대 한 줄(검색·필터·보기·가리기·선택 — 상세 필터는 펼칠 때만) · 문제 머리 한 줄(표시 번호 + 문제 · 교수·연도 태그) · 작은 떠 있는 편집 도구(본문을 밀지 않음) */
@@ -1745,7 +1746,7 @@ function addOne(sj, f) {
    세션 안(DM): 목록 스크롤 자리 · 펼친 답안·겹침 · 고른 문제 — 닫고 다시 열면 보던 자리 */
 const FCD = { i: { lec: '', src: '', yr: '', ty: 'ess', pr: '', bm: '', so: 'prof', q: '' }, l: { sj: '', prof: '', sec: '', tag: '', stt: 'new', q: '', open: false, sw: false } };
 const fcfg = () => { const c = H.LS.get('num.fcfg', null); return c && typeof c === 'object' ? c : {}; };
-function fcGet(kind, key) { const b = ((fcfg()[kind] || {}).by || {})[key], o = Object.assign({}, FCD[kind]); if (b && typeof b === 'object') for (const k in FCD[kind]) if (b[k] != null && typeof b[k] === typeof FCD[kind][k]) o[k] = b[k]; return o; }
+function fcGet(kind, key) { const b = ((fcfg()[kind] || {}).by || {})[key], o = Object.assign({}, FCD[kind]); if (b && typeof b === 'object') for (const k in FCD[kind]) if (b[k] != null && typeof b[k] === typeof FCD[kind][k]) o[k] = b[k]; if (kind === 'i' && o.ty && !tyCfg(o.ty)) o.ty = FCD.i.ty; return o; }   /* 12-10 기억한 유형이 옛 '단답형만'(short)이면 기본(서술형·넘버링형만) */
 function fcPut(kind, key, v, at) { const c = fcfg(), K = c[kind] = c[kind] && typeof c[kind] === 'object' ? c[kind] : {}; if (key) { K.by = Object.assign({}, K.by); const o = {}; for (const k in FCD[kind]) o[k] = v[k]; K.by[key] = o; } if (at !== undefined) K.at = at; H.LS.set('num.fcfg', c); }
 const fcDef = (kind, v) => Object.keys(FCD[kind]).every(k => k === 'sj' || v[k] === FCD[kind][k]);
 function dmOf(k) { let m = DM.get(k); if (!m) { m = { y: 0, by: 0, chk: null, op: new Set(), ov: new Set() }; DM.set(k, m); } return m; }
@@ -2742,7 +2743,7 @@ const FN = { q: '문제', a: '정답', st: '넘버링 스토리' };
 const RV = { rr: new Map(), sj: '', ses: null, dr: null, drm: {}, drT: 0, drDirty: false, face: 0, third: false, sum: false, idset: new Set(), rndM: null, hint: new Set(), hist: new Set(), deck: null, tx: null, swiped: false };
 function rcfgLoad() {
   const c = H.LS.get('num.rcfg', null) || {}, w3 = Array.isArray(c.w3) && c.w3.length === 2 && c.w3.every(x => +x >= 12) && c.w3[0] + c.w3[1] <= 88 ? c.w3.map(Number) : [34, 33];
-  return { sj: c.sj || '', mode: c.mode === 'all' ? 'all' : 'grp', sort: SORTN[c.sort] ? c.sort : 'lec', f: Object.assign({ lec: '', type: '', st: '', src: '', yr: '', pr: '' }, c.f || {}), hide: Object.assign({ a: false, st: false }, c.hide || {}), side: c.side === 'c' ? 'c' : '', ljc: !!c.ljc, view: c.view === 'card' ? 'card' : 'scroll', dir: DIRS[c.dir] ? c.dir : 'qs', write: !!c.write, w2: +c.w2 >= 15 && +c.w2 <= 85 ? +c.w2 : 45, w3, sc: RSC[c.sc] ? c.sc : 'all', rord: !!c.rord, cw: c.cw !== false, wc: +c.wc >= 30 && +c.wc <= 80 ? +c.wc : 56 };   /* cw 카드 복습 내 답안 칸 · wc 카드 칸 너비(%) */
+  return { sj: c.sj || '', mode: c.mode === 'all' ? 'all' : 'grp', sort: SORTN[c.sort] ? c.sort : 'lec', f: Object.assign({ lec: '', type: '', st: '', src: '', yr: '', pr: '' }, c.f || {}, { type: tyCfg((c.f || {}).type) }), hide: Object.assign({ a: false, st: false }, c.hide || {}), side: c.side === 'c' ? 'c' : '', ljc: !!c.ljc, view: c.view === 'card' ? 'card' : 'scroll', dir: DIRS[c.dir] ? c.dir : 'qs', write: !!c.write, w2: +c.w2 >= 15 && +c.w2 <= 85 ? +c.w2 : 45, w3, sc: RSC[c.sc] ? c.sc : 'all', rord: !!c.rord, cw: c.cw !== false, wc: +c.wc >= 30 && +c.wc <= 80 ? +c.wc : 56 };   /* cw 카드 복습 내 답안 칸 · wc 카드 칸 너비(%) */
 }
 const hst = () => S.app === 'rev' ? { num: 1, rev: 1, sj: S.sj } : { num: 1, sj: S.sj };
 const hpath = sj => (S.app === 'rev' ? '#/_numr/' : '#/_num/') + sj;

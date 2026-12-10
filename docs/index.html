@@ -3,7 +3,7 @@
 <title>JBL 허브 · 3학년 4쿼터</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="JBL 허브"><meta name="theme-color" content="#FFFFFF"><link rel="apple-touch-icon" href="icon-192.png">
 <script>window.__RK_LOADED=true;/* 예전 HUB로 열어도 도구가 이중으로 뜨지 않게 함 — 이 파일은 도구를 내장 */
-window.__JBLQ=[];window.JBLHUB={build:"82e5bf9b",register:function(p){__JBLQ.push(['p',p]);},images:function(i,o,c){__JBLQ.push(['i',i,o,c]);},legacy:function(i,o){__JBLQ.push(['l',i,o]);}};</script>
+window.__JBLQ=[];window.JBLHUB={build:"5c5c5cbc",register:function(p){__JBLQ.push(['p',p]);},images:function(i,o,c){__JBLQ.push(['i',i,o,c]);},legacy:function(i,o){__JBLQ.push(['l',i,o]);}};</script>
 
 <style>
 :root{--paper:#F4F1ED;--card:#FFFFFF;--ink:#1A1815;--sub:#706C65;--line:#E0DCD7;--hero1:#0F4B4A;--hero2:var(--hero1);--acc:#0F5C5A;--accbg:#F1EEEA;--accb:#D8D4CE;--acct:#393734;
@@ -2053,6 +2053,14 @@ ul.msub{padding-left:18px!important;list-style:circle}ul.msub>li::marker{color:#
 #stage .ab:not(.lk) ul>li{margin:0}#stage .ab:not(.lk) ul>li+li{margin-top:6px}#stage .ab .kp+.kp{margin-top:2px}   /* 🎯·대조·주변부 항목 6px · 항목 안 조각 2px */
 #stage .ab li li,#stage .ab:not(.lk) li li+li{margin:0;padding-top:1px;padding-bottom:1px}#stage .ab li>ul,#stage .ab li>ol{margin-top:2px;margin-bottom:0}   /* 안쪽 번호·하위 1~2px */
 #stage .tbody .li ul.klist>li,#stage .tbody .li ol.circ>li{padding-top:1px;padding-bottom:1px;line-height:1.6}   /* 본문: 항목 사이 7px > 머리 아래 하위·번호 1~2px */
+/* 12-10 사용자 '답안들이 … 불필요하게 모든게 글머리 기호 … 적절히만 활용 · 글머리 기호 사용 후 앞뒤 줄 한줄 자동으로 띄워지는거 없애줘' — 답 목록(build4 bul_ul: ul.bx · 기호 없는 줄 li.nb · 기호 없는 목록 ul.nob)
+   글머리는 나란한 항목에만 · 목록 앞뒤·항목 사이 = 보통 줄 간격(위아래 여백 0 — 줄 사이는 line-height만) · 글자는 그대로(기호는 CSS) */
+.ab ul.bx,#stage .ab ul.bx{margin-top:0;margin-bottom:0}.ab ul.klist.bx,#stage .ab ul.klist.bx{padding-left:2px}
+.ab ul.bx>li,#stage .ab ul.bx>li,#stage .ab.key1>ul.bx>li,#stage .ab:not(.lk) ul.bx>li+li{margin-top:0;margin-bottom:0;padding-top:0;padding-bottom:0}
+.ab ul.bx>li.nb{list-style:none}.ab ul.klist.bx>li.nb::before{display:none}.ab ul.klist.bx>li::before{top:calc(.81em - 2.5px)}
+.ab ul.bx.nob,#stage .ab ul.bx.nob,#stage .ab.key1>ul.bx.nob{padding-left:0;list-style:none}.ab ul.klist.bx.nob>li{padding-left:0}
+.ab ul.bx.nob>li:not(:has(>.klead,>ul,>ol)),#stage .ab ul.bx.nob>li:not(:has(>.klead,>ul,>ol)){padding-left:1.2em;text-indent:-1.2em}.ab ul.bx.nob>li *{text-indent:0}   /* 기호 없는 줄은 둘째 줄부터 들여씀(줄마다 어디서 시작하는지 보이게 — 문제 보기 줄 .ln.li와 같은 꼴) */
+.ab ul.bx>li>:first-child,#stage .ab ul.bx>li>:first-child{margin-top:0}.ab ul.bx>li>:last-child,#stage .ab ul.bx>li>:last-child{margin-bottom:0}.ab ul.bx>li>.klead,#stage .ab ul.bx>li>.klead{margin-bottom:0}.ab ul.bx ol.circ,#stage .ab ul.bx ol.circ{margin-top:0}.ab ul.bx ol.circ>li,#stage .ab ul.bx ol.circ>li{padding-top:0;padding-bottom:0}
 #stage .c-key .kb ol.circ>li,#stage .c-key .kb li li,.lkey .kb ol.circ>li,.lkey .kb li li{margin:0!important;padding-top:1px;padding-bottom:1px;line-height:1.6}   /* 🔑: 서로 다른 사실 5px > 머리 아래 번호·하위 1~2px */
 #stage .ab.lk .lrec>li{margin:0}#stage .ab.lk .lrec>li+li{margin-top:8px}#stage .ab.lk .lrec>li.mg:not(.mg0){margin-top:3px}   /* 📖 카드 ⚡ = 학습 ⚡과 같은 층 */
 
@@ -2765,7 +2773,7 @@ function toastErr(it){const w=$('#toasterr');if(!w)return;if(it.id){const o=docu
 /* build4가 docs/packs에 있는 팩 목록으로 바꿔 넣음 — 없는 팩은 불러오지 않음(404 방지) · null이면 전부 시도 */
 const READY=["OMS2", "CONS4", "IMPL4", "ANAT4", "HINS", "GERI4", "PHARM4", "RAD", "OPATH", "ESTH4"];
 /* 판 — HUB_BUILD(허브 코드 지문)는 모든 팩의 p.build와 같아야 함. PV = 팩 내용 지문(?v= 캐시 무효화 · F5) */
-const HUB_BUILD="82e5bf9b",PV={"OMS2": "db582953", "CONS4": "b899bf5c", "IMPL4": "26d00d4c", "ANAT4": "fda64e02", "HINS": "977b1027", "GERI4": "cddc5d0c", "PHARM4": "82915a75", "RAD": "a7c24d5c", "OPATH": "7ade6a02", "ESTH4": "66c1da4d"},PSZ={"OMS2": 3.6, "CONS4": 4.6, "IMPL4": 4.5, "ANAT4": 2.9, "HINS": 10.6, "GERI4": 4.2, "PHARM4": 7.2, "RAD": 9.1, "OPATH": 8.4, "ESTH4": 5.4};   /* PSZ = 팩 크기(MB, 첫 방문 진행 표시) */let STALE=false;
+const HUB_BUILD="5c5c5cbc",PV={"OMS2": "4ae27554", "CONS4": "8949c891", "IMPL4": "ec43ea74", "ANAT4": "c2b0ca1c", "HINS": "fcf78d56", "GERI4": "b7dd57cb", "PHARM4": "97c45a36", "RAD": "a83cdfb6", "OPATH": "10fead61", "ESTH4": "0f574639"},PSZ={"OMS2": 3.6, "CONS4": 4.6, "IMPL4": 4.5, "ANAT4": 2.9, "HINS": 10.7, "GERI4": 4.2, "PHARM4": 7.2, "RAD": 9.2, "OPATH": 8.5, "ESTH4": 5.4};   /* PSZ = 팩 크기(MB, 첫 방문 진행 표시) */let STALE=false;
 const SUBJECTS=QC.subjects;   /* ux3 G3 셋째 값 = 짧은 이름(메뉴·홈 표·달력) */
 const PACKS={},IMGS={},imgWait={},LOADED={},IMGCH={},IMGNET={},IMGUSE=[];   /* 11-11 W3 IMGCH 묶음 → 그 묶음이 넣은 키 · IMGNET 네트워크로 받은 묶음(다시 받을 수 있는 것만 비움) · IMGUSE 최근에 쓴 강의 묶음(앞이 최근) */let CUR={s:null,d:null,t:null},MK={ok:{},ng:{},bm:{}};
 /* 채점 기록 mk.<S> = {ok:{id:1}, ng:{…}, bm:{…}} — 옛 형식({ok,ng}만)·깨진 값도 안전하게 */
@@ -2921,7 +2929,7 @@ function tGoal(d){const v=+tGoalDay()[d||day()];return v>=30&&v<=960?v:tGoalBase
 function sjName(k){return PACKS[k]?PACKS[k].title:((SUBJECTS.find(x=>x[0]===k)||[])[1]||k);}
 /* ux3 R3 과목 색 한 가지 — 모든 화면(메뉴 점·홈 과목표·과목 홈 hero·강의 카드·--acc·달력·통계·이어서·검색·내 표시)이 sjColor(k) 하나만 씀. 팩 color(tools/<sid>/subject.py COLOR)와 SJC는 같은 값(audit_design '과목 색 한 가지'가 검사) · 흰 글자 hero·종이 바탕 글자 대비 ≥4.5 · 빨간 핵심어(#B3261E)와 다른 색상.
    옛 V03 — 시간·메뉴 표시용 과목 색(과목 머리 테마색 PACKS[k].color와 따로) — 보라 둘(보존·두경부해부)·청록 둘(구강외과1·약물치료)이 거의 같아 통계 막대·달력·메뉴 점으로 구별되지 않던 것. 이웃 ΔE>20 · 흰 바탕 대비 ≥3:1 */
-const NUMV='40feced1';   /* 10-10 넘버링 모듈(docs/num/) 판 — tools/num/build_num.py가 docs/num 파일의 해시로 바꿔 씀(캐시 갱신) */
+const NUMV='3d4c33e6';   /* 10-10 넘버링 모듈(docs/num/) 판 — tools/num/build_num.py가 docs/num 파일의 해시로 바꿔 씀(캐시 갱신) */
 const SJC=QC.colors;
 function sjColor(k){return (PACKS[k]&&PACKS[k].color)||SJC[k]||'#89857F';}
 const NOSTUDY=/^_(home|marks|led)$/;   /* 공부 시간 목록에서 뺄 비학습 화면(과목 홈·내 표시·기출 대장) */
@@ -4082,7 +4090,8 @@ function jbBar(p,o){o=o||{};const E=x=>String(x==null?'':x).replace(/[<&"]/g,c=>
   +`<span class="oautos"><label class="oauto" title="✓를 누르면 0.25초 뒤 다음 문제로 (✗면 답을 펼치고 머묾)"><input type="checkbox" id="oauto"${LS.get('jbauto',true)?' checked':''}> 자동 넘김</label><label class="oauto oang" title="✗를 눌러도 다음 문제로 넘김"><input type="checkbox" id="oautong"${LS.get('jbautoNg',false)?' checked':''}> 틀려도 넘김</label></span><span class="otool">${ktoolsHTML(true,1)}<button class="btn otk" id="okh" title="형광펜 (H)" aria-label="형광펜">🖍</button><button class="btn otk" id="okb" title="빈칸 (B)" aria-label="빈칸">▣</button></span><span class="small okeys">O 맞음 · X 틀림 · S ★ · Space 답 · ←/→ · H 형광펜 · B 빈칸</span></div>`;}
 /* 10-26 사용자 '예상문제도 횟수, 대조, 문제 집중 이런 기능 다 필요없고, 기출문제, 예상문제 정렬 칸을 심플하게 … 문제 유형,(넘버링 문제 따올떄 필터 정렬 기준처럼) 서술형, 단답형, 객관식, tf 이런걸 선택할 수 있게 … multiple 선택'
    유형 줄 = 카드 data-fmt(build4 trend.fmt_of — 기출 경향표와 같은 분류) · 여러 개 켜면 그 유형들만(아무것도 안 켜면 전체) · 그 화면에 2가지 이상 있을 때만 · 칸마다 문제 수 */
-const FMTN=[['es','서술형'],['nu','넘버링형'],['sh','단답형'],['bl','빈칸'],['mc','객관식'],['tf','T/F']];
+const FMTN=[['es','서술형'],['nu','넘버링형'],['bl','빈칸'],['mc','객관식'],['tf','T/F']];   /* 12-10 사용자 '단답형만 이라는 분류는 아예 없애고 다 서술형/넘버링에 편입' — 'sh' 없음 */
+const fmtOk=v=>String(v||'').split(',').filter(k=>FMTN.some(x=>x[0]===k)).join(',');   /* 12-10 저장된 거르기에 남은 옛 값('sh' 등)은 무시 — 화면이 비지 않게 */
 function fmtRow(H,at,id){const n={};H.forEach(h=>{const m=/data-fmt="(\w+)"/.exec(h||'');if(m)n[m[1]]=(n[m[1]]||0)+1;});const L=FMTN.filter(([k])=>n[k]);if(L.length<2)return '';
  return `<div class="brow bfmt${id==='pfmt'?' pills noann':''}" id="${id}" role="group" aria-label="문제 유형 — 여러 개 고를 수 있음"><span class="flab">유형</span>`+L.map(([k,t])=>`<button class="tg" ${at}="${k}" aria-pressed="false" title="${t}만 — 여러 개 고를 수 있어요 · 다시 누르면 뺌">${t}<span class="qn"> ${n[k]}</span></button>`).join('')+`<button class="tg fmtall" ${at}="" hidden title="유형 거르기 풀기">전체</button></div>`;}
 /* 10-26 사용자 '연도별 정렬, 교수별 정렬을 했을 때 당연히 유형별 문제 수도 맞춰서 카운트해줘야지! … 모든 탭에서' — 유형 칸 숫자 = 지금 다른 거르기(교수·연도·강의·상태·우선순위 …)를 통과한 문제 중 그 유형 수(유형 거르기만 뺌) · 0이면 흐리게(켜 둔 칸은 그대로) */
@@ -4179,7 +4188,7 @@ const JB={F:null,one:false,cur:0,vis:[],shuf:null,saved:null,key(){return 'jbst.
   $$('#jbbar [data-stf]').forEach(b=>b.classList.toggle('on',b.dataset.stf===F.st));$$('#jbbar [data-qs]').forEach(b=>b.classList.toggle('on',b.dataset.qs===F.qs));
   [['fprof','prof'],['flec','lec'],['fn','n'],['fver','ver'],['fmine','mine'],['fsort','sort'],['fyr','yr']].forEach(([id,k])=>{const e=document.getElementById(id);if(e)e.value=String(F[k]);});const q=$('#fq');if(q)q.value=F.q;
   const fo=$('#fone');if(fo)fo.classList.toggle('on',this.one);$('#stage').classList.toggle('single',this.one);
-  fmtPaint('jbfmt','data-jfmt',String(F.fmt||'').split(',').filter(Boolean));jbFexp();},
+  F.fmt=fmtOk(F.fmt);fmtPaint('jbfmt','data-jfmt',F.fmt.split(',').filter(Boolean));jbFexp();},
  save(){if(!this.F||!isJBv()||!$('#cards'))return;const P=this.one?null:probePos();const c=this.one?this.vis[this.cur]:(P?findAid(P.aid):null);
   const vc=this.one&&this.visit?(this.vis.filter(x=>x!==this.visit.c)[this.visit.back]||null):c;const o={F:this.F,one:this.one,curId:(vc&&vc.dataset.id)||null,y:Math.round(scrollY)};if(this.one&&!vc&&this.vis.length&&this.cur>=this.vis.length)o.sum=1;if(P)o.pos={aid:P.aid,off:P.off};if(this.F.sort==='r'&&this.shuf)o.shuf=this.shuf;if(this.sess&&Object.keys(this.sess).length)o.sess=this.sess;if(this.hs)o.hs=this.hs;{const op=$$('#cards .qc.open').map(c=>c.dataset.id+(c.classList.contains('deep')?'+':'')).slice(0,400);if(op.length)o.op=op;const fr=$('#frev');if(fr&&fr.classList.contains('on'))o.frev=1;}   /* 10-25 점검 B8 다녀오면 67개 중 60개만 다시 펼쳐지던 것 */   /* ux4d: 펼친 답(1·2단계)은 이 탭에만 — ↩ 돌아가기·뒤로가기 후 그대로 */
   SS.set(this.key(),o);LS.set(this.key(),Object.assign({},o,{at:Date.now(),op:undefined}));this.saved=o;},
@@ -6175,7 +6184,7 @@ function qClose(c){if(c)c.classList.remove('open','deep');}
 function qStep(c){if(!c)return;const ac=c.querySelector('.acts:not(.acts2)');if(ac&&!qStep.in){qStep.in=1;try{keepAt(ac,()=>qStep(c));}finally{qStep.in=0;}return;}if(!c.classList.contains('open'))qOpen(c);else if(c.classList.contains('qc')&&!c.classList.contains('deep')&&c.querySelector('[data-deep]'))qDeep(c,true);else qClose(c);togLabel(c);}
 /* F06 필터 범위(교수·강의·연도·짤탈·등급·횟수·대조 — '안 푼 것' 같은 내 기록 필터와 검색어는 뺀 것) · 버튼 개수 '안 푼 것 153' */
 function jbBase(c,F){const d=c.dataset;let ok=F.tiers[d.tier]&&(!F.prof||d.prof===F.prof||('|'+(d.profs||'')+'|').includes('|'+F.prof+'|'))&&(!F.lec||d.lec===F.lec)&&(+d.n>=F.n);
- if(ok&&F.fmt)ok=(','+F.fmt+',').indexOf(','+(d.fmt||'-')+',')>=0;if(ok&&F.ver==='flag')ok=(d.v==='diff'||d.v==='part');if(ok&&F.ver==='none')ok=d.v==='none';if(ok&&F.yr)ok=(' '+(d.yrs||'')+' ').indexOf(' '+F.yr+' ')>=0;if(ok&&F.yr&&F.prof&&d.yp)ok=(' '+d.yp+' ').indexOf(' '+F.yr+':'+F.prof+' ')>=0;/* 10-16 교수+연도 = 그 해 그 교수가 낸 문항(출제 연도별 교수 data-yp) */if(ok&&F.st)ok=d.st===F.st;return !!ok;}
+ if(ok&&fmtOk(F.fmt))ok=(','+fmtOk(F.fmt)+',').indexOf(','+(d.fmt||'-')+',')>=0;if(ok&&F.ver==='flag')ok=(d.v==='diff'||d.v==='part');if(ok&&F.ver==='none')ok=d.v==='none';if(ok&&F.yr)ok=(' '+(d.yrs||'')+' ').indexOf(' '+F.yr+' ')>=0;if(ok&&F.yr&&F.prof&&d.yp)ok=(' '+d.yp+' ').indexOf(' '+F.yr+':'+F.prof+' ')>=0;/* 10-16 교수+연도 = 그 해 그 교수가 낸 문항(출제 연도별 교수 data-yp) */if(ok&&F.st)ok=d.st===F.st;return !!ok;}
 function qfCnt(){const F=JB.F;if(!F||!$('#jbbar'))return;let all=0,td=0,ng=0,bm=0;$$('#cards .qc').forEach(c=>{if(!jbBase(c,F))return;const id=c.dataset.id;all++;if(MK.bm[id])bm++;if(MK.ng[id])ng++;else if(!MK.ok[id]&&!c.dataset.unrec)td++;});
  const N={'':all,todo:td,ng,bm};$$('#jbbar [data-qf] .qn').forEach(q=>{const k=q.parentElement.dataset.qf;if(k in N)q.textContent=' '+N[k];});revQfUpd();
  if($('#jbfmt')){const F2=Object.assign({},F,{fmt:''});fmtCnt('jbfmt','data-jfmt',$$('#cards .qc').filter(c=>jbBase(c,F2)));}}
@@ -6218,7 +6227,7 @@ function fcJB(tmp,id,v){const q=$('.qtext',tmp),a=$('.jbans .lines',tmp),lk=$('d
   a:(v==='diff'?'<div class="fcwarn">⚠ 이 JB 답은 강의자료와 어긋납니다 — 문제 카드의 ‘강의자료 대조’ 확인</div>':'')+'<div class="lines fca">'+core.map(x=>x.outerHTML).join('')+(exl?'<div class="fcex"><span class="alab">해설</span>'+exl+'</div>':'')+'</div>'+(lk?'<div class="fclk">'+lk.innerHTML+'</div>':'')+'<button class="btn sm fcgo" data-go="'+id+'">📝 문제 카드로 →</button>'};}
 /* F10 예상문제 채점 필터 — 안 푼 것·틀린 것(mk.<S>의 'P:<aid>' — 진행률·허브 개수는 JB 카드만 셈) */
 /* 10-21 사용자 '예상문제에 대해서도 별표 표시가 있는데 별표끼리 모아볼 수 있는 태그가 기출탭처럼 있어야지!' — 예상 막대 ★(data-pf=bm) */
-function predApply(){const pt=(($('#pfmt')||{}).dataset||{}).on||'',on=$('#ppills [data-pf].on'),f=on?on.dataset.pf:'',po=$('#ppills [data-ppr].on'),pp=po?po.dataset.ppr:'',pl=($('#plec')||{}).value||'';MK=getMK(CUR.s);$$('#stage .pc').forEach(c=>{const id=c.dataset.id;c.classList.toggle('plh',!!pl&&c.dataset.lk!==pl);c.classList.toggle('pfh',!!f&&(f==='todo'?!!(MK.ok[id]||MK.ng[id]):f==='bm'?!MK.bm[id]:!MK.ng[id]));c.classList.toggle('prh',!!pp&&!c.classList.contains('px')&&pp.indexOf(c.dataset.pr||'-')<0);c.classList.toggle('pth',!!pt&&!c.classList.contains('px')&&(','+pt+',').indexOf(','+(c.dataset.fmt||'-')+',')<0);});predFmtCnt();}   /* S3 우선순위(data-ppr '상'·'상중') → .prh (보관 접힘 안은 그대로)
+function predApply(){const pt=fmtOk((($('#pfmt')||{}).dataset||{}).on),on=$('#ppills [data-pf].on'),f=on?on.dataset.pf:'',po=$('#ppills [data-ppr].on'),pp=po?po.dataset.ppr:'',pl=($('#plec')||{}).value||'';MK=getMK(CUR.s);$$('#stage .pc').forEach(c=>{const id=c.dataset.id;c.classList.toggle('plh',!!pl&&c.dataset.lk!==pl);c.classList.toggle('pfh',!!f&&(f==='todo'?!!(MK.ok[id]||MK.ng[id]):f==='bm'?!MK.bm[id]:!MK.ng[id]));c.classList.toggle('prh',!!pp&&!c.classList.contains('px')&&pp.indexOf(c.dataset.pr||'-')<0);c.classList.toggle('pth',!!pt&&!c.classList.contains('px')&&(','+pt+',').indexOf(','+(c.dataset.fmt||'-')+',')<0);});predFmtCnt();}   /* S3 우선순위(data-ppr '상'·'상중') → .prh (보관 접힘 안은 그대로)
 /* F11 ⋯ 메뉴: 압축 목록 보기(LS jblist — 문제 한 줄 + 답 한 줄 + 출제 연도, 누르면 카드 펼침) · 압축 인쇄(문제+답 핵심, 두 단) · 시험지(답 없이) — 지금 필터·순서 그대로 */
 function jbMenu(b){let m=$('#jbmenu');if(m){m.remove();return;}m=document.createElement('div');m.id='jbmenu';m.className='jbmenu noann';const on=$('#stage').classList.contains('jblist');
  m.innerHTML=`<button type="button" data-jbm="list" class="${on?'on':''}">☰ 압축 목록 보기 <small>${on?'켜짐 — 누르면 끔':'문제 한 줄 + 답 한 줄'}</small></button><button type="button" data-jbm="prc">🖨 압축 인쇄 <small>문제+답 핵심 · 두 단</small></button><button type="button" data-jbm="prq">🖨 시험지 <small>답 없이 · 두 단</small></button><div class="small">지금 필터·순서 그대로 (${JB.vis.length}문항)</div>`;
@@ -6780,7 +6789,7 @@ function fltRestore(){const o=SS.get(fltKey(),null);if(!o||typeof o!=='object')r
  if(CUR.d==='_sum'){if(o.rep){st.classList.add('only-rep');$$('#stage [data-filt=rep]').forEach(b=>b.classList.add('on'));}if(o.sf)sumSf(o.sf);}
  if($('#ppills')&&(Array.isArray(o.pop)||o.pfr)){const S_=new Set(o.pop||[]);$$('#stage .pc').forEach(c=>{if(o.pfr||S_.has(c.dataset.aid)){qOpen(c);togLabel(c);}});if(o.pfr){const fr=$('#frev');if(fr){fr.classList.add('on');frevLabel();}}}
  if($('#gbpills')&&(o.gk!=null||o.gp)){if(o.gk!=null){const k=$('#gbpills [data-gbkind="'+CSS.escape(o.gk)+'"]');if(k)$$('#gbpills [data-gbkind]').forEach(b=>b.classList.toggle('on',b===k));}if(o.gp){const r=$('#stage [data-gbpr="'+CSS.escape(o.gp)+'"]');if(r)$$('#stage [data-gbpr]').forEach(b=>b.classList.toggle('on',b===r));}try{gbFilt();}catch(e){}}
- if($('#ppills')){if(o.pt){$$('#ppills [data-ptype]').forEach(b=>b.classList.toggle('on',b.dataset.ptype===o.pt));$$('#stage .pc').forEach(c=>c.classList.toggle('hid',c.dataset.ptype!==o.pt));}if(o.pf)$$('#ppills [data-pf]').forEach(b=>b.classList.toggle('on',b.dataset.pf===o.pf));if(o.pp)$$('#ppills [data-ppr]').forEach(b=>b.classList.toggle('on',b.dataset.ppr===o.pp));{const s=$('#plec');if(s&&o.pl&&[...s.options].some(x=>x.value===o.pl))s.value=o.pl;}{const fm=$('#pfmt');if(fm&&o.pft){fm.dataset.on=o.pft;fmtPaint('pfmt','data-pfmt',o.pft.split(','));}}if(o.pf||o.pp||o.pl||o.pft)predApply();}
+ if($('#ppills')){if(o.pt){$$('#ppills [data-ptype]').forEach(b=>b.classList.toggle('on',b.dataset.ptype===o.pt));$$('#stage .pc').forEach(c=>c.classList.toggle('hid',c.dataset.ptype!==o.pt));}if(o.pf)$$('#ppills [data-pf]').forEach(b=>b.classList.toggle('on',b.dataset.pf===o.pf));if(o.pp)$$('#ppills [data-ppr]').forEach(b=>b.classList.toggle('on',b.dataset.ppr===o.pp));{const s=$('#plec');if(s&&o.pl&&[...s.options].some(x=>x.value===o.pl))s.value=o.pl;}{const fm=$('#pfmt'),v=fmtOk(o.pft);if(fm&&v){fm.dataset.on=v;fmtPaint('pfmt','data-pfmt',v.split(','));}}if(o.pf||o.pp||o.pl||o.pft)predApply();}
  if(CUR.d==='_tbl'&&o.tjb)tjbSet(true);
  if(CUR.t==='learn'&&$('#grppills')){if(o.lg){const b=$$('#grppills [data-grp]').find(x=>x.dataset.grp===o.lg);if(b){$$('#grppills [data-grp]').forEach(x=>x.classList.toggle('on',x===b));$$('#stage .tc,#stage .gdiv').forEach(c=>c.classList.toggle('hid',c.dataset.grp!==o.lg));}}(Array.isArray(o.lf)?o.lf:[]).forEach(f=>{const b=$$('#grppills [data-filt]').find(x=>x.dataset.filt===f);if(b){b.classList.add('on');st.classList.add('only-'+f);}});try{gdivEmpty();lmCount(LCUR);}catch(e){}}   /* 11-10 A7 되살린 거르기에 맞춰 빈 묶음 머리·'카드 n/N'·0개 안내도(누를 때와 같게) */
  sumGrpHeads();predEmpty();try{sumEmpty();}catch(e){}}   /* ux4c 1회차 되살린 필터(2회↑만 등)에 맞춰 강의 칩 숫자도(새로고침하면 전체 수로 남던 것) */

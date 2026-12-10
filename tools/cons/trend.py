@@ -15,8 +15,50 @@ def mc_choices(L):
     """보기 줄이 4개 이상(짧고 '…시오'·'?'로 끝나지 않음 — 하위 질문 아님)이거나 '다음 중' + 보기 3개 이상 = 객관식"""
     ch = [l for l in L[1:] if CHOICE.match(l) and not re.search(r'(시오|하라|\?|쓰고)\s*\.?$', l) and len(l) <= 90]
     return len(ch) >= 4 or (len(ch) >= 3 and '다음 중' in (L[0] if L else ''))
+def a_lines(q):
+    """답 부분 줄(q['ans']가 있으면 그것 — 예상문제 답(' / ' = 줄) · 없으면 JB text에서 문제 부분 뒤 · 답 머리 '답:'·'[답]'은 뗌)"""
+    if q.get('ans') is not None:
+        return [x.strip() for x in re.split(r'\n|\s+/\s+', str(q['ans']).replace('⁣', '')) if x.strip()]
+    L = q['text'].replace('⁣', '').split('\n'); n = len(q_lines(q)); out = []; seen = 0
+    for l in L:
+        if not l.strip(): continue
+        seen += 1
+        if seen > n: out.append(ANS.sub('', l, count=1).strip() if not out else l.strip())
+    return [x for x in out if x]
+ASRC = re.compile(r'^\s*(?:\[?\s*(?:해설|참고|참조|출처|교과서|PPT|강의자료|학습부|cf)\b|20\d\d\s*(?:년|참고|학습부))|\.pdf|_p\.?\s?\d|\d{6}_|\bp\.\s?\d|\d+\s?p\b')
+def a_core(q):
+    """답 핵심 줄 — JB는 답 머리 뒤 해설·출처 줄(해설:·참고·교과서·PPT·'…pdf, p.12'·'251118_…')이 나오면 거기서 끊음(앞머리의 '교과서' 같은 줄은 건너뜀)"""
+    A = a_lines(q)
+    if q.get('ans') is not None: return A
+    out = []
+    for x in A:
+        if ASRC.search(x):
+            if out: break
+            continue
+        out.append(x)
+    return out
+LISTA = re.compile(r'^\s*(?:[①-⑳❶-❿]|\(\s*\d{1,2}\s*\)|\d{1,2}\s*[.)](?!\d)|[A-Ea-e]\s*[.)]\s|[ㄱ-ㅎ]\s*[.)]|[-•·▪◦∙]\s)')
+def ans_is_list(q):
+    """12-10 답이 여러 항목 나열인가(답 핵심 a_core만 봄 — 해설 속 목록은 안 셈): 번호·글머리 줄 2개 이상 · 한 줄 안 번호 ①②·1) 2) 2개 이상
+    · 쉼표·가운뎃점으로 이은 짧은 항목(18자 이하) 3개 이상 · 예상문제 답은 짧은 줄(60자 이하) 2개 이상도(' / '로 나눈 줄 = 항목)"""
+    A = a_core(q)
+    if not A: return False
+    if sum(1 for x in A if LISTA.match(x)) >= 2: return True
+    j = ' '.join(A)
+    if len(re.findall(r'[①-⑳]', j)) >= 2 or len(re.findall(r'(?:^|\s)\(?\d{1,2}\)\s?\S', j)) >= 2: return True
+    if q.get('ans') is not None and len(A) >= 2 and all(len(x) <= 60 for x in A[:8]): return True
+    it = [x for x in re.split(r'\s*[,，、·]\s*', A[0].rstrip(',，')) if x.strip()]
+    return len(it) >= 3 and all(len(x) <= 18 for x in it)
 def fmt_of(q):
-    """문제 형식(문제 부분만 봄): 명시 라벨([서술형]·(단답형)·[객]) → T/F → 번호 빈칸 → 보기(줄·한 줄) → 문두 단서 (10-16 — 26판 25년 객관식·T/F가 단답형으로 세어지던 것 고침)"""
+    """12-10 사용자 '단답형만 이라는 분류는 아예 없애고 다 서술형/넘버링에 편입' — 옛 판정(fmt_raw)이 단답형이면:
+    문제가 2가지 이상을 묻거나(2가지·두 개·나열) 답이 여러 항목 나열(ans_is_list)이면 넘버링, 아니면 서술형"""
+    f = fmt_raw(q)
+    if f != '단답형': return f
+    src = (q.get('lab24') or '') + ' ' + q_part(q)
+    if re.search(r'(?:[2-9]|[1-9]\d|두|세|네|다섯|여섯|일곱)\s*(?:가지|개)\s*(?:이상)?\s*(?:을|를|만|씩|와|과|의)?\s*(?:\S+\s*){0,3}?(?:쓰|적|서술|기술|설명|말|나열|열거|이상|$)', src) or ans_is_list(q): return '넘버링'   # '2개를 쓰시오'·'두 가지 이상' (보기 '12 개 중 하나 고르는'은 아님)
+    return '서술형'
+def fmt_raw(q):
+    """문제 형식(문제 부분만 봄): 명시 라벨([서술형]·(단답형)·[객]) → T/F → 번호 빈칸 → 보기(줄·한 줄) → 문두 단서 (10-16 — 26판 25년 객관식·T/F가 단답형으로 세어지던 것 고침) · 12-10부터 화면·집계는 fmt_of(단답형 없음)"""
     if q.get('fmtf'): return q['fmtf']   # 12-09 subject.py FMT_Q = {문항 id: 형식} — 번호 꼴이 흐트러진 복원(HINS B27 '1 …5 ' 괄호 없는 5지)의 형식을 손으로
     lab = (q.get('lab24') or '')
     L = q_lines(q); stem = ' '.join(L[:4]); qp = ' '.join(L)
@@ -187,7 +229,8 @@ def tendency_parts(S, name, ment=''):
     fm = L['fmt']
     if fm:
         top = max(fm, key=fm.get)
-        strat.append({'넘버링': '넘버링: 항목 수를 먼저 외우고 번호대로 — ✎ 내 넘버링 스토리로', '서술형': '서술형: 항목 수와 번호(①②③)를 정확히 — 암기 줄을 소리 내어 나열', '객관식': '객관식: 절대/상대·이상/이하 같은 대비 쌍이 함정 — 비교표로', '빈칸': '빈칸: 정의 문장을 통째로 — 용어↔정의 양방향', 'T/F': 'T/F: 한 문제에 여러 카드가 섞임 — 수치·조건(mm, 주, %)을 정확히', '단답형': '단답형: 수치·시기·이름을 즉답 — ⚡ 암기 줄 반복'}[top])
+        _st = ({'넘버링': '넘버링: 항목 수를 먼저 외우고 번호대로 — ✎ 내 넘버링 스토리로', '서술형': '서술형: 항목 수와 번호(①②③)를 정확히 — 암기 줄을 소리 내어 나열', '객관식': '객관식: 절대/상대·이상/이하 같은 대비 쌍이 함정 — 비교표로', '빈칸': '빈칸: 정의 문장을 통째로 — 용어↔정의 양방향', 'T/F': 'T/F: 한 문제에 여러 카드가 섞임 — 수치·조건(mm, 주, %)을 정확히'}.get(top, ''))
+        if _st: strat.append(_st)
     if ment: parts.append('학습부 멘트 — ' + ment)
     return (parts, strat)
 def short_line(S):
