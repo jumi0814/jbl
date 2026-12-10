@@ -15,7 +15,7 @@ R: **고령자의 치주치료 6** | {r:치료술식 자체의 변화는 없음}
 R: **주의사항 8** | 번호 8줄 + 대시 줄 | ① 전신질환과 복용약물조사 ② 환자평가 및 병력조사 ③ 심리적 안정감, 피로도 최소화({r:오전진료}) ④ 구강위생교육 강조 ⑤ 손상이 적은 치료법 선택 ⑥ 구강건조증 유무 확인 ⑦ 복약지도 ⑧ 치료계획 변경 | 오후 진료 ✗ · 대시 줄까지 서술 | {jb:P06} {jb:P10} {jb:S01}
 R: **치료 반응** | 치태축적 증가 = 고령자의 {r:치태관리능력저하} | 치료술식후 조직반응 커다란 차이 없음 / 특별한 전신적 요인이 없는 한 결과 {r:동일} | 예후 청년보다 불량 ✗ | {jb:P15} {jb:P07} {jb:P18}
 R: **인식수정 3** | 치료 뒤 고령자의 오해 | 치석제거후 잇몸이 내려갔다? / 치료후 치아가 더 흔들린다? / 치료후 이가 더 시려진다? | — | —
-R: **치주병 유병** | {r:40대}가 되면 갑자기 유병율이 {r:5배} 증가 / 40대이후 치아상실의 주원인은 {r:치주염} | 2019 다빈도 상병 환자수·요양급여비용총액 모두 1위 치은염 및 치주질환 / 2010년 3위 → 2019년 1위 | 20대 이후 치은염 '증가' ✗(JB 해설 — 치은염 감소 · 치주염 증가) | {jb:P11} {jb:P07}
+R: **치주병 유병** | {r:40대}가 되면 갑자기 유병율이 {r:5배} 증가 / 40대이후 치아상실의 주원인은 {r:치주염} | 2019 다빈도 상병 환자수·요양급여비용총액 모두 1위 치은염 및 치주질환 / 2010년 3위 → 2019년 1위 {f:PER:27@4,27.5,97,87=치주병 그래프 — 건강치주 · 치주염 · 치아상실} | 20대 이후 치은염 '증가' ✗(JB 해설 — 치은염 감소 · 치주염 증가) | {jb:P11} {jb:P07}
 R: **전신질환과의 관계** | 치주질환이 있을 때 위험 배수(그림) | 조산·저체중아 {r:7.5배} · 당뇨 {r:6.0배} · 폐렴 4.2배 · 성기능 장애 {r:1.5배} / 사망원인 2019: 암 · 심장질환 · 폐렴 · 뇌혈관 질환 · 자살 | 성기능 1.5배 = 남성의 경우 | {jb:P17}
 R: **코로나와 치주염** | 중등도 내지 중증 치주염에서 COVID-19 합병증 위험 유의하게 높음 | 조정 후 OR {r:3.67} / 사망 OR 8.81 · 중환자실 3.54 · 호흡보조기 4.57(Marouf et al. 2021) | Stage 2-4 비율: 합병증 82.5 · 사망 92.8571 | —
 R: **요약 5** | 노인환자수 증가 · 노인환자의 전신신체적 평가 | 구강위생관리 · 염증개선 및 재발방지 · 정기적 유지관리의 중요성 | — | —
@@ -109,7 +109,7 @@ N: 568명 COVID-19 환자 · 중등도 내지 중증 치주염 환자에서 COVI
 H: 항목 | 핵심(슬라이드) | 외울 목록·수치 | 함정·구별 | ★ 시험
 R: **치주조직 3** | Gingivae(cover the surface of alveolar bone · {r:pink}) / Alveolar bone({r:supports teeth}) / Periodontal membrane(attachment between teeth and alveolar bone) | ① Gingivae ② Alveolar bone ③ Periodontal membrane | {n:PDL은 임플란트에는 없음(23 필기)} / 치주인대 노화 = 노인환자의 치주치료 p.9 / 경화상아질 = 3Q 범위 | {jb:L03} {jb:L02}
 R: **다빈도 상병 1위** | 2019-2021 K05 {r:치은염 및 치주질환} 16,730,985명 > J20 급성 기관지염 16,401,332명 | 보건의료 빅데이터 개방 시스템 – 외래 기반 | {n:마스크 → 구취 인식(22 필기)} / {n:스케일링 연 1회 보험(23 필기)} | —
-R: **치은염 vs 치주염** | 진단 기준 = {r:치조골 흡수 유무} | 건강 = 선홍색·탄탄·점몰 / 치은염 = 붉은색·출혈 / 치주염 = 치조골 흡수·치은퇴축 · 치주염 증상 7 | {n:치은염 = 연조직 국한·가역(필기)} | —
+R: **치은염 vs 치주염** | 진단 기준 = {r:치조골 흡수 유무} {f:SYS:6@12,27,55,66=건강 → 치은염 → 치주염} | 건강 = 선홍색·탄탄·점몰 / 치은염 = 붉은색·출혈 / 치주염 = 치조골 흡수·치은퇴축 · 치주염 증상 7 | {n:치은염 = 연조직 국한·가역(필기)} | —
 R: **만성치주염 기전** | ① 병원체 증식 및 독소 생성 ② 숙주-미생물간 상호작용 ③ 면역 반응 ④ 치조골 흡수 ⑤ 치아 상실 | {r:Disease phenotype} = Genotype + Environmental factor + Biological interaction / CK · PG · MMP → Connective tissue & Bone destruction | Epigenetic risk factors · Genetic risk factors 두 갈래 | —
 R: **치료** | Scaling = {r:치은연상치석} · Root Planing = {r:치은연하치석} / 수술 = {n:잇몸을 열어 치근 노출 · 골이식재} | 핸드 스케일러 · 초음파 스케일러 | {n:GTR·GBR 대상은 22·23 필기가 서로 반대} | —
 R: **NCD 정의** | Non-Communicable Disease = {r:non-infectious or non-transmissible} / chronic diseases which last for long periods of time and progress slowly | Chronic disease = long-lasting condition that can be {r:controlled but not cured} | full name으로(약어 아님) | {jb:S05}
@@ -170,7 +170,7 @@ N: 변형 대비: '당뇨·심혈관 아닌 NCD' = Cancer({jb:S03}) · 조영단
 
 #TBL 구강 세균 ↔ 질환 — P. gingivalis 공통 | k=SYS | src=[[SYS:18]] [[SYS:22]] [[SYS:29]]
 H: 세균 | p.18 구강질환-전신질환 그림 | p.22 NCD 5 그림 | p.29 TABLE 1 암
-R: **P. gingivalis** | Alzheimer's disease · Cardiovascular disease · Esophageal cancer · Periodontitis(Red complex) · Pancreatic cancer · Rheumatoid arthritis | {r:다섯 모두} — COPD · Rheumatoid arthritis · Diabetes · Cancer · Cardiovascular diseases {jb:S07} | Oral cancer · Head and neck SCC · Pancreatic cancer · Prostate cancer
+R: **P. gingivalis** | Alzheimer's disease · Cardiovascular disease · Esophageal cancer · Periodontitis(Red complex) · Pancreatic cancer · Rheumatoid arthritis | {r:다섯 모두} — COPD · Rheumatoid arthritis · Diabetes · Cancer · Cardiovascular diseases {jb:S07} {f:SYS:22@15,23.5,82,88=Noncommunicable Diseases} | Oral cancer · Head and neck SCC · Pancreatic cancer · Prostate cancer
 R: **Streptococcus mutans** | {r:Caries} | — | —
 R: **Rothia mucilaginosa** | {r:Rheumatoid arthritis} | — | — (Rothia = Digestive tract cancer · Hematological cancer)
 R: **F. nucleatum** | {r:Colorectal cancer} | Rheumatoid arthritis · Cancer(COPD 칸은 'Fusobacteria') | Oral cancer · Head and neck SCC · Lung cancer · Breast cancer
@@ -182,21 +182,21 @@ N: 22년 오답 선지 2)·3)·4)는 p.18의 다른 칸({jb:S07}) · Red complex
 
 #TBL 치주질환 × NCD 3 — 심혈관·당뇨·암 | k=SYS | src=[[SYS:24]] [[SYS:25]] [[SYS:26]] [[SYS:27]] [[SYS:28]] [[SYS:30]]
 H: 연관 | 쪽·논문 | 방향 | 기전(슬라이드) | 핵심 낱말 | 필기 풀이 | 기출
-R: **1. Cardiovascular disease** | p.23-25 · Zardawi 2021 · Kholy 2015 | 치주 → 심혈관 | Direct = Invasion of bacteria / Indirect = Leakage of inflammatory cytokines(IL-1β, IL-6, IL-8, TNF-α or LPS) | {r:endothelial dysfunction} / Necrotic core · Thrombus / acute → {r:chronic inflammation} | 혈관을 좁게하는 것이 핵심적인 기전(26 학습부) / 반대 방향은 찬반(22 필기) | {jb:S01} {jb:L01}
-R: **2. Diabetes** | p.26-27 · Teasdale 2017 | {r:two-way relationship} | HYPERGLYGEMIA · HYPERLIPIDEMIA → IL1-β · TNF-α↑ · growth factors↓ → Periodontal Tissue Destruction / BACTERIAL ENDOTOXINS/LPS → INSULIN RESISTANCE | prevalence, progression, and severity / {r:blood-sugar control} / blood vessels to thicken | 치주질환과 당뇨의 상관관계는 아무도 부정하지 않는다(26 학습부) | {jb:S04} {jb:S08} {jb:L01}
+R: **1. Cardiovascular disease** | p.23-25 · Zardawi 2021 · Kholy 2015 | 치주 → 심혈관 | Direct = Invasion of bacteria / Indirect = Leakage of inflammatory cytokines(IL-1β, IL-6, IL-8, TNF-α or LPS) {f:SYS:24@4,17.5,71.5,95=Direct · Indirect} | {r:endothelial dysfunction} / Necrotic core · Thrombus / acute → {r:chronic inflammation} | 혈관을 좁게하는 것이 핵심적인 기전(26 학습부) / 반대 방향은 찬반(22 필기) | {jb:S01} {jb:L01}
+R: **2. Diabetes** | p.26-27 · Teasdale 2017 | {r:two-way relationship} | HYPERGLYGEMIA · HYPERLIPIDEMIA → IL1-β · TNF-α↑ · growth factors↓ → Periodontal Tissue Destruction / BACTERIAL ENDOTOXINS/LPS → INSULIN RESISTANCE {f:SYS:27@38.5,16,96,89.5=Links of Periodontal disease and Diabetes} | prevalence, progression, and severity / {r:blood-sugar control} / blood vessels to thicken | 치주질환과 당뇨의 상관관계는 아무도 부정하지 않는다(26 학습부) | {jb:S04} {jb:S08} {jb:L01}
 R: **3. Cancer** | p.28-30 · Li 2022 | 치주 → 암 | Periodontal pathogens · Inflammation · Cancerogenic substance → Proliferation↑ · Apoptosis↓ · Survival↑ · Invasion↑ | {r:Oncogene↑} · {r:Tumour-suppressor genes↓} / Stomach cancer 요인 2 | mutation이 아니라 발현에 문제(22 필기) | {jb:S03}
 N: 변형 대비: '당뇨·심혈관 아닌' → Cancer({jb:S03}) · '심혈관·암 아닌 two-way' → Diabetes · Direct ↔ Indirect 짝 바꾸기 · Complications of diabetes 4 = Stroke · Retinopathy · Cardiovascular complications(22% in 10 years.) · Kidney failure and macroalbuminuria(41% in 10 years) · Stomach cancer 요인 = Increased pathogenic colonization · Lack of bacterial diversity [[SYS:26]] [[SYS:28]]
 
 #TBL Genetics vs Epigenetics — 바뀌는 것 | k=SYS | src=[[SYS:34]] [[SYS:35]] [[SYS:48]]
 H: 구분 | 그림(p.35) | 필기 풀이 | 기출
-R: **Genetics (유전학)** | DNA → {r:Mutations} | 염기서열의 ATCG 등에 변이가 있는 것을 보는 것(23 필기) / sequence가 있을 때 바뀌는게 mutation(22 필기) | —
-R: **Epigenetics (후성유전학)** | DNA → {r:Alterations}(remodeler) / 병인론적 연관성 = 환경 · 영양 · 흡연 · 음주 · 노화 · 스트레스 / 치료적 연관성 = {r:DNA methylation} · {r:Histone acetylation} | 염기서열을 건드리진 않고 주변 환경이 DNA의 methylation, Histone의 acetylation 등을 보는 것(23 필기) | {jb:S02} {jb:S06}
+R: **Genetics (유전학)** | DNA → {r:Mutations} {f:SYS:35@24,18,42.5,53=Genetics (유전학) — Mutations} | 염기서열의 ATCG 등에 변이가 있는 것을 보는 것(23 필기) / sequence가 있을 때 바뀌는게 mutation(22 필기) | —
+R: **Epigenetics (후성유전학)** | DNA → {r:Alterations}(remodeler) / 병인론적 연관성 = 환경 · 영양 · 흡연 · 음주 · 노화 · 스트레스 / 치료적 연관성 = {r:DNA methylation} · {r:Histone acetylation} {f:SYS:35@42.5,24.5,93,57=Epigenetics (후성유전학) — Alterations · 병인론적 연관성} | 염기서열을 건드리진 않고 주변 환경이 DNA의 methylation, Histone의 acetylation 등을 보는 것(23 필기) | {jb:S02} {jb:S06}
 N: p.34 "Environmental effects influence how genes are turned on or off" = Epigenetics({jb:S02} 22·24년 같은 칸) · p.48 기전 3 = DNA methylation · Histone modification · Non-coding RNAs · 변형 대비: 짝 칸 바꾸기(Histone acetylation ↔ DNA methylation) · 병인론적 연관성 6 나열 [[SYS:34]] [[SYS:48]]
 
 #TBL Heterochromatin vs Euchromatin — 발현 여부 | k=SYS | src=[[SYS:35]]
 H: 상태 | 유전자 | DNA | Histone | 필기 풀이
-R: **Heterochromatin** | {r:유전자가 발현되지 않음} | {r:DNA hypermethylation} | Histone methylation | compact하면 전사인자가 들어가기 어려워 유전자가 발현되지 않는다(23 필기)
-R: **Euchromatin** | {r:유전자가 발현됨} | {r:DNA hypomethylation} | {r:Histone acetylation} | Heterochromatin 보다 euchromatin이 발현이 많이 된다(22 필기)
+R: **Heterochromatin** | {r:유전자가 발현되지 않음} {f:SYS:35@44,60.5,64.5,98=Heterochromatin} | {r:DNA hypermethylation} | Histone methylation | compact하면 전사인자가 들어가기 어려워 유전자가 발현되지 않는다(23 필기)
+R: **Euchromatin** | {r:유전자가 발현됨} {f:SYS:35@64.5,60.5,87,98=Euchromatin} | {r:DNA hypomethylation} | {r:Histone acetylation} | Heterochromatin 보다 euchromatin이 발현이 많이 된다(22 필기)
 N: 변형 대비: {jb:S06} 함정 — 'Histone acetylation과 함께' = 치료적 연관성 칸 DNA methylation(위 표) ≠ Euchromatin 칸 DNA hypomethylation · hyper ↔ hypo · methylation ↔ acetylation 맞바꾼 보기 [[SYS:35]]
 
 #TBL 흡연 연구 vs 당뇨 연구 — Cho 후성유전체 분석 | k=SYS | src=[[SYS:37]] [[SYS:39]] [[SYS:41]] [[SYS:42]] [[SYS:43]] [[SYS:44]] [[SYS:45]] [[SYS:46]] [[SYS:47]]
@@ -218,12 +218,12 @@ N: 기출 없음 · 변형 대비: 치은연상 ↔ 치은연하 짝 바꾸기 [
 H: Hallmark | 묶음 · 층위(p.15) | 핵심(슬라이드) | 외울 목록·수치 | 함정·구별 | ★ 시험
 R: **12 hallmarks 틀** | PRIMARY ①~⑤ · ANTAGONISTIC ⑥~⑧ · INTEGRATIVE ⑨~⑫ | Cell Review "{r:Hallmarks of aging: An expanding universe}" | {n:1~5: 세포 level · 6~: 좀 더 상위레벨} / {f:BIO:2@29,29.5,71,89=원 그림 — 12 hallmarks와 세 묶음} | 번호 = 슬라이드 차례 / 묶음 이름 = 원 그림 안쪽 띠 / {jb:B01} ⚠ 함정: JB 해설 — 노화 자체는 질병 아님 · 결과가 아니라 과정 · 질병 취약성은 증가 · 스트레스 저항성은 감소 | {jb:B01} {jb:B02} {jb:B03} {jb:B05}
 R: **① Genomic instability** | PRIMARY · Molecules | Exogenous & endogenous stress → {r:DNA damage} by chemical, physical, and replication errors | 중년까지 세포당 {r:over 2,000 mutations} / mtDNA 취약 = ① high replication rate ② absent protective histones | mtDNA = mitochondria DNA | {jb:B04} {jb:B06} {jb:B09}
-R: **② Telomere attrition** | PRIMARY · Molecules | End-replication problem = 체세포의 {r:telomerase reverse-transcriptase} 활성 부족 → {r:critical shortening} → cellular senescence or apoptosis | 50–70 cell divisions → +p53 checkpoint → senescent cell / Telomere syndromes 3 = {r:pulmonary fibrosis} · {r:aplastic anemia} · {r:dyskeratosis congenita} | 텔로미어는 짧아짐(길어짐 ×) | {jb:B01} {jb:B07} {jb:B13}
+R: **② Telomere attrition** | PRIMARY · Molecules | End-replication problem = 체세포의 {r:telomerase reverse-transcriptase} 활성 부족 → {r:critical shortening} → cellular senescence or apoptosis | 50–70 cell divisions → +p53 checkpoint → senescent cell / Telomere syndromes 3 = {r:pulmonary fibrosis} · {r:aplastic anemia} · {r:dyskeratosis congenita} / {f:BIO:4@72,49,94.5,84=그림 — Inactive telomerase → Shortened telomeres → Senescent cell} | 텔로미어는 짧아짐(길어짐 ×) | {jb:B01} {jb:B07} {jb:B13}
 R: **③ Epigenetic alterations** | PRIMARY · Molecules | DNA methylation patterns · posttranslational modification of histones · chromatin remodeling의 변화 | DNA methylation drift = {r:tumor-suppressor hypermethylation} / histone acetylation = open up / histone methylation = condense → gene silencing | {n:Epi = 상위 레벨 · methylation → 응축 → gene silencing} | —
 R: **④ Loss of proteostasis** | PRIMARY · Molecules | {r:Misfolded protein aggregation} & clearance failure | Translation errors(ribosome pausing) / Toxic aggregates(inclusion bodies · {r:amyloid plaques} → neurodegeneration) / {f:BIO:6@19,50,81,78=조직 — Alzheimer amyloid plaque} | {n:amyloid 축적 → 알츠하이머} / Aβ 염색 · tangles = tau | {jb:B11}
 R: **⑤ Disabled macroautophagy** | PRIMARY · Organelles | {r:Decline in organelle & macromolecule turnover} | Autophagy 차례: nutrient depletion → autophagic vacuole → lysosomes와 융합 → 효소 소화 → 영양 공급원 | {n:autophagy = 리소좀으로 하는 청소과정 — 감소} / 같은 과정이 {r:apoptosis}도 일으킬 수 있음(기전은 잘 모름) | —
 R: **⑥ Deregulated nutrient-sensing** | ANTAGONISTIC · Organ systems | Dietary restriction increases {r:lifespan or healthspan} in all investigated eukaryote species | 노화 쪽(주황) {r:GH} · {r:IGF-1} · PI3K · Akt · mTOR / 항노화 쪽(연두) Dietary restriction(진한 초록 상자) · PTEN · FOXO · AMPK · Sirt1 · PGC-1α / {f:BIO:8@15,43.5,50.5,83=그림 A — 주황 축이 노화 쪽} | {e:{n:시험을 위해서는 GH와 IGF-1 정도만}} | {jb:B08}
-R: **⑦ Mitochondrial dysfunction** | ANTAGONISTIC · Organelles | Respiratory destabilization = {r:mtDNA mutations} · poor proteostasis → ATP output↓ / Membrane permeabilization → {r:caspase}-driven cell death | DNA damage → p53 → BAX/BAK → Cytochrome c · APAF-1 → Caspase 9 → Caspase 3 → apoptosis | 막는 것(⊣): Mutation of p53 · MDM2 과발현 ⊣ p53 response / BCL-2 · BCL-XL · MCL-1 ⊣ mitochondria / IAP ⊣ Caspase 9 | {jb:B07}
+R: **⑦ Mitochondrial dysfunction** | ANTAGONISTIC · Organelles | Respiratory destabilization = {r:mtDNA mutations} · poor proteostasis → ATP output↓ / Membrane permeabilization → {r:caspase}-driven cell death | DNA damage → p53 → BAX/BAK → Cytochrome c · APAF-1 → Caspase 9 → Caspase 3 → apoptosis / {f:BIO:9@37,41.5,63,90=그림 — DNA damage → p53 response → Mitochondria → Apoptosis} | 막는 것(⊣): Mutation of p53 · MDM2 과발현 ⊣ p53 response / BCL-2 · BCL-XL · MCL-1 ⊣ mitochondria / IAP ⊣ Caspase 9 | {jb:B07}
 R: **⑧ Cellular senescence** | ANTAGONISTIC · Cells | 손상 뒤 {r:tissue repair}를 돕고 oncogenic damage를 막음 | Physiological OK·OK → Repair / Pathogenic OK·Failure → {r:Aging/disease} / Oncogenic Failure·Failure → {r:Cancer} | {n:누구에게나 늘 일어남 · 조직 수복에 필요} | —
 R: **⑨ Stem cell exhaustion** | INTEGRATIVE · Supracellular units | loss of {r:cellular plasticity} required for tissue repair | Tissue injury: De-differentiation → Re-differentiation → Repair / OSKM partial reprogramming → {r:Rejuvenation} | {n:OSKM은 몰라도 된다} | —
 R: **⑩ Altered intercellular communication** | INTEGRATIVE · Systemic circuitries | cell-intrinsic → {r:meta-cellular} hallmarks의 다리 | → chronic inflammation · genome ↔ microbiome crosstalk 변화 → dysbiosis | p.12 제목 글자는 'Intracellular' / p.13·15 그림은 'Altered cellular communication' | —
@@ -308,8 +308,8 @@ R: Hutchinson-Gilford vs Werner — 발병 | becomes apparent at {r:early age} /
 R: Hutchinson-Gilford vs Werner — 원인·유전 | mutation in {r:LMNA}(Lamin A protein) | {r:Autosomal recessive} / Chr 8 · DNA helicase(WRN) / genetic instability syndrome | {jb:B06} {jb:B09}
 R: Hutchinson-Gilford vs Werner — 증상 | {r:Dry, scaly, thin skin} · Baldness · Small jaw(micrognathia) · Teeth delayed or absent formation | cancer · atherosclerotic cardiovascular disease · diabetes mellitus · osteoporosis / NO Alzheimer's Disease | {jb:B06}
 R: Hutchinson-Gilford vs Werner — 임상 사진 | {f:BIO5:49@37,28,66,89=임상 Hutchinson-Gilford} | {f:BIO5:57@25,19,78,78=임상 WS patient age 15 yrs · 48 yrs} | {jb:B06}
-R: Rectangular survival curve — Wild vs Protected | Wild / {n:일반적으로 자연계에 사는 동물은 그렇지 않다.} | Protected / {n:동물원에 사는 동물들은 쭉 살다가 나이가 들면 감소} / Maximal life span · {n:노란색: 원래 정해진 수명대로 다 사는 경우 (이상적인 케이스)} | {jb:B03} [[BIO5:15]]
-R: Rectangular survival curve — 1900 · 1990 vs Ideal · Trauma | 1900 → 1990 / {n:지금은 거의 ideal 수준까지 왔다.} | Ideal · Trauma / {n:이상적인 상황에서도 90도로 꺾이지 않는 이유는 trauma(교통사고 등)에 의한 사고를 포함시켜야 하기 때문이다.} | {jb:B03} [[BIO5:16]]
+R: Rectangular survival curve — Wild vs Protected | Wild / {n:일반적으로 자연계에 사는 동물은 그렇지 않다.} | Protected / {n:동물원에 사는 동물들은 쭉 살다가 나이가 들면 감소} / Maximal life span · {n:노란색: 원래 정해진 수명대로 다 사는 경우 (이상적인 케이스)} / {f:BIO5:15@25,34.5,78,83=그림 — Wild · Protected · Maximal life span} | {jb:B03} [[BIO5:15]]
+R: Rectangular survival curve — 1900 · 1990 vs Ideal · Trauma | 1900 → 1990 / {n:지금은 거의 ideal 수준까지 왔다.} | Ideal · Trauma / {n:이상적인 상황에서도 90도로 꺾이지 않는 이유는 trauma(교통사고 등)에 의한 사고를 포함시켜야 하기 때문이다.} / {f:BIO5:16@32.5,34,72.5,89=그림 — 1900 · 1990 · Ideal · Trauma} | {jb:B03} [[BIO5:16]]
 R: Genes — species-specific life span vs differences among individuals within a species | Genes determine species-specific life span ({r:LAGs}, Age-related genes) / e.g., mice, monkeys, humans, tortoises | Genes determine differences among individuals within a species / e.g., big/small · {r:genetic polymorphism} / {n:mutation이 아니라 genetic polymorphism 때문일 것이라 말한다.} | {jb:B04} [[BIO5:38]]
 R: Theories of Cellular Aging — Biologic theory vs Genome-Based Theories | "Wear and Tear"(lipofuscine) Theories / {r:free radical theory} / post-translational modifications (cross-linkage theory) · error-catastrophe theory · Autoimmune & neuroendocrine theory | finite doubling potential of cells(pacemaker or biologic clock) / somatic mutations / programmed (cellular) aging / {r:telomere} | {jb:B07} [[BIO5:46]]
 N: 25 자료 = 기출 근거(26 덱엔 없음 — 26 카드 안 📜 줄) · 생존 곡선 {jb:B03}(1900 · 1990 · Ideal · Trauma) · 장수 유전자 {jb:B04}(genetic polymorphism) · 노화 이론 {jb:B07}(free radical theory) [[BIO5:16]] [[BIO5:38]] [[BIO5:46]]
@@ -372,7 +372,7 @@ N: 표지 필기 "시험 강조 페이지: p.20" · p.20 "기말고사 내기 �
 
 #TBL Willis gauge — 측정부위·방법·목적·동양인 | k=PRO | src=[[PRO:21]]
 H: 물음 | 답(슬라이드·JB) | 기출
-R: **측정부위·방법** | The distance from the {r:bony shelf under the nose} to the {r:bottom of the mandible} should be equal to the distance from the {r:pupil of the eye} to the {r:rima oris}, or parting line of the lips | {jb:R01} {jb:R02}
+R: **측정부위·방법** | The distance from the {r:bony shelf under the nose} to the {r:bottom of the mandible} should be equal to the distance from the {r:pupil of the eye} to the {r:rima oris}, or parting line of the lips {f:PRO:21@14,17,83,59=Willis gauge 사진} | {jb:R01} {jb:R02}
 R: **목적** | {r:수직고경(Vertical Dimension, VD)}을 결정하기 위한 척도(쪽 제목 'VD : Willis gauge' — JB 답) / ⚠ 함정: 목적은 '수직고경(VD) 결정' — 교합평면 설정(p.12 Camper·HIP line)과 섞지 말 것 | {jb:R02}
 R: **동양인** | {n:코 밑~턱 밑이 0.8 정도로 짧다(서양 사람 기준 1:1)} / JB 답 '0.8배가 되도록' | {jb:R01}
 R: **출처** | Features of the face involved in full denture prosthesis. Willis FM. Dent Cosmos 1935 | —
@@ -389,15 +389,15 @@ N: 변형 대비: 기출 쪽 p.7 구강점막({jb:R07}) 바로 뒤 목록 — �
 #TBL 노인 교합 — 교합평면 · 변화 · 재구성 | k=PRO | src=[[PRO:12]] [[PRO:13]] [[PRO:14]]
 H: 주제 | 슬라이드 | 수치·목록 | 기출
 R: **교합평면의 위치관계** | 보철학적 평면(Gysi) = 비하점과 외이도 하연 연결점 / HIP line = 절치유두와 hamular notch 연결선 | {r:Cam 2 line} · {r:HIP line} | —
-R: **노인 교합의 변화** | ① 일생 변함 ② 교합고경 감소 ③ 교합의 붕괴 ④ 우식(인접치 접촉점 상실, 근심부 치조골 흡수, 치아 근심 경사, 식편압입, 치간유두 상실) ⑤ 대합치와의 교합관계 변화(조기접촉 발생 · 악관절증 가능) | 20-40세 대구치 {r:0.5mm} · 견치부 {r:1.3mm} / 수직피개도 {r:0.8mm} 증가 / 마모면 증가에 따라 {r:20-30%} 수직 하중 증가 | —
+R: **노인 교합의 변화** | ① 일생 변함 / ② 교합고경 감소 / ③ 교합의 붕괴 / ④ 우식(인접치 접촉점 상실, 근심부 치조골 흡수, 치아 근심 경사, 식편압입, 치간유두 상실) / ⑤ 대합치와의 교합관계 변화(조기접촉 발생 · 악관절증 가능) | 20-40세 대구치 {r:0.5mm} · 견치부 {r:1.3mm} / 수직피개도 {r:0.8mm} 증가 / 마모면 증가에 따라 {r:20-30%} 수직 하중 증가 | —
 R: **노인 교합의 재구성** | =={r:젊은 치아 형태로}== — 마모면까지 재현하지 않고 젊은 치아 형태로 재현하는 것이 {r:교합력 감소} / {r:교합접촉} 줄여주어야 함 | — | {jb:R04}
-R: **필기 — 기준선 구별** | {n:FH line은 lateral ceph을 찍어야 보이기 때문에 교정과 말고는 쓸 데가 없다} / {n:camper 1: 연조직이 끝나는 코 아래 – 귓구멍 위를 연결한 선} / {n:camper 2: camper 1이 너무 steep하다고 해서 좀 낮춰서 귓구멍 아래를 이은 선} | 도식 — F.H. · Camp. 2 · Camp. 1 · HIP · Occ. 1 · Occ. 2 선 | —
+R: **필기 — 기준선 구별** | {n:FH line은 lateral ceph을 찍어야 보이기 때문에 교정과 말고는 쓸 데가 없다} / {n:camper 1: 연조직이 끝나는 코 아래 – 귓구멍 위를 연결한 선} / {n:camper 2: camper 1이 너무 steep하다고 해서 좀 낮춰서 귓구멍 아래를 이은 선} | 도식 — F.H. · Camp. 2 · Camp. 1 · HIP · Occ. 1 · Occ. 2 선 {f:PRO:12@5,22,97,74=기준선 도식 — F.H. · Camp. 2 · Camp. 1 · HIP · Occ. 1 · Occ. 2} | —
 N: 변형 대비: 24년 탈({jb:R04}) 바로 앞 쪽 = 수치 빈칸 자리(0.5 · 1.3 · 0.8 · 20-30%) · {n:필기 — 감소설은 견치 1mm 정도로 말함(슬라이드 1.3mm)} [[PRO:13]]
 
 #TBL 국소의치 — Rigid vs Flexible · 유지장치 | k=PRO | src=[[PRO:15]] [[PRO:16]] [[PRO:17]] [[PRO:29]] [[PRO:31]]
 H: 구분 | 슬라이드 | 필기 풀이
-R: **Rigid support** | 지대치와 의치상을 {r:가동성을 부여하지 않고} 견고히 연결 / 지대치 변위량 = 의치상의 길이 · 원심 점막의 변위정도(Rehm et al) / 성립조건(Körber 1973) = 지대치 변위량 · 변위방향 하나의 방향 / 지대치 강제 변위량 {r:5cm rule} | Rigid가 승리 / Telescopic crown의 이론적 토대 / rigid의 단점이 역학적인 거리로 해결
-R: **Flexible support** | ① 의치상 위치 변위 ② 의치 자체 {r:동요도 증가} ③ 동요로 인한 {r:지대치 하중} ④ 치조제 하중, {r:흡수} | 국소의치가 발치겸자 역할 / temporary RPD에서만 · 사용시 잇몸뼈가 무너짐
+R: **Rigid support** | 지대치와 의치상을 {r:가동성을 부여하지 않고} 견고히 연결 / 지대치 변위량 = 의치상의 길이 · 원심 점막의 변위정도(Rehm et al) / 성립조건(Körber 1973) = 지대치 변위량 · 변위방향 하나의 방향 / 지대치 강제 변위량 {r:5cm rule} {f:PRO:17@0,0,52,54=도식 — 5cm · 2mm 이내 · 이게 telescopic} | Rigid가 승리 / Telescopic crown의 이론적 토대 / rigid의 단점이 역학적인 거리로 해결
+R: **Flexible support** | ① 의치상 위치 변위 / ② 의치 자체 {r:동요도 증가} / ③ 동요로 인한 {r:지대치 하중} / ④ 치조제 하중, {r:흡수} | 국소의치가 발치겸자 역할 / temporary RPD에서만 · 사용시 잇몸뼈가 무너짐
 R: **유지장치** | {r:Clasp RPD > Attachment RPD} | 쓸만하고 싸게 · long term과 경제성에서 압승
 R: **Rest 위치(RPD Design)** | — | 10년 안에 뺄 치아 = mesial rest · 10년보다 더 쓸 치아 = distal rest
 N: 기능압 부담 능력 = 치아, 점막 · 필기 열은 학습부 필기 [[PRO:15]]
@@ -422,7 +422,7 @@ R: **Top five critical areas** | Knowledge · Skills · Attitude 각 5(Kress & V
 R: **총의치 고려사항 8(넘버링)** | 장 표지 p.15 뒤 번호 제목 | ① 지지조직의 철저한 검사 ② 구의치 복제 ③ 확장 · 긴밀한 접촉 · 변연 봉쇄 ④ 수직 고경의 회복 ⑤ CR Record Registration ⑥ 구치의 선택과 교합 ⑦ 의치 적응을 위한 충분한 교육 ⑧ 조직면 개조(relining) | {e:{n:넘버링으로 나올만한 페이지가 여럿}}(표지) | —
 R: **1. Tissue Preparation** | 무치악 인상채득에 앞서 의치 지지조직의 철저한 검사 / {r:정상조직으로 회복될 때 까지} tissue conditioner | ① Oral hygiene instructions ② Tissue conditioner ③ Surgical procedures as necessary ④ Leave dentures out at night / 사진: Papillary hyperplasia · Candida · Epulis Fissuratum | {n:ridge들이 정상으로 돌리는 것이 중요} | —
 R: **2·3. 구의치 복제 · 확장** | {r:많은 변화를 주지 말고} 구의치의 악궁형태, 설공간, 인상면의 형태 등 복제 | 기능 범위 내에서 가능한 {r:확장} · 조직에 {r:긴밀하게 접촉} · {r:변연 봉쇄} | {n:원래 denture보다 너무 높거나 길어지지 않게} | —
-R: **4. Interocclusal Rest Space** | "Free-way space" = VDR-VDO / 교합간 거리는 {r:나이가 들면서 증가} | 젊은 성인 {r:2-4 mm} / 노인 {r:5-10 mm} | {n:노인은 range를 더 크게(VDO는 조금 더 낮아진다)} | —
+R: **4. Interocclusal Rest Space** | "Free-way space" = VDR-VDO / 교합간 거리는 {r:나이가 들면서 증가} | 젊은 성인 {r:2-4 mm} / 노인 {r:5-10 mm} / {f:DEN:18@39.5,47.5,91,97=그림 — VDO · VDR · Interocclusal Rest Space} | {n:노인은 range를 더 크게(VDO는 조금 더 낮아진다)} | —
 R: **교합고경이 낮은 경우** | Excessive Interocclusal Rest Space = {r:Inadequate VDO} / 고경이 높은 것 보다 {r:고통이 적고, 쉽게 적응} | facial distortion(chin is closer to nose …) · face appears flabby / {r:angular cheilitis} · {r:tongue space is limited} / 저작능률의 저하 · TMJ problems · {r:난청증상야기} | 낮을 때에만 = face appears flabby · angular cheilitis · tongue space · 난청 / 곽재영 교수 low VD 문제점({jb:R05})과 다른 답 | {jb:D01}
 R: **교합고경이 높은 경우** | Inadequate Interocclusal Rest Space = {r:Excessive VDO} | {r:soreness & discomfort} · 만성 염증 동반 {r:치조제 흡수} / difficulty closing lips & swallowing · {r:교합음(clicking)} / 저작력 저하 · 부자연스러운 외모 · TMJ problems | 높을 때에만 = soreness & discomfort · 치조제 흡수 · difficulty closing lips & swallowing · clicking / 곽재영 교수 high VD 문제점({jb:R06} · {jb:R05}는 high·low 함께)과 다른 답 | {jb:D04}
 R: **치아 노출 — 나이 · 성별** | 너무 많은 치아를 드러내 보이는 것은 {r:심미적으로 좋지 않다} | 상악 중절치 {r:3.37}(Up to 29) → {r:-0.04}(60+) / 하악 중절치 {r:0.51} → {r:2.95} / Female 상악 3.40 · Male 하악 1.23 | {n:1~2mm 정도 보일듯 말듯} | —
@@ -447,13 +447,13 @@ R: **말할 때** | — | 대화 중에 교합접촉 → {r:교합음(clicking)}
 R: **저작** | {r:저작능률의 저하} | 근육이 지속적으로 비생리적인 환경 · 피로상태 → {r:저작력은 저하}
 R: **TMJ** | TMJ problems | TMJ problems
 R: **그 밖** | {r:난청증상야기} | —
-R: **사진** | 입술이 안으로 들어간 노인 입가 | 정면 얼굴
+R: **사진** | 입술이 안으로 들어간 노인 입가 / {f:DEN:19@57,49.5,95,78.5=사진} | 정면 얼굴 / {f:DEN:20@73,39,95,80=사진}
 R: **기출** | {jb:D01} | {jb:D04}
 N: 변형 대비: 한쪽 목록을 주고 '낮을 때인가 높을 때인가' · 등식 빈칸 · 수치(젊은 성인 2-4 mm · 노인 5-10 mm — p.18) · 곽재영 교수 '노인환자의 보철치료' high·low VD 문제점({jb:R05} {jb:R06} — 3항목씩)과 다른 답 · 7번째 칸은 낮을 때 '난청' vs 높을 때 'TMJ'. [[DEN:18]] [[DEN:19]] [[DEN:20]]
 
 #TBL 무교두 치아(nonanatomic teeth) — 추천 · 적응 · 장점 6 · 단점 4 | k=DEN | src=[[DEN:29]] [[DEN:30]] [[DEN:31]] [[DEN:32]]
 H: 구분 | 슬라이드 · JB 답 | 필기 풀이 | 기출
-R: **추천** | 노인 무치악 환자의 경우 {r:무교두 치아를 추천}한다 | 26: 0 degree 방법을 추천 / 골흡수가 심할수록 무교두 치아가 좋다(p.30 그림 A~D) | —
+R: **추천** | 노인 무치악 환자의 경우 {r:무교두 치아를 추천}한다 | 26: 0 degree 방법을 추천 / 골흡수가 심할수록 무교두 치아가 좋다(p.30 그림 A~D) / {f:DEN:30@6,24,94,88=그림 A~D — 골흡수가 심할수록 무교두 치아가 좋다} | —
 R: **적응(JB 답)** | {r:노인 무치악 환자}의 경우 / 정확한 {r:중심위 기록}을 채득하기 어렵거나 불가능한 환자의 경우 / {r:악관계가 비정상적}인 환자의 경우 | CR과 CO가 큰 사람(CR이 repeatable하지 않은 경우) 무교두 치아를 추천 | {jb:D03}
 R: **장점 ①** | do not {r:lock the mandibule in one position} | 좌우로 왔다갔다 하면서 공간 허용 | {jb:D06}
 R: **장점 ②** | permit the use of {r:simple, less time consuming technique and articulators} | — | {jb:D06}
@@ -540,7 +540,7 @@ N: 변형 대비 {jb:Y06} — 20·19년 'Dental erosion의 intrinsic source'는 
 
 #TBL 새로 생긴 상아질 vs 노화 백악질 — 22 백악질 문항의 짝 | k=HARD | src=[[HARD:10]] [[HARD:12]]
 H: 비교 | 새로 생긴 상아질 | 노화 백악질 {jb:Y02}
-R: 25 자료 | {n:반응성 상아질 — 세관이 연결되지 않고 방향이 바뀌거나 없음(p.10)} | {n:계속 침착 → 두꺼워짐} / {n:배열은 층상(p.12)}
+R: 25 자료 | {n:반응성 상아질 — 세관이 연결되지 않고 방향이 바뀌거나 없음(p.10)} / {f:HARD:10@40.5,12,94.5,89=조직 사진 — 반응성 상아질 · 원래의 상아질 구조} | {n:계속 침착 → 두꺼워짐} / {n:배열은 층상(p.12)}
 R: JB 답(24 유연지 판) | tertiary dentin — 기존 dentin과 {r:연속성 없음} | 새로 침착된 cementum — 기존의 것과 {r:방향성 동일}
 R: JB 이전 답(백승호 판) | — | 두께 증가(치근단·치근분지부) / 불규칙한 백악질면 증가 / 투과성 증가 / 치은퇴축에 따라 노출 → 백악질 손상·치아우식 가능성
 N: 변형 대비 — '백악질 변화'를 '상아질 변화'로 바꿔 물으면 왼쪽 열(근관 석회화로 좁아짐 · 반응성 상아질). 25 자료의 상아질·백악질 설명은 필기(p.10·12)뿐이라 JB 답 문장으로 외울 것.
@@ -598,7 +598,7 @@ R: **④ Removed & restored** | {r:soft} · {r:large, cavitated leathery} · pla
 R: **ART** | {n:드릴 없이 우식조절} | {r:hand instruments}로 제거 → {r:glass ionomer or RMGI} 수복 | {n:예방효과 · recontour 효과 · {r:final 치료}로도(교수 강조)} | {jb:Y03} 22 서술 "ART" — 슬라이드 2줄
 R: **Carisolv** | {n:수용기구로 제거 힘든 광범위 우식} | {r:0.5% sodium hypochlorite} + {r:0.1 M amino acids}(glutamine · leucine · lysine) | 시간 {r:10.62} vs 4.42 min / {n:일부 약제는 흑색 변색} | {jb:Y04} 22 "caries removal"의 이전 답 = Carisolv
 R: **Conventional** | proximal · lingual 병소 | proximal {r:buccal access} · lingual {r:lingual access} | amalgam · composite resin · glass-ionomer cement / {n:인접면은 대부분 직접수복} | —
-R: **와동 형태** | {r:Retentive} vs {r:Nonretentive} | {n:Retentive = retention↑ 대신 치근상아질 삭제↑} | {n:Nonretentive + smoothening → 수복 없이도} / {n:인접면 matrix + wedge → injection} | —
+R: **와동 형태** | {r:Retentive} vs {r:Nonretentive} | {n:Retentive = retention↑ 대신 치근상아질 삭제↑} / {f:HARD:35@24,18.5,82,88=그림 — Non-retentive · Retentive} | {n:Nonretentive + smoothening → 수복 없이도} / {n:인접면 matrix + wedge → injection} | —
 R: **Caries control** | 초기 처치 → 반응 평가 → 장기 관리 | {r:Initial}(risk assessment · education · {r:temporization} · plaque·diet) / {r:Preliminary}(gingival·pulpal response · SDF · compliance) | {r:Follow up care} = permanent restorations로 교체 / MS levels 모니터 | —
 
 #TBL 총정리표 서술 목록 — 묻는 제목 → 몇 가지 → 순서대로(기출 목록 먼저) | k=HARD | sum=1 | src=[[HARD:6]] [[HARD:12]] [[HARD:15]] [[HARD:16]] [[HARD:17]] [[HARD:26]] [[HARD:27]] [[HARD:28]] [[HARD:29]] [[HARD:30]] [[HARD:31]] [[HARD:32]] [[HARD:33]] [[HARD:34]] [[HARD:38]] [[HARD:42]]
