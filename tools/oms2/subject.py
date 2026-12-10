@@ -70,10 +70,15 @@ YEAR_PROF_Q = {'C06': {2023: '최진영'}}   # (12-08 JB26) C06 condylar sag 용
 # 11-27 JBFIX(QA OMS2 CMP — 공백·줄바꿈만, JB 글자 그대로): 그 머리로 시작하는 줄을 앞 줄에 잇지 않게(U+2063 = reflow.HARD)
 _H = chr(0x2063)
 def _nl(*heads): return [(f'\n{h}', f'\n{_H}{h}') for h in heads]
+_O07_ROWS = [['Medical 고려요소 Surgical'], ['Variable or', 'multiple', 'Obstruction', 'Site', 'Definite'], ['Severe Severity', 'Mild to', 'moderate'], ['Medical Preference Surgery'], ['Old Age Young'],
+             ['Poor', 'Genenral', 'condition', 'Healthy'], ['Obese Weight Non-obease'], ['Good', 'CPAP', 'compliance', 'Poor'], ['Yes Comorbidity No'], ['Both', 'Elective or', 'Emergency', 'Elective']]
+# 12-10 QA OMS2 OSA: O07(25판 2022-4Q 14번) 답 표가 글층에서 칸마다 한 줄 → 행 경계가 밀려 보임 → 표 한 행 = 한 줄('<Medical> <고려요소> <Surgical>' · 공백·줄바꿈만 — work/jb/OMS2_2025/6.txt 7~31줄)
+_O07 = [('\n'.join(l for r in _O07_ROWS for l in r), '\n'.join((_H if i else '') + ' '.join(r) for i, r in enumerate(_O07_ROWS)))]
 JBFIX = {'C05': _nl('처치법:'),   # 답 '-careful surgical technique 처치법:'으로 붙음
          'C03': _nl('이유:', 'Infraorbital, nerve lingual nerve:', 'Inferior alveolar nerve') + [('이유: 공통: ', f'이유:\n{_H}공통: ')],   # 24판 '… nerves 이유:' · 23판 '이유: 공통: …'(줄 안 띄어쓰기 → 줄바꿈)
          'S04': _nl('B 혈관 문합기', 'C 혈행 재생기', 'D 혈행 완성기'),   # 12-07 QA OMS2 SOFT — 24판 6.txt '… plasma circulation B 혈관 문합기'로 붙음
          'S02': _nl('FTFG: Full-thickness', 'Epidermis 는 전체'),
          'B05': _nl('4)\n수술 후 통증'),   # 12-08 JB26 — 26판 4.txt '4) '(쪽 끝 해설 번호)가 앞 3) 해설 끝에 붙음
          'C06': _nl('Condylar sag 는 non-contact'),   # 12-08 JB26 — 26판 7.txt 해설 첫 줄이 '참고: … p.14-18' 끝에 붙음
+         'O07': _O07,
          'B01': _nl('26 학습부 :')}   # 12-08 JB26 JR — 26판 4.txt '26 학습부 : …' 덧말이 '참고: … p.30-36' 끝에 붙음(front=26)   # 12-07 — 24판 6.txt:28-29 · 23판 9.txt:41-42
