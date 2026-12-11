@@ -898,10 +898,10 @@ A: ① 부피 / ② 표면적 — JB "Fractal은 같은 부피당 최대의 ( )�
 @FRAC | t=짤 변형 · 빈칸 · 자료 없음 · JB 대비 | pr=하 | b=F03,F05 | why=22 복원불충분 · 25·26 수업 없음 · 불확실
 Q: 빈칸 채우기 — FD of trabecular bone: 영상을 ( ① ) image, ( ② ) image and ( ③ ) image로 만들고, Fractal dimension은 ( ④ ) method로 구하며 로그함수 그래프의 ( ⑤ )가 FD다.
 A: ① binary / ② outline / ③ skeletonized / ④ box counting / ①~④ 근거 = JB 해설 그림 'FD of trabecular bone' 글 "binary image, outline image and skeletonized image · Fractal dimension: box counting method"(20년 FD 계산 문항 해설) / ⑤ 기울기 — 학습부 해설 "그냥 아래 그래프의 기울기를 구하면 나옵니다" / ⚠ 22년 'trabecular bone 나오는 빈칸 3개짜리 문제'는 복원불충분 — 빈칸 자리는 불확실
-@HN1 | t=그림빵 · 땡시 단답(정상 구조물) | pr=상 | b=H04,H08,H05 | why=직전 해 축(25 masseter·부은 근육 두 가지) · 26 예고 땡시 정상구조물 · 라벨 쪽 | f=HN1:54 | m=68.4,38.6,74.6,42.2;68.0,56.2,76.6,59.6
+@HN1 | t=그림빵 · 땡시 넘버링형(정상 구조물) | pr=상 | b=H04,H08,H05 | why=직전 해 축(25 masseter·부은 근육 두 가지) · 프로필 영상 단답 · 26 예고 땡시 | f=HN1:54 | m=68.4,38.6,74.6,42.2;68.0,56.2,76.6,59.6
 Q: 조영 증강 축상 CT 사진이다. 가린 ①(하악지 바깥쪽)과 ②(하악지 안쪽) 구조물의 이름을 쓰시오.
 A: ① masseter m. [[HN1:54]] / ② medial pterygoid m. / 정답: 하악지(ramus)를 사이에 둔 바깥·안쪽 짝 — 관상 CT p.92도 같은 짝 [[HN1:92]] / ⚠ 함정: 기출 '부은 근육 두 가지'의 답도 이 짝(masseter · medial pterygoid)
-@HN1 | t=그림빵 · 땡시 단답(정상 구조물) | pr=상 | b=H06 | why=직전 해 축(25 lateral pterygoid · 5회) · 26 예고 땡시 · 라벨 3 | f=HN1:64 | m=72.4,32.4,82.6,35.4;72.4,51.6,80.0,54.8;75.6,62.0,79.4,65.2
+@HN1 | t=그림빵 · 땡시 넘버링형(정상 구조물) | pr=상 | b=H06 | why=직전 해 축(25 lateral pterygoid · 5회) · 프로필 같은 구조물 짤 · 26 예고 땡시 | f=HN1:64 | m=72.4,32.4,82.6,35.4;72.4,51.6,80.0,54.8;75.6,62.0,79.4,65.2
 Q: 조영 증강 축상 CT 사진(과두 높이)이다. 가린 ①·②·③ 구조물의 이름을 쓰시오.
 A: ① ramus의 coronoid process [[HN1:64]] / ② lateral pterygoid m. / ③ condyle / 정답: 앞 → 뒤 = coronoid process → lateral pterygoid m. → condyle
 @HN1 | t=그림빵 · 그림 보고 impression(증례) | pr=상 | b=H22,H20,H06 | why=26 슬라이드 질문 그대로 · 26 예고 '병소' · 20년 같은 축 | f=HN1:61
@@ -909,35 +909,38 @@ Q: 입이 벌어지지 않고 턱이 아픈 어린 남자아이의 조영 증강
 A: (1) lateral pterygoid m. [[HN1:89]] / (2) 횡문근육종(Rhabdomyosarcoma) / 근거: {n:주행경로와 병소의 경로가 일치 · medial pterygoid m.은 아직 살아있음(기원이었다면 과두보다 ramus를 먹는 모양)} [[HN1:89]] / ⚠ 함정: 20년 '무슨 병소·어디서' 문항 답은 medial pterygoid·masseter의 abscess — 증례마다 기원 근육이 다름
 @HN1 | t=그림빵 · 그림 보고 impression(증례) | pr=상 | b=X04 | why=26 새 증례 · 26 예고 '병소' · 25 증례 진단 축(osteosarcoma 감별) | f=HN1:110
 Q: 임플란트를 심고 6개월 뒤부터 고름이 나오는 환자의 축상 CT 사진이다. 병소의 impression을 쓰고, 그렇게 판단한 CT 소견 두 가지를 쓰시오.
-A: impression = OKC [[HN1:107]] / ① 중간에 공기 / ② cortical 변연 / {n:dentigerous, periapical이 아니기 때문에 OKC} / ⚠ 함정: {n:pseudocyst(공기·cortical 변연이 있으면 어려움) · osteosarcoma(변연이 뾰족뾰족해야 함 — 너무 얌전)}가 아님
-@HN1 | t=서술형(증례 영상검사) | pr=상 | b=X01,X02 | why=직전 2년 축(24 증례 영상검사와 이유) · 26 증례 #1 개구 장애 · 꼴 -1(땡시 예고)
+A: 정답: impression = OKC [[HN1:107]] / ① 중간에 공기 / ② cortical 변연 / 판정: {n:dentigerous, periapical이 아니기 때문에 OKC} / ⚠ 함정: {n:pseudocyst(공기·cortical 변연이 있으면 어려움) · osteosarcoma(변연이 뾰족뾰족해야 함 — 너무 얌전)}가 아님
+@HN1 | t=서술형(증례 영상검사) | pr=중 | b=X01,X02 | why=직전 2년 축(24 증례 서술) · 땡시 예고라 그림 판(p.2 그림빵)이 상 · 서술 꼴 -1
 Q: 입이 벌어지지 않고 턱이 아픈 어린 남자아이가 내원하였다. 파노라마에서 관찰되는 병적인 변화를 쓰고, 다음에 필요한 영상검사와 그 이유를 쓰시오.
-A: {n:① 하악과두 + 상악동 후벽 사라짐 ② 하악지 상부의 radiolucency가 꽤나 큼 ③ 오른쪽 구치부 교합면 사이 거리가 큼} [[HN1:2]] / 영상검사 = CT — 덱 차례: 파노라마(p.2) → 축상 뼈 창(p.3~36) → 조영 축상(p.37~71) → 조영 관상(p.72~99) · 질문 = 병소가 기원한 정상 구조물(1)·impression(2) [[HN1:37]] / 기출 답 꼴: 종창과 개구제한 → 연조직, 근육 관련 질환 확률 → 파노라마 및 mdct / ⚠ 함정: {n:#38 pericoronitis 아님 — 주위 sclerosis 없음 · 하악관 비후 없음 · #28 주위도 비슷 → 치배}
-@HN1 | t=그림빵 · 땡시 단답(정상 구조물 · 관상) | pr=중 | b=H06,H05,H21 | why=기출 근육 축의 다른 view(관상) · 라벨 3 · pterygoid plate(20) | f=HN1:88 | m=65.0,16.2,72.0,18.8;77.4,33.4,85.2,36.2;73.2,53.8,81.6,56.6
+A: 병적인 변화: ① {n:하악과두 + 상악동 후벽 사라짐} ② {n:하악지 상부의 radiolucency가 꽤나 큼} ③ {n:오른쪽 구치부 교합면 사이 거리가 큼} [[HN1:2]] / 영상검사: CT — 덱 차례: 파노라마(p.2) → 축상 뼈 창(p.3~36) → 조영 축상(p.37~71) → 조영 관상(p.72~99) · 질문 = 병소가 기원한 정상 구조물(1)·impression(2) [[HN1:37]] / 기출 답 꼴: 종창과 개구제한 → 연조직, 근육 관련 질환 확률 → 파노라마 및 mdct / ⚠ 함정: {n:#38 pericoronitis 아님 — 주위 sclerosis 없음 · 하악관 비후 없음 · #28 주위도 비슷 → 치배}
+@HN1 | t=그림빵 · 땡시 넘버링형(정상 구조물 · 관상) | pr=중 | b=H06,H05,H21 | why=기출 근육 축의 다른 view(관상) · 라벨 3 · pterygoid plate(20) | f=HN1:88 | m=65.0,16.2,72.0,18.8;77.4,33.4,85.2,36.2;73.2,53.8,81.6,56.6
 Q: 조영 증강 관상 CT 사진이다. 가린 ①·②·③ 구조물의 이름을 쓰시오.
 A: ① pterygoid process [[HN1:88]] / ② lateral pterygoid m. / ③ medial pterygoid m. / 정답: pterygoid process 아래 바깥 = lateral · 안쪽 아래 = medial
-@HN1 | t=그림빵 · 땡시 단답(정상 구조물) | pr=중 | b=H09 | why=2~4년 전 축(22·21 temporal m.) · 같은 근육 두 단면 | f=HN1:65 | m=67.4,34.6,82.6,37.2
+@HN1 | t=그림빵 · 땡시 넘버링형(정상 구조물) | pr=상 | b=H09 | why=2~4년 전 축(22·21 temporal m.) · 26 예고 땡시 정상구조물 | f=HN1:65 | m=67.4,34.6,82.6,37.2
 Q: 조영 증강 축상 CT 사진이다. 가린 구조물의 이름을 쓰고, 이 근육이 놓인 위치를 뼈 구조물과 관련지어 쓰시오.
-A: temporalis m. [[HN1:65]] / 위치: {n:zygomatic arch 안쪽에 있음} / 관상 CT = p.81·84 [[HN1:81]]
-@HN1 | t=그림빵 · 땡시 단답(정상 구조물 · 관상) | pr=중 | b=H09 | why=기출 근육(temporal m.) 다른 view · 뼈 라벨 2 · 옆 쪽 | f=HN1:84 | m=64.6,18.6,71.4,20.6;70.4,33.6,77.4,35.6
+A: 정답: temporalis m. [[HN1:65]] / 위치: {n:zygomatic arch 안쪽에 있음} / 참고: 관상 CT = p.81·84 [[HN1:81]]
+@HN1 | t=그림빵 · 땡시 넘버링형(정상 구조물 · 관상) | pr=중 | b=H09 | why=기출 근육(temporal m.) 다른 view · 뼈 라벨 2 · 옆 쪽 | f=HN1:84 | m=64.6,18.6,71.4,20.6;70.4,33.6,77.4,35.6
 Q: 조영 증강 관상 CT 사진이다. 가린 ①(근육)과 ②(뼈) 구조물의 이름을 쓰시오.
 A: ① temporalis m. [[HN1:84]] / ② coronoid process / 같은 높이 앞쪽 단면: zygomatic arch(p.81) · zygomatic b.(p.83) [[HN1:83]]
 @HN1 | t=그림빵 · 그림 보고 impression(비교 증례) | pr=중 | b= | why=26 비교 증례(수업 화면) · 26 예고 '병소' · OKC 감별 짝 | f=HN1:156 | m=28.8,14.2,51.6,17.8
 Q: 53세 여자 환자가 임플란트를 하고 싶은데 잇몸뼈 위에 하얀 것이 있어 의뢰되었다. 파노라마 사진의 impression을 쓰고, CT에서 확인할 소견 두 가지를 쓰시오.
-A: impression = retention pseudocyst [[HN1:156]] / ① {n:연조직이 부어있음} [[HN1:157]] / ② {n:cortical lining이 없음} / {n:CT를 보면 그냥 연조직 · 3년 후에도 별 변화가 없음(다른 증례)} [[HN1:160]]
+A: 정답: impression = retention pseudocyst [[HN1:156]] / ① {n:연조직이 부어있음} [[HN1:157]] / ② {n:cortical lining이 없음} / 참고: {n:CT를 보면 그냥 연조직 · 3년 후에도 별 변화가 없음(다른 증례)} [[HN1:160]]
 @HN1 | t=서술형(감별) | pr=하 | b=X04 | why=감별 서술은 땡시 예고 밖 · 증례 #2 감별 축
 Q: 상악동 병소를 retention pseudocyst · OKC · osteosarcoma로 감별할 때 각각을 가르는 영상 소견을 쓰시오.
 A: retention pseudocyst = {n:연조직이 부어 있고 cortical lining이 없음}(53/F) [[HN1:157]] / 68/F {n:이것도 true cyst 아님 — 상악동저가 확 흐려지지 않음 · 3년 후에도 변화 없음 · CT = 그냥 연조직} [[HN1:158]] / OKC = {n:중간에 공기 · cortical 변연 · 팽융하면서 bone이 조금 사라짐} [[HN1:107]] / osteosarcoma = {n:변연이 뾰족뾰족해야 함} [[HN1:107]]
-@HN1 | t=그림빵 · 땡시 단답(정상 구조물 · 관상) | pr=하 | b=H04,H05 | why=같은 짝 관상 판 · 대표는 축상 p.54 | f=HN1:92 | m=73.6,37.2,76.6,39.6;74.6,50.2,80.0,52.4;68.8,60.4,76.8,62.6
+@HN1 | t=그림빵 · 땡시 넘버링형(정상 구조물 · 관상) | pr=하 | b=H04,H05 | why=같은 짝 관상 판 · 대표는 축상 p.54 | f=HN1:92 | m=73.6,37.2,76.6,39.6;74.6,50.2,80.0,52.4;68.8,60.4,76.8,62.6
 Q: 조영 증강 관상 CT 사진이다. 가린 ①(뼈) · ②(바깥 근육) · ③(안쪽 근육)의 이름을 쓰시오.
 A: ① ramus [[HN1:92]] / ② masseter m. / ③ medial pterygoid m.
-@HN1 | t=그림빵 · 땡시 단답(정상 구조물) | pr=하 | b= | why=라벨 하나 · 기출 없는 뼈 구조물 | f=HN1:94 | m=71.2,32.8,74.8,34.8
+@HN1 | t=그림빵 · 땡시 서술형(정상 구조물) | pr=하 | b= | why=라벨 하나 · 기출 없는 뼈 구조물 | f=HN1:94 | m=70.8,32.0,75.2,35.0
 Q: 조영 증강 관상 CT 사진이다. 가린 뼈 구조물의 이름을 쓰시오.
-A: condyle [[HN1:94]] / {n:증례 #1 파노라마 소견 '하악과두 사라짐'(병소 쪽)} [[HN1:2]]
+A: 정답: condyle [[HN1:94]] / 참고: {n:증례 #1 파노라마 소견 '하악과두 사라짐'(병소 쪽)} [[HN1:2]]
+@HN1 | t=그림빵 · 그림 보고(파노라마 병적 소견) | pr=상 | b=X01,H22 | why=26 슬라이드 질문 그대로(p.2) · 예고 땡시 '병소' · 24 개구 장애 증례 축 | f=HN1:2 | m=38.4,10.2,68.8,28.2
+Q: 입이 벌어지지 않고 턱이 아픈 어린 남자아이의 파노라마 사진이다. 환자의 chief complaint와 관련하여 어떤 병적인 변화가 관찰되는지 간략히 기술하시오.
+A: ① {n:하악과두 + 상악동 후벽 사라짐} [[HN1:2]] / ② {n:하악지 상부의 radiolucency가 꽤나 큼} / ③ {n:오른쪽 구치부 교합면 사이 거리가 큼 → 입을 잘 못 벌리고 못 다묾} / ⚠ 함정: {n:#38 pericoronitis 아님 — 주위 sclerosis 없음 · 하악관 비후 없음 · #28 주위도 비슷 → 치배}
 @HN2 | t=서술형(파노라마 감별) | pr=하 | b=H18,H16 | why=20·21 기출 축 1회씩 · 필기 한 줄 | f=HN2:2 | m=46.2,20.2,74.2,27.5
 Q: 다음 파노라마(하악 우측 팽창성 병소)에서 OKC와 ameloblastoma를 구별하는 데 쓰는 소견을 쓰시오.
 A: {n:치근흡수의 유무} [[HN2:2]] / ① (가림 — 필기) {n:치근흡수의 유무를 통해서 OKC와 ameloblastoma를 구별} / ⚠ 함정: {n:이 케이스는 치근흡수를 판별하기 어려운 케이스 · 사실은 파노라마만 봐도 바로 진단}
-@HN2 | t=그림빵·그림 보고(병소 impression) | pr=상 | b=H16,H18 | why=시험 예고 '병소' · 증례 1(덱 절반) · 기출 감별 축 ameloblastoma | f=HN2:7 | m=67.1,34.9,87.9,51.7
+@HN2 | t=그림빵·그림 보고(병소 impression) | pr=상 | b=H16,H18 | why=예고 '병소' · 증례 1 · 20·21 ameloblastoma 축 | f=HN2:7 | m=67.1,34.9,87.9,51.7
 Q: 다음 CT axial 사진(하악 우측 체부 팽창성 병소)의 impression을 쓰시오.
 A: {n:FD} [[HN2:7]] / ① (가림 — 필기) {n:CT 상에서 안이 비어있지 않기 때문에 r/o) ameloblastoma · 안에 ground glass가 보임 · 대부분 OF, 몇몇은 FD라고 했는데, FD입니다.} / ⚠ 함정: {n:대부분 OF라고 답함}
 @HN2 | t=넘버링형(감별) | pr=중 | b=H16 | why=시험 예고 '병소' 축 · 증례 1 감별 필기 | f=HN2:55
@@ -945,46 +948,58 @@ Q: 하악 팽창성 병소에서 OF와 FD를 가르는 영상 소견 세 가지�
 A: ① 팽융 — {n:OF = 종양성의 팽융이라 예각(?)느낌 · FD = 팽융이 둔각 (파노상에서도)} [[HN2:7]] / ② 하악관 — {n:OF = odontogenic이라 하악관 위에서만 · 하악관 아래에 나타난다면 FD} [[HN2:51]] / ③ 하악하연 — {n:abrupt한 expansion이 있는지에 따라 OF, FD 판별} [[HN2:99]]
 @HN2 | t=그림빵·그림 보고(병소 impression) | pr=상 | b=X04 | why=직전 해 축(osteosarcoma 25) · 시험 예고 '병소' | f=HN2:92 | m=60.2,3.9,86.8,14.2
 Q: 우측 상악 불편감으로 endo를 했으나 차도가 없어 6개월 뒤 다시 찍은 CBCT이다(앞 병원 bx = COD). impression과 그렇게 판단한 근거를 쓰시오.
-A: {n:osteosarcoma} [[HN2:92]] / ① (가림 — 필기) {n:이것은 malignancy다 · 악성종양인데 뼈를 만들어내는 osteosarcoma다} / 근거: {n:원래의 cortex를 뚫고 나감 · 6개월 만에 이렇게 = 굉장히 빠른 성장 → malignancy} / 근거: {n:악성종양인데 뼈를 만들어냄}(앞 병원 bx = COD → bone forming) [[HN2:76]] / ⚠ 함정: {n:FD·OF는 cortical bone이 밀려나 있을 뿐 그 밖으로 빠져나오지 않음}
+A: {n:osteosarcoma} [[HN2:92]] / ① (가림 — 필기) {n:이것은 malignancy다 · 악성종양인데 뼈를 만들어내는 osteosarcoma다} / 근거: {n:원래의 cortex를 뚫고 나감 · 6개월 만에 이렇게 = 굉장히 빠른 성장 → malignancy} / 근거: 앞 병원 bx = {n:COD로 나왔음 → bone forming하는 무엇인가 있다는 뜻} [[HN2:76]] / ⚠ 함정: {n:FD·OF는 cortical bone이 밀려나 있을 뿐 그 밖으로 빠져나오지 않음}
 @HN2 | t=넘버링형(판별 기준) | pr=중 | b=X04 | why=직전 해 축 옆 쪽 · 슬라이드 '매우 중요'
 Q: 골막 반응(periosteal reaction)이 보이는 병소에서 osteomyelitis와 malignancy를 가를 때 보는 것 두 가지를 쓰시오.
 A: ① original cortical lining이 병소 외측 변연에 잔존되어 있는지, 병소가 original cortical lining을 남겨두고 그 외측까지 성장했는지(매우 중요 · spiculate vs parallel appearance) [[HN2:93]] / ② degree of surrounding inflammation(mucosal thickening) : Mal << OM [[HN2:93]]
 @HN2 | t=그림빵·그림 보고(정상 구조물 · 침범 범위) | pr=하 | b=X04 | why=같은 증례 경과 · 슬라이드 글 한 줄 | f=HN2:94 | m=50.0,63.0,93.0,88.0
 Q: 다음은 우측 상악 osteosarcoma 환자의 12개월 뒤 CT이다. 병소가 가득 채운 공간과 침범한 구조 두 가지를 쓰시오.
-A: Rt Mx sinus를 가득 채우면서 orbital floor 및 nasal cavity 침범 [[HN2:94]] / ① (가림 — 필기 · 슬라이드 글) 위 답 글과 필기 상자 / ✍ {n:결국 안구적출까지 해야하는 악성종양 · osteosarcoma는 SCC보다 margin을 크게 줘야}
+A: Rt Mx sinus를 가득 채우면서 orbital floor 및 nasal cavity 침범 [[HN2:94]] / ① (가림 — 필기 · 슬라이드 글) 위 답 글과 필기 상자
 @HN2 | t=그림빵·그림 보고(양성 ↔ 악성) | pr=중 | b=X04 | why=26 수업 퀴즈 쪽 · 판정 꼴 | f=HN2:96 | m=62.7,46.1,93.8,51.8
 Q: 다음 CT 사진의 병소가 양성인지 악성인지 쓰고, 그 근거를 쓰시오.
 A: {n:malignancy} [[HN2:96]] / ① (가림 — 필기) {n:이것도 original cortex 밖으로나와있기 때문에 malignancy} / 근거: {n:original cortex 밖으로 나와있음}
 @HN2 | t=그림빵·그림 보고(양성 ↔ 악성 — 함정) | pr=중 | b=X04 | why=26 수업 퀴즈 쪽 · 겉보기 함정 | f=HN2:100 | m=68.4,37.6,93.6,40.5
 Q: 다음 CT 사진의 병소는 양성인가 악성인가?
-A: {n:악성} [[HN2:100]] / ① (가림 — 필기) {n:이건 완전 mild해보이지만 악성이다} / ⚠ 함정: {n:이건 완전 mild해보이지만 악성이다}
+A: {n:악성} [[HN2:100]] / ① (가림 — 필기) {n:이건 완전 mild해보이지만 악성이다} / ⚠ 함정: 겉보기가 mild해도 양성으로 찍지 않음 — 판정 열쇠는 {n:original cortex 밖으로} 나왔나 [[HN2:96]]
 @HN2 | t=그림빵·그림 보고(병소 impression) | pr=상 | b=X02 | why=직전 2년 축(발치 뒤 감각이상 24) · 시험 예고 '병소' | f=HN2:105 | m=36.4,38.8,60.7,42.3;75.9,15.7,95.3,31.0
 Q: 42세 남자, #37 발치 3일 뒤 numbness를 주소로 내원하였다. 다음 CT(왼 뼈 창 · 오른 연조직 창)의 진단명을 쓰시오.
-A: {n:초기 골수염} [[HN2:105]] / ① (가림 — 왼쪽 필기) {n:골파괴가 있어보이지는 않음 · 발치를 할정도로 염증 → sclerotic change} / ② (가림 — 오른쪽 필기) {n:연조직을 잘 볼 수 있는 버전 · … · 진단명: 초기 골수염} / 근거: {n:하악관은 아주 intact → 신경의 외상으로 인한 것은 아니다} / 근거: {n:우측이 좌측에 비해 더 하얀 것 = 염증 → 염증으로 numbness} / ✍ {n:골파괴는 없음 · 발치할 정도의 염증 → sclerotic change}
+A: {n:초기 골수염} [[HN2:105]] / ① (가림 — 왼쪽 필기) {n:골파괴가 있어보이지는 않음 · 발치를 할정도로 염증 → sclerotic change} / ② (가림 — 오른쪽 필기) {n:연조직을 잘 볼 수 있는 버전 · … · 진단명: 초기 골수염} / 근거: {n:하악관은 아주 intact → 신경의 외상으로 인한 것은 아니다} / 근거: {n:우측이 좌측에 비해 더 하얀 것 = 염증 → 염증으로 numbness}
 @HN2 | t=서술형(증례 글 → CT에서 볼 것과 이유 — 24 꼴) | pr=중 | b=X02 | why=직전 2년 축(24 증례 서술) 꼴 그대로 · 같은 축 대표는 사진 판
 Q: 42세 남자가 #37 발치 3일 뒤 numbness를 주소로 내원하였다. 신경 손상인지 염증인지 가르기 위해 CT에서 봐야 할 것 두 가지와 그 이유를 쓰시오.
 A: ① 하악관 — {n:CT를 쭉 보다보면 하악관은 아주 intact → 신경의 외상으로 인한 것은 아니다} [[HN2:105]] / ② 연조직을 잘 볼 수 있는 버전(bone marrow 모양) — {n:우측이 좌측에 비해 더 하얀 것은 염증 → 염증으로 numbness} [[HN2:105]]
 @HN2 | t=서술형(증례 글 → 영상 단서) | pr=중 | b=X02 | why=직전 2년 축 옆 증례 · 초기 골수염 CT·MRI 단서
 Q: 50세 남자, #47 신경치료·발치 뒤에도 통증이 개선되지 않고 입술 부위 감각도 없다. 파노라마와 CT에서 멀쩡해 보일 때 초기 골수염을 의심하게 하는 CT·MRI 소견을 쓰시오.
 A: CT: {n:어두워야할 fatty bone marrow가 어둡지 않음} [[HN2:114]] / MRI: {n:피하지방이 밝게 나와야하는데 어둡게 나옴} [[HN2:115]] / ⚠ 함정: {n:초기이기 때문에 파노라마 · CT에서 detect가 되지 않음 — 초기 골수염 환자는 진단하기 어렵다}
-@HN2 | t=그림빵·그림 보고(정상 구조물) | pr=상 | b=H11 | why=직전 해 축(parotid gland 25·22·21) · 시험 예고 '정상구조물' | f=HN2:119 | m=19.6,12.0,76.2,17.8;19.0,70.5,86.0,86.0
+@HN2 | t=그림빵·그림 보고(정상 구조물) | pr=상 | b=H11 | why=직전 해 축(parotid 25·22·21) · 예고 '정상구조물' | f=HN2:119 | m=19.6,12.0,76.2,17.8;19.0,70.5,86.0,86.0
 Q: 26세 여자, 좌측 facial swelling. 다음 CT axial(왼 조영 · 오른 뼈 창)에서 화살표 쪽이 넓어진 소견의 이름과, 이 소견에서 먼저 떠올리는 정상 구조물(샘의 어느 부분)을 쓰시오.
 A: Widening of stylomandibular tunnel [[HN2:119]] / 구조물: Deep lobe of parotid gland ? / ① (가림 — 필기) {n:pleomorphic adenoma는 parotid gl.에서 생긴 병소} / ② (가림 — 슬라이드 글) 위 두 답 / ⚠ 함정: {n:pleomorphic adenoma는 parotid gl.에서 생긴 병소인데 사실 gl.는 멀쩡하다}
-@HN2 | t=그림빵·그림 보고(정상 구조물 · origin) | pr=상 | b=H06,H22 | why=직전 해 축(lateral pterygoid m. 25 · 5회) · 20 근육 기원 악성 | f=HN2:120 | m=28.9,13.3,73.5,22.2
+@HN2 | t=그림빵·그림 보고(정상 구조물 · origin) | pr=상 | b=H06,H22 | why=직전 해 축(lateral pterygoid 25·5회) · 20 악성 | f=HN2:120 | m=28.9,13.3,73.5,22.2
 Q: 26세 여자, 좌측 facial swelling. 다음 coronal CT에서 mass가 기원한 근육과, mass 바로 위의 두개저 구멍 이름을 쓰시오.
-A: {n:lateral pterygoid m.} [[HN2:120]] / ① (가림 — 필기) {n:영상을 보면, lateral pterygoid m. 기원 · mass가 foramen ovale 직하방} / 구멍: {n:foramen ovale(mass가 foramen ovale 직하방)} / ✍ {n:생긴 위치로 보면 lateral pterygoid m.의 origin이었던 rhabdomyosarcoma} [[HN2:125]]
+A: {n:lateral pterygoid m.} [[HN2:120]] / ① (가림 — 필기) {n:영상을 보면, lateral pterygoid m. 기원 · mass가 foramen ovale 직하방} / 구멍: {n:foramen ovale(mass가 foramen ovale 직하방)}
 @HN2 | t=그림빵·그림 보고(병소 · 침범 경로) | pr=상 | b=H14,H22 | why=시험 예고 '병소' · 22 기출 축(foramen ovale) | f=HN2:125 | m=29.1,3.6,73.5,23.9;24.0,82.0,75.0,95.0
 Q: 다음 MRI coronal의 병소가 양성인지 악성인지 쓰고, 두개 안으로 침범한 경로의 구멍과 진단명을 쓰시오.
-A: 악성 — {n:이건 절대 양성일 수 없음} [[HN2:125]] / ① (가림 — 필기) {n:intracranial까지 들어가버림 · 26살 · rhabdomyosarcoma} / ② (가림 — 슬라이드 글) Work-up 위해 입원 중 nausea, vomitting · Severe intracranial invasion through F. ovale / 경로: Severe intracranial invasion through F. ovale / 진단: {n:lateral pterygoid m.의 origin이었던 rhabdomyosarcoma}
+A: 악성 — {n:이건 절대 양성일 수 없음} [[HN2:125]] / ① (가림 — 필기) {n:intracranial까지 들어가버림 · 26살 · rhabdomyosarcoma} / ② (가림 — 슬라이드 글) Work-up 위해 입원 중 nausea, vomitting · Severe intracranial invasion through F. ovale / 경로 구멍: F. ovale / 진단: {n:lateral pterygoid m.의 origin이었던 rhabdomyosarcoma}
 @HN2 | t=넘버링형(정상 구조물 차례) | pr=중 | b=H14 | why=foramen ovale 축 옆 · 시험 예고 '정상구조물'
 Q: 삼차신경의 가지인 mandibular n.이 두개저를 나와 아래턱으로 가는 길을 구조물 이름 차례로 쓰시오.
-A: {n:① foramen ovale을 통해 나옴 ② 분지를 내어 mandibular foramen으로 들어감 ③ IAN이 됨 ④ mental foramen} [[HN2:121]]
-@HN2 | t=그림빵·라벨 빈칸 | pr=중 | b=H10,H19 | why=2~4년 전 축(internal jugular v. 22·21) · 학습부 추가 그림 | f=HN2:118 | m=72.2,42.8,80.8,47.6;72.2,48.2,80.0,53.2;20.6,65.0,33.6,69.4;14.0,3.0,86.0,23.8
+A: ① {n:foramen ovale을 통해 나옴} ② {n:분지를 내어 mandibular foramen으로 들어감} ③ {n:IAN이 됨} ④ {n:mental foramen} [[HN2:121]]
+@HN2 | t=그림빵·라벨 빈칸 | pr=상 | b=H10,H19 | why=목 혈관 축 22·21·20 · 예고 '정상구조물' | f=HN2:118 | m=72.2,42.8,80.8,47.6;72.2,48.2,80.0,53.2;20.6,65.0,33.6,69.4;14.0,3.0,86.0,23.8
 Q: 다음 조영 CT axial 그림에서 가린 ①②③의 이름을 쓰시오.
-A: ① Common carotid artery ② Internal jugular vein ③ Sternocleidomastoid muscle [[HN2:118]] / ④ (가림 — 필기) {n:SCM은 sternum에서 clavicle까지 이어지면서 common carotid a.와 internal jugular v.을 보호함}
+A: 정답: ① Common carotid artery ② Internal jugular vein ③ Sternocleidomastoid muscle [[HN2:118]] / ④ (가림 — 필기) {n:SCM은 sternum에서 clavicle까지 이어지면서 common carotid a.와 internal jugular v.을 보호함}
 @HN2 | t=서술형 | pr=하 | b=H15 | why=21 기출 1회 · 필기 한 줄
 Q: CT에서 조영제를 넣는 까닭을 쓰시오.
 A: {n:CT에서 혈관을 보기 위해서 조영제를 넣음} [[HN2:118]]
-@HN2 | t=서술형(증례 글 → 판독 세 물음 — 24 꼴) | pr=중 | b=H22,H14 | why=24 증례 서술 꼴 · 26 증례 판독 물음 슬라이드
+@HN2 | t=서술형(증례 글 → 판독 세 물음 — 24 꼴) | pr=하 | b=H22,H14 | why=땡시 예고 밖(서술) · 같은 증례 사진 문항과 답 겹침
 Q: 26세 여자, 좌측 facial swelling으로 다른 병원 bx에서 pleomorphic adenoma 진단을 받았다. 영상 판독에서 답해야 할 세 물음과 이 증례의 답을 쓰시오.
 A: ① 병소의 범위? — {n:ramus 안쪽~ 심지어 상악동까지} · intracranial invasion [[HN2:116]] / ② Origin? — {n:lateral pterygoid m.} [[HN2:120]] / ③ 양성 vs 악성? — 악성({n:rhabdomyosarcoma}) [[HN2:125]]
+@HN2 | t=그림빵·그림 보고(병소 impression) | pr=상 | b=X04 | why=직전 해 축(osteosarcoma 25) · 예고 '병소' · 땡시 꼴 | f=HN2:101 | m=68.6,36.4,84.4,40.0
+Q: 다음 CT axial 사진(26 수업 퀴즈 '양성 병소와 악성 병소를 구분하시오'의 사진 f)의 진단명을 쓰시오.
+A: {n:osteosarcoma} [[HN2:101]] / ① (가림 — 필기) {n:이건 osteosarcoma} / 근거: original cortical lining을 남겨두고 그 외측까지 성장했는지 여부가 매우 중요(spiculate vs parallel appearance) [[HN2:93]] / cf 같은 퀴즈 사진 c도 {n:악성 -> osteosarcoma} [[HN2:98]]
+@HN2 | t=그림빵·라벨 빈칸(정상 구조물) | pr=중 | b=X02,H16 | why=26 예고 '정상구조물' · 덱의 구조물 표지 쪽 · 증례 1 감별 열쇠 | f=HN2:51 | m=62.6,65.8,65.8,69.2
+Q: 다음은 하악 우측 팽창성 병소 환자(증례 1)의 CT coronal 사진이다. 빨간 선이 가리키는 구조물의 이름을 쓰고, 병소가 이 구조물 아래에도 나타나면 OF와 FD 중 어느 쪽인지 쓰시오.
+A: {n:하악관} [[HN2:51]] / ① (가림 — 필기 표지) {n:하악관} / 근거: {n:OF는 odontogenic이기 때문에 치성이라서 하악관 위에서만 생김 · 하악관 아래에 나타난다면 FD다} [[HN2:7]]
+@HN2 | t=그림빵·그림 보고(소견 이름 · 감별) | pr=중 | b=X04 | why=직전 해 축 옆(osteosarcoma 첫 CBCT) · 슬라이드 물음 | f=HN2:83 | m=35.0,3.0,65.6,16.0;33.2,72.6,56.6,77.0
+Q: 우측 상악 불편감 환자(앞 병원 bx = COD)의 CBCT axial 사진이다. 화살표 부위에 보이는 반응의 이름과, 이 반응이 보일 때 감별해야 할 두 질환을 쓰시오.
+A: 정답: periosteal reaction [[HN2:83]] (가림 — 위 슬라이드 글 · 아래 필기 상자) / 감별: ① osteomyelitis ② malignancy — Benign vs Malignant (or infection?) [[HN2:83]] / ⚠ 함정: 앞 병원 판단 {n:염증성 골막 반응} vs 6개월 뒤 {n:osteosarcoma} [[HN2:92]]
+@HN2 | t=그림빵·라벨 빈칸(정상 구조물 · 혈관) | pr=중 | b=H19,H10 | why=기출 쪽 옆 칸(목 혈관 축 22·21·20) · 같은 그림 다른 라벨 | f=HN2:118 | m=20.6,43.2,33.6,46.0;19.4,47.4,33.6,50.0;20.6,56.2,33.6,59.0;14.0,3.0,86.0,23.8
+Q: 다음 조영 CT axial 그림에서 가린 ①②③ 혈관의 이름을 쓰시오.
+A: 정답: ① Anterior jugular vein ② Superior thyroid artery ③ External jugular vein [[HN2:118]] / ④ (가림 — 필기) 조영제·SCM·common carotid a. 필기 상자
