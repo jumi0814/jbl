@@ -5,7 +5,7 @@
  ② 옛 저장값 — 예상·JB 거르기에 'sh'만 남아 있어도(새로고침) 카드가 보임 · 넘버링 num.cfg f.type='short'·num.fcfg 불러오기 ty='short'여도 화면 정상(옛 값 무시)
  ③ 답 목록(build4 bul_ul — ul.bx): 글머리 기호가 붙은 줄이 1개뿐인 목록 0 · 번호(①·1)·(1))·라벨('정답:')로 시작하는 줄에 글머리 0 · 한 줄 답(목록 아님)에 글머리 0
     · 목록 앞뒤·항목 사이 여백 = 보통 줄 간격(ul 위아래 margin 0 · li 사이 틈 ≤2px · li 위아래 margin·padding 0 — 픽셀로 잼)
- ④ 답 글자 불변 — 답 칸(.ans) 글자(공백 제외)가 고치기 전 팩(JBL_FMT_BASE · 기본 9898cf1e)과 같음(그 뒤 원고가 바뀐 카드는 건너뜀 — 같은 카드 90% 이상 비교)
+ ④ 답 글자 불변 — JB 카드의 JB 답 상자(.ab.jbans) 글자(공백 제외)가 고치기 전 팩(JBL_FMT_BASE · 기본 9898cf1e)과 같음(그 뒤 원고가 바뀐 카드는 건너뜀 — 같은 카드 90% 이상 비교)
  ⑤ 콘솔 오류 0
 사용: .venv/bin/python tools/tests4/q_fmt.py   (끝 줄 'RESULT PASS' · 실패면 'RESULT FAIL n' + exit 1)"""
 import os, sys, re, json, html, asyncio, subprocess
@@ -28,6 +28,7 @@ def arts(t):
         m = re.search(r'data-id="([^"]+)"', a)
         if not m: continue
         i = a.find('<div class="ans">'); q, an = (a[:i], a[i:]) if i >= 0 else (a, '')
+        mj = re.search(r'<div class="ab jbans[^"]*"[^>]*>', an); j = mj.start() if mj else -1; k2 = an.find('<div class="ab ', j + 10) if j >= 0 else -1; an = an[j:k2] if j >= 0 and k2 > j else (an[j:] if j >= 0 else '')   # 12-11 답 칸 가운데 **JB 답 상자(.ab.jbans)** 만 견줌 — 해설(🎯·🔎)·📖 정리본 블록은 원고가 바뀌면 달라지는 것이 정상(영상 X04: 26 새 강의 카드에 이어지며 📖 블록이 더해져 거짓 ✗)
         tx = lambda h: re.sub(r'\s+', '', html.unescape(re.sub(r'<[^>]+>', '', h)))
         q = re.sub(r'<div class="qhead">.*?</div>', '', q, count=1, flags=re.S)   # 유형 배지(머리)는 이번에 바뀜 — 문제 글만
         out[('pc' if 'class="pc' in a[:60] else 'qc') + ':' + m.group(1)] = (tx(q), tx(an), re.search(r'data-fmt="(\w*)"', a))
@@ -40,12 +41,12 @@ for s in SIDS:
     if r.returncode: continue
     O, N = arts(r.stdout), arts(new)
     for k, (q0, a0, _) in O.items():
-        if k not in N or N[k][0] != q0: continue
+        if k not in N or N[k][0] != q0 or k.startswith('pc:'): continue   # 12-11 예상 답은 예상 단계가 고치는 글(검사 = pred_check) — 여기서는 JB 카드만
         tot += 1
         if N[k][1] == a0: same += 1
         else: diff.append(f'{s} {k}')
 ok(not any(sh.values()), f"① 팩 카드 data-fmt 'sh'(단답형) 0 — {sh}")
-ok(tot > 500 and same == tot, f"④ 답 칸 글자(공백 제외) 고치기 전({BASE})과 같음 {same}/{tot}" + (f" 다름 {diff[:5]}" if diff else ''))
+ok(tot > 500 and same == tot, f"④ JB 답 상자 글자(공백 제외) 고치기 전({BASE})과 같음 {same}/{tot}" + (f" 다름 {diff[:5]}" if diff else ''))
 
 JS = r"""window.__qf={
  vis(sel){return [...document.querySelectorAll(sel)].filter(e=>e.offsetParent!==null);},
