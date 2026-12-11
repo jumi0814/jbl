@@ -10,21 +10,23 @@ LECMAP = {'PER': ('PERi', '치주질환의 영상진단(26)'), 'PER5': ('PER5i',
           'DSR': ('DSRi', 'Digital subtraction radiography(25)'), 'FRAC': (None, '프랙탈(Fractal) — 25 강의자료 없음(기출 참고)'),
           'DL': ('DLi', 'Deep learning in dentistry(26)'), 'DL5': ('DL5i', 'Deep learning(25)'), 'TRL': ('TRLi', '치아와 관련없는 방사선투과성 병소(26)'), 'TRL5': ('TRL5i', '치아와 관련이 없는 방사선투과성병소(25)'),
           'MIX': ('MIXi', '치아와 관련이 없는 혼합성/방사선불투과성 병소(26)'), 'MIX5': ('MIX5i', '치아와 관련이 없는 혼합성/방사선불투과성 병소(25)'), 'TDI': ('TDIi', '3차원영상(25)'), 'GAI': ('GAIi', 'Generative AI in Dentistry(26)'), 'GAI5': ('GAI5i', 'Generative AI(25)'),
+          'HN1': ('HN1i', '두경부 영상해부학 1(26)'), 'HN2': ('HN2i', '두경부 영상해부학 2(26)'),   # 12-11 26 자료 261126·261203(허경회 — 증례 CT 덱: 1 = 증례 2 · 2 = 증례 3 · 25 덱(HNA 정상 구조물·HC1~3 증례)과 다른 환자) → 새 키(25 키는 JB 기출 근거라 그대로 · 26 '3'(25 = 251211 HD1~3 자리)은 자료가 오면)
           'HNA': ('HNAi', '두경부 영상해부학 — CT 정상 구조물(25)'), 'HC1': ('HC1i', '두경부 영상해부학 증례 — 발치 후 개구장애(25)'),
           'HC2': ('HC2i', '두경부 영상해부학 증례 — 임플란트 수술 후 마취 안 풀림(25)'), 'HC3': ('HC3i', '두경부 영상해부학 증례 — 왼쪽 위 어금니 임플란트 식립 원함(25)'),
           'HD1': ('HD1i', '두경부 영상해부학 3 증례 — 임플란트 식립 도중 고름 분출(25)'), 'HD2': ('HD2i', '두경부 영상해부학 3 증례 — 입술 마취 덜 풀림(치통으로 신경치료 후)(25)'),
           'HD3': ('HD3i', '두경부 영상해부학 3 증례 — palatal lesion(bx sialadenitis)(25)'), 'LAW': ('LAWi', '방사선안전관리법규 및 정도관리(25)'),
           'PTO': ('PTOi', '치아 주위 방사선불투과성 병소의 영상감별진단(26)'), 'PTO5': ('PTL5i', '치아 주위 방사선투과성·불투과성 병소의 영상감별진단(25 — 불투과성 쪽)')}
-LEC_ORDER = ['JUS', 'IMP', 'PER', 'PTL', 'PTO', 'DL', 'DSR', 'FRAC', 'GAI', 'TRL', 'MIX', 'CTMR', 'TDI', 'HNA', 'HC1', 'HC2', 'HC3', 'HD1', 'HD2', 'HD3', 'LAW']   # 11-29 26 수업 차례(260903 JUS · 260917 IMP · 261001 PER·PTL · 261008 PTO · 261020 DL · 261027 GAI · 261105 TRL · 261112 MIX · 261119 CTMR) — 26이 아직 없는 강의는 25 날짜 자리(DSR 1023 · TDI 1120 · HNA·HC 1127 · HD 1211 · LAW 1218) · FRAC = 옛 '디지털 방사선 영상의 응용'의 프랙탈(DSR 뒤)
+LEC_ORDER = ['JUS', 'IMP', 'PER', 'PTL', 'PTO', 'DL', 'DSR', 'FRAC', 'GAI', 'TRL', 'MIX', 'CTMR', 'HN1', 'HN2', 'TDI', 'HNA', 'HC1', 'HC2', 'HC3', 'HD1', 'HD2', 'HD3', 'LAW']   # 11-29 26 수업 차례(260903 JUS · 260917 IMP · 261001 PER·PTL · 261008 PTO · 261020 DL · 261027 GAI · 261105 TRL · 261112 MIX · 261119 CTMR) — 26이 아직 없는 강의는 25 날짜 자리(DSR 1023 · TDI 1120 · HNA·HC 1127 · HD 1211 · LAW 1218) · FRAC = 옛 '디지털 방사선 영상의 응용'의 프랙탈(DSR 뒤)
 LEC_IMG_ROOT = J.work('RAD', 'lec') + '/'
 def lec_img_path(k, p):
     d = LECMAP[k][0]
     return f'{LEC_IMG_ROOT}{d}/{p}.jpg' if d else None
 FORCE_PAGES = {}
+XREF_LECS = ['HN1', 'HN2']   # 12-11 허경회 26 증례 덱 — JB 기출(H 정상 구조물 땡시 · X 증례)은 25 덱 키(HNA·HC·HD)에 그대로 두고, 26 정리본 카드의 ⭐·jb=가 가리키는 기출을 이 강의 기출 탭·경향에 보임(build4 XREF_LECS)
 PAGE_LABEL = {}
 IMG_ALIAS = {'TRL5': 'TRL', 'PER5': 'PER', 'JUS5': 'JUS', 'IMP5': 'IMP', 'CTMR5': 'CTMR', 'PTL5': 'PTL', 'DL5': 'DL', 'GAI5': 'GAI', 'MIX5': 'MIX', 'PTO5': 'PTO'}   # 25 보조 키 → 26 키 — 4Q는 25 쪽을 기출 근거 ⭐ 줄(📜)에서만(RULES 14)
 PROF_LEC = {'허민석': ['PER', 'PTL', 'MIX', 'LAW', 'TRL'], '강주희': ['JUS', 'CTMR', 'TRL'], '이삼선': ['IMP'], '김조은': ['PTL', 'PTO'], '이원진': ['DSR', 'FRAC', 'DL', 'TDI', 'GAI'],
-            '조규동': ['JUS', 'PTO', 'TRL', 'CTMR'], '허경회': ['HNA', 'HC1', 'HC2', 'HC3', 'HD1', 'HD2', 'HD3']}   # TRL: 26 조규동 · 22~25 강주희 · 21 허민석(옛 담당 — JB 기출) · 11-29 26: JUS·CTMR 강주희 → 조규동 · PTL 김조은 → 허민석(투과성) · PTO 새 키 조규동(불투과성 — 옛 김조은 한 강의를 둘로)
+            '조규동': ['JUS', 'PTO', 'TRL', 'CTMR'], '허경회': ['HN1', 'HN2', 'HNA', 'HC1', 'HC2', 'HC3', 'HD1', 'HD2', 'HD3']}   # TRL: 26 조규동 · 22~25 강주희 · 21 허민석(옛 담당 — JB 기출) · 11-29 26: JUS·CTMR 강주희 → 조규동 · PTL 김조은 → 허민석(투과성) · PTO 새 키 조규동(불투과성 — 옛 김조은 한 강의를 둘로)
 PROF_ORDER = ['허민석', '강주희', '이삼선', '김조은', '이원진', '조규동', '허경회']
 COVER = {'허민석': 20, '강주희': 21, '이삼선': 20, '김조은': 20, '이원진': 20, '허경회': 20, '조규동': 20}   # JB 칸 시작 = 2020(23판) · 강주희 21년 처음(21년 멘트) · 조규동 26 새 담당(JB 없음)
 # 12-09 JA — 조규동 26 → 20: 짤/탈 기준선은 카드의 '지금 담당'(조규동 = JUS·CTMR·TRL·PTO) COVER로 정해져, 옛 담당(강주희·김조은·21 허민석)이 낸 21~25년 처음 문항 35장(R18~R22·C08 등 25년 새 문항 포함)이 '기준선(이전 자료 없음)'으로 뜨던 것 → JB 칸 시작(2020)으로(탈로 판정 · '교수 바뀜'은 YEAR_PROF가 정함 — 바뀌는 칩은 기준선→탈 35장뿐)
