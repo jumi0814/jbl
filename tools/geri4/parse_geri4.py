@@ -25,14 +25,15 @@ SEC25 = re.compile(r'^\s*(20\d\d)\s*-\s*4Q\s*$')                     # 25판 '20
 SEC24 = re.compile(r'^\s*<\s*(\d\d)\s*년도\s*기출\s*>\s*$')          # 24·23판 '<23년도 기출>'
 OLD = re.compile(r'^\s*<\s*과거\s*외과\s*모음\s*>\s*$')               # 24·23판 '<과거 외과 모음>'
 PROF = re.compile(r'^\s*[\[<]\s*([가-힣]{2,3})\s*pf\s*[\]>]\s*$')    # '[이재일 pf]'·'[김성민pf]'·'<조영단 pf>'·'<명훈pf>'
-PROF26 = re.compile(r'^\s*\[\s*([가-힣]{2,3})\s*pf\s*\]\s*(:.*)?$')   # 26판 '[이재일 pf]: 은퇴하셔서 문제 기재 및 답안만'(머리 뒤 덧말 — 다음 줄들은 문항 전이라 버림)
+PROF26 = re.compile(r'^\s*\[\s*([가-힣]{2,3})\s*(?:pf|교수님)\s*\]\s*(:.*)?$')   # 26판 '[이재일 pf]: 은퇴하셔서 문제 기재 및 답안만'(머리 뒤 덧말 — 다음 줄들은 문항 전이라 버림) · 12-11 고친 26판(261210 수정) 2024 칸 '[유연지 교수님]'
 QL = re.compile(r'^★?\s*(\d{1,2})\s*[.．]\s*(\S.*)?$')
 SUBL = re.compile(r'^★?\s*(\d{1,2})\s*-\s*(\d)\s*[.．]\s*\S')
 ANSZ = re.compile(r'^\s*\[?답\]?\s*[:：)]|^\s*답\s*$|^\s*해설\s*[:：)]?|^\s*(참고|참조)\s*[:：]')
 SLOT = re.compile(r'미복원|중복\s*복원|복원\s*오류|번과\s*동일')   # 자리 줄(답 없이 다음 번호가 바로 옴)
 # 해설·답 안의 번호 줄(직전 번호 + 1이라 문항처럼 보이는 것 — RULES 0-1) — (판, 칸, 쪽, 줄 앞글)
 NOTQ = {('24', '2021', 12, '4. 동맥 경화'), ('23', '2021', 9, '4. 동맥 경화'),   # 21 칸 류인철 3번 '치주인대 노화시 특징 10개' 답 '1. 인대의 주섬유 … 10. 치근면 근처 상피잔사 감소'의 4번
-        ('24', '외과모음·김성민', 17, '2. 비언어적인'), ('23', '외과모음·김성민', 16, '2. 비언어적인')}   # 외과 모음 김성민 1번 답 '<노화에 따른 인지기능의 변화> 1. … 2. 비언어적인 … 3. 경험으로'의 2번
+        ('24', '외과모음·김성민', 17, '2. 비언어적인'), ('23', '외과모음·김성민', 16, '2. 비언어적인'),
+        ('26', '2025', 7, '2. Chemomechanical')}   # 12-11 고친 26판 2025 칸 [유연지 pf] 1번 답 '1. Prevention 2. Chemomechanical 3. … 4. …'의 2번   # 외과 모음 김성민 1번 답 '<노화에 따른 인지기능의 변화> 1. … 2. 비언어적인 … 3. 경험으로'의 2번
 GAP = {('23', '2020', 9)}   # 23판 20 칸: 7(류인철 오연성 폐렴) 다음이 9(곽재영 교합고경) — 8번 없음(쪽 그림 p.14·15 확인)
 def notq(ed, sec, pg, s): return any(k[:3] == (ed, sec, pg) and s.startswith(k[3]) for k in NOTQ)
 def parse(ed, n):
@@ -47,7 +48,7 @@ def parse(ed, n):
         if mp and sec:
             prof = mp.group(1); cur = None; inans = False
             if old: sec = f'외과모음·{prof}'; last = 0   # 외과 모음은 교수마다 번호 새로
-            if ed == '26' and sec == '2025': last = 0   # 12-08 26판 2025 칸: 교수마다 번호 새로(1~5) — 번호 = '<교수> <n>'(칸 안 번호가 겹침)
+            if ed == '26' and (sec == '2025' or prof == '유연지'): last = 0   # 12-08 26판 2025 칸: 교수마다 번호 새로(1~5) — 번호 = '<교수> <n>'(칸 안 번호가 겹침) · 12-11 고친 26판: 2024 칸 끝 '[유연지 교수님]'도 1번부터(3Q JB에서 가져온 문항 — 칸 번호 32 뒤에 1)
             continue
         if not sec: continue
         slot = cur is not None and len([x for x in cur['lines'] if x.strip()]) <= 3 and bool(SLOT.search(' '.join(cur['lines'])))
@@ -62,7 +63,7 @@ def parse(ed, n):
             nn = int(mq.group(1))
             okn = nn == last + 1 or (ed, sec, nn) in GAP
             if okn and (cur is None or inans or slot) and not notq(ed, sec, pg, s):
-                cur = {'ed': ed, 'sec': sec, 'prof': prof, 'num': (f'{prof} {nn}' if (ed, sec) == ('26', '2025') else str(nn)), 'pg': pg, 'pg2': pg, 'lines': [l], 'lp': [pg]}
+                cur = {'ed': ed, 'sec': sec, 'prof': prof, 'num': (f'{prof} {nn}' if (ed, sec) == ('26', '2025') or (ed == '26' and prof == '유연지') else str(nn)), 'pg': pg, 'pg2': pg, 'lines': [l], 'lp': [pg]}
                 blocks.append(cur); inans = False; last = nn; continue
         if cur is not None:
             cur['lines'].append(l); cur['lp'].append(pg); cur['pg2'] = pg
