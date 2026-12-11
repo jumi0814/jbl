@@ -1773,7 +1773,7 @@ async function importDlg(o0) {
   const save = () => fcPut('i', st.sj, st, { from: S.sj, sj: st.sj });
   const sel = () => { ['src', 'ty', 'pr', 'bm', 'so'].forEach(k => { const e = ov.querySelector(`[data-if=${k}]`); if (e) e.value = st[k]; }); const q = ov.querySelector('[data-if=q]'); if (q) q.value = st.q; const c = ov.querySelector('[data-if=clr]'); if (c) c.disabled = fcDef('i', st); };
   const fill = () => {
-    const L = jbList(st.sj), lecs = P().lect;
+    const L = jbList(st.sj), lecs = (H.vlect ? H.vlect(P()) : P().lect);   /* 12-11 숨긴 강의는 강의 고르기 칸에서 뺌(문제는 그대로 — '모든 강의') */
     if (st.lec && !lecs.some(l => l.k === st.lec)) st.lec = '';   /* 기억한 강의·연도가 팩에서 사라졌으면 조용히 '모든 강의' */
     const ys = [...new Set(L.flatMap(x => x.yrs))].sort((a, b) => b - a); if (st.yr && !ys.includes(+st.yr)) st.yr = '';
     ov.querySelector('[data-if=lec]').innerHTML = `<option value="">모든 강의</option>` + lecs.map(l => `<option value="${esc(l.k)}"${l.k === st.lec ? ' selected' : ''}>${esc(lecDisp(l.prof, l.title))}</option>`).join('');
@@ -3093,7 +3093,7 @@ function revClick(e, t) {   /* 넘버링 복습 화면의 누르기 — 처리�
 function jblHTML() { if (!H.PACKS || !H.PACKS[S.sj]) return '';
   return `<div class="nm-ssec nm-jblh">JBL 이 과목<small>↩로 돌아와요</small></div><div class="nm-jbl"><button type="button" data-jbl="_home" title="이 과목 홈 — 공부 순서·진행률·강의">과목 홈</button><button type="button" data-jbl="_jb" title="이 과목 JB 기출 전체">JB 문제</button><button type="button" data-jbl="_pred" title="이 과목 예상문제 전체">예상문제</button><button type="button" data-jbl="lec" aria-haspopup="true" title="강의 정리본 고르기">강의 ▾</button></div>`; }
 function jblGo(btn) { const d = btn.dataset.jbl, P = H.PACKS && H.PACKS[S.sj]; if (!P) return;
-  if (d === 'lec') { const m = menuOpen(btn, P.lect.map(l => [l.k, lecDisp(l.prof, l.title)])); if (m) m.addEventListener('click', e => { const b = e.target.closest('[data-mi]'); if (!b) return; menuClose(); jblOpen(b.dataset.mi, 'learn'); }); return; }
+  if (d === 'lec') { const m = menuOpen(btn, (H.vlect ? H.vlect(P) : P.lect).filter(l => l.k !== 'WAIT').map(l => [l.k, lecDisp(l.prof, l.title)])); if (m) m.addEventListener('click', e => { const b = e.target.closest('[data-mi]'); if (!b) return; menuClose(); jblOpen(b.dataset.mi, 'learn'); }); return; }
   jblOpen(d); }
 function jblOpen(d, t) { if (S.drawer) drawer(false); endEdit(true); const p = posNow(); S.npos = p && p.id ? p : null;
   const r = { label: S.app === 'rev' ? '넘버링 복습' : '내 넘버링', sj: S.sj, rev: S.app === 'rev', npos: S.npos };
