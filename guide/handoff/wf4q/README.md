@@ -1,5 +1,6 @@
 # 4Q 남은 일 인계(11-27 — 사용자 "울트라코드가 아니라 엑스트라로 … 워크플로우 이어나갈 수 있게끔 … 인계")
 
+> **12-12 최신(아래 표는 11-27·11-29 상태 — 낡음)**: 정리본·예상 묶음은 `q4-queue2.js`의 `SAVED`(A~Q)에 저장 — 가장 최근 = `SAVED.P`·`Q`(PHARM4 PGX·GER 25 임시본 · 끝남). 새 묶음 만드는 법 = `.claude/skills/jbl-update/SKILL.md` '26이 없는 강의를 25 임시본으로 먼저' 줄 · 지금 상태 = `guide/handoff/UPD_4Q_진행.md` 맨 위.
 > **11-29 10:00 UTC 최신(이 줄이 아래 1·3절보다 이김)**: 새 26 자료 35개 연결 끝(d689acff) · 도는 run = A `wf_2d9394f4-126`(args/queueA_1129.json — OPATH → ESTH4 → GERI4 예상 → CONS4 → IMPL4 → ANAT4 예상) · B `wf_89b58b9f-0f8`(args/queueB_1129.json — RAD → HINS → PHARM4 → OMS2 25 이어서 → JF) · 스크립트 q4-queue2.js(+ q4-notes3.js = 25 임시본에 26 도착 (다) 전면/갱신) · 멈추면 `Workflow({scriptPath: q4-queue2.js, resumeFromRunId, args 그대로})` · 자세히 진행 파일 '11-29 10:00 UTC' 줄 · 끝나면 사용자에게 '25 자료만 남은 강의' 목록 → 26 자료 확인 뒤 (가)/(나).
 
 이 폴더만 보면 다음 담당(같은 세션이든 새 세션이든)이 그대로 이어 갈 수 있게 정리함. 규칙·절차의 원본은 `.claude/skills/jbl-update/`(SKILL·RULES 14·AGENTS·QA) · 진행 기록 `guide/handoff/UPD_4Q_진행.md`.
