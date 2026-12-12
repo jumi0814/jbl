@@ -1,5 +1,273 @@
 #LEC PGX | 치과약물유전학 | 백정화 | 25 | 251211_백정화_치과약물유전학 (25년도, 46쪽 — 26 자료 대기) | 46
-@MAP 작성 중
-@G ① 작성 중
-## Notes in progress | 정리본 작성 중 | 1 | 자리 표시
-= 이 강의 정리본은 작성 중이에요 — 기출 탭부터 보세요.
+@TIP 직전 2년(25·24) JB 먼저 — tramadol·carbamazepine이 해마다 나온 짤 · 모두 '이 약물의 유전자·효소는?' 한 꼴 5지 → 예시 쌍(codeine·cevimeline–CYP2D6 · diazepam–CYP2C19 · NSAID–CYP2C9 · simvastatin–SLCO1B1 · warfarin–VKORC1 · lidocaine–G6PD · carbamazepine–HLA)을 짝으로 외우기 → 표현형 PM·UM이면 효과가 어떻게 되나
+@UPD 25 자료 임시 — 26 수업 뒤 26 기준으로 다시(251211_백정화_치과약물유전학)
+! 25년도 자료(251211 백정화 · 46쪽) 기준 임시 정리본 — 백정화 교수님 수업은 학기 끝(251211 '(예정)')이라 26년 자료가 아직 없다(26 수업 261210·261217 '(예정)'). 26 자료가 오면 26 기준으로 전면 개편한다.
+! 표지 "PHARMACOGENOMICS · 임상치과약물치료학(2025-12-11)". 짜임: 개인차·PGx 정의·CPIC(p.2-4) → 세 유형 PK·PD·ADR(p.5) → FDA PGx 바이오마커 표(p.6-9) → PK 변이(간지 p.10 · Table 7-3 p.11 · 표현형 PM~UM p.12 · 민족별 분포 p.13-14) → CYP2D6 전구약물 codeine·tramadol·cevimeline(p.15-20) → CYP2C19 diazepam(p.21-24) → CYP2C9 NSAIDs(p.25) → 수송체 SLCO1B1·simvastatin(p.26-28) → PD 변이(간지 p.29 · Table 7-3 p.30 · warfarin p.31-33) → ADR 변이(간지 p.34 · G6PD p.35-39) → lidocaine/prilocaine methemoglobinemia(p.40-42) → carbamazepine–HLA(p.43-46).
+! 25 필기(학습부 초록 상자): 1쪽 "여느 때와 마찬가지로 시험에 대한 언급은 따로 없으셨습니다." · p.6 "네모 박스 해놓은 것들은 뒤에 예시로 소개해 드릴 것. Carbamazepine은 치과에서도 자주 사용하는 약물." — 뒤 예시 쌍(강조 쪽)의 근거. 시험 예고·'꼭 낸다' 멘트는 없음.
+! JB 출제 경향: 21~25년 백정화 교수 기출 13문항(PG01~PG13 · 카드 기준 9 · 출현 14) — 모두 '이 약물과 관련된 유전자·효소는?' 한 꼴이고 5지 객관식이 12/14. 짤: tramadol–CYP2D6 poor metabolizer(PG01 24·23·22·21년) · carbamazepine SJS–HLA-B*15:02(PG02 24·23·22년)가 해마다 나왔다. 새 문항(탈)은 자료의 다른 약물–유전자 쌍 — NSAID–CYP2C9(PG03) · simvastatin–SLCO1B1(PG04) · lidocaine methemoglobinemia–G6PD(PG05) · 한국인 CYP2C19 PM(PG06) · CYP2D6 PM이면 codeine 피함(PG07) · warfarin 피부 괴사–protein C/S(PG08) · RYR1(PG09) · 2025년엔 CYP2C9 PM 약물(PG10) · carbamazepine DRESS–HLA-A(PG11) · cevimeline 주의 환자(PG12) · prilocaine methemoglobinemia–NADH-methemoglobin reductase(PG13).
+! 짤/탈: 25년 6문항 = 짤 2(PG03·PG04 ← 24) · 변형 1(PG10 '(짤의 변형)' ← PG01 CYP2C9 판) · 탈 3(PG11 HLA-A DRESS · PG12 cevimeline · PG13 prilocaine) — 탈 3 모두 '네모 박스 예시 쌍 쪽'(p.20·39·45). 20~22년엔 6~10번 제제성 영역도 출제.
+! 공부 전략: ① JB 23·24·25년 문항 ② 자료의 예시 쌍 전부를 '약물 ↔ 유전자·효소'로 짝지어 외우기 ③ 표현형(PM·IM·NM·RM·UM)에 따른 결과(전구약물이면 효과 감소 · 활성약물이면 축적·독성) ④ p.6-9 FDA 표의 네모 박스 행(치과 약물).
+@MAP 개인차·PGx 정의 → FDA 바이오마커(치과 약물) → PK 변이(CYP 표현형 PM~UM) → CYP2D6 전구약물(codeine·tramadol·cevimeline) → CYP2C19·CYP2C9(diazepam·NSAID) → 수송체·PD(simvastatin·warfarin·RYR1) → ADR(G6PD·methemoglobinemia·carbamazepine HLA)
+
+@G ① 약물유전학 개론 — 개인차·정의·CPIC·세 유형·FDA 바이오마커
+## What Is Pharmacogenomics | 약물에 대한 반응이 사람마다 다른 이유 · Pharmacogenetics와 pharmacogenomics · CPIC · 세 유형 PK·PD·ADR | 1-5 | 도입 · 정의 · 분류
+> 같은 약을 같은 용량으로 줘도 사람마다 효과·부작용이 다른데, 그 차이의 유전적 바탕을 보는 것이 약물유전학 — 변이가 PK(대사·수송)·PD(표적)·ADR(유해반응) 세 지점에서 일어난다
+= 세 유형: ① {r:PK 변이}(대사 효소·수송체 — 가장 흔하고 가장 잘 밝혀진 요인) ② {r:PD 변이}(약물 표적·경로) ③ {r:ADR 변이}(약물 유해반응)
+# 사람마다 약물 반응이 다르다
+- 같은 약·같은 용량이라도 효과와 부작용이 사람마다 다름 — 유전적 바탕(genetic constitution)과 여러 환경 요인이 겹침.
+- 반응에 영향을 주는 요인: 유전적 구성 · 음주·흡연 · 나이·성별 · 임신 · 운동 · 질병·감염 · 직업적 노출 · 병용 약물 · 식이·보충제 · 간·신장·심혈관·위장관·면역 기능 · 스트레스·발열 · 일주기·계절 변동.
+- **Pharmacogenetics** = 한 유전자(또는 소수 유전자)의 변이가 약물 반응에 미치는 영향 / **Pharmacogenomics** = 유전체 전체 수준에서 약물 반응을 보는 것.
+- {n:유전적 배경이 약물 반응의 개인차를 만드는 핵심 요인이라는 도입}.
+F: 2
+# CPIC와 약물유전정보
+- **CPIC**(Clinical Pharmacogenetics Implementation Consortium) = 국제 공동체 · 근거를 엄밀히 검토해 유전형별 처방 {r:가이드라인}을 만듦.
+- 대상은 {r:germline(유전)} 변이 · 종양의 somatic(후천) 변이는 아님.
+- US FDA는 약물 라벨에 PGx 바이오마커 표를 둠 — germline·somatic 변이, 기능 결핍, 발현 변화, 염색체 이상에 따른 구체적 조치.
+- 우리나라: 식약처 '의약품안전나라'(nedrug.mfds.go.kr)에 약물유전정보 메뉴가 있으나, {n:국내 drug labeling에 직접 넣지는 않고 임상에서 적극 사용하지는 않음}.
+- {n:CPIC는 2009년 결성됨}.
+F: 3, 4
+# 유전 변이가 약물치료에 영향을 주는 세 가지 길
+- ① **PK 변이**: 약물 대사 효소·수송체 단백질의 변이 — {r:가장 흔한} 약물유전 변이 요인이고 가장 잘 밝혀져 있음.
+- ② **PD 변이**: 약물 표적(수용체)·그 경로의 변이 — 임상에서 바로 쓸 만큼 밝혀진 것은 아직 많지 않음.
+- ③ **ADR 변이**: 약물 유해반응의 발생·양상에 영향을 주는 유전 변이.
+F: 5
+P: 💬 p.6 "네모 박스 해놓은 것들은 뒤에 예시로 소개해 드릴 것. Carbamazepine은 치과에서도 자주 사용하는 약물. 박스 친 유전자의 변이가 있는 경우 효과가 크게 달라질 수 있다."
+M: 세 유형: ① {r:PK 변이}(대사 효소·수송체 — 가장 흔한 요인) ② {r:PD 변이}(약물 표적·경로) ③ {r:ADR 변이}(유해반응)
+M: 개념: Pharmacogenetics = 한 유전자 변이 → 약물 반응 / Pharmacogenomics = 유전체 전체 수준
+M: CPIC: 유전형별 처방 {r:가이드라인} · 대상 = {r:germline}(유전) 변이 · somatic(종양) 아님
+
+## FDA PGx Biomarker Table | 치과에서 쓰는 약과 유전자 바이오마커 · 네모 박스 = 뒤 예시 쌍 | 6-9 | FDA 표 · 치과 약물
+> FDA가 비항암 약물에 붙인 유전자 바이오마커 표에서 치과가 쓰는 약(codeine·carbamazepine·cevimeline·diazepam·lidocaine/prilocaine·tramadol·warfarin·simvastatin)만 추려 뒤에서 예시로 다룬다
+= 치과가 쓰는 약마다 유전자 바이오마커가 붙음: {r:Carbamazepine}은 HLA · {r:Codeine·Cevimeline}은 CYP2D6 · {r:Lidocaine·prilocaine}은 G6PD · Warfarin은 CYP2C9·VKORC1
+# FDA PGx Biomarkers for Noncancer Therapeutics (Table 1)
+- 약물마다 '진료과 · 유전자 바이오마커'를 묶은 표 — 치과 관련(박스)만 뒤에서 예시로 다룸.
+- 박스 약물(약물 · 진료과 · 유전자 바이오마커):
+  - {r:Carbamazepine}(Neurology) {r:HLA-B*15:02, HLA-A*31:01} · {r:Cevimeline(Dental) CYP2D6} · Codeine(Anesthesiology) CYP2D6
+  - Celecoxib·Flurbiprofen(Rheumatology) CYP2C9 · Diazepam(Neurology)·Lansoprazole CYP2C19 · {r:Lidocaine and prilocaine(Anesthesiology) G6PD}
+- 통계·수송체 쪽: Rosuvastatin SLCO1B1 · Tramadol CYP2D6 · {r:Warfarin(Hematology) CYP2C9, VKORC1, PROS1, PROC} · Sevoflurane RYR1.
+- 박스 밖에도 G6PD가 걸린 약이 아주 많음(chloroquine·sulfonamides·primaquine·dapsone 등) — ADR 절에서 다룸.
+- {n:Carbamazepine은 치과에서 자주 쓰는 약이라 유전자 변이 효과가 특히 중요 · G6PD 변이는 약물 유해반응과 연결해 뒤에서 설명}.
+E: PG08 | 22년 단답 "Warfarin 복용 시 피부 괴사가 일어나는 경우 어떤 gene의 문제인가?" → protein C (PROC) or protein S (PROS1) — p.9 Table 1 Warfarin 행 바이오마커 = CYP2C9, VKORC1, {r:PROS1}, {r:PROC} ⚠ 함정: 피부 괴사 기전 설명은 25 덱에 없음(유전자 이름만 표에 — v=part) · {n:필기 "PROS1·PROC는 protein S·protein C를 incoding하는 유전자 · warfarin 투여 초기 pro-coagulant state와 관련"}.
+F: 6, 7, 8, 9
+M: 치과 박스 약물 ↔ 유전자: {r:Carbamazepine} HLA-B*15:02·A*31:01 / {r:Cevimeline·Codeine·Tramadol} CYP2D6 / Diazepam·Lansoprazole CYP2C19 / Celecoxib·Flurbiprofen CYP2C9 / {r:Lidocaine·prilocaine} G6PD / Warfarin CYP2C9·VKORC1·PROS1·PROC
+M: warfarin 피부 괴사: protein C(PROC)·protein S(PROS1) 유전자 — therapeutic index가 좁아 유전 변이 영향이 큼
+
+@G ② PK 변이 — CYP 효소·표현형·민족별 분포
+## CYP Enzymes and Metabolizer Phenotypes | PK 변이의 중심 CYP 효소 · 표현형 PM~UM · 전구약물 vs 활성약물 · 민족별 분포 | 10-14 | 표현형 · 분포 · 전구/활성
+> PK 변이의 중심은 CYP 효소 — 두 대립유전자의 기능 조합으로 PM·IM·NM·RM·UM이 갈리고, 전구약물이냐 활성약물이냐에 따라 PM·UM에서 결과가 정반대가 된다
+= 표현형: {r:PM}(기능 없는 대립유전자 둘 — 효소 거의 없음) · IM(감소) · NM(정상 둘) · RM(정상+증가) · {r:UM}(증가 둘 또는 다수 복제) → PM과 UM이 문제
+# PK 변이 · CYP 효소 (Table 7-3)
+- 간지: Genetic Variation in PK. PK 변이가 약물유전 변이 중 가장 흔하고 잘 밝혀진 영역.
+- Table 7-3 — CYP 효소별 대사 약물·영향받는 반응:
+| CYP | 대사 약물(예) | 영향받는 반응 |
+| CYP2C9 | Tolbutamide · warfarin · phenytoin · NSAIDs | {r:warfarin의 항응고 효과} |
+| CYP2C19 | omeprazole · diazepam · voriconazole · clopidogrel · phenytoin | omeprazole의 궤양 반응 · clopidogrel 후 심혈관 사건 |
+| CYP2D6 | β 차단제 · 항우울제 · 항정신병약 · codeine · tamoxifen · atomoxetine | codeine 효능 · tamoxifen 후 유방암 재발 · 지연성 운동이상 |
+| CYP3A4/3A5/3A7 | macrolides · cyclosporine · tacrolimus · midazolam · statins | tacrolimus 면역억제 효능 |
+| Dihydropyrimidine dehydrogenase | fluorouracil · capecitabine | 5-FU 독성 |
+# 표현형 PM·IM·NM·RM·UM
+- 두 대립유전자의 기능 조합으로 나뉨:
+  - ① **PM**(poor metabolizer) — 기능 없는 대립유전자 둘(예 CYP2C19*2/*2, CYP2D6*4/*5 · CYP2C9는 무기능+감소 조합 *2/*3) · 효소 활성 거의 없음
+  - ② **IM**(intermediate) — 정상 하나 + 무기능/감소 하나(CYP2C19*1/*2) 또는 감소 둘(CYP2D6*4/*10) · 활성 감소
+  - ③ **NM**(normal, 옛 extensive) — 정상 둘(CYP2C19*1/*1) · 정상 기능
+  - ④ **RM**(rapid) — 정상 하나 + 증가 하나(CYP2C19*1/*17)
+  - ⑤ **UM**(ultra-rapid) — 증가 둘(CYP2C19*17/*17) 또는 정상 대립유전자 다수(>2) 복제(CYP2D6*1/*2 x N)
+- {n:약물 대사 활성이 거의 없는 PM과 과도하게 높은 UM이 문제가 된다}.
+# 전구약물 vs 활성약물 — PM·UM에서 결과가 반대
+- **전구약물**(codeine → CYP2D6 → morphine): PM 효과 부족·전구체 축적 / UM 좋은 효능·빠른 효과(과량 위험)
+- **활성약물이 대사로 불활성화**(omeprazole): PM 좋은 효능·활성약 축적으로 부작용(저용량 필요) / UM 효능 부족(증량 또는 서방정 필요)
+- 즉 효소가 비정상적으로 비활성(PM)이냐 과활성(UM)이냐에 따라 같은 약도 정반대로 작용.
+- {n:전구체와 활성약물의 PM·UM 결과가 정반대임을 그림으로 설명}.
+# 민족별 분포
+| 효소·표현형 | East Asian | Black | White |
+| CYP2D6 PM | 1% | 2% | 6% |
+| CYP2D6 UM | 1% | 2–3% | 2% |
+| CYP2C19 PM | {r:15%} | 4% | 2% |
+| CYP2C19 IM | 50% | 30% | 25% |
+| CYP2C19 RM/UM | <5% | 45% | 40% |
+- 동아시아인은 {r:CYP2C19 PM이 약 15%}로 높음 → CYP2C19로 대사되는 활성약물의 효과가 더 크게 나타날 수 있음.
+E: PG10 | 25년 객관식 "(짤의 변형) 다음 중 CYP2C9 poor metabolizer라면 영향을 받을 약물은?" → 1) {r:Warfarin} — p.11 Table 7-3 CYP2C9 = "Tolbutamide, warfarin, phenytoin, NSAIDs" · "{r:Anticoagulant effect of warfarin}" ⚠ 함정: 같은 보기(Warfarin·Lidocaine·Tramadol·Diazepam)로 CYP2D6 PM을 물은 짤 PG01(답 Tramadol)의 변형 — 효소를 2C9로 바꾸면 답이 Warfarin.
+F: 10, 11, 12, 13, 14
+M: 표현형: {r:PM}(무기능 둘 — 효소 거의 없음) · IM(감소) · NM(정상 둘) · RM(정상+증가) · {r:UM}(증가 둘·다수 복제) / PM·UM이 문제
+M: PM·UM 결과: 전구약물(codeine)이면 PM 효과↓·UM 독성↑ / 활성약물(omeprazole)이면 PM 축적·부작용 · UM 효과↓
+M: 분포: {r:CYP2C19 PM 동아시아 15%}(활성약 효과↑) · CYP2D6 PM White 6% · CYP2C19 RM/UM White·Black 40~45%
+M: Table 7-3 CYP: 2C9 = {r:warfarin}·phenytoin·NSAIDs(warfarin 항응고) / 2C19 = omeprazole·diazepam·clopidogrel / 2D6 = codeine·tamoxifen·β차단제 / 3A4 = macrolides·midazolam·statins
+
+@G ③ CYP2D6 전구약물 — codeine·tramadol·cevimeline
+## CYP2D6 Prodrugs — Codeine and Tramadol | 전구약물의 교과서 사례 · PM은 효과 없음 · UM은 호흡억제 | 15-19 | codeine · tramadol · 전구약물
+> codeine과 tramadol 모두 CYP2D6가 활성 대사체(morphine · O-desmethyltramadol)로 바꿔야 듣는 전구약물이라, PM은 진통이 안 되고 UM은 과량이 되어 호흡억제·사망까지 간다
+= Codeine → CYP2D6 → {r:morphine}(활성) · Tramadol → CYP2D6 → {r:O-desmethyltramadol}(활성 · 최대 6배 강함) → PM 진통 실패 · UM 독성(호흡억제)
+# Codeine과 CYP2D6
+- Codeine = 흔히 쓰는 opioid · 반드시 {r:morphine}으로 대사되어야 효과 — morphine에서 methyl기 하나를 뗀 구조가 codeine.
+- **PM**에서는 상대적으로 무효(morphine 생성 부족), **UM**에서는 표준 용량에도 호흡억제.
+- 증례(N Engl J Med 2004): 62세 남성 폐렴에 codeine 25 mg tid → 4일 뒤 의식 저하 · 혈장 morphine {r:80 μg/L}(정상 1-4) · CYP2D6 genotyping = {r:UM}.
+# Tramadol과 CYP2D6
+- Tramadol = 중추성 MOR 작용제 + NE·5-HT 재흡수 약한 억제(TCA와 유사) · 수술 후·암·근골격 통증.
+- CYP2D6가 tramadol을 활성 대사체 {r:O-desmethyltramadol}로 전환 — tramadol보다 최대 6배 강력.
+- UM에서는 소아 호흡억제·사망 사례(적어도 한 건이 UM).
+# FDA·CPIC 표현형별 권고
+| 표현형 | codeine(FDA 2019) | tramadol(CPIC 2021) |
+| UM | 사용 금지(독성 위험) → non-tramadol opioid | 사용 금지 → non-codeine opioid |
+| NM | 표준 용량 | 표준 용량 |
+| IM | 표준 용량 · 무반응 시 non-tramadol opioid | 표준 용량 · 무반응 시 non-codeine opioid |
+| PM | 사용 금지(진통 부족) → non-tramadol opioid | 사용 금지(진통 부족) → non-codeine opioid |
+- 'non-tramadol opioid'를 고르라는 것은 {r:tramadol도 CYP2D6로 대사}되기 때문 — 두 약을 서로 대체하지 않음.
+E: PG01 | 24·23·22·21년 객관식 "CYP2D6 유전형을 분석한 결과 poor metabolizer가 이 약물을 적용하면 치료효과가 감소한다" → 3) {r:Tramadol} — p.19 CPIC "CYP2D6 PM: Avoid tramadol use because of possibility of diminished analgesia. If opioid use is warranted, consider a non-codeine option" ⚠ 함정: 보기 Warfarin·Lidocaine·Diazepam·Carbamazepine은 CYP2D6 전구약물이 아님 · tramadol은 전구약물이라 PM에서 진통 실패.
+E: PG07 | 23년 단답 "CYP2D6 poor metabolism의 경우" → Avoid codeine — p.17 FDA "CYP2D6 PM: Avoid codeine use because of possibility of diminished analgesia. If opioid use is warranted, consider a non-tramadol option" ⚠ 함정: PG01과 같은 CYP2D6 PM 쪽이지만 약을 codeine으로 물어 단답으로.
+F: 15, 16, 17, 18, 19
+M: 전구약물: Codeine → CYP2D6 → {r:morphine} / Tramadol → CYP2D6 → {r:O-desmethyltramadol}(6배 강함) — 둘 다 PM이면 진통 실패
+M: 표현형별: PM = 진통 부족(피하고 대체) / UM = 과량·{r:호흡억제}(금지) · codeine UM 증례 morphine {r:80 μg/L}
+M: 대체: codeine PM·UM → non-tramadol opioid / tramadol PM·UM → non-codeine opioid(둘 다 CYP2D6라 서로 대체 안 함)
+
+## Cevimeline and CYP2D6 | 쇼그렌 구강건조증 약 · CYP2D6 PM 주의 · 금기 환자 목록 | 20 | cevimeline · CYP2D6 · 구강건조
+> cevimeline은 침 분비를 늘리는 무스카린 작용제인데, CYP2D6로 대사되므로 PM에서 부작용 위험이 커지고, 천식·COPD·소화성 궤양·위장/요로 폐색 환자에게 주의해야 한다
+= Cevimeline = {r:M1·M3} 작용제 · 쇼그렌 구강건조 치료 · {r:CYP2D6, CYP3A3, CYP3A4}로 대사 → PM에서 유해반응 위험↑
+# Cevimeline Therapy and CYP2D6 Genotype
+- Cevimeline = M1·M3 무스카린 작용제 · {r:쇼그렌 증후군}의 구강건조 증상 치료 · M1에 좀 더 선택적 · 30 mg 하루 3번 식전 30분.
+- CYP2D6, CYP3A3, CYP3A4가 대사 → {r:CYP2D6 PM}에서 유해반응 위험이 더 큼(고농도 → 부작용, 예 기관지 수축).
+- 유해반응 위험이 높은 환자: {r:천식 · COPD · 소화성 궤양 · 위장관 또는 요로 폐색}.
+- FDA PGx Associations 표: cevimeline · CYP2D6 · poor metabolizers → 유해반응 위험↑ · 주의 사용.
+E: PG12 | 25년 객관식 "Cevimeline 복용 시 주의해야 할 환자가 아닌 것은?" → 3) {r:고혈압} — p.20 주의 환자 = CYP2D6 PM · "asthma, COPD, peptic ulcer, and GI or urinary tract obstructions" ⚠ 함정: 보기 기관지 협착·장관폐색·위소화 장애·CYP2D6 저해는 모두 주의 대상 · 고혈압만 목록에 없음.
+F: 20
+M: Cevimeline: {r:M1·M3} 작용제 · 쇼그렌 구강건조 · 30 mg 하루 3번 식전 30분 · {r:CYP2D6}·CYP3A3·CYP3A4 대사
+M: 주의 환자(CYP2D6 PM 포함): {r:천식 · COPD · 소화성 궤양 · 위장/요로 폐색} — 고혈압은 아님
+
+@G ④ CYP2C19·CYP2C9 — diazepam·NSAIDs
+## Diazepam and CYP2C19 | 치과 항불안 벤조디아제핀 · CYP2C19·CYP3A4 대사 · 민족별 PM · 약물 상호작용 | 21-24 | diazepam · CYP2C19 · 상호작용
+> diazepam은 치과 항불안에 쓰는 벤조디아제핀으로 CYP3A4와 CYP2C19가 대사하는데, CYP2C19 PM이 많은 동아시아인에서 대사가 느려지고 CYP3A4·2C19 억제제와 함께 쓰면 진정이 길어진다
+= Diazepam = 치과 항불안 BZD · {r:CYP3A4·CYP2C19}로 N-탈메틸화 → CYP2C19 PM(동아시아 13-15%)에서 청소율↓ · 억제제(cimetidine·omeprazole 등)와 병용 시 진정 연장
+# Diazepam Therapy and CYP2C19 Genotype
+- Diazepam = 벤조디아제핀 · 불안·불면·근경련·발작·알코올 금단 · 치과 항불안.
+- US-FDA 라벨 — 임신 중 BZD 주의: ① 선천 기형·발달 이상 위험↑ ② 임신 후기·분만 중 투여 시 신생아 이완·호흡·수유 곤란·저체온.
+- CYP3A4와 CYP2C19가 N-탈메틸화 → N-desmethyldiazepam · CYP3A4가 수산화 → temazepam.
+- {n:치과 antianxiety로 쓰고, CNS depressant라 임신 후기·분만 중 주의}.
+# 민족별 PM과 상호작용
+- CYP2C19 reduced/absent(PM): {r:3-5% Caucasians · 13-15% East Asians · 57% Oceanians} · 고령에서 청소율↓·반감기↑.
+- CYP2C19와 CYP3A4를 {r:억제}하는 약(cimetidine · ketoconazole · fluvoxamine · fluoxetine · omeprazole)과 병용 → 진정이 {r:증가·연장} · 유도제는 반대.
+- Diazepam 자체가 CYP2C19 기질(omeprazole·propranolol·imipramine)·CYP3A4 기질(cyclosporine·warfarin 등)과 간섭.
+# CYP 기질·유도제·억제제 (참고 표)
+| CYP | 기질 | 억제제 | 유도제 |
+| CYP2C19 | omeprazole · diazepam · phenytoin · R-warfarin | {r:cimetidine} · ketoconazole · ticlopidine | prednisone · rifampin |
+| CYP3A4 | nifedipine · {r:midazolam} · statins · testosterone | ketoconazole · {r:erythromycin} · grapefruit juice | carbamazepine · phenytoin · rifampin |
+- {n:CYP2C19에 영향을 미치는 cimetidine, CYP3A4에 영향을 미치는 erythromycin 등을 함께 고려}.
+E: PG06 | 23년 객관식 "한국인에서 CYP 대사 poor metabolizer 많은 것은?" → 2) {r:CYP2C19} — p.23 "reduced or absent CYP2C19: 13-15% East Asians" (p.13 표 동아시아 CYP2C19 PM {r:15%}) ⚠ 함정: 보기 CYP2D6·2C19 등 번호만 바꾼 5개 · CYP2D6 PM은 동아시아 1%로 적고 CYP2C19가 많음.
+F: 21, 22, 23, 24
+M: Diazepam: 치과 항불안 BZD · {r:CYP3A4·CYP2C19} 대사 · 임신 후기·분만 중 주의(신생아 이완·호흡곤란)
+M: CYP2C19 PM: {r:동아시아 13-15%} · Caucasian 3-5% · Oceanian 57% — 한국인은 CYP2C19 PM이 많음
+M: 상호작용: CYP2C19·3A4 {r:억제제}(cimetidine·omeprazole·ketoconazole)와 병용 → 진정 {r:연장} · 유도제는 반대
+
+## NSAIDs and CYP2C9 | 치과에서 가장 많이 처방하는 NSAID · CYP2C9 감소 → GI 출혈 위험 | 25 | NSAIDs · CYP2C9 · ibuprofen
+> 치과가 가장 많이 처방하는 NSAID는 CYP2C9로 대사되는데, *2·*3 변이로 효소 활성이 떨어지면 반감기 긴 NSAID에서 위장관 출혈 위험이 커져 저용량이나 대체 약을 권한다
+= NSAID = {r:CYP2C9} 대사 · 흔한 변이 *2·*3(기능 감소 SNP) → CYP2C9 활성↓ → {r:GI 출혈} 등 유해반응 위험↑ → 저용량 또는 대체
+# NSAIDs Therapy and CYP2C9 Genotype
+- CYP2C9는 약물의 약 15%를 대사 — NSAIDs와 치료역이 좁은 warfarin·phenytoin 포함.
+- 흔한 대립유전자 {r:*2·*3}(비동의 SNP → 효소 기능 감소) · 분포 ~30% White(*2/*3) · ~6% Black · {r:6-8% Asian}.
+- CYP2C9 활성 감소 → 반감기 긴 NSAID에서 {r:GI 출혈} 등 유해반응 위험↑ — celecoxib · flurbiprofen · **ibuprofen** · meloxicam · piroxicam.
+- CPIC: 효소 활성이 낮은 유전형에는 {r:저용량}으로 시작하거나 대체 약 선택.
+- {n:치과에서 가장 많이 처방하는 NSAIDs → CYP2C9 · asian 6-8% · PM은 속 쓰림 · ibuprofen 처방 때 고려}.
+E: PG03 | 25·24년 객관식 "Ibuprofen 용량을 줄여야 하는 것과 관련된 CYP 효소 종류는?" → 4) {r:CYP2C9} — p.25 "Decreased CYP2C9 activity may increase the risk for GI bleeding ... NSAIDs ... ibuprofen" · "CPIC recommends initiating a lower dose" ⚠ 함정: 보기 CYP3A4·2D6·2C19·2E1 중 NSAID 대사 효소는 CYP2C9.
+F: 25
+M: NSAID: {r:CYP2C9} 대사 · 변이 {r:*2·*3}(Asian 6-8%) → 활성↓ → {r:GI 출혈} 위험↑ → 저용량/대체
+M: 반감기 긴 NSAID: celecoxib · flurbiprofen · {r:ibuprofen} · meloxicam · piroxicam
+
+@G ⑤ 수송체·PD 변이 — simvastatin·warfarin·수용체
+## Simvastatin and SLCO1B1 Transporter | 수송체 변이의 사례 · SLCO1B1 → 간 섭취 저하 → 근병증 | 26-28 | simvastatin · SLCO1B1 · 근병증
+> statin은 간으로 들어가야 청소되는데, 간 섭취 수송체 OATP1B1(SLCO1B1)에 변이가 있으면 혈중 농도가 높아져 근육통에서 횡문근융해까지 근병증 위험이 커진다
+= {r:SLCO1B1}(= OATP1B1) = 간세포의 유기음이온 수송체 — 변이 시 statin 간 섭취↓ → 혈중 농도↑ → {r:근병증(myopathy)}(근육통~횡문근융해)
+# 수송체 변이 (Table 7-3 계속)
+- 간지 뒤 Table 7-3 — 수송체·그 밖 효소:
+  - NAT2(isoniazid·hydralazine·sulfonamides) · TPMT(thiopurine) · UGT1A1(irinotecan) · UGT2B7(morphine)
+  - P-glycoprotein(ABCB1) · **{r:SLCO1B1}(statins·methotrexate·ACE억제제 → statin 혈중 농도·근병증)** · COMT · OCT1/2
+- SLCO1B1 = organic anion transporting polypeptide 1B1(OATP1B1) · 간세포에 있어 혈액의 화합물을 간으로 옮겨 청소되게 함.
+- {n:transporter가 제 역할을 못 하면 혈중 농도가 지속적으로 높아짐}.
+# Simvastatin Therapy and SLCO1B1 Genotype
+- Simvastatin = 경구 HMG-CoA 환원효소 억제제 · 지질 저하·심혈관 관리 · 주로 {r:CYP3A4·CYP2C8} 대사.
+- CYP3A4 억제제(erythromycin·clarithromycin, 단 azithromycin은 아님) → 혈장 농도↑ → 유해반응 위험↑.
+- 근골격 유해반응: 경미한 근육통~{r:횡문근융해(rhabdomyolysis)}.
+- CPIC: SLCO1B1 변이 대립유전자 보유자에게 simvastatin {r:저용량} 또는 다른 statin.
+- FDA 표: Simvastatin · SLCO1B1 · 521 TC 또는 521 CC(중간·저기능 수송체) → 전신 농도·근병증 위험↑ · 80 mg에서 위험이 더 큼.
+- GWAS(NEJM 2008): rs4149056(521 T→C · exon 6 Val174Ala · 12번 염색체) · {r:521 CC}에서 1년 근병증 위험 15.25%(TT 0.34%) · C 대립유전자당 odds ratio 4.3 · CC는 17.4.
+E: PG04 | 25·24년 객관식(복원 미흡·학습부 선지 구성) "Simvastatin 복용과 관련하여 myopathy 위험이 있는 경우" → 1) {r:CYP3A4 억제제(erythromycin) 병용} · 2) {r:SLCO1B1 variant allele carriers} — p.27 "CYP3A4 inhibitors such as erythromycin ... may increase the plasma concentration" · "lower simvastatin doses ... in SLCO1B1 variant allele carriers" ⚠ 함정: 24판 답 '?'(선지 미복원) · 25판 앞면 답 = 1), 2)(front=26) · SLCO1B1 521 CC에서 근병증 크게 증가.
+F: 26, 27, 28
+M: SLCO1B1: {r:OATP1B1} 간 섭취 수송체 · 변이 → statin 혈중 농도↑ → {r:근병증}(근육통~횡문근융해)
+M: Simvastatin: {r:CYP3A4·CYP2C8} 대사 · CYP3A4 억제제(erythromycin·clarithromycin, azithromycin 아님) → 농도↑ · CPIC = 저용량/대체
+M: GWAS: rs4149056(exon 6 · 12번 염색체) · {r:521 CC} 근병증 위험 15.25% · 80 mg에서 특히↑
+
+## PD Variation — Warfarin and Receptors | PD 변이 · warfarin CYP2C9·VKORC1 · 수용체 RYR1 | 29-33 | warfarin · VKORC1 · RYR1
+> PD 변이는 임상 사례가 많지 않고 그나마 warfarin이 대표인데, S-warfarin을 대사하는 CYP2C9와 비타민 K 재순환을 막는 표적 VKORC1의 변이가 용량과 출혈 위험을 좌우한다
+= Warfarin = {r:CYP2C9}(S-warfarin 대사 · *2·*3이면 저용량) + 표적 {r:VKORC1}(G-1639A면 발현↓ → 저용량) · 치료역이 매우 좁음
+# PD 변이 (Table 7-3 Targets·Receptors)
+- 간지: Genetic Variation in PD · PD는 임상 적용 사례가 많지 않고 그나마 warfarin.
+- Table 7-3 표적·수용체: Estrogen receptor α · 5-HTT·5-HT2A(항우울·항정신병) · HMG-CoA reductase(pravastatin) · **{r:VKORC1}(warfarin → 항응고·출혈)** · CRHR1(glucocorticoids) · **{r:Ryanodine receptor(RYR1)}(흡입마취제 → 악성 고열)**.
+# Warfarin Therapy and CYP2C9 / VKORC1 Genotype
+- Warfarin = 항응고제 · 정맥혈전·폐색전·심방세동·판막치환 혈전색전 예방·치료 · 라벨에 CYP2C9·VKORC1 PGx 용량 정보.
+- **VKORC1:G-1639A** 다형성 → 비타민 K epoxide reductase 발현↓ → Caucasian·Asian에서 {r:저용량} 요구.
+- **CYP2C9*2·*3** → 출혈 위험↑·초기 저용량.
+- 기전: 환원된 비타민 K → epoxide로 되며 clotting factor II·VII·IX·X의 γ-carboxyglutamyl(Gla) 생성 · warfarin이 VKORC1을 억제 · S-warfarin(R보다 3-5배 강함)은 CYP2C9가 대사.
+- FDA 용량 표: VKORC1(-1639 genotype) × CYP2C9 조합으로 초기 용량(5-7 → 0.5-2 mg/day).
+- {n:VKORC1이 적게 만들어지는 경우 용량을 거의 1/10 정도로만 써야 함}.
+E: PG09 | 22년 객관식 "ryr1 유전자를 매개로 만든 약물은?" → 3) {r:sevoflurane} — p.30 Table 7-3 "Ryanodine receptor (RYR1) — General anesthetics — {r:Malignant hyperthermia}" ⚠ 함정: 보기 diazepam·cevimeline·erythromycin·lidocaine prilocaine · JB 해설 "RYR1은 sevoflurane의 악성 고열과 관련 · 유전자를 매개로 만든 약물은 아님(복원이 정확하지 않은 듯)" — v=part.
+F: 29, 30, 31, 32, 33
+M: Warfarin: 대사 {r:CYP2C9}(*2·*3 → 저용량·출혈↑) · 표적 {r:VKORC1}(G-1639A → 발현↓ → 저용량) · S-warfarin이 R보다 3-5배 강함
+M: 기전: warfarin이 VKORC1 억제 → 비타민 K 재순환 차단 → clotting factor II·VII·IX·X의 Gla 생성↓
+M: RYR1: 흡입마취제(sevoflurane) → {r:악성 고열(malignant hyperthermia)}
+
+@G ⑥ ADR 변이 — G6PD·methemoglobinemia·HLA
+## ADR Variation — G6PD Deficiency | 약물 유해반응의 유전 변이 · G6PD 결핍 → 용혈·메트헤모글로빈혈증 | 34-39 | G6PD · 용혈 · 특이체질 반응
+> G6PD는 적혈구가 산화 스트레스를 견디는 데 쓰는 NADPH를 만드는 효소라, 결핍되면 산화제로 작용하는 약(aspirin·sulfonamide 등)에서 용혈성 빈혈이, 그리고 메트헤모글로빈혈증이 나타난다
+= {r:G6PD 결핍} = 적혈구의 가장 흔한 효소 이상 · {r:X-linked recessive} · NADPH 생성↓ → 산화제 약물에서 {r:용혈성 빈혈} · methemoglobinemia
+# ADR 변이 · 특이체질 반응 (Table 3-5)
+- 간지: Genetic Variation in ADRs.
+- Table 3-5 Idiosyncratic Reactions — 유전 이상 × 약물 × 반응:
+| 유전 이상 | 약물 | 특이체질 반응 |
+| {r:NADH-methemoglobin reductase deficiency} | Benzocaine · prilocaine | {r:Methemoglobinemia} |
+| Glucose-6-phosphate dehydrogenase deficiency | Aspirin · primaquine · sulfonamides | {r:Hemolytic anemia} |
+| Abnormal heme synthesis | Barbiturates · sulfonamides | Porphyria |
+| Low plasma cholinesterase activity | Procaine 등 ester 국소마취제 | Local anesthetic toxicity |
+| Altered muscle calcium homeostasis | 휘발성 흡입마취제 · succinylcholine | Malignant hyperthermia |
+| Prolonged QT interval | Cisapride · 일부 항정신병·항부정맥약 | Torsades de pointes |
+# G6PD 결핍의 기전·분포
+- G6PD는 pentose phosphate pathway의 첫 단계 효소 — ribose와 {r:NADPH} 생성에 중요 · 적혈구는 이 경로가 유일한 NADPH 공급원이라, G6PD 활성↓ + 산화제 노출 → {r:용혈성 빈혈}.
+- G6PD 결핍 = 적혈구의 가장 흔한 효소 이상 · {r:X-linked recessive} · 동남아 1:50 · 지중해 1:10 · 아프리카계 남성 1:10 · 동형접합 여성도 드물지 않음.
+- 산화제로 작용하는 약이 많음 — definite: primaquine · sulfanilamide·sulfamethoxazole · dapsone · nitrofurantoin · {r:aspirin(acetanilide)} · nalidixic acid.
+- {n:aspirin이나 sulfonamide 같은 흔한 약도 산화제로 작용할 수 있음}.
+E: PG13 | 25년 객관식 "prilocaine으로 인한 methemoglobinemia가 더 심하게 나타날 수 있는 상태는?" → 5) {r:NADH-methemoglobin reductase 감소} — p.39 Table 3-5 "{r:NADH-methemoglobin reductase deficiency} — Benzocaine, prilocaine — Methemoglobinemia" ⚠ 함정: 보기에 cholinesterase 활성(ester 마취제 독성 — 같은 표 다른 행)·CYP2D6 활성이 섞임 · prilocaine의 methemoglobinemia 관련 효소는 NADH-methemoglobin reductase.
+F: 34, 35, 36, 37, 38, 39
+M: G6PD 결핍: 적혈구 최다 효소 이상 · {r:X-linked recessive} · NADPH 생성↓ → 산화제 약물에서 {r:용혈성 빈혈}
+M: Table 3-5 특이체질 반응: {r:NADH-methemoglobin reductase} 결핍 → methemoglobinemia / G6PD 결핍 → hemolytic anemia / plasma cholinesterase↓ → ester 마취제 독성 / 근육 Ca 항상성 → 악성 고열
+M: 산화제 약물: aspirin · primaquine · sulfonamides · dapsone · nitrofurantoin
+
+## Lidocaine/Prilocaine Methemoglobinemia | 아마이드 국소마취제의 methemoglobinemia · G6PD 결핍이면 더 취약 | 40-42 | lidocaine · prilocaine · methemoglobinemia
+> lidocaine과 prilocaine은 아마이드형 국소마취제인데 대사체가 산화제로 작용해 methemoglobinemia를 일으킬 수 있고, G6PD 결핍이 있으면 환원 능력이 떨어져 더 취약하다
+= Prilocaine·lidocaine = {r:amide형} 국소마취제 · 심각 부작용에 {r:methemoglobinemia} · {r:G6PD 결핍}·선천/특발성 methemoglobinemia면 약물 유발 methemoglobinemia에 더 취약(ORAQIX FDA 라벨)
+# Lidocaine/prilocaine and G6PD deficiency
+- Prilocaine·lidocaine = amide형 국소마취제 · 심각한 부작용으로 methemoglobinemia 포함.
+- US FDA 승인 ORAQIX(lidocaine·prilocaine 치주 겔) 라벨: {r:G6PD 결핍} 또는 선천·특발성 methemoglobinemia 환자는 약물 유발 methemoglobinemia에 더 취약.
+- 기전: prilocaine·lidocaine의 대사체(carboxylesterase→CYP2E1 경로의 o-toluidine·xylidine 유도체)가 산화제로 작용 → hemoglobin(Fe2+)을 산화 → methemoglobin(Fe3+).
+- 정상에서는 methemoglobin을 환원할 능력이 충분(NADH·NADPH-metHb reductase) · G6PD 결핍 시 NADPH 부족 → 환원 경로가 잘 안 돌아감.
+E: PG05 | 24년 객관식(선지 미복원) "Lidocaine induced methemoglobinemia와 연관된 것은?" → G6PD (추정) — p.40 ORAQIX 라벨 "patients with {r:G6PD deficiency} or congenital or idiopathic methemoglobinemia are more susceptible to drug-induced methemoglobinemia" ⚠ 함정: 선지 미복원 · 25판 해설 "G6PD deficiency를 가진 사람이 lidocaine induced methemoglobinemia에 더 취약하다는 것이 답으로 추정" · 25년 PG13(prilocaine → NADH-methemoglobin reductase)과 같은 표 다른 효소.
+F: 40, 41, 42
+M: Lidocaine·prilocaine: {r:amide형} 국소마취제 · 부작용 {r:methemoglobinemia}
+M: G6PD 결핍: NADPH 부족 → methemoglobin 환원 안 됨 → 약물 유발 methemoglobinemia에 더 취약(ORAQIX FDA 라벨)
+M: 기전: 대사체가 산화제 → Hb(Fe2+) → {r:metHb(Fe3+)} · 정상은 NADH·NADPH-metHb reductase로 환원
+
+## Carbamazepine and HLA Genotype | 삼차신경통에 쓰는 carbamazepine · HLA-B*15:02(SJS/TEN) · HLA-A*31:01(DRESS) | 43-46 | carbamazepine · HLA · SJS/TEN
+> 치과가 삼차신경통에 쓰는 carbamazepine은 과민반응이 피부에 나타나는데, HLA-B*15:02는 SJS/TEN과, HLA-A*31:01은 DRESS와 강하게 연관되어 특정 HLA 보유자에겐 대체 약을 권한다
+= Carbamazepine 과민반응: {r:HLA-B*15:02} = SJS/TEN(동남아 흔함) · {r:HLA-A*31:01} = DRESS·반점구진 발진(한국인 ~10%) → CPIC는 보유자에 대체 항경련제
+# Carbamazepine Therapy and HLA Genotype
+- Carbamazepine(Tegretol) = 뇌전증·양극성 장애·{r:삼차신경통(trigeminal neuralgia)} 통증 · 치과에서 사용 · bone marrow 독성도 있음.
+- 과민반응이 환자의 ~10%에서, 주로 피부 — 경미(반점구진 발진)부터 {r:SJS·TEN·DRESS}(생명 위협)까지 · SJS/TEN의 90%+가 치료 첫 몇 달에.
+- **SJS/TEN** = 피부·점막 소실을 동반하는 급성 치명적 피부반응 · 80%+가 약물 원인 · CD8+ 세포독성 림프구·Fas-Fas ligand 경로.
+  - 침범 체표면적: {r:<10% = SJS · 10~30% = overlapping · >30% = TEN}.
+# HLA 대립유전자와 권고
+- 과민반응 위험은 특정 {r:HLA} 대립유전자 보유 시 증가:
+  - {r:HLA-B*15:02} → carbamazepine 유발 {r:SJS/TEN}과 강하게 연관(동남아 흔함) · 빈도 >15% 홍콩·태국·말레이시아 · 한국·일본 1% 미만.
+  - {r:HLA-A*31:01} → SJS/TEN 위험 인자이기도 하나 {r:DRESS·반점구진 발진}에 더 강하게 연관 · 빈도 일본·북미 원주민 >15% · 한국·한족 ~10%.
+- CPIC: HLA-B*15:02 또는 HLA-A*31:01 보유자에는 carbamazepine·oxcarbazepine 대신 다른 항경련제.
+- FDA(2018) 라벨: HLA-B*15:02 양성이면 이득이 위험을 분명히 넘지 않는 한 사용 금지 · HLA-A*31:01 양성이면 이득·위험을 저울질.
+E: PG02 | 24·23·22년 객관식 "carbamazepine-induced SJS와 관련 있는 유전자는?" → 1) {r:HLA-B*15:02} — p.45 "The HLA-B*15:02 allele is strongly associated with carbamazepine-induced SJS/TEN ... in Southeast Asia" ⚠ 함정: 보기 CYP2C9·2C19·G6PD·SLCO1B1 · SJS/TEN = HLA-B*15:02 · (DRESS = HLA-A*31:01은 PG11).
+E: PG11 | 25년 객관식 "Carbamazepine 투여 시 DRESS와 같은 심각한 부작용을 나타내는 사람은?" → 3) {r:HLA-A 있는 사람} — p.45 "HLA-A*31:01 allele ... more strongly associated with DRESS and maculopapular exanthema" ⚠ 함정: SJS/TEN 강한 연관 = HLA-B*15:02(PG02) · DRESS = HLA-A*31:01 · 보기 CYP2C9·2D6·HLA-B·VKOR와 구별.
+F: 43, 44, 45, 46
+M: Carbamazepine: {r:삼차신경통}·뇌전증 · bone marrow 독성 · 과민반응 ~10%(피부) → SJS·TEN·DRESS
+M: HLA 짝: {r:HLA-B*15:02} = {r:SJS/TEN}(동남아) / {r:HLA-A*31:01} = {r:DRESS}·반점구진(한국인 ~10%)
+M: SJS/TEN 체표면적: {r:<10% SJS · 10~30% overlapping · >30% TEN} · CPIC = 보유자에 대체 항경련제

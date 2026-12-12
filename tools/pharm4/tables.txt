@@ -708,3 +708,66 @@ R: **에피네프린 함유 국소마취제** | 비선택적 β차단제 | β₂
 R: **아졸계 항진균제** | PPI · H₂ 차단제 | 위 pH 상승 → 흡수 감소 | 치료 실패 | 중간
 R: **독시사이클린** | 제산제 · 철분제 · 우유 | 킬레이트 형성 | 흡수 감소 → 치료 실패 | 중간
 N: 변형 대비: 실천 = 처방 전 복약력 확인 → 대체 약물(클래리스로마이신 대신 아지스로마이신·클린다마이신) · p.41은 26 수업에서 skip · 의도하지 않은 상호작용(p.7)과 겹치는 쌍 = 클래리스로마이신 + 콜히친 · 와파린 + NSAID · 미다졸람 + 아졸계 · 테트라사이클린 + 제산제
+
+#TBL 전체정리표 치과약물유전학 — 약물 ↔ 유전자·효소 ↔ 변이 결과 | k=PGX | sum=1 | src=[[PGX:5]] [[PGX:9]] [[PGX:11]] [[PGX:12]] [[PGX:17]] [[PGX:19]] [[PGX:20]] [[PGX:23]] [[PGX:25]] [[PGX:27]] [[PGX:30]] [[PGX:33]] [[PGX:39]] [[PGX:40]] [[PGX:45]]
+H: 주제 | 약물 | 유전자·효소 | 변이·표현형 결과 | ★ 시험
+R: **PK 세 유형** | — | PK·PD·ADR | PK 변이 = 가장 흔한 요인 / PD = 임상 사례 적음 / ADR = 유해반응 | —
+R: **전구약물 CYP2D6** | Codeine | CYP2D6 → morphine | PM = 진통 부족(피함) / UM = 독성·호흡억제 | {jb:PG07}
+R: **전구약물 CYP2D6** | Tramadol | CYP2D6 → O-desmethyltramadol | PM = 진통 부족 / UM = 독성(non-codeine opioid) | {jb:PG01}
+R: **무스카린 작용제** | Cevimeline | CYP2D6·3A3·3A4 | PM = 부작용 위험↑ / 주의 = 천식·COPD·궤양·위장/요로 폐색 | {jb:PG12}
+R: **항불안 BZD** | Diazepam | CYP3A4·CYP2C19 | CYP2C19 PM(동아시아 13-15%) = 대사↓ / 억제제 병용 = 진정 연장 | {jb:PG06}
+R: **NSAID** | Ibuprofen 등 | CYP2C9(*2·*3) | 활성↓ = GI 출혈 위험↑ → 저용량 | {jb:PG03} {jb:PG10}
+R: **수송체** | Simvastatin | SLCO1B1(OATP1B1) | 변이 = 간 섭취↓ → 혈중 농도↑ → 근병증 | {jb:PG04}
+R: **PD 표적** | Warfarin | CYP2C9 · VKORC1 · PROS1·PROC | CYP2C9*2·*3·VKORC1 G-1639A = 저용량 / 피부 괴사 = protein C/S | {jb:PG08}
+R: **PD 수용체** | 흡입마취제(sevoflurane) | RYR1 | 악성 고열(malignant hyperthermia) | {jb:PG09}
+R: **ADR 효소 결핍** | Benzocaine·prilocaine | NADH-methemoglobin reductase | 결핍 = methemoglobinemia | {jb:PG13}
+R: **ADR 효소 결핍** | Lidocaine·prilocaine · aspirin·sulfonamide | G6PD | 결핍 = methemoglobinemia · 용혈성 빈혈 | {jb:PG05}
+R: **ADR HLA** | Carbamazepine | HLA-B*15:02 · HLA-A*31:01 | B*15:02 = SJS/TEN / A*31:01 = DRESS | {jb:PG02} {jb:PG11}
+N: 강의 전체 흐름(PK → PD → ADR)과 '약물 ↔ 유전자·효소' 한 꼴 기출 13개가 다 걸림 — 표만 보고 짝을 외우면 대비됨.
+
+#TBL 총정리표 약물 ↔ 유전자·효소 짝 — 백정화 기출 한 꼴(보기 고르기 대비) | k=PGX | sum=1 | src=[[PGX:6]] [[PGX:11]] [[PGX:17]] [[PGX:20]] [[PGX:23]] [[PGX:25]] [[PGX:27]] [[PGX:30]] [[PGX:39]] [[PGX:45]]
+H: 약물 | 유전자·효소 | 한 줄 요지 | ★ 시험
+R: Codeine · Tramadol | CYP2D6 | 전구약물 → 활성 대사체 · PM 효과↓ | {jb:PG01} {jb:PG07}
+R: Cevimeline | CYP2D6 | 쇼그렌 구강건조 · PM 부작용↑ | {jb:PG12}
+R: Diazepam | CYP2C19(·CYP3A4) | 한국인 PM 많음 · 진정 연장 | {jb:PG06}
+R: NSAID(ibuprofen) | CYP2C9 | 활성↓ → GI 출혈 → 저용량 | {jb:PG03} {jb:PG10}
+R: Warfarin | CYP2C9 · VKORC1 | 저용량 / 피부 괴사 = protein C/S | {jb:PG08} {jb:PG10}
+R: Simvastatin | SLCO1B1 | 수송체 변이 → 근병증 | {jb:PG04}
+R: Sevoflurane | RYR1 | 악성 고열 | {jb:PG09}
+R: Lidocaine · prilocaine | G6PD · NADH-metHb reductase | methemoglobinemia | {jb:PG05} {jb:PG13}
+R: Carbamazepine | HLA-B*15:02 · HLA-A*31:01 | SJS/TEN / DRESS | {jb:PG02} {jb:PG11}
+N: 기출 13/13이 '이 약물의 유전자·효소는?' 한 꼴 — 약을 바꿔(PG01 tramadol ↔ PG10 warfarin) 또는 효소를 바꿔 물음 · 보기 고르기로 대비.
+
+#TBL CYP 효소별 대사 약물 비교 — 기질을 보고 효소 고르기 | k=PGX | src=[[PGX:11]] [[PGX:24]]
+H: 효소 | 기질(치과 관련) | 억제제 | 영향받는 반응 | ★ 시험
+R: CYP2C9 | warfarin · phenytoin · NSAIDs · tolbutamide | fluconazole · metronidazole | warfarin 항응고 · NSAID GI 출혈 | {jb:PG03} {jb:PG10}
+R: CYP2C19 | omeprazole · diazepam · clopidogrel | cimetidine · ketoconazole | omeprazole 궤양 반응 · 진정 연장 | {jb:PG06}
+R: CYP2D6 | codeine · tramadol · cevimeline · β차단제 | quinidine · fluoxetine | codeine·tramadol 효능 · cevimeline 부작용 | {jb:PG01} {jb:PG07} {jb:PG12}
+R: CYP3A4 | midazolam · statins · macrolides | ketoconazole · erythromycin · 자몽주스 | 진정·statin 농도 | —
+N: 같은 약이 두 효소에 걸리기도(diazepam CYP3A4·2C19 · simvastatin CYP3A4 + SLCO1B1 수송체) · 억제제 병용이 변이와 같은 효과.
+
+#TBL CYP 표현형 판정표 — PM·IM·NM·RM·UM | k=PGX | src=[[PGX:12]] [[PGX:14]]
+H: 표현형 | 대립유전자 조합 | 효소 활성 | 전구약물(codeine) 결과 | 활성약물(omeprazole) 결과
+R: **PM**(poor) | 무기능 둘(*2/*2, *4/*5) | 거의 없음 | 효과 부족 · 전구체 축적 | 활성약 축적 · 부작용 → 저용량
+R: **IM**(intermediate) | 정상 + 무기능/감소 · 감소 둘 | 감소 | 부분 효과 | 다소 축적
+R: **NM**(normal) | 정상 둘(*1/*1) | 정상 | 기대대로 | 기대대로
+R: **RM**(rapid) | 정상 + 증가(*1/*17) | 증가 | 빠른 효과 | 효과 다소↓
+R: **UM**(ultra-rapid) | 증가 둘 · 다수 복제(x N) | 과활성 | 좋은 효능·독성 위험 | 효과 부족 → 증량/서방정
+N: {r:PM}과 {r:UM}이 문제 · 전구약물과 활성약물에서 PM·UM 결과가 정반대 · '남은 칸'을 물어도 답이 되게.
+
+#TBL Table 3-5 특이체질 반응 짝 — 효소 결핍 ↔ 약물 ↔ 반응 | k=PGX | src=[[PGX:35]] [[PGX:39]]
+H: 유전 이상 | 약물 | 특이체질 반응 | ★ 시험
+R: NADH-methemoglobin reductase 결핍 | Benzocaine · prilocaine | Methemoglobinemia | {jb:PG13}
+R: G6PD 결핍 | Aspirin · primaquine · sulfonamides · (lidocaine·prilocaine) | Hemolytic anemia · Methemoglobinemia | {jb:PG05}
+R: Abnormal heme synthesis | Barbiturates · sulfonamides | Porphyria | —
+R: Low plasma cholinesterase 활성 | Procaine 등 ester 국소마취제 | Local anesthetic toxicity | —
+R: Altered muscle calcium 항상성 | 휘발성 흡입마취제 · succinylcholine | Malignant hyperthermia | {jb:PG09}
+R: Prolonged QT interval | Cisapride · 일부 항정신병·항부정맥약 | Torsades de pointes | —
+N: 25년 PG13은 NADH-metHb reductase 행 · 24년 PG05(lidocaine → G6PD)는 같은 표 다른 행 — 행을 바꿔 물음.
+
+#TBL Carbamazepine HLA 짝 — SJS/TEN vs DRESS | k=PGX | src=[[PGX:44]] [[PGX:45]]
+H: HLA 대립유전자 | 연관 반응 | 빈도 | ★ 시험
+R: **HLA-B*15:02** | SJS / TEN(강한 연관) | >15% 홍콩·태국·말레이시아 / 한국·일본 1% 미만 | {jb:PG02}
+R: **HLA-A*31:01** | DRESS · 반점구진 발진(더 강) · SJS/TEN 위험도 | 일본·북미 원주민 >15% / 한국·한족 ~10% | {jb:PG11}
+R: SJS/TEN 체표면적 | <10% SJS / 10-30% overlapping / >30% TEN | 약물 원인 80%+ | —
+N: 두 HLA를 맞바꿔 물음(PG02 B*15:02 → SJS · PG11 A*31:01 → DRESS) · CPIC = 보유자에 대체 항경련제.

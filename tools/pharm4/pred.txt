@@ -661,3 +661,48 @@ A: A 효과 또는 독성 · B 자몽주스 · C 흡연 · D 아졸계 · E 벤�
 @DI | t=짤 변형 · 새 교수 형식(빈칸) | pr=중 | b=DI16,DI02 | why=5년 전 기출 축(21 코데인+아세트아미노펜) · p.10 수치
 Q: 코데인은 중추 ( A ) 수용체에, 아세트아미노펜은 중추 COX·AM404 경로에 작용하여 진통 효과가 합산되는 ( B )작용을 낸다. 복합제의 함정을 막기 위해 FDA는 복합제 1회분당 아세트아미노펜을 ( C ) mg 이하로 제한한다.
 A: A μ-오피오이드 · B 상가 · C 325 — 상가작용(Additive effect) 1 + 1 = 2 "작용 기전이 서로 다른 두 약을 병용하여 효과는 더하고, 각각의 용량과 부작용은 낮추는 전략임" [[DI:10]] / 복합제의 함정 — 환자가 복합제 안의 아세트아미노펜을 인식하지 못하고 해열진통제를 따로 복용 → 하루 총량 초과 → 간독성 [[DI:10]] / 치과 급성 통증 — 이부프로펜 + 아세트아미노펜의 상가작용이 오피오이드 포함 요법보다 효과적 [[DI:10]]
+@PGX | t=객관식 | pr=상 | b=PG01,PG07 | why=직전 2년 짤 tramadol·codeine CYP2D6 축 변형
+Q: CYP2D6 ultra-rapid metabolizer(UM) 환자에게 codeine을 표준 용량으로 투여했을 때 나타날 수 있는 것으로 옳은 것은? ① morphine 생성이 적어 진통 효과가 없다 ② morphine이 과도하게 생성되어 호흡억제 위험이 크다 ③ codeine이 활성약물이라 대사와 무관하다 ④ tramadol로 대체하면 안전하다 ⑤ UM에서는 용량을 늘려야 효과가 난다
+A: 정답: ② / ② ○ · 전구약물 — codeine → CYP2D6 → {r:morphine}, UM은 morphine 과다 생성 → {r:호흡억제}(FDA: UM은 codeine 사용 금지) [[PGX:17]] / ① × = PM의 설명(morphine 부족·진통 없음) / ③ × codeine은 전구약물 / ④ × tramadol도 CYP2D6 대사라 대체 부적절(non-tramadol opioid) / ⑤ × UM은 금지, 증량 아님 [[PGX:15]]
+@PGX | t=객관식 | pr=상 | b=PG01 | why=직전 2년 짤 그대로 + 효소 바꾼 판(CYP2C9)
+Q: 다음 중 CYP2D6 poor metabolizer에서 치료효과가 감소하는 약물은? ① Warfarin ② Diazepam ③ Tramadol ④ Lidocaine ⑤ Carbamazepine
+A: 정답: ③ / ③ ○ · CYP2D6 전구약물 — PM이면 활성 대사체(O-desmethyltramadol) 생성 부족 → 진통 감소 [[PGX:19]] / ① × Warfarin = CYP2C9 / ② × Diazepam = CYP2C19·3A4 / ④ × Lidocaine = amide 대사·G6PD 관련 / ⑤ × Carbamazepine = HLA [[PGX:11]] / ⚠ 함정: 효소를 CYP2C9로 바꾸면 답이 Warfarin({jb:PG10})
+@PGX | t=객관식 | pr=상 | b=PG12 | why=25 탈 예시 쌍 쪽 p.20 cevimeline 주의 환자
+Q: Cevimeline 처방 시 유해반응 위험이 높아 주의해야 하는 환자가 아닌 것은? ① 천식 ② COPD ③ 소화성 궤양 ④ 위장관·요로 폐색 ⑤ 고혈압
+A: 정답: ⑤ / ⑤ ○(주의 대상 아님) — p.20 주의 환자 = CYP2D6 PM · {r:asthma, COPD, peptic ulcer, GI or urinary tract obstructions}, 고혈압은 목록에 없음 [[PGX:20]] / ①~④ × = 모두 주의 대상 / cf 식전 30분·하루 3번·M1·M3 작용제
+@PGX | t=객관식 | pr=상 | b=PG02,PG11 | why=25 탈 예시 쌍 쪽 p.45 HLA 짝 구별
+Q: Carbamazepine과 HLA 유전형의 연관으로 옳은 것은? ① HLA-B*15:02 — DRESS와 가장 강하게 연관 ② HLA-A*31:01 — SJS/TEN에만 연관 ③ HLA-B*15:02 — SJS/TEN과 강하게 연관, 동남아에 흔함 ④ 한국인은 HLA-B*15:02가 15% 이상이다 ⑤ CYP2C9 변이가 과민반응의 주원인이다
+A: 정답: ③ / ③ ○ · {r:HLA-B*15:02} = SJS/TEN 강한 연관 · 동남아 흔함 [[PGX:45]] / ① × DRESS·반점구진 = HLA-A*31:01 / ② × A*31:01은 DRESS에 더 강(SJS/TEN 위험도 있음) / ④ × 한국·일본은 B*15:02 1% 미만(A*31:01이 ~10%) / ⑤ × 과민반응은 HLA 연관 / ⚠ 함정: B*15:02 ↔ SJS/TEN, A*31:01 ↔ DRESS를 맞바꿈
+@PGX | t=객관식 | pr=상 | b=PG03,PG10 | why=직전 2년 짤 NSAID–CYP2C9
+Q: Ibuprofen 등 NSAID의 용량을 줄이거나 대체해야 하는 것과 관련된 CYP 효소는? ① CYP3A4 ② CYP2D6 ③ CYP2C19 ④ CYP2C9 ⑤ CYP2E1
+A: 정답: ④ / ④ ○ · NSAID = {r:CYP2C9} 대사 · 활성 감소(*2·*3) → GI 출혈 위험↑ → CPIC 저용량 [[PGX:25]] / ①~③·⑤ × = NSAID 대사 효소 아님 / cf 같은 효소가 warfarin·phenytoin도 대사(치료역 좁음)
+@PGX | t=객관식 | pr=상 | b=PG04 | why=25 짤 예시 쌍 쪽 p.26-28 simvastatin–SLCO1B1
+Q: Simvastatin 복용 중 근병증(myopathy) 위험이 커지는 경우로 옳지 않은 것은? ① SLCO1B1 변이 대립유전자 보유자 ② Erythromycin 등 CYP3A4 억제제 병용 ③ Azithromycin 병용 ④ SLCO1B1 521 CC 동형접합 ⑤ 저용량보다 80 mg 고용량
+A: 정답: ③ / ③ ○(위험 아님) — azithromycin은 CYP3A4를 억제하지 않음(erythromycin·clarithromycin과 달리) [[PGX:27]] / ① ○ SLCO1B1 변이 → 간 섭취↓ → 혈중 농도↑ / ② ○ CYP3A4 억제제 → 농도↑ / ④ ○ 521 CC → 근병증 1년 위험 15.25% / ⑤ ○ 80 mg에서 위험 특히↑ [[PGX:28]] / ⚠ 함정: azithromycin만 안전한 macrolide
+@PGX | t=객관식 | pr=상 | b=PG08,PG10 | why=25 짤 예시 쌍 쪽 p.31-33 warfarin 유전형
+Q: Warfarin의 약물유전학으로 옳지 않은 것은? ① CYP2C9가 S-warfarin을 대사한다 ② VKORC1:G-1639A는 저용량을 요구한다 ③ CYP2C9*2·*3는 출혈 위험을 높인다 ④ 피부 괴사는 protein C·protein S 유전자와 관련된다 ⑤ warfarin은 치료역이 넓어 유전 변이 영향이 작다
+A: 정답: ⑤ / ⑤ ○(틀림) — warfarin은 {r:치료역이 매우 좁아} 유전 변이 영향이 큼 [[PGX:33]] / ① ○ CYP2C9 = S-warfarin(R보다 3-5배 강함) / ② ○ VKORC1 발현↓ → 저용량 / ③ ○ *2·*3 출혈·초기 저용량 / ④ ○ 피부 괴사 = {r:protein C(PROC)·protein S(PROS1)} [[PGX:9]] / ⚠ 함정: VKORC1은 표적(PD), CYP2C9는 대사(PK)
+@PGX | t=객관식 | pr=상 | b=PG06 | why=직전 2년 축 한국인 CYP2C19 PM
+Q: 한국인(동아시아인)에서 poor metabolizer 비율이 가장 높은 CYP 효소는? ① CYP2D6 ② CYP2C19 ③ CYP3A4 ④ CYP2C9 ⑤ CYP2E1
+A: 정답: ② / ② ○ · 동아시아 CYP2C19 PM {r:약 13-15%}(p.13 표 15%) → diazepam 등 대사↓ [[PGX:23]] / ① × CYP2D6 PM은 동아시아 1%로 적음 / ③~⑤ × 표에 PM 비율 제시 없음·낮음 [[PGX:13]]
+@PGX | t=객관식 | pr=상 | b=PG13,PG05 | why=25 탈 예시 쌍 쪽 p.39 methemoglobinemia 표
+Q: Prilocaine 투여 시 methemoglobinemia가 더 심하게 나타날 수 있는 상태는? ① CYP2D6 활성 증가 ② 혈청 cholinesterase 활성 증가 ③ NADH-methemoglobin reductase 결핍 ④ CYP3A4 유도 ⑤ VKORC1 변이
+A: 정답: ③ / ③ ○ · Table 3-5 {r:NADH-methemoglobin reductase deficiency} — Benzocaine·prilocaine → Methemoglobinemia [[PGX:39]] / ② × cholinesterase 활성 감소 = ester 마취제 독성(같은 표 다른 행) / ①·④·⑤ × 관련 없음 / ⚠ 함정: lidocaine Met-Hb는 G6PD({jb:PG05}) — 같은 표 다른 효소
+@PGX | t=객관식 | pr=중 | b= | why=표현형 PM·UM 전구/활성 결과(p.12-14)
+Q: CYP 표현형에 따른 약물 반응으로 옳은 것은? ① 전구약물에서 PM은 효과가 과도하다 ② 활성약물(omeprazole)에서 PM은 약물이 축적되어 저용량이 필요하다 ③ UM은 모든 약에서 효과가 증가한다 ④ NM은 효소 기능이 없다 ⑤ IM은 정상 대립유전자 두 개를 가진다
+A: 정답: ② / ② ○ · 활성약물은 PM에서 {r:축적·부작용} → 저용량 [[PGX:14]] / ① × 전구약물 PM은 효과 부족 / ③ × 전구약물 UM은 독성, 활성약물 UM은 효과↓ / ④ × NM = 정상 둘 / ⑤ × 정상 둘은 NM(IM은 감소 조합) [[PGX:12]]
+@PGX | t=객관식 | pr=중 | b= | why=CYP 기질 고르기(p.11·24)
+Q: 다음 중 CYP2C19가 대사하는 약물로 옳은 것은? ① codeine ② diazepam ③ warfarin ④ cevimeline ⑤ simvastatin
+A: 정답: ② / ② ○ · Diazepam = {r:CYP2C19}·CYP3A4 대사 [[PGX:24]] / ①·④ × codeine·cevimeline = CYP2D6 / ③ × warfarin = CYP2C9·VKORC1 / ⑤ × simvastatin = CYP3A4·SLCO1B1 수송체 [[PGX:11]]
+@PGX | t=객관식 | pr=중 | b=PG05 | why=G6PD 결핍 특징·산화제 약물(p.35-38)
+Q: G6PD 결핍에 대한 설명으로 옳지 않은 것은? ① 적혈구의 가장 흔한 효소 이상이다 ② X-linked recessive로 유전된다 ③ NADPH 생성이 늘어 산화 스트레스에 강하다 ④ aspirin·sulfonamide 등 산화제 약물에서 용혈이 일어난다 ⑤ 동남아·지중해·아프리카계에 흔하다
+A: 정답: ③ / ③ ○(틀림) — G6PD 결핍은 {r:NADPH 생성↓} → 산화 스트레스에 취약(용혈) [[PGX:36]] / ① ○ 적혈구 최다 효소 이상 / ② ○ X-linked recessive / ④ ○ 산화제 약물 용혈 / ⑤ ○ 동남아 1:50 등 [[PGX:37]] [[PGX:38]]
+@PGX | t=객관식 | pr=중 | b=PG02 | why=SJS/TEN 체표면적 분류(p.44)
+Q: Stevens-Johnson syndrome(SJS)와 toxic epidermal necrolysis(TEN)의 침범 체표면적 구분으로 옳은 것은? ① SJS는 30% 이상이다 ② TEN은 10% 미만이다 ③ SJS는 10% 미만, TEN은 30% 초과이다 ④ overlapping은 50% 이상이다 ⑤ 약물 원인은 10% 미만이다
+A: 정답: ③ / ③ ○ · {r:<10% = SJS · 10-30% = overlapping · >30% = TEN} [[PGX:44]] / ①·② × 거꾸로 / ④ × overlapping = 10-30% / ⑤ × 약물 원인 80%+ / cf CD8+ 세포독성 림프구·Fas-Fas ligand 경로
+@PGX | t=객관식 | pr=중 | b= | why=세 유형 PK·PD·ADR 강의 앞부분(p.5)
+Q: 유전 변이가 약물치료에 영향을 미치는 세 유형 중 '가장 흔하고 잘 밝혀진' 것은? ① PD variation ② PK variation ③ ADR variation ④ HLA variation ⑤ 수송체 변이만
+A: 정답: ② / ② ○ · {r:PK 변이}(대사 효소·수송체) = 가장 흔한 요인·가장 잘 밝혀짐 [[PGX:5]] / ① × PD는 임상 사례 적음 / ③ × ADR는 유해반응 / ④·⑤ × PK의 일부 / cf 세 유형 = PK·PD·ADR
+@PGX | t=객관식 | pr=하 | b= | why=도입 CPIC·germline 개론(p.2-4) — 신호 약함
+Q: 약물유전학과 CPIC에 대한 설명으로 옳지 않은 것은? ① CPIC는 유전형별 처방 가이드라인을 만든다 ② CPIC는 germline(유전) 변이를 다룬다 ③ Pharmacogenomics는 유전체 전체 수준을 본다 ④ CPIC는 주로 종양의 somatic 변이를 다룬다 ⑤ 우리나라는 약물유전정보를 drug labeling에 직접 넣지는 않는다
+A: 정답: ④ / ④ ○(틀림) — CPIC는 {r:germline}(유전) 변이 · somatic(종양)은 아님 [[PGX:3]] / ①·②·③ ○ / ⑤ ○ 식약처 '의약품안전나라'에 있으나 라벨 직접 반영은 아님 [[PGX:4]]

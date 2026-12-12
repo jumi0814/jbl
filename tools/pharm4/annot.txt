@@ -1177,7 +1177,13 @@ A: 일치 — 정답 요지 "potentiation": p.12 증강작용(Potentiation) 0 + 
 A: 보강 — 이전 자료 "Potentiation: Penicillin + β-lactamase inhibitors · Site of cleavage by bacterial penicillinase". [[DI5:6]]
 M: 변형 대비: 25년 공통 보기 10개 — 결과 축 Additive effect · Synergism · Potentiation / 길항 4 Chemical · Physiological · Pharmacodynamic · Pharmacokinetic antagonism / 기전 축 Pharmaceutical · Pharmacokinetic · Pharmacodynamic interaction / 같은 원리의 다른 약 = 술박탐·타조박탐·아비박탐. [[DI:9]] [[DI:12]]
 N: 25·21년 같은 쌍(25 = 26판 2025년 칸 2번 · 괄호 (25) · 공통 보기 10개 / 21 = 24판 2021년 칸 4번 'Penicillin + beta-lactamase inhibitor 상호작용') · JB 앞면 = 26판(front=26 — 25년 글) · 21년 글은 '이전 출제 꼴' — 답 같음.
-@PG04 | v=na | lec=PGX | front=26
+@PG04 | v=ok | lec=PGX:27 | rel=PG10 | front=26
+K: 정답: 1), 2) — simvastatin 근병증 위험 = {r:CYP3A4 억제제(erythromycin) 병용} · {r:SLCO1B1 variant allele carriers}.
+K: ⚠ 함정: 24판 답은 '?'(객관식 선지 미복원) · 25판 앞면(복원 미흡으로 학습부가 선지 구성)이 '1),2)' — SLCO1B1 521 CC에서 근병증 크게 증가.
+A: 일치 — 정답 요지 "1), 2)": p.27 "Simvastatin is primarily metabolized via CYP3A4 and CYP2C8 → {r:CYP3A4 inhibitors such as erythromycin and clarithromycin} (but not azithromycin) may increase the plasma concentration of statins" · "The CPIC guidelines recommend lower simvastatin doses or use of an alternative statin in {r:SLCO1B1 variant allele carriers}." [[PGX:27]]
+A: 보강 — p.28 GWAS "521 CC homozygotes"에서 근병증 1년 위험 {r:15.25%}(TT 0.34%) · C 대립유전자당 odds ratio 4.3 · CC 17.4. [[PGX:28]]
+M: 슬라이드 27 FDA 표: Simvastatin · SLCO1B1 · 521 TC 또는 521 CC → 전신 농도·근병증 위험↑ · 80 mg에서 특히↑. [[PGX:27]]
+N: 25·24년 출제(짤 — 25판 칸 5번 (25,24) · 24판 선지 미복원) · JB 앞면 = 26판 2025년 칸 5번(front=26 — 2025 글).
 @DS32 | v=ok | lec=DS:16 | rel=DS02,DS07,DS12
 K: 정답: 4) Bis-biguanide는 소독, 가글에 사용되며, 전자가 후자보다 높은 농도 — 술전·손 소독 {r:4%} > Mouthwash {r:0.12%}(p.16).
 K: ⚠ 함정: 오답 4개 = 제제마다 한 문장 뒤집기 — 손소독 = antiseptic(살아있는 조직) · 알코올 60-70% · iodine fungicidal · ZOE 진정 = eugenol.
@@ -1291,7 +1297,7 @@ N: 25년 새 문항(26판 2025년 칸 3번 · 괄호 (25) · '(객관식, 답 �
 K: 정답: 목화씨 — "Gossypol: {r:목화씨 종자}에서 유래한 독성물질"(p.46).
 A: 일치 — 정답 요지 "목화씨": p.46 Male contraceptives "Gossypol: 목화씨 종자에서 유래한 독성물질로 정세관 상피를 파괴하나 고환의 내분비작용을 손상하지는 않는다. 과거 중국에서 남성피임제로 사용되었음. … {r:Hypokalemia}가 주요 유해작용". [[HOR:46]]
 N: 25년 새 문항(26판 2025년 칸 8번 · 괄호 (25)) — 8-1번 = {jb:SX05}(24,23,22 '목화씨 유래의 독성 물질은?' → gossypol)의 거꾸로 묻기 · 부작용 꼴은 {jb:SX21}.
-@PG10 | v=ok | lec=PGX:11 | rel=PG01,PG08
+@PG10 | v=ok | lec=PGX:11 | rel=PG01,PG08 | front=26
 K: 정답: 1) Warfarin — Table 7-3 CYP2C9 = "Tolbutamide, {r:warfarin}, phenytoin, nonsteroidal anti-inflammatory" · "Anticoagulant effect of warfarin".
 K: ⚠ 함정: 같은 보기로 CYP2D6 PM을 물은 짤 {jb:PG01}(답 Tramadol) — 26판 '(짤의 변형)'.
 A: 일치 — 정답 요지 "1)": p.11 Table 7-3 "CYP2C9 — Tolbutamide, warfarin, phenytoin, nonsteroidal anti-inflammatory — Anticoagulant effect of warfarin". [[PGX:11]]
@@ -1453,3 +1459,53 @@ A: 보강 — 이전 자료 표 '2023년 시험문제' "아래 Drug A와 Drug B�
 M: 슬라이드 33: 약동학 한눈에 정리 — 제제학적 젠타마이신 + 앰피실린 · 흡수 아졸계 + PPI·독시사이클린 + 우유·제산제 · 분포 와파린 + NSAID·디곡신 + 클래리스로마이신 · 대사 미다졸람 + 클래리스로마이신·와파린 + 리팜핀 · 배설 MTX + NSAID·리튬 + NSAID. [[DI:33]]
 M: 변형 대비: 26 표의 다른 쌍으로 같은 꼴 — 메트포르민 + 시메티딘(OCT2 → 젖산산증) · 디곡신 + 클래리스로마이신(신장 P-당단백 → 중독) · 미다졸람 + 아졸계(CYP3A4 → 과도한 진정) · 독시사이클린 + 우유(킬레이트 → 치료 실패). [[DI:32]] [[DI:41]]
 N: 21년 6번(괄호 없음 · '그림 문항 — 표 미복원') · 해설 "위 형식의 표는 올해 수업자료 8, 12, 18, 22, 25페이지" = 221124 백정화 자료 쪽.
+@PG01 | v=ok | lec=PGX:19 | rel=PG07,PG10
+K: 정답: 3) Tramadol — CYP2D6가 활성 대사체로 바꿔야 듣는 {r:전구약물}이라, PM이면 {r:진통 효과 감소}.
+K: ⚠ 함정: 보기 Warfarin·Lidocaine·Diazepam·Carbamazepine은 CYP2D6 전구약물이 아님 · tramadol만 해당.
+A: 일치 — 정답 요지 "3)": p.19 CPIC "CYP2D6 PM: {r:Avoid tramadol} use because of possibility of diminished analgesia. If opioid use is warranted, consider a {r:non-codeine} option." [[PGX:19]]
+A: 보강 — p.18 "CYP2D6 converts tramadol to the active metabolite {r:O-desmethyltramadol}, up to 6 times more potent" · PM이면 활성 대사체 생성 부족. [[PGX:18]]
+M: 변형 대비: 같은 보기로 효소를 CYP2C9로 바꾸면 답 Warfarin({jb:PG10}) · 약을 codeine으로 바꾸면 단답({jb:PG07}). [[PGX:11]] [[PGX:17]]
+N: 24·23·22·21년 출제(짤 — 24·23판 괄호 (24,23,22)) · JB 앞면 = 26판 2024년 칸 1번(가장 최신 판) · 21년 글은 소문자 표기만 다름.
+@PG02 | v=ok | lec=PGX:45 | rel=PG11
+K: 정답: 1) HLA-B*15:02 — carbamazepine 유발 {r:SJS/TEN}과 강하게 연관(동남아 흔함).
+K: ⚠ 함정: DRESS·반점구진 발진 = {r:HLA-A*31:01}({jb:PG11}) · SJS/TEN = HLA-B*15:02.
+A: 일치 — 정답 요지 "1)": p.45 "The {r:HLA-B*15:02} allele is strongly associated with carbamazepine-induced SJS/TEN in populations where this allele is most common, such as in Southeast Asia." [[PGX:45]]
+A: 보강 — 보기 CYP2C9·2C19·G6PD·SLCO1B1은 carbamazepine 과민반응과 무관 · HLA-B*15:02 빈도 한국·일본 1% 미만. [[PGX:45]]
+M: 슬라이드 43-44: carbamazepine = 삼차신경통·뇌전증 · 과민반응 ~10% · SJS <10% · overlapping 10-30% · TEN >30%. [[PGX:43]] [[PGX:44]]
+N: 24·23·22년 출제(짤) · 괄호 (24,23)이나 24판 2023 칸엔 SJS 없고 22 칸에 있음 → 배지 24·23·22 · JB 앞면 = 26판 2024년 칸 2번.
+@PG03 | v=ok | lec=PGX:25 | rel=PG10
+K: 정답: 4) CYP2C9 — NSAIDs는 {r:CYP2C9}가 대사 · 활성 감소 시 {r:GI 출혈} 위험↑ → 저용량.
+K: ⚠ 함정: 보기 CYP3A4·2D6·2C19·2E1 · NSAID(ibuprofen) 대사 효소는 CYP2C9.
+A: 일치 — 정답 요지 "4)": p.25 "Decreased CYP2C9 activity may increase the risk for GI bleeding and other adverse events particularly for NSAIDs with a longer half-life, such as celecoxib, flurbiprofen, {r:ibuprofen}, meloxicam, and piroxicam" · "The CPIC recommends initiating a {r:lower dose}." [[PGX:25]]
+M: 슬라이드 25: 흔한 변이 {r:*2·*3}(기능 감소 SNP) · ~30% White · ~6% Black · {r:6-8% Asian}. [[PGX:25]]
+N: 25·24년 출제(짤 — 25판 칸 3번 (25)) · JB 앞면 = 26판 2025년 칸 3번.
+@PG05 | v=part | lec=PGX:40 | rel=PG13
+K: 정답: G6PD (추정 — 24판 선지 미복원) — {r:G6PD 결핍}이면 lidocaine 유발 methemoglobinemia에 더 취약.
+K: ⚠ 함정: 25판 PG13(prilocaine → NADH-methemoglobin reductase)과 같은 Table 3-5의 다른 효소 — 이 문항은 G6PD.
+A: 부분 일치 — 정답 요지 "G6PD": p.40 ORAQIX 라벨 "patients with {r:G6PD deficiency} or congenital or idiopathic methemoglobinemia are more susceptible to drug-induced methemoglobinemia" · 선지 미복원이라 25판 해설도 'G6PD로 추정'. [[PGX:40]]
+M: 슬라이드 41-42: 대사체가 산화제 → Hb(Fe2+) → metHb(Fe3+) · G6PD 결핍 시 NADPH 부족으로 환원 경로가 안 돎. [[PGX:41]] [[PGX:42]]
+N: 24년 출제(탈 · 객관식 선지 미복원) · JB 앞면 = 26판 2024년 칸 5번.
+@PG06 | v=ok | lec=PGX:23 | rel=PG01
+K: 정답: 2) CYP2C19 — 한국인(동아시아인)에서 {r:CYP2C19 PM}이 많음(약 13-15%).
+K: ⚠ 함정: 보기 CYP2D6·2C19 등 번호만 바꾼 5개 · CYP2D6 PM은 동아시아 1%로 적음.
+A: 일치 — 정답 요지 "2)": p.23 "approximately ... {r:13-15% East Asians} ... reduced or absent CYP2C19 (PM)" · p.13 표 동아시아 CYP2C19 PM {r:15%}. [[PGX:23]]
+A: 보강 — p.13 표: CYP2D6 PM은 East Asian 1% · Black 2% · White 6%로 적고, CYP2C19 PM이 동아시아에 많음. [[PGX:13]]
+M: 슬라이드 21-22: diazepam = CYP3A4·CYP2C19 대사 · 억제제(cimetidine·omeprazole 등)와 병용 시 진정 연장. [[PGX:21]] [[PGX:22]]
+N: 23년 출제(탈) · JB 앞면 = 26판 2023년 칸 1번 · JB 해설 쪽 24판 p.20 → 25 자료 p.23,25.
+@PG07 | v=ok | lec=PGX:17 | rel=PG01,PG12
+K: 정답: Avoid codeine — CYP2D6 PM이면 morphine 생성 부족으로 {r:진통 부족} → codeine 피함.
+K: ⚠ 함정: PG01(tramadol)과 같은 CYP2D6 PM 쪽을 약만 바꿔 단답으로 물음.
+A: 일치 — 정답 요지 "Avoid codeine": p.17 FDA "CYP2D6 PM: {r:Avoid codeine} use because of possibility of diminished analgesia. If opioid use is warranted, consider a {r:non-tramadol} option." [[PGX:17]]
+M: 슬라이드 15-16: codeine → CYP2D6 → morphine(활성) · UM 증례(NEJM 2004) morphine {r:80 μg/L}(정상 1-4). [[PGX:15]] [[PGX:16]]
+N: 23년 출제(탈 · 단답) · JB 앞면 = 26판 2023년 칸 2번.
+@PG08 | v=part | lec=PGX:9
+K: 정답: protein C (PROC) 또는 protein S (PROS1) — warfarin 투여 중 피부 괴사와 연관된 유전자.
+K: ⚠ 함정: 피부 괴사 기전 설명(thrombophilic history·heparin 미병용)은 25 덱에 없고, 유전자 이름만 p.9 바이오마커 표 Warfarin 행에 — v=part.
+A: 부분 일치 — 정답 요지 "protein C/S": p.9 Table 1 Warfarin(Hematology) 바이오마커 = CYP2C9, VKORC1, {r:PROS1}, {r:PROC} · 피부 괴사와의 연관 설명은 JB 해설(221201 백정화 p.46)에만. [[PGX:9]]
+M: 25 필기(p.9): "{n:PROS1·PROC는 protein S·protein C를 incoding하는 유전자 · warfarin 투여 초기 pro-coagulant state와 관련 · therapeutic index가 매우 좁은 약물}". [[PGX:9]]
+N: 22년 출제(탈 · 단답 · 괄호 없음) · JB 앞면 = 24판 2022년 칸 3번(25판에 없음).
+@PG09 | v=part | lec=PGX:30
+K: 정답: 3) sevoflurane — RYR1(ryanodine receptor)은 흡입마취제의 {r:악성 고열}과 연관.
+K: ⚠ 함정: JB 해설 "RYR1은 sevoflurane의 malignant hyperthermia와 관련 · '유전자를 매개로 만든 약물'은 아님 — 복원이 정확하지 않은 듯" · 문항 표현이 부정확(v=part).
+A: 부분 일치 — 정답 요지 "3)": p.30 Table 7-3 "Ryanodine receptor ({r:RYR1}) — General anesthetics — {r:Malignant hyperthermia}" · 보기 diazepam·cevimeline·erythromycin·lidocaine prilocaine 중 흡입마취제는 sevoflurane. [[PGX:30]]
+N: 22년 출제(탈 · 괄호 없음) · JB 앞면 = 24판 2022년 칸 4번.
