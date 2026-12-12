@@ -1,5 +1,5 @@
 #LEC PGX | 치과약물유전학 | 백정화 | 25 | 251211_백정화_치과약물유전학 (25년도, 46쪽 — 26 자료 대기) | 46
-@TIP 직전 2년(25·24) JB 먼저 — tramadol·carbamazepine이 해마다 나온 짤 · 모두 '이 약물의 유전자·효소는?' 한 꼴 5지 → 예시 쌍(codeine·cevimeline–CYP2D6 · diazepam–CYP2C19 · NSAID–CYP2C9 · simvastatin–SLCO1B1 · warfarin–VKORC1 · lidocaine–G6PD · carbamazepine–HLA)을 짝으로 외우기 → 표현형 PM·UM이면 효과가 어떻게 되나
+@TIP 직전 2년(25·24) JB 먼저 — tramadol·carbamazepine이 해마다 나온 짤 · 모두 '이 약물의 유전자·효소는?' 한 꼴 5지 → 예시 쌍(약물 ↔ 유전자 짝)을 외우고, 표현형 PM·UM이면 효과가 어떻게 되나
 @UPD 25 자료 임시 — 26 수업 뒤 26 기준으로 다시(251211_백정화_치과약물유전학)
 ! 25년도 자료(251211 백정화 · 46쪽) 기준 임시 정리본 — 백정화 교수님 수업은 학기 끝(251211 '(예정)')이라 26년 자료가 아직 없다(26 수업 261210·261217 '(예정)'). 26 자료가 오면 26 기준으로 전면 개편한다.
 ! 표지 "PHARMACOGENOMICS · 임상치과약물치료학(2025-12-11)". 짜임: 개인차·PGx 정의·CPIC(p.2-4) → 세 유형 PK·PD·ADR(p.5) → FDA PGx 바이오마커 표(p.6-9) → PK 변이(간지 p.10 · Table 7-3 p.11 · 표현형 PM~UM p.12 · 민족별 분포 p.13-14) → CYP2D6 전구약물 codeine·tramadol·cevimeline(p.15-20) → CYP2C19 diazepam(p.21-24) → CYP2C9 NSAIDs(p.25) → 수송체 SLCO1B1·simvastatin(p.26-28) → PD 변이(간지 p.29 · Table 7-3 p.30 · warfarin p.31-33) → ADR 변이(간지 p.34 · G6PD p.35-39) → lidocaine/prilocaine methemoglobinemia(p.40-42) → carbamazepine–HLA(p.43-46).
@@ -61,7 +61,7 @@ M: warfarin 피부 괴사: protein C(PROC)·protein S(PROS1) 유전자 — thera
 - Table 7-3 — CYP 효소별 대사 약물·영향받는 반응:
 | CYP | 대사 약물(예) | 영향받는 반응 |
 | CYP2C9 | Tolbutamide · warfarin · phenytoin · NSAIDs | {r:warfarin의 항응고 효과} |
-| CYP2C19 | omeprazole · diazepam · voriconazole · clopidogrel · phenytoin | omeprazole의 궤양 반응 · clopidogrel 후 심혈관 사건 |
+| CYP2C19 | mephenytoin · omeprazole · voriconazole · clopidogrel · phenytoin | omeprazole의 궤양 반응 · clopidogrel 후 심혈관 사건 |
 | CYP2D6 | β 차단제 · 항우울제 · 항정신병약 · codeine · tamoxifen · atomoxetine | codeine 효능 · tamoxifen 후 유방암 재발 · 지연성 운동이상 |
 | CYP3A4/3A5/3A7 | macrolides · cyclosporine · tacrolimus · midazolam · statins | tacrolimus 면역억제 효능 |
 | Dihydropyrimidine dehydrogenase | fluorouracil · capecitabine | 5-FU 독성 |
@@ -91,14 +91,14 @@ F: 10, 11, 12, 13, 14
 M: 표현형: {r:PM}(무기능 둘 — 효소 거의 없음) · IM(감소) · NM(정상 둘) · RM(정상+증가) · {r:UM}(증가 둘·다수 복제) / PM·UM이 문제
 M: PM·UM 결과: 전구약물(codeine)이면 PM 효과↓·UM 독성↑ / 활성약물(omeprazole)이면 PM 축적·부작용 · UM 효과↓
 M: 분포: {r:CYP2C19 PM 동아시아 15%}(활성약 효과↑) · CYP2D6 PM White 6% · CYP2C19 RM/UM White·Black 40~45%
-M: Table 7-3 CYP: 2C9 = {r:warfarin}·phenytoin·NSAIDs(warfarin 항응고) / 2C19 = omeprazole·diazepam·clopidogrel / 2D6 = codeine·tamoxifen·β차단제 / 3A4 = macrolides·midazolam·statins
+M: Table 7-3 CYP: 2C9 = {r:warfarin}·phenytoin·NSAIDs(warfarin 항응고) / 2C19 = omeprazole·clopidogrel·phenytoin / 2D6 = codeine·tamoxifen·β차단제 / 3A4 = macrolides·midazolam·statins
 
 @G ③ CYP2D6 전구약물 — codeine·tramadol·cevimeline
 ## CYP2D6 Prodrugs — Codeine and Tramadol | 전구약물의 교과서 사례 · PM은 효과 없음 · UM은 호흡억제 | 15-19 | codeine · tramadol · 전구약물
 > codeine과 tramadol 모두 CYP2D6가 활성 대사체(morphine · O-desmethyltramadol)로 바꿔야 듣는 전구약물이라, PM은 진통이 안 되고 UM은 과량이 되어 호흡억제·사망까지 간다
 = Codeine → CYP2D6 → {r:morphine}(활성) · Tramadol → CYP2D6 → {r:O-desmethyltramadol}(활성 · 최대 6배 강함) → PM 진통 실패 · UM 독성(호흡억제)
 # Codeine과 CYP2D6
-- Codeine = 흔히 쓰는 opioid · 반드시 {r:morphine}으로 대사되어야 효과 — morphine에서 methyl기 하나를 뗀 구조가 codeine.
+- Codeine = 흔히 쓰는 opioid · 반드시 {r:morphine}으로 대사되어야 효과 — codeine은 morphine에 methyl기 하나를 붙인 구조.
 - **PM**에서는 상대적으로 무효(morphine 생성 부족), **UM**에서는 표준 용량에도 호흡억제.
 - 증례(N Engl J Med 2004): 62세 남성 폐렴에 codeine 25 mg tid → 4일 뒤 의식 저하 · 혈장 morphine {r:80 μg/L}(정상 1-4) · CYP2D6 genotyping = {r:UM}.
 # Tramadol과 CYP2D6
@@ -181,24 +181,26 @@ M: 반감기 긴 NSAID: celecoxib · flurbiprofen · {r:ibuprofen} · meloxicam 
 - SLCO1B1 = organic anion transporting polypeptide 1B1(OATP1B1) · 간세포에 있어 혈액의 화합물을 간으로 옮겨 청소되게 함.
 - {n:transporter가 제 역할을 못 하면 혈중 농도가 지속적으로 높아짐}.
 # Simvastatin Therapy and SLCO1B1 Genotype
-- Simvastatin = 경구 HMG-CoA 환원효소 억제제 · 지질 저하·심혈관 관리 · 주로 {r:CYP3A4·CYP2C8} 대사.
+- Simvastatin = 경구 HMG-CoA 환원효소 억제제 · 지질 저하·심혈관 관리 · 주로 {r:CYP3A4·CYP2C6} 대사.
 - CYP3A4 억제제(erythromycin·clarithromycin, 단 azithromycin은 아님) → 혈장 농도↑ → 유해반응 위험↑.
 - 근골격 유해반응: 경미한 근육통~{r:횡문근융해(rhabdomyolysis)}.
 - CPIC: SLCO1B1 변이 대립유전자 보유자에게 simvastatin {r:저용량} 또는 다른 statin.
 - FDA 표: Simvastatin · SLCO1B1 · 521 TC 또는 521 CC(중간·저기능 수송체) → 전신 농도·근병증 위험↑ · 80 mg에서 위험이 더 큼.
-- GWAS(NEJM 2008): rs4149056(521 T→C · exon 6 Val174Ala · 12번 염색체) · {r:521 CC}에서 1년 근병증 위험 15.25%(TT 0.34%) · C 대립유전자당 odds ratio 4.3 · CC는 17.4.
+- genomewide study(N Engl J Med 2008): rs4149056(521 T→C · exon 6 Val174Ala · 12번 염색체) · {r:521 CC}에서 1년 근병증 위험 15.25%(TT 0.34%) · C 대립유전자당 odds ratio 4.3 · CC는 17.4.
 E: PG04 | 25·24년 객관식(복원 미흡·학습부 선지 구성) "Simvastatin 복용과 관련하여 myopathy 위험이 있는 경우" → 1) {r:CYP3A4 억제제(erythromycin) 병용} · 2) {r:SLCO1B1 variant allele carriers} — p.27 "CYP3A4 inhibitors such as erythromycin ... may increase the plasma concentration" · "lower simvastatin doses ... in SLCO1B1 variant allele carriers" ⚠ 함정: 24판 답 '?'(선지 미복원) · 25판 앞면 답 = 1), 2)(front=26) · SLCO1B1 521 CC에서 근병증 크게 증가.
 F: 26, 27, 28
 M: SLCO1B1: {r:OATP1B1} 간 섭취 수송체 · 변이 → statin 혈중 농도↑ → {r:근병증}(근육통~횡문근융해)
-M: Simvastatin: {r:CYP3A4·CYP2C8} 대사 · CYP3A4 억제제(erythromycin·clarithromycin, azithromycin 아님) → 농도↑ · CPIC = 저용량/대체
-M: GWAS: rs4149056(exon 6 · 12번 염색체) · {r:521 CC} 근병증 위험 15.25% · 80 mg에서 특히↑
+M: Simvastatin: {r:CYP3A4·CYP2C6} 대사 · CYP3A4 억제제(erythromycin·clarithromycin, azithromycin 아님) → 농도↑ · CPIC = 저용량/대체
+M: genomewide study: rs4149056(exon 6 · 12번 염색체) · {r:521 CC} 근병증 위험 15.25% · 80 mg에서 특히↑
 
 ## PD Variation — Warfarin and Receptors | PD 변이 · warfarin CYP2C9·VKORC1 · 수용체 RYR1 | 29-33 | warfarin · VKORC1 · RYR1
 > PD 변이는 임상 사례가 많지 않고 그나마 warfarin이 대표인데, S-warfarin을 대사하는 CYP2C9와 비타민 K 재순환을 막는 표적 VKORC1의 변이가 용량과 출혈 위험을 좌우한다
 = Warfarin = {r:CYP2C9}(S-warfarin 대사 · *2·*3이면 저용량) + 표적 {r:VKORC1}(G-1639A면 발현↓ → 저용량) · 치료역이 매우 좁음
 # PD 변이 (Table 7-3 Targets·Receptors)
 - 간지: Genetic Variation in PD · PD는 임상 적용 사례가 많지 않고 그나마 warfarin.
-- Table 7-3 표적·수용체: Estrogen receptor α · 5-HTT·5-HT2A(항우울·항정신병) · HMG-CoA reductase(pravastatin) · **{r:VKORC1}(warfarin → 항응고·출혈)** · CRHR1(glucocorticoids) · **{r:Ryanodine receptor(RYR1)}(흡입마취제 → 악성 고열)**.
+- Table 7-3 표적·수용체:
+  - Estrogen receptor α · 5-HTT·5-HT2A(항우울·항정신병) · HMG-CoA reductase(pravastatin)
+  - **{r:VKORC1}(warfarin → 항응고·출혈)** · CRHR1(glucocorticoids) · **{r:Ryanodine receptor(RYR1)}(흡입마취제 → 악성 고열)**.
 # Warfarin Therapy and CYP2C9 / VKORC1 Genotype
 - Warfarin = 항응고제 · 정맥혈전·폐색전·심방세동·판막치환 혈전색전 예방·치료 · 라벨에 CYP2C9·VKORC1 PGx 용량 정보.
 - **VKORC1:G-1639A** 다형성 → 비타민 K epoxide reductase 발현↓ → Caucasian·Asian에서 {r:저용량} 요구.
@@ -229,7 +231,8 @@ M: RYR1: 흡입마취제(sevoflurane) → {r:악성 고열(malignant hyperthermi
 # G6PD 결핍의 기전·분포
 - G6PD는 pentose phosphate pathway의 첫 단계 효소 — ribose와 {r:NADPH} 생성에 중요 · 적혈구는 이 경로가 유일한 NADPH 공급원이라, G6PD 활성↓ + 산화제 노출 → {r:용혈성 빈혈}.
 - G6PD 결핍 = 적혈구의 가장 흔한 효소 이상 · {r:X-linked recessive} · 동남아 1:50 · 지중해 1:10 · 아프리카계 남성 1:10 · 동형접합 여성도 드물지 않음.
-- 산화제로 작용하는 약이 많음 — definite: primaquine · sulfanilamide·sulfamethoxazole · dapsone · nitrofurantoin · {r:aspirin(acetanilide)} · nalidixic acid.
+- 산화제로 작용하는 약이 많음 — definite(p.38): primaquine · sulfanilamide·sulfamethoxazole · dapsone · nitrofurantoin · acetanilide · nalidixic acid.
+- {r:aspirin}은 p.38에서는 possible 쪽 · 다만 p.35 Table 3-5에는 G6PD 결핍 때 피할 치과 약으로 올라와 있음.
 - {n:aspirin이나 sulfonamide 같은 흔한 약도 산화제로 작용할 수 있음}.
 E: PG13 | 25년 객관식 "prilocaine으로 인한 methemoglobinemia가 더 심하게 나타날 수 있는 상태는?" → 5) {r:NADH-methemoglobin reductase 감소} — p.39 Table 3-5 "{r:NADH-methemoglobin reductase deficiency} — Benzocaine, prilocaine — Methemoglobinemia" ⚠ 함정: 보기에 cholinesterase 활성(ester 마취제 독성 — 같은 표 다른 행)·CYP2D6 활성이 섞임 · prilocaine의 methemoglobinemia 관련 효소는 NADH-methemoglobin reductase.
 F: 34, 35, 36, 37, 38, 39

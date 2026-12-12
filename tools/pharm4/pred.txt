@@ -664,9 +664,9 @@ A: A μ-오피오이드 · B 상가 · C 325 — 상가작용(Additive effect) 1
 @PGX | t=객관식 | pr=상 | b=PG01,PG07 | why=직전 2년 짤 tramadol·codeine CYP2D6 축 변형
 Q: CYP2D6 ultra-rapid metabolizer(UM) 환자에게 codeine을 표준 용량으로 투여했을 때 나타날 수 있는 것으로 옳은 것은? ① morphine 생성이 적어 진통 효과가 없다 ② morphine이 과도하게 생성되어 호흡억제 위험이 크다 ③ codeine이 활성약물이라 대사와 무관하다 ④ tramadol로 대체하면 안전하다 ⑤ UM에서는 용량을 늘려야 효과가 난다
 A: 정답: ② / ② ○ · 전구약물 — codeine → CYP2D6 → {r:morphine}, UM은 morphine 과다 생성 → {r:호흡억제}(FDA: UM은 codeine 사용 금지) [[PGX:17]] / ① × = PM의 설명(morphine 부족·진통 없음) / ③ × codeine은 전구약물 / ④ × tramadol도 CYP2D6 대사라 대체 부적절(non-tramadol opioid) / ⑤ × UM은 금지, 증량 아님 [[PGX:15]]
-@PGX | t=객관식 | pr=상 | b=PG01 | why=직전 2년 짤 그대로 + 효소 바꾼 판(CYP2C9)
-Q: 다음 중 CYP2D6 poor metabolizer에서 치료효과가 감소하는 약물은? ① Warfarin ② Diazepam ③ Tramadol ④ Lidocaine ⑤ Carbamazepine
-A: 정답: ③ / ③ ○ · CYP2D6 전구약물 — PM이면 활성 대사체(O-desmethyltramadol) 생성 부족 → 진통 감소 [[PGX:19]] / ① × Warfarin = CYP2C9 / ② × Diazepam = CYP2C19·3A4 / ④ × Lidocaine = amide 대사·G6PD 관련 / ⑤ × Carbamazepine = HLA [[PGX:11]] / ⚠ 함정: 효소를 CYP2C9로 바꾸면 답이 Warfarin({jb:PG10})
+@PGX | t=객관식 | pr=상 | b=PG01 | why=효소를 CYP2C9·NSAID로 바꾼 GI 출혈 축
+Q: CYP2C9 poor metabolizer(*2/*3 보유)에서 대사가 느려져 위장관 출혈 등 유해반응 위험이 커지는 약물은? ① Codeine ② Tramadol ③ Ibuprofen ④ Diazepam ⑤ Carbamazepine
+A: 정답: ③ / ③ ○ · NSAID(ibuprofen)는 {r:CYP2C9} 대사 · PM(*2/*3)이면 청소율↓ → {r:GI 출혈} 등 유해반응 위험↑ [[PGX:25]] / ① × Codeine = CYP2D6 전구약물 / ② × Tramadol = CYP2D6 / ④ × Diazepam = CYP2C19·3A4 / ⑤ × Carbamazepine = HLA [[PGX:11]] / ⚠ 함정: 효소를 CYP2D6로 바꾸면 답은 Tramadol({jb:PG01}), warfarin 축은 {jb:PG10}
 @PGX | t=객관식 | pr=상 | b=PG12 | why=25 탈 예시 쌍 쪽 p.20 cevimeline 주의 환자
 Q: Cevimeline 처방 시 유해반응 위험이 높아 주의해야 하는 환자가 아닌 것은? ① 천식 ② COPD ③ 소화성 궤양 ④ 위장관·요로 폐색 ⑤ 고혈압
 A: 정답: ⑤ / ⑤ ○(주의 대상 아님) — p.20 주의 환자 = CYP2D6 PM · {r:asthma, COPD, peptic ulcer, GI or urinary tract obstructions}, 고혈압은 목록에 없음 [[PGX:20]] / ①~④ × = 모두 주의 대상 / cf 식전 30분·하루 3번·M1·M3 작용제
@@ -706,3 +706,63 @@ A: 정답: ② / ② ○ · {r:PK 변이}(대사 효소·수송체) = 가장 흔
 @PGX | t=객관식 | pr=하 | b= | why=도입 CPIC·germline 개론(p.2-4) — 신호 약함
 Q: 약물유전학과 CPIC에 대한 설명으로 옳지 않은 것은? ① CPIC는 유전형별 처방 가이드라인을 만든다 ② CPIC는 germline(유전) 변이를 다룬다 ③ Pharmacogenomics는 유전체 전체 수준을 본다 ④ CPIC는 주로 종양의 somatic 변이를 다룬다 ⑤ 우리나라는 약물유전정보를 drug labeling에 직접 넣지는 않는다
 A: 정답: ④ / ④ ○(틀림) — CPIC는 {r:germline}(유전) 변이 · somatic(종양)은 아님 [[PGX:3]] / ①·②·③ ○ / ⑤ ○ 식약처 '의약품안전나라'에 있으나 라벨 직접 반영은 아님 [[PGX:4]]
+@GER | t=짤 변형 · 모두 고르기(25 꼴) | pr=상 | b=GR17,GR13 | why=직전 해 축 · 약만 바꾼 25 꼴
+Q: 다음 중 식품의약품안전처에서 정한 임부금기 2등급에 속하지 않는 것을 모두 고르시오. [보기] acetaminophen, aspirin, clindamycin, ibuprofen, ketoconazole, mepivacaine, metronidazole, miconazole, nitrous oxide, tetracycline
+A: 정답: acetaminophen · metronidazole · miconazole · nitrous oxide — 표의 '임부금기' 칸이 빈칸 [[GER:39]] [[GER:41]] [[GER:42]] [[GER:43]] / 근거: 2등급 = aspirin · ibuprofen(p.39) · mepivacaine(p.38) · clindamycin · tetracycline(p.41) · ketoconazole(p.42) [[GER:38]] [[GER:39]] [[GER:41]] [[GER:42]] / ⚠ 함정: FDA B인 Ibuprofen · Clindamycin도 2등급 · FDA D인 Nitrous oxide는 빈칸 [[GER:43]]
+@GER | t=짤 변형 · 구개열 모두 고르기(25 꼴) | pr=상 | b=GR18,GR03 | why=24·23·22·21·25 해마다 나온 축
+Q: 임부가 복용하면 태아에게 구개열(cleft palate)을 일으킬 수 있다고 표에 적힌 약물을 모두 고르시오. [보기] prednisone, diazepam, acetaminophen, nitrous oxide, tetracycline, codeine, ketoconazole
+A: 정답: prednisone · diazepam — p.43 Prednisone "구순구개열의 위험 등의 증가" · Diazepam "Possible risk for oral clefts with prolonged exposure" [[GER:43]] / 근거: p.30 Table 3-6 Cortisone · Diazepam = Cleft palate(1st trimester) [[GER:30]] / ⚠ 함정: 나머지 보기의 위험은 구개열이 아님 — Tetracycline = 골발육부전 · 치아착색 · Codeine = 호흡억제 · 금단 · Ketoconazole = 합지증 · 사지결손 [[GER:40]] [[GER:41]] [[GER:42]]
+@GER | t=탈 대비 · 같은 표 다른 칸(Table 3-6) | pr=상 | b=GR03,GR18 | why=기출 쪽 같은 표의 다른 칸
+Q: Table 3-6에서 구개열과 호흡억제를 모두 일으킬 수 있다고 적힌 약물은? ① Cortisone ② Diazepam ③ Local anesthetics ④ Opioid analgesics ⑤ Thalidomide
+A: 정답: ② / ② ○ · Diazepam = Cleft palate, respiratory depression · 가장 민감한 시기 1st · Term [[GER:30]] / ① × · Cortisone = Cleft palate만(1st) / ③ × · Local anesthetics = Bradycardia · respiratory depression(Term) / ④ × · Opioid analgesics = Respiratory depression · neonatal death(Term) / ⑤ × · Thalidomide = Phocomelia · multiple defects(1st) [[GER:30]]
+@GER | t=짤 변형 · 객관식 5지(약물–유해반응 짝) | pr=상 | b=GR01,GR08 | why=24 짤 축 · p.16 표의 다른 행
+Q: 노인에서 약물과 유해반응을 옳게 짝지은 것은? ① Clindamycin – 기립성 저혈압 ② Benzodiazepines – impaired memory와 psychomotor performance 저하 ③ NSAIDs – muscle wasting과 osteoporosis ④ Glucocorticoids – 위장관 출혈 ⑤ Opioid analgesics – diarrhea and colitis
+A: 정답: ② / ② ○ · Benzodiazepines — "Impaired memory and decrements in psychomotor performance" [[GER:16]] / ① × · Clindamycin = Diarrhea and colitis [[GER:16]] / ③ × · NSAIDs = Compromised renal and gastrointestinal function [[GER:16]] / ④ × · Glucocorticoids = Muscle wasting and osteoporosis with long-term therapy [[GER:16]] / ⑤ × · Opioid analgesics = Increased plasma half-life · respiratory depression [[GER:16]] / ⚠ 함정: 기립성 저혈압 = 알파차단제 · 삼환계 항우울제(p.17) [[GER:17]]
+@GER | t=짤 변형 · 객관식 5지(감수성) | pr=상 | b=GR15,GR07,GR11 | why=25 짤 축 · 증가↔감소 뒤집기
+Q: 건강한 성인에 비해 노인에서 약력학적으로 감수성이 증가한다고 알려진 약물은? ① Isoproterenol ② Tolbutamide ③ Furosemide ④ Morphine ⑤ Propranolol
+A: 정답: ④ / ④ ○ · Morphine = Increased [[GER:10]] / ① ② ③ × · Isoproterenol · Tolbutamide · Furosemide = Decreased(β-아드레날린 수용체 발현 감소) [[GER:10]] / ⑤ × · Propranolol은 표에 없음 / ⚠ 함정: 증가 5 = Barbiturates · Benzodiazepines · Morphine · Pentazocine · Anticoagulants [[GER:10]]
+@GER | t=짤 변형 · 객관식(임신 효소) | pr=상 | b=GR16 | why=25 짤 축 · 증가/감소 보기 바꿈
+Q: 임신 중 활성이 감소하는 효소를 모두 고르시오. ① CYP3A4 ② CYP2C19 ③ CYP1A2 ④ UGT1A1/9 ⑤ NAT2
+A: 정답: ② ③ ⑤ — Decreased = CYP2C19 · CYP1A2 · NAT2 [[GER:24]] / ① × · CYP3A4 = Increased(Glyburide · nifedipine · indinavir) / ④ × · UGT1A1/9 = Increased(Acetaminophen) [[GER:24]] / ⚠ 함정: 증가 5 = CYP3A4 · CYP2D6 · CYP2C9 · UGT1A4 · UGT1A1/9 [[GER:24]]
+@GER | t=짤 변형 · 객관식(노화 생리 지표) | pr=상 | b=GR05,GR10 | why=25·23·21 짤 축 · 증가 3
+Q: 70세 노인이 30세 성인에 비해 증가하는 생리적 지표를 모두 고르시오. ① Diastolic blood pressure ② Peripheral resistance ③ Cardiac output ④ Body fat/body weight ⑤ Hepatic blood flow
+A: 정답: ① ② ④ — Diastolic BP ↑ · Peripheral resistance ↑↑ · Body fat/body weight ↑↑ [[GER:4]] / ③ × · Cardiac output ↓↓ / ⑤ × · Hepatic blood flow ↓↓ [[GER:4]] / ⚠ 함정: 증가 3개 외에는 모두 감소 — Gastric emptying은 지연(p.6) [[GER:6]]
+@GER | t=짤 변형 · 서술(넘버링형) | pr=중 | b=GR06 | why=25·23 서술 축 · 유해작용 나열로
+Q: 노인에서 항콜린 약물이 일으킬 수 있는 유해작용을 4가지 이상 쓰시오.
+A: ① acute encephalopathy(delirium, confusional state) ② falls ③ urinary retention ④ constipation ⑤ 기존 인지·기능·행동 결손의 악화(특히 치매) [[GER:19]] / 근거: 인지장애 노인은 central cholinergic hypofunction으로 cholinergic blockade에 매우 민감 [[GER:19]]
+@GER | t=짤 변형 · 객관식(흡연·음주) | pr=중 | b=GR02,GR12 | why=24 짤 축 · 음주로 바꿈
+Q: 임신기간에 음주를 했을 때 태아에게 미치는 영향이 아닌 것은? ① 태아 알코올 증후군 ② 안면기형 ③ 발육장애 ④ 신경계 발달 장애 ⑤ 영아 돌발사망 증후군
+A: 정답: ⑤ / ⑤ ○(아닌 것) — 영아 돌발사망 증후군 = 흡연 칸의 영향 [[GER:36]] / ① ② ③ ④ ○ · 술 = 태아 알코올 증후군(안면기형, 발육장애) 및 신경계 발달 장애 [[GER:36]] / ⚠ 함정: 흡연 = 자궁 내 발육저하 · 조산 · 산후합병증 증가 · 영아 돌발사망 증후군 [[GER:36]]
+@GER | t=짤 변형 · 객관식(NSAIDs 임신 말기) | pr=중 | b=GR04 | why=24·23·22 짤 축 · 안전한 약 → 아닌 약
+Q: 임신 말기에 투여하면 태아의 동맥관 조기 폐쇄 가능성이 있다고 표에 적힌 약물이 아닌 것은? ① Ibuprofen ② Naproxen ③ Mefenamic acid ④ Acetaminophen ⑤ Etodolac
+A: 정답: ④ / ④ ○(아닌 것) — Acetaminophen = FDA B · 임부금기 · Risk 칸이 모두 빈칸 · Breast-feeding Yes [[GER:39]] / ① ② ③ ⑤ ○ · "임신 말기에 투여시 태아의 동맥관조기폐쇄 가능성"(Ibuprofen · Flurbiprofen · Diflunisal · Etodolac · Mefenamic acid · Naproxen) [[GER:39]] / ⚠ 함정: Aspirin = avoid in 3rd trimester · 임신 3기 프로스타글란딘 합성 저해제 = 동맥관 조기 폐쇄 · 폐고혈압 [[GER:39]]
+@GER | t=탈 대비 · 객관식(국내 임부금기 등급) | pr=중 | b=GR13,GR17 | why=p.33 기출 없는 쪽 · 1·2등급 정의
+Q: 식품의약품안전처 임부금기 의약품에 대한 설명으로 옳지 않은 것은? ① 1등급은 대개 미국/호주 등급의 X에 해당한다 ② 2등급은 대개 미국/호주 등급의 C, D에 해당한다 ③ 1등급이 필요하면 의학적으로 부득이한 사유를 제시하고 처방·조제할 수 있다 ④ 2등급이 필요하면 환자에게 동의를 구하고 처방·조제할 수 있다 ⑤ 2등급은 의학적으로 불가피한 경우 외에는 반드시 임부에게 투여를 피해야 한다
+A: 정답: ⑤ / ⑤ ○(틀림) — 보기의 「2등급」이 틀림 · 반드시 피하는 것은 1등급, 2등급은 유익성이 더 높으면 신중하게 투여 가능 [[GER:33]] / ① ② ○ · 1등급 ≈ X · 2등급 ≈ C, D [[GER:33]] / ③ ④ ○ · 1등급 = 사유 제시 · 2등급 = 환자 동의 [[GER:33]]
+@GER | t=탈 대비 · 서술(tetracycline) | pr=중 | b=GR17 | why=p.41 필기 '잘 알고 계시죠' 강조
+Q: 임신 중 tetracycline을 사용하지 않아야 하는 이유(태아에 대한 영향)를 쓰시오.
+A: 태자에 일과성 골발육부전 · 영구적 치아착색 · 법랑질형성부전 보고 / 동물실험에서 태자독성(주로 골격발달지연)과 배자독성 보고 [[GER:41]] / 근거: FDA D · 임부금기 2등급 · 임신 중 Avoid · 수유 중 Avoid [[GER:41]]
+@GER | t=탈 대비 · 서술(치과 진료) | pr=중 | b=GR17 | why=25 필기 강조 · 기출 쪽 p.36·38 사이 쪽
+Q: 임신 말기 환자를 치과 진료할 때 supine hypotension syndrome을 예방하려면 어떻게 해야 하는가?
+A: Position pt. in recumbent position in last trimester with right hip elevated [[GER:37]] / 근거: {n:진료 중 임신 말기가 되면 복부가 눌리기 때문에 supine hypotension이 일어날 수 있음 — 25 필기 강조} / 3분기에는 소변 때문에 자주 쉬는 시간 [[GER:37]]
+@GER | t=탈 대비 · 객관식(투여 경로) | pr=중 | b=GR13 | why=p.32 기출 없는 쪽 · 국소제제 예
+Q: 전신작용이 거의 없어 일반 용량이면 임부에게 비교적 안전하게 투여할 수 있다고 평가되는 약물이 아닌 것은? ① 스테로이드 연고 ② 천식치료용 흡입제 ③ 치질치료용 좌제 ④ 안약 ⑤ 경구 항생제
+A: 정답: ⑤ / ⑤ ○(아닌 것) — 보기의 「경구 항생제」가 틀림 · 전신투여(경구제 · 주사제 · 일부 좌제 · 일부 외용제)는 처방·조제 시 위험도를 사전평가 [[GER:32]] / ① ② ③ ④ ○ · 전신작용이 거의 없는 국소제제 = 스테로이드 연고 · 천식 흡입제 · 치질 좌제 · 항히스타민 외용제 · NSAID 첩부제 · 안약 · 점비제 [[GER:32]]
+@GER | t=탈 대비 · 수치 빈칸 | pr=중 | b=GR16 | why=p.22 임신 말기 수치 · 수치 축
+Q: 임신 말기에 Cardiac output은 비임신 시 (  ) L/min에서 (  ) L/min으로, GFR은 (  ) mL/min에서 (  ) mL/min으로 증가한다. 빈칸을 채우시오.
+A: Cardiac output 4.0 → 6.0 L/min · GFR 97 → 144 mL/min [[GER:22]] / 근거: Plasma volume 2.6 → 3.5 L · Serum creatinine 0.7 → 0.5 mg/dL(감소) [[GER:22]]
+@GER | t=탈 대비 · 서술(발달 시기) | pr=중 | b=GR12 | why=p.27-28 기출 없는 도입 쪽
+Q: 태아 발달 시기 중 기형유발물질에 가장 민감한 시기와 그 이유를 쓰시오.
+A: 배아(embryo) 시기 = 수정 후 2주~8주(임신 4~10주) · 임계기(critical period) [[GER:27]] / 이유: 태아기관 형성이 가장 활발히 이루어지는 시기 · 대개 수정 후 3~8주 · 각 기관마다 고유의 임계기 [[GER:27]] [[GER:28]]
+@GER | t=탈 대비 · 서술(노인 유해반응 요인) | pr=하 | b=GR14 | why=21 1회 · 4년 전 서술 축
+Q: 노인에서 약물 유해반응이 증가하는 요인을 4가지 이상 쓰시오.
+A: ① 만성 퇴행성 질환의 유병률 증가 ② 의약품의 투여 증가(동시 투약 처방약 종류 증가) ③ 일반의약품 · 한약 등 통계상 확인이 어려운 의약품 사용 ④ 간과 신장 등의 생리기능 저하 [[GER:3]]
+@GER | t=탈 대비 · 서술(순응 감소 원인) | pr=하 | b=GR14 | why=기출 0 · 도입 쪽 목록
+Q: 노인 환자에서 약물투여에 대한 순응이 감소하는 원인을 쓰시오.
+A: ① 다약제 복용(복잡성 증가 · 유해반응 증가) ② 시력·청력 감소로 이해 부족 ③ 기억력 감소 ④ 경제적 곤란 ⑤ 자기 무시 [[GER:11]]
+@GER | t=탈 대비 · 객관식(노인 정의) | pr=하 | b=GR14 | why=기출 0 · 정의 쪽
+Q: 노인의 정의에 대한 설명으로 옳은 것은? ① WHO는 65세 이상을 노인으로 정의한다 ② NIH는 65세부터 79세까지의 성인을 adult, aged로 정의한다 ③ NIH는 70세 이상을 aged, 80 and over로 정의한다 ④ 국내 의·약학 분야에서는 통상 60세 이상을 노인으로 본다 ⑤ 노인의 생물학적 연령은 항상 실제 연령과 일치한다
+A: 정답: ② / ② ○ · NIH = 65~79세 adult, aged · 80세 이상 aged, 80 and over [[GER:2]] / ① × → WHO는 60세 이상을 기준으로 통계 제시 [[GER:2]] / ③ × → aged, 80 and over = 80세 이상 [[GER:2]] / ④ × → 국내는 통상 65세 이상 [[GER:2]] / ⑤ × → {n:실제 연령과 생물학적 연령이 항상 일치하는 것은 아님} [[GER:2]]
+@GER | t=탈 대비 · 서술(노인 용량) | pr=하 | b=GR07 | why=25 필기 강조 · CNS depressant 용량
+Q: 노인 환자에게 CNS depressant를 처방할 때 용량은 어떻게 시작해야 하는가?
+A: 치료역이 좁은 약은 초기 용량을 성인의 1/3~1/2로 [[GER:12]] / 근거: 노인은 벤조다이아제핀계를 포함한 중추신경계 억제 약물에 대한 감수성 증가 {n:일반 성인 용량의 1/3 내지 1/2로 치료를 시작(25 필기 강조)} [[GER:10]] / 용량 줄일 진정 약 4 = 마약성진통제 · 항불안제 · 진정수면제 · 전신마취제 [[GER:15]]
