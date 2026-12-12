@@ -110,6 +110,14 @@ SAVED.P = { steps: [
   ] }] } },
   { label: 'PHARM4 예상(PGX GER)', kind: 'pred', args: { subjects: [{ sid: 'PHARM4', dir: 'pharm4', ko: '임상치과약물치료학', groups: [['PGX'], ['GER']], note: 'PGX·GER = 백정화 25 임시본 정리본 방금 끝(12-12 · 26 자료는 나중) · 백정화 꼴 = 객관식 보기 고르기(모두 고르기 포함) 중심 + 서술 조금 · 직전 2년(25·24) 문항과 같은 축의 변형(자료 표·예시 쌍의 다른 행) → 상 = 직전 2년 짤 + 그 표의 아직 안 나온 행 · 25 필기 강조 자리(GER p.15·p.37) · b= 는 같은 축 JB id · 형식 분류에 단답형 없음·답 줄 글머리 규칙(RULES 11절 12-10 줄) · 다른 강의 예상 블록은 건드리지 않음(pred 조각에 PGX·GER 블록이 없으면 새로 씀)' + NOBYPASS + PR1209 }] } },
 ] }
+// 12-12 Q = P의 남은 것(PGX 작성 끝 → 메인이 merge_parts로 tools에 합침 · GER 작성이 안전 분류기에 세 번 멈춤(p.9 · p.27-28 두 번) → SKILL '작성 응답이 안전 분류기에 막히면' 12-05 길: 작성 담당만 다른 모델로 한 번(wmodel sonnet) · 검토부터는 queue 모델)
+SAVED.Q = { steps: [
+  { label: 'PHARM4 정리본(25 임시 PGX 검토 · GER 이어 쓰기)', kind: 'notes3', args: { wmodel: 'sonnet', subjects: [{ sid: 'PHARM4', dir: 'pharm4', ko: '임상치과약물치료학', v2: true, nomat: [], nomat_written: true, lecs: [
+    { key: 'PGX', br: '나', written: true, note: '25 251211 치과약물유전학 46쪽 · 작성 끝(12-12 — 카드 12 · ⭐ PG01~PG13 · 표 6 · 예상 15 · 보고 work/PHARM4/parts/R_PGX.md) · 작성 조각은 메인이 merge_parts로 tools/pharm4에 합쳐 둠 · ' + BJH1212.replace('지금 원고 = JB 단계 자리 표시(Notes in progress) — 처음부터 씀 · ', '') + PR1209 },
+    { key: 'GER', br: '나', cur: '지금 tools/pharm4/lec_GER.txt = 앞 담당이 쓰다 멈춘 원고(334줄 — 머리(@TIP·@UPD 25 임시·! 경향·@MAP) + 카드 10장 = p.1~26 완성: ⭐ GR01·05·06·07·08·09·10·11·12·14·15·16 · 자리 표시 카드는 이미 없음) — 앞부분은 그대로 두고(쪽 이미지로 한 번 확인) **p.27부터 끝(p.43)까지 이어 씀**: 남은 카드 = 태아 발달 시기와 약물(p.27-28) · 임부 약물 사용 고려사항 + Table 3-6(p.29-32 · ⭐ GR03·GR18 · GR12 짧은 ⭐) · 위험도 분류(p.33-35) · 흡연·음주(p.36 · ⭐ GR02 · GR12 짧은 ⭐) · 치과 진료(p.37 · 25 필기 💬) · 국소마취·진통(p.38-40 · ⭐ GR17·GR04·GR13) · 항균·항진균(p.41-42) · 스테로이드·진정(p.43 · ⭐ GR18·GR03) · 쪽별 사실·문항 ↔ 쪽 = 작업 메모 work/PHARM4/notes/GER.md(43쪽 모두 · 앞 담당) · 앞 보고 work/PHARM4/parts/R_GER.md(이어서 1·2회 절 — 덧붙여 씀)', note: '25 251218 노인과 임산부의 약물치료 43쪽(글층 있음 · OCR 4쪽) · JB 기출 = GR01~GR18(백정화 21~25 — ⭐ 빠짐없이 · JB 강의 이름 "노인 및 임산부/수유부의 약물치료") · annot 조각 = 26판 단계의 GR15~18 블록만 있음(다시 확인 · 나머지 14블록 새로) · tables·pred 조각은 없음(새로 씀) · 확인된 것: p.30 Table 3-6은 글층 없음(쪽 이미지로) · p.16 Table 53-3에 Metronidazole 행이 있음(GR01 JB 25판 해설 "자료에 없음"과 다름 — annot에 자료 기준으로) · 25 필기: p.15 "다시 강조 … CNS depressant 용량 조절" · p.37 "강조하고 싶은 것은 임부 금기 …"(25 필기 = ✍·💬) · ' + BJH1212.replace('지금 원고 = JB 단계 자리 표시(Notes in progress) — 처음부터 씀 · ', '') + NOBYPASS + PR1209 },
+  ] }] } },
+  SAVED.P.steps[1],
+] }
 const AK = typeof args === 'string' ? args.replace(/[^A-Za-z0-9:\-]/g, '').split(':') : null   // 글자가 따옴표째('"A"') 올 수 있음
 const ARGS = AK ? SAVED[AK[0]] : args
 const MODEL = AK ? (AK[1] || null) : (args && args.model) || null
