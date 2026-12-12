@@ -101,6 +101,15 @@ SAVED.O = { steps: [
   ] }] } },
   { label: 'RAD 예상(HN1 HN2)', kind: 'pred', args: { subjects: [{ sid: 'RAD', dir: 'rad', ko: '임상영상치의학', groups: [['HN1'], ['HN2']], note: 'HN1·HN2 = 허경회 26 정리본 방금 끝(12-11 · 증례 CT 덱) · 26 수업 말 "땡시로만 문제 출제 예정 · 정상구조물, 병소를 물어보는 문제일 것"(HN2 p.127) + JB 허경회 축(정상 구조물 맞추기 H01~H22 — 20~23·25 · 25년 6문항 중 짤 4 · 증례 X01~X04) → 상 = 26 라벨 쪽 구조물 땡시(JB에 자주 나온 구조물 먼저)·26 증례 impression(그림빵 f=·m= — 쪽 그림에서 라벨·필기를 가림) · b= 는 같은 구조물·같은 병소 JB id(연결 강의가 HNA·HC·HD여도 됨) · 다른 강의 예상 블록은 건드리지 않음 · 형식 분류에 단답형 없음·답 줄 글머리 규칙(RULES 11절 12-10 줄)' + PR1209 }] } },
 ] }
+// 12-12 사용자 '25년도 약리학의 백정화 교수님 강의본 2개만 일단 25년도 기준으로 … 전면적으로' — PHARM4 PGX·GER 25 임시본(26 자료는 나중 — 오면 전면 · RULES 14 b)
+const BJH1212 = '백정화(같은 교수 · 26 수업 표 261210·261217 "(예정)" — 26 자료 아직 없음: 사용자 12-12 "일단 25년도 기준으로 미리 공부하게") → 25 임시본 · 지금 원고 = JB 단계 자리 표시(Notes in progress) — 처음부터 씀 · 교수 프로필 guide/prof/백정화.md · 경향 guide/handoff/trend4q/TREND_PHARM4.md(백정화 줄 — 객관식 보기 고르기 중심 · 직전 2년 25·24 · 자료 표·예시 쌍의 다른 행이 새 문항으로 · "작년 레퍼런스 그대로" 멘트) · JB 근거 guide/handoff/trend4q/PHARM4_R_JB.md 2절·PHARM4_R_JB26.md · annot 조각에 26판 단계에서 쓴 2025 문항 블록이 이미 있음(쪽 이미지로 다시 확인하고 이어 씀 · 나머지 문항은 새로 — JB 답 글자 불변 · v=na → 대조 결과로) · JB 해설이 가리키는 표·쪽(Table 번호·p.N)은 25 쪽 이미지로 확인해 그 카드에 ⭐ · 표(정리표·비교표)는 이 교수 기출 꼴(표의 한 행·예시 쌍을 보기로 묻는 객관식)에 맞춰 총정리표 sum=1 + 보기 판정표·짝 표(guide/handoff/TBL_UP_BRIEF.md) · 그림이 곧 답·이해인 행에만 표 칸 그림(guide/handoff/TBL_FIG_BRIEF.md) · 같은 과목 끝난 강의 DS·SED·LA·DI·HOR(26)·ANX·XE(참고) — 손대지 않음'
+SAVED.P = { steps: [
+  { label: 'PHARM4 정리본(25 임시 PGX GER)', kind: 'notes3', args: { subjects: [{ sid: 'PHARM4', dir: 'pharm4', ko: '임상치과약물치료학', v2: true, nomat: [], nomat_written: true, lecs: [
+    { key: 'PGX', br: '나', note: '25 251211 치과약물유전학 46쪽(글층 있음 · OCR 14쪽 — 표·그림 쪽은 쪽 이미지를 Read로) · JB 기출 = PG01~PG13(백정화 21~25 — ⭐ 빠짐없이) · 25 필기(TREND 근거): "시험에 대한 언급은 따로 없으셨습니다" · p.6 "네모 박스 … 뒤에 예시로 소개" — 쪽 이미지로 확인해 💬·✍ · ' + BJH1212 + NOBYPASS + PR1209 },
+    { key: 'GER', br: '나', note: '25 251218 노인과 임산부의 약물치료 43쪽(글층 있음 · OCR 4쪽) · JB 기출 = GR01~GR18(백정화 21~25 — ⭐ 빠짐없이 · JB 강의 이름 "노인 및 임산부/수유부의 약물치료") · 25 필기(TREND 근거): p.15 "다시 강조 … CNS depressant 용량 조절" · p.37 "강조하고 싶은 것은 임부 금기 …" — 쪽 이미지로 확인해 💬·{e:} 아님(25 필기 = ✍·💬 · RULES 9) · ' + BJH1212 + NOBYPASS + PR1209 },
+  ] }] } },
+  { label: 'PHARM4 예상(PGX GER)', kind: 'pred', args: { subjects: [{ sid: 'PHARM4', dir: 'pharm4', ko: '임상치과약물치료학', groups: [['PGX'], ['GER']], note: 'PGX·GER = 백정화 25 임시본 정리본 방금 끝(12-12 · 26 자료는 나중) · 백정화 꼴 = 객관식 보기 고르기(모두 고르기 포함) 중심 + 서술 조금 · 직전 2년(25·24) 문항과 같은 축의 변형(자료 표·예시 쌍의 다른 행) → 상 = 직전 2년 짤 + 그 표의 아직 안 나온 행 · 25 필기 강조 자리(GER p.15·p.37) · b= 는 같은 축 JB id · 형식 분류에 단답형 없음·답 줄 글머리 규칙(RULES 11절 12-10 줄) · 다른 강의 예상 블록은 건드리지 않음(pred 조각에 PGX·GER 블록이 없으면 새로 씀)' + NOBYPASS + PR1209 }] } },
+] }
 const AK = typeof args === 'string' ? args.replace(/[^A-Za-z0-9:\-]/g, '').split(':') : null   // 글자가 따옴표째('"A"') 올 수 있음
 const ARGS = AK ? SAVED[AK[0]] : args
 const MODEL = AK ? (AK[1] || null) : (args && args.model) || null
