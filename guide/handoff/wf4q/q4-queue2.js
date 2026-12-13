@@ -118,6 +118,13 @@ SAVED.Q = { steps: [
   ] }] } },
   SAVED.P.steps[1],
 ] }
+// 12-13 사용자 '26 박주영 자료 하나 올렸고 … 정리본, jb, 넘버링, 예상문제 등등 전면적으로' — OMS2 BONE 26(261130 박주영 골조직이식 45쪽 = 25 251201과 같은 덱 · 23쪽 필기·표시 차이)
+SAVED.R = { steps: [
+  { label: 'OMS2 정리본(26 BONE)', kind: 'notes3', args: { subjects: [{ sid: 'OMS2', dir: 'oms2', ko: '구강악안면외과학2', v2: true, nomat: [], nomat_written: true, lecs: [
+    { key: 'BONE', br: '가', aux: 'BONE5', note: '박주영(같은 교수) · 26 261130 골조직이식 45쪽(25 251201 45쪽 = 보조 키 BONE5 — 같은 덱: 쪽 번호 그대로 · 쪽 그림·글층이 다른 쪽 23 = p.2·10·12·14·15·17·18·24·25·26·27·28·29·31·32·33·34·36·37·38·39·41·42(26 글층이 더 김 = 26 학습부 필기·표시가 더해짐 → 쪽 이미지·글층 비교로 26 필기·강조를 찾아 {e:}·✍ · 25에도 있던 강조는 (25년도에도 강조함)) · 25↔26 쪽 대조표 work/OMS2/upd26/BONE_cmp26.md 먼저) · 지금 tools/oms2/lec_BONE.txt = JB 단계 자리 표시 — 처음부터 씀(#LEC 줄은 메인이 26으로 바꿔 둠) · JB 기출 = BONE 몫 B01~B05(박주영 25·24·23·22·21·19 — work/OMS2/review/questions.md · guide/handoff/trend4q/OMS2_R_JB.md 2절·OMS2_R_JB26.md) ⭐ 빠짐없이 · annot 조각에 26판 단계에서 쓴 블록(B01·B05 등)이 있으면 26 쪽 이미지로 다시 확인하고 이어 씀 · pred 조각의 옛 블록은 지우지 않음(예상 단계가 판정) · 교수 프로필 guide/prof/박주영.md · 같은 교수 끝난 강의 SOFT(26 — tools/oms2/lec_SOFT.txt = 같은 꼴의 기준 원고) · 표 = 이 교수 기출 꼴에 맞춰 총정리표 sum=1 + 비교표(guide/handoff/TBL_UP_BRIEF.md) · 그림이 곧 답·이해인 행에만 표 칸 그림(guide/handoff/TBL_FIG_BRIEF.md) · 같은 과목 끝난 강의 AES·RHN·OSA·SOFT(26)·MMA(25 임시본) — 손대지 않음 · POPA·TE(자리 표시)도 손대지 않음' + PR1209 },
+  ] }] } },
+  { label: 'OMS2 예상(BONE)', kind: 'pred', args: { subjects: [{ sid: 'OMS2', dir: 'oms2', ko: '구강악안면외과학2', groups: [['BONE']], note: 'BONE = 26 정리본 방금 끝(12-13 · 박주영 261130 — 25와 같은 덱 + 26 필기) · 기존 예상 블록은 유지/개선(oid=)/보관(x=1) · 26 필기 강조 자리 반영 · 박주영 꼴은 guide/prof/박주영.md·TREND_OMS2 · 형식 분류에 단답형 없음·답 줄 글머리 규칙(RULES 11절 12-10 줄) · 다른 강의 블록은 건드리지 않음' + PR1209 }] } },
+] }
 const AK = typeof args === 'string' ? args.replace(/[^A-Za-z0-9:\-]/g, '').split(':') : null   // 글자가 따옴표째('"A"') 올 수 있음
 const ARGS = AK ? SAVED[AK[0]] : args
 const MODEL = AK ? (AK[1] || null) : (args && args.model) || null
