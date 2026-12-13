@@ -960,7 +960,7 @@ function sideHTML() {
     + `<button type="button" class="nm-si nm-rail nm-rsj" data-act="sjm" title="과목 바꾸기 — 지금 ${esc(cur.t)}" aria-label="과목 바꾸기"><span class="ab" style="border-color:${esc(H.sjColor ? H.sjColor(S.sj) : '#89857F')}">${esc(String(sh).slice(0, 2))}</span></button>` + jblHTML()
     + `<button type="button" class="nm-ssec nm-ljh" data-act="ljt" aria-expanded="${!lc}" title="강의 목록 접기·펼치기">강의 바로 가기<small>누르면 그 위치로</small><span class="cv" aria-hidden="true">▾</span></button><div class="nm-ljl"${lc ? ' hidden' : ''}>${ljl}</div>`
     + `<button type="button" class="nm-si nm-rail" data-act="ctx" title="강의 바로 가기" aria-label="강의 바로 가기">${ICO.list}</button>`
-    + `<div class="nm-ssec">ChatGPT · 인쇄</div><button type="button" class="nm-si" data-act="aiout" title="ChatGPT에 넘버링 스토리를 맡길 문제를 파일(JSON)로 — 스토리 없는 문제만·고른 문제·강의·필터 결과">${ICO.aiout}<span class="l">ChatGPT로 내보내기</span></button><button type="button" class="nm-si" data-act="aiin" title="ChatGPT가 쓴 스토리 파일 넣기 — 바뀌는 것을 먼저 보고 고른 것만">${ICO.aiin}<span class="l">ChatGPT 결과 가져오기</span></button><button type="button" class="nm-si" data-act="print" title="인쇄 · PDF 저장(A4) · Word(.docx) 저장 — 범위·내용 고르기 (⌘/Ctrl P)">${ICO.print}<span class="l">인쇄 · PDF · Word</span></button>`
+    + `<div class="nm-ssec">ChatGPT · 인쇄</div><button type="button" class="nm-si" data-act="aiout" title="ChatGPT에 넘버링 스토리를 맡길 문제를 파일(JSON)로 — 스토리 없는 문제만·고른 문제·강의·필터 결과">${ICO.aiout}<span class="l">ChatGPT로 내보내기</span></button><button type="button" class="nm-si" data-act="aiin" title="ChatGPT가 쓴 스토리 파일 넣기 — 바뀌는 것을 먼저 보고 고른 것만">${ICO.aiin}<span class="l">ChatGPT 결과 가져오기</span></button><button type="button" class="nm-si" data-act="print" title="인쇄 · PDF 저장(A4) · Word(.docx) 저장 — 범위·내용 고르기 (⌘/Ctrl P)">${ICO.print}<span class="l">인쇄 · PDF · Word</span></button><button type="button" class="nm-si" data-act="pview" aria-pressed="false" title="인쇄 쪽 나눔 보기 — 인쇄 설정(내용·배치·글씨·여백·강의마다 새 쪽)대로 A4 어디서 쪽이 끊기는지 미리 봐요(설정은 여기서 바꿔요 · 인쇄 창과 같은 설정)">${ICO.print}<span class="l">인쇄 쪽 나눔 보기</span></button>`
     + `<div class="nm-ssec">문제</div><button type="button" class="nm-si pri" data-act="new" title="새 문제 만들기">${ICO.plus}<span class="l">새 문제</span></button><button type="button" class="nm-si" data-act="imp" title="JB 기출·강의 예상문제에서 불러오기">${ICO.imp}<span class="l">기존 문제 불러오기</span></button><button type="button" class="nm-si" data-act="file" title="Word(.docx) 넘버링 파일에서 가져오기 — 미리 보고 고른 뒤 넣음">${ICO.file}<span class="l">Word 파일 가져오기</span></button>${libSideBtn()}${ovSideBtn()}`
     + `<div class="nm-sfoot"><div data-sfoot="1">${footHTML(k)}</div><div class="nm-sf2"><span>자동 저장 · 원본은 그대로</span><button type="button" class="nm-bk" data-bkpop="1" title="백업 · 기기 옮기기 — 넘버링도 백업 파일에 함께 들어가요">백업</button></div></div>`;
 }
@@ -2548,9 +2548,22 @@ const PCSS = `@page{size:A4;margin:12mm 12mm 14mm}
 #nm-print .np-b section{padding:1.1mm 2.2mm 1.5mm;min-width:0}
 #nm-print .np-b.np-2 section+section{border-left:.6pt solid #89857F}#nm-print .np-b.np-v section+section{border-top:.6pt solid #89857F}
 #nm-print .np-l{font-size:7.5pt;font-weight:700;color:#706C65;margin:0 0 .5mm}
-#nm-print .np-c{white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}#nm-print .np-s .np-c:empty{min-height:14mm}
+#nm-print .np-c{white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}#nm-print .np-c>:last-child{margin-bottom:0}
 #nm-print p{margin:0}#nm-print table{border-collapse:collapse;margin:1mm 0;font-size:9pt;max-width:100%}#nm-print td,#nm-print th{border:.5pt solid #89857F;padding:.6mm 1.4mm;vertical-align:top}
 #nm-print img{max-width:100%;height:auto}#nm-print ul,#nm-print ol{margin:.5mm 0;padding-left:5mm;white-space:normal}#nm-print li{white-space:pre-wrap}`;
+/* 12-13 사용자 '넘버링 안의 내용이 몇줄 안되더라도 프린트할 땐 그 줄보다 훨씬 큰 크기로 … 내용에 맞춰서' — 인쇄 칸 글 다듬기: 앞뒤 빈 문단·줄바꿈·공백 줄 빼고 · 빈 줄은 이어서 한 줄까지(칸 안 글은 pre-wrap이라 HTML 소스 줄바꿈도 빈 줄로 보임) */
+const pEmpty = h => { const x = String(h || ''); return !/<(img|table|hr)\b/i.test(x) && !x.replace(/<[^>]+>/g, '').replace(/&nbsp;|&#160;|[\s\u00a0\u200b]/g, ''); };
+function pTidy(h) {
+  const t = document.createElement('template'); t.innerHTML = String(h || ''); const R = t.content;
+  const emp = n => n.nodeType === 3 ? !n.data.replace(/[\s\u00a0\u200b]/g, '') : n.nodeType === 1 && (n.tagName === 'BR' || (/^(P|DIV|SPAN|B|I|U|STRONG|EM)$/.test(n.tagName) && pEmpty(n.innerHTML)));
+  const edge = (el) => { while (el.firstChild && emp(el.firstChild)) el.firstChild.remove(); while (el.lastChild && emp(el.lastChild)) el.lastChild.remove();
+    for (const c of [el.firstChild, el.lastChild]) if (c && c.nodeType === 1 && /^(P|DIV)$/.test(c.tagName)) edge(c);
+    const f = el.firstChild, l = el.lastChild; if (f && f.nodeType === 3) f.data = f.data.replace(/^[\r\n]+/, ''); if (l && l.nodeType === 3) l.data = l.data.replace(/[\s\u00a0]+$/, ''); };
+  edge(R);
+  let prev = false; for (const c of [...R.childNodes]) { const e = c.nodeType === 1 && /^(P|DIV)$/.test(c.tagName) && emp(c); if (e && prev) c.remove(); prev = e; }   /* 빈 문단 여럿 → 하나 */
+  R.querySelectorAll('br+br+br').forEach(b => b.remove());
+  const w = document.createElement('div'); w.appendChild(R); return w.innerHTML.replace(/\n{3,}/g, '\n\n');
+}
 function printHTML(L, o, lab) {
   const K = lecKeys(), grp = S.cfg.sort === 'lec' || S.cfg.sort === 'own'; let cur = null, n = 0;
   let h = `<header class="np-h"><b>${esc(subjT(S.sj))} 넘버링 - madeby쭘</b><span>총 ${L.length}문제 (기출은 모조리 다 연도표기 함 / 연도 표기 X = 예상문제)</span></header>`;   /* 10-22 사용자 '제목은 과목 이름 넘버링 - madeby쭘 … 오른쪽 위에는 총 문제수 및 (…) 작은 회색 글씨' · 상자 안 '답안'·'넘버링 스토리' 표시 없음 */
@@ -2558,8 +2571,9 @@ function printHTML(L, o, lab) {
     const lk = K.has(it.lec) ? it.lec : '';
     if (grp && lk !== cur) { const l = lecOf(lk); h += `<h2${o.brk && cur !== null ? ' class="np-k"' : ''}>${esc(l.t)}${l.prof ? `<small>${esc(l.prof)}</small>` : ''}</h2>`; cur = lk; }
     const multi = profYrs(it).filter(g => g[0]).length > 1, tg = multi ? profTagH(it) : [profTagH(it), esc(yrs2(it.yrs))].filter(Boolean).join(' · ');   /* 10-16 해마다 출제 교수가 다르면 '교수 25·24 · 교수 22' */
-    h += `<article class="np-i"><div class="np-q"><span class="np-n">${++n}.</span><div class="np-t">${qDisp(it)}</div>${tg ? `<span class="np-g">${tg}</span>` : ''}</div>`
-      + (o.what === 'q' ? '' : `<div class="np-b ${o.what === 'qa' ? 'np-1' : o.lay === 'stack' ? 'np-v' : 'np-2'}"><section><div class="np-c">${disp(it.a)}</div></section>${o.what === 'qas' ? `<section class="np-s"><div class="np-c">${disp(it.st)}</div></section>` : ''}</div>`) + `</article>`;
+    const ha = o.what !== 'q' && !pEmpty(it.a), hs = o.what === 'qas' && !pEmpty(it.st);   /* 12-13 사용자 '답안이랑 스토리란이 공백이면 아예 해당칸이 안 보이게' — 빈 칸은 빼고 하나만 남으면 한 칸으로 */
+    h += `<article class="np-i"><div class="np-q"><span class="np-n">${++n}.</span><div class="np-t">${pTidy(qDisp(it))}</div>${tg ? `<span class="np-g">${tg}</span>` : ''}</div>`
+      + (!ha && !hs ? '' : `<div class="np-b ${!(ha && hs) ? 'np-1' : o.lay === 'stack' ? 'np-v' : 'np-2'}">${ha ? `<section><div class="np-c">${pTidy(disp(it.a))}</div></section>` : ''}${hs ? `<section class="np-s"><div class="np-c">${pTidy(disp(it.st))}</div></section>` : ''}</div>`) + `</article>`;
   }
   return h;
 }
@@ -2693,6 +2707,81 @@ async function docxRun(L, o, lab) {
   } catch (e) { H.toast('Word 파일을 만들지 못했어요 — ' + (e && e.message || e), { level: 'error' }); }
   finally { d.remove(); }
 }
+/* 12-13 사용자 '프린트하기 전에 메뉴탭에 토글 버튼이 있어서 토글 할 시, 사진 속 설정 기준으로 a4 … 어디서 페이지가 끊기는지 가시적으로 … (설정은 조정할 수 있게끔)'
+   — 사이드바 '인쇄 쪽 나눔 보기'(누를 때마다 켜고 끔) · 인쇄와 같은 HTML(printHTML)·같은 CSS(PCSS)를 A4 쪽마다 흰 종이로 나눠 보여 줌 · 나누는 법 = 인쇄 규칙 그대로(문제 하나는 쪽 안에서 안 쪼갬 · 강의 제목은 다음 문제와 붙음 · '강의마다 새 쪽') · 설정은 인쇄 창과 같은 저장(num.pcfg) */
+function pvCss() { if (document.getElementById('nm-pvcss')) return; const st = document.createElement('style'); st.id = 'nm-pvcss';
+  st.textContent = PCSS.split('\n').filter(l => !/^@(page|media)/.test(l)).join('\n').replace(/#nm-print/g, '.nm-pvdoc')
+    + '.nm-pvdoc{display:flow-root}.nm-pvm{position:fixed;left:-10000px;top:0;visibility:hidden}'
+    + '#nm-pv{position:fixed;left:var(--nmsw,0px);right:0;bottom:0;top:var(--toph,52px);z-index:60;display:flex;flex-direction:column;background:#D9D6D1}#nm-pv .nm-pvt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:8px 12px;background:var(--card,#fff);border-bottom:1px solid var(--line,#ddd)}#nm-pv .nm-pvt b{font-size:14px;margin-right:4px}#nm-pv .nm-pvt select{font:inherit;font-size:13px;min-height:30px;padding:2px 6px;border:1px solid var(--line,#ccc);border-radius:7px;background:var(--card,#fff);color:inherit;max-width:46vw}#nm-pv .nm-pvt label{display:inline-flex;align-items:center;gap:4px;font-size:13px}#nm-pv .nm-pvt .nm-pvi{font-size:12.5px;color:#57534D}#nm-pv .nm-pvb{flex:1;overflow:auto;padding:16px 12px 40px}#nm-pv .nm-pvs{display:flex;flex-direction:column;align-items:center;gap:14px;transform-origin:top center}'
+    + '#nm-pv .nm-pvp{position:relative;flex:none;box-sizing:border-box;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.22);overflow:hidden}#nm-pv .nm-pvp::after{content:"";position:absolute;inset:var(--pvm);outline:1px dashed rgba(60,110,200,.45);pointer-events:none}#nm-pv .nm-pvn{position:absolute;right:8px;bottom:4px;font:600 11px/1 system-ui,sans-serif;color:#2F6FC9;background:#EEF4FF;border-radius:6px;padding:3px 6px}#nm-pv .nm-pvx{outline:2px solid #D9534F;outline-offset:1mm}#nm-pv .nm-pvmsg{text-align:center;color:#57534D;padding:30px}@media (max-width:860px){#nm-pv{left:0}}#numv .nm-si[data-act=pview].on{background:var(--chip,#ECE8E1);font-weight:700}';   /* 사이드바는 덮지 않음(토글 단추를 다시 누를 수 있게) · 폰은 서랍 사이드바라 꽉 차게(닫기 단추) */
+  document.head.appendChild(st); }
+function pvToggle(on) {
+  const ex = document.getElementById('nm-pv'); on = on == null ? !ex : on;
+  const b = S.root && S.root.querySelector('[data-act=pview]'); if (b) { b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.classList.toggle('on', on); }
+  if (!on) { if (ex) ex.remove(); return; }
+  if (ex) return; endEdit(true); pvCss(); const pc = pcfg(), nS = [...S.sel].filter(id => S.by.has(id)).length;
+  const O = (k, arr, v) => `<select data-pv="${k}">${arr.map(([x, t]) => `<option value="${x}"${String(v) === String(x) ? ' selected' : ''}>${t}</option>`).join('')}</select>`;
+  const d = document.createElement('div'); d.id = 'nm-pv';
+  d.innerHTML = `<div class="nm-pvt"><b>인쇄 쪽 나눔 보기</b>${O('sc', [['all', '과목 전체'], ['flt', '지금 보이는 문제'], ...(nS ? [['sel', '고른 문제']] : [])], 'all')}${O('what', [['qas', '문제 + 답안 + 스토리'], ['qa', '문제 + 답안'], ['q', '문제만']], pc.what || 'qas')}${O('lay', [['side', '나란히(답안 | 스토리)'], ['stack', '위아래']], pc.lay || 'side')}${O('fs', Object.entries(PFS).map(([k, v]) => [k, '글씨 ' + v[1] + (v[0] !== 1 ? ` (${Math.round(v[0] * 100)}%)` : '')]), pc.fs || 'm')}${O('mg', Object.entries(PMG).map(([k, v]) => [k, '여백 ' + v[1]]), pc.mg || 'm')}${O('st', STF, pc.st || '')}<label><input type="checkbox" data-pv="brk"${pc.brk ? ' checked' : ''}>강의마다 새 쪽</label><span class="nm-pvi" data-pvi="1"></span><span style="flex:1"></span><button type="button" class="nm-btn pri sm" data-pvgo="1">인쇄 / PDF</button><button type="button" class="nm-btn sm" data-pvx="1">닫기</button></div><div class="nm-pvb"><div class="nm-pvs"></div></div>`;
+  (document.getElementById('numv') || S.root).appendChild(d);
+  d.addEventListener('change', () => pvDraw());
+  d.querySelector('[data-pvx]').addEventListener('click', () => pvToggle(false));
+  d.querySelector('[data-pvgo]').addEventListener('click', () => { const g = pvOpts(d), L = scopeList(g.sc, '', g.st); if (!L.length) return; pvToggle(false); printRun(L, g, scopeLab(g.sc, '')); });
+  addEventListener('resize', pvFit); pvDraw();
+}
+function pvOpts(d) { const v = k => { const e = d.querySelector('[data-pv=' + k + ']'); return e ? (e.type === 'checkbox' ? e.checked : e.value) : ''; }; return { sc: v('sc'), what: v('what'), lay: v('lay'), fs: v('fs'), mg: v('mg'), st: v('st'), brk: v('brk') }; }
+function pvFit() { const d = document.getElementById('nm-pv'); if (!d) return; const b = d.querySelector('.nm-pvb'), s = d.querySelector('.nm-pvs'), k = Math.min(1, (b.clientWidth - 24) / (210 * 96 / 25.4)); s.style.zoom = k < 1 ? k.toFixed(3) : ''; }
+let PVN = 0;
+async function pvDraw() {
+  const d = document.getElementById('nm-pv'); if (!d) return; const tok = ++PVN, o = pvOpts(d);
+  pcfg(Object.assign(pcfg(), { what: o.what, lay: o.lay, fs: o.fs, mg: o.mg, st: o.st, brk: o.brk }));
+  d.querySelector('[data-pv=lay]').disabled = o.what !== 'qas';
+  const L = scopeList(o.sc, '', o.st), out = d.querySelector('.nm-pvs'), inf = d.querySelector('[data-pvi]');
+  if (!L.length) { out.innerHTML = '<div class="nm-pvmsg">보여 줄 문제가 없어요 — 범위·제작 상태를 바꿔 보세요.</div>'; inf.textContent = ''; return; }
+  out.innerHTML = '<div class="nm-pvmsg">쪽을 나누는 중…</div>';
+  const mm = 96 / 25.4, mg = (PMG[o.mg] || PMG.m)[0], z = (PFS[o.fs] || PFS.m)[0], cw = 210 - 2 * mg, PH = (297 - mg - (mg + 2)) * mm / z;
+  const ms = document.createElement('div'); ms.className = 'nm-pvdoc nm-pvm'; ms.style.width = (cw / z) + 'mm'; ms.innerHTML = printHTML(L, o, ''); document.body.appendChild(ms);
+  ms.querySelectorAll('img').forEach(i => { i.loading = 'eager'; });
+  await Promise.race([Promise.all([...ms.querySelectorAll('img')].filter(i => !i.complete).map(i => new Promise(r => { i.onload = i.onerror = r; })).concat([lecWait(ms, 120)])), new Promise(r => setTimeout(r, 2500))]);
+  if (tok !== PVN || !document.getElementById('nm-pv')) { ms.remove(); return; }
+  const E = [...ms.children], top = E.map(e => e.offsetTop), H2 = ms.scrollHeight, hh = E.map((e, i) => (i + 1 < E.length ? top[i + 1] : H2) - top[i]);
+  const pages = [[]]; let used = 0, tall = 0;
+  E.forEach((e, i) => {
+    const pg = pages[pages.length - 1];
+    if (e.tagName === 'H2' && e.classList.contains('np-k') && pg.length) { pages.push([]); used = 0; }
+    const need = e.tagName === 'H2' && i + 1 < E.length ? hh[i] + Math.min(hh[i + 1], PH) : hh[i];
+    if (used + need > PH && pages[pages.length - 1].length) { pages.push([]); used = 0; }
+    pages[pages.length - 1].push(e); used += hh[i]; if (hh[i] > PH) { e.classList.add('nm-pvx'); e.title = '이 문제는 한 쪽보다 길어요 — 인쇄하면 다음 쪽으로 이어져요'; tall++; }
+  });
+  const N = pages.length; out.innerHTML = '';
+  pages.forEach((P, i) => {
+    const pg = document.createElement('div'); pg.className = 'nm-pvp'; pg.style.cssText = `width:210mm;height:297mm;padding:${mg}mm ${mg}mm ${mg + 2}mm;--pvm:${mg}mm ${mg}mm ${mg + 2}mm`;
+    const doc = document.createElement('div'); doc.className = 'nm-pvdoc'; doc.style.width = (cw / z) + 'mm'; if (z !== 1) doc.style.zoom = z;
+    P.forEach(e => doc.appendChild(e)); const fc = doc.firstElementChild; if (fc && fc.tagName === 'H2') fc.style.marginTop = '0';
+    pg.appendChild(doc); const n = document.createElement('span'); n.className = 'nm-pvn'; n.textContent = (i + 1) + ' / ' + N + '쪽'; pg.appendChild(n); out.appendChild(pg);
+  });
+  ms.remove(); pvFit();
+  inf.textContent = `문제 ${L.length}개 · A4 ${N}쪽` + (tall ? ` · 한 쪽보다 긴 문제 ${tall}(빨간 테두리)` : '') + ' · 파란 점선 = 인쇄 여백 안쪽';
+}
+/* 12-13 사용자 'jb 내용에서 불러와진 이미지들이 복사할 땐 공백으로 복사되는 오류' — 넘버링 화면에서 그림이 든 곳을 복사하면: 그림마다 지금 보이는 그림을 그대로 담은 글(data: PNG/JPEG)로 바꿔 넣고(아직 안 받은 그림·자리표 그림·상대 주소 그림이 빈칸으로 붙던 것) · 그림만 고른 복사는 그림 파일(PNG)도 함께 */
+function numCopy(e) {
+  const sl = getSelection(); if (!sl || sl.isCollapsed || !sl.rangeCount || !e.clipboardData) return; const rg = sl.getRangeAt(0); if (!S.root || !S.root.contains(rg.commonAncestorContainer)) return;
+  const live = [...S.root.querySelectorAll('img')].filter(i => sl.containsNode(i, true)); if (!live.length) return;
+  const frag = rg.cloneContents(), cl = [...frag.querySelectorAll('img')]; if (!cl.length) return;
+  const toData = im => { try { if (!im.complete || !im.naturalWidth) return ''; const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; c.getContext('2d').drawImage(im, 0, 0); return c.toDataURL(/jpe?g/i.test(im.currentSrc || im.src) ? 'image/jpeg' : 'image/png', .92); } catch (_) { return ''; } };
+  cl.forEach((c, i) => {
+    const lv = live[i]; let src = lv ? (lv.currentSrc || lv.getAttribute('src') || '') : (c.getAttribute('src') || '');
+    if (!src) { const jf = c.getAttribute('data-jbfig'), li = c.getAttribute('data-lecimg'); src = jf ? jbFig(jf) : li ? (LECC.get(li + '#' + (c.getAttribute('data-gbm') || '')) || '') : ''; }
+    if (src && !/^data:/.test(src)) { const v = lv ? toData(lv) : ''; src = v || (() => { try { return new URL(src, location.href).href; } catch (_) { return src; } })(); }
+    if (src) c.setAttribute('src', src); else c.remove();
+    c.removeAttribute('loading'); c.removeAttribute('decoding');
+  });
+  const w = document.createElement('div'); w.appendChild(frag); const html = w.innerHTML, text = sl.toString();
+  e.preventDefault(); e.clipboardData.setData('text/html', html); e.clipboardData.setData('text/plain', text);
+  const one = cl.length === 1 && !text.replace(/\s/g, '') && cl[0].getAttribute('src');
+  if (one && navigator.clipboard && window.ClipboardItem) fetch(one).then(r => r.blob()).then(b => createImageBitmap(b)).then(bm => { const c = document.createElement('canvas'); c.width = bm.width; c.height = bm.height; c.getContext('2d').drawImage(bm, 0, 0); return new Promise(r => c.toBlob(r, 'image/png')); })
+    .then(png => png && navigator.clipboard.write([new ClipboardItem({ 'image/png': png, 'text/html': new Blob([html], { type: 'text/html' }) })])).catch(() => {});
+}
 function printDlg(pre) {
   endEdit(true);
   const dflt = pre || (S.sel.size ? 'sel' : (S.visN != null && S.visN < counts().n ? 'flt' : 'all'));
@@ -2703,11 +2792,12 @@ function printDlg(pre) {
     + `<div class="nm-xsum" data-psum="1"></div><div class="nm-sub">A4에 맞춰 인쇄해요(메뉴·단추는 빠져요). PDF는 인쇄 창의 '대상'에서 'PDF로 저장'을 고르세요. [Word 저장]은 같은 내용을 .docx 파일로 받아요(Word·한글·Pages·구글 문서에서 열고 고치기 — 굵게·색·표·그림 유지). 문제 순서는 지금 정렬 그대로예요.</div>`,
     `<span style="flex:1"></span><button type="button" class="nm-btn" data-x="1">취소</button><button type="button" class="nm-btn" data-po="docx" title="같은 범위·내용을 Word(.docx) 파일로 저장">Word(.docx) 저장</button><button type="button" class="nm-btn pri" data-po="go">인쇄 / PDF 저장</button>`);
   if (!ov) return;
+  { const pc = pcfg(); for (const k of ['what', 'lay', 'st']) { const e = ov.querySelector('[data-po=' + k + ']'); if (pc[k] != null && e && [...e.options].some(x => x.value === pc[k])) e.value = pc[k]; } if (pc.brk != null) ov.querySelector('[data-po=brk]').checked = !!pc.brk; }   /* 12-13 쪽 나눔 보기와 같은 설정 */
   const get = () => { const { sc, lec } = scopeOf(ov, 'psc'); return { sc, lec, L: scopeList(sc, lec, ov.querySelector('[data-po=st]').value), o: { what: ov.querySelector('[data-po=what]').value, lay: ov.querySelector('[data-po=lay]').value, brk: ov.querySelector('[data-po=brk]').checked, fs: ov.querySelector('[data-po=fs]').value, mg: ov.querySelector('[data-po=mg]').value } }; };
   const draw = () => { const g = get(); ov.querySelector('[data-psum]').innerHTML = g.L.length ? `인쇄할 문제 <b>${g.L.length}</b>개` : '<span class="nm-warn">인쇄할 문제가 없어요 — 범위·제작 상태를 바꿔 보세요.</span>'; ov.querySelector('[data-po=lay]').disabled = g.o.what !== 'qas'; ov.querySelector('[data-po=go]').disabled = !g.L.length; ov.querySelector('[data-po=docx]').disabled = !g.L.length; };
   scopeWire(ov, 'psc', draw); draw();
-  ov.querySelector('[data-po=go]').addEventListener('click', () => { const g = get(); if (!g.L.length) return; pcfg({ fs: g.o.fs, mg: g.o.mg }); dlgClose(); printRun(g.L, g.o, scopeLab(g.sc, g.lec)); });
-  ov.querySelector('[data-po=docx]').addEventListener('click', () => { const g = get(); if (!g.L.length) return; pcfg({ fs: g.o.fs, mg: g.o.mg }); dlgClose(); docxRun(g.L, g.o, scopeLab(g.sc, g.lec)); });
+  ov.querySelector('[data-po=go]').addEventListener('click', () => { const g = get(); if (!g.L.length) return; pcfg(Object.assign(pcfg(), { fs: g.o.fs, mg: g.o.mg, what: g.o.what, lay: g.o.lay, brk: g.o.brk, st: ov.querySelector('[data-po=st]').value })); dlgClose(); printRun(g.L, g.o, scopeLab(g.sc, g.lec)); });
+  ov.querySelector('[data-po=docx]').addEventListener('click', () => { const g = get(); if (!g.L.length) return; pcfg(Object.assign(pcfg(), { fs: g.o.fs, mg: g.o.mg, what: g.o.what, lay: g.o.lay, brk: g.o.brk, st: ov.querySelector('[data-po=st]').value })); dlgClose(); docxRun(g.L, g.o, scopeLab(g.sc, g.lec)); });
 }
 
 /* ---------- 여러 개 선택 ---------- */
@@ -3195,10 +3285,11 @@ function bind() {
       if (k === 'vopt') { voOpen(!S.vo); return; }
       if (k === 'fclr') { keepPos(() => fClear()); return; }
       if (k === 'ctx') { if (innerWidth <= 860 && !a.closest('.nm-side')) drawer(true); else lecMenu(a); return; }
-      if (S.drawer && (k === 'new' || k === 'imp' || k === 'file' || k === 'lib' || k === 'ovl' || k === 'aiout' || k === 'aiin' || k === 'print')) drawer(false);
+      if (S.drawer && (k === 'new' || k === 'imp' || k === 'file' || k === 'lib' || k === 'ovl' || k === 'aiout' || k === 'aiin' || k === 'print' || k === 'pview')) drawer(false);
       if (k === 'aiout') { aiExportDlg(a.dataset.sc); return; }
       if (k === 'aiin') { aiImportDlg(); return; }
       if (k === 'print') { printDlg(a.dataset.sc); return; }
+      if (k === 'pview') { pvToggle(); return; }
       if (k === 'new') { newForm(); return; }
       if (k === 'imp') { importDlg(); return; }
       if (k === 'file') { fileImport(); return; }
@@ -3304,9 +3395,9 @@ function syncOther() {
   re.forEach(rerenderItem); applyFilter();
 }
 function flush() { try { draftKeep(true); } catch (e) {} if (S.ed) edSave(); try { if (S.app === 'rev') { drSave(); sesSave(); } posSave(); } catch (e) {} }
-function leave() { if (!S.root) return; unpin(); if (DG.s) dragEnd(); try { draftKeep(); } catch (e) {} try { endEdit(true); formEnd(); if (S.app === 'rev') { drSave(); sesSave(); } posSave(); } catch (e) {} S.posOK = false; menuClose(); dlgClose(); palClose(); tbWatch(false); printClean(); S.fp = false; S.vo = false; S.drawer = false; document.body.classList.remove('v-num'); S.root = null; }
+function leave() { if (!S.root) return; unpin(); try { pvToggle(false); } catch (e) {} if (DG.s) dragEnd(); try { draftKeep(); } catch (e) {} try { endEdit(true); formEnd(); if (S.app === 'rev') { drSave(); sesSave(); } posSave(); } catch (e) {} S.posOK = false; menuClose(); dlgClose(); palClose(); tbWatch(false); printClean(); S.fp = false; S.vo = false; S.drawer = false; document.body.classList.remove('v-num'); S.root = null; }
 async function open(root, o, host) {
-  H = host; S.app = o.rev ? 'rev' : 'make'; css(); bind(); cfg(); S.root = root; document.body.classList.add('v-num');
+  H = host; S.app = o.rev ? 'rev' : 'make'; css(); bind(); cfg(); S.root = root; if (!root._nmcp) { root.addEventListener('copy', numCopy); root._nmcp = 1; } document.body.classList.add('v-num');
   if (S.app === 'rev' && o.fresh && S.cfg.view !== 'scroll') { S.cfg.view = 'scroll'; cfgSave(); RV.face = 0; RV.sum = false; }   /* 허브 홈·메뉴에서 들어오면 늘 스크롤 복습부터(새로고침·뒤로·화면 안 바꾸기는 마지막 방식 그대로) */
   S.drawer = false; S.fp = false; S.vo = false; S.curLec = null; S.shuf = null; S.posOK = false;
   root.innerHTML = ''; frame(); $('.nm-main', root).innerHTML = '<div class="nm-prog">넘버링 불러오는 중…</div>';
