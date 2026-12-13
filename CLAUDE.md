@@ -17,6 +17,7 @@
 - **표 그림·틀 검토(12-10 — 전 과목 새 그림 227 · 틀 바꾼 표 11)**: 표 칸 그림은 '그림이 곧 답·이해'인 행에만(기출 그림 문항·분석법·분류·술식 도식 — 모든 그림이 아님) · 틀은 좋은 표는 그대로 — 규칙 `guide/handoff/TBL_FIG_BRIEF.md` · 워크플로 `guide/handoff/wf4q/q4-tblfig.js` · 검사 `tools/tbl_keepcheck.py` ✗ 0(낱말 보존) · 기록 `guide/handoff/tblfig/DONE_TBLFIG.md`.
 - **유형·답 글머리(12-10)**: '단답형' 분류 없음(옛 단답 → 답이 항목 나열이면 넘버링형, 아니면 서술형 — `tools/cons/trend.py`) · JB·예상 답의 글머리 기호는 나란한 항목 2개 이상에만, 목록 앞뒤 빈 틈 없음(build4 `bul_ul` · shell `ul.bx`) — 보고 `guide/handoff/num1210/R_FMT.md` · 검사 `tools/tests4/q_fmt.py`.
 - **강의 숨김(12-11)**: 과목마다 사용자가 강의를 숨김(과목 메뉴 '강의 N' 줄·과목 홈 강의 절의 '숨김 관리' → 목록 끝 '숨긴 강의 n ▸'에서 다시 보이기) — 저장 `lhide.<과목>`(동기화·백업 포함) · 헬퍼 `vlect(p)`(강의 목록·수·넘김·고르기 칸·과목 전체 예상·N제·비교표·그림빵에서 빠짐 · JB 문제·기출 대장·사용자 기록은 그대로) — SPEC '12-11 강의 숨김' · 보고 `guide/handoff/num1210/R_HIDE.md` · 검사 `tools/tests4/q_hide.py` · 새 화면이 강의를 나열하면 `p.lect` 대신 `vlect(p)`.
+- **시험장 대비 검수(12-13 — HINS 송영하 다섯 강의)**: '정리표·비교표만 보고 시험장에 들어가도 되는가' — 슬라이드 전수 대조 · 기출 재현(선지마다 표로 가려지는지) · 교수 탈 출처 꼴 점검 → 표·그림·예상 보강(있는 글은 더하기만) → 독립 검수 — 지시문 `guide/handoff/EXAM_READY_BRIEF.md` · 워크플로 `guide/handoff/wf4q/q4-exam.js` · 보고 `guide/handoff/exam1213/` · 스킬 SKILL.md 같은 이름 줄 · QA 114.
 - **4Q 내용 규칙** = `.claude/skills/jbl-update/RULES.md` 14절(26 PPT가 본문 · 25 전용 내용은 JB 기출 근거 `📜 25 기출 근거` ⭐ 줄만 · 26이 아직 없으면 25 임시본 → 26이 오면 전면·기출 무관 25 내용은 지움 · 교수 프로필 `guide/prof/` · 3Q 적중 분석 · 과목마다 🎯 최종 N제) · 검사 `tools/check_25only.py`.
 
 ## 폴더
