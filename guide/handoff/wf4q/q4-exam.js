@@ -8,6 +8,7 @@ export const meta = {
   ],
 }
 // 12-13 사용자 "송영하 보험 파트에서 정리표랑 비교표가 가장 최적으로 … 이것만 보고 시험장에 들어가도 괜찮을만큼 … 누락 오류 없이 … 검토 개선"
+// 새 교수·과목 = SAVED에 묶음 추가(units: [{sid, dir, ko, key, note}] — note 예: '의료법(26 260916 · 8쪽 = 슬라이드 32장) · 기출 42 · 예시 문제 Slide 10 · 조문 빈칸 축') · 준비·바꿔 읽기 = EXAM_READY_BRIEF.md 맨 위 절
 // 메인이 먼저: split_parts --force → tbl_keepcheck·tbl_fmtcheck --save(기준본 새로) → text_diff --save(lec·annot·pred). 끝난 뒤 메인: merge_parts → build4 → 과목 검사 → 화면 → full_check → 배포.
 const HN = { sid: 'HINS', dir: 'hins', ko: '의료전달체계와 건강보험' }
 const SAVED = {
