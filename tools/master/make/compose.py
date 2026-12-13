@@ -106,7 +106,7 @@ def han():
         for q in jb + ox + mc:
             for f in ('why', 'tip', 'trap', 'fix', 'orig', 'key'):
                 if isinstance(q.get(f), str):
-                    q[f] = q[f].strip()
+                    q[f] = re.sub(r'^v=\w+\s*[—:·-]\s*', '', q[f].strip())   # 담당이 남긴 내부 표지는 화면에 내지 않음
             if isinstance(q.get('jb'), list) and not q.get('yrs') and q.get('src') != '기출':
                 ys = sorted({y for b in q['jb'] if b in JB for y in JB[b]['years']}, reverse=True)
                 q['yrs'] = '·'.join(ys)
