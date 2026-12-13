@@ -190,7 +190,11 @@ async def main():
                 if PRL.get(o['id']): o['pr'] = list(PRL[o['id']])   # 12-10 같은 예상문제(aid) — 없어도 되는 필드
                 out.append(o)
             meta = {'id': fid, 'sid': sid, 't': title, 'by': nfc(r.get('author') or ''), 'file': fname, 'path': rel, 'legend': r['legend'], 'layout': r['layout'], 'n': len(out), 'pri': fpri,
-                    'flags': [x['m'] for x in r['flags']], 'img': len(r['images'])}
+                    'flags': [x['m'] for x in r['flags'] if x.get('k') not in ('hdrswap', 'nohdr')], 'img': len(r['images'])}   # 12-13 머리 줄 뒤바뀜·머리 줄 없음 = 읽는 법 알림(검토 목록에만 — 화면 경고 줄로는 안 띄움)
+            tg = {}
+            for o in out:
+                for t in o.get('tags') or []: tg[t] = tg.get(t, 0) + 1
+            if tg: meta['tg'] = dict(sorted(tg.items(), key=lambda kv: -kv[1]))   # 12-13 꼬리표별 문제 수(자료 목록 칩 — 최신기출 37 · 탈대비 55)
             body = {'meta': meta, 'secs': secs, 'items': out}
             open(os.path.join(OUT, f'lib.{fid}.js'), 'w', encoding='utf-8').write('window.JBLNUM_LIBD=window.JBLNUM_LIBD||{};JBLNUM_LIBD[' + js(fid) + ']=' + js(body) + ';\n')
             index.append(dict(meta, v=hashlib.md5(js(body).encode()).hexdigest()[:8],

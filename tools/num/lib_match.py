@@ -51,7 +51,7 @@ def main():
         json.dump(dict(sorted(cur.items())), open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
         print(f'lib_jb.json: 결정 {n}개 합침 · 전체 {len(cur)}(연결 {sum(1 for v in cur.values() if v)})'); return
     redo = '--redo' in a; want = {x.upper() for x in a if not x.startswith('--')}
-    os.makedirs(WK, exist_ok=True)
+    os.makedirs(WK, exist_ok=True); wrote = set()   # 12-13 같은 과목 자료가 둘 이상(옛 Word + 'by mini')이면 후보 표를 이어 씀(앞 자료 표를 덮지 않게)
     for x in lib():
         sid = x['sid']
         if not sid or (want and sid not in want): continue
@@ -79,7 +79,7 @@ def main():
             pend += 1
             rep += ['', f'## `{it["id"]}`', f'- 자료 문제: {re.sub(chr(10), " / ", TXT(it["q"]).strip())[:300]}', f'- 자료 답: {re.sub(r"\\s+", " ", TXT(it["a"]))[:300]}']
             for s, c in sc: rep.append(f'  - 후보 **{c["id"]}** ({s:.2f} · 출제 {",".join(c["yrs"]) or "-"}) 문제: {c["q"][:200]} ‖ 답: {c["a"][:200]}')
-        open(os.path.join(WK, f'match_{sid}.md'), 'w', encoding='utf-8').write('\n'.join(rep) + '\n')
+        open(os.path.join(WK, f'match_{sid}.md'), 'a' if sid in wrote else 'w', encoding='utf-8').write('\n'.join(rep) + '\n\n'); wrote.add(sid)
         print(f'{sid} {x["t"]}: 문제 {len(x["d"]["items"])} · JB 카드 {len(C)} · 자동 확정 {auto} · 담당 확인 {pend} → work/num/match_{sid}.md')
     json.dump(dict(sorted(cur.items())), open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     print(f'lib_jb.json: 전체 {len(cur)}(연결 {sum(1 for v in cur.values() if v)})')

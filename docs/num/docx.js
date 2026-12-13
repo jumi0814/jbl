@@ -306,12 +306,19 @@ async function parse(buf, opt) {
     if (m.length >= 2 && m.map(x => x[2]).join('').length <= 40) m.forEach(x => { legend[x[1].toUpperCase()] = x[2].trim(); });
   }
   /* 12-08 실제 넘버링 Word(3-4Q 구외·보존·임플·심미·노인·해부) — 맨 앞 한 칸 표 = 제목 · 'by 이름' · 범례(형광펜 낱말) */
-  let author = '', legendT = -1;
+  let author = '', legendT = -1, legendR = -1;
   { const t0 = top.findIndex(t => t.k === 't'), T0 = t0 >= 0 ? top[t0] : null;
-    if (T0 && T0.rows.length <= 2 && T0.rows.every(r => r.cells.length === 1)) {
-      const bl = T0.rows.flatMap(r => r.cells[0].blocks).filter(b => b.k === 'p' && !b.empty), all = bl.map(b => b.text).join('\n');
-      if (bl.length && all.length < 300 && !/(문제|정답|암기법)/.test(all.replace(/넘버링/g, ''))) {
-        legendT = t0; if (!title) title = bl[0].text.trim().replace(/\s+(?:made\s+)?by\s+.*$/i, '');
+    /* 12-13 '3-4Q 보존 넘버링 by mini' — 제목·범례 칸이 따로 선 표가 아니라 첫 묶음 표의 첫 줄(한 칸)일 때도(legendR): 형광 낱말 둘 이상이거나 'by 이름'이 있고 '교수_강의' 꼴이 아닌 줄 */
+    const whole = !!(T0 && T0.rows.length <= 2 && T0.rows.every(r => r.cells.length === 1));
+    const headRow = !!(T0 && !whole && T0.rows.length > 2 && T0.rows[0].cells.length === 1);
+    if (whole || headRow) {
+      const bl = (whole ? T0.rows : [T0.rows[0]]).flatMap(r => r.cells[0].blocks).filter(b => b.k === 'p' && !b.empty), all = bl.map(b => b.text).join('\n');
+      const nhl = bl.reduce((n, b2) => n + [...b2.html.matchAll(/<span style="(?:color:[^;]*;)?background-color:[^;"]+;">[^<]{1,20}<\/span>/g)].length, 0);
+      const okHead = whole || ((nhl >= 2 || /(?:^|\s)by\s+\S/i.test(all)) && bl.length && !/^(?:\d{4}[\s_]+)?[가-힣]{2,4}\s*(?:pf|PF|Pf|교수님?)?\s*_/.test(bl[0].text.trim()));
+      if (okHead && bl.length && all.length < 300 && !/(문제|정답|암기법)/.test(all.replace(/넘버링/g, ''))) {
+        if (whole) legendT = t0; else legendR = t0;
+        /* 12-13 제목 = 'by 이름'만 빼고 뒤 괄호('(26 mini update)')는 남김 — 같은 과목 옛 자료와 이름이 같아지지 않게 */
+        if (!title) title = bl[0].text.trim().replace(/\s+(?:made\s+)?by\s+[^(]*/i, ' ').replace(/\s{2,}/g, ' ').trim();
         const am = /(?:made\s*)?by\s*([^\s/·,]{1,12})/i.exec(all); if (am) author = am[1];
         for (const b of bl) { const m = [...b.html.matchAll(/<span style="(?:color:[^;]*;)?background-color:([^;"]+);">([^<]{1,20})<\/span>/g)]; if (m.length && m.map(x => x[2]).join('').length <= 40) m.forEach(x => { const w = x[2].trim(); if (w) legend[x[1].toUpperCase()] = w; }); }
       }
@@ -344,15 +351,38 @@ async function parse(buf, opt) {
   for (let ti = 0, tn = 0; ti < top.length; ti++) {
     const T = top[ti]; if (T.k !== 't') continue; const tix = tn++;
     if (ti === legendT) continue;
-    const rows = T.rows, ncol = T.grid || Math.max(...rows.map(r => r.cells.reduce((a, c) => a + c.span, 0)));
+    const rows = ti === legendR ? T.rows.slice(1) : T.rows, ncol = T.grid || Math.max(...rows.map(r => r.cells.reduce((a, c) => a + c.span, 0)));
     /* ① 머리 줄 '문제 | 정답 | 암기법' */
     let hdr = -1, qi = -1, ai = -1, si = -1;
     rows.forEach((r, ri) => { if (hdr >= 0 || r.cells.length < 2) return; const tx = r.cells.map(c => blocksText(c.blocks).replace(/\s+/g, '')); const q = tx.findIndex(t => /^(문제|질문|문항)$/.test(t)), a = tx.findIndex(t => /^(정답|답|답안|해답)$/.test(t)), s = tx.findIndex(t => /^(암기법|스토리|넘버링|암기|넘버링스토리|두문자)$/.test(t)); if (q >= 0 && a >= 0) { hdr = ri; qi = q; ai = a; si = s; } });
     const span1 = r => r.cells.length === 1 || (r.cells.length && r.cells[0].span >= ncol);
-    if (hdr >= 0) {
+    /* 12-13 머리 줄이 '정답 | 문제 | 암기법'처럼 뒤바뀌어 적힌 표('by mini' 요인2): 범례 형광(문제 표시)이 '정답'이라 적힌 칸에만 있으면 그 칸이 문제 */
+    if (hdr >= 0 && qi > ai) {
+      const hlN = i => rows.reduce((n, r, ri) => n + (ri !== hdr && !span1(r) && r.cells[i] && r.cells[i].blocks.some(b2 => Object.keys(b2.hl || {}).some(k => legend[k])) ? 1 : 0), 0);
+      const nq = hlN(qi), na = hlN(ai);
+      if (na >= 2 && na > nq * 2) { const x = qi; qi = ai; ai = x; flags.push({ k: 'hdrswap', m: "머리 줄이 '정답 | 문제' 차례로 적힌 표 — 형광(문제 표시)이 첫 칸에 있어 첫 칸 = 문제로 읽음(형광 " + na + '줄 : ' + nq + '줄)' }); }
+    }
+    /* 12-13 머리 줄이 없는 3칸 표('by mini' 26 new 묶음) — 같은 문서의 앞 표가 '문제 | 정답 | 암기법'이면 같은 차례로(문제마다 ⚠ 대신 파일에 한 줄) */
+    if (hdr < 0 && layout === 'qas' && ncol === 3 && rows.some(r => r.cells.length === 3)) { hdr = -2; qi = 0; ai = 1; si = 2; flags.push({ k: 'nohdr', m: "머리 줄(문제 | 정답 | 암기법)이 없는 표 — 앞 표와 같은 차례로 읽음: " + blocksText(rows[0].cells[0].blocks).trim().slice(0, 40) }); }
+    if (hdr >= 0 || hdr === -2) {
       layout = layout || 'qas';
+      /* 12-13 그림 격자('by mini' 임플 Drill): 한 칸 줄이 물음 한 문단("… 쓰시오" (22,23))이고 바로 아래 줄들의 칸마다 '그림 + 이름·설명'이면
+         한 문제로 — 문제 = 그 한 칸 줄 · 답 = 격자 표(칸 그대로) · 칸을 문제|정답|암기법으로 가르지 않음 */
+      const gcells = r => r.cells.map(c => C.trim(c.blocks).filter(b2 => !b2.empty)).filter(c => c.length);
+      const isGrid = r => { if (!r || span1(r)) return false; const cs = gcells(r); return cs.length >= 2 && cs.every(c => c[0].img > 0 && c.length <= 4) && cs.some(c => c.some(b2 => !b2.img && b2.text.trim())); };
+      const gskip = new Set();
       rows.forEach((r, ri) => {
-        if (ri === hdr) return; const pos = 'T' + tix + 'r' + ri;
+        if (ri === hdr || gskip.has(ri)) return; const pos = 'T' + tix + 'r' + ri;
+        if (span1(r) && ri > 0 && isGrid(rows[ri + 1])) {
+          const hb = C.trim(r.cells[0].blocks).filter(b2 => !b2.empty), ht = blocksText(hb).trim();
+          if (hb.length === 1 && ht.length <= 140 && !HEADRE.test(ht) && /시오|\?|[“"][^“”"]{6,}[”"]/.test(ht)) {
+            const gr = []; let k = ri + 1; while (isGrid(rows[k])) { gr.push(rows[k]); gskip.add(k); k++; }
+            const allb = gr.flatMap(x => x.cells.flatMap(c => C.trim(c.blocks)));
+            const tb = '<table>' + gr.map(x => '<tr>' + x.cells.map(c => '<td' + (c.span > 1 ? ' colspan="' + c.span + '"' : '') + '>' + (html(C.trim(c.blocks)) || '<p><br></p>') + '</td>').join('') + '</tr>').join('') + '</table>';
+            mkItem({ q: html(hb), qtext: ht, a: tb, st: '', tags: [...new Set([...hlTags(hb), ...hlTags(allb)])], rv: [], pos });
+            return;
+          }
+        }
         if (span1(r)) { oneRow(r, ri, tix, pos); return; }
         const cell = i => i >= 0 && r.cells[i] ? C.trim(r.cells[i].blocks) : [];
         const q = cell(qi), a = cell(ai); let s = cell(si);
@@ -419,13 +449,15 @@ async function parse(buf, opt) {
       continue;
     }
     /* ③ 그 밖 — 첫 칸 문제 · 둘째 칸 답 · 셋째 칸 스토리(모두 검토) */
+    const known2 = layout === 'qas' && ncol === 2;   /* 12-13 같은 문서의 앞 표가 '문제 | 정답 | 암기법'인데 이 표는 머리 줄 없는 2칸(문제 | 정답 — 'by mini' 박지만) → 문제마다 ⚠ 대신 파일에 한 줄 */
+    if (known2) flags.push({ k: 'nohdr', m: '머리 줄이 없는 2칸 표 — 첫 칸 = 문제 · 둘째 칸 = 정답으로 읽음: ' + blocksText(rows[0].cells[0].blocks).trim().slice(0, 40) });
     layout = layout || 'guess';
     rows.forEach((r, ri) => {
       const pos = 'T' + tix + 'r' + ri;
       if (span1(r)) { oneRow(r, ri, tix, pos); return; }
       const c = i => r.cells[i] ? C.trim(r.cells[i].blocks) : [];
       const q = c(0), a = c(1), s = c(2); if (!q.length && !a.length) return;
-      mkItem({ q: html(q), qtext: blocksText(q), a: html(a), st: html(s), rv: [{ k: 'guess', m: '표 형식을 알아보지 못해 첫 칸=문제·둘째 칸=답·셋째 칸=스토리로 넣음' }], pos });
+      mkItem({ q: html(q), qtext: blocksText(q), a: html(a), st: html(s), tags: hlTags(q), rv: known2 ? [] : [{ k: 'guess', m: '표 형식을 알아보지 못해 첫 칸=문제·둘째 칸=답·셋째 칸=스토리로 넣음' }], pos });
     });
   }
   /* 그림 줄이기 */
