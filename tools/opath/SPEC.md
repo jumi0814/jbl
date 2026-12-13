@@ -806,3 +806,6 @@ M: ⚡ 암기 줄({r:} 포함)
 - 원인: 붙여넣기가 글자만 받아 굵게·밑줄·형광·크기가 사라지고 커서 자리 서식(굵게)이 붙인 글을 덮음 · 붙인 글 끝 줄바꿈·빈 줄 여럿이 그대로 들어와 간격이 벌어짐.
 - shell `memoPaste(html)`·`memoPlain(text)`·`memoLines`: 붙여넣기·끌어 놓기 = 줄 단위로 다시 짬(블록 = 한 줄 · 글 안 줄바꿈·공백 한 칸 · 빈 줄은 이어서 한 줄까지 · 앞뒤 빈 줄·줄 끝 공백 뺌) · 서식 = 굵게·밑줄·형광(옅지 않은 배경 → 메모 형광 #FFEE8C)·글자 크기(메모가 쓰는 낱말 크기 x-small~xxx-large만 — 다른 곳의 px는 뺌) · 색·여백·그림·단추·숨긴 글은 뺌 · `insertHTML`(서식 없는 글은 커서 자리 서식을 끄는 span으로 — 저장 때 memoClean이 지움) · CSS 메모 안 p·div·ul 여백 0.
 - 회귀 `tools/tests4/q_memo.py`(메모 안 복사·붙여넣기 서식 · HTML·글자 붙여넣기 간격 · 새로고침 복원).
+
+## 12-13 넘버링 인쇄·쪽 나눔 보기·그림 복사
+- num.js `pEmpty`·`pTidy`(인쇄 칸 다듬기 · 빈 칸 빼기 — printHTML이 Word 저장에도 쓰임) · `pvToggle`·`pvDraw`(사이드바 data-act=pview · #nm-pv는 #numv 안 · PCSS를 `.nm-pvdoc`로 바꿔 씀 · 쪽 높이 = (297 − 위 − 아래 여백)mm ÷ 글씨 배율 · 강의 새 쪽·제목 붙임) · `numCopy`(#home copy — 그림 src를 data:로 채움). 자세히 guide/넘버링_따기.md 끝 절.
