@@ -71,6 +71,10 @@ def pred_item(p, fix, JB):
               p=m.group(1) if m else '', pr=p['pr'], tags=fix.get('tags') or tags_for(p, extras),
               hot=bool(p['pr'] == '상' and p['b']) or n >= 2, jb=p['b'], yrs='·'.join(yrs),
               basis=(p['t'] + ' — ' + p['why']).strip(' —'))
+    if it['why']:   # 2차 해설이 붙은 문항: 내부용 출제 근거 줄은 내지 않고, 쪽은 해설에 나온 쪽 모두
+        del it['basis']
+        pg = sorted({int(x) for o in it['opts'] for x in re.findall(r'\(p\.(\d+)', o['e'])} | ({int(it['p'])} if it['p'] else set()))
+        it['p'] = ', '.join(map(str, pg[:4]))
     return it
 
 
