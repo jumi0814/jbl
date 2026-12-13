@@ -74,6 +74,10 @@ def pred_item(p, fix, JB):
     return it
 
 
+# JB 답이 '??'·미복원이라 정답을 정할 수 없는 기출: id → 발문에서 지울 덧말(정규식)
+NOANS = {'BLD-JB30': r'\s*\(혈액관리법으로 볼 때[^)]*\)'}
+
+
 def han():
     JB = {}
     for u in UNITS:
@@ -91,6 +95,10 @@ def han():
         px = L(f'out/{k}_predx.json', {})   # 2차: 보기 해설·출제 포인트 다시 쓴 것(brief_predx.md)
         for q in jb:
             q['u'] = k; q['src'] = '기출'; q.setdefault('hot', True)
+            if q['id'] in NOANS:   # JB에 답이 없는 기출은 답을 정하지 않는다(채점 없음) — 사용자 원칙 '불확실하면 확정하지 않음'
+                q['a'] = None
+                q['q'] = re.sub(NOANS[q['id']], '', q['q']).strip()
+                q['trap'] = re.sub(r'이 문항이 [^.]*답으로 두었지만,[^.]*답이다\.', '어느 법의 문제로 보느냐에 따라 답이 갈려(JB 해설) 정답을 정하지 않고 채점도 하지 않는다.', q.get('trap', ''))
         for q in ox:
             q['u'] = k; q['src'] = 'OX'
         for q in mc:

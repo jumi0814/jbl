@@ -121,7 +121,9 @@ def build_quiz(sid, s):
         it['o'] = i
         it.setdefault('tags', [])
         if it['kind'] == 'MC':
-            if not (isinstance(it.get('a'), int) and 0 <= it['a'] < len(it['opts'])):
+            if it.get('a') is None and it.get('src') == '기출':
+                pass   # JB에 답이 복원되지 않은 기출 — 보여 주되 채점하지 않음
+            elif not (isinstance(it.get('a'), int) and 0 <= it['a'] < len(it['opts'])):
                 errs.append(f"{sid}: {it['id']} 정답 번호")
         elif not isinstance(it.get('a'), bool):
             errs.append(f"{sid}: {it['id']} OX 정답")
