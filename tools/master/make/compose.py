@@ -88,6 +88,7 @@ def han():
         ox = L(f'out/{k}_ox.json', [])
         mc = L(f'out/{k}_mc.json', [])
         pf = L(f'out/{k}_predfix.json', {})
+        px = L(f'out/{k}_predx.json', {})   # 2차: 보기 해설·출제 포인트 다시 쓴 것(brief_predx.md)
         for q in jb:
             q['u'] = k; q['src'] = '기출'; q.setdefault('hot', True)
         for q in ox:
@@ -98,7 +99,7 @@ def han():
                 q['src'] = 'OX'
         preds = []
         for p in unit['pred']:
-            fx = pf.get(p['id'], {})
+            fx = {**pf.get(p['id'], {}), **{a: b for a, b in px.get(p['id'], {}).items() if b not in (None, '', [])}}
             if p['kind'] != 'MC' or fx.get('drop'):
                 continue
             p['unit'] = k
