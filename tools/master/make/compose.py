@@ -98,7 +98,7 @@ def han():
             if q['id'] in NOANS:   # JB에 답이 없는 기출은 답을 정하지 않는다(채점 없음) — 사용자 원칙 '불확실하면 확정하지 않음'
                 q['a'] = None
                 q['q'] = re.sub(NOANS[q['id']], '', q['q']).strip()
-                q['trap'] = re.sub(r'이 문항이 [^.]*답으로 두었지만,[^.]*답이다\.', '어느 법의 문제로 보느냐에 따라 답이 갈려(JB 해설) 정답을 정하지 않고 채점도 하지 않는다.', q.get('trap', ''))
+                q['trap'] = re.sub(r'이 문항이 [^.]*답으로 두었지만,[^.]*답이다\.', '어느 법의 문제로 보느냐에 따라 답이 갈려(JB 해설) 정답을 정하지 않고 채점도 하지 않는다.', q.get('trap', '')).replace('JB 답으로만 암기', 'JB 해설의 두 갈래로만 암기')
         for q in ox:
             q['u'] = k; q['src'] = 'OX'
         for q in mc:
@@ -119,6 +119,13 @@ def han():
             if isinstance(q.get('jb'), list) and not q.get('yrs') and q.get('src') != '기출':
                 ys = sorted({y for b in q['jb'] if b in JB for y in JB[b]['years']}, reverse=True)
                 q['yrs'] = '·'.join(ys)
+        # 다빈출 = 2회 이상 나온 기출 + 그 축에 걸린 중요도 상 문항(기출이 없는 단원은 담당이 꼽은 중요도 상)
+        def jbn(q):
+            return max([JB[b]['n'] for b in (q.get('jb') or []) if b in JB] or [0])
+        for q in jb:
+            q['hot'] = q.get('n', 1) >= 2
+        for q in ox + preds + mc:
+            q['hot'] = q.get('pr') == '상' and (jbn(q) >= 2 or (not jb and bool(q.get('hot'))))
         items += jb + ox + preds + mc
         stat[k] = (len(jb), len(ox), len(preds), len(mc))
     json.dump(dict(units=UNITS, items=items, tables=TABLES), open(os.path.join(DATA, 'HAN.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

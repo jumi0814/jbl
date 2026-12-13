@@ -99,6 +99,8 @@ def build_tables(q):
                         head=[mark(x) for x in t['head']],
                         rows=[[mark(x) for x in r] for r in rows],
                         note='<br>'.join(mark(x, br=False) for x in t['note'])))
+    order = [u['k'] for u in q.get('units', [])]   # 단원 순서대로(그 안에서는 전체정리표 먼저 · 원고 순서)
+    out.sort(key=lambda t: (min([order.index(u) for u in t['units'] if u in order] or [99]), not t['sum']))
     return out
 
 
