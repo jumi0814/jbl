@@ -136,6 +136,19 @@ def build_quiz(sid, s):
 
 
 # ── 개념 과목 ────────────────────────────────────────────────────────────
+def webp_size(b):
+    """WebP 머리에서 [폭, 높이]."""
+    k = b[12:16]
+    if k == b'VP8X':
+        return [1 + int.from_bytes(b[24:27], 'little'), 1 + int.from_bytes(b[27:30], 'little')]
+    if k == b'VP8 ':
+        return [int.from_bytes(b[26:28], 'little') & 0x3fff, int.from_bytes(b[28:30], 'little') & 0x3fff]
+    if k == b'VP8L':
+        n = int.from_bytes(b[21:25], 'little')
+        return [(n & 0x3fff) + 1, ((n >> 14) & 0x3fff) + 1]
+    return None
+
+
 def build_concept(sid, s, img):
     lect = J(s['data'])
     errs = []
@@ -151,8 +164,10 @@ def build_concept(sid, s, img):
                 if not os.path.exists(p):
                     errs.append(f"{sid}: 그림 파일 없음 {key}")
                     continue
+                raw = open(p, 'rb').read()
+                f['wh'] = webp_size(raw)   # 화면이 자리를 미리 잡게(그림이 늦게 떠도 글이 밀리지 않음)
                 if key not in img:
-                    img[key] = 'data:image/webp;base64,' + base64.b64encode(open(p, 'rb').read()).decode()
+                    img[key] = 'data:image/webp;base64,' + base64.b64encode(raw).decode()
     return lect, errs
 
 
