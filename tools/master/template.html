@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="light dark"><title>Master Lecture | __TITLE__</title>
+<style>
+:root{--bg:#f4f5f8;--panel:#fff;--ink:#1d2838;--sub:#617086;--muted:#617086;--line:#dfe4eb;--accent:#a63d62;--tint:#fbebf1;--green:#27785e;--warn:#95601f;--warningbg:#fff4e0;--bad:#b84a4a;--badbg:#fbeceb;--goodbg:#e8f5ef;--gold:#8a6410;--goldbg:#fdf3d7;--red:#c8323c;--shadow:0 4px 22px #26354b09;--sticky:#ffffffed;--radius:16px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;overflow-wrap:break-word}
+body.dark{--bg:#141922;--panel:#1f2632;--ink:#e7edf5;--sub:#a5b1c3;--muted:#a5b1c3;--line:#35404e;--sticky:#1f2632ed;--green:#8bd2b1;--warn:#f1c181;--warningbg:#3c3021;--bad:#f0a09a;--badbg:#42282a;--goodbg:#1d3a31;--gold:#f0cf7a;--goldbg:#3b321a;--red:#ff8e94;--shadow:none}
+a{color:var(--accent);text-underline-offset:3px}
+button,input,select{font:inherit}
+button{cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:9px;color:var(--ink);padding:8px 12px;line-height:1.35;font-weight:650}
+button:hover{border-color:var(--accent)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button.active{background:var(--accent);border-color:var(--accent);color:var(--panel)}
+button.quiet{background:transparent;font-weight:500}
+button:disabled{cursor:default}
+.small{font-size:12px;color:var(--sub)}
+.mono{font-variant-numeric:tabular-nums}
+.top{position:sticky;z-index:20;top:0;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);background:var(--sticky);border-bottom:1px solid var(--line)}
+.topinner{max-width:1440px;margin:auto;padding:12px 25px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.logomark{background:var(--accent);color:var(--panel);border-radius:9px;font-weight:900;font-size:14px;letter-spacing:.03em;padding:8px 10px}
+.brand{font-size:15px;font-weight:850;letter-spacing:-.04em}
+.topactions{display:flex;gap:8px;align-items:center}
+.layout{max-width:1440px;margin:0 auto;display:grid;grid-template-columns:268px minmax(0,1fr);gap:25px;padding:24px}
+.sidebar{position:sticky;top:88px;align-self:start;max-height:calc(100dvh - 110px);overflow:auto;padding:0 2px 20px 0}
+.sidepanel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:15px;box-shadow:var(--shadow);margin-bottom:14px}
+.subjectBtns{display:grid;gap:8px}
+.subjectBtns button{text-align:left;display:block;padding:12px}
+.subjectBtns b{display:block;font-size:16px}
+.subjectBtns span{display:block;font-size:12px;opacity:.86;margin-top:3px;color:inherit}
+.progressbar{height:7px;background:var(--line);border-radius:10px;overflow:hidden;margin:8px 0}
+.progressbar div{height:100%;background:var(--green);border-radius:10px;transition:width .25s}
+.navlist{display:grid;gap:3px}
+.navlist a,.navlist button{display:flex;gap:9px;align-items:flex-start;text-decoration:none;color:var(--ink);padding:9px 8px;border-radius:8px;font-size:13px;line-height:1.45;border:0;background:transparent;text-align:left;font-weight:500;width:100%}
+.navlist a:hover,.navlist button:hover{background:var(--tint)}
+.navlist button.on{background:var(--tint);font-weight:750}
+.navlist .num{min-width:21px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;background:var(--tint);color:var(--accent);font-size:11px;font-weight:750;height:21px}
+.navlist .navcount{margin-left:auto;color:var(--sub);font-size:11px;white-space:nowrap}
+.main{min-width:0}
+.hero{padding:30px 32px;background:var(--panel);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);margin-bottom:17px;position:relative;overflow:hidden}
+.hero:before{content:"";height:5px;position:absolute;top:0;left:0;right:0;background:var(--accent)}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--accent);text-transform:uppercase}
+.hero h1{font-size:clamp(26px,4vw,39px);letter-spacing:-.065em;line-height:1.22;margin:9px 0 11px}
+.hero p{max-width:820px;color:var(--sub);margin:0 0 20px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.stat{border:1px solid var(--line);border-radius:11px;padding:11px 13px}
+.stat .v{font-size:23px;font-weight:800;letter-spacing:-.04em;color:var(--accent);line-height:1.3}
+.notice{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:13px 16px;margin:0 0 17px;font-size:13px;color:var(--sub)}
+.notice b{color:var(--ink)}
+.notice p{margin:4px 0}
+.toolbar{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;position:sticky;top:65px;z-index:10;box-shadow:var(--shadow);margin:0 0 18px}
+.modes{display:flex;gap:4px;flex-wrap:wrap}
+.modes button{font-size:13px}
+.search{flex:1;min-width:160px;position:relative}
+.search input{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 12px;outline:none}
+.toolbar select{background:var(--panel);border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:7px 9px;font-size:13px}
+.toolbar .filter{font-size:13px;white-space:nowrap}
+.lesson{margin-bottom:35px;scroll-margin-top:155px}
+.lessonHead{display:flex;align-items:flex-start;gap:12px;margin:0 0 12px;padding:9px 0 0}
+.lessonNo{width:42px;height:42px;flex:0 0 42px;border-radius:12px;background:var(--tint);color:var(--accent);display:grid;place-items:center;font-weight:900;font-size:18px}
+.lessonHead h2{font-size:22px;letter-spacing:-.04em;line-height:1.4;margin:0 0 3px}
+.lessonHead p{margin:5px 0 0;font-size:14px;color:var(--sub)}
+.lessonmeta{font-size:11px;color:var(--sub);margin:0 0 7px}
+.card{background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:var(--radius);margin:0 0 13px;padding:20px;scroll-margin-top:135px}
+.cardhead{display:flex;align-items:flex-start;gap:10px;justify-content:space-between}
+.cardtitle{font-weight:850;font-size:18px;line-height:1.48;letter-spacing:-.035em;margin:7px 0 2px}
+.label{font-size:11px;font-weight:700;color:var(--sub);border:1px solid var(--line);border-radius:20px;padding:2px 7px;display:inline-block;line-height:1.4}
+.label.hot{color:var(--accent);background:var(--tint);border-color:transparent}
+.label.old{color:var(--warn);background:var(--warningbg);border-color:transparent}
+.markrow{display:flex;gap:5px;align-items:center;flex-shrink:0}
+.markrow button{font-size:12px;padding:6px 8px;font-weight:500}
+.markrow button.done{color:var(--green);border-color:var(--green)}
+.markrow button.saved{color:var(--warn);border-color:var(--warn)}
+.core{font-size:15.5px;font-weight:670;letter-spacing:-.018em;line-height:1.8;padding:12px 14px;background:var(--tint);border-radius:9px;margin:13px 0;color:var(--ink)}
+.detail{font-size:14px;margin:12px 0;line-height:1.85}
+ul.detail{padding-left:19px}
+ul.detail li{margin:3px 0}
+.kline{font-size:13.5px;line-height:1.75;margin:8px 0;padding:8px 12px;border-radius:8px;background:var(--bg);display:flex;gap:9px}
+.kline span{min-width:0;overflow-wrap:anywhere}
+.kline b{flex:none;font-size:12px;font-weight:800;white-space:nowrap;padding-top:1px}
+.kline.why b{color:var(--sub)}
+.kline.mem{background:var(--goldbg)}
+.kline.mem b{color:var(--gold)}
+.kline.trap{background:var(--badbg)}
+.kline.trap b{color:var(--bad)}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px;margin:14px 0;-webkit-overflow-scrolling:touch}
+.tablewrap table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.65;min-width:330px}
+.tablewrap th,.tablewrap td{padding:10px 11px;vertical-align:top;text-align:left;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+.tablewrap th:last-child,.tablewrap td:last-child{border-right:0}
+.tablewrap thead th{background:var(--bg);font-weight:800}
+.tablewrap tbody th{font-weight:750;min-width:92px;max-width:220px;background:color-mix(in srgb,var(--bg) 55%,var(--panel))}
+.tablewrap tbody tr:last-child th,.tablewrap tbody tr:last-child td{border-bottom:0}
+.warning{background:var(--warningbg);color:var(--warn);border-radius:8px;padding:9px 12px;font-size:12px;margin:12px 0}
+.qahead{color:var(--accent);font-size:12px;font-weight:800;margin:16px 0 7px;letter-spacing:.03em}
+.qa{border:1px solid var(--line);border-radius:10px;padding:12px 13px;margin:7px 0;background:var(--panel)}
+.qmeta{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--sub);font-weight:650;flex-wrap:wrap}
+.qyear{color:var(--gold);background:var(--goldbg);border-radius:5px;padding:2px 6px}
+.qtext{margin:6px 0 10px;font-size:14px;font-weight:700}
+.answer{margin-top:9px;padding:10px 12px;border-left:3px solid var(--green);border-radius:5px;background:var(--bg);line-height:1.7;font-size:14px}
+.answer strong{color:var(--green)}
+.answer .qwhy{margin-top:7px;padding-top:7px;border-top:1px dashed var(--line);font-size:13px;color:var(--sub)}
+.answer .qwhy b{color:var(--ink)}
+.qa button{font-size:12px;padding:6px 10px}
+.qa .qdone{color:var(--green);border-color:var(--green)}
+.qa .qwrong{color:var(--warn);border-color:var(--warn)}
+.fighead{font-size:12px;font-weight:750;color:var(--sub);margin:17px 0 7px}
+.figgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.figure{min-width:0;margin:0;display:flex;flex-direction:column;align-self:start;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.figure button{display:block;width:100%;border:0;border-radius:0;padding:0;overflow:hidden;background:#fff;text-align:left;position:relative}
+.imgcrop{display:block;width:100%;overflow:hidden;position:relative;background:#fff}
+.imgcrop img{display:block;max-width:none;height:auto}
+.imgfull img{display:block;width:100%;height:auto;object-fit:contain;background:white}
+.imgfull{min-height:45px;display:block}
+.figure figcaption{padding:7px 9px 8px;font-size:11.5px;line-height:1.5;color:var(--sub);min-height:30px}
+.empty{background:var(--panel);border:1px solid var(--line);padding:24px;border-radius:var(--radius);color:var(--sub)}
+.quick{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:0 0 18px}
+.quick h2{font-size:17px;margin:0 0 9px;letter-spacing:-.035em}
+.quickgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.quickitem{border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:13px}
+.quickitem b{color:var(--accent)}
+.quickitem a{display:block;text-decoration:none;color:var(--ink);line-height:1.5}
+.quickitem a:hover{color:var(--accent)}
+.mobileSubjects{display:none}
+.quiztools{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.photoquestion{font-weight:700;font-size:13px;margin:7px 0}
+.photoMode .figure figcaption .captiontext{display:none}
+.photoMode .figure.reveal figcaption .captiontext{display:block}
+.photoMode .figure figcaption .revealbtn{display:inline-block}
+.revealbtn{display:none;font-size:11px;padding:5px 7px}
+.footer{border-top:1px solid var(--line);padding:22px 0 35px;font-size:12px;color:var(--sub)}
+.footer p{margin:6px 0}
+.modal{position:fixed;inset:0;z-index:100;background:#10151ae8;display:flex;align-items:center;justify-content:center;padding:16px}
+.modalinner{background:var(--panel);border-radius:14px;width:min(100%,1120px);max-height:95dvh;overflow:auto;padding:13px}
+.modalhead{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:8px}
+.modalhead b{font-size:14px}
+.modalinner img{max-width:100%;max-height:80dvh;object-fit:contain;display:block;margin:0 auto;background:#fff}
+.mobileNav{display:none}
+#backTop{position:fixed;bottom:18px;right:18px;z-index:21;border-radius:50%;width:43px;height:43px;box-shadow:var(--shadow);display:grid;place-items:center;font-size:19px;padding:0}
+.hidden,[hidden]{display:none!important}
+.nojs{padding:20px}
+.source-id{font-size:10px;color:var(--sub)}
+.update{font-size:12px;color:var(--accent);font-weight:700}
+
+/* ── 문제풀이 과목(quiz) ── */
+.z-tabs{scroll-margin-top:74px;display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 14px;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:10px 12px;box-shadow:var(--shadow)}
+.z-tabgroup{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.z-tabgroup>span{font-size:10.5px;font-weight:800;color:var(--sub);letter-spacing:.06em;margin-right:2px}
+.z-tabs button{font-size:13px;padding:7px 11px}
+.z-tabs button i{font-style:normal;font-size:10.5px;opacity:.75;margin-left:4px;font-weight:600}
+.z-units{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.z-units button{font-size:12.5px;padding:6px 10px;border-radius:20px;font-weight:600}
+.z-units button i{font-style:normal;font-size:10.5px;opacity:.75;margin-left:5px}
+.z-controls{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:0 0 10px}
+.z-controls select,.z-controls input{max-width:100%;min-width:0;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 8px;font-size:13px}
+.z-controls input[type=search]{flex:1;min-width:130px}
+.z-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px}
+.z-bar button{font-size:12px;padding:6px 10px}
+.z-bar .z-count{margin-left:auto;font-size:12px;color:var(--sub)}
+.z-seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:0 0 12px}
+.z-seg button{border:0;border-radius:0;font-size:13px;padding:8px 14px}
+.z-q{padding:17px 18px;scroll-margin-top:80px}
+.z-meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:11px;color:var(--sub)}
+.z-chip{padding:2px 7px;border:1px solid var(--line);border-radius:5px;font-weight:650;white-space:nowrap}
+.z-chip.jb{background:var(--goldbg);color:var(--gold);border-color:transparent;font-weight:800}
+.z-chip.pr{background:var(--tint);color:var(--accent);border-color:transparent}
+.z-chip.ok{color:var(--green);border-color:var(--green)}
+.z-chip.ng{color:var(--bad);border-color:var(--bad)}
+.z-star{margin-left:auto;min-width:34px;padding:4px 8px;font-size:14px}
+.z-star.active{background:var(--goldbg);color:var(--gold);border-color:var(--gold)}
+.z-q h3{font-size:16.5px;line-height:1.65;margin:10px 0 13px;white-space:pre-wrap;overflow-wrap:anywhere;font-weight:750;letter-spacing:-.02em}
+.z-opts{display:grid;gap:7px}
+.z-opt{text-align:left;display:flex;gap:10px;align-items:flex-start;line-height:1.55;padding:10px 12px;white-space:normal;min-height:42px;font-weight:500;overflow-wrap:anywhere}
+.z-opt:disabled{opacity:1;color:var(--ink)}
+.z-opt>span:first-child{flex:none;font-weight:750;color:var(--sub)}
+.z-ox{grid-template-columns:1fr 1fr}
+.z-ox .z-opt{justify-content:center;font-size:20px;font-weight:800;min-height:50px;align-items:center}
+.z-opt.correct{border:1.5px solid var(--green);background:var(--goodbg)}
+.z-opt.wrong{border:1.5px solid var(--bad);background:var(--badbg)}
+.z-ans{margin-top:13px;border-radius:11px;background:var(--bg);font-size:14px;line-height:1.72;overflow-wrap:anywhere;overflow:hidden;border:1px solid var(--line)}
+.z-result{padding:9px 14px;font-weight:800;font-size:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.z-result.good{background:var(--goodbg);color:var(--green)}
+.z-result.bad{background:var(--badbg);color:var(--bad)}
+.z-result.open{background:var(--tint);color:var(--accent)}
+.z-result small{font-weight:600;color:var(--ink);font-size:13px}
+.z-body{padding:4px 14px 12px}
+.z-fix{margin:10px 0 4px;padding:9px 12px;border-radius:8px;background:var(--badbg);font-weight:700;font-size:14.5px}
+.z-fix>b:first-child{color:var(--bad);font-size:12px;display:block;margin-bottom:1px}
+.z-sec{margin:10px 0 0}
+.z-sec>b:first-child{font-size:12px;font-weight:800;color:var(--sub);display:block;margin-bottom:1px}
+.z-sec.tip{background:var(--goldbg);padding:8px 12px;border-radius:8px}
+.z-sec.tip>b:first-child{color:var(--gold)}
+.z-sec.trap{background:var(--warningbg);padding:8px 12px;border-radius:8px}
+.z-sec.trap>b:first-child{color:var(--warn)}
+.z-ex{display:grid;grid-template-columns:auto 1fr;gap:3px 9px;padding:8px 0;border-bottom:1px solid var(--line)}
+.z-ex:last-of-type{border-bottom:0}
+.z-ex .no{font-weight:800;color:var(--sub);white-space:nowrap}
+.z-ex .no.ans{color:var(--green)}
+.z-ex .ot{font-weight:650}
+.z-ex .oe{grid-column:2;color:var(--ink);font-size:13.5px}
+.z-ex .tf{display:inline-block;font-size:11px;font-weight:800;border-radius:4px;padding:0 5px;margin-right:5px;vertical-align:1px}
+.z-ex .tf.t{background:var(--goodbg);color:var(--green)}
+.z-ex .tf.f{background:var(--badbg);color:var(--bad)}
+.z-ex .tf.n{background:var(--line);color:var(--sub,inherit)}
+.z-src{font-size:11px;color:var(--sub);margin:10px 0 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.z-orig{font-size:12.5px;color:var(--sub);margin-top:9px}
+.z-orig summary{cursor:pointer;font-weight:700}
+.z-orig div{white-space:pre-wrap;padding:6px 0 0}
+.z-reveal{margin-top:10px;font-size:12px}
+.z-pager{display:flex;gap:8px;justify-content:center;align-items:center;margin:14px 0 24px}
+.z-pager button{min-width:76px}
+.z-progress{height:7px;border-radius:5px;background:var(--line);overflow:hidden;margin:10px 0 0}
+.z-progress>div{height:100%;background:var(--accent);transition:width .25s}
+.z-note{font-size:12.5px;line-height:1.7;color:var(--sub)}
+.z-panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin:0 0 13px;box-shadow:var(--shadow)}
+.z-panel h2{font-size:18px;margin:0 0 8px;letter-spacing:-.03em}
+.z-panel h3{font-size:15px;margin:16px 0 6px}
+.z-panel ol,.z-panel ul{margin:6px 0;padding-left:20px}
+.z-panel li{margin:3px 0}
+.z-tbl{margin:0 0 14px;background:var(--panel);border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);overflow:hidden}
+.z-tbl>summary{cursor:pointer;padding:12px 15px;font-weight:800;font-size:14.5px;line-height:1.5;list-style:none;display:flex;gap:8px;align-items:flex-start}
+.z-tbl>summary::-webkit-details-marker{display:none}
+.z-tbl>summary:before{content:"▸";color:var(--accent);flex:none}
+.z-tbl[open]>summary:before{content:"▾"}
+.z-tbl>summary small{font-weight:600;color:var(--sub);font-size:11.5px;display:block}
+.z-tbl .tablewrap{margin:0;border-radius:0;border-left:0;border-right:0}
+.z-tbl .tnote{padding:10px 15px;font-size:12.5px;color:var(--sub);line-height:1.7}
+.z-tbl table{font-size:12.8px}
+.z-tbl .u{font-size:10.5px;font-weight:800;color:var(--accent);background:var(--tint);border-radius:4px;padding:1px 6px;margin-right:6px;white-space:nowrap}
+b.r{color:var(--red);font-weight:750}
+.jbm{font-size:10.5px;font-weight:800;color:var(--gold);background:var(--goldbg);border-radius:4px;padding:0 5px;white-space:nowrap}
+.em{font-weight:700;color:var(--accent)}
+.cloze b.r{color:transparent;background:var(--line);border-radius:4px;cursor:pointer;-webkit-user-select:none;user-select:none}
+.cloze b.r.on{color:var(--red);background:transparent}
+.z-keys{width:100%;border-collapse:collapse;font-size:13px}
+.z-keys th,.z-keys td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.z-keys td.y{white-space:nowrap;color:var(--gold);font-weight:750;font-size:12px}
+.z-keys td.n{white-space:nowrap;font-weight:800;text-align:center}
+.z-matrix{width:100%;border-collapse:collapse;font-size:12.5px}
+.z-matrix th,.z-matrix td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:center}
+.z-matrix td:first-child,.z-matrix th:first-child{text-align:left}
+.z-matrix td.h1{background:var(--goldbg)}
+.z-matrix td.h2{background:var(--goldbg);font-weight:800;color:var(--gold)}
+.z-one .z-q{min-height:40vh}
+
+@media(max-width:950px){.layout{grid-template-columns:215px minmax(0,1fr);padding:16px;gap:15px}.sidebar{top:80px}.hero{padding:24px}.toolbar{top:64px}.figgrid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+@media(max-width:720px){html{scroll-padding-top:135px}.topinner{padding:9px 12px}.brand{font-size:13px}.topactions button{padding:6px 9px;font-size:11px}.logo{gap:7px}.logomark{padding:6px 8px;font-size:12px}.layout{display:block;padding:12px}.sidebar{display:none}
+.mobileSubjects{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:6px;margin:0 0 10px}.mobileSubjects button{padding:9px 8px;text-align:left;font-size:13px}.mobileSubjects b{display:block}.mobileSubjects span{font-size:10.5px;font-weight:500;display:block;color:inherit;opacity:.85}
+.mobileNav{display:block;margin-bottom:10px}.mobileNav select{width:100%;background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:10px 12px;border-radius:9px}
+.hero{padding:20px 16px;border-radius:16px}.hero h1{font-size:27px}.hero p{font-size:13px;margin-bottom:15px}.stat{padding:8px 9px}.stat .v{font-size:18px}.stat .small{font-size:10px}
+.toolbar{top:52px;gap:6px;padding:8px;border-radius:10px}.modes{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}.modes button{padding:7px;font-size:12px}.search{min-width:110px}.toolbar select,.toolbar .filter{font-size:11px;padding:6px}.search input{font-size:13px;padding:7px 9px}
+.lesson{scroll-margin-top:165px}.lessonHead{gap:8px;flex-wrap:wrap}.lessonHead h2{font-size:19px}.lessonNo{height:34px;width:34px;flex-basis:34px;font-size:15px}.lessonHead>div:nth-child(2){flex:1}
+.card{padding:15px 13px;scroll-margin-top:175px}.cardtitle{font-size:16px}.cardhead{gap:5px}.markrow button{font-size:11px;padding:5px 6px}.core{font-size:14px;padding:10px;line-height:1.8}.detail{font-size:13px}.kline{font-size:12.5px;padding:7px 10px}
+.tablewrap table{font-size:12px;min-width:300px}.tablewrap th,.tablewrap td{padding:8px}.tablewrap tbody th{min-width:78px}.figgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.figure figcaption{font-size:10.5px}.quickgrid{grid-template-columns:1fr}.notice{padding:10px 12px}.qtext,.answer{font-size:13px}.footer{padding-bottom:55px}
+.z-tabs{padding:8px;gap:6px}.z-tabs button{padding:7px 9px;font-size:12px}.z-q{padding:14px 13px}.z-q h3{font-size:15.5px}.z-controls select{flex:1;min-width:96px;font-size:12px}.z-ans{font-size:13.5px}.z-body{padding:4px 11px 11px}.z-panel{padding:13px}.z-tbl table{font-size:12px}.z-bar .z-count{width:100%;margin:0}}
+@media print{body{background:white;color:black}.top,.sidebar,.toolbar,.mobileSubjects,.mobileNav,.markrow,.quiztools,#backTop,.modal,.revealbtn,.qa button,.z-tabs,.z-units,.z-controls,.z-bar,.z-pager,.z-star,.z-reveal,.z-seg{display:none!important}.layout{display:block;padding:0}.hero,.card,.quick,.notice{box-shadow:none;border:1px solid #bbb}.card{break-inside:avoid;page-break-inside:avoid}.lesson{margin-bottom:20px}.answer[hidden]{display:block!important}.figgrid{grid-template-columns:repeat(3,1fr)}.hero{padding:18px}.figure{break-inside:avoid}.z-tbl{break-inside:avoid}}
+</style></head><body>
+<noscript><div class="nojs">이 HTML은 과목 전환과 문제 풀이에 JavaScript가 필요합니다. 브라우저에서 열어 주세요.</div></noscript>
+<header class="top"><div class="topinner"><div class="logo"><span class="logomark">ML</span><div><div class="brand">Master Lecture</div><div class="small">__SUBTITLE__</div></div></div><div class="topactions"><button id="theme" aria-label="화면 테마 전환">◐ 테마</button><button id="print" aria-label="현재 화면 인쇄">인쇄</button></div></div></header>
+<div class="layout"><aside class="sidebar"><div class="sidepanel"><div class="eyebrow">학습 과목</div><div id="desktopSubjects" class="subjectBtns"></div><div class="progressbar"><div id="bar" style="width:0"></div></div><div id="progText" class="small mono"></div></div><div class="sidepanel"><div class="eyebrow" id="navTitle">강의 목차</div><nav class="navlist" id="nav"></nav></div><div class="sidepanel"><div class="eyebrow">학습 방법</div><p class="small" id="howto"></p><p class="small">기록은 이 브라우저에 저장됩니다. 시크릿 모드·파일 미리 보기 앱에서는 저장이 제한될 수 있습니다.</p><button id="reset" class="quiet small">이 과목 학습 기록 초기화</button></div></aside>
+<main class="main"><div class="mobileSubjects" id="mobileSubjects"></div><div class="mobileNav"><select id="jump" aria-label="바로 가기"></select></div><div id="view"></div><footer class="footer"><b>출처 기준</b><p>__FOOTNOTE__</p><p>빌드 __BUILD__</p></footer></main></div>
+<button id="backTop" aria-label="맨 위로">↑</button><div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="강의 원본 슬라이드" hidden><div class="modalinner"><div class="modalhead"><b id="modalcap"></b><button id="modalclose">닫기 ✕</button></div><img id="modalimg" alt="강의자료 원본 슬라이드"></div></div>
+<script id="ml-data" type="application/json">__DATA__</script>
+<script id="ml-img" type="application/json">__IMG__</script>
+<script>
+'use strict';
+const ML=JSON.parse(document.getElementById('ml-data').textContent), IMG=JSON.parse(document.getElementById('ml-img').textContent);
+const SUBJ=ML.subjects, SMAP=Object.fromEntries(SUBJ.map(s=>[s.id,s]));
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
+const CIRC='①②③④⑤⑥⑦⑧⑨⑩';
+/* ── 저장 ── 개념 과목: 예전 키 그대로(기록 유지) · 문제풀이 과목: 새 키 */
+const CKEY='jbl-master-lecture-20261209-v1', QKEY='ml-quiz-v2';
+let saved={done:{},stars:{},questions:{},theme:'light',sid:SUBJ[0].id};
+try{saved={...saved,...JSON.parse(localStorage.getItem(CKEY)||'{}')}}catch(e){}
+if(!SMAP[saved.sid])saved.sid=SUBJ[0].id;
+let qs={rec:{},star:{},ui:{}};
+try{qs={...qs,...JSON.parse(localStorage.getItem(QKEY)||'{}')}}catch(e){}
+const persist=()=>{try{localStorage.setItem(CKEY,JSON.stringify(saved))}catch(e){}};
+const qsave=()=>{try{localStorage.setItem(QKEY,JSON.stringify(qs))}catch(e){}};
+let sid=saved.sid, previousFocus=null;
+const subj=()=>SMAP[sid], isQuiz=()=>subj().type==='quiz';
+
+/* ══ 공통 뼈대 ══ */
+function applyColor(){const c=subj().color,d=saved.theme==='dark';document.body.classList.toggle('dark',d);document.body.style.setProperty('--accent',d?c[2]:c[0]);document.body.style.setProperty('--tint',d?c[3]:c[1]);$('#theme').textContent=d?'☀ 밝게':'◐ 어둡게'}
+function setSubject(s){sid=s;saved.sid=s;persist();cs.filter='all';cs.term='';cs.revealed.clear();cs.wrongOnly=false;render();window.scrollTo({top:0,behavior:'instant'})}
+function subjectButtons(){const h=SUBJ.map(s=>`<button data-sub="${s.id}" class="${s.id===sid?'active':''}" aria-pressed="${s.id===sid}"><b>${esc(s.name)}</b><span>${esc(s.type==='quiz'?s.tagline:s.prof)}</span></button>`).join('');$('#desktopSubjects').innerHTML=h;$('#mobileSubjects').innerHTML=h}
+function render(){document.body.dataset.sid=sid;applyColor();subjectButtons();if(isQuiz())zRender();else cRender()}
+
+/* ══ 개념 정리 과목 ══ */
+const cs={mode:'study',filter:'all',term:'',compact:false,revealed:new Set(),wrongOnly:false};
+const lectures=()=>ML.concept[sid]||[];
+const totalCards=ls=>ls.reduce((n,l)=>n+l.cards.length,0), totalQ=ls=>ls.reduce((n,l)=>n+l.cards.reduce((a,c)=>a+c.exam.length,0),0);
+const isHot=c=>c.level==='반복 기출'||c.level==='26 강조'||(c.exam.length>0&&c.level!=='과거 기출');
+function cNav(){const ls=lectures(),done=ls.reduce((n,l)=>n+l.cards.filter(c=>saved.done[c.id]).length,0),tot=totalCards(ls);$('#bar').style.width=(tot?100*done/tot:0)+'%';$('#progText').textContent=`학습 완료 ${done} / ${tot} 카드`;$('#navTitle').textContent='강의 목차';$('#nav').innerHTML=ls.map((l,i)=>`<a href="#${l.key}"><span class="num">${i+1}</span><span>${esc(l.title)}</span><span class="navcount">${l.cards.filter(c=>saved.done[c.id]).length}/${l.cards.length}</span></a>`).join('');$('#jump').innerHTML='<option value="">강의 바로가기</option>'+ls.map((l,i)=>`<option value="${l.key}">${i+1}강. ${esc(l.title)}</option>`).join('');$('#howto').textContent='① 개념 정리로 틀 → ② 비교표·⚡ 암기·⚠ 함정 → ③ 기출 회독(정답 가리고 → 해설까지) → ④ 슬라이드로 사진 판독. ★ = 다시 볼 카드, ✓ = 학습 완료.'}
+function cMatches(c,l){if(cs.filter==='hot'&&!isHot(c))return false;if(cs.filter==='pending'&&saved.done[c.id])return false;if(cs.filter==='saved'&&!saved.stars[c.id])return false;if(cs.term&&!JSON.stringify([c,l.title]).toLowerCase().includes(cs.term.toLowerCase()))return false;return cs.mode==='quiz'?c.exam.length>0:cs.mode==='photo'?c.fig.length>0:true}
+function cDetail(t){if(!t)return '';const a=String(t).replace(/([^A-Z0-9.]\.)\s+(?=\S)/g,'$1\n').split('\n').filter(Boolean);return a.length>1?`<ul class="detail">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:`<p class="detail">${esc(t)}</p>`}
+function cQtext(t){const h=esc(t);return (h.match(/[①-⑩]/g)||[]).length>=3?h.replace(/\s*([①-⑩])/g,'<br>$1'):h}
+function cTable(t){if(!t||!t.length)return '';return `<div class="tablewrap"><table><thead><tr>${t[0].map(x=>'<th scope="col">'+esc(x)+'</th>').join('')}</tr></thead><tbody>${t.slice(1).map(a=>'<tr>'+a.map((x,i)=>i===0?`<th scope="row">${esc(x)}</th>`:`<td>${esc(x)}</td>`).join('')+'</tr>').join('')}</tbody></table></div>`}
+function cQa(c){return c.exam.map((q,i)=>{const k=c.id+'q'+i,show=cs.revealed.has(k),state=saved.questions[k];return `<div class="qa" ${cs.wrongOnly&&state!=='ng'?'hidden':''}><div class="qmeta"><span class="qyear">${esc(q[0])}</span><span>기출 ${esc(q[1])}</span></div><p class="qtext">${cQtext(q[2])}</p><div class="markrow"><button data-answer="${k}" aria-expanded="${show}">${show?'정답 숨기기':'정답·해설 보기'}</button><button data-qmark="${k}" data-val="ok" class="${state==='ok'?'qdone':''}" aria-pressed="${state==='ok'}">✓ 암기</button><button data-qmark="${k}" data-val="ng" class="${state==='ng'?'qwrong':''}" aria-pressed="${state==='ng'}">다시 보기</button></div><div class="answer" id="ans-${k}" ${show?'':'hidden'}><strong>정답</strong> · ${esc(q[3])}${q[4]?`<div class="qwhy"><b>해설</b> ${esc(q[4])}</div>`:''}</div></div>`}).join('')}
+function cFigure(l,f,i,c){const src=IMG[l.sid+'/'+f.id+'.'+f.hash]||'',id=c.id+'-img-'+i;return `<figure class="figure" id="${id}"><button data-zoom="${l.sid+'/'+f.id+'.'+f.hash}" data-cap="${esc(l.title+' · '+f.cap)}" aria-label="원본 슬라이드 확대"><span class="${f.ratio?'imgcrop':'imgfull'}" ${f.ratio?'style="aspect-ratio:'+f.ratio+'"':''}><img loading="lazy" decoding="async" ${f.wh&&!f.ratio?`width="${f.wh[0]}" height="${f.wh[1]}"`:''} src="${src}" alt="${esc(cs.mode==='photo'?'강의 슬라이드 사진':f.cap)}" ${f.style?'style="'+esc(f.style)+'"':''}></span></button><figcaption><span class="captiontext">${esc(f.cap)}</span><button class="revealbtn" data-revealfig="${id}">사진 설명 보기</button></figcaption></figure>`}
+function cCard(l,c){const isdone=!!saved.done[c.id],star=!!saved.stars[c.id],old=c.level==='과거 기출',labels=`<span class="label ${old?'old':isHot(c)?'hot':''}">${esc(c.level)}</span> <span class="source-id">${esc(c.p==='기출 참고'?c.p:'PPT p.'+c.p)}</span>`;let body='';const kl=(cls,lab,t)=>t?`<div class="kline ${cls}"><b>${lab}</b><span>${esc(t)}</span></div>`:'';
+if(cs.mode==='study'){body=`<div class="core">${esc(c.core)}</div>${!cs.compact?kl('why','✍ 이해',c.why):''}${!cs.compact?cDetail(c.detail):''}${cTable(c.table)}${kl('mem','⚡ 암기',c.mem)}${kl('trap','⚠ 함정',c.trap)}${c.caution?`<div class="warning">자료 주의 · ${esc(c.caution)}</div>`:''}${c.exam.length?`<div class="qahead">기출 회독 ${c.exam.length}문항 · 질문은 회독용으로 다듬은 것</div>${cQa(c)}`:''}${!cs.compact&&c.fig.length?`<div class="fighead">강의 원본 이미지 · 누르면 확대</div><div class="figgrid">${c.fig.map((f,i)=>cFigure(l,f,i,c)).join('')}</div>`:''}`}
+else if(cs.mode==='quiz'){body=cQa(c)}
+else{body=`<div class="photoquestion">사진에서 핵심 특징을 먼저 떠올린 뒤 설명을 확인하세요.</div><div class="figgrid">${c.fig.map((f,i)=>cFigure(l,f,i,c)).join('')}</div>`}
+return `<article class="card ${cs.mode==='photo'?'photoMode':''}" id="${c.id}"><div class="cardhead"><div>${labels}<h3 class="cardtitle">${esc(c.title)}</h3></div><div class="markrow"><button data-done="${c.id}" class="${isdone?'done':''}" aria-pressed="${isdone}">${isdone?'✓ 완료':'✓'}</button><button data-star="${c.id}" class="${star?'saved':''}" aria-pressed="${star}" aria-label="다시 볼 카드">${star?'★':'☆'}</button></div></div>${body}</article>`}
+function cOutput(){const ls=lectures();const out=ls.map((l,i)=>{const cards=l.cards.filter(c=>cMatches(c,l));if(!cards.length)return '';return `<section class="lesson" id="${l.key}"><div class="lessonHead"><span class="lessonNo">${i+1}</span><div><div class="lessonmeta">${esc(l.year)} 강의자료 · ${l.mins}분 내외 · ${cards.length}/${l.cards.length} 카드</div><h2>${esc(l.title)}</h2><p>${esc(l.lead)}</p></div></div>${cards.map(c=>cCard(l,c)).join('')}</section>`}).join('');
+let tools='';if(cs.mode==='quiz'){const all=[];ls.forEach(l=>l.cards.forEach(c=>c.exam.forEach((q,i)=>all.push(c.id+'q'+i))));const ok=all.filter(k=>saved.questions[k]==='ok').length,ng=all.filter(k=>saved.questions[k]==='ng').length;tools=`<div class="quiztools"><button id="openAll">보이는 정답 전체 열기</button><button id="closeAll">정답 전체 가리기</button><button id="wrongOnly" class="${cs.wrongOnly?'active':''}">${cs.wrongOnly?'전체 문제 보기':'다시 볼 문제만'}</button><span class="small mono">✓ 암기 ${ok} · 다시 보기 ${ng} · 전체 ${all.length}</span></div>`}
+$('#output').innerHTML=tools+(out||'<div class="empty">현재 검색·필터에 해당하는 항목이 없습니다. 검색어를 지우거나 범위를 바꿔 보세요.</div>')}
+function cQuick(){const s=subj();$('#quick').innerHTML=cs.mode==='study'&&!cs.term&&cs.filter==='all'?`<section class="quick"><h2>시험 직전 핵심 연결</h2><div class="quickgrid">${s.quick.map(a=>`<div class="quickitem"><b>${esc(a[1])}</b><a href="#${a[0]}">${esc(a[2])} ↗</a></div>`).join('')}</div></section>`:''}
+function cRender(){const s=subj(),ls=lectures();$('#view').innerHTML=`<section class="hero"><div class="eyebrow">MASTER LECTURE / ${esc(s.name)}</div><h1>${esc(s.prof)}<br>${esc(s.title)} 특강</h1><p>${esc(s.desc)}</p><div class="stats"><div class="stat"><div class="small">수록 강의</div><div class="v">${ls.length}강</div></div><div class="stat"><div class="small">개념 카드 / 기출 회독</div><div class="v mono">${totalCards(ls)} / ${totalQ(ls)}</div></div><div class="stat"><div class="small">강의 시간 합(강의별 예상)</div><div class="v">약 ${ls.reduce((n,l)=>n+(Number(l.mins)||0),0)}분</div></div></div><p class="update" style="margin:16px 0 0">${esc(s.trend)}</p></section>
+<div class="notice"><b>이 과목 읽는 법</b><p>${esc(s.note)}</p></div>
+<section class="toolbar" aria-label="학습 필터"><div class="modes" id="modes">${[['study','개념 정리'],['quiz','기출 회독'],['photo','슬라이드']].map(([k,t])=>`<button data-mode="${k}" class="${cs.mode===k?'active':''}" aria-pressed="${cs.mode===k}">${t}</button>`).join('')}</div><div class="search"><input id="search" type="search" placeholder="${esc(s.searchHint||'개념·기출 검색')}" aria-label="현재 과목 검색" value="${esc(cs.term)}"></div><select id="filter" aria-label="카드 범위">${[['all','전체'],['hot','기출·강조'],['pending','미완료'],['saved','별표']].map(([k,t])=>`<option value="${k}" ${cs.filter===k?'selected':''}>${t}</option>`).join('')}</select><button class="filter ${cs.compact?'active':''}" id="compact" aria-pressed="${cs.compact}">핵심만</button></section><div id="quick"></div><div id="output"></div>`;cNav();cQuick();cOutput()}
+function cRefresh(){cNav();cQuick();cOutput()}
+
+/* ══ 문제풀이 과목 ══ */
+const ZTABS=[['문제',[['all','전 범위'],['jb','실전 기출'],['ox','OX 드릴'],['mc','예상 객관식']]],['집중',[['hot','다빈출'],['trap','혼동·함정'],['num','수치·기한'],['who','주체·기관']]],['복습',[['review','오답·별표'],['notes','암기 노트'],['info','출제 분석']]]];
+const ZFOCUS={hot:'hot',trap:'cmp',num:'num',who:'who'};
+const zshow=new Map();let zseed=1;
+function zd(){return ML.quiz[sid]}
+function zu(){const d=qs.ui[sid]||(qs.ui[sid]={});return Object.assign({tab:'jb',unit:'all',pr:'all',st:'all',order:'lec',size:10,page:0,term:'',seg:'q',cat:'all',cloze:false},d)}
+function zset(o){qs.ui[sid]=Object.assign(zu(),o);qsave()}
+const zUnit=k=>zd().units.find(u=>u.k===k);
+function zTabItems(tab){const a=zd().items;switch(tab){case 'jb':return a.filter(q=>q.src==='기출');case 'ox':return a.filter(q=>q.kind==='OX');case 'mc':return a.filter(q=>q.kind==='MC'&&q.src!=='기출');case 'hot':return a.filter(q=>q.hot);case 'trap':return a.filter(q=>q.tags.includes('혼동'));case 'num':return a.filter(q=>q.tags.includes('수치'));case 'who':return a.filter(q=>q.tags.includes('주체'));case 'review':return a.filter(q=>qs.rec[q.id]?.ok===false||qs.star[q.id]);default:return a}}
+function zList(){const u=zu();let a=zTabItems(u.tab);if(u.unit!=='all')a=a.filter(q=>q.u===u.unit);if(u.pr!=='all')a=a.filter(q=>q.pr===u.pr);if(u.st==='new')a=a.filter(q=>!qs.rec[q.id]);if(u.st==='wrong')a=a.filter(q=>qs.rec[q.id]?.ok===false);if(u.st==='star')a=a.filter(q=>qs.star[q.id]);
+if(u.term){const s=u.term.toLowerCase();a=a.filter(q=>[q.q,q.why,q.tip,q.fix,q.trap,q.key,q.yrs,(q.tags||[]).join(' '),...(q.opts||[]).map(o=>o.t+' '+o.e)].join(' ').toLowerCase().includes(s))}
+const ui=Object.fromEntries(zd().units.map((x,i)=>[x.k,i])),PR={상:0,중:1,하:2};a=a.slice();
+if(u.order==='lec')a.sort((x,y)=>ui[x.u]-ui[y.u]||x.pn-y.pn||x.o-y.o);
+if(u.order==='pr')a.sort((x,y)=>(y.n||0)-(x.n||0)||PR[x.pr]-PR[y.pr]||ui[x.u]-ui[y.u]||x.pn-y.pn);
+if(u.order==='random'){const h=s=>{let n=zseed*2654435761>>>0;for(const c of s)n=Math.imul(n^c.charCodeAt(0),16777619);return n>>>0};a.sort((x,y)=>h(x.id)-h(y.id))}
+return a}
+function zCounts(a){const done=a.filter(q=>qs.rec[q.id]).length,ok=a.filter(q=>qs.rec[q.id]?.ok===true).length,ng=a.filter(q=>qs.rec[q.id]?.ok===false).length;return {n:a.length,done,ok,ng}}
+function zNav(){const d=zd(),u=zu(),all=zCounts(d.items);$('#bar').style.width=(all.n?100*all.done/all.n:0)+'%';$('#progText').textContent=`풀이 ${all.done} / ${all.n} · 정답률 ${all.ok+all.ng?Math.round(100*all.ok/(all.ok+all.ng))+'%':'—'}`;$('#navTitle').textContent='단원';
+$('#nav').innerHTML=`<button data-zunit="all" class="${u.unit==='all'?'on':''}"><span class="num">全</span><span>전체 단원</span><span class="navcount">${all.done}/${all.n}</span></button>`+d.units.map((x,i)=>{const c=zCounts(d.items.filter(q=>q.u===x.k));return `<button data-zunit="${x.k}" class="${u.unit===x.k?'on':''}"><span class="num">${i+1}</span><span>${esc(x.name)}</span><span class="navcount">${c.done}/${c.n}</span></button>`}).join('');
+$('#jump').innerHTML=`<option value="all">전체 단원</option>`+d.units.map(x=>`<option value="${x.k}" ${u.unit===x.k?'selected':''}>${esc(x.name)}</option>`).join('');
+$('#howto').textContent=subj().howto}
+function zHero(){const s=subj(),d=zd(),c=zCounts(d.items),n=k=>zTabItems(k).length;return `<section class="hero"><div class="eyebrow">MASTER LECTURE / ${esc(s.name)}</div><h1>${esc(s.prof)}<br>${esc(s.title)}</h1><p>${esc(s.desc)}</p><div class="stats"><div class="stat"><div class="small">실전 기출 / OX / 예상 객관식</div><div class="v mono">${n('jb')} / ${n('ox')} / ${n('mc')}</div></div><div class="stat"><div class="small">누적 풀이</div><div class="v mono" id="zs-done">${c.done} / ${c.n}</div></div><div class="stat"><div class="small">정답률 · 오답</div><div class="v mono" id="zs-rate">${c.ok+c.ng?Math.round(100*c.ok/(c.ok+c.ng))+'%':'—'} · ${c.ng}</div></div></div><div class="z-progress"><div id="zs-bar" style="width:${c.n?100*c.done/c.n:0}%"></div></div><p class="update" style="margin:14px 0 0">${esc(s.trend)}</p></section>`}
+function zStat(){const c=zCounts(zd().items);const a=$('#zs-done');if(!a)return;a.textContent=`${c.done} / ${c.n}`;$('#zs-rate').textContent=`${c.ok+c.ng?Math.round(100*c.ok/(c.ok+c.ng))+'%':'—'} · ${c.ng}`;$('#zs-bar').style.width=(c.n?100*c.done/c.n:0)+'%';$('#bar').style.width=(c.n?100*c.done/c.n:0)+'%';$('#progText').textContent=`풀이 ${c.done} / ${c.n} · 정답률 ${c.ok+c.ng?Math.round(100*c.ok/(c.ok+c.ng))+'%':'—'}`}
+function zTabs(){const u=zu();return `<nav class="z-tabs" aria-label="학습 탭">${ZTABS.map(([g,ts])=>`<div class="z-tabgroup"><span>${g}</span>${ts.map(([k,t])=>`<button data-ztab="${k}" class="${u.tab===k?'active':''}" aria-pressed="${u.tab===k}">${t}${['notes','info'].includes(k)?'':`<i>${zTabItems(k).length}</i>`}</button>`).join('')}</div>`).join('')}</nav>`}
+function zUnits(base){const u=zu(),d=zd();return `<div class="z-units"><button data-zunit="all" class="${u.unit==='all'?'active':''}">전체<i>${base.length}</i></button>${d.units.map(x=>{const n=base.filter(q=>(q.u||'')===x.k||(q.units||[]).includes(x.k)).length;return n?`<button data-zunit="${x.k}" class="${u.unit===x.k?'active':''}">${esc(x.short)}<i>${n}</i></button>`:''}).join('')}</div>`}
+function zOpt(v,t,cur){return `<option value="${esc(v)}" ${String(v)===String(cur)?'selected':''}>${esc(t)}</option>`}
+function zRender(){const u=zu();$('#view').innerHTML=zHero()+zTabs()+'<div id="zbody"></div>';zNav();zBody()}
+function zBody(){const u=zu(),box=$('#zbody');if(u.tab==='info'){box.innerHTML=zInfo();return}if(u.tab==='notes'){box.innerHTML=zNotes('all');return}
+const focus=ZFOCUS[u.tab];let h='';
+if(focus){const nt=focus==='hot'?zd().items.filter(q=>q.src==='기출').length:zd().tables.filter(t=>t.cats.includes(focus)).length;h+=`<div class="z-seg" role="tablist"><button data-zseg="t" class="${u.seg==='t'?'active':''}">📋 ${focus==='hot'?'기출 한 줄 답':'정리표'} ${nt}</button><button data-zseg="q" class="${u.seg!=='t'?'active':''}">✏️ 문제 ${zTabItems(u.tab).length}</button></div>`;if(u.seg==='t'){box.innerHTML=h+(focus==='hot'?zKeys():zNotes(focus));return}}
+h+=zUnits(zTabItems(u.tab))+`<div class="z-controls"><select id="zpr" aria-label="중요도">${[['all','모든 중요도'],['상','중요도 상'],['중','중요도 중'],['하','중요도 하']].map(([k,t])=>zOpt(k,t,u.pr)).join('')}</select><select id="zst" aria-label="풀이 상태">${[['all','전체'],['new','안 푼 문제'],['wrong','틀린 문제'],['star','별표']].map(([k,t])=>zOpt(k,t,u.st)).join('')}</select><select id="zorder" aria-label="정렬">${[['lec','강의 순서'],['pr','기출 횟수·중요도 순'],['random','무작위']].map(([k,t])=>zOpt(k,t,u.order)).join('')}</select><select id="zsize" aria-label="한 화면 문제 수">${[[1,'한 문제씩'],[10,'10문제씩'],[20,'20문제씩']].map(([k,t])=>zOpt(k,t,u.size)).join('')}</select><input id="zsearch" type="search" placeholder="조문·키워드·숫자 검색" value="${esc(u.term)}"></div><div class="z-bar"><button data-zact="round">↻ 새 회독(답 가리기)</button><button data-zact="revealpage">이 화면 해설 모두 펼치기</button><button data-zact="hidepage">모두 접기</button><span class="z-count" id="zcount"></span></div><div id="zlist"></div>`;box.innerHTML=h;zListRender()}
+function zQ(q,i){const open=zshow.has(q.id),sel=zshow.get(q.id),r=qs.rec[q.id],d=zd(),un=zUnit(q.u);let ans='';
+if(open){const answered=sel!==null&&sel!==undefined,right=answered&&(q.kind==='OX'?sel===q.a:sel===q.a);const noa=q.a===null,label=q.kind==='OX'?(q.a?'O (옳은 진술)':'X (틀린 진술)'):noa?'JB에 답이 복원되지 않은 문항 — 채점하지 않음':`${CIRC[q.a]} ${q.opts[q.a].t}`;
+ans=`<div class="z-ans"><div class="z-result ${answered?(right?'good':'bad'):'open'}">${answered?(right?'✓ 정답':'✗ 오답'):noa?'답 미복원':'정답'}<small>${esc(label)}</small></div><div class="z-body">${q.kind==='OX'&&q.a===false&&q.fix?`<div class="z-fix"><b>어디가 틀렸나</b>${fmt(q.fix)}</div>`:''}${q.kind==='MC'?q.opts.map((o,k)=>`<div class="z-ex"><span class="no ${k===q.a?'ans':''}">${CIRC[k]}${k===q.a?' ✓':''}</span><span class="ot">${o.ok===true?'<span class="tf t">옳은 진술</span>':o.ok===false?'<span class="tf f">틀린 진술</span>':q.src!=='예상'&&o.ok===null?'<span class="tf n">강의자료 밖</span>':''}${esc(o.t)}</span><span class="oe">${fmt(o.e||'')}</span></div>`).join(''):''}${q.why?`<div class="z-sec"><b>${q.kind==='MC'?'🎯 출제 포인트':'📖 해설'}</b>${fmt(q.why)}</div>`:''}${q.tip?`<div class="z-sec tip"><b>⚡ 암기</b>${fmt(q.tip)}</div>`:''}${q.trap?`<div class="z-sec trap"><b>⚠ 주의</b>${fmt(q.trap)}</div>`:''}${q.orig?`<details class="z-orig"><summary>${q.src==='기출'?'기출 원문(복원)':'원래 문제'} 보기</summary><div>${esc(q.orig)}</div></details>`:''}<div class="z-src">${q.p?`<span>강의 p.${esc(q.p)}</span>`:''}${q.src!=='기출'&&q.yrs?`<span class="jbm">관련 기출 ${esc(q.yrs)}</span>`:''}${q.basis?`<span>출제 근거: ${esc(q.basis)}</span>`:''}</div><button class="z-reveal" data-zhide="${esc(q.id)}">해설 접기 ▲</button></div></div>`}
+const srcChip=q.src==='기출'?`<span class="z-chip jb">⭐ 기출 ${esc(q.yrs||'')}${q.n>1?' · '+q.n+'회':''}</span>${q.conv?'<span class="z-chip" title="원문이 서술·빈칸이거나 보기가 복원되지 않아 강의 내용으로 보기를 다시 짠 문항">보기 재구성</span>':''}`:`<span class="z-chip">${q.kind==='OX'?'OX':esc(q.src)}</span>`;
+return `<article class="card z-q" id="zq-${esc(q.id)}"><div class="z-meta"><span>${i+1}.</span><span class="z-chip">${esc(un?un.short:q.u)}</span>${srcChip}${q.pr==='상'?'<span class="z-chip pr">중요 상</span>':''}${q.src!=='기출'&&q.hot?'<span class="z-chip pr">다빈출</span>':''}<span>${esc((q.tags||[]).join(' · '))}</span>${r?`<span class="z-chip ${r.ok===null?'':r.ok?'ok':'ng'}">${r.ok===null?'확인함':r.ok?'✓ 맞힘':'✗ 틀림'}${r.n>1?' · '+r.n+'회째':''}</span>`:''}<button class="z-star ${qs.star[q.id]?'active':''}" data-zstar="${esc(q.id)}" aria-label="별표" aria-pressed="${!!qs.star[q.id]}">${qs.star[q.id]?'★':'☆'}</button></div><h3>${esc(q.q)}</h3>${q.kind==='OX'?`<div class="z-opts z-ox">${[true,false].map(v=>`<button class="z-opt ${open?(v===q.a?'correct':sel===v?'wrong':''):''}" data-zpick="${v?'O':'X'}" data-zid="${esc(q.id)}" ${open?'disabled':''}>${v?'O':'X'}</button>`).join('')}</div>`:`<div class="z-opts">${q.opts.map((o,k)=>`<button class="z-opt ${open?(k===q.a?'correct':sel===k?'wrong':''):''}" data-zpick="${k}" data-zid="${esc(q.id)}" ${open||q.a===null?'disabled':''}><span>${CIRC[k]}</span><span>${esc(o.t)}</span></button>`).join('')}</div>`}${open?ans:`<button class="z-reveal" data-zreveal="${esc(q.id)}">${q.a===null?'해설 보기 (답 미복원 · 채점 없음)':'풀지 않고 정답·해설 보기'}</button>`}</article>`}
+function zListRender(){const u=zu(),a=zList(),size=Number(u.size)||10,max=Math.max(0,Math.ceil(a.length/size)-1);let page=Math.min(max,Math.max(0,u.page||0));if(page!==u.page)zset({page});const box=$('#zlist');if(!box)return;const c=zCounts(a);$('#zcount').textContent=`${a.length}문항 · 풀이 ${c.done} · 맞힘 ${c.ok} · 틀림 ${c.ng}`;
+if(!a.length){box.innerHTML=`<div class="empty">${u.tab==='review'?'틀린 문제나 별표한 문제가 아직 없습니다. 문제를 풀면 틀린 문제가 여기에 모입니다.':'조건에 맞는 문제가 없습니다. 단원·필터를 바꿔 보세요.'}</div>`;return}
+const pg=`<div class="z-pager"><button data-zpage="-1" ${page===0?'disabled':''}>◀ 이전</button><span class="small mono">${size===1?`${page+1} / ${a.length}`:`${page+1} / ${max+1} 쪽`}</span><button data-zpage="1" class="${page===max?'':'active'}" ${page===max?'disabled':''}>다음 ▶</button></div>`;
+box.className=size===1?'z-one':'';box.innerHTML=a.slice(page*size,(page+1)*size).map((q,i)=>zQ(q,page*size+i)).join('')+pg}
+function zRefreshQ(id){const a=zList(),q=zd().items.find(x=>x.id===id),node=document.getElementById('zq-'+id);if(!q||!node)return;const i=a.findIndex(x=>x.id===id);node.outerHTML=zQ(q,i<0?0:i);zStat();const c=zCounts(a),zc=$('#zcount');if(zc)zc.textContent=`${a.length}문항 · 풀이 ${c.done} · 맞힘 ${c.ok} · 틀림 ${c.ng}`}
+function zTable(t,open){return `<details class="z-tbl" ${open?'open':''}><summary><span>${t.units.map(k=>`<span class="u">${esc(zUnit(k)?.short||k)}</span>`).join('')}${esc(t.title)}${t.sub?`<small>${esc(t.sub)}</small>`:''}</span></summary><div class="tablewrap"><table><thead><tr>${t.head.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r=>'<tr>'+r.map((x,i)=>i===0?`<th scope="row">${x}</th>`:`<td>${x}</td>`).join('')+'</tr>').join('')}</tbody></table></div>${t.note?`<div class="tnote">${t.note}</div>`:''}</details>`}
+function zNotes(cat){const u=zu(),d=zd();let base=d.tables;if(cat!=='all')base=base.filter(t=>t.cats.includes(cat));let a=base;if(u.unit!=='all')a=a.filter(t=>t.units.includes(u.unit));const CATS=[['all','전체'],['sum','전체정리'],['num','수치·기한'],['who','주체·기관'],['cmp','혼동·감별'],['def','정의·목록'],['etc','판례·그 밖']];if(cat==='all'&&u.cat!=='all')a=a.filter(t=>t.cats.includes(u.cat));
+return zUnits(base)+`<div class="z-bar">${cat==='all'?`<select id="zcat" aria-label="표 종류" style="font-size:13px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink)">${CATS.map(([k,t])=>zOpt(k,t,u.cat)).join('')}</select>`:''}<button data-zact="cloze" class="${u.cloze?'active':''}">🔴 빨간 핵심어 가리기</button><button data-zact="openall">표 모두 펼치기</button><button data-zact="closeall">모두 접기</button><span class="z-count">${a.length}개 표 · 빨간 글씨 = 시험에서 바꿔 내는 핵심어 · ⭐ = 기출</span></div><div id="ztables" class="${u.cloze?'cloze':''}">${a.length?a.map((t,i)=>zTable(t,a.length<=3||i===0)).join(''):'<div class="empty">이 단원에 해당하는 표가 없습니다.</div>'}</div>`}
+function zKeys(){const u=zu(),d=zd();const base=d.items.filter(q=>q.src==='기출');let a=base;if(u.unit!=='all')a=a.filter(q=>q.u===u.unit);const ui=Object.fromEntries(d.units.map((x,i)=>[x.k,i]));a=a.slice().sort((x,y)=>(y.n||0)-(x.n||0)||ui[x.u]-ui[y.u]);
+return zUnits(base)+`<div class="z-panel"><h2>기출 한 줄 답 — 출제 횟수 순</h2><p class="z-note">기출 ${a.length}문항의 답을 한 줄로 모았습니다. 여러 번 나온 축부터 답 → 주변(같은 조문의 다른 항목)까지 넓혀 외우세요. 문제로 풀려면 위 ‘✏️ 문제’.</p><div class="tablewrap" style="margin-bottom:0"><table class="z-keys"><thead><tr><th>횟수</th><th>출제 연도</th><th>단원</th><th>한 줄 답</th></tr></thead><tbody>${a.map(q=>`<tr><td class="n">${q.n||1}</td><td class="y">${esc(q.yrs||'')}</td><td style="white-space:nowrap">${esc(zUnit(q.u)?.short||q.u)}</td><td>${fmt(q.key||'')}${q.trap?` <span class="small">⚠ ${esc(q.trap.length>70?q.trap.slice(0,70)+'…':q.trap)}</span>`:''}</td></tr>`).join('')}</tbody></table></div></div>`}
+function zInfo(){const s=subj(),d=zd(),ys=d.years;const cell=n=>`<td class="${n>=3?'h2':n>0?'h1':''}">${n||''}</td>`;
+return `<div class="z-panel"><h2>출제 경향</h2><ul>${s.analysis.map(x=>`<li>${fmt(x)}</li>`).join('')}</ul><h3>단원 × 연도 — 기출 문항 수</h3><p class="z-note">같은 문제가 여러 해에 나오면 해마다 셉니다(복원 기출 기준).</p><div class="tablewrap"><table class="z-matrix"><thead><tr><th>단원</th>${ys.map(y=>`<th>${y}</th>`).join('')}<th>문항</th></tr></thead><tbody>${d.units.map(x=>{const js=d.items.filter(q=>q.src==='기출'&&q.u===x.k);return `<tr><td>${esc(x.name)}</td>${ys.map(y=>cell(js.filter(q=>(q.yrs||'').split('·').includes(y)).length)).join('')}<td><b>${js.length}</b></td></tr>`}).join('')}</tbody></table></div>
+<h3>문항 구성</h3><div class="tablewrap"><table class="z-matrix"><thead><tr><th>단원</th><th>실전 기출</th><th>OX 드릴</th><th>예상 객관식</th><th>합계</th><th>풀이</th></tr></thead><tbody>${d.units.map(x=>{const a=d.items.filter(q=>q.u===x.k),c=zCounts(a);return `<tr><td>${esc(x.name)}<div class="small">${esc(x.lec)}</div></td><td>${a.filter(q=>q.src==='기출').length}</td><td>${a.filter(q=>q.kind==='OX').length}</td><td>${a.filter(q=>q.kind==='MC'&&q.src!=='기출').length}</td><td><b>${a.length}</b></td><td>${c.done}${c.ok+c.ng?` · ${Math.round(100*c.ok/(c.ok+c.ng))}%`:''}</td></tr>`}).join('')}</tbody></table></div>
+<h3>추천 학습 순서</h3><ol>${s.plan.map(x=>`<li>${fmt(x)}</li>`).join('')}</ol><h3>자료 기준·주의</h3><ul>${s.caveats.map(x=>`<li>${fmt(x)}</li>`).join('')}</ul></div>`}
+
+/* ══ 이벤트 ══ */
+function closeModal(){$('#modal').hidden=true;document.body.style.overflow='';$('#modalimg').removeAttribute('src');if(previousFocus)previousFocus.focus()}
+document.addEventListener('click',e=>{
+const r=e.target.closest('#ztables b.r');if(r&&$('#ztables').classList.contains('cloze')){r.classList.toggle('on');e.preventDefault();return}
+const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.sub){setSubject(d.sub);return}
+if(b.id==='theme'){saved.theme=saved.theme==='dark'?'light':'dark';applyColor();persist();return}
+if(b.id==='print'){window.print();return}
+if(b.id==='backTop'){window.scrollTo({top:0,behavior:'smooth'});return}
+if(b.id==='modalclose'){closeModal();return}
+if(d.zoom){previousFocus=b;$('#modalcap').textContent=d.cap;$('#modalimg').src=IMG[d.zoom]||'';$('#modal').hidden=false;document.body.style.overflow='hidden';$('#modalclose').focus();return}
+if(b.id==='reset'){if(isQuiz()){if(confirm(subj().name+'의 풀이 기록·오답·별표를 초기화할까요?')){const ids=new Set(zd().items.map(q=>q.id));for(const k of Object.keys(qs.rec))if(ids.has(k))delete qs.rec[k];for(const k of Object.keys(qs.star))if(ids.has(k))delete qs.star[k];zshow.clear();qsave();render()}}else if(confirm(subj().name+'의 학습 완료·별표·기출 회독 기록을 초기화할까요?')){for(const l of lectures())for(const c of l.cards){delete saved.done[c.id];delete saved.stars[c.id];c.exam.forEach((q,i)=>delete saved.questions[c.id+'q'+i])}persist();render()}return}
+/* 개념 과목 */
+if(d.mode){cs.mode=d.mode;cs.wrongOnly=false;cs.revealed.clear();cRender();return}
+if(d.done){saved.done[d.done]=!saved.done[d.done];persist();cNav();if(cs.filter==='pending')cOutput();else{b.classList.toggle('done',!!saved.done[d.done]);b.textContent=saved.done[d.done]?'✓ 완료':'✓';b.setAttribute('aria-pressed',!!saved.done[d.done])}return}
+if(d.star){saved.stars[d.star]=!saved.stars[d.star];persist();if(cs.filter==='saved')cOutput();else{b.classList.toggle('saved',!!saved.stars[d.star]);b.textContent=saved.stars[d.star]?'★':'☆';b.setAttribute('aria-pressed',!!saved.stars[d.star])}return}
+if(d.answer){const ans=document.getElementById('ans-'+d.answer);if(cs.revealed.has(d.answer)){cs.revealed.delete(d.answer);ans.hidden=true;b.textContent='정답·해설 보기'}else{cs.revealed.add(d.answer);ans.hidden=false;b.textContent='정답 숨기기'}b.setAttribute('aria-expanded',!ans.hidden);return}
+if(d.qmark){saved.questions[d.qmark]=saved.questions[d.qmark]===d.val?null:d.val;persist();if(cs.mode==='quiz'){cOutput();return}b.closest('.qa').querySelectorAll('[data-qmark]').forEach(x=>{const s=saved.questions[d.qmark]===x.dataset.val;x.classList.toggle('qdone',s&&x.dataset.val==='ok');x.classList.toggle('qwrong',s&&x.dataset.val==='ng');x.setAttribute('aria-pressed',s)});return}
+if(d.revealfig){const fig=document.getElementById(d.revealfig);fig.classList.toggle('reveal');b.textContent=fig.classList.contains('reveal')?'사진 설명 숨기기':'사진 설명 보기';return}
+if(b.id==='openAll'||b.id==='closeAll'){const yes=b.id==='openAll';$$('.qa:not([hidden]) [data-answer]').forEach(x=>{if(yes!==cs.revealed.has(x.dataset.answer))x.click()});return}
+if(b.id==='wrongOnly'){cs.wrongOnly=!cs.wrongOnly;cOutput();return}
+if(b.id==='compact'){cs.compact=!cs.compact;cRender();return}
+/* 문제풀이 과목 */
+if(d.ztab){zset({tab:d.ztab,page:0,st:'all',pr:'all',term:'',seg:ZFOCUS[d.ztab]?'t':'q'});zRender();$('.z-tabs').scrollIntoView({block:'start',behavior:'instant'});return}
+if(d.zunit){zset({unit:d.zunit,page:0});zNav();zBody();return}
+if(d.zseg){zset({seg:d.zseg,page:0});zBody();return}
+if(d.zpage){zset({page:(zu().page||0)+Number(d.zpage)});zListRender();$('#zbody').scrollIntoView({block:'start',behavior:'instant'});return}
+if(d.zstar){qs.star[d.zstar]=!qs.star[d.zstar];if(!qs.star[d.zstar])delete qs.star[d.zstar];qsave();zRefreshQ(d.zstar);return}
+if(d.zpick!==undefined){const q=zd().items.find(x=>x.id===d.zid);if(!q)return;const v=q.kind==='OX'?d.zpick==='O':Number(d.zpick);zshow.set(q.id,v);qs.rec[q.id]={ok:v===q.a,n:(qs.rec[q.id]?.n||0)+1,t:Date.now()};qsave();zRefreshQ(q.id);zNavCounts();return}
+if(d.zreveal){zshow.set(d.zreveal,null);const q0=zd().items.find(x=>x.id===d.zreveal);if(q0&&q0.a===null&&!qs.rec[q0.id]){qs.rec[q0.id]={ok:null,n:1,t:Date.now()};qsave();zNavCounts()}zRefreshQ(d.zreveal);return}
+if(d.zhide){zshow.delete(d.zhide);zRefreshQ(d.zhide);return}
+if(d.zact){const u=zu(),size=Number(u.size)||10;switch(d.zact){
+case 'round':zshow.clear();zseed++;zset({page:0});zListRender();break;
+case 'revealpage':zList().slice(u.page*size,(u.page+1)*size).forEach(q=>{if(!zshow.has(q.id))zshow.set(q.id,null)});zListRender();break;
+case 'hidepage':zList().slice(u.page*size,(u.page+1)*size).forEach(q=>zshow.delete(q.id));zListRender();break;
+case 'cloze':zset({cloze:!u.cloze});zBody();break;
+case 'openall':$$('#ztables details').forEach(x=>x.open=true);break;
+case 'closeall':$$('#ztables details').forEach(x=>x.open=false);break}return}
+});
+function zNavCounts(){const d=zd();$$('#nav [data-zunit]').forEach(b=>{const k=b.dataset.zunit,c=zCounts(k==='all'?d.items:d.items.filter(q=>q.u===k));b.querySelector('.navcount').textContent=`${c.done}/${c.n}`})}
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='search'){cs.term=t.value.trim();cs.wrongOnly=false;cQuick();cOutput()}if(t.id==='zsearch'){zset({term:t.value,page:0});zListRender()}});
+document.addEventListener('change',e=>{const t=e.target;
+if(t.id==='filter'){cs.filter=t.value;cs.wrongOnly=false;cRefresh();return}
+if(t.id==='jump'){if(isQuiz()){zset({unit:t.value,page:0});zNav();zBody();return}let el=document.getElementById(t.value);if(!el&&t.value){cs.mode='study';cs.filter='all';cs.term='';cRender();el=document.getElementById(t.value)}if(el)el.scrollIntoView({behavior:'smooth'});return}
+const m={zpr:'pr',zst:'st',zorder:'order',zsize:'size',zcat:'cat'}[t.id];if(m){zset({[m]:m==='size'?Number(t.value):t.value,page:0});if(m==='cat')zBody();else zListRender()}});
+$('#modal').addEventListener('click',e=>{if(e.target===$('#modal'))closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal').hidden){closeModal();return}
+if(!isQuiz()||e.target.matches('input,select,textarea')||e.metaKey||e.ctrlKey||e.altKey)return;const u=zu();if(Number(u.size)!==1||!$('#zlist'))return;
+const q=zList()[u.page];if(!q)return;const k=e.key.toLowerCase();
+if(k==='arrowright'||k==='n'){const nx=document.querySelector('[data-zpage="1"]');if(nx&&!nx.disabled)nx.click();return}
+if(k==='arrowleft'||k==='p'){const pv=document.querySelector('[data-zpage="-1"]');if(pv&&!pv.disabled)pv.click();return}
+if(zshow.has(q.id))return;let pick=null;if(q.kind==='OX'){if(k==='o'||k==='1')pick='O';if(k==='x'||k==='2')pick='X'}else if(/^[1-9]$/.test(k)&&Number(k)<=q.opts.length)pick=String(Number(k)-1);
+if(pick!==null){const btn=document.querySelector(`[data-zid="${CSS.escape(q.id)}"][data-zpick="${pick}"]`);if(btn)btn.click()}});
+render();
+</script></body></html>
