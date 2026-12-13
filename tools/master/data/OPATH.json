@@ -1,0 +1,2005 @@
+[
+ {
+  "sid": "OPATH",
+  "key": "REQ",
+  "title": "구강병리검사의뢰서 및 결과보고서",
+  "year": "2026",
+  "mins": 6,
+  "lead": "병리 진단은 조직만 보는 것이 아니다. 임상 정보와 조직 소견을 연결하는 의뢰서 → 보고서의 흐름을 먼저 잡는다.",
+  "cards": [
+   {
+    "title": "의뢰서: 필수 임상 정보 5가지",
+    "p": "4–6",
+    "core": "채취부위 → 수술명 → 수술소견 → 병력 및 임상소견 → 임상진단. 어디서, 어떻게, 무엇을 봤고, 어떤 상태이며, 무엇이 의심되는가의 순서.",
+    "detail": "채취부위는 치아 번호, 악골의 위치, 좌우, 점막의 해부학적 명칭을 정확히 적는다. Periapical(치근단), Pericoronal(치관 주위). 여러 검체는 각각 위치를 기록한다. 과거 JB 8가지 답안에는 과거 조직검사 여부·병리번호·감염성 질환 이환 여부도 포함되므로 5가지와 구별.",
+    "table": [],
+    "exam": [
+     [
+      "2019 참고",
+      "Q01",
+      "최종진단에 필요한 필수 임상 정보 5가지는?",
+      "채취부위, 수술명, 수술소견, 병력 및 임상소견, 임상진단."
+     ]
+    ],
+    "fig": [
+     {
+      "id": "REQ-4",
+      "hash": "0afe0aca",
+      "cap": "p.4 · 필수 임상 정보",
+      "ratio": null,
+      "style": null
+     }
+    ],
+    "level": "핵심",
+    "caution": "",
+    "id": "REQ-1"
+   },
+   {
+    "title": "수술명과 수술소견: 무엇을 했나 vs 무엇을 봤나",
+    "p": "7–8",
+    "core": "Incisional biopsy(절개생검)는 일부 채취, Excisional biopsy(절제생검)는 전체 절제. 수술명은 행위, 수술소견은 실제 관찰한 내용.",
+    "detail": "골내 투과성 병소에서 빈 공간, 액체, 각질 물질 등 내부 상태는 감별 단서가 된다. 주변골·신경·혈관과의 관계도 기록.",
+    "table": [
+     [
+      "분류",
+      "예시"
+     ],
+     [
+      "생검",
+      "Incisional / Excisional / Core needle biopsy"
+     ],
+     [
+      "수술적 제거",
+      "Extraction, Curettage, Enucleation, Apicoectomy"
+     ],
+     [
+      "근치적 절제",
+      "Partial glossectomy, Partial mandibulectomy, Neck dissection"
+     ]
+    ],
+    "exam": [],
+    "fig": [
+     {
+      "id": "REQ-7",
+      "hash": "7db67237",
+      "cap": "p.7 · 수술명, 26 강조",
+      "ratio": null,
+      "style": null
+     }
+    ],
+    "level": "26 강조",
+    "caution": "",
+    "id": "REQ-2"
+   },
+   {
+    "title": "점막 병소의 언어: 형태와 병력",
+    "p": "9–11",
+    "core": "평평한 색 변화 / 융기 / 액체 / 상피 소실로 나누면 형태 용어를 쉽게 기억한다. 임상진단은 최종진단이 아니라 Impression.",
+    "detail": "Onset, course, 과거 진단·PMH/PDH와 경계, 크기, 개수, 형태, 표면, 색, 촉진을 기록. 다른 부위의 동일 병소도 기록. Smooth, papillary, verrucous, lobulated 등 표면과 가동성·경결·파동·맥동을 구분.",
+    "table": [
+     [
+      "분류",
+      "용어"
+     ],
+     [
+      "평평한 색 변화",
+      "Macule, Patch"
+     ],
+     [
+      "고형 융기",
+      "Papule, Plaque, Nodule"
+     ],
+     [
+      "액체성",
+      "Vesicle, Bulla, Pustule"
+     ],
+     [
+      "상피 소실",
+      "Erosion(표층), Ulcer(전층)"
+     ]
+    ],
+    "exam": [],
+    "fig": [
+     {
+      "id": "REQ-9",
+      "hash": "d42cb90c",
+      "cap": "p.9 · 병력 및 임상소견",
+      "ratio": null,
+      "style": null
+     },
+     {
+      "id": "REQ-10",
+      "hash": "aa7ab322",
+      "cap": "p.10 · 임상 특징",
+      "ratio": null,
+      "style": null
+     }
+    ],
+    "level": "핵심",
+    "caution": "",
+    "id": "REQ-3"
+   },
+   {
+    "title": "결과보고서: 검사·진단과 암 보고서",
+    "p": "18–21",
+    "core": "검사 칸은 어떤 염색을 했는지, 진단 칸은 결과가 무엇인지. 암에서는 종양 크기, 절제연, 침윤, 전이, 병기를 읽는다.",
+    "detail": "강의 사례 pT4aN0cM0, Stage IVA: N0/M0라도 원발부의 국소 침범으로 진행 병기가 가능. 실제 실습은 p.22–29 증례의 누락 정보를 채우는 방식이며 정답 미확인 항목은 단정하지 않는다.",
+    "table": [
+     [
+      "염색",
+      "대상"
+     ],
+     [
+      "H&E",
+      "기본 조직 구조"
+     ],
+     [
+      "PAS",
+      "Glycogen·Candidal hyphae"
+     ],
+     [
+      "Mucicarmine",
+      "Mucin"
+     ],
+     [
+      "GMS",
+      "진균"
+     ],
+     [
+      "AFB",
+      "항산균"
+     ]
+    ],
+    "exam": [
+     [
+      "2024 다른 강의 기출 연계",
+      "REQ:20",
+      "Glycogen·Candidal hyphae 및 Mucin 염색은?",
+      "PAS / Mucicarmine. (다른 생검 강의의 염색 기출과 연결)"
+     ]
+    ],
+    "fig": [
+     {
+      "id": "REQ-20",
+      "hash": "d20b528a",
+      "cap": "p.20 · PAS fungal hyphae (+)",
+      "ratio": 2.5447,
+      "style": "width:194.17%;margin-left:-79.61%;margin-top:-48.03%"
+     },
+     {
+      "id": "REQ-21",
+      "hash": "0fc3211c",
+      "cap": "p.21 · 암 보고서 진단 칸",
+      "ratio": 1.7362,
+      "style": "width:163.93%;margin-left:-62.3%;margin-top:-23.5%"
+     }
+    ],
+    "level": "26 강조",
+    "caution": "",
+    "id": "REQ-4"
+   }
+  ]
+ },
+ {
+  "sid": "OPATH",
+  "key": "IMM",
+  "title": "면역매개점막질환",
+  "year": "2026",
+  "mins": 20,
+  "lead": "2025년 오규영 교수님 직접 복원 4문항 모두 반복 기출. 태선양 접촉반응·CUS·EBA·다형홍반 우선, 이어 조직과 면역형광을 비교한다.",
+  "cards": [
+   {
+    "title": "상피 변화와 면역 원리",
+    "p": "1–5",
+    "core": "면역매개질환의 원인: 자가면역, 과민반응, 원인 미상. 조직의 변화가 임상 색깔과 수포 형태를 만든다.",
+    "detail": "",
+    "table": [
+     [
+      "조직 변화",
+      "임상 연결"
+     ],
+     [
+      "Hyperkeratosis / Acanthosis",
+      "각화·상피 비후 → 백색"
+     ],
+     [
+      "Acantholysis",
+      "세포 사이 부착 소실 → 상피 내 분리"
+     ],
+     [
+      "Epithelial atrophy",
+      "상피 위축 → 홍반"
+     ],
+     [
+      "Ulcer / Subepithelial inflammation",
+      "상피 소실 / 하방 염증"
+     ]
+    ],
+    "exam": [],
+    "fig": [
+     {
+      "id": "IMM-3",
+      "hash": "b00ba232",
+      "cap": "p.3 · 조직 소견",
+      "ratio": null,
+      "style": null
+     }
+    ],
+    "level": "핵심",
+    "caution": "",
+    "id": "IMM-1"
+   },
+   {
+    "title": "재발성 아프타성 구내염(RAS)과 베체트",
+    "p": "6–12",
+    "core": "RAS는 주로 비각화점막에 발생하고 조직학적 소견은 비특이적. Herpetiform aphthae는 HSV 감염이 아니다.",
+    "detail": "호발: 입술점막, 연구개, 혀 복·측면, 구강저. 연관 전신질환: Behçet, Celiac, Crohn, 엽산/B12/철 결핍, 면역결핍. 강의상 치료는 국소 또는 전신 스테로이드. 베체트: 재발성 구강 궤양 + 성기 궤양·안구 병소·피부 병소·Pathergy test 중 2개 이상; pathergy 24–48시간 평가.",
+    "table": [
+     [
+      "유형",
+      "크기·개수",
+      "기간/반흔"
+     ],
+     [
+      "Minor",
+      "≤1cm, 5개 이하",
+      "10–14일, 대개 반흔 없음"
+     ],
+     [
+      "Major",
+      "1–3cm 이상, 1–2개",
+      "대개 6주, 반흔 가능"
+     ],
+     [
+      "Herpetiform",
+      "1–3mm, 다수",
+      "수주~수개월"
+     ]
+    ],
+    "exam": [],
+    "fig": [
+     {
+      "id": "IMM-8",
+      "hash": "87f5fd1b",
+      "cap": "p.8 · Minor",
+      "ratio": 0.6962,
+      "style": "width:322.58%;margin-left:-209.68%;margin-top:-57%"
+     },
+     {
+      "id": "IMM-9",
+      "hash": "ec1563f3",
+      "cap": "p.9 · Major",
+      "ratio": 0.6962,
+      "style": "width:322.58%;margin-left:-209.68%;margin-top:-57%"
+     },
+     {
+      "id": "IMM-10",
+      "hash": "5014f71b",
+      "cap": "p.10 · Herpetiform",
+      "ratio": 0.6748,
+      "style": "width:322.58%;margin-left:-209.68%;margin-top:-54.72%"
+     }
+    ],
+    "level": "핵심",
+    "caution": "",
+    "id": "IMM-2"
+   },
+   {
+    "title": "편평태선(OLP) — 기저세포를 공격하는 CD8+ T cell",
+    "p": "13–19",
+    "core": "망상형은 양측성 Wickham striae, 미란형은 홍반·미란과 통증. CD8+ T cell의 기저세포 공격 → 상피-결합조직 경계의 염증.",
+    "detail": "조직 4: 과각화·극세포증, saw-tooth rete pegs, band-like lymphocytic infiltration, Civatte body(괴사 상피세포). 미란형은 상피 위축·기저층 액화/공포화. DIF: Fibrinogen의 shaggy pattern. 무증상 망상형은 치료 불필요할 수 있고 미란형은 스테로이드.",
+    "table": [],
+    "exam": [],
+    "fig": [
+     {
+      "id": "IMM-15",
+      "hash": "a9a53aa4",
+      "cap": "p.15 · Wickham striae",
+      "ratio": 1.3424,
+      "style": "width:270.27%;margin-left:-159.46%;margin-top:-66.86%"
+     },
+     {
+      "id": "IMM-16",
+      "hash": "83653ede",
+      "cap": "p.16 · 미란형",
+      "ratio": 1.3414,
+      "style": "width:273.97%;margin-left:-161.64%;margin-top:-67.77%"
+     },
+     {
+      "id": "IMM-17",
+      "hash": "b3b520ac",
+      "cap": "p.17 · H&E band-like",
+      "ratio": 0.7075,
+      "style": "width:322.58%;margin-left:-203.23%;margin-top:-54.72%"
+     },
+     {
+      "id": "IMM-19",
+      "hash": "c017f7cd",
+      "cap": "p.19 · Fibrinogen shaggy",
+      "ratio": 1.2184,
+      "style": "width:322.58%;margin-left:-203.23%;margin-top:-66.12%"
+     }
+    ],
+    "level": "핵심",
+    "caution": "",
+    "id": "IMM-3"
+   },
+   {
+    "title": "태선양 접촉반응(Lichenoid contact reaction)",
+    "p": "20–22",
+    "core": "아말감 등 수복물에 대한 제4형 지연성 과민반응. 수복물 인접 점막에 발생; OLP보다 염증이 심부·혈관주위까지, 형질세포(Plasma cell) 동반.",
+    "detail": "서술형은 원인·임상·조직의 3단 구성으로 답한다. 원인 수복물 제거 후 호전 가능.",
+    "table": [
+     [
+      "감별",
+      "OLP",
+      "Lichenoid contact reaction"
+     ],
+     [
+      "분포",
+      "양측성",
+      "수복물 인접"
+     ],
+     [
+      "세포",
+      "림프구 중심",
+      "림프구 + 형질세포"
+     ],
+     [
+      "깊이",
+      "상피 하방 띠 모양",
+      "심부·혈관주위"
+     ]
+    ],
+    "exam": [
+     [
+      "2025·24·23",
+      "I02",
+      "수복물로 인한 태선양 반응의 임상적·병리적 소견을 서술.",
+      "아말감 등 수복물에 대한 Type IV hypersensitivity. 수복물 인접 점막의 태선양 병소. 림프구와 형질세포, 심부 및 혈관주위 염증 침윤."
+     ]
+    ],
+    "fig": [
+     {
+      "id": "IMM-20",
+      "hash": "db5a15ad",
+      "cap": "p.20 · 접촉 부위 및 제거 후",
+      "ratio": 3.257,
+      "style": "width:163.93%;margin-left:-32.79%;margin-top:-68.94%"
+     },
+     {
+      "id": "IMM-21",
+      "hash": "d292f353",
+      "cap": "p.21 · 조직 H&E",
+      "ratio": 2.1844,
+      "style": "width:113.64%;margin-left:-6.82%;margin-top:-23.29%"
+     }
+    ],
+    "level": "반복 기출",
+    "caution": "",
+    "id": "IMM-4"
+   },
+   {
+    "title": "자가면역 수포성 질환: 공격 위치가 분리 위치를 결정",
+    "p": "23–32",
+    "core": "세포–세포 결합(Desmosome)이 깨지면 천포창, 상피–기저막 결합부가 깨지면 유천포창, 기저막 하방 제7형 교원질이면 EBA.",
+    "detail": "PV는 기저세포가 기저막에 남으므로 그 위가 갈라진다. MMP는 상피 전체가 떨어진다. EBA는 anchoring fibril의 제7형 교원질이 표적. PV의 강의 수치: 미치료 시 치사율 60–90%, 고용량 스테로이드. 종양수반 천포창은 림프종/CLL 연관.",
+    "table": [
+     [
+      "질환",
+      "표적",
+      "조직·DIF",
+      "임상"
+     ],
+     [
+      "Pemphigus vulgaris (PV)",
+      "Desmosome, Desmoglein",
+      "Suprabasilar bulla, Acantholysis, Tzanck cell; IgG fishnet",
+      "40–60세, 구강 선행 가능, Nikolsky +"
+     ],
+     [
+      "Mucous membrane pemphigoid (MMP)",
+      "Hemidesmosome/BM zone",
+      "Sub-basilar bulla; IgG·C3 smooth linear",
+      "박리성 치은염, 반흔·안구 병소"
+     ],
+     [
+      "Epidermolysis bullosa acquisita (EBA)",
+      "Type VII collagen",
+      "기저세포층 하방 분리",
+      "후천성 성인 질환; 유전성 EB와 구별"
+     ]
+    ],
+    "exam": [
+     [
+      "2025·23",
+      "I05",
+      "기저막 하방 결합조직 성분에 대한 자가항체가 존재하는 질환?",
+      "EBA (Type VII collagen)."
+     ],
+     [
+      "2025 전임 참고",
+      "N05",
+      "부착반의 항원성 요소 파괴, 기저세포 위 상피 분리?",
+      "Pemphigus vulgaris."
+     ]
+    ],
+    "fig": [
+     {
+      "id": "IMM-24",
+      "hash": "0044c93f",
+      "cap": "p.24 · 자가항체 표적",
+      "ratio": null,
+      "style": null
+     },
+     {
+      "id": "IMM-27",
+      "hash": "20da8eda",
+      "cap": "p.27 · 기저세포 위 분리",
+      "ratio": 0.6265,
+      "style": "width:344.83%;margin-left:-241.38%;margin-top:-59.71%"
+     },
+     {
+      "id": "IMM-28",
+      "hash": "37e4a1a8",
+      "cap": "p.28 · IgG fishnet",
+      "ratio": 1.4149,
+      "style": "width:327.87%;margin-left:-221.31%;margin-top:-68.36%"
+     },
+     {
+      "id": "IMM-30",
+      "hash": "01c7b1fd",
+      "cap": "p.30 · 기저막에서 분리",
+      "ratio": 1.2839,
+      "style": "width:408.16%;margin-left:-300%;margin-top:-34.62%"
+     },
+     {
+      "id": "IMM-30",
+      "hash": "01c7b1fd",
+      "cap": "p.30 · IgG·C3 linear",
+      "ratio": 0.6933,
+      "style": "width:408.16%;margin-left:-300%;margin-top:-112.5%"
+     },
+     {
+      "id": "IMM-32",
+      "hash": "1b4039f5",
+      "cap": "p.32 · EBA 면역형광",
+      "ratio": 1.5353,
+      "style": "width:392.16%;margin-left:-270.59%;margin-top:-178.77%"
+     }
+    ],
+    "level": "반복 기출",
+    "caution": "",
+    "id": "IMM-5"
+   },
+   {
+    "title": "만성 궤양성 구내염(CUS)과 면역형광 정리",
+    "p": "31–34",
+    "core": "CUS는 미란형 OLP와 닮지만 형질세포 동반, ΔNp63α 관련 기저·부기저세포 핵 IgG, 스테로이드 반응 불량 → 항말라리아제 Hydroxychloroquine.",
+    "detail": "",
+    "table": [
+     [
+      "질환",
+      "DIF 키워드"
+     ],
+     [
+      "OLP",
+      "Fibrinogen shaggy"
+     ],
+     [
+      "PV",
+      "IgG fishnet"
+     ],
+     [
+      "MMP",
+      "IgG·C3 smooth linear"
+     ],
+     [
+      "CUS",
+      "기저층·부기저층 핵에 IgG"
+     ]
+    ],
+    "exam": [
+     [
+      "2025·24·23",
+      "I03",
+      "항말라리아제 투여가 필요한 질환?",
+      "Chronic ulcerative stomatitis (CUS)."
+     ]
+    ],
+    "fig": [
+     {
+      "id": "IMM-31",
+      "hash": "bb7fa26d",
+      "cap": "p.31 · 원본 면역형광 비교 그림",
+      "ratio": null,
+      "style": null
+     },
+     {
+      "id": "IMM-34",
+      "hash": "5b4c02f5",
+      "cap": "p.34 · 핵에 IgG",
+      "ratio": 1.5536,
+      "style": "width:357.14%;margin-left:-253.57%;margin-top:-160.28%"
+     }
+    ],
+    "level": "반복 기출",
+    "caution": "",
+    "id": "IMM-6"
+   },
+   {
+    "title": "다형홍반(Erythema multiforme)·지도설·GVHD",
+    "p": "35–45",
+    "core": "다형홍반은 HSV 등 감염·약물 등에 대한 면역매개반응; 표적 병소(Target lesion), 입술 출혈성 가피(Hemorrhagic crust). 지도설은 사상유두 소실과 매일 변하는 형태.",
+    "detail": "다형홍반 촉발: HSV, Mycoplasma pneumoniae, 항생제·진통제, 위장관질환, 악성종양, 방사선치료, 백신. 치은은 거의 침범하지 않음. 강의 내 SJS/TEN 언급은 분류와 함께 확인. 지도설(Benign migratory glossitis): 과부전각화, 긴 rete peg, Munro microabscess(Neutrophil). GVHD는 동종 골수이식 이후, 망상형 선조·상피형성이상/SCC 위험. 기타 SLE(ANA·butterfly rash), systemic sclerosis(microstomia), angioedema, Crohn, GPA(strawberry gingivitis).",
+    "table": [],
+    "exam": [
+     [
+      "2025·24",
+      "I01",
+      "HSV, Mycoplasma, 약물 등 촉발인자가 확인되는 질환?",
+      "Erythema multiforme."
+     ],
+     [
+      "2023",
+      "I06",
+      "Munro microabscess를 구성하는 대표 세포?",
+      "Neutrophil."
+     ]
+    ],
+    "fig": [
+     {
+      "id": "IMM-37",
+      "hash": "fa97d536",
+      "cap": "p.37 · Target lesion",
+      "ratio": 1.4637,
+      "style": "width:333.33%;margin-left:-215%;margin-top:-63.61%"
+     },
+     {
+      "id": "IMM-37",
+      "hash": "fa97d536",
+      "cap": "p.37 · 출혈성 가피",
+      "ratio": 2.7842,
+      "style": "width:163.93%;margin-left:-54.92%;margin-top:-66.04%"
+     },
+     {
+      "id": "IMM-40",
+      "hash": "63f06a73",
+      "cap": "p.40 · Munro microabscess",
+      "ratio": 0.6959,
+      "style": "width:333.33%;margin-left:-230%;margin-top:-65.96%"
+     }
+    ],
+    "level": "반복 기출",
+    "caution": "",
+    "id": "IMM-7"
+   },
+   {
+    "title": "이전 담당 교수 기출 — 백색 병소와 유전성 질환",
+    "p": "기출 참고",
+    "core": "2026 본강의에 없는 과거 이재일 교수님 기출은 별도로 암기. 2025 복원도 포함. 핵심은 서로 닮은 백색 병소의 결정적 차이.",
+    "detail": "",
+    "table": [
+     [
+      "질환",
+      "판별 키워드"
+     ],
+     [
+      "White sponge nevus",
+      "AD, K4·K13, 주름진 백색판, perinuclear tonofilament condensation"
+     ],
+     [
+      "Leukoedema",
+      "세포내 부종, 당기면 감소, 정상 변이·관찰"
+     ],
+     [
+      "Peutz–Jeghers",
+      "AD, STK11(LKB1), 점막 색소, 장내 용종"
+     ],
+     [
+      "Hypohidrotic ectodermal dysplasia",
+      "외배엽 기원 구조 발육 이상, 모발·땀샘·치아"
+     ],
+     [
+      "Pachyonychia congenita",
+      "AD, 손발톱·각화·백색판"
+     ],
+     [
+      "Xeroderma pigmentosum",
+      "DNA excision repair 이상"
+     ],
+     [
+      "Darier disease",
+      "Corps ronds, cobblestone"
+     ]
+    ],
+    "exam": [
+     [
+      "2025 전임",
+      "M09",
+      "무증상 백색 주름 병소·가족력·perinuclear tonofilament condensation의 변이?",
+      "K4·K13 (White sponge nevus)."
+     ],
+     [
+      "2025 전임",
+      "M10",
+      "백색부종의 처치?",
+      "양성 병소, 경과관찰."
+     ]
+    ],
+    "fig": [],
+    "level": "과거 기출",
+    "caution": "",
+    "id": "IMM-8"
+   }
+  ]
+ },
+ {
+  "sid": "OPATH",
+  "key": "INFX",
+  "title": "감염성 구강점막질환",
+  "year": "2026",
+  "mins": 12,
+  "lead": "바이러스는 잠복과 재활성화, 세균은 특징적 임상·조직, 진균은 균사와 염색으로 구별한다.",
+  "cards": [
+   {
+    "title": "바이러스·HSV의 원발과 재발",
+    "p": "4–11",
+    "core": "HSV는 상피에서 복제·용해 → 신경절 잠복 → 재활성화. 원발성은 전신증상과 각화·비각화 점막 모두, 재발성 구내 HSV는 주로 각화점막.",
+    "detail": "HHV1 HSV-1, HHV2 HSV-2, HHV3 VZV, HHV4 EBV, HHV5 CMV, HHV8 KSHV. 강의 분류 HHV1–3 향신경성, HHV4–8 향림프구성. Tropism은 수용체에 따른 세포 친화성. 원발성 급성 치은구내염은 소아, 약 1%에서 급성 임상 증상. 성인은 인두편도염 형태 가능. 재발 구순이 가장 흔함, 구내는 대구개공 주변. Herpetic whitlow는 손가락.",
+    "table": [
+     [
+      "조직 소견 4",
+      "의미"
+     ],
+     [
+      "Intraepithelial vesicle",
+      "상피 내 수포"
+     ],
+     [
+      "Ballooning degeneration",
+      "풍선확장 변성"
+     ],
+     [
+      "Eosinophilic inclusion body",
+      "호산성 봉입체"
+     ],
+     [
+      "Multinucleated epithelial giant cell",
+      "다핵 상피거대세포"
+     ]
+    ],
+    "exam": [],
+    "fig": [
+     {
+      "id": "INFX-8",
+      "hash": "5a126f01",
+      "cap": "p.8 · 원발성",
+      "ratio": 1.3901,
+      "style": "width:357.14%;margin-left:-250%;margin-top:-89.61%"
+     },
+     {
+      "id": "INFX-9",
+      "hash": "e6152905",
+      "cap": "p.9 · 재발성 구순",
+      "ratio": 1.5814,
+      "style": "width:350.88%;margin-left:-249.12%;margin-top:-86.79%"
+     },
+     {
+      "id": "INFX-11",
+      "hash": "7740c8af",
+      "cap": "p.11 · H&E",
+      "ratio": 0.7237,
+      "style": "width:298.51%;margin-left:-194.03%;margin-top:-50.63%"
+     }
+    ],
+    "level": "반복 기출",
+    "caution": "",
+    "id": "INFX-1"
+   },
+   {
+    "title": "VZV — 수두·대상포진",
+    "p": "12–15",
+    "core": "HHV-3 원발 감염은 Varicella(수두), 재발은 Herpes zoster(대상포진). 신경절 잠복 후 dermatome에 따라 편측성·신경통.",
+    "detail": "Dorsal root ganglion 및 뇌신경 감각신경절. V1/V2/V3 분포. Ramsay Hunt syndrome: CN VII geniculate ganglion, 동측 안면마비·외이도 병소·혀 전방 2/3 미각 이상. 조직은 HSV와 유사하므로 분포로 감별.",
+    "table": [],
+    "exam": [
+     [
+      "2020",
+      "X03",
+      "HHV-3의 원발 및 재발 질환은?",
+      "Varicella / Herpes zoster."
+     ]
+    ],
+    "fig": [
+     {
+      "id": "INFX-14",
+      "hash": "04f9f79c",
+      "cap": "p.14 · 편측성 안면",
+      "ratio": 1.3877,
+      "style": "width:392.16%;margin-left:-286.27%;margin-top:-81.76%"
+     },
+     {
+      "id": "INFX-14",
+      "hash": "04f9f79c",
+      "cap": "p.14 · 편측성 구강",
+      "ratio": 1.3877,
+      "style": "width:392.16%;margin-left:-286.27%;margin-top:-155.21%"
+     }
+    ],
+    "level": "핵심",
+    "caution": "",
+    "id": "INFX-2"
+   },
+   {
+    "title": "EBV, Coxsackie virus, HIV",
+    "p": "16–21",
+    "core": "EBV는 B세포 친화성. Herpangina와 수족구병은 발생 위치로 구별. HIV는 CD4+ T세포 감소, 역전사효소 이용.",
+    "detail": "EBV 연관: Infectious mononucleosis(연구개 점상출혈, 발열·림프절병증·인두염), Burkitt lymphoma, 비인두암, Hairy leukoplakia. HIV 그룹 1: 칸디다증, 털백반증, 카포시 육종, 비호지킨 림프종, 특징적 치주질환. CD4 200개/μL 기준. 털백반증은 EBV·혀 측면 백색, Kaposi는 HHV-8·구개 적자색 병소.",
+    "table": [
+     [
+      "감별",
+      "Herpangina",
+      "HFMD"
+     ],
+     [
+      "호발",
+      "학령기 소아",
+      "1–5세"
+     ],
+     [
+      "병소",
+      "후방 연구개·목젖",
+      "구강 전방 + 손·발"
+     ],
+     [
+      "기간",
+      "1주 이내",
+      "1–2주"
+     ]
+    ],
+    "exam": [],
+    "fig": [
+     {
+      "id": "INFX-17",
+      "hash": "3bab67bf",
+      "cap": "p.17 · Herpangina",
+      "ratio": 1.4727,
+      "style": "width:392.16%;margin-left:-207.84%;margin-top:-73.45%"
+     },
+     {
+      "id": "INFX-17",
+      "hash": "3bab67bf",
+      "cap": "p.17 · HFMD 구강",
+      "ratio": 1.3872,
+      "style": "width:400%;margin-left:-212%;margin-top:-180.93%"
+     },
+     {
+      "id": "INFX-20",
+      "hash": "d2d8038b",
+      "cap": "p.20 · Hairy leukoplakia",
+      "ratio": 1.687,
+      "style": "width:322.58%;margin-left:-214.52%;margin-top:-58.14%"
+     },
+     {
+      "id": "INFX-21",
+      "hash": "cca300e3",
+      "cap": "p.21 · Kaposi",
+      "ratio": 1.2693,
+      "style": "width:327.87%;margin-left:-221.31%;margin-top:-42.87%"
+     }
+    ],
+    "level": "26 강조",
+    "caution": "",
+    "id": "INFX-3"
+   },
+   {
+    "title": "세균 감염 — 성홍열·결핵·매독·방선균증",
+    "p": "22–28",
+    "core": "성홍열은 딸기혀, 결핵은 건락괴사 육아종, 매독은 단계별 병소와 Hutchinson 치아. 옛 기출 방선균증은 sulfur granules.",
+    "detail": "결핵 원발·이차·파종성. 구강 만성궤양, 발치 후 치유 지연·골수염. Ziehl–Neelsen 항산성 염색. 선천 매독 Hutchinson triad: 특징적 치아(Hutchinson incisors, Mulberry molars), 간질성 각막염 관련 시각 이상, 감각신경성 난청. Langhans와 Langerhans는 다르다.",
+    "table": [
+     [
+      "질환",
+      "균",
+      "대표 단서"
+     ],
+     [
+      "Scarlet fever",
+      "S. pyogenes",
+      "Strawberry tongue, 류마티스열·사구체신염"
+     ],
+     [
+      "Tuberculosis",
+      "M. tuberculosis",
+      "Caseous necrosis, Langhans giant cell, AFB"
+     ],
+     [
+      "Syphilis",
+      "Treponema pallidum",
+      "1기 Chancre, 2기 Mucous patch, 3기 Gumma"
+     ],
+     [
+      "Actinomycosis (과거)",
+      "A. israelii",
+      "Sulfur granules"
+     ]
+    ],
+    "exam": [
+     [
+      "2020",
+      "X01",
+      "Hutchinson incisor와 Mulberry molar의 원인균?",
+      "Treponema pallidum."
+     ]
+    ],
+    "fig": [
+     {
+      "id": "INFX-24",
+      "hash": "3b20a950",
+      "cap": "p.24 · Strawberry tongue",
+      "ratio": 1.4427,
+      "style": "width:384.62%;margin-left:-275%;margin-top:-57.08%"
+     },
+     {
+      "id": "INFX-26",
+      "hash": "df5015ea",
+      "cap": "p.26 · 건락괴사 육아종",
+      "ratio": 1.0988,
+      "style": "width:273.97%;margin-left:-168.49%;margin-top:-80.36%"
+     },
+     {
+      "id": "INFX-28",
+      "hash": "de5ff428",
+      "cap": "p.28 · 매독 슬라이드",
+      "ratio": null,
+      "style": null
+     }
+    ],
+    "level": "반복 기출",
+    "caution": "",
+    "id": "INFX-4"
+   },
+   {
+    "title": "칸디다증(Candidiasis)",
+    "p": "29–36",
+    "core": "기회감염. 위막성은 닦임, 위축성은 붉음, 증식성은 닦이지 않는 백색판. PAS로 부전각화층 균사를 확인.",
+    "detail": "위험인자: 항생제·스테로이드, HIV·항암, 구강건조, Sjögren, 당뇨, 야간 의치. 위축형에는 의치구내염·구각염·정중마름모꼴설염. 조직은 parakeratin layer에 Hyphae, 하방 림프구·형질세포; PAS 자홍색.",
+    "table": [
+     [
+      "형태",
+      "임상"
+     ],
+     [
+      "Pseudomembranous (Thrush)",
+      "제거 가능한 백색 위막, 홍반 노출"
+     ],
+     [
+      "Atrophic/Erythematous",
+      "홍반성, 매끄러운 점막"
+     ],
+     [
+      "Hyperplastic (Candidal leukoplakia)",
+      "제거 안 되는 백색판"
+     ]
+    ],
+    "exam": [
+     [
+      "2020",
+      "X02",
+      "칸디다증의 세 가지 임상 형태?",
+      "위막성, 위축성(홍반성), 증식성."
+     ]
+    ],
+    "fig": [
+     {
+      "id": "INFX-32",
+      "hash": "c2228309",
+      "cap": "p.32 · 임상 형태",
+      "ratio": null,
+      "style": null
+     },
+     {
+      "id": "INFX-33",
+      "hash": "111a0ce4",
+      "cap": "p.33 · 임상 형태",
+      "ratio": null,
+      "style": null
+     },
+     {
+      "id": "INFX-34",
+      "hash": "b16bdfcf",
+      "cap": "p.34 · 임상 형태",
+      "ratio": null,
+      "style": null
+     },
+     {
+      "id": "INFX-35",
+      "hash": "4d9466bd",
+      "cap": "p.35 · 조직",
+      "ratio": null,
+      "style": null
+     }
+    ],
+    "level": "반복 기출",
+    "caution": "",
+    "id": "INFX-5"
+   }
+  ]
+ },
+ {
+  "sid": "OPATH",
+  "key": "SOFT",
+  "title": "구강점막의 종창성 병소",
+  "year": "2026",
+  "mins": 13,
+  "lead": "종창은 곧 종양이 아니다 — 구강점막 조직 7갈래로 14병소를 나누고 병소마다 정의 낱말(양성종양 · 악성종양 · 과증식 · 반응성 증식 · 기형) → 임상 → 조직 단서를 잇는다. 26 강조는 화농성 육아종(혈관 증식)과 선양낭성암종(perineural invasion), JB 기출 5문항은 모두 옛 윤혜정 강의 출제라 JB 답부터.",
+  "cards": [
+   {
+    "id": "SOFT-N1",
+    "title": "도입 — 종창의 뜻 · 구강점막 조직 7 · 병소 14의 성격",
+    "p": "1–2",
+    "core": "종창 = 조직이 정상보다 커진 것처럼 보이는 것. 구강점막을 이루는 조직 7(Epithelium · Fibrous connective tissue · Adipose tissue · Muscle tissue · Vascular tissue · Nerve tissue · Minor salivary glands) 중 어디가 자랐는지로 14병소를 나눈다.",
+    "detail": "종창이 생기는 경우(필기): 치유과정의 염증반응 · 종양 등의 증식 · 그 밖의 다양한 원인. 점막 층(그림): Superficial layer → Intermediate layer → Basal layer → Lamina propria → Submucosa → Muscle. 필기: Lamina propria = fibrous connective tissue · 구강은 submucosa에 Minor salivary gland가 있음. 이름이 fibroma·granuloma여도 슬라이드 정의 낱말은 종양이 아니라 과증식·반응성 증식이다.",
+    "table": [
+     [
+      "슬라이드 정의 낱말",
+      "병소"
+     ],
+     [
+      "양성종양",
+      "Squamous papilloma · Lipoma · Leiomyoma · Schwannoma · Pleomorphic adenoma"
+     ],
+     [
+      "악성종양",
+      "Squamous cell carcinoma · Adenoid cystic carcinoma"
+     ],
+     [
+      "과증식",
+      "Irritation fibroma · Peripheral giant cell granuloma"
+     ],
+     [
+      "반응성 증식",
+      "Peripheral ossifying fibroma · Pyogenic granuloma"
+     ],
+     [
+      "기형",
+      "Venous malformation"
+     ],
+     [
+      "그 밖",
+      "Lymphangioma(림프관의 증식) · Necrotizing sialometaplasia(광범위한 괴사)"
+     ]
+    ],
+    "exam": [],
+    "fig": [],
+    "level": "핵심",
+    "caution": "",
+    "why": "같은 부어오른 덩어리라도 어느 조직이 자랐는지에 따라 정의 · 임상 · 조직 소견이 갈린다 — 강의가 상피부터 소타액선까지 조직 7갈래 차례로 Case 1~14를 보여 주는 이유.",
+    "mem": "조직 7 = 상피 · 섬유성 결합조직 · 지방 · 근육 · 혈관 · 신경 · 소타액선 / Case 1~14 = 유두종 · 편평세포암종 · 자극성 섬유종 · 주변성 골화 섬유종 · 주변성 거대세포 육아종 · 지방종 · 평활근종 · 화농성 육아종 · 정맥 기형 · 림프관종 · 신경초종 · 괴사성 타액선 화생 · 다형선종 · 선양낭성암종",
+    "trap": "fibroma · granuloma라는 이름에 끌려 종양으로 고르지 않기 — 자극성 섬유종 · 주변성 거대세포 육아종 = 과증식, 주변성 골화 섬유종 · 화농성 육아종 = 반응성 증식."
+   },
+   {
+    "id": "SOFT-1",
+    "title": "상피 기원: 유두종 vs 편평세포암종",
+    "p": "3–6",
+    "core": "Squamous papilloma = HPV에 의한 상피 기원 양성종양 — 손가락·cauliflower 모양의 유두상 증식. Squamous cell carcinoma = 구강에서 가장 흔한 악성종양 — 형성이상 상피세포가 기저막을 뚫고 결합조직으로 침습.",
+    "detail": "유두종의 색(필기): keratosis가 많이 진행되면 백색, 그렇지 않으면 분홍색. 편평세포암종(필기): 초기병소는 궤양처럼 보이니 잘 구분 · Case 2는 mass가 굉장히 크고 상피가 basal membrane을 뚫고 invasion한 모습.",
+    "table": [
+     [
+      "비교",
+      "Squamous papilloma(편평 유두종)",
+      "Squamous cell carcinoma(편평세포암종)"
+     ],
+     [
+      "정의",
+      "상피 기원 양성종양 · HPV(human papillomavirus)에 의해 발생",
+      "상피 기원 악성종양 · 구강에서 가장 흔한 악성종양"
+     ],
+     [
+      "임상",
+      "유두상(손가락 · cauliflower 모양) 증식 · 백색 또는 분홍색",
+      "궤양 · 경결감 있는 덩어리 · 사마귀 모양 성장"
+     ],
+     [
+      "조직",
+      "각화 또는 비각화 중층편평상피가 증식하여 유두상 모양",
+      "형성이상 상피세포가 기저막을 뚫고 결합조직으로 침습"
+     ]
+    ],
+    "exam": [],
+    "fig": [
+     {
+      "id": "SOFT-3",
+      "hash": "bf951eb4",
+      "cap": "p.3 · Papillary 임상",
+      "ratio": 1.2,
+      "style": "width:298.51%;margin-left:-43.28%;margin-top:-72.79%"
+     },
+     {
+      "id": "SOFT-5",
+      "hash": "e1ebb60a",
+      "cap": "p.5 · SCC invasion",
+      "ratio": 1.3254,
+      "style": "width:270.27%;margin-left:-140.54%;margin-top:-65.9%"
+     }
+    ],
+    "level": "핵심",
+    "caution": "",
+    "why": "둘 다 상피에서 시작하지만 유두종은 상피가 유두상으로 자란 것이고, 암종은 형성이상 상피세포가 기저막을 뚫고 아래 결합조직으로 내려간 것 — 기저막 침습이 악성의 조직 단서.",
+    "mem": "유두종 = HPV · 손가락·cauliflower · 백색/분홍색 / 편평세포암종 = 가장 흔한 악성 · 궤양 · 경결감 · 사마귀 모양 · 기저막 침습",
+    "trap": "편평세포암종의 초기병소는 궤양처럼 보인다(필기) — 궤양이라고 가볍게 넘기지 않기. 유두종의 상피는 각화일 수도 비각화일 수도 있다(각화가 많으면 백색)."
+   },
+   {
+    "id": "SOFT-2",
+    "title": "치은 종창 4종 — 증가한 성분을 보면 답",
+    "p": "7–12, 17–18",
+    "core": "Irritation fibroma = 성숙 교원질, Peripheral ossifying fibroma = 유골·골소주, Peripheral giant cell granuloma = 적혈구 배경의 다핵거대세포, Pyogenic granuloma = 적혈구로 채워진 혈관(육아조직). 넷 모두 슬라이드 정의는 종양이 아니라 과증식·반응성 증식.",
+    "detail": "Peripheral(주변성) = 악골 내부(골내)에서 발생하는 병소가 골외(주로 치은)에서 발생한 경우. 자극성 섬유종 = 구강에서 발견되는 가장 흔한 결절성 증식(필기: traumatic fibroma와 같은 말 · 상피 두께는 정상범위이고 하방 결합조직이 두껍게 자람 = collagen이 많음). Giant cell은 histiocyte · macrophage가 뭉쳐 생김(필기). 임상에서 붉은끼가 보이면 혈액 관련 성분을 생각(필기). 화농성 육아종은 26 수업 강조 — 혈관이 많이 증식했다는 게 가장 중요.",
+    "table": [
+     [
+      "질환",
+      "정의",
+      "임상",
+      "결정 조직"
+     ],
+     [
+      "Irritation fibroma(자극성 섬유종)",
+      "만성자극에 대한 섬유성 결합조직의 과증식(hyperplasia)",
+      "정상 색깔 점막 표면의 돔 모양 결절",
+      "상피 하방 성숙된 교원질의 치밀한 섬유성 결합조직"
+     ],
+     [
+      "Peripheral ossifying fibroma(주변성 골화 섬유종)",
+      "골막 또는 치주인대 기원의 반응성 증식",
+      "정상 색깔의 점막 표면 또는 궤양을 갖는 단단한 종창",
+      "교원질 결합조직 내 유골(osteoid) 또는 골소주(bone trabeculae)"
+     ],
+     [
+      "Peripheral giant cell granuloma(주변성 거대세포 육아종)",
+      "조직구 · 다핵거대세포 증식이 특징인 결합조직의 과증식",
+      "적색 또는 보라색 돔 모양 종창",
+      "적혈구 배경에 단핵세포(=조직구)와 다핵거대세포가 섞인 섬유성 결합조직"
+     ],
+     [
+      "Pyogenic granuloma(화농성 육아종)",
+      "만성자극에 대한 혈관 내피세포의 반응성 증식",
+      "표면 궤양이 흔한 붉은색 종창 · 매우 빠르게 자라기도 함",
+      "육아조직 — 적혈구로 채워진 다수의 혈관 · 만성 염증세포 침윤"
+     ]
+    ],
+    "exam": [
+     [
+      "2021·20·19·17 전임",
+      "S02",
+      "국소적 치은 종창을 일으키는 질환 5가지를 쓰시오.",
+      "JB 목록 11개에서 5가지 취사선택: ① parulis(gum boiling) ② juvenile localized spongiotic gingival hyperplasia ③ fibroma ④ pyogenic granuloma ⑤ epulis fissuratum(inflammatory fibrous hyperplasia) ⑥ peripheral ossifying fibroma ⑦ peripheral giant cell granuloma ⑧ peripheral odontogenic tumors(peripheral ameloblastoma · peripheral odontogenic fibroma 등) ⑨ eruption cyst ⑩ gingival cyst of the adult ⑪ Metastatic carcinoma(치은이 가장 전이가 잘 되는 부위)",
+      "옛 연조직 종창 강의에서 네 번 나온 나열 문제. 26 슬라이드로 설명되는 것은 fibroma · pyogenic granuloma · peripheral ossifying fibroma · peripheral giant cell granuloma 넷이라 이 넷을 먼저 쓰고 목록에서 하나를 더한다. 20년에는 4가지로 개수를 바꿔 냈다(19학번 학습부)."
+     ]
+    ],
+    "fig": [
+     {
+      "id": "SOFT-7",
+      "hash": "39ace4a3",
+      "cap": "p.7 · Fibroma 조직",
+      "ratio": 1.5045,
+      "style": "width:238.1%;margin-left:-123.81%;margin-top:-58.06%"
+     },
+     {
+      "id": "SOFT-9",
+      "hash": "a0421f9a",
+      "cap": "p.9 · POF 유골·골",
+      "ratio": 1.3254,
+      "style": "width:270.27%;margin-left:-140.54%;margin-top:-65.9%"
+     },
+     {
+      "id": "SOFT-11",
+      "hash": "621ebbe6",
+      "cap": "p.11 · PGCG 다핵거대세포",
+      "ratio": 1.3254,
+      "style": "width:270.27%;margin-left:-140.54%;margin-top:-65.9%"
+     },
+     {
+      "id": "SOFT-17",
+      "hash": "a79c5764",
+      "cap": "p.17 · Pyogenic granuloma 혈관",
+      "ratio": 1.3254,
+      "style": "width:270.27%;margin-left:-140.54%;margin-top:-65.9%"
+     }
+    ],
+    "level": "반복 기출",
+    "caution": "S02는 옛 윤혜정 강의 출제(출제 교수가 JB로 확인되는 해는 20년 · 21·19·17은 표기 없음). 목록 11개 중 26 자료 근거는 4개뿐이고, JB 해설의 fibroma 협점막 호발 · pyogenic granuloma 임신성은 26 자료에 없는 말.",
+    "why": "네 병소는 겉으로는 모두 잇몸의 혹이지만 무엇이 늘었는지가 다르다 — 교원질(섬유종) · 유골과 골소주(골화 섬유종) · 다핵거대세포(거대세포 육아종) · 혈관(화농성 육아종). 붉은끼는 혈액 관련 성분이 들어 있다는 뜻이라(필기) 뒤의 둘이 붉다.",
+    "mem": "교원질 = 자극성 섬유종 / 유골·골소주 = 주변성 골화 섬유종 / 적혈구 배경 다핵거대세포 = 주변성 거대세포 육아종 / 혈관 가득한 육아조직 = 화농성 육아종 · Peripheral = 골내 병소가 골외(주로 치은)에",
+    "trap": "치은 종창 나열은 개수가 바뀐다(5가지 ↔ 20년 4가지). JB 목록 중 7개(parulis · juvenile localized spongiotic gingival hyperplasia · epulis fissuratum · peripheral odontogenic tumors · eruption cyst · gingival cyst of the adult · Metastatic carcinoma)는 26 자료에 없는 이름이라 철자까지 따로 외워야 한다."
+   },
+   {
+    "id": "SOFT-N2",
+    "title": "붉은·푸른 종창 — 색으로 가르기(화농성 육아종 26 강조)",
+    "p": "11–12, 15–20",
+    "core": "붉은 종창 = Pyogenic granuloma(혈관 내피세포의 반응성 증식) · Peripheral giant cell granuloma(적혈구 배경 + 다핵거대세포). 푸른 종창 = Venous malformation(확장된 정맥) · 혈관 기원 Leiomyoma. 화농성 육아종은 혈관이 많이 증식했다는 게 가장 중요(26 수업 강조).",
+    "detail": "화농성 육아종은 종양도 아닌 과증식 병소(필기)지만 매우 빠르게 자라기도 한다. 정맥 기형은 congenital하게 있던 기형 혈관이 나이 들면서 자란 것(필기) — 세정맥(venule)의 직경이 커지고 모여 있음. 평활근종은 구강에서 대부분 동맥과 세동맥을 둘러싸는 평활근에서 기원해 혈관 기원이면 푸른색(Case 7은 hard palate의 붉은 병소 — 필기).",
+    "table": [
+     [
+      "색",
+      "병소",
+      "정의·임상",
+      "조직"
+     ],
+     [
+      "붉은색",
+      "Pyogenic granuloma",
+      "만성자극 → 혈관 내피세포의 반응성 증식 · 표면 궤양이 흔함 · 매우 빠르게 자라기도",
+      "육아조직 — 적혈구로 채워진 다수의 혈관 · 만성 염증세포 침윤"
+     ],
+     [
+      "적색·보라색",
+      "Peripheral giant cell granuloma",
+      "결합조직의 과증식 · 돔 모양 종창",
+      "적혈구 배경 + 단핵세포(=조직구) · 다핵거대세포"
+     ],
+     [
+      "푸른색",
+      "Venous malformation(정맥 기형)",
+      "정상적인 내피세포를 가진 혈관구조의 기형 · 나이가 들어가면서 커지는 푸른색 결절",
+      "확장된 정맥"
+     ],
+     [
+      "푸른색(혈관 기원일 때)",
+      "Leiomyoma(평활근종)",
+      "평활근 기원 양성종양 · 경계가 명확한 단단한 종양",
+      "시가 모양 핵의 방추형 세포 다발 · Masson trichrome 붉은색"
+     ]
+    ],
+    "exam": [
+     [
+      "2024 전임",
+      "S01",
+      "국소적 또는 미만성 증식성 출혈성 치은 병소의 감별진단 리스트를 3개 이상 쓰시오.",
+      "Wegener's Granulomatosis · Leukemia · Scurvy(Vit.C deficiency)",
+      "JB 해설상 옛 강의노트에서 hemorrhagic gingival enlargement로 언급된 것은 이 셋뿐이다. 혈관 증식이 동반되는 Pyogenic granuloma(= pregnancy tumor)는 명확하게 출혈성이라 하기 어려워 JB 답에서 뺐으니, 붉은 종창이라고 화농성 육아종을 쓰는 자리가 아니다. 세 질환 모두 이 강의 26 자료에는 없다."
+     ],
+     [
+      "2022 전임 · 다른 강의 연계",
+      "PIG:P04",
+      "혀에 나타나는 Blue, Purple lesion 세 가지는?",
+      "JB 최신 답 = 강의노트에서 purple to blue로 언급되는 sub/mucosal hemorrhagic lesion(petechiae · purpura · ecchymosis · hematoma) / 이전 판 답 = Varices · Hemangioma · Vascular malformation",
+      "Pigmented lesions 강의(윤혜정) 기출로 JB도 문제 자체가 애매하다고 적었다. 이 강의에서는 혀 사진으로 나온 Venous malformation(푸른색 결절)과 혈관 기원 Leiomyoma(푸른색)가 같은 푸른 병소 축이라 함께 떠올린다."
+     ]
+    ],
+    "fig": [],
+    "level": "26 강조",
+    "caution": "S01의 세 질환은 이 강의 26 자료에 근거 없음(JB 출처 = 옛 윤혜정 자료 · 받은 자료에 없음). 다른 강의(면역매개 점막질환 p.43)에 Wegener granulomatosis(Granulomatosis with polyangiitis) — strawberry gingivitis 언급만 있음.",
+    "why": "임상에서 붉은끼가 보이면 혈액 관련 성분이 들어 있다고 생각한다(필기) — 화농성 육아종은 적혈구로 채워진 혈관, 거대세포 육아종은 적혈구 배경. 푸른색 결절인 정맥 기형은 확장된 정맥으로 이루어진다.",
+    "mem": "붉은 둘 = 화농성 육아종(혈관) · 주변성 거대세포 육아종(다핵거대세포) / 푸른 둘 = 정맥 기형 · 혈관 기원 평활근종 / 26 강조 = 화농성 육아종은 혈관 증식",
+    "trap": "화농성 육아종 = 반응성 증식(빨리 자라도 종양 아님) ↔ 정맥 기형 = 기형(나이 들며 커짐). 출혈성 치은 병소의 답(Wegener · Leukemia · Scurvy)에 화농성 육아종은 넣지 않는다."
+   },
+   {
+    "id": "SOFT-3",
+    "title": "지방·근육·혈관·림프관·신경 기원",
+    "p": "13–16, 19–24",
+    "core": "자란 조직의 원래 모습이 조직 소견에 그대로 보인다 — 지방종 = 성숙 지방조직, 평활근종 = 시가 모양 핵의 방추형 세포 다발, 정맥 기형 = 확장된 정맥, 림프관종 = 얇은 벽의 림프관, 신경초종 = Antoni A·B.",
+    "detail": "지방종은 경계가 굉장히 명확(필기). Trichrome 염색 = muscle tissue 염색법(필기) — Masson trichrome에서 평활근세포가 붉은색. 림프관종은 lymphatic malformation이라고도 하며 교과서마다 종양으로 보는 관점과 기형으로 보는 관점이 다름(필기) · 조직 사진의 빨간 것 = 적혈구(있을 수도 없을 수도), 분홍색 = 림프액(필기). 신경초종 조직은 다음 카드에서 자세히.",
+    "table": [
+     [
+      "질환",
+      "정의",
+      "임상",
+      "조직"
+     ],
+     [
+      "Lipoma(지방종)",
+      "지방조직 기원의 양성종양",
+      "대부분 점막하 결합조직 내 발생 · 촉진 시 부드러운 유동성의 점막하 결절",
+      "정상 지방과 동일한 성숙 지방조직"
+     ],
+     [
+      "Leiomyoma(평활근종)",
+      "평활근 기원의 양성종양 · 구강은 대부분 동맥·세동맥 둘레 평활근에서 기원",
+      "경계가 명확한 단단한 종양 · 혈관 기원의 경우 푸른색",
+      "끝이 뭉툭한 시가(cigar) 모양 긴 핵의 방추형 세포가 평행한 다발 · Masson trichrome 붉은색"
+     ],
+     [
+      "Venous malformation(정맥 기형)",
+      "정상적인 내피세포를 가진 혈관구조의 기형",
+      "푸른색 결절 · 나이가 들어가면서 병소 크기도 증가",
+      "확장된 정맥"
+     ],
+     [
+      "Lymphangioma(림프관종)",
+      "림프관의 증식",
+      "혀의 등쪽 면에 생기면 자갈 모양 또는 개구리알 모양",
+      "관벽이 얇고 내강에 호산성 림프액이 든 수많은 림프관 — 점막 하방 상피돌기 사이"
+     ],
+     [
+      "Schwannoma(신경초종)",
+      "신경초세포(슈반세포) 기원의 양성종양",
+      "혀의 등쪽 면에서 호발",
+      "Antoni A(울타리 배열 핵 + 베로케이 소체) · Antoni B(A 사이사이)"
+     ]
+    ],
+    "exam": [
+     [
+      "2020 전임",
+      "S04",
+      "Hemangioma에 관한 설명에서 답을 고르는 문제 — ① 어린 시절 발생 ② 시간이 지나면 해소 ③ 혈관 기원의 neoplasm",
+      "JB 답 = 없음(세 보기 모두 hemangioma에 맞는 말이라 틀린 보기가 없다는 뜻으로 읽힘 — 발문 복원이 불완전)",
+      "JB 해설(옛 필기): Hemangioma는 true tumor이고 태어날 때부터의 endothelial proliferation 때문에 나타나며 치료하지 않아도 저절로 없어져 watchful neglect를 한다. 26 덱에는 hemangioma가 없고, 같은 혈관 병소 자리의 Venous malformation은 정상 내피세포의 기형 · 나이 들수록 커짐이라 정반대 말이다."
+     ]
+    ],
+    "fig": [
+     {
+      "id": "SOFT-13",
+      "hash": "7161c7df",
+      "cap": "p.13 · 지방조직",
+      "ratio": 1.003,
+      "style": "width:357.14%;margin-left:-185.71%;margin-top:-87.08%"
+     },
+     {
+      "id": "SOFT-15",
+      "hash": "e4e55e3d",
+      "cap": "p.15 · 평활근",
+      "ratio": 1.5045,
+      "style": "width:238.1%;margin-left:-123.81%;margin-top:-58.06%"
+     },
+     {
+      "id": "SOFT-19",
+      "hash": "de3740d7",
+      "cap": "p.19 · 정맥 기형",
+      "ratio": 1.4328,
+      "style": "width:250%;margin-left:-130%;margin-top:-60.96%"
+     },
+     {
+      "id": "SOFT-21",
+      "hash": "770a42d9",
+      "cap": "p.21 · Lymphangioma",
+      "ratio": 1.3791,
+      "style": "width:259.74%;margin-left:-24.68%;margin-top:-63.33%"
+     },
+     {
+      "id": "SOFT-23",
+      "hash": "44de0ff4",
+      "cap": "p.23 · Verocay body",
+      "ratio": 1.5045,
+      "style": "width:238.1%;margin-left:-123.81%;margin-top:-58.06%"
+     }
+    ],
+    "level": "핵심",
+    "caution": "S04는 발문·답 복원이 불완전(JB 답 없음)하고 hemangioma는 26 자료에 근거 없음 — JB 해설(옛 윤혜정 강의 필기)로만 확인됨.",
+    "why": "양성종양은 기원 조직을 닮는다 — 지방종은 정상 지방과 동일한 지방조직, 평활근종은 다발을 이룬 평활근, 신경초종은 슈반세포가 만드는 Antoni 조직. 조직 사진에서 닮은 정상 조직을 읽으면 이름이 나온다.",
+    "mem": "부드러운 유동성 = 지방종 / 시가 핵 + trichrome 붉은색 = 평활근종 / 푸른 결절 + 확장된 정맥 = 정맥 기형 / 개구리알 + 얇은 벽 림프관 = 림프관종 / Antoni A·B + 베로케이 소체 = 신경초종",
+    "trap": "정맥 기형(26 덱)은 나이 들수록 커지는 기형 ↔ 옛 기출의 hemangioma는 저절로 없어지는 true tumor — 두 말을 섞지 않기. 림프관종의 슬라이드 정의는 종양이 아니라 림프관의 증식."
+   },
+   {
+    "id": "SOFT-N3",
+    "title": "혀 등쪽 면 병소 — 신경초종(Antoni A·B) vs 림프관종",
+    "p": "21–24",
+    "core": "혀의 등쪽 면에서 Schwannoma는 호발하는 덩어리, Lymphangioma는 자갈·개구리알 모양. 신경초종 조직 = Antoni A(울타리 배열된 핵 + 중앙의 분홍색 무세포성 부위 = 베로케이 소체)와 그 사이사이의 Antoni B.",
+    "detail": "울타리 배열 = palisading(필기). Case 11(필기): 혀에 커다란 덩어리 · 핵이 일렬로 나열 · 세포가 없는 무세포 부위(Verocay body). Case 10(필기): 개구리알처럼 보임. 옛 기출의 혀 신경기원 종양 3가지 중 26 덱에 있는 것은 Schwannoma 하나.",
+    "table": [
+     [
+      "비교",
+      "Schwannoma(신경초종)",
+      "Lymphangioma(림프관종)"
+     ],
+     [
+      "정의",
+      "신경초세포(슈반세포, Schwann cell) 기원의 양성종양",
+      "림프관의 증식"
+     ],
+     [
+      "혀 등쪽 면 임상",
+      "호발 — 커다란 덩어리(Case 11)",
+      "발생 시 특징적인 자갈 모양 또는 개구리알 모양"
+     ],
+     [
+      "조직",
+      "Antoni A: 울타리 배열된 핵 + 베로케이 소체 / Antoni B: Antoni A 사이사이에 분포",
+      "얇은 관벽 · 내강에 호산성 림프액 · 점막 하방 상피돌기 사이의 수많은 림프관"
+     ]
+    ],
+    "exam": [
+     [
+      "2021·20 전임",
+      "S03",
+      "혀에 호발하는 신경기원 종양 3가지는?",
+      "schwannoma(neurilemmoma) · solitary neurofibroma · granular cell tumor",
+      "JB 해설: 혀의 양성종양은 신경기원이 많고 Granular cell tumor도 Schwann cell origin이라 신경기원 종양에 든다. 26 덱 근거는 Schwannoma(슈반세포 기원 · 혀의 등쪽 면 호발)뿐이고 나머지 둘은 옛 자료의 답이다."
+     ]
+    ],
+    "fig": [],
+    "level": "반복 기출",
+    "caution": "solitary neurofibroma · granular cell tumor는 이 강의 26 자료에 근거 없음(비치성 악골종양 강의의 Central neurofibroma는 하악에 호발하는 골내 병소로 다른 자리).",
+    "why": "Antoni A는 핵이 울타리처럼 줄지어 서고 그 가운데 핵 없는 분홍 부위(베로케이 소체)가 끼어 있는 조직 — 핵 줄과 무세포 부위가 번갈아 보이면 신경초종.",
+    "mem": "신경초종 = 슈반세포 · 혀 등쪽 면 · Antoni A(palisading + Verocay body) · Antoni B / 혀 신경기원 3(기출) = schwannoma · solitary neurofibroma · granular cell tumor",
+    "trap": "슈반세포 기원이 schwannoma 하나가 아니다 — JB 해설상 Granular cell tumor도 Schwann cell origin. 혀 등쪽 면이라는 같은 자리에서 림프관종(자갈·개구리알)과 신경초종(덩어리)을 모양으로 가른다."
+   },
+   {
+    "id": "SOFT-4",
+    "title": "소타액선 병소 3종 — 괴사 · 양성 · 악성",
+    "p": "25–31",
+    "core": "Necrotizing sialometaplasia = 소타액선 소엽의 괴사 + 도관의 편평상피 화생, Pleomorphic adenoma = 도관 상피세포·근상피세포 증식 + 다양한 간질, Adenoid cystic carcinoma = 체모양형(cribriform · 스위스치즈) + 신경 주위 침습.",
+    "detail": "선양낭성암종은 Perineural invasion이 중요한 특징(26 수업 강조) — 신경 주위로 침습하는 경향이 있어 재발 가능성이 높다. 괴사성 타액선 화생은 정확한 원인이 밝혀지지 않음 · 조직 사진의 AC = 기존 선포 부위가 형태만 남기고 괴사 · 도관 주위 ductal cell이 squamous cell로 바뀐 모양(필기). 다형선종은 가장 흔한 타액선 종양 중 하나(필기) · 간질 = 점액성(myxoid) · 유리질화(hyalinized) · 간혹 연골·골·지방 · MC = myoepithelial cell(필기) · Case 13은 palatal 부위 종창.",
+    "table": [
+     [
+      "질환",
+      "정의",
+      "임상",
+      "조직"
+     ],
+     [
+      "Necrotizing sialometaplasia(괴사성 타액선 화생)",
+      "대부분 구개부에 발생하는 광범위한 괴사 · 정확한 원인 불명",
+      "초기 무통성 종창 → 점차 분화구 모양의 궤양",
+      "소타액선 소엽의 괴사(necrosis) + 도관의 편평상피 화생(squamous metaplasia)"
+     ],
+     [
+      "Pleomorphic adenoma(다형선종)",
+      "타액선 기원의 양성종양",
+      "성장속도가 느리고 종양의 경계가 명확",
+      "도관 상피세포·근상피세포 증식 + 다양한 간질(점액성 · 유리질화 · 간혹 연골·골·지방)"
+     ],
+     [
+      "Adenoid cystic carcinoma(선양낭성암종)",
+      "타액선 기원의 악성종양",
+      "신경 주위로 침습하는 경향 → 재발 가능성 높음",
+      "과염색된 핵 종양세포의 둥근 덩어리 · 체모양형(cribriform) = 가장 전형적인 성장패턴(스위스치즈/벌집 모양)"
+     ]
+    ],
+    "exam": [],
+    "fig": [
+     {
+      "id": "SOFT-25",
+      "hash": "60956760",
+      "cap": "p.25 · Squamous metaplasia",
+      "ratio": 1.3254,
+      "style": "width:270.27%;margin-left:-140.54%;margin-top:-65.9%"
+     },
+     {
+      "id": "SOFT-27",
+      "hash": "69d95f42",
+      "cap": "p.27 · Myoepithelial cell",
+      "ratio": 1.5403,
+      "style": "width:232.56%;margin-left:-120.93%;margin-top:-56.7%"
+     },
+     {
+      "id": "SOFT-29",
+      "hash": "e3a459c8",
+      "cap": "p.29 · Swiss cheese",
+      "ratio": 1.5045,
+      "style": "width:238.1%;margin-left:-123.81%;margin-top:-58.06%"
+     }
+    ],
+    "level": "26 강조",
+    "caution": "",
+    "why": "구강은 submucosa에 소타액선이 있어(p.2 필기) 점막 아래에서 타액선 병소가 생긴다. 괴사성 타액선 화생은 necrosis 때문에 궤양이 패이고(필기), 선양낭성암종은 신경 주위로 침습하기 때문에 재발 가능성이 높다.",
+    "mem": "괴사성 타액선 화생 = 구개 · 무통성 종창 → 분화구 궤양 · 소엽 괴사 + 편평상피 화생 / 다형선종 = 느림 · 경계 명확 · 근상피세포 · 다양한 간질 / 선양낭성암종 = 스위스치즈 · perineural invasion · 재발",
+    "trap": "양성 ↔ 악성 짝: 다형선종(성장 느림 · 경계 명확) ↔ 선양낭성암종(신경 주위 침습 · 재발 가능성 높음). 괴사성 타액선 화생의 정의 낱말은 종양이 아니라 광범위한 괴사."
+   },
+   {
+    "id": "SOFT-5",
+    "title": "이전 연조직 종창 기출 보존(옛 윤혜정 강의 5문항)",
+    "p": "기출 참고",
+    "core": "JB 기출 5문항은 모두 옛 Intraoral soft tissue swelling 강의 출제. 26 덱으로 근거가 있는 것은 치은 종창 4병소와 신경초종뿐이라 나머지는 JB 답 그대로 외운다 — 약물성 치은비대: Phenytoin · Nifedipine · Cyclosporine.",
+    "detail": "25년 4Q에는 이 강의가 없었고(JB 멘트: 강의계획서에서는 빠졌으나 문제는 남겨 둠) 26년에 오규영 교수의 새 PPT로 바뀌었다. 옛 기출 꼴 = 개수 붙은 나열 3(5가지 · 3가지 · 3개 이상) · 단답 1 · 보기 고르기 1 · 그림 문항 0. 오규영 교수는 이 주제 첫 출제.",
+    "table": [
+     [
+      "기출",
+      "JB 답",
+      "26 덱 근거"
+     ],
+     [
+      "국소적 치은 종창 5가지(21·20·19·17)",
+      "11개 목록에서 취사선택",
+      "4개 있음 — fibroma · pyogenic granuloma · peripheral ossifying fibroma · peripheral giant cell granuloma"
+     ],
+     [
+      "혀에 호발하는 신경기원 종양 3(21·20)",
+      "schwannoma · solitary neurofibroma · granular cell tumor",
+      "Schwannoma만"
+     ],
+     [
+      "출혈성 치은 병소 감별 3개 이상(24)",
+      "Wegener's Granulomatosis · Leukemia · Scurvy",
+      "없음"
+     ],
+     [
+      "Hemangioma 설명 고르기(20)",
+      "없음(복원 불완전)",
+      "없음 — 26 덱은 정맥 기형"
+     ],
+     [
+      "세 약물의 공통 구강질환(20)",
+      "치은비대",
+      "없음"
+     ]
+    ],
+    "exam": [
+     [
+      "2020 전임",
+      "S05",
+      "페니토인 · 니페디핀 · 사이클로스포린이 공통적으로 유발할 수 있는 구강질환은?",
+      "치은비대",
+      "JB 해설: drug-induced gingival hyperplasia — Phenytoin(Dilantin) · Cyclosporine · Nifedipine 등. 26 덱에서 hyperplasia라는 낱말이 나오는 자극성 섬유종은 만성자극에 대한 과증식이라 약물과는 관계없는 자리다."
+     ]
+    ],
+    "fig": [],
+    "level": "과거 기출",
+    "caution": "S01 · S04 · S05의 답은 이 강의 26 자료에 근거가 없어 JB 답·해설(옛 윤혜정 자료 — 받은 자료에 없음)로만 확인됨.",
+    "mem": "약물성 치은비대 = Phenytoin · Nifedipine · Cyclosporine / 출혈성 치은 병소 = Wegener's Granulomatosis · Leukemia · Scurvy / 혀 신경기원 3 = schwannoma · solitary neurofibroma · granular cell tumor",
+    "trap": "옛 나열 문제는 개수가 붙는다(5가지 · 3가지 · 3개 이상) — 요구한 개수만큼 정확히. 치은 종창은 20년에 4가지로 바뀌어 나왔다."
+   }
+  ]
+ },
+ {
+  "sid": "OPATH",
+  "key": "BNT",
+  "title": "비치성 악골종양",
+  "year": "2026",
+  "mins": 11,
+  "lead": "골·골수·연골·혈관·신경·치성상피라는 기원으로 9병소를 구분한다. 과거 기출은 본강의와 따로 정리.",
+  "cards": [
+   {
+    "title": "골종과 Gardner syndrome",
+    "p": "3–6",
+    "core": "Osteoma는 성숙골로 구성된 양성 골종양. Periosteal/Endosteal은 위치, Compact/Cancellous는 조직. 다발성 골종이면 Gardner syndrome.",
+    "detail": "Gardner는 AD·APC, 다발성 골종, 미맹출치·과잉치·치아종, 장내 용종. 과거 반복 기출. 단일 피질골 돌출성 무통 종창과 여러 개의 골종을 구별.",
+    "table": [],
+    "exam": [
+     [
+      "2025 전임",
+      "T12",
+      "30세 남성, 하악체 단일 무통성 불투과상, 피질골 돌출 및 비대칭?",
+      "Osteoma."
+     ],
+     [
+      "2022·21·20·19·18",
+      "T02/T04",
+      "Gardner syndrome의 핵심 특징?",
+      "AD APC, 다발성 골종, 치아 이상, 장내 용종."
+     ]
+    ],
+    "fig": [
+     {
+      "id": "BNT-3",
+      "hash": "40aacd16",
+      "cap": "p.3 · Osteoma 방사선",
+      "ratio": 1.4708,
+      "style": "width:253.16%;margin-left:-21.52%;margin-top:-62.62%"
+     },
+     {
+      "id": "BNT-5",
+      "hash": "5270a186",
+      "cap": "p.5 · Multiple osteomas",
+      "ratio": 2.2134,
+      "style": "width:126.58%;margin-left:-13.29%;margin-top:-26.39%"
+     }
+    ],
+    "level": "반복 기출",
+    "caution": "",
+    "id": "BNT-1"
+   },
+   {
+    "title": "Osteosarcoma vs Chondrosarcoma vs 혈관기형",
+    "p": "7–8, 13–16",
+    "core": "악성세포가 유골(Osteoid)을 만들면 Osteosarcoma, 비정상 연골이면 Chondrosarcoma. 햇살 골막반응은 골육종뿐 아니라 골내 혈관기형도 가능.",
+    "detail": "",
+    "table": [
+     [
+      "병소",
+      "영상·임상",
+      "조직/주의"
+     ],
+     [
+      "Osteosarcoma",
+      "Sunray, 파괴성 병소",
+      "악성세포가 만든 osteoid"
+     ],
+     [
+      "Chondrosarcoma",
+      "투과상 내 연골 석회화 가능",
+      "비정상 cartilage"
+     ],
+     [
+      "Intraosseous vascular malformation",
+      "다방성 투과상, 치아동요, 치은열구 출혈, sunray 가능",
+      "정맥/동정맥 기형, 출혈 주의"
+     ]
+    ],
+    "exam": [],
+    "fig": [
+     {
+      "id": "BNT-7",
+      "hash": "003e235e",
+      "cap": "p.7 · Sunray CT",
+      "ratio": 1.3032,
+      "style": "width:285.71%;margin-left:-30%;margin-top:-70.68%"
+     },
+     {
+      "id": "BNT-7",
+      "hash": "003e235e",
+      "cap": "p.7 · Osteoid",
+      "ratio": 1.508,
+      "style": "width:246.91%;margin-left:-139.51%;margin-top:-61.08%"
+     },
+     {
+      "id": "BNT-13",
+      "hash": "bb6b3762",
+      "cap": "p.13 · Cartilage lacuna",
+      "ratio": 1.508,
+      "style": "width:246.91%;margin-left:-139.51%;margin-top:-61.08%"
+     },
+     {
+      "id": "BNT-15",
+      "hash": "0d283a12",
+      "cap": "p.15 · 골내 혈관기형",
+      "ratio": null,
+      "style": null
+     }
+    ],
+    "level": "26 강조",
+    "caution": "",
+    "id": "BNT-2"
+   },
+   {
+    "title": "Burkitt lymphoma vs Multiple myeloma",
+    "p": "9–12",
+    "core": "Burkitt는 B세포 종양, myeloma는 형질세포 종양. B세포는 MYC·EBV·starry sky, 형질세포는 면역글로불린 관련 단백질과 punched-out.",
+    "detail": "",
+    "table": [
+     [
+      "비교",
+      "Burkitt lymphoma",
+      "Multiple myeloma"
+     ],
+     [
+      "기원",
+      "B lymphocyte",
+      "Plasma cell"
+     ],
+     [
+      "핵심",
+      "MYC, EBV, CD20",
+      "Monoclonal Ig, Bence Jones protein, Amyloid"
+     ],
+     [
+      "모양",
+      "Starry-sky(대식세포가 별)",
+      "Punched-out, 편심성 핵"
+     ]
+    ],
+    "exam": [],
+    "fig": [
+     {
+      "id": "BNT-10",
+      "hash": "e36ff222",
+      "cap": "p.10 · Starry-sky",
+      "ratio": 1.3317,
+      "style": "width:312.5%;margin-left:-206.25%;margin-top:-119.27%"
+     },
+     {
+      "id": "BNT-12",
+      "hash": "c65b259c",
+      "cap": "p.12 · Punched-out",
+      "ratio": 0.8489,
+      "style": "width:490.2%;margin-left:-385.29%;margin-top:-69.29%"
+     }
+    ],
+    "level": "26 강조",
+    "caution": "",
+    "id": "BNT-3"
+   },
+   {
+    "title": "신경기원 및 악골 내 타액선형 종양",
+    "p": "17–21",
+    "core": "Central neurofibroma는 하악관 관련·물결/콤마 핵·S-100. Central mucoepidermoid carcinoma는 Mucous, Epidermoid, Intermediate cell 3종.",
+    "detail": "중심성 점액표피양암종 저등급은 낭성 구조와 점액세포가 우세. 조직 사진에서 세 가지 세포를 구별한다.",
+    "table": [],
+    "exam": [],
+    "fig": [
+     {
+      "id": "BNT-18",
+      "hash": "ea0bd304",
+      "cap": "p.18 · Central neurofibroma",
+      "ratio": null,
+      "style": null
+     },
+     {
+      "id": "BNT-20",
+      "hash": "581a301a",
+      "cap": "p.20 · Central mucoepidermoid carcinoma",
+      "ratio": null,
+      "style": null
+     }
+    ],
+    "level": "핵심",
+    "caution": "",
+    "id": "BNT-4"
+   },
+   {
+    "title": "과거 골병소 기출 — FD·COD·OF와 골낭",
+    "p": "기출 참고",
+    "core": "2026 본강의 밖 전임 기출의 핵심은 생활치·경계·골팽창. COD는 생활치 치근단, FD는 주변 골로 이행, OF는 명확한 경계.",
+    "detail": "",
+    "table": [
+     [
+      "질환",
+      "판별 단서"
+     ],
+     [
+      "Fibrous dysplasia",
+      "Ground glass, 경계 불명확, Chinese-character 골소주"
+     ],
+     [
+      "Cemento-osseous dysplasia",
+      "생활치 치근단, 무증상, 투과→불투과, 관찰"
+     ],
+     [
+      "Ossifying fibroma",
+      "경계 뚜렷, 팽창성, 적출"
+     ],
+     [
+      "Simple bone cyst",
+      "젊은 연령, 치근 사이 scalloping, 상피 이장 없음"
+     ],
+     [
+      "Aneurysmal bone cyst",
+      "팽창성, 혈액 공간, 거대세포, 이장 없음"
+     ],
+     [
+      "Cherubism",
+      "양측성·대칭성 하악, 소아, 사춘기 후 안정화"
+     ],
+     [
+      "Torus mandibularis",
+      "하악 설측 양측성, 무통, 변화 없음"
+     ],
+     [
+      "Osteoid osteoma",
+      "야간통·aspirin 반응, nidus"
+     ]
+    ],
+    "exam": [
+     [
+      "2025 전임",
+      "T15/T16",
+      "중년 여성 하악 전치부 생활치, 무증상, 투과상에서 불투과상으로 변화. 진단 및 처치?",
+      "COD, 정기적 관찰."
+     ],
+     [
+      "2025 전임",
+      "T14",
+      "소아 양측성 다방성 병소 Cherubism의 경과?",
+      "사춘기 이후 안정화."
+     ]
+    ],
+    "fig": [],
+    "level": "과거 기출",
+    "caution": "",
+    "id": "BNT-5"
+   },
+   {
+    "title": "과거 악골 감염 기출",
+    "p": "기출 참고",
+    "core": "치성 감염 → 골수염 또는 연조직 근막 공간 감염. Ludwig’s angina는 기도 위험. Condensing osteitis는 경화, alveolar osteitis는 건성 발치와.",
+    "detail": "",
+    "table": [
+     [
+      "병소",
+      "대표 단서"
+     ],
+     [
+      "Acute osteomyelitis",
+      "치성 감염, 발열, 자발통, 불규칙 투과상"
+     ],
+     [
+      "Chronic osteomyelitis",
+      "부골·신생골·경화 가능"
+     ],
+     [
+      "Cellulitis / Ludwig’s angina",
+      "근막 공간 감염 / 구강저, 호흡곤란 위험"
+     ],
+     [
+      "Condensing osteitis",
+      "저강도 염증에 대한 경화"
+     ],
+     [
+      "Alveolar osteitis",
+      "발치와 혈병 소실, dry socket"
+     ],
+     [
+      "BRONJ",
+      "2004년 연구 수치: 최근 발치 86%, 하악 63%, 종양 환자 89% (연구 수치)"
+     ]
+    ],
+    "exam": [
+     [
+      "2025 전임",
+      "J09",
+      "치아동요·발열·구취, 불규칙 투과상?",
+      "급성 골수염(과거 JB 문맥)."
+     ],
+     [
+      "2025 전임",
+      "J10",
+      "하악 제3대구치 감염의 호흡곤란 위험 병소?",
+      "Ludwig’s angina."
+     ]
+    ],
+    "fig": [],
+    "level": "과거 기출",
+    "caution": "",
+    "id": "BNT-6"
+   }
+  ]
+ },
+ {
+  "sid": "OPATH",
+  "key": "ODT",
+  "title": "치성종양",
+  "year": "2026",
+  "mins": 10,
+  "lead": "치아발생의 상피·외배엽성 간엽·혼합 기원을 기준으로 조직 특징을 외운다. 2025 AOT 사진 및 예후 서술이 최우선.",
+  "cards": [
+   {
+    "title": "법랑모세포종(Ameloblastoma)",
+    "p": "1–9",
+    "core": "법랑기관과 유사한 상피섬. 여포형 3가지: peripheral palisading, reverse polarity, stellate reticulum-like cell. 망상형은 연결된 상피 끈.",
+    "detail": "Conventional ameloblastoma는 팽창성 다방성 투과상을 보일 수 있음. Reverse polarity: 핵이 기저막 반대쪽으로 배열.",
+    "table": [
+     [
+      "단낭성 유형",
+      "종양 위치",
+      "강의 치료"
+     ],
+     [
+      "Luminal",
+      "이장상피",
+      "적출"
+     ],
+     [
+      "Intraluminal",
+      "내강으로 돌출",
+      "적출"
+     ],
+     [
+      "Mural",
+      "낭벽 내부 침범",
+      "적출 후 변연절제술"
+     ]
+    ],
+    "exam": [],
+    "fig": [
+     {
+      "id": "ODT-4",
+      "hash": "62bf93ad",
+      "cap": "p.4 · Follicular",
+      "ratio": 1.2128,
+      "style": "width:277.78%;margin-left:-177.78%;margin-top:-95.22%"
+     },
+     {
+      "id": "ODT-5",
+      "hash": "576c1ba2",
+      "cap": "p.5 · Plexiform",
+      "ratio": 1.5435,
+      "style": "width:277.78%;margin-left:-177.78%;margin-top:-104.05%"
+     },
+     {
+      "id": "ODT-8",
+      "hash": "a9b73378",
+      "cap": "p.8 · Luminal",
+      "ratio": 1.4348,
+      "style": "width:277.78%;margin-left:-169.44%;margin-top:-32.39%"
+     },
+     {
+      "id": "ODT-8",
+      "hash": "a9b73378",
+      "cap": "p.8 · Intraluminal",
+      "ratio": 1.4348,
+      "style": "width:277.78%;margin-left:-169.44%;margin-top:-103.07%"
+     },
+     {
+      "id": "ODT-9",
+      "hash": "32c43e2d",
+      "cap": "p.9 · Mural",
+      "ratio": 1.323,
+      "style": "width:277.78%;margin-left:-169.44%;margin-top:-97.18%"
+     }
+    ],
+    "level": "26 강조",
+    "caution": "",
+    "id": "ODT-1"
+   },
+   {
+    "title": "AOT·CEOT·COC — 석회화 병소 비교",
+    "p": "10–15",
+    "core": "AOT=rosette·duct-like·두꺼운 피막. CEOT=amyloid·Liesegang ring. COC=ghost cell. 사진에서 조직 단서 하나로 먼저 구별.",
+    "detail": "2025 AOT 기출의 좋은 예후: 종양 주변 두꺼운 fibrous capsule로 적출이 쉽고 재발이 적다(25년 근거). CEOT의 다형성/과염색만으로 악성으로 판단하지 않는다.",
+    "table": [
+     [
+      "병소",
+      "조직학적 단서"
+     ],
+     [
+      "Adenomatoid odontogenic tumor",
+      "방추형 상피세포 rosette/duct-like, 두꺼운 섬유성 피막, 석회화 가능"
+     ],
+     [
+      "Calcifying epithelial odontogenic tumor (Pindborg)",
+      "Polyhedral epithelial cells, amyloid Congo red+, Liesegang ring"
+     ],
+     [
+      "Calcifying odontogenic cyst",
+      "Ghost cell(핵 없는 호산성 상피세포), 석회화"
+     ]
+    ],
+    "exam": [
+     [
+      "2025 전임",
+      "D04",
+      "사진 진단 AOT 및 예후가 좋은 이유?",
+      "Adenomatoid odontogenic tumor. 두꺼운 fibrous capsule에 둘러싸여 있어 적출이 간편하고 재발이 적다."
+     ]
+    ],
+    "fig": [
+     {
+      "id": "ODT-10",
+      "hash": "7bdea531",
+      "cap": "p.10 · AOT 조직",
+      "ratio": 1.323,
+      "style": "width:277.78%;margin-left:-162.5%;margin-top:-68.71%"
+     },
+     {
+      "id": "ODT-11",
+      "hash": "aa02cab0",
+      "cap": "p.11 · AOT 피막·rosette",
+      "ratio": null,
+      "style": null
+     },
+     {
+      "id": "ODT-12",
+      "hash": "49983e46",
+      "cap": "p.12 · CEOT 조직",
+      "ratio": 1.3414,
+      "style": "width:273.97%;margin-left:-160.27%;margin-top:-67.77%"
+     },
+     {
+      "id": "ODT-14",
+      "hash": "d694e910",
+      "cap": "p.14 · COC 조직",
+      "ratio": 1.3414,
+      "style": "width:273.97%;margin-left:-160.27%;margin-top:-67.77%"
+     }
+    ],
+    "level": "반복 기출",
+    "caution": "",
+    "id": "ODT-2"
+   },
+   {
+    "title": "Odontoma·AFO",
+    "p": "16–21",
+    "core": "Odontoma는 hamartoma, self-limiting growth. Compound는 작은 치아들이 규칙적으로, Complex는 경조직이 불규칙하게 뭉침. AFO는 ameloblastic fibroma + odontoma 성분.",
+    "detail": "강의의 치아종 비율 약 70%, 0–20세·상악 호발, 맹출 지연. AFO의 연조직은 AF, 경조직은 complex odontoma와 유사.",
+    "table": [
+     [
+      "비교",
+      "Compound",
+      "Complex"
+     ],
+     [
+      "호발",
+      "전방",
+      "구치부"
+     ],
+     [
+      "형태",
+      "작은 치아 모양",
+      "불투과성 덩어리"
+     ],
+     [
+      "조직",
+      "정돈된 치아 경조직",
+      "불규칙한 치아 경조직"
+     ]
+    ],
+    "exam": [],
+    "fig": [
+     {
+      "id": "ODT-18",
+      "hash": "161aa337",
+      "cap": "p.18 · Compound",
+      "ratio": 0.9088,
+      "style": "width:598.8%;margin-left:-337.13%;margin-top:-234.88%"
+     },
+     {
+      "id": "ODT-18",
+      "hash": "161aa337",
+      "cap": "p.18 · Complex",
+      "ratio": 1.1428,
+      "style": "width:476.19%;margin-left:-350%;margin-top:-186.79%"
+     },
+     {
+      "id": "ODT-20",
+      "hash": "a6298cc2",
+      "cap": "p.20 · AFO 파노라마",
+      "ratio": 1.8559,
+      "style": "width:198.02%;margin-left:-5.94%;margin-top:-48.98%"
+     }
+    ],
+    "level": "핵심",
+    "caution": "",
+    "id": "ODT-3"
+   },
+   {
+    "title": "Odontogenic myxoma와 다방성 투과상 감별",
+    "p": "22–24",
+    "core": "점액종은 외배엽성 간엽 기원, 핵심은 Myxoid stroma. Stellate/spindle cells가 드문드문 보임. 세포 모양이 항상 뚜렷한 것은 아니므로 배경이 중요.",
+    "detail": "",
+    "table": [
+     [
+      "병소",
+      "영상 단서",
+      "조직 단서"
+     ],
+     [
+      "Ameloblastoma",
+      "Soap bubble, 팽창",
+      "Reverse polarity, palisading"
+     ],
+     [
+      "Odontogenic myxoma",
+      "Tennis racket, 직선 격벽 가능",
+      "Myxoid stroma"
+     ],
+     [
+      "OKC (기출 비교)",
+      "골수강 성장, 상대적으로 적은 팽창",
+      "Parakeratin, corrugation, basal palisading"
+     ]
+    ],
+    "exam": [
+     [
+      "2024·22",
+      "D01",
+      "다방성 방사선투과상에서 감별할 대표 3병소?",
+      "Ameloblastoma, Odontogenic myxoma, OKC."
+     ],
+     [
+      "2021·19·17",
+      "D02",
+      "Myxoid background의 치성종양?",
+      "Odontogenic myxoma."
+     ]
+    ],
+    "fig": [
+     {
+      "id": "ODT-22",
+      "hash": "03ef90c2",
+      "cap": "p.22 · CT",
+      "ratio": 1.0107,
+      "style": "width:363.64%;margin-left:-52.73%;margin-top:-89.95%"
+     },
+     {
+      "id": "ODT-22",
+      "hash": "03ef90c2",
+      "cap": "p.22 · 조직",
+      "ratio": 1.4517,
+      "style": "width:253.16%;margin-left:-144.3%;margin-top:-62.62%"
+     },
+     {
+      "id": "ODT-23",
+      "hash": "b81f9c9e",
+      "cap": "p.23 · Myxoma",
+      "ratio": null,
+      "style": null
+     }
+    ],
+    "level": "반복 기출",
+    "caution": "",
+    "id": "ODT-4"
+   }
+  ]
+ }
+]

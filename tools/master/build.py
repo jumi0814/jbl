@@ -1,0 +1,205 @@
+#!/usr/bin/env python3
+"""Master Lecture 단일 HTML 조립 — tools/master/README.md 참고.
+
+    python3 tools/master/build.py            # → work/master/<파일 이름>.html
+    python3 tools/master/build.py --check    # 자료 검사만
+
+읽는 것: subjects.json(과목 등록표) · data/<과목>.json(내용) · template.html(화면) ·
+        docs/packs/img/<SID>/(강의 그림 — 파일 안에 내장) · tools/<sid>/tables.txt(문제풀이 과목 암기 노트 표)
+"""
+import base64, datetime, html, json, os, re, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+J = lambda p: json.load(open(os.path.join(HERE, p), encoding='utf-8'))
+
+
+# ── 표(tables.txt) → 화면용 ──────────────────────────────────────────────
+JBY = {}  # 기출 id → 출제 연도(표의 ⭐ 칩)
+
+
+def jbchip(m):
+    ys = (JBY.get(m.group(1)) or '').split('·')
+    ys = [y for y in ys if y]
+    return '<span class="jbm">⭐ ' + ('·'.join(ys[:4]) + ('…' if len(ys) > 4 else '') if ys else '기출') + '</span>'
+
+
+def mark(s, br=True):
+    """원고 마크업 → HTML({r:빨강}·{e:강조}·{jb:기출}·[[K:쪽]]). 표 칸의 ' / '는 줄바꿈."""
+    s = html.escape(s, quote=False)
+    s = re.sub(r'\{f:[^{}]*\}', '', s)
+    for _ in range(4):
+        s = re.sub(r'\{r:([^{}]*)\}', r'<b class="r">\1</b>', s)
+        s = re.sub(r'\{e:([^{}]*)\}', r'<span class="em">\1</span>', s)
+        s = re.sub(r'\{[un]:([^{}]*)\}', r'\1', s)
+        s = re.sub(r'\{jb:([^{}]*)\}', jbchip, s)
+    s = re.sub(r'\s*\[\[\w+:([\d\-,~ ]+)\]\]', r' <span class="small">p.\1</span>', s)
+    s = s.replace('==', '')
+    s = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', s)
+    s = re.sub(r'[ \t]+', ' ', s).strip()
+    if br:
+        s = re.sub(r'\s+/\s+', '<br>', s)
+    return s
+
+
+def parse_tables(path, keys):
+    out = []
+    cur = None
+    for ln in open(path, encoding='utf-8'):
+        ln = ln.rstrip('\n')
+        if ln.startswith('#TBL '):
+            parts = [x.strip() for x in ln[5:].split(' | ')]
+            meta = dict(p.split('=', 1) for p in parts[1:] if '=' in p)
+            cur = dict(title=parts[0], k=meta.get('k', ''), sum=meta.get('sum') == '1',
+                       src=re.findall(r'\[\[\w+:([\d\-]+)\]\]', meta.get('src', '')), head=[], rows=[], note=[])
+            if cur['k'] in keys:
+                out.append(cur)
+        elif cur is None:
+            continue
+        elif ln.startswith('H:'):
+            cur['head'] = [x.strip() for x in ln[2:].split(' | ')]
+        elif ln.startswith('R:'):
+            cur['rows'].append([x.strip() for x in ln[2:].split(' | ')])
+        elif ln.startswith('N:'):
+            cur['note'].append(ln[2:].strip())
+    return out
+
+
+CAT_RULES = [
+    ('sum', r'전체정리'),
+    ('num', r'숫자|수치|기한|기간|몇 명|몇 년|연도|벌금|과태료|벌칙|본인부담|등급 — 점수|주기'),
+    ('who', r'주체|누가|기관별|기관과|기관 —|지정 —|위원회|신고 —|신고·보고|역할|누구에게'),
+    ('cmp', r' vs |↔|구별|견주기|가르기|비교|세 가지와|유형|종류와 분류|상황별'),
+    ('def', r'정의|용어|목록|종류|분류|열거|취급자 9|7가지|급여의 종류'),
+]
+
+
+def table_cats(t, over):
+    for o in over:
+        if t['title'].startswith(o['t']):
+            return o.get('cats'), o.get('units')
+    cats = [c for c, rx in CAT_RULES if re.search(rx, t['title'])]
+    return cats or ['etc'], None
+
+
+def build_tables(q):
+    spec = q.get('tables')
+    if not spec:
+        return []
+    ts = parse_tables(os.path.join(ROOT, spec['file']), set(spec['keys']))
+    over = spec.get('over', [])
+    out = []
+    for t in ts:
+        cats, units = table_cats(t, over)
+        units = units or spec['keys'][t['k']]
+        n = len(t['head'])
+        rows = [(r + [''] * n)[:n] if len(r) != n else r for r in t['rows']]
+        title, _, sub = t['title'].partition(' — ')
+        out.append(dict(title=title, sub=sub, cats=cats, units=units, sum=t['sum'],
+                        head=[mark(x) for x in t['head']],
+                        rows=[[mark(x) for x in r] for r in rows],
+                        note='<br>'.join(mark(x, br=False) for x in t['note'])))
+    return out
+
+
+# ── 문제풀이 과목 ────────────────────────────────────────────────────────
+def pnum(p):
+    m = re.search(r'\d+', str(p or ''))
+    return int(m.group()) if m else 999
+
+
+def build_quiz(sid, s):
+    q = J(s['data'])
+    items = q['items']
+    errs = []
+    seen = set()
+    for i, it in enumerate(items):
+        if it['id'] in seen:
+            errs.append(f"{sid}: id 중복 {it['id']}")
+        seen.add(it['id'])
+        it['pn'] = pnum(it.get('p'))
+        it['o'] = i
+        it.setdefault('tags', [])
+        if it['kind'] == 'MC':
+            if not (isinstance(it.get('a'), int) and 0 <= it['a'] < len(it['opts'])):
+                errs.append(f"{sid}: {it['id']} 정답 번호")
+        elif not isinstance(it.get('a'), bool):
+            errs.append(f"{sid}: {it['id']} OX 정답")
+    years = sorted({y for it in items if it.get('src') == '기출' for y in (it.get('yrs') or '').split('·') if y}, reverse=True)
+    JBY.clear()
+    JBY.update({it['id'].split('-J', 1)[1]: it.get('yrs', '') for it in items if it.get('src') == '기출' and '-J' in it['id']})
+    return dict(units=q['units'], items=items, tables=build_tables(q), years=years), errs
+
+
+# ── 개념 과목 ────────────────────────────────────────────────────────────
+def build_concept(sid, s, img):
+    lect = J(s['data'])
+    errs = []
+    ids = set()
+    for l in lect:
+        for c in l['cards']:
+            if c['id'] in ids:
+                errs.append(f"{sid}: 카드 id 중복 {c['id']}")
+            ids.add(c['id'])
+            for f in c.get('fig', []):
+                key = f"{l['sid']}/{f['id']}.{f['hash']}"
+                p = os.path.join(ROOT, 'docs/packs/img', l['sid'], f"{f['id']}.{f['hash']}.webp")
+                if not os.path.exists(p):
+                    errs.append(f"{sid}: 그림 파일 없음 {key}")
+                    continue
+                if key not in img:
+                    img[key] = 'data:image/webp;base64,' + base64.b64encode(open(p, 'rb').read()).decode()
+    return lect, errs
+
+
+def main():
+    reg = J('subjects.json')
+    data = dict(subjects=[], concept={}, quiz={})
+    img = {}
+    errs = []
+    for s in reg['subjects']:
+        pub = {k: v for k, v in s.items() if k != 'data'}
+        data['subjects'].append(pub)
+        if s['type'] == 'concept':
+            data['concept'][s['id']], e = build_concept(s['id'], s, img)
+        else:
+            data['quiz'][s['id']], e = build_quiz(s['id'], s)
+        errs += e
+    for s in data['subjects']:
+        if s['type'] == 'concept':
+            ls = data['concept'][s['id']]
+            print(f"  {s['name']}: {len(ls)}강 · 카드 {sum(len(l['cards']) for l in ls)} · 기출 회독 {sum(len(c['exam']) for l in ls for c in l['cards'])}")
+        else:
+            z = data['quiz'][s['id']]
+            it = z['items']
+            print(f"  {s['name']}: 기출 {sum(1 for x in it if x.get('src') == '기출')} · OX {sum(1 for x in it if x['kind'] == 'OX')} · 예상 객관식 {sum(1 for x in it if x['kind'] == 'MC' and x.get('src') != '기출')} · 표 {len(z['tables'])}")
+    for e in errs:
+        print('  ✗', e)
+    if errs or '--check' in sys.argv:
+        sys.exit(1 if errs else 0)
+    tpl = open(os.path.join(HERE, 'template.html'), encoding='utf-8').read()
+    enc = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    out = tpl
+    for k, v in (('__TITLE__', html.escape(reg['title'])), ('__SUBTITLE__', html.escape(reg['subtitle'])),
+                 ('__FOOTNOTE__', html.escape(reg['footnote'])), ('__BUILD__', datetime.date.today().isoformat()),
+                 ('__DATA__', enc(data))):
+        out = out.replace(k, v, 1)
+    # 독립 공유본 — 저장소·사이트 이름·링크가 화면 글에 남지 않게(그림 base64는 빼고 검사 · 대소문자 구분)
+    for bad in reg.get('forbid', []):
+        if bad in out:
+            print(f'  ✗ 금지 문자열 "{bad}" 이 결과물에 있음')
+            errs.append(bad)
+    if re.search(r'https?://', out):
+        print('  ✗ 바깥 링크(http)가 결과물에 있음')
+        errs.append('http')
+    out = out.replace('__IMG__', enc(img), 1)
+    dst = os.path.join(ROOT, 'work/master')
+    os.makedirs(dst, exist_ok=True)
+    fn = os.path.join(dst, reg['file'])
+    open(fn, 'w', encoding='utf-8').write(out)
+    print(f"→ {os.path.relpath(fn, ROOT)} · {len(out.encode()) / 1e6:.1f} MB · 그림 {len(img)}장 내장")
+    sys.exit(1 if errs else 0)
+
+
+if __name__ == '__main__':
+    main()
