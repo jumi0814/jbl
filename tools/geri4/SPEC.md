@@ -796,3 +796,8 @@ M: ⚡ 암기 줄({r:} 포함)
 - **화면**: 과목 메뉴 '강의 N' 줄 오른쪽 '숨김 관리'(과목 바꾸기와 같은 작은 단추 .nvsw) · 과목 홈 강의 절 머리 '숨김 관리'(b3lk) → 관리 상태 = 강의마다 [숨기기]/[보이기](b3btn) · '완료' · 목록 끝 `details.lhfold` '숨긴 강의 n ▸' → [다시 보이기](0개면 없음) · 모두 숨김 = '강의 — 모두 숨김' + 접힌 줄 · 숨긴 강의 주소로 오면 머리 아래 `.lhnote` 한 줄 · 지금 보던 강의를 숨기면 과목 홈.
 - **따르는 곳(vlect·숨긴 강의 몫 뺌)**: 과목 메뉴 강의 줄·'강의 N' · 과목 홈 강의 카드·강의 바로가기 칩·★ 북마크 줄·머리 '강의 N'·카드 진행(subjProg — 시험 날짜 계획의 남은 카드 · 과목 홈·허브 과목 표의 진행률은 JB 기출 기준이라 그대로) · 다음 강의(nextOf — nextHTML·nextLine) · 이어서·최근(resOk·resumeTarget) · JB 강의 거르기 칸 · 예상·N제 강의 거르기(predBar — ids를 따라감) · 공부 달력 강의 고르기(고른 강의는 남김) · Ctrl K · 과목 검색 결과(색인은 그대로 · 결과에서 `r.d`·`r.lk` 숨긴 것 뺌 — 과목 예상·N제·비교표 색인 항목은 `data-lk` 싸개로 강의를 앎) · 과목 예상문제(predOrd·predN)·최종 N제(finOrd·finN)·비교표(tblN·tblAllHTML)·그림빵(gbAll·gbHas·메뉴 수) · ★ 카드 모아 보기(cbmHTML·cbmN) · 허브 '내 강의목록'(hbmList·hbmN) · 넘버링 'JBL 이 과목' 강의 메뉴·불러오기 창 강의 칸(host `vlect`).
 - **그대로(p.lect)**: 강의 찾기(find — 주소·이름·sname·docName·openDoc · 숨긴 강의도 열림) · 팩 등록 정렬 · isStub · JB 문제·기출 한눈표·기출 대장(실제 기출 — '📖 정리본' 칩은 숨긴 강의로도 감) · 표시 색인·옛 aid 잇기(AMAP·aidIdx·lecAlias·marks) · 정리표 이전(sumMig) · 내 표시 묶음 · 넘버링 강의 배정(lectures — 데이터) · 사용자 기록(지우지 않음).
+
+## 12-13 넘버링 자료 — Word 읽기 보강(docx.js)
+- 제목·범례 줄이 첫 묶음 표의 첫 줄일 때(`legendR`) · 제목은 'by 이름'만 뺌 · 머리 줄 '정답 | 문제' 뒤바뀜(`hdrswap` — 범례 형광이 있는 칸 = 문제) · 머리 줄 없는 3칸/2칸 표(`nohdr` — 앞 표 차례) · 그림 격자(한 칸 물음 줄 + 그림 칸 줄들 = 한 문제 · 답 = 격자 표). `hdrswap`·`nohdr`는 검토 목록(work/num/review_lib.md)에만 — lib meta.flags(화면 경고 줄)에는 안 실음.
+- build_lib: meta `tg` = 꼬리표별 문제 수(목록 칩) · num.js 미리 보기 꼬리표 고르기 = '꼬리표 (수)'.
+- lib_match: 같은 과목 자료가 여럿이면 후보 표 match_<SID>.md를 이어 씀. 자세히 guide/넘버링_따기.md '넘버링 자료' 절 12-13 줄.
