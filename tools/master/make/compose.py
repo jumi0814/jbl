@@ -217,6 +217,7 @@ def plain(s):
 
 def plainword(s):
     """출제 근거 줄의 속어를 풀어 쓴다(짤 = 이전 해에 나온 문제 · 탈 = 새 문제)."""
+    s = s.replace('그림빵', '그림 빈칸')
     s = re.sub(r'(?<![가-힣])짤(?=[ (]|$)', '기출', s)
     s = re.sub(r'(?<![가-힣])탈(?=[ (]|$)', '새 문항', s)
     return s
@@ -286,7 +287,9 @@ def gb_item(base, p):
     """가림막 그림 문항(원고 pred.txt의 f·m) → 그림 빈칸. 가림막을 눌러 하나씩 연다."""
     q = re.sub(r'그림 \(p\.[\d\-,~ ]+\)', '그림', ptxt(p['Q']))
     q = re.sub(r'\(그림\)', '', q)
-    return dict(base, kind='GB', gb=dict(k=p['f'], m=p['m']), q=q, ans=re.sub(r'\s+(?=[②-⑳])', '\n', ptxt(p['A']).replace(' / ', '\n')), tags=['그림 빈칸'])
+    ans = re.sub(r'\s+(?=[②-⑳])', '\n', ptxt(p['A']).replace(' / ', '\n'))
+    ans = '\n'.join(x for x in ans.split('\n') if not re.fullmatch(r'[①-⑳ ·~∼,]+\s*\((?:필기 )?가림[^)]*\)(?:\s*\(p\.[^)]*\))?\s*', x.strip()))   # '① (가림)' = 답이 보이는 글을 가린 막 — 답 줄이 아님
+    return dict(base, kind='GB', gb=dict(k=p['f'], m=p['m']), q=q, ans=ans, tags=[])
 
 
 def opath_drill():
@@ -467,6 +470,9 @@ def hins_drill():
                 it['fig'] = [dict(k='t:' + f, cap=slide_cap(f)) for f in it['fig']]
             if it.get('opts'):   # 낱말 보기(참·거짓을 말할 수 없음)는 ok를 비운다 — 화면이 '옳은/틀린 진술' 표지를 달지 않게
                 it['opts'] = [{x: v for x, v in o.items() if not (x == 'ok' and v is None)} for o in it['opts']]
+                if all(re.match(r'\s*(?:\d\)|[①-⑩])\s*', o['t']) for o in it['opts']):   # 보기 글 앞의 원문 번호(화면이 번호를 따로 붙임)
+                    for o in it['opts']:
+                        o['t'] = re.sub(r'^\s*(?:\d\)|[①-⑩])\s*', '', o['t'])
             jbs = [b for b in it.get('jb') or [] if b in JB]
             if it['src'] == '기출':
                 jid = jbs[0] if jbs else re.sub(r'[a-h]$', '', it['id'].split('-J', 1)[1])
