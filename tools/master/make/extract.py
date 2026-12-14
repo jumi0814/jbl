@@ -1,5 +1,5 @@
 # JB 카드·예상문제를 팩에서 뽑아 강의별 JSON으로(에이전트 입력·기계 변환 초안)
-import json,re,sys,collections
+import os,json,re,sys,collections
 from bs4 import BeautifulSoup
 OUT=(__import__('sys').argv[1].rstrip('/')+'/in/') if len(__import__('sys').argv)>1 else 'in/'
 CIRC='①②③④⑤⑥⑦⑧⑨⑩'
@@ -105,6 +105,9 @@ def preds(sid,keys):
         Q=clean(p.get('Q',''));A=clean(p.get('A',''))
         stem,opts,style=split_opts(Q)
         d=dict(id=f'{k}-P{cnt[k]:03d}',k=k,t=p['meta'].get('t',''),pr=p['meta'].get('pr','중'),b=[x for x in p['meta'].get('b','').split(',') if x],why=p['meta'].get('why',''),Q=Q,A=A)
+        if p['meta'].get('f'):   # 그림 문항: 쪽 그림 id + 가림막(쪽에 대한 %)
+            d['f']=p['meta']['f'].split(',')[0].strip().replace(':','-')
+            if p['meta'].get('m'): d['m']=[[float(v) for v in bx.split(',')] for bx in p['meta']['m'].split(';') if bx.strip()]
         if len(opts)>=3:
             ex,ok,extra,first=parse_A(A,len(opts))
             ans=first[0][0] if first and len(first[0])==1 and first[0][0]<len(opts) else None
@@ -120,9 +123,16 @@ if __name__=='__main__':
     for k,v in J.items(): json.dump(v,open(OUT+f'jb_HINS_{k}.json','w'),ensure_ascii=False,indent=1)
     jo=pack('OPATH');J2=jb('OPATH',jo)
     for k,v in J2.items(): json.dump(v,open(OUT+f'jb_OPATH_{k}.json','w'),ensure_ascii=False,indent=1)
-    P,bad=preds('HINS',HAN)
+    P,bad=preds('HINS',HAN+['HSYS','INS','MED','BLAW','PRAC'])   # 한동헌 단원 + 송영하 강의
     for k,v in P.items():
         json.dump(v,open(OUT+f'pred_{k}.json','w'),ensure_ascii=False,indent=1)
         print(k,len(v),'MC parsed',sum(1 for x in v if x.get('parsed')),'MC unparsed',sum(1 for x in v if x['kind']=='MC' and not x['parsed']),'nonMC',sum(1 for x in v if x['kind']=='NONMC'))
+    for sid,pk in (('HINS',jh),('OPATH',jo)):   # 쪽 그림 목록(사진 자르기·슬라이드 붙이기 담당용) — {강의 키: [{id, page, hash}]}
+        im=collections.defaultdict(list)
+        for pid,h in pk['imgf']['lec'].items():
+            k,n=pid.rsplit('-',1); im[k].append(dict(id=pid,page=int(n),hash=h))
+        json.dump({k:sorted(v,key=lambda x:x['page']) for k,v in im.items()},open(OUT+f'img_{sid}.json','w'),ensure_ascii=False)
+    os.makedirs(OUT+'gb',exist_ok=True)   # 그림 빈칸(가림막) 문항이 든 송영하 예상문제 — compose가 in/gb/에서 읽는다
+    for k in ['HSYS','INS','MED','BLAW','PRAC']: json.dump(P[k],open(OUT+f'gb/pred_{k}.json','w'),ensure_ascii=False,indent=1)
     PO,_=preds('OPATH',['BX','REQ','IMM','OPMD','INFX','SOFT','BNT','ODT','PIG'])   # 병리 총정리 예상문제
     json.dump(PO,open(OUT+'pred_OPATH.json','w'),ensure_ascii=False,indent=1)

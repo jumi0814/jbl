@@ -183,7 +183,7 @@ def concept():
             new = L(f'out/concept_{k}.json')
             out.append(new or L(f'in/concept_{k}.json'))
             print(f"  {sid}/{k}: {'검수판' if new else '이전 판(검수 전)'} · 카드 {len(out[-1]['cards'])}")
-        json.dump(out, open(os.path.join(DATA, sid + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        open(os.path.join(DATA, sid + '.json'), 'w', encoding='utf-8').write(undeck(json.dumps(out, ensure_ascii=False, indent=1)))
 
 
 # ── 병리 총정리: 감별·문제 풀이 자료(data/OPATH_drill.json) ─────────────────
@@ -191,6 +191,15 @@ OP = [('BX', '생검', '윤혜정'), ('REQ', '의뢰서', '오규영'), ('IMM', 
       ('INFX', '감염', '오규영'), ('SOFT', '종창', '오규영'), ('BNT', '비치성 종양', '오규영'), ('ODT', '치성종양', '오규영'),
       ('PIG', '색소', '윤혜정')]
 CIRC = '①②③④⑤⑥⑦⑧⑨⑩'
+
+
+def undeck(txt):
+    """작업 말 '덱'(슬라이드 묶음)을 '강의자료'로 풀어 쓴다(조사도 맞춤)."""
+    txt = re.sub(r'(?<![가-힣])덱으로', '강의자료로', txt)
+    txt = re.sub(r'(?<![가-힣])덱은', '강의자료는', txt)
+    txt = re.sub(r'(?<![가-힣])덱이(?![가-힣])', '강의자료가', txt)
+    txt = re.sub(r'(?<![가-힣])덱엔', '강의자료에는', txt)
+    return re.sub(r'(?<![가-힣])덱(?=에|의|과|도|$|[^가-힣])', '강의자료', txt)
 
 
 def bold(s):
@@ -230,6 +239,56 @@ def ylab(ys):
     return '·'.join([ys[0]] + [y[2:] for y in ys[1:]]) if ys else ''
 
 
+TYPEQ = {'임상': '이 임상 사진이 보여 주는 병소(소견)는?', '조직': '이 조직 사진이 보여 주는 병소(소견)는?', '영상': '이 방사선 사진이 보여 주는 병소(소견)는?',
+         '면역형광': '이 면역형광 사진이 보여 주는 병소(소견)는?', '육안': '이 육안 표본 사진이 보여 주는 병소(소견)는?'}
+TORD = ['임상', '영상', '육안', '조직', '면역형광', '도식', '기구·절차']
+FTYPE = {'임상': ['임상', '육안'], '영상': ['영상'], '조직': ['조직', '면역형광'], '검사': ['면역형광', '조직', '기구·절차', '도식']}
+
+
+# 검수에서 고친 조각(담당 보고의 '판단이 들어간 곳' 가운데 근거가 약한 것)
+PICFIX = {
+    'ODT-10a': dict(see=''),   # p.11 필기는 "방사선사진은 없지만 …"으로 시작 — 이 CT를 가리킨 말이 아님
+    'INFX-27a': dict(name='매독(Syphilis) — 슬라이드에서 이기 매독 · 점막반(mucous patch) 글 옆에 놓인 사진'),   # 사진 캡션 없음 — 위치로만 이음
+}
+
+
+def load_pics(k):
+    ps = (L(f'out/pic_{k}.json') or dict(pics=[]))['pics']
+    for p in ps:
+        p.update(PICFIX.get(p['id'], {}))
+    return ps
+
+
+def pick_pics(ps, n, prefer=()):
+    """병소에 붙은 사진에서 n장 — prefer 종류 먼저, 그다음 종류가 겹치지 않게(임상 → 영상 → 조직 순)."""
+    out = [p for t in prefer for p in ps if p['type'] == t][:n]
+    for t in TORD:
+        if len(out) >= n:
+            break
+        if any(p['type'] == t for p in out):
+            continue
+        x = next((p for p in ps if p['type'] == t and p not in out), None)
+        if x:
+            out.append(x)
+    for p in ps:
+        if len(out) >= n:
+            break
+        if p not in out:
+            out.append(p)
+    return out[:n]
+
+
+def figs(ps):
+    return [dict(k='c:' + p['id'], cap=f"{p['type']} · {plain(p['name'])} (p.{p['page']})") for p in ps]
+
+
+def gb_item(base, p):
+    """가림막 그림 문항(원고 pred.txt의 f·m) → 그림 빈칸. 가림막을 눌러 하나씩 연다."""
+    q = re.sub(r'그림 \(p\.[\d\-,~ ]+\)', '그림', ptxt(p['Q']))
+    q = re.sub(r'\(그림\)', '', q)
+    return dict(base, kind='GB', gb=dict(k=p['f'], m=p['m']), q=q, ans=re.sub(r'\s+(?=[②-⑳])', '\n', ptxt(p['A']).replace(' / ', '\n')), tags=['그림 빈칸'])
+
+
 def opath_drill():
     units, items, xt = [], [], []
     lect = json.load(open(os.path.join(DATA, 'OPATH.json'), encoding='utf-8'))
@@ -238,6 +297,12 @@ def opath_drill():
     sys.path.insert(0, HERE)
     import extract as X
     stat = {}
+    crops, LP, npic = {}, {}, 0   # 사진 조각(쪽 + 상자) · 병소 → 사진
+    for k, _, _ in OP:
+        for p in load_pics(k):
+            crops[p['id']] = dict(page=f"{k}-{p['page']}", box=p['box'])
+            for x in p.get('les', []):
+                LP.setdefault(x, []).append(p)
     for k, short, prof in OP:
         l = LT[k]
         units.append(dict(k=k, name=l['title'], short=short, prof=prof, lec=f"{prof} 교수님 · {l['year']} 강의자료"))
@@ -256,17 +321,27 @@ def opath_drill():
                 iid = f"{k}-J{e[1]}" + ('' if seen[e[1]] == 1 else 'abcdefgh'[seen[e[1]] - 1])
                 items.append(dict(id=iid, u=k, kind='FC', src='기출', q=e[2], ans=e[3].replace(' / ', '\n'), why=e[4],
                                   key=e[3], yrs=e[0], yl=ys, n=len(ys), pr='상' if ys and ys[0] >= '2024' else '중',
-                                  tags=[x for x in [extra] if x] + [c['title']], hot=len(ys) >= 2, card=c['id'], jbid=k + ':' + e[1]))
+                                  tags=[x for x in [extra] if x] + [c['title']], hot=len(ys) >= 2, card=c['id'], jbid=k + ':' + e[1], jbimg=e[1]))
                 nj += 1
         # ② 단서 → 답 · ③ 병소 → 특징
         les = L(f'out/les_{k}.json', dict(lesions=[], clues=[]))
         LN = {x['id']: x for x in les['lesions']}
+        # 기출 답 옆: 그 문항이 묻는 병소의 강의 사진(병소 한눈표의 jb 연결로)
+        for it in items:
+            if it['u'] == k and it['src'] == '기출':
+                ps = [p for x in les['lesions'] if it['jbimg'] in (x.get('jb') or []) for p in LP.get(x['id'], [])]
+                ps = [p for i, p in enumerate(ps) if p not in ps[:i]]
+                if ps:
+                    it['fig'] = figs(pick_pics(ps, 2))
         for c in les['clues']:
             yrs, n = jbinfo(c.get('jb'))
             nm = LN.get(c.get('les'), {}).get('name', '')
             items.append(dict(id=c['id'], u=k, kind='FC', src='단서', f=c['f'], q=bold(c['q']), ans=bold(c['a']).replace(' / ', '\n'),
                               why=bold(c.get('why', '')), p=str(c.get('p', '')), pr=c.get('pr', '중'), jb=c.get('jb', []), yrs=yrs,
                               tags=[plain(nm)] if nm else [], hot=c.get('pr') == '상' and n >= 2))
+            ps = LP.get(c.get('les'), [])
+            if ps:
+                items[-1]['fig'] = figs(pick_pics(ps, 2, FTYPE.get(c['f'], ())))
         F0 = [('def', '정의·원인'), ('clin', '임상'), ('radio', '영상'), ('histo', '조직'), ('tx', '치료·예후')]
         FP = [('def', '무엇'), ('clin', '언제·적응'), ('radio', '영상'), ('histo', '방법·수치'), ('tx', '주의')]   # 절차·검사 항목
         isp = lambda x: x.get('look') == ['절차·검사']
@@ -283,6 +358,8 @@ def opath_drill():
                               why=('감별 — ' + bold(x['ddx'])) if x.get('ddx') else '', p=str(x.get('p', '')),
                               pr='상' if x.get('jb') else '중', jb=x.get('jb', []), yrs=x.get('yrs', ''),
                               tags=[x['group']] + (['옛 기출(26 자료 밖)'] if x.get('old') else []), hot=jbinfo(x.get('jb'))[1] >= 2 and not x.get('old')))
+            if LP.get(x['id']):
+                items[-1]['fig'] = figs(pick_pics(LP[x['id']], 3))
         # 병소 한눈표: 묶음마다 표 하나
         for g, xs in groups.items():
             F = FP if all(isp(x) for x in xs) else F0
@@ -293,13 +370,41 @@ def opath_drill():
                 nm = x['name'] + (f" / {x['ko']}" if x.get('ko') else '')
                 tail = ' / '.join(y for y in [x.get('ddx', ''), ('⭐ 기출 ' + x['yrs']) if x.get('yrs') else ''] if y)
                 rows.append([nm] + [x.get(f, '') for f, _ in cols] + [tail])
-            xt.append(dict(title=g, sub=l['title'], cats=['les'], units=[k], head=head, rows=rows))
+            pics = [['c:' + p['id'] for p in pick_pics(LP.get(x['id'], []), 3)] for x in xs]
+            xt.append(dict(title=g, sub=l['title'], cats=['les'], units=[k], head=head, rows=rows, **(dict(pics=pics) if any(pics) else {})))
+        # ③-2 사진 → 병소(강의 슬라이드에서 사진만 자른 조각 — 답을 열면 슬라이드 전체)
+        for p in load_pics(k):
+            if not p.get('quiz'):
+                continue
+            lx = [LN[i] for i in p.get('les', []) if i in LN]
+            jbs = [b for x in lx for b in x.get('jb') or []]
+            jbs = [b for i, b in enumerate(jbs) if b not in jbs[:i]]
+            yrs, n = jbinfo(jbs)
+            ans = (bold(p['a']) if p.get('a') else '**' + plain(p['name']) + '**') + (('\n볼 것: ' + bold(p['see'])) if p.get('see') and not p.get('a') else '')
+            why = ' / '.join(f"{plain(x['name'])} 감별 — {bold(x['ddx'])}" for x in lx[:1] if x.get('ddx'))
+            key = [y for x in lx[:1] for y in x.get('key') or []]
+            if key:
+                ans += '\n🔑 ' + ' · '.join(plain(y) for y in key)
+            items.append(dict(id='PIC-' + p['id'], u=k, kind='FC', src='사진', f=p['type'], q=bold(p.get('q') or TYPEQ.get(p['type'], '이 사진이 보여 주는 것은?')),
+                              pic=['c:' + p['id']], ans=ans, why=why, fig=[dict(k=f"{k}-{p['page']}", cap=f"슬라이드 전체 (p.{p['page']})")],
+                              p=str(p['page']), pr='상' if jbs else '중', jb=jbs, yrs=yrs, tags=[],
+                              hot=n >= 2 and not any(x.get('old') for x in lx)))
+            npic += 1
         # ④ 예상문제(원고 pred.txt)
-        npf = npm = 0
+        npf = npm = ngb = 0
         for p in pred.get(k, []):
-            if '그림빵' in p['t'] or re.search(r'그림 \[p\.|글 가림', p['Q']):
-                continue   # 그림을 가리고 묻는 문항 — 이 파일에는 가림 그림이 없어 뺀다(사진 판독은 '슬라이드' 보기)
             yrs, n = jbinfo(p['b'])
+            if p.get('f') and p.get('m'):   # 가림막 그림 문항 → 그림 빈칸
+                items.append(gb_item(dict(id=p['id'], u=k, src='예상', p=p['f'].split('-')[-1], pr=p['pr'], jb=p['b'], yrs=yrs, hot=p['pr'] == '상' and n >= 2,
+                                          basis=plainword((p['t'] + ' — ' + p['why']).strip(' —'))), p))
+                ngb += 1
+                continue
+            if '그림빵' in p['t'] or re.search(r'그림 \[p\.|글 가림', p['Q']):
+                if not p.get('f'):
+                    continue
+                gpic = [p['f']]   # 가림막 없이 그림을 보고 답하는 문항 — 문제에 그 쪽 그림을 붙인다
+            else:
+                gpic = None
             style = X.split_opts(p['Q'])[2]
             pg = sorted({int(x) for x in re.findall(r'\[p\.(\d+)', p['A'])})
             base = dict(id=p['id'], u=k, src='예상', p=', '.join(map(str, pg[:4])), pr=p['pr'], jb=p['b'], yrs=yrs,
@@ -316,19 +421,89 @@ def opath_drill():
                 q = re.sub(r'\s+(?=[2-9]\)\s)', '\n', p['Q']) if re.search(r'(?:^|\s)1\)\s', p['Q']) else p['Q']
                 q = re.sub(r'\s+(?=[②-⑩])', '\n', q)
                 items.append(dict(base, kind='FC', q=ptxt(q), ans=ptxt(p['A']).replace(' / ', '\n'), tags=[]))
+                if gpic:
+                    items[-1].update(pic=gpic, tags=['그림 보고 답하기'])
                 npf += 1
         stat[k] = (nj, len(les['clues']), len(les['lesions']), npf, npm)
     ddx = L('out/ddx.json', [])
     for t in ddx:
-        xt.insert(ddx.index(t), dict(title=t['title'], sub=t.get('sub', ''), cats=['ddx'], units=t['lecs'], head=t['head'],
+        dp = [[('c:' + p['id']) for p in pick_pics([p for i in (r.get('les') or [] if isinstance(r, dict) else []) for p in LP.get(i, [])[:2]], 2)] for r in t['rows']]
+        if any(dp):
+            t['pics'] = dp
+        xt.insert(ddx.index(t), dict(**(dict(pics=t['pics']) if t.get('pics') else {}), title=t['title'], sub=t.get('sub', ''), cats=['ddx'], units=t['lecs'], head=t['head'],
                                      rows=[r['c'] if isinstance(r, dict) else r for r in t['rows']], note=t.get('note', []) if isinstance(t.get('note', []), list) else [t['note']], sum=True))
     tables = dict(file='tools/opath/tables.txt', keys={k: [k] for k, _, _ in OP}, cat='lec')
-    txt = json.dumps(dict(units=units, items=items, tables=tables, xtables=xt), ensure_ascii=False, indent=1)
-    txt = re.sub(r'(?<![가-힣])덱(?![가-힣])', '강의자료', txt)   # 작업 말 '덱'(슬라이드 묶음)을 풀어 씀
+    txt = json.dumps(dict(units=units, items=items, tables=tables, xtables=xt, crops=crops), ensure_ascii=False, indent=1)
+    txt = undeck(txt)
     open(os.path.join(DATA, 'OPATH_drill.json'), 'w', encoding='utf-8').write(txt)
     for k, v in stat.items():
         print(f'  {k}: 기출 {v[0]} · 단서 {v[1]} · 병소 {v[2]} · 예상 서술 {v[3]} · 예상 객관식 {v[4]}')
+    print('  사진 조각', len(crops), '· 사진 → 병소', sum(1 for i in items if i['src'] == '사진'), '· 그림 빈칸', sum(1 for i in items if i['kind'] == 'GB'), '· 사진 붙은 카드', sum(1 for i in items if i.get('fig') and i['src'] != '사진'))
     print('  병리 총정리 문항', len(items), '· 통합 감별표', len(ddx), '· 한눈표', len(xt) - len(ddx))
+
+
+# ── 보험 송영하: 유형별 문제 풀이 자료(data/HINS_drill.json) ─────────────────
+SONG = [('HSYS', '보건의료체계'), ('INS', '건강보험제도'), ('MED', '의료법'), ('BLAW', '보건 관련 법'), ('PRAC', '치과 건강보험 실제')]
+
+
+def slide_cap(f):
+    k, n = f.rsplit('-', 1)
+    return f'강의 슬라이드 {n}' if k.endswith('S') else f'강의자료 p.{n}'
+
+
+def hins_drill():
+    units, items, stat = [], [], {}
+    LT = {l['key']: l for l in json.load(open(os.path.join(DATA, 'HINS.json'), encoding='utf-8'))}
+    for k, short in SONG:
+        l = LT[k]
+        units.append(dict(k=k, name=l['title'], short=short, prof='송영하', lec=f"송영하 교수님 · {l['year']} 강의자료"))
+        JB = {j['id']: j for j in L(f'in/jb_HINS_{k}.json', [])}
+        hq = L(f'out/hq_{k}.json', [])
+        cnt = {}
+        for it in hq:
+            it = dict(it, u=k)
+            it['tags'] = list(it.get('tags') or [])
+            if it.get('fig'):
+                it['fig'] = [dict(k='t:' + f, cap=slide_cap(f)) for f in it['fig']]
+            if it.get('opts'):   # 낱말 보기(참·거짓을 말할 수 없음)는 ok를 비운다 — 화면이 '옳은/틀린 진술' 표지를 달지 않게
+                it['opts'] = [{x: v for x, v in o.items() if not (x == 'ok' and v is None)} for o in it['opts']]
+            jbs = [b for b in it.get('jb') or [] if b in JB]
+            if it['src'] == '기출':
+                jid = jbs[0] if jbs else re.sub(r'[a-h]$', '', it['id'].split('-J', 1)[1])
+                it.update(jbid=k + ':' + jid, jbimg=jid, n=it.get('n') or len((it.get('yrs') or '').split('·')), hot=(it.get('n') or 0) >= 2)
+                a = it.get('a')
+                if it['kind'] == 'MC' and a is not None:
+                    it['key'] = it['q'].split('\n')[0] + ' → **' + it['opts'][a]['t'] + '**'
+                elif it['kind'] == 'MS':
+                    it['key'] = it['q'].split('\n')[0] + ' → **' + ' · '.join(it['opts'][i]['t'] for i in a) + '**'
+                elif it['kind'] == 'CZ':
+                    it['key'] = re.sub(r'\{\{(.+?)\}\}', r'**\1**', it['text']).replace('\n', ' / ')
+                elif it['kind'] == 'OX':
+                    it['key'] = ('O — ' + it['q']) if a else ('X — ' + (it.get('fix') or it['q']))
+                else:
+                    it['key'] = it['q'].split('\n')[0] + ' → **' + (it.get('ans') or '').replace('\n', ' / ') + '**'
+            else:
+                n = max([JB[b]['n'] for b in jbs] or [0])
+                ys = [y for b in jbs for y in JB[b]['years']]
+                it['yrs'] = ylab(ys)
+                it['hot'] = it.get('pr') == '상' and (n >= 2 or bool({'예시 문제', '26 강조'} & set(it['tags'])))
+            cnt[(it['src'], it['kind'])] = cnt.get((it['src'], it['kind']), 0) + 1
+            items.append(it)
+        # 그림 빈칸(원고 예상문제의 가림막 그림)
+        for p in L(f'in/gb/pred_{k}.json', []):
+            if not (p.get('f') and p.get('m')):
+                continue
+            jbs = [b for b in p['b'] if b in JB]
+            n = max([JB[b]['n'] for b in jbs] or [0])
+            items.append(gb_item(dict(id=p['id'], u=k, src='예상', p='', pr=p['pr'], jb=p['b'], yrs=ylab([y for b in jbs for y in JB[b]['years']]),
+                                      hot=p['pr'] == '상', basis=plainword((p['t'] + ' — ' + p['why']).strip(' —'))), p))
+            cnt[('예상', 'GB')] = cnt.get(('예상', 'GB'), 0) + 1
+        stat[k] = cnt
+    tables = dict(file='tools/hins/tables.txt', keys={k: [k] for k, _ in SONG})
+    json.dump(dict(sid='HINS', units=units, items=items, tables=tables), open(os.path.join(DATA, 'HINS_drill.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    for k, c in stat.items():
+        print(f'  {k}: ' + ' · '.join(f'{a} {b} {n}' for (a, b), n in sorted(c.items())))
+    print('  송영하 문제 풀이 문항', len(items))
 
 
 if __name__ == '__main__':
@@ -336,3 +511,4 @@ if __name__ == '__main__':
     concept()
     han()
     opath_drill()
+    hins_drill()
