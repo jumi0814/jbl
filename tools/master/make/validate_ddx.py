@@ -1,5 +1,5 @@
 import json, os, re, sys
-B = os.path.dirname(os.path.abspath(__file__)); R = '/home/user/jbl/'   # 작업 폴더에 복사해 돌린다(R = 저장소)
+B = os.path.dirname(os.path.abspath(__file__)); R = '/home/user/jbl/'
 KEYS = ['BX', 'REQ', 'IMM', 'OPMD', 'INFX', 'SOFT', 'BNT', 'ODT', 'PIG']
 norm = lambda s: re.sub(r'[\s·,()\[\]{}:\-–—/]+', '', s).lower()
 def main():
