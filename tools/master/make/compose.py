@@ -132,6 +132,7 @@ def han():
             q['hot'] = q.get('pr') == '상' and (jbn(q) >= 2 or (not jb and bool(q.get('hot'))))
         items += jb + ox + preds + mc
         stat[k] = (len(jb), len(ox), len(preds), len(mc))
+    items = apply_review('HAN', items)
     json.dump(dict(units=UNITS, items=items, tables=TABLES), open(os.path.join(DATA, 'HAN.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     for k, v in stat.items():
         print(f'  {k}: 기출 {v[0]} · OX {v[1]} · 예상(기계 변환) {v[2]} · 변환·보강 {v[3]}')
@@ -247,6 +248,52 @@ FTYPE = {'임상': ['임상', '육안'], '영상': ['영상'], '조직': ['조�
 
 
 # 검수에서 고친 조각(담당 보고의 '판단이 들어간 곳' 가운데 근거가 약한 것)
+# ── 최종 검토(12-14) 반영: 독립 검토자의 고침 목록 review/fix_*.json ───────────
+# {"id","drop":true} = 문항 빼기 · {"id","set":{…}} = 칸 고치기(값 null = 칸 지움) · {"pic":<사진 id>,"set":{…}} = 사진 기록 고치기 · {"id","note"} = 기록만
+REVIEW = {'OPATH': ['OPATH_pic', 'OPATH_q'], 'HINS': ['HINS_a', 'HINS_b'], 'HAN': ['HAN']}
+REVLOG = []
+PICREV = {}
+
+
+def rev_entries(sid):
+    out = []
+    for n in REVIEW[sid]:
+        for e in L(f'review/fix_{n}.json', []) or []:
+            out.append(dict(e, _f=n))
+    return out
+
+
+def pic_rev():
+    r = {}
+    for e in rev_entries('OPATH'):
+        if e.get('pic') and e.get('set'):
+            r.setdefault(e['pic'], {}).update(e['set'])
+    return r
+
+
+def apply_review(sid, items):
+    es = [e for e in rev_entries(sid) if e.get('id')]
+    ids = {i['id'] for i in items}
+    drop = {e['id'] for e in es if e.get('drop')}
+    sets = {}
+    for e in es:
+        if e.get('set') and not e.get('drop'):
+            sets.setdefault(e['id'], {}).update(e['set'])
+    miss = sorted((drop | set(sets)) - ids)
+    out = []
+    for it in items:
+        if it['id'] in drop:
+            continue
+        for k, v in sets.get(it['id'], {}).items():
+            if v is None:
+                it.pop(k, None)
+            else:
+                it[k] = v
+        out.append(it)
+    REVLOG.append((sid, len(drop & ids), len(set(sets) & ids), sum(1 for e in es if e.get('note')), miss))
+    return out
+
+
 PICFIX = {
     'ODT-10a': dict(see=''),   # p.11 필기는 "방사선사진은 없지만 …"으로 시작 — 이 CT를 가리킨 말이 아님
     'INFX-27a': dict(name='매독(Syphilis) — 슬라이드에서 이기 매독 · 점막반(mucous patch) 글 옆에 놓인 사진'),   # 사진 캡션 없음 — 위치로만 이음
@@ -257,7 +304,8 @@ def load_pics(k):
     ps = (L(f'out/pic_{k}.json') or dict(pics=[]))['pics']
     for p in ps:
         p.update(PICFIX.get(p['id'], {}))
-    return ps
+        p.update(PICREV.get(p['id'], {}))
+    return [p for p in ps if not p.get('drop')]   # drop = 사진이 아니거나 잘못 자른 조각(검토자)
 
 
 def pick_pics(ps, n, prefer=()):
@@ -436,6 +484,7 @@ def opath_drill():
         xt.insert(ddx.index(t), dict(**(dict(pics=t['pics']) if t.get('pics') else {}), title=t['title'], sub=t.get('sub', ''), cats=['ddx'], units=t['lecs'], head=t['head'],
                                      rows=[r['c'] if isinstance(r, dict) else r for r in t['rows']], note=t.get('note', []) if isinstance(t.get('note', []), list) else [t['note']], sum=True))
     tables = dict(file='tools/opath/tables.txt', keys={k: [k] for k, _, _ in OP}, cat='lec')
+    items = apply_review('OPATH', items)
     txt = json.dumps(dict(units=units, items=items, tables=tables, xtables=xt, crops=crops), ensure_ascii=False, indent=1)
     txt = undeck(txt)
     open(os.path.join(DATA, 'OPATH_drill.json'), 'w', encoding='utf-8').write(txt)
@@ -506,6 +555,7 @@ def hins_drill():
             cnt[('예상', 'GB')] = cnt.get(('예상', 'GB'), 0) + 1
         stat[k] = cnt
     tables = dict(file='tools/hins/tables.txt', keys={k: [k] for k, _ in SONG})
+    items = apply_review('HINS', items)
     json.dump(dict(sid='HINS', units=units, items=items, tables=tables), open(os.path.join(DATA, 'HINS_drill.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     for k, c in stat.items():
         print(f'  {k}: ' + ' · '.join(f'{a} {b} {n}' for (a, b), n in sorted(c.items())))
@@ -514,7 +564,10 @@ def hins_drill():
 
 if __name__ == '__main__':
     os.makedirs(DATA, exist_ok=True)
+    PICREV.update(pic_rev())
     concept()
     han()
     opath_drill()
     hins_drill()
+    for sid, nd, ns, nn, miss in REVLOG:
+        print(f'  최종 검토 {sid}: 뺌 {nd} · 고침 {ns} · 기록 {nn}' + (f' · 없는 id {miss}' if miss else ''))
