@@ -256,7 +256,7 @@ def opath_drill():
                 iid = f"{k}-J{e[1]}" + ('' if seen[e[1]] == 1 else 'abcdefgh'[seen[e[1]] - 1])
                 items.append(dict(id=iid, u=k, kind='FC', src='기출', q=e[2], ans=e[3].replace(' / ', '\n'), why=e[4],
                                   key=e[3], yrs=e[0], yl=ys, n=len(ys), pr='상' if ys and ys[0] >= '2024' else '중',
-                                  tags=[x for x in [extra] if x] + [c['title']], hot=len(ys) >= 2, card=c['id']))
+                                  tags=[x for x in [extra] if x] + [c['title']], hot=len(ys) >= 2, card=c['id'], jbid=k + ':' + e[1]))
                 nj += 1
         # ② 단서 → 답 · ③ 병소 → 특징
         les = L(f'out/les_{k}.json', dict(lesions=[], clues=[]))

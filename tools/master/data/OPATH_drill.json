@@ -84,7 +84,8 @@
     "생검 뒤 통증·부종 — 부위별 표와 1~7일 합병증 그래프"
    ],
    "hot": false,
-   "card": "BX-2"
+   "card": "BX-2",
+   "jbid": "BX:B05"
   },
   {
    "id": "BX-JB02",
@@ -108,7 +109,8 @@
     "절개생검 ④~⑦ — 조직의 취급 · 변연부의 표시 · 표본의 처치(10% 포르말린)"
    ],
    "hot": true,
-   "card": "BX-7"
+   "card": "BX-7",
+   "jbid": "BX:B02"
   },
   {
    "id": "BX-JREQ:Q01",
@@ -130,7 +132,8 @@
     "생검 의뢰서 — 기재사항 8 · 감염성 질환 · 동반 정보 9"
    ],
    "hot": false,
-   "card": "BX-11"
+   "card": "BX-11",
+   "jbid": "BX:REQ:Q01"
   },
   {
    "id": "BX-JB01",
@@ -151,7 +154,8 @@
     "기본염색 H&E · 특수염색 4 — PAS · Mucicarmine · GMS · AFB"
    ],
    "hot": false,
-   "card": "BX-13"
+   "card": "BX-13",
+   "jbid": "BX:B01"
   },
   {
    "id": "BX-JB03",
@@ -172,7 +176,8 @@
     "기본염색 H&E · 특수염색 4 — PAS · Mucicarmine · GMS · AFB"
    ],
    "hot": false,
-   "card": "BX-13"
+   "card": "BX-13",
+   "jbid": "BX:B03"
   },
   {
    "id": "BX-JB04",
@@ -193,7 +198,8 @@
     "면역형광 — 감별 질환 4와 침착"
    ],
    "hot": false,
-   "card": "BX-15"
+   "card": "BX-15",
+   "jbid": "BX:B04"
   },
   {
    "id": "BX-C001",
@@ -2728,7 +2734,8 @@
     "의뢰서: 필수 임상 정보 5가지"
    ],
    "hot": false,
-   "card": "REQ-1"
+   "card": "REQ-1",
+   "jbid": "REQ:Q01"
   },
   {
    "id": "REQ-JBX:B01",
@@ -2750,7 +2757,8 @@
     "결과보고서: 검사 · 진단 칸과 암 보고서"
    ],
    "hot": false,
-   "card": "REQ-4"
+   "card": "REQ-4",
+   "jbid": "REQ:BX:B01"
   },
   {
    "id": "REQ-JBX:B03",
@@ -2772,7 +2780,8 @@
     "결과보고서: 검사 · 진단 칸과 암 보고서"
    ],
    "hot": false,
-   "card": "REQ-4"
+   "card": "REQ-4",
+   "jbid": "REQ:BX:B03"
   },
   {
    "id": "REQ-C001",
@@ -3884,7 +3893,8 @@
     "태선양 접촉반응(Lichenoid contact reaction)"
    ],
    "hot": true,
-   "card": "IMM-4"
+   "card": "IMM-4",
+   "jbid": "IMM:I02"
   },
   {
    "id": "IMM-JI05",
@@ -3906,7 +3916,8 @@
     "자가면역 수포성 질환: 자가항체가 붙는 자리가 분리 위치를 결정"
    ],
    "hot": true,
-   "card": "IMM-5"
+   "card": "IMM-5",
+   "jbid": "IMM:I05"
   },
   {
    "id": "IMM-JN03",
@@ -3929,7 +3940,8 @@
     "보통(심상성) 천포창 깊이 보기 — 니콜스키 · Tzanck · 어망"
    ],
    "hot": true,
-   "card": "IMM-N2"
+   "card": "IMM-N2",
+   "jbid": "IMM:N03"
   },
   {
    "id": "IMM-JN05",
@@ -3951,7 +3963,8 @@
     "보통(심상성) 천포창 깊이 보기 — 니콜스키 · Tzanck · 어망"
    ],
    "hot": false,
-   "card": "IMM-N2"
+   "card": "IMM-N2",
+   "jbid": "IMM:N05"
   },
   {
    "id": "IMM-JN02",
@@ -3973,7 +3986,8 @@
     "점막 유천포창 · 후천성 수포성 표피박리증(EBA) 깊이 보기"
    ],
    "hot": false,
-   "card": "IMM-N3"
+   "card": "IMM-N3",
+   "jbid": "IMM:N02"
   },
   {
    "id": "IMM-JI03",
@@ -3996,7 +4010,8 @@
     "만성 궤양성 구내염과 면역형광 꼴 정리"
    ],
    "hot": true,
-   "card": "IMM-6"
+   "card": "IMM-6",
+   "jbid": "IMM:I03"
   },
   {
    "id": "IMM-JBX:B04",
@@ -4018,7 +4033,8 @@
     "만성 궤양성 구내염과 면역형광 꼴 정리"
    ],
    "hot": false,
-   "card": "IMM-6"
+   "card": "IMM-6",
+   "jbid": "IMM:BX:B04"
   },
   {
    "id": "IMM-JI01",
@@ -4040,7 +4056,8 @@
     "다형홍반 · 양성 이동성 설염(지도설) — 자가면역 질환은 아님"
    ],
    "hot": true,
-   "card": "IMM-7"
+   "card": "IMM-7",
+   "jbid": "IMM:I01"
   },
   {
    "id": "IMM-JI06",
@@ -4061,7 +4078,8 @@
     "다형홍반 · 양성 이동성 설염(지도설) — 자가면역 질환은 아님"
    ],
    "hot": false,
-   "card": "IMM-7"
+   "card": "IMM-7",
+   "jbid": "IMM:I06"
   },
   {
    "id": "IMM-JSOFT:S01",
@@ -4083,7 +4101,8 @@
     "이식편대숙주질환(GVHD) · 그 밖의 질환 · 진단 요약"
    ],
    "hot": false,
-   "card": "IMM-N4"
+   "card": "IMM-N4",
+   "jbid": "IMM:SOFT:S01"
   },
   {
    "id": "IMM-JM09",
@@ -4105,7 +4124,8 @@
     "이전 담당 교수 기출 ① — 백색해면상모반 vs 백색부종"
    ],
    "hot": false,
-   "card": "IMM-8"
+   "card": "IMM-8",
+   "jbid": "IMM:M09"
   },
   {
    "id": "IMM-JM01",
@@ -4127,7 +4147,8 @@
     "이전 담당 교수 기출 ① — 백색해면상모반 vs 백색부종"
    ],
    "hot": false,
-   "card": "IMM-8"
+   "card": "IMM-8",
+   "jbid": "IMM:M01"
   },
   {
    "id": "IMM-JM05",
@@ -4149,7 +4170,8 @@
     "이전 담당 교수 기출 ① — 백색해면상모반 vs 백색부종"
    ],
    "hot": false,
-   "card": "IMM-8"
+   "card": "IMM-8",
+   "jbid": "IMM:M05"
   },
   {
    "id": "IMM-JM10",
@@ -4171,7 +4193,8 @@
     "이전 담당 교수 기출 ① — 백색해면상모반 vs 백색부종"
    ],
    "hot": false,
-   "card": "IMM-8"
+   "card": "IMM-8",
+   "jbid": "IMM:M10"
   },
   {
    "id": "IMM-JM02",
@@ -4193,7 +4216,8 @@
     "이전 담당 교수 기출 ① — 백색해면상모반 vs 백색부종"
    ],
    "hot": false,
-   "card": "IMM-8"
+   "card": "IMM-8",
+   "jbid": "IMM:M02"
   },
   {
    "id": "IMM-JM06",
@@ -4217,7 +4241,8 @@
     "이전 담당 교수 기출 ① — 백색해면상모반 vs 백색부종"
    ],
    "hot": true,
-   "card": "IMM-8"
+   "card": "IMM-8",
+   "jbid": "IMM:M06"
   },
   {
    "id": "IMM-JOPMD:O02",
@@ -4243,7 +4268,8 @@
     "이전 담당 교수 기출 ① — 백색해면상모반 vs 백색부종"
    ],
    "hot": true,
-   "card": "IMM-8"
+   "card": "IMM-8",
+   "jbid": "IMM:OPMD:O02"
   },
   {
    "id": "IMM-JM14",
@@ -4265,7 +4291,8 @@
     "이전 담당 교수 기출 ② — 유전성 질환 다섯"
    ],
    "hot": false,
-   "card": "IMM-N5"
+   "card": "IMM-N5",
+   "jbid": "IMM:M14"
   },
   {
    "id": "IMM-JM03",
@@ -4287,7 +4314,8 @@
     "이전 담당 교수 기출 ② — 유전성 질환 다섯"
    ],
    "hot": false,
-   "card": "IMM-N5"
+   "card": "IMM-N5",
+   "jbid": "IMM:M03"
   },
   {
    "id": "IMM-JM08",
@@ -4309,7 +4337,8 @@
     "이전 담당 교수 기출 ② — 유전성 질환 다섯"
    ],
    "hot": false,
-   "card": "IMM-N5"
+   "card": "IMM-N5",
+   "jbid": "IMM:M08"
   },
   {
    "id": "IMM-JM04",
@@ -4331,7 +4360,8 @@
     "이전 담당 교수 기출 ② — 유전성 질환 다섯"
    ],
    "hot": false,
-   "card": "IMM-N5"
+   "card": "IMM-N5",
+   "jbid": "IMM:M04"
   },
   {
    "id": "IMM-JM11",
@@ -4353,7 +4383,8 @@
     "이전 담당 교수 기출 ② — 유전성 질환 다섯"
    ],
    "hot": false,
-   "card": "IMM-N5"
+   "card": "IMM-N5",
+   "jbid": "IMM:M11"
   },
   {
    "id": "IMM-JM07",
@@ -4376,7 +4407,8 @@
     "이전 담당 교수 기출 ② — 유전성 질환 다섯"
    ],
    "hot": true,
-   "card": "IMM-N5"
+   "card": "IMM-N5",
+   "jbid": "IMM:M07"
   },
   {
    "id": "IMM-JM12",
@@ -4398,7 +4430,8 @@
     "이전 담당 교수 기출 ② — 유전성 질환 다섯"
    ],
    "hot": false,
-   "card": "IMM-N5"
+   "card": "IMM-N5",
+   "jbid": "IMM:M12"
   },
   {
    "id": "IMM-JM13",
@@ -4420,7 +4453,8 @@
     "이전 담당 교수 기출 ② — 유전성 질환 다섯"
    ],
    "hot": false,
-   "card": "IMM-N5"
+   "card": "IMM-N5",
+   "jbid": "IMM:M13"
   },
   {
    "id": "IMM-C001",
@@ -7898,7 +7932,8 @@
     "OPMD의 정의 — WHO 문장 · potentially malignant"
    ],
    "hot": true,
-   "card": "OPMD-1"
+   "card": "OPMD-1",
+   "jbid": "OPMD:O01"
   },
   {
    "id": "OPMD-JO01b",
@@ -7924,7 +7959,8 @@
     "OPMD의 종류 — BOX 10.3 10가지"
    ],
    "hot": true,
-   "card": "OPMD-2"
+   "card": "OPMD-2",
+   "jbid": "OPMD:O01"
   },
   {
    "id": "OPMD-JO01c",
@@ -7950,7 +7986,8 @@
     "백반증(Leukoplakia) — 배제 진단 · 가장 흔한 OPMD · 조직"
    ],
    "hot": true,
-   "card": "OPMD-3"
+   "card": "OPMD-3",
+   "jbid": "OPMD:O01"
   },
   {
    "id": "OPMD-JO05",
@@ -7971,7 +8008,8 @@
     "백반증 악성 전환 — 고위험 부위 · 2-4년 · 상피이형성 동반 12%"
    ],
    "hot": false,
-   "card": "OPMD-5"
+   "card": "OPMD-5",
+   "jbid": "OPMD:O05"
   },
   {
    "id": "OPMD-JO04",
@@ -7993,7 +8031,8 @@
     "발암 위험률이 높은 백반증 5가지"
    ],
    "hot": true,
-   "card": "OPMD-7"
+   "card": "OPMD-7",
+   "jbid": "OPMD:O04"
   },
   {
    "id": "OPMD-JO05b",
@@ -8014,7 +8053,8 @@
     "발암 위험률이 높은 백반증 5가지"
    ],
    "hot": false,
-   "card": "OPMD-7"
+   "card": "OPMD-7",
+   "jbid": "OPMD:O05"
   },
   {
    "id": "OPMD-JO03",
@@ -8035,7 +8075,8 @@
     "홍반증(Erythroplakia) — 붉은 판 · severe dysplasia · CIS · OSCC"
    ],
    "hot": false,
-   "card": "OPMD-8"
+   "card": "OPMD-8",
+   "jbid": "OPMD:O03"
   },
   {
    "id": "OPMD-JO06",
@@ -8056,7 +8097,8 @@
     "이형성 상피세포의 특징 8가지(a~h)"
    ],
    "hot": false,
-   "card": "OPMD-9"
+   "card": "OPMD-9",
+   "jbid": "OPMD:O06"
   },
   {
    "id": "OPMD-JO03b",
@@ -8077,7 +8119,8 @@
     "PVL(Proliferative verrucous leukoplakia) — 강력한 전암병소"
    ],
    "hot": false,
-   "card": "OPMD-10"
+   "card": "OPMD-10",
+   "jbid": "OPMD:O03"
   },
   {
    "id": "OPMD-JO02",
@@ -8102,7 +8145,8 @@
     "감별진단 — 하얗게 보이는 병소 DDx 표"
    ],
    "hot": true,
-   "card": "OPMD-11"
+   "card": "OPMD-11",
+   "jbid": "OPMD:O02"
   },
   {
    "id": "OPMD-JO02b",
@@ -8127,7 +8171,8 @@
     "마찰 각화증(Frictional keratosis) — Linea Alba · Alveolar ridge keratosis"
    ],
    "hot": true,
-   "card": "OPMD-12"
+   "card": "OPMD-12",
+   "jbid": "OPMD:O02"
   },
   {
    "id": "OPMD-JO02c",
@@ -8152,7 +8197,8 @@
     "만성증식성 캔디다증 — PAS로 candidal hyphae · 남으면 재생검"
    ],
    "hot": true,
-   "card": "OPMD-13"
+   "card": "OPMD-13",
+   "jbid": "OPMD:O02"
   },
   {
    "id": "OPMD-JO02d",
@@ -8177,7 +8223,8 @@
     "편평태선(OLP) — Wickham's striae · 조직 4가지"
    ],
    "hot": true,
-   "card": "OPMD-14"
+   "card": "OPMD-14",
+   "jbid": "OPMD:O02"
   },
   {
    "id": "OPMD-C001",
@@ -10123,7 +10170,8 @@
     "단순 헤르페스(HSV) — 잠복과 재활성 · 원발성 치은구내염 · 재발 · 조직"
    ],
    "hot": false,
-   "card": "INFX-1"
+   "card": "INFX-1",
+   "jbid": "INFX:N01"
   },
   {
    "id": "INFX-JX03",
@@ -10144,7 +10192,8 @@
     "VZV — 수두 → 잠복 → 대상포진 · 람세이-헌트 증후군"
    ],
    "hot": false,
-   "card": "INFX-2"
+   "card": "INFX-2",
+   "jbid": "INFX:X03"
   },
   {
    "id": "INFX-JJ06",
@@ -10169,7 +10218,8 @@
     "세균 감염 — 성홍열 · 결핵 · 매독 한눈에(방선균증은 옛 기출)"
    ],
    "hot": true,
-   "card": "INFX-4"
+   "card": "INFX-4",
+   "jbid": "INFX:J06"
   },
   {
    "id": "INFX-JN04",
@@ -10191,7 +10241,8 @@
     "세균 감염 — 성홍열 · 결핵 · 매독 한눈에(방선균증은 옛 기출)"
    ],
    "hot": false,
-   "card": "INFX-4"
+   "card": "INFX-4",
+   "jbid": "INFX:N04"
   },
   {
    "id": "INFX-JGCL:G03",
@@ -10213,7 +10264,8 @@
     "세균 감염 — 성홍열 · 결핵 · 매독 한눈에(방선균증은 옛 기출)"
    ],
    "hot": false,
-   "card": "INFX-4"
+   "card": "INFX-4",
+   "jbid": "INFX:GCL:G03"
   },
   {
    "id": "INFX-JBX:B03",
@@ -10235,7 +10287,8 @@
     "세균 감염 — 성홍열 · 결핵 · 매독 한눈에(방선균증은 옛 기출)"
    ],
    "hot": false,
-   "card": "INFX-4"
+   "card": "INFX-4",
+   "jbid": "INFX:BX:B03"
   },
   {
    "id": "INFX-JX01",
@@ -10256,7 +10309,8 @@
     "매독 — 일기 · 이기 · 삼기와 선천 매독의 허친슨 삼징후"
    ],
    "hot": false,
-   "card": "INFX-N3"
+   "card": "INFX-N3",
+   "jbid": "INFX:X01"
   },
   {
    "id": "INFX-JX02",
@@ -10277,7 +10331,8 @@
     "칸디다증(Candidiasis) — 기회감염 · 임상 형태 3 · PAS"
    ],
    "hot": false,
-   "card": "INFX-5"
+   "card": "INFX-5",
+   "jbid": "INFX:X02"
   },
   {
    "id": "INFX-JOPMD:O02",
@@ -10303,7 +10358,8 @@
     "칸디다증(Candidiasis) — 기회감염 · 임상 형태 3 · PAS"
    ],
    "hot": true,
-   "card": "INFX-5"
+   "card": "INFX-5",
+   "jbid": "INFX:OPMD:O02"
   },
   {
    "id": "INFX-JBX:B01",
@@ -10325,7 +10381,8 @@
     "칸디다증(Candidiasis) — 기회감염 · 임상 형태 3 · PAS"
    ],
    "hot": false,
-   "card": "INFX-5"
+   "card": "INFX-5",
+   "jbid": "INFX:BX:B01"
   },
   {
    "id": "INFX-C001",
@@ -12787,7 +12844,8 @@
     "치은 종창 4종 — 증가한 성분을 보면 답"
    ],
    "hot": true,
-   "card": "SOFT-2"
+   "card": "SOFT-2",
+   "jbid": "SOFT:S02"
   },
   {
    "id": "SOFT-JS01",
@@ -12809,7 +12867,8 @@
     "붉은·푸른 종창 — 색으로 가르기(화농성 육아종 26 강조)"
    ],
    "hot": false,
-   "card": "SOFT-N2"
+   "card": "SOFT-N2",
+   "jbid": "SOFT:S01"
   },
   {
    "id": "SOFT-JPIG:P04",
@@ -12831,7 +12890,8 @@
     "붉은·푸른 종창 — 색으로 가르기(화농성 육아종 26 강조)"
    ],
    "hot": false,
-   "card": "SOFT-N2"
+   "card": "SOFT-N2",
+   "jbid": "SOFT:PIG:P04"
   },
   {
    "id": "SOFT-JS04",
@@ -12853,7 +12913,8 @@
     "지방·근육·혈관·림프관·신경 기원"
    ],
    "hot": false,
-   "card": "SOFT-3"
+   "card": "SOFT-3",
+   "jbid": "SOFT:S04"
   },
   {
    "id": "SOFT-JS03",
@@ -12876,7 +12937,8 @@
     "혀 등쪽 면 병소 — 신경초종(Antoni A·B) vs 림프관종"
    ],
    "hot": true,
-   "card": "SOFT-N3"
+   "card": "SOFT-N3",
+   "jbid": "SOFT:S03"
   },
   {
    "id": "SOFT-JS05",
@@ -12898,7 +12960,8 @@
     "이전 연조직 종창 기출 보존(옛 윤혜정 강의 5문항)"
    ],
    "hot": false,
-   "card": "SOFT-5"
+   "card": "SOFT-5",
+   "jbid": "SOFT:S05"
   },
   {
    "id": "SOFT-C001",
@@ -14366,7 +14429,8 @@
     "골종과 Gardner syndrome"
    ],
    "hot": true,
-   "card": "BNT-1"
+   "card": "BNT-1",
+   "jbid": "BNT:T02"
   },
   {
    "id": "BNT-JT08",
@@ -14389,7 +14453,8 @@
     "골종과 Gardner syndrome"
    ],
    "hot": true,
-   "card": "BNT-1"
+   "card": "BNT-1",
+   "jbid": "BNT:T08"
   },
   {
    "id": "BNT-JT12",
@@ -14411,7 +14476,8 @@
     "골종과 Gardner syndrome"
    ],
    "hot": false,
-   "card": "BNT-1"
+   "card": "BNT-1",
+   "jbid": "BNT:T12"
   },
   {
    "id": "BNT-JT10",
@@ -14433,7 +14499,8 @@
     "Osteosarcoma vs Chondrosarcoma vs 골내 혈관기형"
    ],
    "hot": false,
-   "card": "BNT-2"
+   "card": "BNT-2",
+   "jbid": "BNT:T10"
   },
   {
    "id": "BNT-JT03",
@@ -14458,7 +14525,8 @@
     "Osteosarcoma vs Chondrosarcoma vs 골내 혈관기형"
    ],
    "hot": true,
-   "card": "BNT-2"
+   "card": "BNT-2",
+   "jbid": "BNT:T03"
   },
   {
    "id": "BNT-JT01",
@@ -14482,7 +14550,8 @@
     "기출 참고 — 골 융기와 Osteoid osteoma(Tori · 야간통)"
    ],
    "hot": true,
-   "card": "BNT-N2"
+   "card": "BNT-N2",
+   "jbid": "BNT:T01"
   },
   {
    "id": "BNT-JT11",
@@ -14504,7 +14573,8 @@
     "기출 참고 — 골 융기와 Osteoid osteoma(Tori · 야간통)"
    ],
    "hot": false,
-   "card": "BNT-N2"
+   "card": "BNT-N2",
+   "jbid": "BNT:T11"
   },
   {
    "id": "BNT-JT13",
@@ -14526,7 +14596,8 @@
     "기출 참고 — 골 융기와 Osteoid osteoma(Tori · 야간통)"
    ],
    "hot": false,
-   "card": "BNT-N2"
+   "card": "BNT-N2",
+   "jbid": "BNT:T13"
   },
   {
    "id": "BNT-JT05",
@@ -14550,7 +14621,8 @@
     "과거 골병소 기출 — FD·COD·OF 감별"
    ],
    "hot": true,
-   "card": "BNT-5"
+   "card": "BNT-5",
+   "jbid": "BNT:T05"
   },
   {
    "id": "BNT-JT18",
@@ -14572,7 +14644,8 @@
     "과거 골병소 기출 — FD·COD·OF 감별"
    ],
    "hot": false,
-   "card": "BNT-5"
+   "card": "BNT-5",
+   "jbid": "BNT:T18"
   },
   {
    "id": "BNT-JT07",
@@ -14594,7 +14667,8 @@
     "과거 골병소 기출 — FD·COD·OF 감별"
    ],
    "hot": false,
-   "card": "BNT-5"
+   "card": "BNT-5",
+   "jbid": "BNT:T07"
   },
   {
    "id": "BNT-JT09",
@@ -14617,7 +14691,8 @@
     "과거 골병소 기출 — FD·COD·OF 감별"
    ],
    "hot": true,
-   "card": "BNT-5"
+   "card": "BNT-5",
+   "jbid": "BNT:T09"
   },
   {
    "id": "BNT-JT15",
@@ -14639,7 +14714,8 @@
     "과거 골병소 기출 — FD·COD·OF 감별"
    ],
    "hot": false,
-   "card": "BNT-5"
+   "card": "BNT-5",
+   "jbid": "BNT:T15"
   },
   {
    "id": "BNT-JT16",
@@ -14661,7 +14737,8 @@
     "과거 골병소 기출 — FD·COD·OF 감별"
    ],
    "hot": false,
-   "card": "BNT-5"
+   "card": "BNT-5",
+   "jbid": "BNT:T16"
   },
   {
    "id": "BNT-JT17",
@@ -14683,7 +14760,8 @@
     "과거 골병소 기출 — FD·COD·OF 감별"
    ],
    "hot": false,
-   "card": "BNT-5"
+   "card": "BNT-5",
+   "jbid": "BNT:T17"
   },
   {
    "id": "BNT-JT04",
@@ -14705,7 +14783,8 @@
     "기출 참고 — Cherubism · Simple bone cyst vs Aneurysmal bone cyst"
    ],
    "hot": false,
-   "card": "BNT-N3"
+   "card": "BNT-N3",
+   "jbid": "BNT:T04"
   },
   {
    "id": "BNT-JT14",
@@ -14727,7 +14806,8 @@
     "기출 참고 — Cherubism · Simple bone cyst vs Aneurysmal bone cyst"
    ],
    "hot": false,
-   "card": "BNT-N3"
+   "card": "BNT-N3",
+   "jbid": "BNT:T14"
   },
   {
    "id": "BNT-JT06",
@@ -14749,7 +14829,8 @@
     "기출 참고 — Cherubism · Simple bone cyst vs Aneurysmal bone cyst"
    ],
    "hot": false,
-   "card": "BNT-N3"
+   "card": "BNT-N3",
+   "jbid": "BNT:T06"
   },
   {
    "id": "BNT-JJ01",
@@ -14771,7 +14852,8 @@
     "과거 악골 감염 기출 — 치성 감염 → 골수염 → 봉와직염 · Ludwig’s angina"
    ],
    "hot": false,
-   "card": "BNT-6"
+   "card": "BNT-6",
+   "jbid": "BNT:J01"
   },
   {
    "id": "BNT-JJ02",
@@ -14793,7 +14875,8 @@
     "과거 악골 감염 기출 — 치성 감염 → 골수염 → 봉와직염 · Ludwig’s angina"
    ],
    "hot": false,
-   "card": "BNT-6"
+   "card": "BNT-6",
+   "jbid": "BNT:J02"
   },
   {
    "id": "BNT-JJ05",
@@ -14818,7 +14901,8 @@
     "과거 악골 감염 기출 — 치성 감염 → 골수염 → 봉와직염 · Ludwig’s angina"
    ],
    "hot": true,
-   "card": "BNT-6"
+   "card": "BNT-6",
+   "jbid": "BNT:J05"
   },
   {
    "id": "BNT-JJ09",
@@ -14840,7 +14924,8 @@
     "과거 악골 감염 기출 — 치성 감염 → 골수염 → 봉와직염 · Ludwig’s angina"
    ],
    "hot": false,
-   "card": "BNT-6"
+   "card": "BNT-6",
+   "jbid": "BNT:J09"
   },
   {
    "id": "BNT-JJ10",
@@ -14862,7 +14947,8 @@
     "과거 악골 감염 기출 — 치성 감염 → 골수염 → 봉와직염 · Ludwig’s angina"
    ],
    "hot": false,
-   "card": "BNT-6"
+   "card": "BNT-6",
+   "jbid": "BNT:J10"
   },
   {
    "id": "BNT-JJ04",
@@ -14884,7 +14970,8 @@
     "기출 참고 — Condensing osteitis · Alveolar osteitis · BRONJ"
    ],
    "hot": false,
-   "card": "BNT-N4"
+   "card": "BNT-N4",
+   "jbid": "BNT:J04"
   },
   {
    "id": "BNT-JJ08",
@@ -14904,7 +14991,8 @@
     "기출 참고 — Condensing osteitis · Alveolar osteitis · BRONJ"
    ],
    "hot": false,
-   "card": "BNT-N4"
+   "card": "BNT-N4",
+   "jbid": "BNT:J08"
   },
   {
    "id": "BNT-JJ07",
@@ -14927,7 +15015,8 @@
     "기출 참고 — Condensing osteitis · Alveolar osteitis · BRONJ"
    ],
    "hot": true,
-   "card": "BNT-N4"
+   "card": "BNT-N4",
+   "jbid": "BNT:J07"
   },
   {
    "id": "BNT-JJ03",
@@ -14949,7 +15038,8 @@
     "기출 참고 — Condensing osteitis · Alveolar osteitis · BRONJ"
    ],
    "hot": false,
-   "card": "BNT-N4"
+   "card": "BNT-N4",
+   "jbid": "BNT:J03"
   },
   {
    "id": "BNT-C001",
@@ -18372,7 +18462,8 @@
     "AOT·CEOT·COC — 석회화 병소 비교"
    ],
    "hot": false,
-   "card": "ODT-2"
+   "card": "ODT-2",
+   "jbid": "ODT:D04"
   },
   {
    "id": "ODT-JD01",
@@ -18395,7 +18486,8 @@
     "Odontogenic myxoma와 다방성 투과상 감별"
    ],
    "hot": true,
-   "card": "ODT-4"
+   "card": "ODT-4",
+   "jbid": "ODT:D01"
   },
   {
    "id": "ODT-JD02",
@@ -18419,7 +18511,8 @@
     "Odontogenic myxoma와 다방성 투과상 감별"
    ],
    "hot": true,
-   "card": "ODT-4"
+   "card": "ODT-4",
+   "jbid": "ODT:D02"
   },
   {
    "id": "ODT-JD03",
@@ -18441,7 +18534,8 @@
     "Odontogenic myxoma와 다방성 투과상 감별"
    ],
    "hot": false,
-   "card": "ODT-4"
+   "card": "ODT-4",
+   "jbid": "ODT:D03"
   },
   {
    "id": "ODT-C001",
@@ -19790,7 +19884,8 @@
     "착색 병소에서 볼 것 4 · melanoma의 ABCDE"
    ],
    "hot": true,
-   "card": "PIG-2"
+   "card": "PIG-2",
+   "jbid": "PIG:P05"
   },
   {
    "id": "PIG-JP07",
@@ -19811,7 +19906,8 @@
     "양성 ① 파랑·보라·빨강 = 혈액·혈관 병소 — 색별 묶음(22·25 기출)"
    ],
    "hot": false,
-   "card": "PIG-4"
+   "card": "PIG-4",
+   "jbid": "PIG:P07"
   },
   {
    "id": "PIG-JP03",
@@ -19832,7 +19928,8 @@
     "양성 ① 파랑·보라·빨강 = 혈액·혈관 병소 — 색별 묶음(22·25 기출)"
    ],
    "hot": false,
-   "card": "PIG-4"
+   "card": "PIG-4",
+   "jbid": "PIG:P03"
   },
   {
    "id": "PIG-JP04",
@@ -19853,7 +19950,8 @@
     "양성 ① 파랑·보라·빨강 = 혈액·혈관 병소 — 색별 묶음(22·25 기출)"
    ],
    "hot": false,
-   "card": "PIG-4"
+   "card": "PIG-4",
+   "jbid": "PIG:P04"
   },
   {
    "id": "PIG-JP06",
@@ -19874,7 +19972,8 @@
     "양성 ② 외인성 착색(discoloration) — 약물 3 · 중금속"
    ],
    "hot": false,
-   "card": "PIG-6"
+   "card": "PIG-6",
+   "jbid": "PIG:P06"
   },
   {
    "id": "PIG-JP02",
@@ -19895,7 +19994,8 @@
     "양성 ③ 내인성 착색 = increased melanin — Diffuse 3 · Localized 5(22 기출)"
    ],
    "hot": false,
-   "card": "PIG-8"
+   "card": "PIG-8",
+   "jbid": "PIG:P02"
   },
   {
    "id": "PIG-JP01",
@@ -19917,7 +20017,8 @@
     "최종 진단 — Amalgam tattoo vs Graphite tattoo(24·25 기출)"
    ],
    "hot": true,
-   "card": "PIG-12"
+   "card": "PIG-12",
+   "jbid": "PIG:P01"
   },
   {
    "id": "PIG-C001",

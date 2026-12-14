@@ -139,7 +139,7 @@ def build_quiz(sid, s):
                 errs.append(f"{sid}: {it['id']} 정답 번호")
         elif not isinstance(it.get('a'), bool):
             errs.append(f"{sid}: {it['id']} OX 정답")
-    years = sorted({y for it in items if it.get('src') == '기출' for y in (it.get('yl') or (it.get('yrs') or '').split('·')) if y}, reverse=True)
+    years = sorted({y for it in items if it.get('src') == '기출' for y in (it['yl'] if 'yl' in it else (it.get('yrs') or '').split('·')) if y}, reverse=True)
     JBY.clear()
     JBY.update({it['id'].split('-J', 1)[1]: it.get('yrs', '') for it in items if it.get('src') == '기출' and '-J' in it['id']})
     return dict(units=q['units'], items=items, tables=build_tables(q), years=years), errs
