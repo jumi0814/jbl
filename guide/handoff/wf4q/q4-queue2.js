@@ -125,6 +125,21 @@ SAVED.R = { steps: [
   ] }] } },
   { label: 'OMS2 예상(BONE)', kind: 'pred', args: { subjects: [{ sid: 'OMS2', dir: 'oms2', ko: '구강악안면외과학2', groups: [['BONE']], note: 'BONE = 26 정리본 방금 끝(12-13 · 박주영 261130 — 25와 같은 덱 + 26 필기) · 기존 예상 블록은 유지/개선(oid=)/보관(x=1) · 26 필기 강조 자리 반영 · 박주영 꼴은 guide/prof/박주영.md·TREND_OMS2 · 형식 분류에 단답형 없음·답 줄 글머리 규칙(RULES 11절 12-10 줄) · 다른 강의 블록은 건드리지 않음' + PR1209 }] } },
 ] }
+// 12-14 사용자 '26년도 강의자료 추가로 몇개 올렸어 … 항상 그래왔듯이' — cloud-materials f580cf69: ESTH4 PER 26(261211 이용무 심미적 치주치료 89쪽) · OMS2 TE 26(261207 박주영 조직공학 52쪽) — 둘 다 25와 같은 덱 + 26 필기(SKILL B 모드 2c)
+SAVED.S = { steps: [
+  { label: 'ESTH4 정리본(26 PER 갱신) + OMS2 정리본(26 TE)', kind: 'notes3', args: { subjects: [
+    { sid: 'ESTH4', dir: 'esth4', ko: '심미치과학', v2: true, nomat: [], nomat_written: true, lecs: [
+      { key: 'PER', br: '다', mode: '갱신', grade: '경미', cmp: '25 251212 89쪽 = 26 261211 89쪽 — 같은 슬라이드·쪽 번호 그대로(쪽 옮기기 없음) · 쪽 그림·글층이 다른 쪽 30 = p.3~10·15·21·22·23·27·29·31·33·36·41·49·50·52·53·56·59·61·72·75·78·86·89(26 글층이 더 김 = 26 수업 필기 상자가 더해짐 — 예 p.9 "3mm 골삭제를 해서 biological width를 만들어줘야 절개한 것이 유지된다" · p.15 "biological width를 침범하면 1) 염증이 지속되거나 2) 뼈를 녹여서 …" · p.89 "기본적인 치주치료 자체가 심미 치료일 수 있다")', note: '이용무(같은 교수) · 25 임시본(검토·F·QA·표 보강·표 그림을 거친 판 — 카드 19 · 사본 work/ESTH4/upd26/PER_before.txt · work/ESTH4/upd26/pre_apply/{annot,tables,pred}_PER.txt)에 26 도착 · 할 일 = ① #LEC 줄·@UPD를 26으로(임시 머리 지움 — @UPD 25 → 26: 새 쪽 0 · 바뀐 쪽 0 · 26 필기 30쪽 · LECMAP·IMG_ALIAS·링크는 메인이 이미) ② 26 필기를 쪽마다 쪽 이미지(work/ESTH4/lec/PERi)·글층(work/ESTH4/mat/261211_이용무_심미적_치주치료/t/)으로 읽어 그 카드에 ✍(26 필기) 줄로 — 시험·강조 말은 {e:} · 이미 25 필기로 같은 말이 있으면 (25년도에도 강조함) · 25 필기와 다르게 말한 곳은 26 기준 ③ 26 필기가 JB 답·예상 답과 갈리면 JB 답 글자는 그대로 두고 대조 줄에 둘을 함께 ④ 나머지 글은 그대로(형광펜 유지 — 낱말을 바꾸지 않음) · 표 = 26 필기로 새로 생긴 사실만 칸 덧붙임·행 더하기(있는 글은 지우지 않음 — tbl_keepcheck·tbl_fmtcheck ESTH4 PER ✗ 0 · 기준본은 메인이 새로 저장해 둠) · JB 기출 = PER 몫 19문항(이용무 20~25 — work/ESTH4/review/questions.md) ⭐ 그대로 · 같은 과목 끝난 강의 CER·MCP·RBR·LAM·DIG·RPD(26) — 손대지 않음 · CAD·SMI(25 임시본)도 손대지 않음' + PR1209 },
+    ] },
+    { sid: 'OMS2', dir: 'oms2', ko: '구강악안면외과학2', v2: true, nomat: [], nomat_written: true, lecs: [
+      { key: 'TE', br: '가', aux: 'TE5', note: '박주영(같은 교수) · 26 261207 조직공학 52쪽(25 251208 52쪽 = 보조 키 TE5 — 같은 덱: 쪽 번호 그대로 · 쪽 그림·글층이 다른 쪽 26 = p.2·4·7·9·11·14·16·17·19·21·22·23·25·26·29·30·33·35·37·38·40·41·42·45·48·49(26 글층이 더 김 = 26 학습부 필기·표시가 더해짐 → 쪽 이미지·글층 비교로 26 필기·강조를 찾아 {e:}·✍ · 25에도 있던 강조는 (25년도에도 강조함)) · 25↔26 쪽 대조표 work/OMS2/upd26/TE_cmp26.md 먼저) · 지금 tools/oms2/lec_TE.txt = JB 단계 자리 표시 — 처음부터 씀(#LEC 줄은 메인이 26으로 바꿔 둠) · JB 기출 = TE 몫 T01~T04(박주영 25·24·23·21·20·19 — work/OMS2/review/questions.md · guide/handoff/trend4q/OMS2_R_JB.md 2절·OMS2_R_JB26.md) ⭐ 빠짐없이 · annot 조각에 26판 단계에서 쓴 블록이 있으면 26 쪽 이미지로 다시 확인하고 이어 씀 · pred 조각의 옛 블록(TE 2개)은 지우지 않음(예상 단계가 판정) · 교수 프로필 guide/prof/박주영.md · 같은 교수 끝난 강의 SOFT·BONE(26 — tools/oms2/lec_BONE.txt = 같은 꼴(같은 덱 + 26 필기)의 기준 원고 · 12-13 선례: 26 필기와 JB 답이 갈리면 JB 답 글자는 그대로 두고 대조·예상에 둘을 함께 · 26 필기가 없는 쪽(25 필기 pass)의 예상은 중까지) · 표 = 이 교수 기출 꼴에 맞춰 총정리표 sum=1 + 비교표(guide/handoff/TBL_UP_BRIEF.md) · 그림이 곧 답·이해인 행에만 표 칸 그림(guide/handoff/TBL_FIG_BRIEF.md) · 같은 과목 끝난 강의 AES·RHN·OSA·SOFT·BONE(26)·MMA(25 임시본) — 손대지 않음 · POPA(자리 표시)도 손대지 않음' + PR1209 },
+    ] },
+  ] } },
+  { label: 'ESTH4 예상(PER) + OMS2 예상(TE)', kind: 'pred', args: { subjects: [
+    { sid: 'ESTH4', dir: 'esth4', ko: '심미치과학', groups: [['PER']], note: 'PER = 26 필기 더함(슬라이드 같음 · 25 임시본 → 26) — 기존 예상 블록은 유지/개선(oid=)/보관(x=1) · 26 필기 강조 자리 반영(순위 다시) · 이용무 꼴은 guide/prof/이용무.md·TREND_ESTH4 · 형식 분류에 단답형 없음·답 줄 글머리 규칙(RULES 11절 12-10 줄) · 다른 강의 블록은 건드리지 않음' + PR1209 },
+    { sid: 'OMS2', dir: 'oms2', ko: '구강악안면외과학2', groups: [['TE']], note: 'TE = 26 정리본 방금 끝(12-14 · 박주영 261207 — 25와 같은 덱 + 26 필기) · 기존 예상 블록(2)은 유지/개선(oid=)/보관(x=1) · 26 필기 강조 자리 반영 · 박주영 꼴은 guide/prof/박주영.md·TREND_OMS2(SOFT·BONE 예상이 같은 교수 선례) · 형식 분류에 단답형 없음·답 줄 글머리 규칙 · 다른 강의 블록은 건드리지 않음' + PR1209 },
+  ] } },
+] }
 const AK = typeof args === 'string' ? args.replace(/[^A-Za-z0-9:\-]/g, '').split(':') : null   // 글자가 따옴표째('"A"') 올 수 있음
 const ARGS = AK ? SAVED[AK[0]] : args
 const MODEL = AK ? (AK[1] || null) : (args && args.model) || null

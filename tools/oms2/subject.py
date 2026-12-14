@@ -11,7 +11,7 @@ LECMAP = {'OSA': ('OSAi', '코골이와 폐쇄성 수면무호흡증(26)'), 'OSA
           'POPA': ('POPAi', 'New Paradigm in the treatment of dentofacial deformity: POPA(25)'),
           'SOFT': ('SOFTi', '연조직이식 — 피부/점막이식(26)'), 'SOFT5': ('SOFT5i', '연조직이식 — 피부/점막이식(25)'),   # 12-07 26 = 261123 박주영(34쪽 · 25와 같은 덱에 11쪽 표시 차이)
           'BONE': ('BONEi', '구강악안면골이식(Bone graft for oral and maxillofacial area)(26)'), 'BONE5': ('BONE5i', '구강악안면골이식(Bone graft for oral and maxillofacial area)(25)'),   # 12-13 26 = 261130 박주영(45쪽 · 25 251201과 같은 덱에 23쪽 필기·표시 차이)
-          'TE': ('TEi', '구강악안면조직공학 및 조직공학을 이용한 골이식(25)'),
+          'TE': ('TEi', '구강악안면조직공학 및 조직공학을 이용한 골이식(26)'), 'TE5': ('TE5i', '구강악안면조직공학 및 조직공학을 이용한 골이식(25)'),   # 12-14 26 = 261207 박주영(52쪽 · 25 251208과 같은 덱에 26쪽 필기·표시 차이)
           'CMP': (None, 'Complications with Orthognathic Surgery(악교정수술의 합병증) — 강의자료 대기'),
           'FG': (None, 'Orthognathic Surgery and Facial Bone Reconstruction Using FACEGIDE System — 올해 강의 없음(기출 참고)'),
           'RHN': ('RHNi', '악안면영역의 심미수술 II — Rhinoplasty · Blepharoplasty · Fat grafting · Liposuction · Scar revision(26)'),   # 12-05 261111 양훈주 32쪽 — 옛 '강의 없는 키 RHN(Rhinoplasty 보형물 · 최진영 20년 기출 R01)'이 26 심미수술 II 강의가 됨(키 그대로 — 기록 유지)
@@ -23,7 +23,7 @@ def lec_img_path(k, p):
     return f'{LEC_IMG_ROOT}{d}/{p}.jpg' if d else None
 FORCE_PAGES = {}
 PAGE_LABEL = {}
-IMG_ALIAS = {'SOFT5': 'SOFT', 'OSA5': 'OSA', 'BONE5': 'BONE'}   # 25 보조 키 → 26 키 — 26 자료가 오면 <KEY>5(RULES 14 b · SKILL C) · AES는 25 자료 없음(26 새 강의)
+IMG_ALIAS = {'SOFT5': 'SOFT', 'OSA5': 'OSA', 'BONE5': 'BONE', 'TE5': 'TE'}   # 25 보조 키 → 26 키 — 26 자료가 오면 <KEY>5(RULES 14 b · SKILL C) · AES는 25 자료 없음(26 새 강의)
 PROF_LEC = {'최진영': ['OSA', 'MMA', 'POPA', 'FG', 'AES', 'RHN'], '양훈주': ['AES', 'RHN', 'OSA'], '박주영': ['SOFT', 'BONE', 'TE'], '서병무': ['CMP'],
             '황순정': ['SOFT'], '한정준': ['LOAD']}   # 최진영 AES·RHN = 옛 '악안면영역 심미수술'(2020년까지) 출제 · 황순정 = 2018년까지 연조직·골이식(2019부터 박주영) · 한정준 = 2022 4Q Loading Protocol
 PROF_ORDER = ['최진영', '양훈주', '박주영', '서병무', '한정준', '황순정']

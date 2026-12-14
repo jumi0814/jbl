@@ -10,7 +10,7 @@ LECMAP = {'CER': ('CERi', '심미수복재료 – 도재(26)'), 'CER5': ('CER5i'
           'CAD': ('CADi', 'CAD, CAM(25)'),
           'DIG': ('DIGi', '심미치과영역에서의 디지털 기술의 활용(26)'), 'DIG5': ('DIG5i', '심미치과영역에서의 디지털 기술의 활용(25)'),   # 12-07 26 = 261127 최순영(26쪽 · 25 29쪽과 21쪽 다름)
           'RPD': ('RPDi', '가철성 보철물을 이용한 심미개선(26)'), 'RPD5': ('RPD5i', '가철성 보철물을 이용한 심미개선(25)'),   # 12-07 26 = 261204 곽재영(35쪽 — 25와 같은 슬라이드 · 26 필기가 글층에만)
-          'PER': ('PERi', '심미적 치주치료(25)'),
+          'PER': ('PERi', '심미적 치주치료(26)'), 'PER5': ('PER5i', '심미적 치주치료(25)'),   # 12-14 26 = 261211 이용무(89쪽 — 25와 같은 슬라이드 · 26 필기가 30쪽에)
           'SMI': ('SMIi', 'Esthetic smile(25)'),
           # LAM = 22·23 이창하 Laminate 강의(231103 · 2022 시험 3문항 — 23판에만) → 11-29 26 여인성 Porcelain laminate veneers(tier C → A) · MCP = 26 새 강의(여인성 — 25에 없던 주제)
           'LAM': ('LAMi', 'Porcelain laminate veneers(26)'),
@@ -22,7 +22,7 @@ def lec_img_path(k, p):
     return f'{LEC_IMG_ROOT}{d}/{p}.jpg' if d else None
 FORCE_PAGES = {}
 PAGE_LABEL = {}
-IMG_ALIAS = {'CER5': 'CER', 'RBR5': 'RBR', 'DIG5': 'DIG', 'RPD5': 'RPD'}   # 25 보조 키 → 26 키(RULES 14 b) · 11-29 26 자료 도착 강의만 — 4Q는 25 쪽을 기출 근거 ⭐ 줄(📜)에서만
+IMG_ALIAS = {'CER5': 'CER', 'RBR5': 'RBR', 'DIG5': 'DIG', 'RPD5': 'RPD', 'PER5': 'PER'}   # 25 보조 키 → 26 키(RULES 14 b) · 11-29 26 자료 도착 강의만 — 4Q는 25 쪽을 기출 근거 ⭐ 줄(📜)에서만
 PROF_LEC = {'조준호': ['CER'], '여인성': ['MCP', 'RBR', 'LAM'], '윤형인': ['CAD'], '최순영': ['DIG'], '곽재영': ['RPD'], '이용무': ['PER'], '백승학': ['SMI'],
             '이창하': ['LAM'], '한중석': [], '이재현': []}
 PROF_ORDER = ['조준호', '여인성', '윤형인', '최순영', '곽재영', '이용무', '백승학']   # 25 수업 차례
