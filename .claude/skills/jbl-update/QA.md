@@ -1,7 +1,7 @@
 # 사용자 눈 최종 점검표 — 사용자가 실제로 지적했던 것을 하나씩 다시 본다
 
 > G단계 3(빌드 뒤 — SKILL.md G)에서 과목마다 QA 담당이 **화면 덤프·스크린샷 기준으로** 전부 확인. 하나라도 걸리면 그 단계 담당 방식으로 고치고 다시 빌드. 괄호 = 처음 지적한 날·원문 요지.
-> 4Q 과목(11-04 — RULES 14)은 97~99도 · 6·36·38·92·93의 '25 그림 병기'·'26에서 빠짐 표시'는 3Q 보관 과목만(4Q는 거꾸로 — 있으면 ✗). (11-10: 4Q 과목은 97~102)
+> 4Q 과목(11-04 — RULES 14)은 97~99도 · 6·36·38·92·93의 '25 그림 병기'·'26에서 빠짐 표시'는 3Q 보관 과목만(4Q는 거꾸로 — 있으면 ✗). (11-10: 4Q 과목은 97~102 · 12-14: 97~115)
 > **확인 명령 읽는 법(11-10 — 4Q 배치)**: ① 아래 번호에 적힌 `tools/tests/…py`는 **3Q 스테이징 허브**를 봄(tools/jblpaths.py — tools/tests 안에서 돌면 3q · 먼저 `.venv/bin/python tools/rehub.py --q 3q --stage`) → '허브 코드가 3Q 내용에서 그 동작을 지키는지'의 회귀로 읽고(허브 코드를 고쳤을 때 메인이 돌림 · 기준 실패 목록 = `tools/tests/STATUS.json` — 없으면 `guide/handoff/UPD_4Q_진행.md` 재개 메모), **4Q 과목 화면**은 `.venv/bin/python tools/tests4/q_*.py`(쿼터 범용)·`JBL_HTTP=1 .venv/bin/python tools/verify.py`(4Q docs)·스크린샷(`JBL_HTTP=1 .venv/bin/python tools/qa_shots.py <SID> <KEY>`)·화면 덤프(dump_breaks2·dump_jb·scan_render — 4Q 팩을 읽음)로 확인 ② `docs/packs/<SID>…` = 그 과목 쿼터의 팩 폴더 `$(.venv/bin/python tools/quarters.py docs <쿼터>)/packs/`(4Q = docs/packs · 3Q = docs/3q/packs · 파이썬 `J.pack_path`) ③ `work/<SID>/review/questions.md`·`qids.json`이 없으면 먼저 `.venv/bin/python tools/dump_review.py <SID>` ④ 과목 수('6과목'·'7과목') = 3Q 때 수 — 등록표 `tools/quarters.py sids`.
 
 ## A. 정리본 내용

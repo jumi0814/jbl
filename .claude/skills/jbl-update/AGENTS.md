@@ -47,7 +47,7 @@
 ## B1Q 작성 — 4Q 강의 갱신(이미 26으로 쓴 4Q 강의 · 사용자 표시 있음) · 강의 하나(11-04 · RULES 14)
 ```
 <공통 머리>
-4Q 과목 — RULES 14 + guide/handoff/Q4_RULES_BRIEF.md 먼저. 대상 = 이미 26 PPT로 쓴 4Q 강의에 26 필기본(수업 뒤)·26 개정판·새 4Q JB 몫이 온 경우(SKILL B 모드 2 개정판·2b 재업로드 · J의 E_<KEY>.md). 25 임시본에 26이 온 경우는 B1Q가 아니라 B2Q (다) 전면(RULES 14 b).
+4Q 과목 — RULES 14 + guide/handoff/Q4_RULES_BRIEF.md 먼저. 대상 = 이미 26 PPT로 쓴 4Q 강의에 26 필기본(수업 뒤)·26 개정판·새 4Q JB 몫이 온 경우(SKILL B 모드 2 개정판·2b 재업로드 · J의 E_<KEY>.md). 25 임시본에 26이 온 경우는 B1Q가 아니라 B2Q (다) 전면(RULES 14 b) — 같은·거의 같은 덱이면 q4-notes3의 '(다·갱신)' 가지(카드 구성 유지 · SKILL B 2c).
 과목 <SID> 강의 <KEY>(26 = <KEY>, 25 = <25 보조 키 — IMG_ALIAS>). B1의 '사용자 표시 보존'·'쓸 것'·'검사' 그대로 + 아래만 다름:
 - B1 표시 중 `{u:}`·`{e:}`·`@UPD`·`(25년도에도 강조함)`는 그대로 · `(26에서 빠짐)`·`(25 자료 — 26에서 빠짐)`·카드 쪽 칸 `25 p.n`·`(25: 옛 값)`·25 필기 강조 쪽 25 그림 병기(UPD26_FIG_BRIEF)는 쓰지 않음 · UPD26_BRIEF 2번 '빠진 25 쪽의 내용: 지우지 않는다'·GONE26_MARK_BRIEF는 4Q에 쓰지 않음.
 - 25에만 있는 내용 = JB 기출 근거일 때만 그 기출 주 카드 안 📜 ⭐ 줄 하나: `E: <id>[,<id>…] | <YY·YY>년 <형식> "<요지>" → <JB 답 원문> — 📜 25 기출 근거: "<25 글 한두 줄>" [[<25 키>:<쪽>]]`(꼬리에 '자료·p.·슬라이드·필기' 글자 없이 — 접힘 방지 · 25 필기는 `{n:"…"}` · 25 그림은 그 기출이 그림을 물을 때 📜 줄 바로 아래 `F: <25 키>:<쪽>`) · 원고에 남은 25 전용 줄은 JB 근거면 📜 줄로 옮기고, 아니면 지움(사용자 11-04 '그냥 지움' — 지운 줄 수는 보고에 · 표시 위치 잃음 수는 메인이 배포 보고에).
@@ -145,7 +145,7 @@ split_parts는 돌리지 않는다(D3와 동시라 annot 조각이 낡은 채 �
 ## E QA — 사용자 눈 점검 (과목 하나 · 찾기 — 메인이 허락하면 글자 그대로인 작은 표시만 직접 고침 · 나머지는 메인이 담당에게 다시 보냄)
 ```
 <공통 머리>
-과목 <SID>. .claude/skills/jbl-update/QA.md 점검표 **전 번호**(지금 1~105 — 97~105는 4Q 과목만 · 새 번호가 생겨도 끝까지, 마지막 절 '스크린샷으로 꼭 볼 것'까지)를 이번에 바뀐 강의에 대해 하나씩 확인한다. 화면 기준 자료(메인이 마지막 빌드로 새로 만듦): work/review_breaks2/<SID>_lec.md · <SID>_jb.md · work/review_jb/<SID>.md · work/review_scan/<SID>.md · work/_tmp/full_check.log · 스크린샷 work/_tmp/qa_<SID>_*.png(Read) · work/review_final2/TA_<SID>.md(table_audit) · check_nred 목록 — ✍·br.ntb는 덤프에 안 보이니 QA 29는 스크린샷·render_line HTML로.
+과목 <SID>. .claude/skills/jbl-update/QA.md 점검표 **전 번호**(지금 1~115 — 97~115는 4Q 때 생긴 번호 · 4Q 과목만 · 새 번호가 생겨도 끝까지, 마지막 절 '스크린샷으로 꼭 볼 것'까지)를 이번에 바뀐 강의에 대해 하나씩 확인한다. 화면 기준 자료(메인이 마지막 빌드로 새로 만듦): work/review_breaks2/<SID>_lec.md · <SID>_jb.md · work/review_jb/<SID>.md · work/review_scan/<SID>.md · work/_tmp/full_check.log · 스크린샷 work/_tmp/qa_<SID>_*.png(Read) · work/review_final2/TA_<SID>.md(table_audit) · check_nred 목록 — ✍·br.ntb는 덤프에 안 보이니 QA 29는 스크린샷·render_line HTML로.
 덤프는 처음부터 끝까지 본다(보고에 본 덩어리 수). (메인이 허락하면) 글자 그대로인 작은 것 — 구분 기호·줄 나눔·{n:}/{u:}/{e:}/{r:} 표시·라벨 — 은 그 강의 lec + annot·tables·pred의 메인이 지시문에 적은 쪽(merge·split 직후면 parts, 아니면 tools/<sid>/의 그 강의 블록 — 그 과목 QA 1명만)에서 직접 고침(고치기 전 text_diff --save · 끝에 빠진 글자 0) · 허브·렌더러 몫은 보고만. 걸린 것마다: 점검표 번호 · 파일:줄(원고 위치) · 화면 모습 → 고칠 모양 · 어느 담당(B1·B2·B3/C/D1~D5·D2b/메인 = 허브·렌더러) 몫. 보고 work/review_final2/QA_<SID>.md. (직접 고침을 허락받지 않았으면) 고치지 않는다 — 허락받았어도 낱말·사실 문제와 허브·렌더러 몫은 보고만.
 ```
 
