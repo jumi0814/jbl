@@ -206,6 +206,13 @@ def plain(s):
     return re.sub(r'\*\*(.+?)\*\*', r'\1', bold(s))
 
 
+def plainword(s):
+    """출제 근거 줄의 속어를 풀어 쓴다(짤 = 이전 해에 나온 문제 · 탈 = 새 문제)."""
+    s = re.sub(r'(?<![가-힣])짤(?=[ (]|$)', '기출', s)
+    s = re.sub(r'(?<![가-힣])탈(?=[ (]|$)', '새 문항', s)
+    return s
+
+
 def yexp(label):
     """'2025·24·23 전임' → (['2025','2024','2023'], 덧말)"""
     m = re.match(r'^([\d·]+)\s*(.*)$', label.strip())
@@ -259,26 +266,28 @@ def opath_drill():
             nm = LN.get(c.get('les'), {}).get('name', '')
             items.append(dict(id=c['id'], u=k, kind='FC', src='단서', f=c['f'], q=bold(c['q']), ans=bold(c['a']).replace(' / ', '\n'),
                               why=bold(c.get('why', '')), p=str(c.get('p', '')), pr=c.get('pr', '중'), jb=c.get('jb', []), yrs=yrs,
-                              tags=[plain(nm)] if nm else [], hot=c.get('pr') == '상' and n >= 1))
-        F = [('def', '정의·원인'), ('clin', '임상'), ('radio', '영상'), ('histo', '조직'), ('tx', '치료·예후')]
+                              tags=[plain(nm)] if nm else [], hot=c.get('pr') == '상' and n >= 2))
+        F0 = [('def', '정의·원인'), ('clin', '임상'), ('radio', '영상'), ('histo', '조직'), ('tx', '치료·예후')]
+        FP = [('def', '무엇'), ('clin', '언제·적응'), ('radio', '영상'), ('histo', '방법·수치'), ('tx', '주의')]   # 절차·검사 항목
+        isp = lambda x: x.get('look') == ['절차·검사']
         groups = {}
         for x in les['lesions']:
             groups.setdefault(x['group'], []).append(x)
-            if x.get('look') == ['절차·검사']:
-                continue
+            F = FP if isp(x) else F0
             body = [f"{t}: {bold(x[f])}" for f, t in F if (x.get(f) or '').strip()]
             if len(body) < 2:
                 continue
             nm = x['name'] + (f" ({x['ko']})" if x.get('ko') else '')
-            items.append(dict(id=x['id'], u=k, kind='FC', src='병소', q=f"{nm}\n— 정의 · 임상 · 영상 · 조직 · 치료를 말해 보세요.",
+            items.append(dict(id=x['id'], u=k, kind='FC', src='병소', q=f"{nm}\n— " + ('무엇 · 언제 · 방법·수치 · 주의' if isp(x) else '정의 · 임상 · 영상 · 조직 · 치료') + '를 말해 보세요.',
                               ans='\n'.join(body) + ('\n🔑 ' + ' · '.join(plain(y) for y in x['key']) if x.get('key') else ''),
                               why=('감별 — ' + bold(x['ddx'])) if x.get('ddx') else '', p=str(x.get('p', '')),
                               pr='상' if x.get('jb') else '중', jb=x.get('jb', []), yrs=x.get('yrs', ''),
-                              tags=[x['group']] + (['옛 기출(26 자료 밖)'] if x.get('old') else []), hot=bool(x.get('jb')) and not x.get('old')))
+                              tags=[x['group']] + (['옛 기출(26 자료 밖)'] if x.get('old') else []), hot=jbinfo(x.get('jb'))[1] >= 2 and not x.get('old')))
         # 병소 한눈표: 묶음마다 표 하나
         for g, xs in groups.items():
+            F = FP if all(isp(x) for x in xs) else F0
             cols = [(f, t) for f, t in F if any((x.get(f) or '').strip() for x in xs)]
-            head = ['병소'] + [t for _, t in cols] + ['감별 · 기출']
+            head = ['항목' if F is FP else '병소'] + [t for _, t in cols] + ['감별 · 기출']
             rows = []
             for x in xs:
                 nm = x['name'] + (f" / {x['ko']}" if x.get('ko') else '')
@@ -288,11 +297,13 @@ def opath_drill():
         # ④ 예상문제(원고 pred.txt)
         npf = npm = 0
         for p in pred.get(k, []):
+            if '그림빵' in p['t'] or re.search(r'그림 \[p\.|글 가림', p['Q']):
+                continue   # 그림을 가리고 묻는 문항 — 이 파일에는 가림 그림이 없어 뺀다(사진 판독은 '슬라이드' 보기)
             yrs, n = jbinfo(p['b'])
             style = X.split_opts(p['Q'])[2]
             pg = sorted({int(x) for x in re.findall(r'\[p\.(\d+)', p['A'])})
             base = dict(id=p['id'], u=k, src='예상', p=', '.join(map(str, pg[:4])), pr=p['pr'], jb=p['b'], yrs=yrs,
-                        hot=p['pr'] == '상' and n >= 1, basis=(p['t'] + ' — ' + p['why']).strip(' —'))
+                        hot=p['pr'] == '상' and n >= 2, basis=plainword((p['t'] + ' — ' + p['why']).strip(' —')))
             if p['kind'] == 'MC' and style == 'c' and p['parsed'] and all(o is not None for o in p['ok']) and sum(p['ok']) in (1, len(p['ok']) - 1):
                 extras = p.get('extra', [])
                 trap = ' / '.join(re.sub(r'^⚠\s*(?:함정\s*[:：]?)?\s*', '', x) for x in extras if x.startswith('⚠'))
@@ -304,7 +315,7 @@ def opath_drill():
             else:
                 q = re.sub(r'\s+(?=[2-9]\)\s)', '\n', p['Q']) if re.search(r'(?:^|\s)1\)\s', p['Q']) else p['Q']
                 q = re.sub(r'\s+(?=[②-⑩])', '\n', q)
-                items.append(dict(base, kind='FC', q=q, ans=ptxt(p['A']).replace(' / ', '\n'), tags=[]))
+                items.append(dict(base, kind='FC', q=ptxt(q), ans=ptxt(p['A']).replace(' / ', '\n'), tags=[]))
                 npf += 1
         stat[k] = (nj, len(les['clues']), len(les['lesions']), npf, npm)
     ddx = L('out/ddx.json', [])
@@ -312,7 +323,9 @@ def opath_drill():
         xt.insert(ddx.index(t), dict(title=t['title'], sub=t.get('sub', ''), cats=['ddx'], units=t['lecs'], head=t['head'],
                                      rows=[r['c'] if isinstance(r, dict) else r for r in t['rows']], note=t.get('note', []) if isinstance(t.get('note', []), list) else [t['note']], sum=True))
     tables = dict(file='tools/opath/tables.txt', keys={k: [k] for k, _, _ in OP}, cat='lec')
-    json.dump(dict(units=units, items=items, tables=tables, xtables=xt), open(os.path.join(DATA, 'OPATH_drill.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    txt = json.dumps(dict(units=units, items=items, tables=tables, xtables=xt), ensure_ascii=False, indent=1)
+    txt = re.sub(r'(?<![가-힣])덱(?![가-힣])', '강의자료', txt)   # 작업 말 '덱'(슬라이드 묶음)을 풀어 씀
+    open(os.path.join(DATA, 'OPATH_drill.json'), 'w', encoding='utf-8').write(txt)
     for k, v in stat.items():
         print(f'  {k}: 기출 {v[0]} · 단서 {v[1]} · 병소 {v[2]} · 예상 서술 {v[3]} · 예상 객관식 {v[4]}')
     print('  병리 총정리 문항', len(items), '· 통합 감별표', len(ddx), '· 한눈표', len(xt) - len(ddx))
