@@ -1,0 +1,108 @@
+[
+{
+"id": "IMM-P065",
+"drop": true,
+"why": "보기 ⑤ 근거가 26 원고에 없고 25 자료 인용뿐 — 검증 불가한 예상문제는 뺌"
+},
+{
+"id": "BNT-P036",
+"drop": true,
+"why": "25 전용·기출 무관 예상 — 수치가 26 원고와 다름(RULES 14: 기출 무관 25 내용은 뺌)"
+},
+{
+"id": "BNT-P039",
+"drop": true,
+"why": "25 전용·기출 무관 예상(RULES 14)"
+},
+{
+"id": "PIG-C054",
+"drop": true,
+"why": "메타 단서(기출 답 묶음 소속을 묻는 것) — 같은 사실은 JP03 기출 카드에"
+},
+{
+"id": "PIG-C068",
+"drop": true,
+"why": "답이 둘 이상으로 읽힘(약한 단서)"
+},
+{
+"id": "OPMD-L15",
+"set": {
+"ans": "정의·원인: OLP 닮은꼴 · 대표적인 원인 = **아말감 수복물**(필기)\n🔑 아말감 수복물 · Lichenoid"
+},
+"why": "'임상 사진 N장'만 든 빈 칸 줄을 뺌(사진은 카드에 붙어 있음)"
+},
+{
+"id": "OPMD-L16",
+"set": {
+"ans": "정의·원인: OLP 닮은꼴 · **Gold crown** 주변에서도 생길 수 있음(필기)\n🔑 gold crown 주변 · Lichenoid mucositis"
+},
+"why": "'임상 사진 N장'만 든 빈 칸 줄을 뺌(사진은 카드에 붙어 있음)"
+},
+{
+"id": "OPMD-L17",
+"set": {
+"ans": "정의·원인: OLP 닮은꼴 · BOX 10.3 ⑨ **Oral lichenoid pathoses**에 포함(oral graft-vs-host disease)\n🔑 Oral lichenoid pathoses · oral graft-vs-host disease"
+},
+"why": "'임상 사진 N장'만 든 빈 칸 줄을 뺌(사진은 카드에 붙어 있음)"
+},
+{
+"id": "PIG-JP06",
+"set": {
+"ans": "Imatinib, minocycline, hydroxychlorquinine\n(슬라이드 p.13 철자 = Hydroxychloroquine)",
+"key": "Imatinib, minocycline, hydroxychlorquinine (슬라이드 철자 Hydroxychloroquine)"
+},
+"why": "JB 글자 불변 — JB 답 그대로, 바른 철자는 괄호로"
+},
+{
+"id": "PIG-JP03",
+"set": {
+"ans": "Blue-black : submucosal hemorrhagic lesion(petechiae, purpura, ecchymosis, hematoma), Hydroxychloroquine\nBlue : vessel-related lesions(varix or varicosity) Heavy metal poisoning(lead, silver, bismuth), Extrinsic pigmentation(Minocycline, Hydroxychloroquine), Blue nevus\nRed : submucosal hemorrhagic lesion(petechiae, purpura, ecchymosis, hematoma)",
+"key": "Blue-black : submucosal hemorrhagic lesion(petechiae, purpura, ecchymosis, hematoma), Hydroxychloroquine / Blue : vessel-related lesions(varix or varicosity) Heavy metal poisoning(lead, silver, bismuth), Extrinsic pigmentation(Minocycline, Hydroxychloroquine), Blue nevus / Red : submucosal hemorrhagic lesion(petechiae, purpura, ecchymosis, hematoma)"
+},
+"why": "JB 글자 불변 — JB 해설 답 그대로(줄바꿈만)"
+},
+{
+"id": "PIC-INFX-35a",
+"set": {
+"ans": "**칸디다증(Candidiasis) — 조직병리 소견(H&E stain)**\n볼 것: 다수의 균사(hyphae)가 부전각화층(parakeratin layer)에 침입 · 상피 하방 결합조직에 만성 염증세포(림프구와 형질세포) 침윤",
+"why": null
+},
+"why": "p.35 = 유형 없는 칸디다증 조직 — 급성 위막성(Thrush) 임상 단서·감별을 뗌"
+},
+{
+"id": "PIC-INFX-35b",
+"set": {
+"ans": "**칸디다증(Candidiasis) — 조직병리 소견(PAS stain)**\n볼 것: PAS(periodic acid-Schiff) 염색 : 균사가 자홍색(magenta)으로 관찰됨",
+"why": null
+},
+"why": "p.35 = 유형 없는 칸디다증 조직 — 급성 위막성(Thrush) 임상 단서·감별을 뗌"
+},
+{
+"id": "PIC-IMM-14a",
+"set": {
+"why": null
+},
+"why": "피부 편평태선 사진 — 망상형(구강) 감별 글을 뗌"
+},
+{
+"id": "OPMD-JO06",
+"set": {
+"key": "1) Enlarged nuclei and cells 2) Large and prominent nucleoli 3) Increased nuclear to cytoplasmic ration(n/c ratio) 4) Hyperchromatic nuclei 5) Pleomorphic nuclei and cells 6) Dyskeratosis 7) Increased mitotic activity 8) Abnormal mitotic figures"
+},
+"why": "JB 글자 불변 — 요약 줄도 JB 답 그대로"
+},
+{
+"id": "OPMD-JO01",
+"set": {
+"key": "정의 : heterogenous group of clinically defined conditions associated with a variable risk of progression to oral squamous cell carcinoma 가장 빈번한 병소의 임상명 : leukoplakia 조직병리학적 특징 : hyperkeratosis, acanthosis"
+},
+"why": "JB 글자 불변 — 요약 줄도 JB 답 그대로"
+},
+{
+"id": "OPMD-JO05",
+"set": {
+"key": "Leukoplakia가 epithelial dysplasia를 동반한 경우 또는, 1) 수 년 이상 지속된 병소 2) 여성 환자 3) 비흡연자 4) 구강저 및 혀 ventral에 발생한 병소 5) nonhomogenous type"
+},
+"why": "JB 글자 불변 — 요약 줄도 JB 답 그대로"
+}
+]

@@ -250,7 +250,7 @@ FTYPE = {'임상': ['임상', '육안'], '영상': ['영상'], '조직': ['조�
 # 검수에서 고친 조각(담당 보고의 '판단이 들어간 곳' 가운데 근거가 약한 것)
 # ── 최종 검토(12-14) 반영: 독립 검토자의 고침 목록 review/fix_*.json ───────────
 # {"id","drop":true} = 문항 빼기 · {"id","set":{…}} = 칸 고치기(값 null = 칸 지움) · {"pic":<사진 id>,"set":{…}} = 사진 기록 고치기 · {"id","note"} = 기록만
-REVIEW = {'OPATH': ['OPATH_pic', 'OPATH_q'], 'HINS': ['HINS_a', 'HINS_b'], 'HAN': ['HAN']}
+REVIEW = {'OPATH': ['OPATH_pic', 'OPATH_q', 'OPATH_lead'], 'HINS': ['HINS_a', 'HINS_b', 'HINS_lead'], 'HAN': ['HAN']}
 REVLOG = []
 PICREV = {}
 

@@ -276,62 +276,6 @@
    "hot": false
   },
   {
-   "id": "BX-C002",
-   "u": "BX",
-   "kind": "FC",
-   "src": "단서",
-   "f": "정의",
-   "q": "Biopsy의 유용성 3가지",
-   "ans": "① 진단 ② 치료 ③ 기록",
-   "why": "진단(histological characteristics) · 치료(adequate treatment strategy) · 기록(healing or relapse) 셋이다. 진단만을 위한 것이 아니라는 필기와 짝.",
-   "p": "2",
-   "pr": "중",
-   "jb": [],
-   "yrs": "",
-   "tags": [
-    "Biopsy — 정의 · 유용성 3"
-   ],
-   "hot": false
-  },
-  {
-   "id": "BX-C003",
-   "u": "BX",
-   "kind": "FC",
-   "src": "단서",
-   "f": "정의",
-   "q": "Biopsy 유용성 가운데 to document healing or relapse에 해당하는 것",
-   "ans": "기록",
-   "why": "치료는 to adopt an adequate treatment strategy, 진단은 histological characteristics를 확립하는 것 — healing or relapse는 기록의 말이다.",
-   "p": "2",
-   "pr": "중",
-   "jb": [],
-   "yrs": "",
-   "tags": [
-    "Biopsy — 정의 · 유용성 3"
-   ],
-   "hot": false
-  },
-  {
-   "id": "BX-C004",
-   "u": "BX",
-   "kind": "FC",
-   "src": "단서",
-   "f": "임상",
-   "q": "생검부위의 동통과 종창을 고려할 때 일반의가 생검하기 쉬운 부위 2가지",
-   "ans": "Buccal mucosa, gum",
-   "why": "25년 기출 그대로. 필기상 buccal mucosa · gingiva는 pain 및 swelling이 낮아 부담 없이 해 볼 만하다 — tongue은 pain이 가장 적어도 swelling이 커서 답이 아니다.",
-   "p": "3",
-   "pr": "상",
-   "jb": [
-    "B05"
-   ],
-   "yrs": "2025",
-   "tags": [
-    "Pain and swelling after oral mucosal biopsy(부위별 표)"
-   ],
-   "hot": false
-  },
-  {
    "id": "BX-C005",
    "u": "BX",
    "kind": "FC",
@@ -348,106 +292,6 @@
    "yrs": "2025",
    "tags": [
     "Pain and swelling after oral mucosal biopsy(부위별 표)"
-   ],
-   "hot": false
-  },
-  {
-   "id": "BX-C006",
-   "u": "BX",
-   "kind": "FC",
-   "src": "단서",
-   "f": "수치",
-   "q": "생검 2 hours 뒤 통증 중위값이 가장 높은 부위와 그 값",
-   "ans": "Floor of mouth · 2.4",
-   "why": "통증 최고는 Floor of mouth 2.4, 최저는 Tongue 0.3이다. 부종 최고인 Lip 4.2와 맞바꾸지 않는다.",
-   "p": "3",
-   "pr": "중",
-   "jb": [
-    "B05"
-   ],
-   "yrs": "2025",
-   "tags": [
-    "Pain and swelling after oral mucosal biopsy(부위별 표)"
-   ],
-   "hot": false
-  },
-  {
-   "id": "BX-C007",
-   "u": "BX",
-   "kind": "FC",
-   "src": "단서",
-   "f": "수치",
-   "q": "생검 뒤 부종 중위값이 가장 높은 부위와 그 값",
-   "ans": "Lip · 4.2",
-   "why": "부종은 Lip 4.2가 최고이고 Cheek mucosa · Gums · Palate는 0이다. 통증 최고는 Floor of mouth라 서로 다른 부위.",
-   "p": "3",
-   "pr": "중",
-   "jb": [
-    "B05"
-   ],
-   "yrs": "2025",
-   "tags": [
-    "Pain and swelling after oral mucosal biopsy(부위별 표)"
-   ],
-   "hot": false
-  },
-  {
-   "id": "BX-C008",
-   "u": "BX",
-   "kind": "FC",
-   "src": "단서",
-   "f": "임상",
-   "q": "26 새 그래프(Fig. 2)에서 Others로 묶인 증상들의 공통점",
-   "ans": "all reversible(모두 가역적)",
-   "why": "Others = altered sensation on the biopsy site · avoiding activities and solid foods · having liquid foods post biopsy이고 슬라이드 글이 all of which were reversible이다. p.3 표(부위별 점수)와 달리 날짜별 환자 %를 보인 그림.",
-   "p": "4",
-   "pr": "중",
-   "jb": [],
-   "yrs": "",
-   "tags": [
-    "Fig. 2 — Oral complications/symptoms post biopsy from days 1-7 (%)"
-   ],
-   "hot": false,
-   "fig": [
-    {
-     "k": "c:BX-4a",
-     "cap": "도식 · Fig. 2 — Oral complications/symptoms post biopsy from days 1-7 (%) (p.4)"
-    }
-   ]
-  },
-  {
-   "id": "BX-C009",
-   "u": "BX",
-   "kind": "FC",
-   "src": "단서",
-   "f": "정의",
-   "q": "구강조직검사의 종류 4가지",
-   "ans": "절개 생검 · 절제 생검 · 동결절편 검사 · 세포진단검사",
-   "why": "p.5 분류는 넷이고 강의 순서는 여섯(절개 · 절제 · FNAB · Smear · Punch · Frozen)이다. Punch는 분류에 따로 없다.",
-   "p": "5",
-   "pr": "중",
-   "jb": [],
-   "yrs": "",
-   "tags": [
-    "구강조직검사의 종류 4"
-   ],
-   "hot": false
-  },
-  {
-   "id": "BX-C010",
-   "u": "BX",
-   "kind": "FC",
-   "src": "단서",
-   "f": "정의",
-   "q": "세포진단검사(cytology)에 속하는 두 검사",
-   "ans": "흡인 생검(aspiration biopsy; FNAB) · 탈락세포검사(exfoliative cytology; Smear)",
-   "why": "필기상 접근하기 어려운 부위는 흡인생검, 간편하게 검사하려면 exfoliative로 나뉜다. 절개 · 절제 · 동결절편은 조직을 보는 검사.",
-   "p": "5",
-   "pr": "중",
-   "jb": [],
-   "yrs": "",
-   "tags": [
-    "구강조직검사의 종류 4"
    ],
    "hot": false
   },
@@ -588,52 +432,6 @@
    ]
   },
   {
-   "id": "BX-C018",
-   "u": "BX",
-   "kind": "FC",
-   "src": "단서",
-   "f": "임상",
-   "q": "생검의 금기증 3가지",
-   "ans": "매우 깊은 곳에 위치한 병소 · 복잡한 외과적 기술을 요하고 주변 구조물 손상 위험이 높은 경우 · 과도한 출혈이 예상되는 병소",
-   "why": "셋 모두 잘못 건드릴 위험이 큰 경우라 필기는 외과로 보내자고 했다. 적응증(6가지)과 개수 · 내용을 섞지 않는다.",
-   "p": "10",
-   "pr": "상",
-   "jb": [],
-   "yrs": "",
-   "tags": [
-    "생검의 금기증 3"
-   ],
-   "hot": false
-  },
-  {
-   "id": "BX-C019",
-   "u": "BX",
-   "kind": "FC",
-   "src": "단서",
-   "f": "검사",
-   "q": "한쪽은 뚫려 있고 한쪽은 metal surface여서 조직을 평평하게 눌러 시야 확보와 고정을 돕는, 주로 안검 시술에 쓰는 기구",
-   "ans": "Chalazion clamp",
-   "why": "기구 9 가운데 필기 설명이 붙은 기구다. 26에 새로 들어온 Miltex Skin Biopsy Forceps(초보자용 · 2.0~8.0 mm)와 구별.",
-   "p": "12",
-   "pr": "중",
-   "jb": [],
-   "yrs": "",
-   "tags": [
-    "Chalazion clamp"
-   ],
-   "hot": false,
-   "fig": [
-    {
-     "k": "c:BX-12b",
-     "cap": "기구·절차 · Chalazion clamp (p.12)"
-    },
-    {
-     "k": "c:BX-12c",
-     "cap": "기구·절차 · Chalazion clamp — 안검 시술 (p.12)"
-    }
-   ]
-  },
-  {
    "id": "BX-C020",
    "u": "BX",
    "kind": "FC",
@@ -754,34 +552,6 @@
    ]
   },
   {
-   "id": "BX-C025",
-   "u": "BX",
-   "kind": "FC",
-   "src": "단서",
-   "f": "검사",
-   "q": "생검 기구 9 가운데 검체를 담는 Biopsy pot에 들어 있는 것",
-   "ans": "10% formalin",
-   "why": "기구 목록 ⑧ Biopsy pot containing 10% formalin이다(슬라이드 글자는 깨져 보임). 표본의 처치(p.16)의 10% 포르말린과 같은 고정액이고 FNAB만 95% ethyl alcohol.",
-   "p": "12",
-   "pr": "하",
-   "jb": [],
-   "yrs": "",
-   "tags": [
-    "생검을 위한 기구 9"
-   ],
-   "hot": false,
-   "fig": [
-    {
-     "k": "c:BX-12b",
-     "cap": "기구·절차 · Chalazion clamp (p.12)"
-    },
-    {
-     "k": "c:BX-12a",
-     "cap": "도식 · 생검을 위한 기구 — 생검 단계 그림(Contemporary oral and maxillofacial surgery) (p.12)"
-    }
-   ]
-  },
-  {
    "id": "BX-C026",
    "u": "BX",
    "kind": "FC",
@@ -804,44 +574,6 @@
      "cap": "도식 · 절개생검(Incisional biopsy) — 절개 (p.15)"
     }
    ]
-  },
-  {
-   "id": "BX-C027",
-   "u": "BX",
-   "kind": "FC",
-   "src": "단서",
-   "f": "검사",
-   "q": "채취된 조직의 변연부에 봉합사를 다는 목적",
-   "ans": "병리의사가 조직의 위치를 파악하도록 표시 — 잔존 병소가 있으면 차후 치료에 참고",
-   "why": "절개생검 5단계 변연부의 표시(필요시)다. 4단계 조직의 취급(조직겸자로 눌려 손상되지 않게)과 구별.",
-   "p": "16",
-   "pr": "중",
-   "jb": [],
-   "yrs": "",
-   "tags": [
-    "조직의 취급 · 변연부의 표시"
-   ],
-   "hot": false
-  },
-  {
-   "id": "BX-C028",
-   "u": "BX",
-   "kind": "FC",
-   "src": "단서",
-   "f": "검사",
-   "q": "생검 후 조직고정 방법(20~23년 4년 연속 기출)",
-   "ans": "표본의 약 10배 이상의 10% 포르말린에 완전히 잠기도록 한다",
-   "why": "p.16 표본의 처치의 빨간 밑줄 글 그대로다. 26 슬라이드는 '채취 즉시 혈액을 제거하고'로 시작하고, FNAB만은 95% ethyl alcohol로 고정한다.",
-   "p": "16",
-   "pr": "상",
-   "jb": [
-    "B02"
-   ],
-   "yrs": "2023·22·21·20",
-   "tags": [
-    "표본의 처치(조직 고정)"
-   ],
-   "hot": true
   },
   {
    "id": "BX-C029",
@@ -958,34 +690,6 @@
     {
      "k": "c:BX-17b",
      "cap": "기구·절차 · 절제생검(Excisional biopsy) — Surgical Tip (p.17)"
-    }
-   ]
-  },
-  {
-   "id": "BX-C034",
-   "u": "BX",
-   "kind": "FC",
-   "src": "단서",
-   "f": "임상",
-   "q": "전부 절제하면 치료되는 Small benign lesions 5가지",
-   "ans": "Irritation fibroma · Pyogenic granuloma · Mucocele · Squamous papilloma · Verruca vulgaris",
-   "why": "p.18 목록과 필기다. 절제생검(작고 양성 추정 — 행위 자체가 치료)의 대상 예.",
-   "p": "18",
-   "pr": "중",
-   "jb": [],
-   "yrs": "",
-   "tags": [
-    "Small benign lesions 5"
-   ],
-   "hot": false,
-   "fig": [
-    {
-     "k": "c:BX-18a",
-     "cap": "임상 · Small benign lesions (p.18)"
-    },
-    {
-     "k": "c:BX-18b",
-     "cap": "임상 · Small benign lesions (p.18)"
     }
    ]
   },
@@ -1244,34 +948,6 @@
    ]
   },
   {
-   "id": "BX-C044",
-   "u": "BX",
-   "kind": "FC",
-   "src": "단서",
-   "f": "수치",
-   "q": "Punch Biopsy로 얻는 Tissue cylinders의 지름",
-   "ans": "2-8mm(4-5mm*)",
-   "why": "p.21 수치다. Miltex Skin Biopsy Forceps 사진 칸(2.0~8.0 mm) · 절개생검 길이(3-6mm)와 이웃 값.",
-   "p": "21",
-   "pr": "중",
-   "jb": [],
-   "yrs": "",
-   "tags": [
-    "Punch Biopsy"
-   ],
-   "hot": false,
-   "fig": [
-    {
-     "k": "c:BX-21b",
-     "cap": "도식 · Punch Biopsy — full thickness of the mucosa (p.21)"
-    },
-    {
-     "k": "c:BX-21a",
-     "cap": "기구·절차 · Punch Biopsy — circular blade (p.21)"
-    }
-   ]
-  },
-  {
    "id": "BX-C045",
    "u": "BX",
    "kind": "FC",
@@ -1328,64 +1004,6 @@
    ]
   },
   {
-   "id": "BX-C047",
-   "u": "BX",
-   "kind": "FC",
-   "src": "단서",
-   "f": "정의",
-   "q": "이 강의 슬라이드(p.24)의 의뢰서 기재사항 8가지",
-   "ans": "과거검사유무 · 과거 검사 병리번호 · 채취부위 · 수술명 · 수술소견 · 병력 및 임상소견 · 임상진단 · 감염성 질환 이환 여부",
-   "why": "19년 기출(의뢰서에 꼭 들어가야 하는 정보)의 JB 답은 가운데 다섯이고, JB 해설의 학습부 옛 답이 이 여덟이다.",
-   "p": "24",
-   "pr": "상",
-   "jb": [
-    "REQ:Q01"
-   ],
-   "yrs": "",
-   "tags": [
-    "의뢰서 기재사항 8"
-   ],
-   "hot": false,
-   "fig": [
-    {
-     "k": "c:BX-24a",
-     "cap": "도식 · 구강병리검사의뢰서(P-90) (p.24)"
-    },
-    {
-     "k": "c:BX-36a",
-     "cap": "도식 · 구강병리검사의뢰서(P-90) 작성 예 (p.36)"
-    }
-   ]
-  },
-  {
-   "id": "BX-C048",
-   "u": "BX",
-   "kind": "FC",
-   "src": "단서",
-   "f": "검사",
-   "q": "의뢰서의 감염성 질환 이환 여부 칸에 적힌 항목",
-   "ans": "HIV, TB, HBV, HCV · VDRL · CJD",
-   "why": "VDRL = Venereal Disease Research Laboratory test, CJD = Creutzfeldt-Jakob disease다. 뒤의 둘이 빠지기 쉬운 자리.",
-   "p": "24",
-   "pr": "중",
-   "jb": [],
-   "yrs": "",
-   "tags": [
-    "감염성 질환 이환 여부"
-   ],
-   "hot": false,
-   "fig": [
-    {
-     "k": "c:BX-24a",
-     "cap": "도식 · 구강병리검사의뢰서(P-90) (p.24)"
-    },
-    {
-     "k": "c:BX-24b",
-     "cap": "도식 · 감염성 질환 이환 여부 (p.24)"
-    }
-   ]
-  },
-  {
    "id": "BX-C049",
    "u": "BX",
    "kind": "FC",
@@ -1420,30 +1038,6 @@
     "Information to accompany oral biopsies 9"
    ],
    "hot": false
-  },
-  {
-   "id": "BX-C051",
-   "u": "BX",
-   "kind": "FC",
-   "src": "단서",
-   "f": "정의",
-   "q": "구강병리과에서 하는 일 3단계",
-   "ans": "(1) 육안검사(Gross examination) (2) 슬라이드 제작 (3) 판독",
-   "why": "p.26-35의 뼈대다. 26 슬라이드에서 (3) 판독 제목이 생겼고, 염색 네 묶음(H&E · 특수 · 면역조직화학 · 면역형광)은 슬라이드 제작의 염색 단계에서 이어진다.",
-   "p": "26-35",
-   "pr": "중",
-   "jb": [],
-   "yrs": "",
-   "tags": [
-    "판독"
-   ],
-   "hot": false,
-   "fig": [
-    {
-     "k": "c:BX-35a",
-     "cap": "기구·절차 · (3) 판독 (p.35)"
-    }
-   ]
   },
   {
    "id": "BX-C052",
@@ -1498,34 +1092,6 @@
     {
      "k": "c:BX-27c",
      "cap": "기구·절차 · 육안검사(Gross examination) (p.27)"
-    }
-   ]
-  },
-  {
-   "id": "BX-C054",
-   "u": "BX",
-   "kind": "FC",
-   "src": "단서",
-   "f": "검사",
-   "q": "슬라이드 제작 순서",
-   "ans": "수세 → 파라핀 포매 및 파라핀 블록 제작 → 조직 절편 제작 → 염색(H&E) → 봉입(Mounting)",
-   "why": "필기: Tissue processor로 수분을 날리고, 절편의 파라핀은 staining 전에 incubator에서 녹여 제거한다. 봉입이 마지막.",
-   "p": "28-30",
-   "pr": "중",
-   "jb": [],
-   "yrs": "",
-   "tags": [
-    "슬라이드 제작"
-   ],
-   "hot": false,
-   "fig": [
-    {
-     "k": "c:BX-28a",
-     "cap": "기구·절차 · 슬라이드 제작 — 수세 (p.28)"
-    },
-    {
-     "k": "c:BX-28b",
-     "cap": "기구·절차 · 슬라이드 제작 — 파라핀 포매 및 파라핀 블록 제작 (p.28)"
     }
    ]
   },
@@ -1586,133 +1152,6 @@
    ]
   },
   {
-   "id": "BX-C057",
-   "u": "BX",
-   "kind": "FC",
-   "src": "단서",
-   "f": "검사",
-   "q": "glycogen, candidal hyphae 염색법(24년 기출)",
-   "ans": "PAS(Periodic acid-Schiff)",
-   "why": "필기: 당성분을 잘 염색시키는 방식이라 당단백질이 풍부한 candida hyphae 확인에 많이 쓴다. Fungus ball을 보는 GMS와 맞바꾸지 않는다.",
-   "p": "32",
-   "pr": "상",
-   "jb": [
-    "B01",
-    "B03"
-   ],
-   "yrs": "2024·23",
-   "tags": [
-    "PAS (Periodic acid-Schiff)"
-   ],
-   "hot": false,
-   "fig": [
-    {
-     "k": "c:BX-32b",
-     "cap": "조직 · PAS(Periodic acid-Schiff) (p.32)"
-    }
-   ]
-  },
-  {
-   "id": "BX-C058",
-   "u": "BX",
-   "kind": "FC",
-   "src": "단서",
-   "f": "검사",
-   "q": "mucin 염색법(24년 기출)",
-   "ans": "Mucicarmine",
-   "why": "필기: Mucin 성분이 포함되었는지 보는 염색. 당성분 · candida hyphae를 보는 PAS와 한 문제에 짝으로 나왔다.",
-   "p": "32",
-   "pr": "상",
-   "jb": [
-    "B01",
-    "B03"
-   ],
-   "yrs": "2024·23",
-   "tags": [
-    "Mucicarmine"
-   ],
-   "hot": false,
-   "fig": [
-    {
-     "k": "c:BX-32c",
-     "cap": "조직 · Mucicarmine (p.32)"
-    }
-   ]
-  },
-  {
-   "id": "BX-C059",
-   "u": "BX",
-   "kind": "FC",
-   "src": "단서",
-   "f": "검사",
-   "q": "Fungus ball을 보기 좋은 특수염색(필기)",
-   "ans": "GMS(Gomori Methenamin Silver)",
-   "why": "26 필기의 말은 Fungus ball이고 JB 답은 'fungal hyphae 보기 위한 염색법'이다. candida hyphae 확인에 많이 쓴다고 적힌 것은 PAS.",
-   "p": "32",
-   "pr": "상",
-   "jb": [
-    "B03"
-   ],
-   "yrs": "2023",
-   "tags": [
-    "GMS (Gomori Methenamin Silver)"
-   ],
-   "hot": false,
-   "fig": [
-    {
-     "k": "c:BX-32d",
-     "cap": "조직 · GMS(Gomori Methenamin Silver) (p.32)"
-    }
-   ]
-  },
-  {
-   "id": "BX-C060",
-   "u": "BX",
-   "kind": "FC",
-   "src": "단서",
-   "f": "검사",
-   "q": "특수염색 4가지 가운데 슬라이드 제목에 이름만 있고 사진 · 필기가 없는 것",
-   "ans": "AFB(Acid-fast Bacillus)",
-   "why": "p.32 사진 네 칸은 H&E · PAS · Mucicarmine · GMS다. JB 답은 '결핵균 관찰'이지만 그 근거는 이 강의가 아니라 감염성 구강점막질환 강의의 항산성 염색 쪽.",
-   "p": "32",
-   "pr": "상",
-   "jb": [
-    "B03"
-   ],
-   "yrs": "2023",
-   "tags": [
-    "AFB (Acid-fast Bacillus)"
-   ],
-   "hot": false
-  },
-  {
-   "id": "BX-C061",
-   "u": "BX",
-   "kind": "FC",
-   "src": "단서",
-   "f": "검사",
-   "q": "특수염색(Special stains) 4가지",
-   "ans": "PAS(Periodic acid-Schiff) · Mucicarmine · GMS(Gomori Methenamin Silver) · AFB(Acid-fast Bacillus)",
-   "why": "23년 '하나 적고 목적 쓰기' · 24년 '보는 것 → 염색 이름'으로 2년 연속 나온 쪽이다. Cytokeratin · Vimentin은 면역조직화학 표지자라 이 목록이 아니다.",
-   "p": "32",
-   "pr": "상",
-   "jb": [
-    "B01",
-    "B03"
-   ],
-   "yrs": "2024·23",
-   "tags": [
-    "PAS (Periodic acid-Schiff)"
-   ],
-   "hot": false,
-   "fig": [
-    {
-     "k": "c:BX-32b",
-     "cap": "조직 · PAS(Periodic acid-Schiff) (p.32)"
-    }
-   ]
-  },
-  {
    "id": "BX-C062",
    "u": "BX",
    "kind": "FC",
@@ -1737,36 +1176,6 @@
     {
      "k": "c:BX-33b",
      "cap": "기구·절차 · 면역조직화학염색(Immunohistochemical stains) (p.33)"
-    }
-   ]
-  },
-  {
-   "id": "BX-C063",
-   "u": "BX",
-   "kind": "FC",
-   "src": "단서",
-   "f": "검사",
-   "q": "면역형광염색법으로 감별해야 하는 질환 4가지(23년 기출)",
-   "ans": "pemphigus, pemphigoid, chronic ulcerative stomatitis, lichen planus",
-   "why": "p.34 면역형광 네 칸 그대로다. 필기상 면역형광은 주로 자가면역질환류의 감별진단에 쓴다.",
-   "p": "34",
-   "pr": "상",
-   "jb": [
-    "B04"
-   ],
-   "yrs": "2023",
-   "tags": [
-    "Immunofluorescence (면역형광)"
-   ],
-   "hot": false,
-   "fig": [
-    {
-     "k": "c:BX-34a",
-     "cap": "면역형광 · Pemphigus (Ig G/M & C3) (p.34)"
-    },
-    {
-     "k": "c:BX-34b",
-     "cap": "면역형광 · Pemphigoid (IgG & C3) (p.34)"
     }
    ]
   },
@@ -1887,92 +1296,6 @@
     {
      "k": "c:BX-34b",
      "cap": "면역형광 · Pemphigoid (IgG & C3) (p.34)"
-    }
-   ]
-  },
-  {
-   "id": "BX-C068",
-   "u": "BX",
-   "kind": "FC",
-   "src": "단서",
-   "f": "수치",
-   "q": "외부수탁검사에서 검체 도착 및 수납 완료 후 육안 검사 · 슬라이드 제작 · 현미경 검사에 걸리는 기간",
-   "ans": "2~7일 가량",
-   "why": "누리집 표의 수치다. 기산점이 검체 도착 및 수납 완료 뒤라는 점까지 외운다.",
-   "p": "38",
-   "pr": "중",
-   "jb": [],
-   "yrs": "",
-   "tags": [
-    "외부수탁검사"
-   ],
-   "hot": false,
-   "fig": [
-    {
-     "k": "c:BX-39a",
-     "cap": "도식 · 수탁검사의뢰서(P-90) (p.39)"
-    },
-    {
-     "k": "c:BX-39b",
-     "cap": "기구·절차 · 외부수탁검사 — 고정액병 (p.39)"
-    }
-   ]
-  },
-  {
-   "id": "BX-C069",
-   "u": "BX",
-   "kind": "FC",
-   "src": "단서",
-   "f": "검사",
-   "q": "수탁검사에서 1차 현미경 검사로 진단이 어려울 때 추가하는 검사 2가지",
-   "ans": "면역조직화학 염색(immunohistochemical staining) · 특수염색(special staining)",
-   "why": "누리집 '추가 검사' 칸이다. 면역형광은 이 칸에 적혀 있지 않다 — 검사항목 및 검사료 안내는 fax로 통지.",
-   "p": "38",
-   "pr": "중",
-   "jb": [],
-   "yrs": "",
-   "tags": [
-    "외부수탁검사"
-   ],
-   "hot": false,
-   "fig": [
-    {
-     "k": "c:BX-39b",
-     "cap": "기구·절차 · 외부수탁검사 — 고정액병 (p.39)"
-    },
-    {
-     "k": "c:BX-39a",
-     "cap": "도식 · 수탁검사의뢰서(P-90) (p.39)"
-    }
-   ]
-  },
-  {
-   "id": "BX-C070",
-   "u": "BX",
-   "kind": "FC",
-   "src": "단서",
-   "f": "검사",
-   "q": "수탁검사를 의뢰할 때 생검 검체를 바로 고정하는 고정액",
-   "ans": "10% 포르말린(포름알데히드)",
-   "why": "p.16 표본의 처치 · p.12 Biopsy pot과 같은 고정액이다. 고정액병에는 환자의 이름, 나이, 성별 등을 표시한다.",
-   "p": "38",
-   "pr": "중",
-   "jb": [
-    "B02"
-   ],
-   "yrs": "2023·22·21·20",
-   "tags": [
-    "외부수탁검사"
-   ],
-   "hot": false,
-   "fig": [
-    {
-     "k": "c:BX-39b",
-     "cap": "기구·절차 · 외부수탁검사 — 고정액병 (p.39)"
-    },
-    {
-     "k": "c:BX-39a",
-     "cap": "도식 · 수탁검사의뢰서(P-90) (p.39)"
     }
    ]
   },
@@ -2561,29 +1884,6 @@
    ]
   },
   {
-   "id": "BX-L25",
-   "u": "BX",
-   "kind": "FC",
-   "src": "병소",
-   "q": "판독\n— 무엇 · 언제 · 방법·수치 · 주의를 말해 보세요.",
-   "ans": "무엇: 구강병리과에서 하는 일 (3) — 26에서 제목이 생긴 쪽\n방법·수치: 다인용 현미경 진단실(사진 · 필기 없음)\n🔑 하는 일 (3) · 다인용 현미경 진단실",
-   "why": "감별 — 하는 일 3 = ① 육안검사 ② 슬라이드 제작 ③ 판독",
-   "p": "35",
-   "pr": "중",
-   "jb": [],
-   "yrs": "",
-   "tags": [
-    "⑤ 구강병리과에서 하는 일 — 육안검사 → 슬라이드 제작 → 염색 4 → 판독"
-   ],
-   "hot": false,
-   "fig": [
-    {
-     "k": "c:BX-35a",
-     "cap": "기구·절차 · (3) 판독 (p.35)"
-    }
-   ]
-  },
-  {
    "id": "BX-L26",
    "u": "BX",
    "kind": "FC",
@@ -2823,56 +2123,6 @@
    "hot": false
   },
   {
-   "id": "PIC-BX-31a",
-   "u": "BX",
-   "kind": "FC",
-   "src": "사진",
-   "f": "조직",
-   "q": "네 조직 사진의 염색은?",
-   "pic": [
-    "c:BX-31a"
-   ],
-   "ans": "1. 기본염색 (H&E) — Hematoxylin & Eosin\n🔑 기본염색 · Hematoxylin & Eosin · HE stain",
-   "why": "H&E (Hematoxylin & Eosin) 감별 — 특수염색 4(PAS · Mucicarmine · GMS · AFB)에 들지 않음",
-   "fig": [
-    {
-     "k": "BX-31",
-     "cap": "슬라이드 전체 (p.31)"
-    }
-   ],
-   "p": "31",
-   "pr": "중",
-   "jb": [],
-   "yrs": "",
-   "tags": [],
-   "hot": false
-  },
-  {
-   "id": "PIC-BX-32a",
-   "u": "BX",
-   "kind": "FC",
-   "src": "사진",
-   "f": "조직",
-   "q": "이 조직 사진의 염색은?",
-   "pic": [
-    "c:BX-32a"
-   ],
-   "ans": "H&E(Hematoxylin & Eosin) — 기본염색\n🔑 기본염색 · Hematoxylin & Eosin · HE stain",
-   "why": "H&E (Hematoxylin & Eosin) 감별 — 특수염색 4(PAS · Mucicarmine · GMS · AFB)에 들지 않음",
-   "fig": [
-    {
-     "k": "BX-32",
-     "cap": "슬라이드 전체 (p.32)"
-    }
-   ],
-   "p": "32",
-   "pr": "중",
-   "jb": [],
-   "yrs": "",
-   "tags": [],
-   "hot": false
-  },
-  {
    "id": "PIC-BX-32b",
    "u": "BX",
    "kind": "FC",
@@ -2977,114 +2227,6 @@
    "pr": "중",
    "jb": [],
    "yrs": "",
-   "tags": [],
-   "hot": false
-  },
-  {
-   "id": "PIC-BX-34a",
-   "u": "BX",
-   "kind": "FC",
-   "src": "사진",
-   "f": "면역형광",
-   "q": "이 면역형광 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:BX-34a"
-   ],
-   "ans": "**Pemphigus (Ig G/M & C3)**\n볼 것: 주로 자가면역질환류의 감별진단에 사용\n🔑 자가면역질환 감별진단 · Ig G/M & C3 · Fibrinogen · 감별 질환 4",
-   "why": "Immunofluorescence (면역형광) 감별 — C3가 함께 = Pemphigus · Pemphigoid / IgG만 = Chronic ulcerative stomatitis / Fibrinogen = Lichen planus",
-   "fig": [
-    {
-     "k": "BX-34",
-     "cap": "슬라이드 전체 (p.34)"
-    }
-   ],
-   "p": "34",
-   "pr": "상",
-   "jb": [
-    "B04"
-   ],
-   "yrs": "2023",
-   "tags": [],
-   "hot": false
-  },
-  {
-   "id": "PIC-BX-34b",
-   "u": "BX",
-   "kind": "FC",
-   "src": "사진",
-   "f": "면역형광",
-   "q": "이 면역형광 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:BX-34b"
-   ],
-   "ans": "**Pemphigoid (IgG & C3)**\n볼 것: Basement membrane을 파괴시키는 pemphigoid\n🔑 자가면역질환 감별진단 · Ig G/M & C3 · Fibrinogen · 감별 질환 4",
-   "why": "Immunofluorescence (면역형광) 감별 — C3가 함께 = Pemphigus · Pemphigoid / IgG만 = Chronic ulcerative stomatitis / Fibrinogen = Lichen planus",
-   "fig": [
-    {
-     "k": "BX-34",
-     "cap": "슬라이드 전체 (p.34)"
-    }
-   ],
-   "p": "34",
-   "pr": "상",
-   "jb": [
-    "B04"
-   ],
-   "yrs": "2023",
-   "tags": [],
-   "hot": false
-  },
-  {
-   "id": "PIC-BX-34c",
-   "u": "BX",
-   "kind": "FC",
-   "src": "사진",
-   "f": "면역형광",
-   "q": "이 면역형광 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:BX-34c"
-   ],
-   "ans": "**Chronic ulcerative stomatitis (IgG)**\n🔑 자가면역질환 감별진단 · Ig G/M & C3 · Fibrinogen · 감별 질환 4",
-   "why": "Immunofluorescence (면역형광) 감별 — C3가 함께 = Pemphigus · Pemphigoid / IgG만 = Chronic ulcerative stomatitis / Fibrinogen = Lichen planus",
-   "fig": [
-    {
-     "k": "BX-34",
-     "cap": "슬라이드 전체 (p.34)"
-    }
-   ],
-   "p": "34",
-   "pr": "상",
-   "jb": [
-    "B04"
-   ],
-   "yrs": "2023",
-   "tags": [],
-   "hot": false
-  },
-  {
-   "id": "PIC-BX-34d",
-   "u": "BX",
-   "kind": "FC",
-   "src": "사진",
-   "f": "면역형광",
-   "q": "이 면역형광 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:BX-34d"
-   ],
-   "ans": "**Lichen planus (Fibrinogen)**\n🔑 자가면역질환 감별진단 · Ig G/M & C3 · Fibrinogen · 감별 질환 4",
-   "why": "Immunofluorescence (면역형광) 감별 — C3가 함께 = Pemphigus · Pemphigoid / IgG만 = Chronic ulcerative stomatitis / Fibrinogen = Lichen planus",
-   "fig": [
-    {
-     "k": "BX-34",
-     "cap": "슬라이드 전체 (p.34)"
-    }
-   ],
-   "p": "34",
-   "pr": "상",
-   "jb": [
-    "B04"
-   ],
-   "yrs": "2023",
    "tags": [],
    "hot": false
   },
@@ -3341,7 +2483,7 @@
     ]
    },
    "q": "그림의 ①~④는 기본염색과 특수염색으로 본 조직 사진이다. 각 사진의 염색 이름을 쓰시오(⑤~⑨는 제목·필기 가림).",
-   "ans": "염색 이름 — ① H&E\n② PAS\n③ Mucicarmine\n④ GMS\n⑤\n⑥\n⑦\n⑧\n⑨ (가림 — 제목 \"Periodic acid-Schiff (PAS), Mucicarmine, Gomori Methenamin Silver (GMS) , Acid-fast Bacillus (AFB)\"와 필기) (p.32)",
+   "ans": "염색 이름 — ① H&E\n② PAS\n③ Mucicarmine\n④ GMS\n⑤~⑨ 가림 — 제목 \"Periodic acid-Schiff (PAS), Mucicarmine, Gomori Methenamin Silver (GMS) , Acid-fast Bacillus (AFB)\"와 필기(PAS = 당성분 · candida hyphae / Mucicarmine = Mucin 성분 / GMS = Fungus ball) (p.32)",
    "tags": []
   },
   {
@@ -3832,23 +2974,6 @@
    "tags": []
   },
   {
-   "id": "BX-P033",
-   "u": "BX",
-   "src": "예상",
-   "p": "3",
-   "pr": "상",
-   "jb": [
-    "B05"
-   ],
-   "yrs": "2025",
-   "hot": false,
-   "basis": "새 문항 대비 · 직전 해 새 문항 쪽 같은 표 다른 칸 · 교수 형식(단답) — 직전 해 새 문항 쪽 같은 표 다른 칸 · 윤혜정 프로필: 새 문항 = 도입부 표+필기 결론(p.3)",
-   "kind": "FC",
-   "q": "구강 점막 생검 후 통증(median pain score)은 가장 낮게 조사되었지만 종창(median swelling)은 크게 나타난 부위를 쓰고, 그 부위의 median pain score와 median swelling 값을 쓰시오.",
-   "ans": "부위 = Tongue (p.3)\nmedian pain = 0.3 (0-5.0) (p.3)\nmedian swelling = 3.0 (0-6.4)(괄호 범위 판독 불확실) (p.3)\n⚠ 함정: pain 최고는 Floor of mouth 2.4 — Tongue와 맞바꾸지 않기 · Tongue는 능숙하지 않으면 biopsy 부담 — buccal mucosa, gingiva는 pain 및 swelling이 낮아 부담없이 biopsy",
-   "tags": []
-  },
-  {
    "id": "REQ-JQ01",
    "u": "REQ",
    "kind": "FC",
@@ -3951,88 +3076,6 @@
    ]
   },
   {
-   "id": "REQ-C001",
-   "u": "REQ",
-   "kind": "FC",
-   "src": "단서",
-   "f": "정의",
-   "q": "의뢰서 본문에 차례로 놓인, 최종진단에 필요한 다섯 칸",
-   "ans": "채취부위 · 수술명 · 수술소견 · 병력 및 임상소견 · 임상진단",
-   "why": "19년 기출의 답(p.4 목록 그대로). 과거조직검사여부 · 번호와 감염성 질환 이환 여부는 본문이 아니라 머리 칸 · 맨 아래 칸이다.",
-   "p": "4",
-   "pr": "상",
-   "jb": [
-    "Q01"
-   ],
-   "yrs": "2019",
-   "tags": [
-    "최종진단에 필요한 필수 임상 정보 5가지"
-   ],
-   "hot": false,
-   "fig": [
-    {
-     "k": "c:REQ-4a",
-     "cap": "도식 · 구강병리검사 의뢰서 양식 — 최종진단에 필요한 필수 임상 정보 (p.4)"
-    }
-   ]
-  },
-  {
-   "id": "REQ-C002",
-   "u": "REQ",
-   "kind": "FC",
-   "src": "단서",
-   "f": "정의",
-   "q": "조직학적 정보 외에 임상 정보 다섯 칸이 필요한 까닭",
-   "ans": "일부 질환은 임상 및 영상진단이 종합되어야 최종진단을 내릴 수 있어서",
-   "why": "26 필기 p.4의 풀이다. 조직 소견만으로는 최종진단이 안 되는 질환이 있다는 것이 다섯 칸의 취지.",
-   "p": "4",
-   "pr": "중",
-   "jb": [
-    "Q01"
-   ],
-   "yrs": "2019",
-   "tags": [
-    "최종진단에 필요한 필수 임상 정보 5가지"
-   ],
-   "hot": false,
-   "fig": [
-    {
-     "k": "c:REQ-4a",
-     "cap": "도식 · 구강병리검사 의뢰서 양식 — 최종진단에 필요한 필수 임상 정보 (p.4)"
-    }
-   ]
-  },
-  {
-   "id": "REQ-C003",
-   "u": "REQ",
-   "kind": "FC",
-   "src": "단서",
-   "f": "정의",
-   "q": "옛 학습부 답 8가지에서 필수 다섯 칸에 더해진 세 가지",
-   "ans": "과거검사유무 · 과거 검사 병리번호 · 감염성 질환 이환 여부",
-   "why": "JB 해설의 8가지 답이며 세 칸은 의뢰서 머리 칸과 맨 아래 칸(p.3)에 있다. 본문 다섯 칸과 섞지 않는다.",
-   "p": "3",
-   "pr": "상",
-   "jb": [
-    "Q01"
-   ],
-   "yrs": "2019",
-   "tags": [
-    "구강병리검사 의뢰서(P-90) 머리 칸 · 맨 아래 칸"
-   ],
-   "hot": false,
-   "fig": [
-    {
-     "k": "c:REQ-3a",
-     "cap": "도식 · 구강병리검사 의뢰서(P-90) 머리 칸 (p.3)"
-    },
-    {
-     "k": "c:REQ-4b",
-     "cap": "도식 · 구강병리검사 의뢰서(P-90) 맨 아래 칸 — 감염성 질환 이환 여부 (p.4)"
-    }
-   ]
-  },
-  {
    "id": "REQ-C004",
    "u": "REQ",
    "kind": "FC",
@@ -4057,34 +3100,6 @@
     {
      "k": "c:REQ-4b",
      "cap": "도식 · 구강병리검사 의뢰서(P-90) 맨 아래 칸 — 감염성 질환 이환 여부 (p.4)"
-    }
-   ]
-  },
-  {
-   "id": "REQ-C005",
-   "u": "REQ",
-   "kind": "FC",
-   "src": "단서",
-   "f": "검사",
-   "q": "예시 의뢰서 5장에서 가장 자주 빠진 머리 칸",
-   "ans": "과거조직검사여부(3장 — p.14-16)",
-   "why": "병력도 3장(p.13-15)에서 빠졌지만 그것은 본문 칸이다. p.17은 여부는 표시하고 과거조직검사번호가 빠졌다.",
-   "p": "12-17",
-   "pr": "중",
-   "jb": [],
-   "yrs": "",
-   "tags": [
-    "의뢰서 예시 5장 — 누락된 정보"
-   ],
-   "hot": false,
-   "fig": [
-    {
-     "k": "c:REQ-13a",
-     "cap": "도식 · 구강병리검사 의뢰서 예시 — 누락된 정보 (p.13)"
-    },
-    {
-     "k": "c:REQ-14a",
-     "cap": "도식 · 구강병리검사 의뢰서 예시 — 누락된 정보 (p.14)"
     }
    ]
   },
@@ -4305,24 +3320,6 @@
    "hot": false
   },
   {
-   "id": "REQ-C018",
-   "u": "REQ",
-   "kind": "FC",
-   "src": "단서",
-   "f": "임상",
-   "q": "촉진 소견으로 적는 네 가지 용어",
-   "ans": "유동성(가동성) · 경결감 · 파동성 · 맥동성",
-   "why": "표면 용어(smooth · papillary 혹은 verrucous · lobulated)와 섞지 않는다.",
-   "p": "10",
-   "pr": "하",
-   "jb": [],
-   "yrs": "",
-   "tags": [
-    "병력 및 임상소견"
-   ],
-   "hot": false
-  },
-  {
    "id": "REQ-C019",
    "u": "REQ",
    "kind": "FC",
@@ -4526,90 +3523,6 @@
     {
      "k": "c:REQ-21b",
      "cap": "도식 · 암 환자 결과보고서(조직병리 검사 보고서) (p.21)"
-    }
-   ]
-  },
-  {
-   "id": "REQ-C027",
-   "u": "REQ",
-   "kind": "FC",
-   "src": "단서",
-   "f": "수치",
-   "q": "p.21 하악 SCC 보고서의 병기 표기",
-   "ans": "pT4aN0cM0: Stage IVA",
-   "why": "regional lymph nodes는 no metastasis in all 26, underlying bone 침범은 present로 적혀 있다.",
-   "p": "21",
-   "pr": "하",
-   "jb": [],
-   "yrs": "",
-   "tags": [
-    "암 환자 결과보고서 — 진단 칸 8항목"
-   ],
-   "hot": false,
-   "fig": [
-    {
-     "k": "c:REQ-21a",
-     "cap": "도식 · 암 환자 결과보고서 — 진단 칸 (p.21)"
-    },
-    {
-     "k": "c:REQ-21b",
-     "cap": "도식 · 암 환자 결과보고서(조직병리 검사 보고서) (p.21)"
-    }
-   ]
-  },
-  {
-   "id": "REQ-C028",
-   "u": "REQ",
-   "kind": "FC",
-   "src": "단서",
-   "f": "검사",
-   "q": "의뢰서 작성 실습에서 줄을 그어 쓰지 않는 칸",
-   "ans": "3. 수술소견과 4.의 병력 및",
-   "why": "실습은 채취부위 · 수술명 · 임상소견(영상소견 포함) · 임상진단 네 칸만 쓴다(p.23).",
-   "p": "23",
-   "pr": "중",
-   "jb": [],
-   "yrs": "",
-   "tags": [
-    "의뢰서 작성 실습 — 네 칸"
-   ],
-   "hot": false,
-   "fig": [
-    {
-     "k": "c:REQ-24a",
-     "cap": "임상 · 의뢰서 작성 실습 증례 — 1. (p.24)"
-    },
-    {
-     "k": "c:REQ-25a",
-     "cap": "영상 · 의뢰서 작성 실습 증례 — 방사선 영상 (p.25)"
-    }
-   ]
-  },
-  {
-   "id": "REQ-C029",
-   "u": "REQ",
-   "kind": "FC",
-   "src": "단서",
-   "f": "검사",
-   "q": "실습 쪽에서 4번 칸 이름에 덧붙은 말",
-   "ans": "(영상소견 포함)",
-   "why": "필수 5(p.4)는 병력 및 임상소견, 실습(p.23)은 병력 및 임상소견(영상소견 포함)이다.",
-   "p": "23",
-   "pr": "하",
-   "jb": [],
-   "yrs": "",
-   "tags": [
-    "의뢰서 작성 실습 — 네 칸"
-   ],
-   "hot": false,
-   "fig": [
-    {
-     "k": "c:REQ-24a",
-     "cap": "임상 · 의뢰서 작성 실습 증례 — 1. (p.24)"
-    },
-    {
-     "k": "c:REQ-25a",
-     "cap": "영상 · 의뢰서 작성 실습 증례 — 방사선 영상 (p.25)"
     }
    ]
   },
@@ -6271,36 +5184,6 @@
    ]
   },
   {
-   "id": "IMM-C012",
-   "u": "IMM",
-   "kind": "FC",
-   "src": "단서",
-   "f": "조직",
-   "q": "면역형광에서 섬유소원(fibrinogen)이 기저막을 따라 침착하고 결합조직 방향으로 수직확장(shaggy pattern) · 항체는 음성",
-   "ans": "편평태선(Lichen planus)",
-   "why": "점막 유천포창은 IgG · C3가 매끈한 선(smooth & linear), 만성 궤양성 구내염은 핵에 IgG 항체가 보인다.",
-   "p": "19",
-   "pr": "상",
-   "jb": [
-    "BX:B04"
-   ],
-   "yrs": "",
-   "tags": [
-    "Lichen planus — reticular"
-   ],
-   "hot": false,
-   "fig": [
-    {
-     "k": "c:IMM-17a",
-     "cap": "조직 · 편평태선 — 망상형(Lichen planus, reticular) (p.17)"
-    },
-    {
-     "k": "c:IMM-17b",
-     "cap": "조직 · 편평태선 — 망상형(Lichen planus, reticular) (p.17)"
-    }
-   ]
-  },
-  {
    "id": "IMM-C013",
    "u": "IMM",
    "kind": "FC",
@@ -6445,36 +5328,6 @@
    ]
   },
   {
-   "id": "IMM-C018",
-   "u": "IMM",
-   "kind": "FC",
-   "src": "단서",
-   "f": "정의",
-   "q": "태선양 접촉반응의 과민반응 유형",
-   "ans": "제4형 과민반응-만성(치과수복물, 특히 아말감에 대한)",
-   "why": "서술 답의 첫 줄(정의)이다. Angioedema는 IgE-mediated Type I.",
-   "p": "20",
-   "pr": "상",
-   "jb": [
-    "I02"
-   ],
-   "yrs": "2025·24·23",
-   "tags": [
-    "Lichenoid contact reaction"
-   ],
-   "hot": true,
-   "fig": [
-    {
-     "k": "c:IMM-20a",
-     "cap": "임상 · 태선양 접촉반응(Lichenoid contact reaction) (p.20)"
-    },
-    {
-     "k": "c:IMM-21a",
-     "cap": "조직 · 태선양 접촉반응(Lichenoid contact reaction) (p.21)"
-    }
-   ]
-  },
-  {
    "id": "IMM-C019",
    "u": "IMM",
    "kind": "FC",
@@ -6565,36 +5418,6 @@
    ]
   },
   {
-   "id": "IMM-C022",
-   "u": "IMM",
-   "kind": "FC",
-   "src": "단서",
-   "f": "조직",
-   "q": "면역형광에서 IgG 항체가 극세포층(가시층)에 어망 형태(fishnet pattern)로 침착",
-   "ans": "보통 천포창(Pemphigus vulgaris)",
-   "why": "세포 사이가 표적이라 그물 꼴이다. 점막 유천포창은 IgG와 C3가 기저막을 따라 매끈한 선상.",
-   "p": "28",
-   "pr": "상",
-   "jb": [
-    "BX:B04"
-   ],
-   "yrs": "",
-   "tags": [
-    "Pemphigus vulgaris"
-   ],
-   "hot": false,
-   "fig": [
-    {
-     "k": "c:IMM-27a",
-     "cap": "조직 · 보통 천포창(Pemphigus vulgaris) (p.27)"
-    },
-    {
-     "k": "c:IMM-27b",
-     "cap": "조직 · 보통 천포창(Pemphigus vulgaris) (p.27)"
-    }
-   ]
-  },
-  {
    "id": "IMM-C023",
    "u": "IMM",
    "kind": "FC",
@@ -6632,34 +5455,6 @@
    "ans": "보통 천포창(Pemphigus vulgaris)",
    "why": "수포형성 기간이 짧아 미란 · 궤양으로 보인다. 점막 유천포창은 치은(박리성 치은염)이 호발 부위.",
    "p": "25",
-   "pr": "중",
-   "jb": [],
-   "yrs": "",
-   "tags": [
-    "Pemphigus vulgaris"
-   ],
-   "hot": false,
-   "fig": [
-    {
-     "k": "c:IMM-25b",
-     "cap": "임상 · 보통 천포창(Pemphigus vulgaris) (p.25)"
-    },
-    {
-     "k": "c:IMM-27a",
-     "cap": "조직 · 보통 천포창(Pemphigus vulgaris) (p.27)"
-    }
-   ]
-  },
-  {
-   "id": "IMM-C025",
-   "u": "IMM",
-   "kind": "FC",
-   "src": "단서",
-   "f": "치료",
-   "q": "보통 천포창의 치료와 치료하지 않을 때의 치사율",
-   "ans": "고용량 스테로이드 · 치사율 60~90%",
-   "why": "필기에 따르면 점막 유천포창은 천포창보다 공격성이 낮고 전신 및 국소 스테로이드를 혼합한다.",
-   "p": "28",
    "pr": "중",
    "jb": [],
    "yrs": "",
@@ -6757,64 +5552,6 @@
    ]
   },
   {
-   "id": "IMM-C029",
-   "u": "IMM",
-   "kind": "FC",
-   "src": "단서",
-   "f": "임상",
-   "q": "구강점막 병변에 더해 흉터를 남기는 안구병변(검구유착)이 있는 유천포창",
-   "ans": "반흔성 유천포창(cicatricial pemphigoid)",
-   "why": "그래서 초기(치은에 국한)에 치료해 안구병변 등으로의 진행을 막는다. 진단 요약의 Other mucosal & cutaneous lesions 줄.",
-   "p": "30",
-   "pr": "중",
-   "jb": [],
-   "yrs": "",
-   "tags": [
-    "Mucous membrane pemphigoid"
-   ],
-   "hot": false,
-   "fig": [
-    {
-     "k": "c:IMM-29b",
-     "cap": "임상 · 점막 유천포창(Mucous membrane pemphigoid) (p.29)"
-    },
-    {
-     "k": "c:IMM-30b",
-     "cap": "임상 · 반흔성 유천포창(Cicatricial pemphigoid) (p.30)"
-    }
-   ]
-  },
-  {
-   "id": "IMM-C030",
-   "u": "IMM",
-   "kind": "FC",
-   "src": "단서",
-   "f": "정의",
-   "q": "기저막 하방 결합조직의 성분에 대한 자가항체가 존재하는 질병",
-   "ans": "후천성 수포성 표피박리증(Epidermolysis bullosa acquisita)",
-   "why": "25 · 23년 기출이며 26판 JB 답이다(25판까지는 점막 유천포창). 제7형 교원질로 된 부착원섬유가 기저막의 치밀판을 하방 결합조직에 붙인다.",
-   "p": "32",
-   "pr": "상",
-   "jb": [
-    "I05"
-   ],
-   "yrs": "2025·23",
-   "tags": [
-    "Epidermolysis bullosa acquisita (EBA)"
-   ],
-   "hot": true,
-   "fig": [
-    {
-     "k": "c:IMM-32b",
-     "cap": "면역형광 · 후천성 수포성 표피박리증(Epidermolysis bullosa acquisita) (p.32)"
-    },
-    {
-     "k": "c:IMM-24a",
-     "cap": "도식 · 상피 부착 장치(Epithelial Attachment Apparatus) — 자가항체가 붙는 자리 (p.24)"
-    }
-   ]
-  },
-  {
    "id": "IMM-C031",
    "u": "IMM",
    "kind": "FC",
@@ -6857,32 +5594,6 @@
    "pr": "중",
    "jb": [],
    "yrs": "",
-   "tags": [
-    "Hereditary epidermolysis bullosa"
-   ],
-   "hot": false,
-   "fig": [
-    {
-     "k": "c:IMM-32a",
-     "cap": "도식 · 후천성 수포성 표피박리증(Epidermolysis bullosa acquisita) — 분리 위치 (p.32)"
-    }
-   ]
-  },
-  {
-   "id": "IMM-C033",
-   "u": "IMM",
-   "kind": "FC",
-   "src": "단서",
-   "f": "임상",
-   "q": "외상이나 마찰로 인해 생기고, 구강 내 수포와 손 · 팔 · 다리 병소가 유아기에 생기는 병",
-   "ans": "수포성 표피박리증(Epidermolysis bullosa)",
-   "why": "22년 옛 이재일 강의 기출이다. 유아기라는 단서는 유전성 쪽이며, 사춘기에 사라진다는 대목은 자료에 근거가 없다.",
-   "p": "32",
-   "pr": "중",
-   "jb": [
-    "N02"
-   ],
-   "yrs": "2022",
    "tags": [
     "Hereditary epidermolysis bullosa"
    ],
@@ -6980,66 +5691,6 @@
     {
      "k": "c:IMM-33b",
      "cap": "임상 · 만성 궤양성 구내염(Chronic ulcerative stomatitis) (p.33)"
-    }
-   ]
-  },
-  {
-   "id": "IMM-C037",
-   "u": "IMM",
-   "kind": "FC",
-   "src": "단서",
-   "f": "검사",
-   "q": "면역형광염색법으로 감별해야 하는 질환 4가지",
-   "ans": "pemphigus · pemphigoid · chronic ulcerative stomatitis · lichen planus",
-   "why": "Biopsy 강의 23년 기출이다. 이 강의의 꼴은 어망(IgG) · 매끈한 선(IgG, C3) · 핵(IgG) · shaggy(fibrinogen).",
-   "p": "31",
-   "pr": "상",
-   "jb": [
-    "BX:B04"
-   ],
-   "yrs": "",
-   "tags": [
-    "Chronic ulcerative stomatitis"
-   ],
-   "hot": false,
-   "fig": [
-    {
-     "k": "c:IMM-34c",
-     "cap": "면역형광 · 만성 궤양성 구내염(Chronic ulcerative stomatitis) — IgG (p.34)"
-    },
-    {
-     "k": "c:IMM-34a",
-     "cap": "조직 · 만성 궤양성 구내염(Chronic ulcerative stomatitis) (p.34)"
-    }
-   ]
-  },
-  {
-   "id": "IMM-C038",
-   "u": "IMM",
-   "kind": "FC",
-   "src": "단서",
-   "f": "정의",
-   "q": "대부분의 환자에서 촉발인자가 확인되며 그중에 감염(e.g., herpes virus, Mycoplasma pneumoniae) · 약물(e.g., antibiotics, analgesics) 등이 있는 질환",
-   "ans": "다형홍반(Erythema multiforme)",
-   "why": "25 · 24년 기출 문장이다. 헤르페스와 감별하는 것은 헤르페스모양 아프타성 궤양이고, 헤르페스가 촉발인자인 것이 다형홍반.",
-   "p": "36",
-   "pr": "상",
-   "jb": [
-    "I01"
-   ],
-   "yrs": "2025·24",
-   "tags": [
-    "Erythema multiforme"
-   ],
-   "hot": true,
-   "fig": [
-    {
-     "k": "c:IMM-37a",
-     "cap": "임상 · 다형홍반(Erythema multiforme) — 피부병소 (p.37)"
-    },
-    {
-     "k": "c:IMM-38a",
-     "cap": "조직 · 다형홍반(Erythema multiforme) (p.38)"
     }
    ]
   },
@@ -7160,36 +5811,6 @@
    ]
   },
   {
-   "id": "IMM-C043",
-   "u": "IMM",
-   "kind": "FC",
-   "src": "단서",
-   "f": "조직",
-   "q": "benign migratory glossitis에서 부전각화층과 그 하방에 축적되는 세포",
-   "ans": "호중구(neutrophil) — 먼로 미세농양(Munro microabscess)",
-   "why": "23년 빈칸 기출이다. 26 수업은 이 쪽을 넘어갔지만 출제된 쪽이다. 같은 쪽의 과부전각화증 · 혓솔질 빈칸도 대비한다.",
-   "p": "40",
-   "pr": "상",
-   "jb": [
-    "I06"
-   ],
-   "yrs": "2023",
-   "tags": [
-    "Benign migratory glossitis"
-   ],
-   "hot": false,
-   "fig": [
-    {
-     "k": "c:IMM-40a",
-     "cap": "조직 · 양성 이동성 설염(Benign migratory glossitis) (p.40)"
-    },
-    {
-     "k": "c:IMM-40b",
-     "cap": "조직 · 양성 이동성 설염(Benign migratory glossitis) (p.40)"
-    }
-   ]
-  },
-  {
    "id": "IMM-C044",
    "u": "IMM",
    "kind": "FC",
@@ -7226,34 +5847,6 @@
    "q": "동종 골수이식 뒤 공여자의 HLA 불일치로 이식된 조혈줄기세포가 환자 조직을 공격 — 구강은 편평태선과 유사한 미세한 망상형 백색 선조",
    "ans": "이식편대숙주질환(Graft-versus-host disease)",
    "why": "호발부위는 혀 · 구순점막 · 협점막이다. 편평태선과는 골수이식 병력으로 가른다.",
-   "p": "42",
-   "pr": "중",
-   "jb": [],
-   "yrs": "",
-   "tags": [
-    "Graft-versus-host disease (GVHD)"
-   ],
-   "hot": false,
-   "fig": [
-    {
-     "k": "c:IMM-42a",
-     "cap": "임상 · 이식편대숙주질환(Graft-versus-host disease, GVHD) (p.42)"
-    },
-    {
-     "k": "c:IMM-42b",
-     "cap": "임상 · 이식편대숙주질환(Graft-versus-host disease, GVHD) (p.42)"
-    }
-   ]
-  },
-  {
-   "id": "IMM-C046",
-   "u": "IMM",
-   "kind": "FC",
-   "src": "단서",
-   "f": "임상",
-   "q": "골수이식 환자의 구강에서 발생 위험도가 증가하는 두 가지",
-   "ans": "상피형성이상(epithelial dysplasia) · 편평세포암종(squamous cell carcinoma)",
-   "why": "GVHD 구강소견 쪽(p.42)의 마지막 줄이다.",
    "p": "42",
    "pr": "중",
    "jb": [],
@@ -7366,83 +5959,6 @@
    "hot": false
   },
   {
-   "id": "IMM-C052",
-   "u": "IMM",
-   "kind": "FC",
-   "src": "단서",
-   "f": "임상",
-   "q": "진단 요약에서 Past dental history가 진단의 열쇠가 되는 질환",
-   "ans": "태선양 접촉반응(lichenoid contact reaction)",
-   "why": "수복물이 원인이기 때문이다. Past medical history 줄은 종양수반 천포창 · 다형홍반 · GVHD.",
-   "p": "44",
-   "pr": "중",
-   "jb": [],
-   "yrs": "",
-   "tags": [
-    "Lichenoid contact reaction"
-   ],
-   "hot": false,
-   "fig": [
-    {
-     "k": "c:IMM-20a",
-     "cap": "임상 · 태선양 접촉반응(Lichenoid contact reaction) (p.20)"
-    },
-    {
-     "k": "c:IMM-21a",
-     "cap": "조직 · 태선양 접촉반응(Lichenoid contact reaction) (p.21)"
-    }
-   ]
-  },
-  {
-   "id": "IMM-C053",
-   "u": "IMM",
-   "kind": "FC",
-   "src": "단서",
-   "f": "임상",
-   "q": "진단 요약에서 Course of the disease(경과)로 가르는 두 질환",
-   "ans": "재발성 아프타성 구내염 · 양성 이동성 설염",
-   "why": "재발하는 경과와 매일 변하는 경과가 열쇠다. Typical histopathology 줄은 편평태선.",
-   "p": "44",
-   "pr": "중",
-   "jb": [],
-   "yrs": "",
-   "tags": [
-    "Recurrent aphthous stomatitis"
-   ],
-   "hot": false,
-   "fig": [
-    {
-     "k": "c:IMM-8a",
-     "cap": "임상 · 소아프타(Aphthous minor) (p.8)"
-    },
-    {
-     "k": "c:IMM-8b",
-     "cap": "임상 · 소아프타(Aphthous minor) (p.8)"
-    }
-   ]
-  },
-  {
-   "id": "IMM-C054",
-   "u": "IMM",
-   "kind": "FC",
-   "src": "단서",
-   "f": "임상",
-   "q": "협점막에 호발하는 thickened, white, corrugated plaque — 무증상이고 가족력이 있음",
-   "ans": "백색해면상모반(White sponge nevus)",
-   "why": "22년 단답 기출의 낱말이다. 당겼을 때 주름이 사라지면 백색부종.",
-   "p": "기출 참고",
-   "pr": "상",
-   "jb": [
-    "M05",
-    "M09"
-   ],
-   "yrs": "2025·22",
-   "tags": [
-    "White sponge nevus"
-   ],
-   "hot": false
-  },
-  {
    "id": "IMM-C055",
    "u": "IMM",
    "kind": "FC",
@@ -7483,32 +5999,6 @@
     "White sponge nevus"
    ],
    "hot": false
-  },
-  {
-   "id": "IMM-C057",
-   "u": "IMM",
-   "kind": "FC",
-   "src": "단서",
-   "f": "정의",
-   "q": "극세포층 세포내에 액체가 축적되는, 특정 인종에 흔해 질환이라기보다 정상 범주의 변형으로 보는 것",
-   "ans": "백색부종(Leukoedema)",
-   "why": "22 · 20 · 19년 단답 기출이다(문제의 극세포 아래는 오복원). 극세포 아래에 물이 차는 것은 극세포분리증으로 천포창의 특징.",
-   "p": "기출 참고",
-   "pr": "상",
-   "jb": [
-    "M06"
-   ],
-   "yrs": "2022·20·19",
-   "tags": [
-    "Leukoedema"
-   ],
-   "hot": true,
-   "fig": [
-    {
-     "k": "c:IMM-2a",
-     "cap": "임상 · 백색부종(Leukoedema) — Developmental의 예 (p.2)"
-    }
-   ]
   },
   {
    "id": "IMM-C058",
@@ -7607,27 +6097,6 @@
    "hot": false
   },
   {
-   "id": "IMM-C062",
-   "u": "IMM",
-   "kind": "FC",
-   "src": "단서",
-   "f": "정의",
-   "q": "두 개 이상의 ectodermally derived anatomic structures가 fail to develop · 솜털 같은 모발 · 땀샘 소실로 체온조절 어려움 · midfacial hypoplasia",
-   "ans": "Hypohidrotic ectodermal dysplasia",
-   "why": "25년 단답 기출 문장이다. 치아는 부분적 선천 치아결손(hypodontia)이 대부분이고 전체 무치증은 드물다.",
-   "p": "기출 참고",
-   "pr": "상",
-   "jb": [
-    "M08",
-    "M04"
-   ],
-   "yrs": "2025·24",
-   "tags": [
-    "Hypohidrotic ectodermal dysplasia"
-   ],
-   "hot": false
-  },
-  {
    "id": "IMM-C063",
    "u": "IMM",
    "kind": "FC",
@@ -7648,27 +6117,6 @@
    "hot": false
   },
   {
-   "id": "IMM-C064",
-   "u": "IMM",
-   "kind": "FC",
-   "src": "단서",
-   "f": "임상",
-   "q": "상염색체 우성 · nail이 들리고(left up & loss) palmar plantar hyperkeratosis · 구강에 thick white plaque",
-   "ans": "Pachyonychia congenita",
-   "why": "21 · 18년 단답, 25년 객관식 기출이다. dyskeratosis congenita도 nail dysplasia가 있으나 telomere 쪽 병소.",
-   "p": "기출 참고",
-   "pr": "상",
-   "jb": [
-    "M07",
-    "M11"
-   ],
-   "yrs": "2025·21·18",
-   "tags": [
-    "Pachyonychia congenita"
-   ],
-   "hot": true
-  },
-  {
    "id": "IMM-C065",
    "u": "IMM",
    "kind": "FC",
@@ -7687,56 +6135,6 @@
     "Xeroderma pigmentosum"
    ],
    "hot": false
-  },
-  {
-   "id": "IMM-C066",
-   "u": "IMM",
-   "kind": "FC",
-   "src": "단서",
-   "f": "조직",
-   "q": "중년 환자 · 주로 hard palate의 cobblestone · 조직에 corps ronds",
-   "ans": "Darier's disease",
-   "why": "25년 단답 기출의 키워드다. 조직의 acantholysis는 천포창과 유사하지만 임상은 다르다.",
-   "p": "기출 참고",
-   "pr": "상",
-   "jb": [
-    "M13"
-   ],
-   "yrs": "2025",
-   "tags": [
-    "Darier's disease"
-   ],
-   "hot": false
-  },
-  {
-   "id": "IMM-C067",
-   "u": "IMM",
-   "kind": "FC",
-   "src": "단서",
-   "f": "조직",
-   "q": "하얗게 보이는 점막 감별: Band like T cell infiltration → ( ) · 잡아당겼을 때 사라짐 → ( ) · Perinuclear condensation → ( )",
-   "ans": "Lichen planus · leukoedema · White sponge nevus",
-   "why": "다른 강의(Oral Potentially Malignant Disorder)에서 다섯 해 나온 빈칸의 세 칸이다. 세 병소의 결정 단서 하나씩.",
-   "p": "17",
-   "pr": "상",
-   "jb": [
-    "OPMD:O02"
-   ],
-   "yrs": "",
-   "tags": [
-    "Lichen planus — reticular"
-   ],
-   "hot": false,
-   "fig": [
-    {
-     "k": "c:IMM-17a",
-     "cap": "조직 · 편평태선 — 망상형(Lichen planus, reticular) (p.17)"
-    },
-    {
-     "k": "c:IMM-17b",
-     "cap": "조직 · 편평태선 — 망상형(Lichen planus, reticular) (p.17)"
-    }
-   ]
   },
   {
    "id": "IMM-L01",
@@ -8680,33 +7078,6 @@
    "hot": false
   },
   {
-   "id": "PIC-IMM-17a",
-   "u": "IMM",
-   "kind": "FC",
-   "src": "사진",
-   "f": "조직",
-   "q": "이 조직 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:IMM-17a"
-   ],
-   "ans": "**편평태선 — 망상형(Lichen planus, reticular)**\n볼 것: 과각화증(hyperkeratosis) 및 극세포증(acanthosis) · 짧고 끝이 뾰족한 상피돌기(\"saw-tooth\" rete pegs) · 림프구가 상피 하방 결합조직에 띠 모양(band-like)으로 침윤 · 시바트 소체(Civatte body)\n🔑 Wickham striae · saw-tooth rete pegs · Civatte body · fibrinogen shaggy · 양측성",
-   "why": "Lichen planus — reticular 감별 — 태선양 접촉반응 = 수복물 인접 점막에만 · 형질세포 · 심부 침윤",
-   "fig": [
-    {
-     "k": "IMM-17",
-     "cap": "슬라이드 전체 (p.17)"
-    }
-   ],
-   "p": "17",
-   "pr": "상",
-   "jb": [
-    "OPMD:O02"
-   ],
-   "yrs": "",
-   "tags": [],
-   "hot": false
-  },
-  {
    "id": "PIC-IMM-17b",
    "u": "IMM",
    "kind": "FC",
@@ -8729,31 +7100,6 @@
    "jb": [
     "OPMD:O02"
    ],
-   "yrs": "",
-   "tags": [],
-   "hot": false
-  },
-  {
-   "id": "PIC-IMM-18a",
-   "u": "IMM",
-   "kind": "FC",
-   "src": "사진",
-   "f": "조직",
-   "q": "이 조직 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:IMM-18a"
-   ],
-   "ans": "**편평태선 — 미란형(Lichen planus, erosive)**\n볼 것: 상피 위축(atrophy): 상피가 얇고 상피돌기가 없음 · 불명확한 기저막: 기저막의 액화(liquefaction), 기저세포의 공포화(vacuolation)\n🔑 붉은 미란 + 얇은 백선 · 기저막 액화 · 기저세포 공포화 · 생검 필요",
-   "why": "Lichen planus — erosive 감별 — 보통 천포창 · 점막 유천포창 · 캔디다증 · 홍반증 · 편평세포암종과 감별 / 스테로이드에 잘 반응 안 하면 만성 궤양성 구내염",
-   "fig": [
-    {
-     "k": "IMM-18",
-     "cap": "슬라이드 전체 (p.18)"
-    }
-   ],
-   "p": "18",
-   "pr": "중",
-   "jb": [],
    "yrs": "",
    "tags": [],
    "hot": false
@@ -8829,33 +7175,6 @@
     }
    ],
    "p": "20",
-   "pr": "상",
-   "jb": [
-    "I02"
-   ],
-   "yrs": "2025·24·23",
-   "tags": [],
-   "hot": true
-  },
-  {
-   "id": "PIC-IMM-21a",
-   "u": "IMM",
-   "kind": "FC",
-   "src": "사진",
-   "f": "조직",
-   "q": "이 조직 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:IMM-21a"
-   ],
-   "ans": "**태선양 접촉반응(Lichenoid contact reaction)**\n볼 것: 림프구 + 형질세포(plasma cells) 침윤 · 상피 하방 + 심부(주로 혈관 주위 perivascular) 결합조직 침윤 — 형질세포는 lymphocyte에 비해 핵이 한쪽으로 치우쳐져 있다\n🔑 아말감 · 제4형 과민반응-만성 · 인접한 점막에만 · 형질세포 · perivascular",
-   "why": "Lichenoid contact reaction 감별 — 편평태선 = 대개 양측성 · 림프구만 상피 하방에 band-like",
-   "fig": [
-    {
-     "k": "IMM-21",
-     "cap": "슬라이드 전체 (p.21)"
-    }
-   ],
-   "p": "21",
    "pr": "상",
    "jb": [
     "I02"
@@ -9112,33 +7431,6 @@
    "hot": true
   },
   {
-   "id": "PIC-IMM-30d",
-   "u": "IMM",
-   "kind": "FC",
-   "src": "사진",
-   "f": "면역형광",
-   "q": "이 면역형광 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:IMM-30d"
-   ],
-   "ans": "**점막 유천포창(Mucous membrane pemphigoid) — C3**\n볼 것: C3(= complement)가 기저막을 따라 매끈한 선상 침착(smooth & linear pattern)\n🔑 hemidesmosome · 기저막 · sub-basilar bulla · 박리성 치은염 · IgG + C3 smooth & linear · 검구유착",
-   "why": "Mucous membrane pemphigoid 감별 — 보통 천포창 = 기저세포 위 · IgG 어망 / 후천성 수포성 표피박리증 = 제7형 교원질 · H&E 유사",
-   "fig": [
-    {
-     "k": "IMM-30",
-     "cap": "슬라이드 전체 (p.30)"
-    }
-   ],
-   "p": "30",
-   "pr": "상",
-   "jb": [
-    "I05"
-   ],
-   "yrs": "2025·23",
-   "tags": [],
-   "hot": true
-  },
-  {
    "id": "PIC-IMM-32b",
    "u": "IMM",
    "kind": "FC",
@@ -9212,34 +7504,6 @@
     }
    ],
    "p": "33",
-   "pr": "상",
-   "jb": [
-    "I03",
-    "BX:B04"
-   ],
-   "yrs": "2025·24·23",
-   "tags": [],
-   "hot": true
-  },
-  {
-   "id": "PIC-IMM-34a",
-   "u": "IMM",
-   "kind": "FC",
-   "src": "사진",
-   "f": "조직",
-   "q": "이 조직 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:IMM-34a"
-   ],
-   "ans": "**만성 궤양성 구내염(Chronic ulcerative stomatitis)**\n볼 것: 편평태선과 유사, but 림프구 + 형질세포 침윤\n🔑 ΔNp63α · 핵에 IgG · 항말라리아제 · hydroxychloroquine · 50대 여성",
-   "why": "Chronic ulcerative stomatitis 감별 — 미란형 편평태선 = 스테로이드 · 면역형광은 fibrinogen(항체 음성)",
-   "fig": [
-    {
-     "k": "IMM-34",
-     "cap": "슬라이드 전체 (p.34)"
-    }
-   ],
-   "p": "34",
    "pr": "상",
    "jb": [
     "I03",
@@ -9360,33 +7624,6 @@
    "hot": true
   },
   {
-   "id": "PIC-IMM-37c",
-   "u": "IMM",
-   "kind": "FC",
-   "src": "사진",
-   "f": "임상",
-   "q": "이 임상 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:IMM-37c"
-   ],
-   "ans": "**다형홍반(Erythema multiforme) — 구강병소**\n볼 것: 주로 입술에 출혈성 가피가 있는 수포 및 궤양 · 치은 침범 거의 없음\n🔑 촉발인자 · herpes virus · target lesion · 입술 출혈성 가피",
-   "why": "Erythema multiforme 감별 — 헤르페스모양 아프타성 궤양 = 헤르페스와 감별 대상(촉발인자 아님) / 자가면역 질환은 아님",
-   "fig": [
-    {
-     "k": "IMM-37",
-     "cap": "슬라이드 전체 (p.37)"
-    }
-   ],
-   "p": "37",
-   "pr": "상",
-   "jb": [
-    "I01"
-   ],
-   "yrs": "2025·24",
-   "tags": [],
-   "hot": true
-  },
-  {
    "id": "PIC-IMM-38a",
    "u": "IMM",
    "kind": "FC",
@@ -9412,141 +7649,6 @@
    "yrs": "2025·24",
    "tags": [],
    "hot": true
-  },
-  {
-   "id": "PIC-IMM-38b",
-   "u": "IMM",
-   "kind": "FC",
-   "src": "사진",
-   "f": "조직",
-   "q": "이 조직 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:IMM-38b"
-   ],
-   "ans": "**다형홍반(Erythema multiforme)**\n볼 것: 조직은 비특이적 — 상피세포 내와 상피세포 사이 부종(edema) · 괴사된 상피세포(핵 소실, 분홍색 세포질; necrotic eosinophilic keratinocytes) · 혈관 주위 염증 침윤(perivascular inflammatory infiltrate)\n🔑 촉발인자 · herpes virus · target lesion · 입술 출혈성 가피",
-   "why": "Erythema multiforme 감별 — 헤르페스모양 아프타성 궤양 = 헤르페스와 감별 대상(촉발인자 아님) / 자가면역 질환은 아님",
-   "fig": [
-    {
-     "k": "IMM-38",
-     "cap": "슬라이드 전체 (p.38)"
-    }
-   ],
-   "p": "38",
-   "pr": "상",
-   "jb": [
-    "I01"
-   ],
-   "yrs": "2025·24",
-   "tags": [],
-   "hot": true
-  },
-  {
-   "id": "PIC-IMM-38c",
-   "u": "IMM",
-   "kind": "FC",
-   "src": "사진",
-   "f": "조직",
-   "q": "이 조직 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:IMM-38c"
-   ],
-   "ans": "**다형홍반(Erythema multiforme)**\n볼 것: 조직은 비특이적 — 상피세포 내와 상피세포 사이 부종(edema) · 괴사된 상피세포(핵 소실, 분홍색 세포질; necrotic eosinophilic keratinocytes) · 혈관 주위 염증 침윤(perivascular inflammatory infiltrate)\n🔑 촉발인자 · herpes virus · target lesion · 입술 출혈성 가피",
-   "why": "Erythema multiforme 감별 — 헤르페스모양 아프타성 궤양 = 헤르페스와 감별 대상(촉발인자 아님) / 자가면역 질환은 아님",
-   "fig": [
-    {
-     "k": "IMM-38",
-     "cap": "슬라이드 전체 (p.38)"
-    }
-   ],
-   "p": "38",
-   "pr": "상",
-   "jb": [
-    "I01"
-   ],
-   "yrs": "2025·24",
-   "tags": [],
-   "hot": true
-  },
-  {
-   "id": "PIC-IMM-39a",
-   "u": "IMM",
-   "kind": "FC",
-   "src": "사진",
-   "f": "임상",
-   "q": "이 임상 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:IMM-39a"
-   ],
-   "ans": "**양성 이동성 설염 = 지도설(Benign migratory glossitis, Geographic tongue)**\n볼 것: 매일 병소의 크기와 모양이 변함 · 중앙: 사상유두(filiform papillae) 소실 → 홍반 · 경계부: 약간 융기된 아치형 백선이 홍반부를 둘러싸고 있음\n🔑 매일 변함 · 사상유두 소실 · Munro microabscess · 호중구",
-   "why": "Benign migratory glossitis 감별 — 진단 요약에서 Course of the disease로 가르는 질환 · 자가면역 질환은 아님",
-   "fig": [
-    {
-     "k": "IMM-39",
-     "cap": "슬라이드 전체 (p.39)"
-    }
-   ],
-   "p": "39",
-   "pr": "상",
-   "jb": [
-    "I06"
-   ],
-   "yrs": "2023",
-   "tags": [],
-   "hot": false
-  },
-  {
-   "id": "PIC-IMM-39b",
-   "u": "IMM",
-   "kind": "FC",
-   "src": "사진",
-   "f": "임상",
-   "q": "이 임상 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:IMM-39b"
-   ],
-   "ans": "**양성 이동성 설염 = 지도설(Benign migratory glossitis, Geographic tongue)**\n볼 것: 매일 병소의 크기와 모양이 변함 · 중앙: 사상유두(filiform papillae) 소실 → 홍반 · 경계부: 약간 융기된 아치형 백선이 홍반부를 둘러싸고 있음\n🔑 매일 변함 · 사상유두 소실 · Munro microabscess · 호중구",
-   "why": "Benign migratory glossitis 감별 — 진단 요약에서 Course of the disease로 가르는 질환 · 자가면역 질환은 아님",
-   "fig": [
-    {
-     "k": "IMM-39",
-     "cap": "슬라이드 전체 (p.39)"
-    }
-   ],
-   "p": "39",
-   "pr": "상",
-   "jb": [
-    "I06"
-   ],
-   "yrs": "2023",
-   "tags": [],
-   "hot": false
-  },
-  {
-   "id": "PIC-IMM-40a",
-   "u": "IMM",
-   "kind": "FC",
-   "src": "사진",
-   "f": "조직",
-   "q": "이 조직 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:IMM-40a"
-   ],
-   "ans": "**양성 이동성 설염(Benign migratory glossitis)**\n볼 것: 길어진 상피돌기와 과부전각화증(hyperparakeratosis) · 먼로 미세농양(Munro microabscess): 부전각화층과 그 하방에서 관찰되는 호중구(neutrophils) 축적\n🔑 매일 변함 · 사상유두 소실 · Munro microabscess · 호중구",
-   "why": "Benign migratory glossitis 감별 — 진단 요약에서 Course of the disease로 가르는 질환 · 자가면역 질환은 아님",
-   "fig": [
-    {
-     "k": "IMM-40",
-     "cap": "슬라이드 전체 (p.40)"
-    }
-   ],
-   "p": "40",
-   "pr": "상",
-   "jb": [
-    "I06"
-   ],
-   "yrs": "2023",
-   "tags": [],
-   "hot": false
   },
   {
    "id": "PIC-IMM-40b",
@@ -9636,34 +7738,6 @@
     "c:IMM-14a"
    ],
    "ans": "**편평태선(Lichen planus)**\n🔑 Wickham striae · saw-tooth rete pegs · Civatte body · fibrinogen shaggy · 양측성",
-   "why": "Lichen planus — reticular 감별 — 태선양 접촉반응 = 수복물 인접 점막에만 · 형질세포 · 심부 침윤",
-   "fig": [
-    {
-     "k": "IMM-14",
-     "cap": "슬라이드 전체 (p.14)"
-    }
-   ],
-   "p": "14",
-   "pr": "상",
-   "jb": [
-    "OPMD:O02"
-   ],
-   "yrs": "",
-   "tags": [],
-   "hot": false
-  },
-  {
-   "id": "PIC-IMM-14b",
-   "u": "IMM",
-   "kind": "FC",
-   "src": "사진",
-   "f": "임상",
-   "q": "이 임상 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:IMM-14b"
-   ],
-   "ans": "**편평태선(Lichen planus)**\n🔑 Wickham striae · saw-tooth rete pegs · Civatte body · fibrinogen shaggy · 양측성",
-   "why": "Lichen planus — reticular 감별 — 태선양 접촉반응 = 수복물 인접 점막에만 · 형질세포 · 심부 침윤",
    "fig": [
     {
      "k": "IMM-14",
@@ -10741,23 +8815,6 @@
    "trap": ""
   },
   {
-   "id": "IMM-P036",
-   "u": "IMM",
-   "src": "예상",
-   "p": "7, 10",
-   "pr": "상",
-   "jb": [
-    "M04"
-   ],
-   "yrs": "2024",
-   "hot": false,
-   "basis": "기출 변형 · 옛 꼴(단답 — 설명 → 병소 이름) — 보관 — 직전 해 기출 문장 축(p.7·10) 꼴 바꿈 · 25 전용 — 26 자료에 없음",
-   "kind": "FC",
-   "q": "병소 이름을 쓰시오. 두 개 이상의 외배엽 기원 구조가 발육하지 못해 모발이 없거나 솜털(lanugo) 같은 형태를 보이고, 땀샘의 위축이나 소실로 체온조절이 어렵다. fine sparse blond hair · midfacial hypoplasia를 보이며, 치아는 수가 적고 tapered, conical, pointed incisor 형태를 보인다.",
-   "ans": "저한성 외배엽 형성이상(Hypohidrotic ectodermal dysplasia) (p.7)\n구강내 소견 — oligodontia/hypodontia · tapered, conical, pointed incisor (p.10)",
-   "tags": []
-  },
-  {
    "id": "IMM-P037",
    "u": "IMM",
    "src": "예상",
@@ -11612,71 +9669,6 @@
    "tags": []
   },
   {
-   "id": "IMM-P065",
-   "u": "IMM",
-   "src": "예상",
-   "p": "20, 30, 31, 32",
-   "pr": "상",
-   "jb": [
-    "N03",
-    "I05",
-    "B04"
-   ],
-   "yrs": "2025·23·20·19",
-   "hot": true,
-   "basis": "새 문항 대비 · 교수 형식(객관식 옳지 않은 것) — 보관 — 기출 단원 다음 행(p.30-33) · 25 전용 — 26 자료에 없음",
-   "kind": "MC",
-   "q": "점막 유천포창(Mucous membrane pemphigoid)에 대한 설명으로 옳지 않은 것은?",
-   "a": 2,
-   "tags": [],
-   "opts": [
-    {
-     "t": "자가면역반응이 기저막 부위에서 일어나고, 다른 점막으로 퍼지기 전에 치은에 먼저 발생하는 점막의 수포박리성 질환이다.",
-     "ok": true,
-     "e": "정의 — 점막의 수포박리성 질환 (p.30)"
-    },
-    {
-     "t": "자가항체들이 기저막의 투명판(lamina lucida)에 존재하는 표적 단백들과 결합한다.",
-     "ok": true,
-     "e": "자가항체 표적(그림 8-17) — 자가항체들이 기저막의 투명판(lamina lucida)에 존재하는 표적 단백들과 결합 · 관련 단백은 적어도 여섯 개 이상 (p.30)"
-    },
-    {
-     "t": "면역글로불린과 보체들이 기저막 반응을 일으켜 기저세포위 분리(suprabasilar split)를 유발한다.",
-     "ok": false,
-     "e": "분리 위치 — 보기의 「기저세포위 분리(suprabasilar split)」가 틀림 → 기저세포 아래쪽 분리(subbasilar split)(suprabasilar split = 보통 천포창) (p.30) (p.20)"
-    },
-    {
-     "t": "유리 및 부착치은에 가장 흔하며 위축성 홍반성 반점, 미란, 위막 또는 찌그러진 수포로 나타난다.",
-     "ok": true,
-     "e": "임상 — 유리 및 부착치은에 가장 흔함(위축성 홍반성 반점 · 미란 · 위막 · 찌그러진 수포) · 혀, 협점막, 구순점막에서 발견되기도 (p.31) (p.32)"
-    },
-    {
-     "t": "치은에 병소가 있을 때 통상적인 칫솔질 같은 작은 자극으로 혈액이 찬 수포가 생기기도 한다.",
-     "ok": true,
-     "e": "치은 병소 — 상피와 결합조직이 분리되거나 결합조직이 노출되기도 (p.32)"
-    }
-   ],
-   "tip": "",
-   "trap": ""
-  },
-  {
-   "id": "IMM-P066",
-   "u": "IMM",
-   "src": "예상",
-   "p": "26",
-   "pr": "중",
-   "jb": [
-    "N03"
-   ],
-   "yrs": "2020·19",
-   "hot": false,
-   "basis": "새 문항 대비 · 옛 꼴(단답 — 설명 → 이름) — 보관 — 기출 축 범위(p.18-29) 안 다른 쪽 p.26 · 25 전용 — 26 자료에 없음",
-   "kind": "FC",
-   "q": "보통 천포창에서 피부와 점막조직이 모두 양성으로 보이며, 피부에서는 개개의 병소가 수포가 잠시 나타났다가 터지면서 떨어지기 쉬운 빨간색 가피를 만드는 징후의 이름을 쓰시오.",
-   "ans": "Nikolsky sign(양성 니콜스키 징후) (p.26)",
-   "tags": []
-  },
-  {
    "id": "IMM-P067",
    "u": "IMM",
    "src": "예상",
@@ -11854,9 +9846,9 @@
    "kind": "FC",
    "src": "기출",
    "q": "OPMD 정의를 서술하고 가장 빈번한 병소의 임상명과 조직병리학적 특징을 서술하시오.",
-   "ans": "정의: heterogeneous group of clinically defined conditions associated with a variable risk of progression to oral squamous cell carcinoma\n가장 빈번한 병소의 임상명: leukoplakia\n조직병리학적 특징: hyperkeratosis, acanthosis",
+   "ans": "정의 : heterogenous group of clinically defined conditions associated with a variable risk of progression to oral squamous cell carcinoma\n가장 빈번한 병소의 임상명 : leukoplakia\n조직병리학적 특징 : hyperkeratosis, acanthosis",
    "why": "세 칸이 p.2 WHO 정의 · p.4 most common OPMD · p.5 Hyperkeratosis and Acanthosis에 하나씩 걸린다. 22·21년에는 '정의와 가장 빈번한 질환 2개'로 묻다가 23년부터 조직 소견 칸이 붙었고, JB 해설은 조직학적 특징을 수업시간에 강조하신 부분이라고 적었다.",
-   "key": "정의: heterogeneous group of clinically defined conditions associated with a variable risk of progression to oral squamous cell carcinoma / 가장 빈번한 병소의 임상명: leukoplakia / 조직병리학적 특징: hyperkeratosis, acanthosis",
+   "key": "정의 : heterogenous group of clinically defined conditions associated with a variable risk of progression to oral squamous cell carcinoma 가장 빈번한 병소의 임상명 : leukoplakia 조직병리학적 특징 : hyperkeratosis, acanthosis",
    "yrs": "2025·24·23·22·21·20",
    "yl": [
     "2025",
@@ -11887,90 +9879,14 @@
    ]
   },
   {
-   "id": "OPMD-JO01b",
-   "u": "OPMD",
-   "kind": "FC",
-   "src": "기출",
-   "q": "(22·21년 꼴) OPMD의 정의와 가장 빈번한 질환을 쓰시오.",
-   "ans": "정의: a heterogeneous group of clinically defined conditions associated with a variable risk of progression to oral squamous cell carcinoma\n가장 빈번한 질환: Leukoplakia",
-   "why": "지금 강의자료(p.4)의 most common OPMD는 Leukoplakia 하나다. 옛 자료 답에 있던 'Oral submucosal fibrosis and leukoplakia' 두 개는 이 강의자료에 없고, Oral submucous fibrosis는 BOX 10.3의 ⑤번 종류일 뿐이다.",
-   "key": "정의: a heterogeneous group of clinically defined conditions associated with a variable risk of progression to oral squamous cell carcinoma / 가장 빈번한 질환: Leukoplakia",
-   "yrs": "2025·24·23·22·21·20",
-   "yl": [
-    "2025",
-    "2024",
-    "2023",
-    "2022",
-    "2021",
-    "2020"
-   ],
-   "n": 6,
-   "pr": "상",
-   "tags": [
-    "OPMD의 종류 — BOX 10.3 10가지"
-   ],
-   "hot": true,
-   "card": "OPMD-2",
-   "jbid": "OPMD:O01",
-   "jbimg": "O01",
-   "fig": [
-    {
-     "k": "c:OPMD-6a",
-     "cap": "임상 · 균질형 백반증(homogeneous leukoplakia) (p.6)"
-    },
-    {
-     "k": "c:OPMD-5a",
-     "cap": "조직 · 백반증(Leukoplakia) 조직 — Hyperkeratosis and Acanthosis (p.5)"
-    }
-   ]
-  },
-  {
-   "id": "OPMD-JO01c",
-   "u": "OPMD",
-   "kind": "FC",
-   "src": "기출",
-   "q": "OPMD 가운데 가장 빈번한 병소의 임상명과 조직병리학적 특징은?",
-   "ans": "임상명: leukoplakia\n조직병리학적 특징: hyperkeratosis, acanthosis",
-   "why": "p.4 'most common OPMD'와 p.5 제목 'Hyperkeratosis and Acanthosis'가 그대로 답이다. 조직 두 줄(A thickened keratin layer · A thickened spinous layer)까지 원문으로 쓸 수 있게 해 두면 꼴이 커져도 대응된다.",
-   "key": "임상명: leukoplakia / 조직병리학적 특징: hyperkeratosis, acanthosis",
-   "yrs": "2025·24·23·22·21·20",
-   "yl": [
-    "2025",
-    "2024",
-    "2023",
-    "2022",
-    "2021",
-    "2020"
-   ],
-   "n": 6,
-   "pr": "상",
-   "tags": [
-    "백반증(Leukoplakia) — 배제 진단 · 가장 흔한 OPMD · 조직"
-   ],
-   "hot": true,
-   "card": "OPMD-3",
-   "jbid": "OPMD:O01",
-   "jbimg": "O01",
-   "fig": [
-    {
-     "k": "c:OPMD-6a",
-     "cap": "임상 · 균질형 백반증(homogeneous leukoplakia) (p.6)"
-    },
-    {
-     "k": "c:OPMD-5a",
-     "cap": "조직 · 백반증(Leukoplakia) 조직 — Hyperkeratosis and Acanthosis (p.5)"
-    }
-   ]
-  },
-  {
    "id": "OPMD-JO05",
    "u": "OPMD",
    "kind": "FC",
    "src": "기출",
    "q": "Malignancy disorder가 될 가능성이 높은 조건을 쓰시오.",
-   "ans": "Leukoplakia가 epithelial dysplasia를 동반한 경우 또는 1) 수 년 이상 지속된 병소 2) 여성 환자 3) 비흡연자 4) 구강저 및 혀 ventral에 발생한 병소 5) nonhomogeneous type",
+   "ans": "Leukoplakia가 epithelial dysplasia를 동반한 경우 또는,\n1) 수 년 이상 지속된 병소\n2) 여성 환자\n3) 비흡연자\n4) 구강저 및 혀 ventral에 발생한 병소\n5) nonhomogenous type",
    "why": "답의 첫 줄이 이 쪽(p.8) 'epithelial dysplasia 동반한 경우 악성 전환 가능성 증가'이고 1)~5)는 p.11 다섯 줄이다. JB는 복원이 완전치 않다고 적었으며, 같은 목록을 '특징 → 병소'로 거꾸로 물은 문항(O04)과 짝이다.",
-   "key": "Leukoplakia가 epithelial dysplasia를 동반한 경우 또는 1) 수 년 이상 지속된 병소 2) 여성 환자 3) 비흡연자 4) 구강저 및 혀 ventral에 발생한 병소 5) nonhomogeneous type",
+   "key": "Leukoplakia가 epithelial dysplasia를 동반한 경우 또는, 1) 수 년 이상 지속된 병소 2) 여성 환자 3) 비흡연자 4) 구강저 및 혀 ventral에 발생한 병소 5) nonhomogenous type",
    "yrs": "2020",
    "yl": [
     "2020"
@@ -12030,39 +9946,6 @@
    ]
   },
   {
-   "id": "OPMD-JO05b",
-   "u": "OPMD",
-   "kind": "FC",
-   "src": "기출",
-   "q": "Malignancy disorder가 될 가능성이 높은 조건을 쓰시오.",
-   "ans": "Leukoplakia가 epithelial dysplasia를 동반한 경우 또는 1) 수 년 이상 지속된 병소 2) 여성 환자 3) 비흡연자 4) 구강저 및 혀 ventral에 발생한 병소 5) nonhomogeneous type",
-   "why": "O04와 같은 목록을 조건 나열로 거꾸로 물은 꼴이다. JB는 강조하신 'Leukoplakia 병소 중에서도 발암 위험률이 높은 경우'를 적는 문제였을 것으로 추정했고, p.8의 dysplasia 동반을 첫 줄에 더했다.",
-   "key": "Leukoplakia가 epithelial dysplasia를 동반한 경우 또는 1) 수 년 이상 지속된 병소 2) 여성 환자 3) 비흡연자 4) 구강저 및 혀 ventral에 발생한 병소 5) nonhomogeneous type",
-   "yrs": "2020",
-   "yl": [
-    "2020"
-   ],
-   "n": 1,
-   "pr": "중",
-   "tags": [
-    "발암 위험률이 높은 백반증 5가지"
-   ],
-   "hot": false,
-   "card": "OPMD-7",
-   "jbid": "OPMD:O05",
-   "jbimg": "O05",
-   "fig": [
-    {
-     "k": "c:OPMD-6a",
-     "cap": "임상 · 균질형 백반증(homogeneous leukoplakia) (p.6)"
-    },
-    {
-     "k": "c:OPMD-5a",
-     "cap": "조직 · 백반증(Leukoplakia) 조직 — Hyperkeratosis and Acanthosis (p.5)"
-    }
-   ]
-  },
-  {
    "id": "OPMD-JO03",
    "u": "OPMD",
    "kind": "FC",
@@ -12101,9 +9984,9 @@
    "kind": "FC",
    "src": "기출",
    "q": "Epithelial dysplasia의 8가지 특징을 쓰시오.",
-   "ans": "1) Enlarged nuclei and cells 2) Large and prominent nucleoli 3) Increased nuclear to cytoplasmic ratio 4) Hyperchromatic nuclei 5) Pleomorphic nuclei and cells 6) Dyskeratosis 7) Increased mitotic activity 8) Abnormal mitotic figures",
+   "ans": "1) Enlarged nuclei and cells\n2) Large and prominent nucleoli\n3) Increased nuclear to cytoplasmic ration(n/c ratio)\n4) Hyperchromatic nuclei\n5) Pleomorphic nuclei and cells\n6) Dyskeratosis\n7) Increased mitotic activity\n8) Abnormal mitotic figures",
    "why": "p.14 a~h 여덟 줄이 순서까지 그대로 답이다(JB의 'ration'은 슬라이드 ratio). 도식 라벨의 Multinucleation은 목록 밖이라 여덟에 넣으면 안 된다.",
-   "key": "1) Enlarged nuclei and cells 2) Large and prominent nucleoli 3) Increased nuclear to cytoplasmic ratio 4) Hyperchromatic nuclei 5) Pleomorphic nuclei and cells 6) Dyskeratosis 7) Increased mitotic activity 8) Abnormal mitotic figures",
+   "key": "1) Enlarged nuclei and cells 2) Large and prominent nucleoli 3) Increased nuclear to cytoplasmic ration(n/c ratio) 4) Hyperchromatic nuclei 5) Pleomorphic nuclei and cells 6) Dyskeratosis 7) Increased mitotic activity 8) Abnormal mitotic figures",
    "yrs": "2019",
    "yl": [
     "2019"
@@ -12185,117 +10068,6 @@
    ],
    "hot": true,
    "card": "OPMD-11",
-   "jbid": "OPMD:O02",
-   "jbimg": "O02",
-   "fig": [
-    {
-     "k": "c:OPMD-17a",
-     "cap": "임상 · 백선(Linea Alba, white line) — 마찰 각화증(Frictional keratosis) (p.17)"
-    },
-    {
-     "k": "c:OPMD-9b",
-     "cap": "조직 · 상피이형성(Epithelial dysplasia), moderate — clinically leukoplakia (p.9)"
-    }
-   ]
-  },
-  {
-   "id": "OPMD-JO02b",
-   "u": "OPMD",
-   "kind": "FC",
-   "src": "기출",
-   "q": "[빈칸 1칸] 하얗게 보이는 병소 + History of trauma → ( )",
-   "ans": "frictional keratosis",
-   "why": "p.30 '+ history of trauma/irritation → Frictional keratosis' 행이고, 그 실제 예가 이 카드의 Linea Alba와 Alveolar ridge keratosis다. 자극이라는 원인이 설명되므로 배제 진단인 leukoplakia라 부르지 않는다.",
-   "key": "frictional keratosis",
-   "yrs": "2025·24·21·20·19",
-   "yl": [
-    "2025",
-    "2024",
-    "2021",
-    "2020",
-    "2019"
-   ],
-   "n": 5,
-   "pr": "상",
-   "tags": [
-    "마찰 각화증(Frictional keratosis) — Linea Alba · Alveolar ridge keratosis"
-   ],
-   "hot": true,
-   "card": "OPMD-12",
-   "jbid": "OPMD:O02",
-   "jbimg": "O02",
-   "fig": [
-    {
-     "k": "c:OPMD-17a",
-     "cap": "임상 · 백선(Linea Alba, white line) — 마찰 각화증(Frictional keratosis) (p.17)"
-    },
-    {
-     "k": "c:OPMD-9b",
-     "cap": "조직 · 상피이형성(Epithelial dysplasia), moderate — clinically leukoplakia (p.9)"
-    }
-   ]
-  },
-  {
-   "id": "OPMD-JO02c",
-   "u": "OPMD",
-   "kind": "FC",
-   "src": "기출",
-   "q": "[빈칸 3칸] 하얗게 보이는 병소 + Candidal infection → ( )",
-   "ans": "Hyperplastic candidiasis",
-   "why": "p.30 '+ candida infection → Hyperplastic candidiasis' 행이다. 칸디다가 있는지는 p.20의 PAS 염색으로 keratin층 균사를 보아 확인하므로, 겉모양이 같은 routine leukoplakia와는 생검에서 갈린다.",
-   "key": "Hyperplastic candidiasis",
-   "yrs": "2025·24·21·20·19",
-   "yl": [
-    "2025",
-    "2024",
-    "2021",
-    "2020",
-    "2019"
-   ],
-   "n": 5,
-   "pr": "상",
-   "tags": [
-    "만성증식성 캔디다증 — PAS로 candidal hyphae · 남으면 재생검"
-   ],
-   "hot": true,
-   "card": "OPMD-13",
-   "jbid": "OPMD:O02",
-   "jbimg": "O02",
-   "fig": [
-    {
-     "k": "c:OPMD-17a",
-     "cap": "임상 · 백선(Linea Alba, white line) — 마찰 각화증(Frictional keratosis) (p.17)"
-    },
-    {
-     "k": "c:OPMD-9b",
-     "cap": "조직 · 상피이형성(Epithelial dysplasia), moderate — clinically leukoplakia (p.9)"
-    }
-   ]
-  },
-  {
-   "id": "OPMD-JO02d",
-   "u": "OPMD",
-   "kind": "FC",
-   "src": "기출",
-   "q": "[빈칸 4칸] 하얗게 보이는 병소 + Band like T cell infiltration → ( )",
-   "ans": "Lichen planus",
-   "why": "p.25 조직 ③ 'intense, band-like infiltration of the T lymphocytes'가 단서로 쓰였고 p.30 표에는 reticulation이 함께 적혀 있다. 조직 네 가지를 통째로 외워 두면 다른 소견(saw-toothed rete peg · hydropic degeneration)으로 바꿔 물어도 답이 같다.",
-   "key": "Lichen planus",
-   "yrs": "2025·24·21·20·19",
-   "yl": [
-    "2025",
-    "2024",
-    "2021",
-    "2020",
-    "2019"
-   ],
-   "n": 5,
-   "pr": "상",
-   "tags": [
-    "편평태선(OLP) — Wickham's striae · 조직 4가지"
-   ],
-   "hot": true,
-   "card": "OPMD-14",
    "jbid": "OPMD:O02",
    "jbimg": "O02",
    "fig": [
@@ -12422,66 +10194,6 @@
    "hot": false
   },
   {
-   "id": "OPMD-C007",
-   "u": "OPMD",
-   "kind": "FC",
-   "src": "단서",
-   "f": "정의",
-   "q": "OPMD 가운데 가장 빈번한 병소의 임상명",
-   "ans": "백반증(Leukoplakia)",
-   "why": "p.4 'most common OPMD'이고 기출 둘째 칸이다. BOX 10.3의 다른 항목(Oral submucous fibrosis 등)을 함께 적던 옛 답은 지금 강의자료에 없다.",
-   "p": "4",
-   "pr": "상",
-   "jb": [
-    "O01"
-   ],
-   "yrs": "2025·24·23·22·21·20",
-   "tags": [
-    "Leukoplakia"
-   ],
-   "hot": true,
-   "fig": [
-    {
-     "k": "c:OPMD-6a",
-     "cap": "임상 · 균질형 백반증(homogeneous leukoplakia) (p.6)"
-    },
-    {
-     "k": "c:OPMD-5a",
-     "cap": "조직 · 백반증(Leukoplakia) 조직 — Hyperkeratosis and Acanthosis (p.5)"
-    }
-   ]
-  },
-  {
-   "id": "OPMD-C008",
-   "u": "OPMD",
-   "kind": "FC",
-   "src": "단서",
-   "f": "정의",
-   "q": "임상적으로도 병리학적으로도 다른 어떤 질환으로 규정할 수 없는 white patch or plaque — a diagnosis of exclusion",
-   "ans": "백반증(Leukoplakia)",
-   "why": "다른 병을 전부 배제한 뒤에만 쓰는 이름이다. 같은 꼴의 정의에서 red patch면 홍반증(Erythroplakia)이다.",
-   "p": "4",
-   "pr": "상",
-   "jb": [
-    "O01"
-   ],
-   "yrs": "2025·24·23·22·21·20",
-   "tags": [
-    "Leukoplakia"
-   ],
-   "hot": true,
-   "fig": [
-    {
-     "k": "c:OPMD-6a",
-     "cap": "임상 · 균질형 백반증(homogeneous leukoplakia) (p.6)"
-    },
-    {
-     "k": "c:OPMD-5a",
-     "cap": "조직 · 백반증(Leukoplakia) 조직 — Hyperkeratosis and Acanthosis (p.5)"
-    }
-   ]
-  },
-  {
    "id": "OPMD-C009",
    "u": "OPMD",
    "kind": "FC",
@@ -12568,36 +10280,6 @@
    ]
   },
   {
-   "id": "OPMD-C012",
-   "u": "OPMD",
-   "kind": "FC",
-   "src": "단서",
-   "f": "임상",
-   "q": "하얗게 보이는 점막 + no evidence for any other disease",
-   "ans": "백반증(Leukoplakia)",
-   "why": "p.30 DDx 표에서 아직 기출 칸으로 나오지 않은 행이다. 외상 · 칸디다 · band-like T cell · cellular atypia 단서가 하나도 없을 때 남는 배제 진단이다.",
-   "p": "30",
-   "pr": "상",
-   "jb": [
-    "O02"
-   ],
-   "yrs": "2025·24·21·20·19",
-   "tags": [
-    "Leukoplakia"
-   ],
-   "hot": true,
-   "fig": [
-    {
-     "k": "c:OPMD-6a",
-     "cap": "임상 · 균질형 백반증(homogeneous leukoplakia) (p.6)"
-    },
-    {
-     "k": "c:OPMD-6b",
-     "cap": "임상 · 균질형 백반증(homogeneous leukoplakia) (p.6)"
-    }
-   ]
-  },
-  {
    "id": "OPMD-C013",
    "u": "OPMD",
    "kind": "FC",
@@ -12680,37 +10362,6 @@
     {
      "k": "c:OPMD-14a",
      "cap": "도식 · 이형성 상피세포(Dysplastic epithelial cells) 도식 (p.14)"
-    }
-   ]
-  },
-  {
-   "id": "OPMD-C016",
-   "u": "OPMD",
-   "kind": "FC",
-   "src": "단서",
-   "f": "임상",
-   "q": "수 년 이상 지속된 병소 · 여성 환자 · 비흡연자 · 구강저 및 혀 ventral · nonhomogeneous type",
-   "ans": "Leukoplakia 병소 중에서도 발암 위험률이 높은 경우",
-   "why": "p.11 슬라이드 제목이 그대로 답이고 26 수업 강조 목록이다. 암이 남성 · 흡연자에 호발하므로 되레 여성 · 비흡연자의 이유 없는 백색병소가 더 위험하다(JB 해설).",
-   "p": "11",
-   "pr": "상",
-   "jb": [
-    "O04",
-    "O05"
-   ],
-   "yrs": "2021·20",
-   "tags": [
-    "Leukoplakia"
-   ],
-   "hot": true,
-   "fig": [
-    {
-     "k": "c:OPMD-6a",
-     "cap": "임상 · 균질형 백반증(homogeneous leukoplakia) (p.6)"
-    },
-    {
-     "k": "c:OPMD-6b",
-     "cap": "임상 · 균질형 백반증(homogeneous leukoplakia) (p.6)"
     }
    ]
   },
@@ -12894,34 +10545,6 @@
    ]
   },
   {
-   "id": "OPMD-C023",
-   "u": "OPMD",
-   "kind": "FC",
-   "src": "단서",
-   "f": "조직",
-   "q": "Epithelial dysplasia의 세 등급",
-   "ans": "mild · moderate · severe",
-   "why": "p.10의 세 단계이고 단계가 올라갈수록 malignant transformation 가능성이 높아진다(필기). 전층을 채우면 Carcinoma in situ다.",
-   "p": "10",
-   "pr": "중",
-   "jb": [],
-   "yrs": "",
-   "tags": [
-    "Epithelial dysplasia"
-   ],
-   "hot": false,
-   "fig": [
-    {
-     "k": "c:OPMD-9b",
-     "cap": "조직 · 상피이형성(Epithelial dysplasia), moderate — clinically leukoplakia (p.9)"
-    },
-    {
-     "k": "c:OPMD-10a",
-     "cap": "조직 · 상피이형성(Epithelial dysplasia) — mild (p.10)"
-    }
-   ]
-  },
-  {
    "id": "OPMD-C024",
    "u": "OPMD",
    "kind": "FC",
@@ -13006,36 +10629,6 @@
     {
      "k": "c:OPMD-13c",
      "cap": "조직 · 편평세포암(SCC) (p.13)"
-    }
-   ]
-  },
-  {
-   "id": "OPMD-C027",
-   "u": "OPMD",
-   "kind": "FC",
-   "src": "단서",
-   "f": "정의",
-   "q": "a red patch that cannot be characterized clinically or pathologically as any other definable lesion",
-   "ans": "홍반증(Erythroplakia)",
-   "why": "백반증 정의와 같은 꼴에서 white가 red로 바뀐 것이다. 백반증보다 드물지만(0.01-0.83%) greater risk for malignancy다.",
-   "p": "12",
-   "pr": "상",
-   "jb": [
-    "O03"
-   ],
-   "yrs": "2023",
-   "tags": [
-    "Erythroplakia"
-   ],
-   "hot": false,
-   "fig": [
-    {
-     "k": "c:OPMD-12a",
-     "cap": "임상 · 홍반증(Erythroplakia) (p.12)"
-    },
-    {
-     "k": "c:OPMD-13a",
-     "cap": "조직 · 상피이형성(Epithelial dysplasia), severe (p.13)"
     }
    ]
   },
@@ -13218,36 +10811,6 @@
    ]
   },
   {
-   "id": "OPMD-C034",
-   "u": "OPMD",
-   "kind": "FC",
-   "src": "단서",
-   "f": "임상",
-   "q": "하얗게 보이는 점막 + history of trauma/irritation",
-   "ans": "마찰 각화증(Frictional keratosis)",
-   "why": "p.30 DDx 표 첫 행이고 기출 1칸이다. 자극이라는 원인이 설명되므로 배제 진단인 Leukoplakia가 아니다.",
-   "p": "30",
-   "pr": "상",
-   "jb": [
-    "O02"
-   ],
-   "yrs": "2025·24·21·20·19",
-   "tags": [
-    "Frictional keratosis"
-   ],
-   "hot": true,
-   "fig": [
-    {
-     "k": "c:OPMD-17a",
-     "cap": "임상 · 백선(Linea Alba, white line) — 마찰 각화증(Frictional keratosis) (p.17)"
-    },
-    {
-     "k": "c:OPMD-17b",
-     "cap": "임상 · 백선(Linea Alba, white line) — 마찰 각화증(Frictional keratosis) (p.17)"
-    }
-   ]
-  },
-  {
    "id": "OPMD-C035",
    "u": "OPMD",
    "kind": "FC",
@@ -13336,36 +10899,6 @@
    ]
   },
   {
-   "id": "OPMD-C038",
-   "u": "OPMD",
-   "kind": "FC",
-   "src": "단서",
-   "f": "임상",
-   "q": "하얗게 보이는 점막 + candida infection",
-   "ans": "증식성 캔디다증(Hyperplastic candidiasis)",
-   "why": "p.30 DDx 표 행이고 기출 3칸이다. 임상 모양만으로는 routine leukoplakia와 감별이 어려워 생검과 PAS로 가른다.",
-   "p": "30",
-   "pr": "상",
-   "jb": [
-    "O02"
-   ],
-   "yrs": "2025·24·21·20·19",
-   "tags": [
-    "Chronic hyperplastic candidiasis"
-   ],
-   "hot": true,
-   "fig": [
-    {
-     "k": "c:OPMD-19a",
-     "cap": "임상 · 만성증식성 캔디다증(Chronic hyperplastic candidiasis) (p.19)"
-    },
-    {
-     "k": "c:OPMD-19b",
-     "cap": "임상 · 만성증식성 캔디다증(Chronic hyperplastic candidiasis) (p.19)"
-    }
-   ]
-  },
-  {
    "id": "OPMD-C039",
    "u": "OPMD",
    "kind": "FC",
@@ -13448,36 +10981,6 @@
     {
      "k": "c:OPMD-20a",
      "cap": "조직 · 만성증식성 캔디다증(Chronic hyperplastic candidiasis) — H&E · PAS (p.20)"
-    }
-   ]
-  },
-  {
-   "id": "OPMD-C042",
-   "u": "OPMD",
-   "kind": "FC",
-   "src": "단서",
-   "f": "조직",
-   "q": "하얗게 보이는 점막 + reticulation, band-like T cell infiltration",
-   "ans": "편평태선(Lichen planus)",
-   "why": "p.30 DDx 표 행이고 기출 4칸(Band like T cell infiltration)이다. 조직 단서가 cellular atypia면 epithelial dysplasia다.",
-   "p": "30",
-   "pr": "상",
-   "jb": [
-    "O02"
-   ],
-   "yrs": "2025·24·21·20·19",
-   "tags": [
-    "Oral lichen planus (OLP)"
-   ],
-   "hot": true,
-   "fig": [
-    {
-     "k": "c:OPMD-25a",
-     "cap": "조직 · 편평태선(Oral lichen planus, OLP) 조직 (p.25)"
-    },
-    {
-     "k": "c:OPMD-25b",
-     "cap": "조직 · 편평태선(Oral lichen planus, OLP) 조직 (p.25)"
     }
    ]
   },
@@ -14340,7 +11843,7 @@
    "kind": "FC",
    "src": "병소",
    "q": "Lichenoid amalgam eruption\n— 정의 · 임상 · 영상 · 조직 · 치료를 말해 보세요.",
-   "ans": "정의·원인: OLP 닮은꼴 · 대표적인 원인 = **아말감 수복물**(필기)\n임상: 임상 사진 4장\n🔑 아말감 수복물 · Lichenoid",
+   "ans": "정의·원인: OLP 닮은꼴 · 대표적인 원인 = **아말감 수복물**(필기)\n🔑 아말감 수복물 · Lichenoid",
    "why": "감별 — OLP와 — 원인이 수복물 · Lichenoid mucositis near the gold crown과 — 재료가 아말감",
    "p": "27",
    "pr": "중",
@@ -14371,7 +11874,7 @@
    "kind": "FC",
    "src": "병소",
    "q": "Lichenoid mucositis near the gold crown\n— 정의 · 임상 · 영상 · 조직 · 치료를 말해 보세요.",
-   "ans": "정의·원인: OLP 닮은꼴 · **Gold crown** 주변에서도 생길 수 있음(필기)\n임상: 임상 사진 1장\n🔑 gold crown 주변 · Lichenoid mucositis",
+   "ans": "정의·원인: OLP 닮은꼴 · **Gold crown** 주변에서도 생길 수 있음(필기)\n🔑 gold crown 주변 · Lichenoid mucositis",
    "why": "감별 — Lichenoid amalgam eruption과 — 재료가 gold crown",
    "p": "28",
    "pr": "중",
@@ -14394,7 +11897,7 @@
    "kind": "FC",
    "src": "병소",
    "q": "Graft-versus-host disease (GVHD) (이식편대 숙주병)\n— 정의 · 임상 · 영상 · 조직 · 치료를 말해 보세요.",
-   "ans": "정의·원인: OLP 닮은꼴 · BOX 10.3 ⑨ **Oral lichenoid pathoses**에 포함(oral graft-vs-host disease)\n임상: 임상 사진 2장(양쪽 협점막)\n🔑 Oral lichenoid pathoses · oral graft-vs-host disease",
+   "ans": "정의·원인: OLP 닮은꼴 · BOX 10.3 ⑨ **Oral lichenoid pathoses**에 포함(oral graft-vs-host disease)\n🔑 Oral lichenoid pathoses · oral graft-vs-host disease",
    "why": "감별 — OLP와 — 같은 Oral lichenoid pathoses 묶음이지만 원인이 이식",
    "p": "3·29",
    "pr": "중",
@@ -14510,35 +12013,6 @@
    "hot": true
   },
   {
-   "id": "PIC-OPMD-6b",
-   "u": "OPMD",
-   "kind": "FC",
-   "src": "사진",
-   "f": "임상",
-   "q": "이 임상 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:OPMD-6b"
-   ],
-   "ans": "**균질형 백반증(homogeneous leukoplakia)**\n🔑 diagnosis of exclusion · most common OPMD · hyperkeratosis · acanthosis · 4.1% · 4-22% · no evidence for any other disease",
-   "why": "Leukoplakia 감별 — 마찰 각화증 · 캔디다증 · 편평태선 · 상피이형성의 단서가 **하나도 없을 때**만 붙는 이름",
-   "fig": [
-    {
-     "k": "OPMD-6",
-     "cap": "슬라이드 전체 (p.6)"
-    }
-   ],
-   "p": "6",
-   "pr": "상",
-   "jb": [
-    "O01",
-    "O04",
-    "O05"
-   ],
-   "yrs": "2025·24·23·22·21·20",
-   "tags": [],
-   "hot": true
-  },
-  {
    "id": "PIC-OPMD-6c",
    "u": "OPMD",
    "kind": "FC",
@@ -14547,35 +12021,6 @@
    "q": "이 임상 사진이 보여 주는 병소(소견)는?",
    "pic": [
     "c:OPMD-6c"
-   ],
-   "ans": "**균질형 백반증(homogeneous leukoplakia)**\n🔑 diagnosis of exclusion · most common OPMD · hyperkeratosis · acanthosis · 4.1% · 4-22% · no evidence for any other disease",
-   "why": "Leukoplakia 감별 — 마찰 각화증 · 캔디다증 · 편평태선 · 상피이형성의 단서가 **하나도 없을 때**만 붙는 이름",
-   "fig": [
-    {
-     "k": "OPMD-6",
-     "cap": "슬라이드 전체 (p.6)"
-    }
-   ],
-   "p": "6",
-   "pr": "상",
-   "jb": [
-    "O01",
-    "O04",
-    "O05"
-   ],
-   "yrs": "2025·24·23·22·21·20",
-   "tags": [],
-   "hot": true
-  },
-  {
-   "id": "PIC-OPMD-6d",
-   "u": "OPMD",
-   "kind": "FC",
-   "src": "사진",
-   "f": "임상",
-   "q": "이 임상 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:OPMD-6d"
    ],
    "ans": "**균질형 백반증(homogeneous leukoplakia)**\n🔑 diagnosis of exclusion · most common OPMD · hyperkeratosis · acanthosis · 4.1% · 4-22% · no evidence for any other disease",
    "why": "Leukoplakia 감별 — 마찰 각화증 · 캔디다증 · 편평태선 · 상피이형성의 단서가 **하나도 없을 때**만 붙는 이름",
@@ -14650,66 +12095,6 @@
     "O03"
    ],
    "yrs": "2023·21·20",
-   "tags": [],
-   "hot": true
-  },
-  {
-   "id": "PIC-OPMD-9a",
-   "u": "OPMD",
-   "kind": "FC",
-   "src": "사진",
-   "f": "조직",
-   "q": "이 조직 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:OPMD-9a"
-   ],
-   "ans": "**백반증(clinically leukoplakia) 조직 — Hyperkeratosis and acanthosis**\n볼 것: Hyperkeratosis and acanthosis, clinically leukoplakia\n🔑 diagnosis of exclusion · most common OPMD · hyperkeratosis · acanthosis · 4.1% · 4-22% · no evidence for any other disease",
-   "why": "Leukoplakia 감별 — 마찰 각화증 · 캔디다증 · 편평태선 · 상피이형성의 단서가 **하나도 없을 때**만 붙는 이름",
-   "fig": [
-    {
-     "k": "OPMD-9",
-     "cap": "슬라이드 전체 (p.9)"
-    }
-   ],
-   "p": "9",
-   "pr": "상",
-   "jb": [
-    "O01",
-    "O04",
-    "O05"
-   ],
-   "yrs": "2025·24·23·22·21·20",
-   "tags": [],
-   "hot": true
-  },
-  {
-   "id": "PIC-OPMD-9b",
-   "u": "OPMD",
-   "kind": "FC",
-   "src": "사진",
-   "f": "조직",
-   "q": "이 조직 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:OPMD-9b"
-   ],
-   "ans": "**상피이형성(Epithelial dysplasia), moderate — clinically leukoplakia**\n볼 것: 1. Hyperkeratosis and acanthosis, clinically leukoplakia 2. Epithelial dysplasia, moderate · 빨간 원 = 악성세포(필기)\n🔑 cellular atypia · mild · moderate · severe · Dysplastic epithelial cells a~h · 12%",
-   "why": "Epithelial dysplasia 감별 — Carcinoma in situ와 — 전층(entire thickness)이면 CIS · SCC와 — **invasion** 없음",
-   "fig": [
-    {
-     "k": "OPMD-9",
-     "cap": "슬라이드 전체 (p.9)"
-    }
-   ],
-   "p": "9",
-   "pr": "상",
-   "jb": [
-    "O02",
-    "O05",
-    "O06",
-    "O01",
-    "O04"
-   ],
-   "yrs": "2025·24·23·22·21·20·19",
    "tags": [],
    "hot": true
   },
@@ -14873,63 +12258,6 @@
     }
    ],
    "p": "12",
-   "pr": "상",
-   "jb": [
-    "O03"
-   ],
-   "yrs": "2023",
-   "tags": [],
-   "hot": false
-  },
-  {
-   "id": "PIC-OPMD-13a",
-   "u": "OPMD",
-   "kind": "FC",
-   "src": "사진",
-   "f": "조직",
-   "q": "이 조직 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:OPMD-13a"
-   ],
-   "ans": "**상피이형성(Epithelial dysplasia), severe**\n볼 것: Epithelial dysplasia, severe와 Carcinoma in situ (CIS)는 같은 용어(필기)\n🔑 cellular atypia · mild · moderate · severe · Dysplastic epithelial cells a~h · 12%",
-   "why": "Epithelial dysplasia 감별 — Carcinoma in situ와 — 전층(entire thickness)이면 CIS · SCC와 — **invasion** 없음",
-   "fig": [
-    {
-     "k": "OPMD-13",
-     "cap": "슬라이드 전체 (p.13)"
-    }
-   ],
-   "p": "13",
-   "pr": "상",
-   "jb": [
-    "O02",
-    "O05",
-    "O06",
-    "O03"
-   ],
-   "yrs": "2025·24·23·21·20·19",
-   "tags": [],
-   "hot": true
-  },
-  {
-   "id": "PIC-OPMD-13b",
-   "u": "OPMD",
-   "kind": "FC",
-   "src": "사진",
-   "f": "조직",
-   "q": "이 조직 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:OPMD-13b"
-   ],
-   "ans": "**상피내암(Carcinoma in situ, CIS)**\n볼 것: Epithelial dysplasia, severe와 Carcinoma in situ (CIS)는 같은 용어(필기)\n🔑 entire thickness of dysplasia · no invasion · = severe epithelial dysplasia",
-   "why": "Carcinoma in situ (CIS) 감별 — SCC와 — basement membrane을 넘는 **invasion**이 없으면 CIS",
-   "fig": [
-    {
-     "k": "OPMD-13",
-     "cap": "슬라이드 전체 (p.13)"
-    }
-   ],
-   "p": "13",
    "pr": "상",
    "jb": [
     "O03"
@@ -15319,60 +12647,6 @@
    "hot": true
   },
   {
-   "id": "PIC-OPMD-20c",
-   "u": "OPMD",
-   "kind": "FC",
-   "src": "사진",
-   "f": "조직",
-   "q": "이 조직 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:OPMD-20c"
-   ],
-   "ans": "**만성증식성 캔디다증(Chronic hyperplastic candidiasis) — candidal hyphae**\n볼 것: candidal hyphae · 2 µm in diameter\n🔑 PAS special staining · candidal hyphae · keratin층 침습 · Antifungal Tx. · re-biopsy",
-   "why": "Chronic hyperplastic candidiasis 감별 — Leukoplakia와 — 겉모양은 같고 **PAS**에서 균사가 보이면 캔디다증",
-   "fig": [
-    {
-     "k": "OPMD-20",
-     "cap": "슬라이드 전체 (p.20)"
-    }
-   ],
-   "p": "20",
-   "pr": "상",
-   "jb": [
-    "O02"
-   ],
-   "yrs": "2025·24·21·20·19",
-   "tags": [],
-   "hot": true
-  },
-  {
-   "id": "PIC-OPMD-21a",
-   "u": "OPMD",
-   "kind": "FC",
-   "src": "사진",
-   "f": "임상",
-   "q": "이 임상 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:OPMD-21a"
-   ],
-   "ans": "**만성증식성 캔디다증(Chronic hyperplastic candidiasis) 증례**\n볼 것: Leukoplakia 임상 진단 하에 Bx. 시행 → candidal hyphae 관찰 → \"만성증식성캔디다증\" 진단\n🔑 PAS special staining · candidal hyphae · keratin층 침습 · Antifungal Tx. · re-biopsy",
-   "why": "Chronic hyperplastic candidiasis 감별 — Leukoplakia와 — 겉모양은 같고 **PAS**에서 균사가 보이면 캔디다증",
-   "fig": [
-    {
-     "k": "OPMD-21",
-     "cap": "슬라이드 전체 (p.21)"
-    }
-   ],
-   "p": "21",
-   "pr": "상",
-   "jb": [
-    "O02"
-   ],
-   "yrs": "2025·24·21·20·19",
-   "tags": [],
-   "hot": true
-  },
-  {
    "id": "PIC-OPMD-22a",
    "u": "OPMD",
    "kind": "FC",
@@ -15427,87 +12701,6 @@
    "hot": true
   },
   {
-   "id": "PIC-OPMD-23b",
-   "u": "OPMD",
-   "kind": "FC",
-   "src": "사진",
-   "f": "임상",
-   "q": "이 임상 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:OPMD-23b"
-   ],
-   "ans": "**편평태선(Oral lichen planus, OLP)**\n🔑 Wickham's striae · band-like T lymphocytes · saw-toothed rete peg · hydropic degeneration · bilaterally",
-   "why": "Oral lichen planus (OLP) 감별 — Leukoplakia와 — **reticulation** · band-like T cell infiltration · 치은·혀의 flat, whitish lesion은 OLP 가능성(필기)",
-   "fig": [
-    {
-     "k": "OPMD-23",
-     "cap": "슬라이드 전체 (p.23)"
-    }
-   ],
-   "p": "23",
-   "pr": "상",
-   "jb": [
-    "O02"
-   ],
-   "yrs": "2025·24·21·20·19",
-   "tags": [],
-   "hot": true
-  },
-  {
-   "id": "PIC-OPMD-23c",
-   "u": "OPMD",
-   "kind": "FC",
-   "src": "사진",
-   "f": "임상",
-   "q": "이 임상 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:OPMD-23c"
-   ],
-   "ans": "**편평태선(Oral lichen planus, OLP)**\n🔑 Wickham's striae · band-like T lymphocytes · saw-toothed rete peg · hydropic degeneration · bilaterally",
-   "why": "Oral lichen planus (OLP) 감별 — Leukoplakia와 — **reticulation** · band-like T cell infiltration · 치은·혀의 flat, whitish lesion은 OLP 가능성(필기)",
-   "fig": [
-    {
-     "k": "OPMD-23",
-     "cap": "슬라이드 전체 (p.23)"
-    }
-   ],
-   "p": "23",
-   "pr": "상",
-   "jb": [
-    "O02"
-   ],
-   "yrs": "2025·24·21·20·19",
-   "tags": [],
-   "hot": true
-  },
-  {
-   "id": "PIC-OPMD-23d",
-   "u": "OPMD",
-   "kind": "FC",
-   "src": "사진",
-   "f": "임상",
-   "q": "이 임상 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:OPMD-23d"
-   ],
-   "ans": "**편평태선(Oral lichen planus, OLP)**\n🔑 Wickham's striae · band-like T lymphocytes · saw-toothed rete peg · hydropic degeneration · bilaterally",
-   "why": "Oral lichen planus (OLP) 감별 — Leukoplakia와 — **reticulation** · band-like T cell infiltration · 치은·혀의 flat, whitish lesion은 OLP 가능성(필기)",
-   "fig": [
-    {
-     "k": "OPMD-23",
-     "cap": "슬라이드 전체 (p.23)"
-    }
-   ],
-   "p": "23",
-   "pr": "상",
-   "jb": [
-    "O02"
-   ],
-   "yrs": "2025·24·21·20·19",
-   "tags": [],
-   "hot": true
-  },
-  {
    "id": "PIC-OPMD-24a",
    "u": "OPMD",
    "kind": "FC",
@@ -15526,114 +12719,6 @@
     }
    ],
    "p": "24",
-   "pr": "상",
-   "jb": [
-    "O02"
-   ],
-   "yrs": "2025·24·21·20·19",
-   "tags": [],
-   "hot": true
-  },
-  {
-   "id": "PIC-OPMD-25a",
-   "u": "OPMD",
-   "kind": "FC",
-   "src": "사진",
-   "f": "조직",
-   "q": "이 조직 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:OPMD-25a"
-   ],
-   "ans": "**편평태선(Oral lichen planus, OLP) 조직**\n볼 것: OLP의 조직학적 특징 4(사진 4장에 함께 붙은 글자): hyperkeratosis · saw-toothed appearance of the rete peg · intense, band-like infiltration of the T lymphocytes · hydropic degeneration of the basal cell layer\n🔑 Wickham's striae · band-like T lymphocytes · saw-toothed rete peg · hydropic degeneration · bilaterally",
-   "why": "Oral lichen planus (OLP) 감별 — Leukoplakia와 — **reticulation** · band-like T cell infiltration · 치은·혀의 flat, whitish lesion은 OLP 가능성(필기)",
-   "fig": [
-    {
-     "k": "OPMD-25",
-     "cap": "슬라이드 전체 (p.25)"
-    }
-   ],
-   "p": "25",
-   "pr": "상",
-   "jb": [
-    "O02"
-   ],
-   "yrs": "2025·24·21·20·19",
-   "tags": [],
-   "hot": true
-  },
-  {
-   "id": "PIC-OPMD-25b",
-   "u": "OPMD",
-   "kind": "FC",
-   "src": "사진",
-   "f": "조직",
-   "q": "이 조직 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:OPMD-25b"
-   ],
-   "ans": "**편평태선(Oral lichen planus, OLP) 조직**\n볼 것: OLP의 조직학적 특징 4(사진 4장에 함께 붙은 글자): hyperkeratosis · saw-toothed appearance of the rete peg · intense, band-like infiltration of the T lymphocytes · hydropic degeneration of the basal cell layer\n🔑 Wickham's striae · band-like T lymphocytes · saw-toothed rete peg · hydropic degeneration · bilaterally",
-   "why": "Oral lichen planus (OLP) 감별 — Leukoplakia와 — **reticulation** · band-like T cell infiltration · 치은·혀의 flat, whitish lesion은 OLP 가능성(필기)",
-   "fig": [
-    {
-     "k": "OPMD-25",
-     "cap": "슬라이드 전체 (p.25)"
-    }
-   ],
-   "p": "25",
-   "pr": "상",
-   "jb": [
-    "O02"
-   ],
-   "yrs": "2025·24·21·20·19",
-   "tags": [],
-   "hot": true
-  },
-  {
-   "id": "PIC-OPMD-25c",
-   "u": "OPMD",
-   "kind": "FC",
-   "src": "사진",
-   "f": "조직",
-   "q": "이 조직 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:OPMD-25c"
-   ],
-   "ans": "**편평태선(Oral lichen planus, OLP) 조직**\n볼 것: OLP의 조직학적 특징 4(사진 4장에 함께 붙은 글자): hyperkeratosis · saw-toothed appearance of the rete peg · intense, band-like infiltration of the T lymphocytes · hydropic degeneration of the basal cell layer\n🔑 Wickham's striae · band-like T lymphocytes · saw-toothed rete peg · hydropic degeneration · bilaterally",
-   "why": "Oral lichen planus (OLP) 감별 — Leukoplakia와 — **reticulation** · band-like T cell infiltration · 치은·혀의 flat, whitish lesion은 OLP 가능성(필기)",
-   "fig": [
-    {
-     "k": "OPMD-25",
-     "cap": "슬라이드 전체 (p.25)"
-    }
-   ],
-   "p": "25",
-   "pr": "상",
-   "jb": [
-    "O02"
-   ],
-   "yrs": "2025·24·21·20·19",
-   "tags": [],
-   "hot": true
-  },
-  {
-   "id": "PIC-OPMD-25d",
-   "u": "OPMD",
-   "kind": "FC",
-   "src": "사진",
-   "f": "조직",
-   "q": "이 조직 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:OPMD-25d"
-   ],
-   "ans": "**편평태선(Oral lichen planus, OLP) 조직**\n볼 것: OLP의 조직학적 특징 4(사진 4장에 함께 붙은 글자): hyperkeratosis · saw-toothed appearance of the rete peg · intense, band-like infiltration of the T lymphocytes · hydropic degeneration of the basal cell layer\n🔑 Wickham's striae · band-like T lymphocytes · saw-toothed rete peg · hydropic degeneration · bilaterally",
-   "why": "Oral lichen planus (OLP) 감별 — Leukoplakia와 — **reticulation** · band-like T cell infiltration · 치은·혀의 flat, whitish lesion은 OLP 가능성(필기)",
-   "fig": [
-    {
-     "k": "OPMD-25",
-     "cap": "슬라이드 전체 (p.25)"
-    }
-   ],
-   "p": "25",
    "pr": "상",
    "jb": [
     "O02"
@@ -15701,56 +12786,6 @@
    "q": "이 임상 사진이 보여 주는 병소(소견)는?",
    "pic": [
     "c:OPMD-27b"
-   ],
-   "ans": "**Lichenoid amalgam eruption**\n볼 것: 대표적인 원인 = 아말감 수복물(필기)\n🔑 아말감 수복물 · Lichenoid",
-   "why": "Lichenoid amalgam eruption 감별 — OLP와 — 원인이 수복물 · Lichenoid mucositis near the gold crown과 — 재료가 아말감",
-   "fig": [
-    {
-     "k": "OPMD-27",
-     "cap": "슬라이드 전체 (p.27)"
-    }
-   ],
-   "p": "27",
-   "pr": "중",
-   "jb": [],
-   "yrs": "",
-   "tags": [],
-   "hot": false
-  },
-  {
-   "id": "PIC-OPMD-27c",
-   "u": "OPMD",
-   "kind": "FC",
-   "src": "사진",
-   "f": "임상",
-   "q": "이 임상 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:OPMD-27c"
-   ],
-   "ans": "**Lichenoid amalgam eruption**\n볼 것: 대표적인 원인 = 아말감 수복물(필기)\n🔑 아말감 수복물 · Lichenoid",
-   "why": "Lichenoid amalgam eruption 감별 — OLP와 — 원인이 수복물 · Lichenoid mucositis near the gold crown과 — 재료가 아말감",
-   "fig": [
-    {
-     "k": "OPMD-27",
-     "cap": "슬라이드 전체 (p.27)"
-    }
-   ],
-   "p": "27",
-   "pr": "중",
-   "jb": [],
-   "yrs": "",
-   "tags": [],
-   "hot": false
-  },
-  {
-   "id": "PIC-OPMD-27d",
-   "u": "OPMD",
-   "kind": "FC",
-   "src": "사진",
-   "f": "임상",
-   "q": "이 임상 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:OPMD-27d"
    ],
    "ans": "**Lichenoid amalgam eruption**\n볼 것: 대표적인 원인 = 아말감 수복물(필기)\n🔑 아말감 수복물 · Lichenoid",
    "why": "Lichenoid amalgam eruption 감별 — OLP와 — 원인이 수복물 · Lichenoid mucositis near the gold crown과 — 재료가 아말감",
@@ -16094,23 +13129,6 @@
    "kind": "FC",
    "q": "Proliferative verrucous leukoplakia(PVL)에 대해 답하시오. 1) Malignant potential\n2) 임상적으로 감별이 어려운 악성 병소\n3) Fig. 10.65의 임상 양상",
    "ans": "1) Malignant potential : up to 70% (p.15)\n2) Verrucous carcinoma — Verrucous carcinoma와 임상적 감별 어렵기도 (p.15)\n3) Extensive white plaque with an irregular, rough surface on the mandibular facial gingiva and alveolar mucosa (p.15)\n⚠ 함정: PVL Malignant potential = up to 70% (p.15) vs OPMD 총론 malignant transformation rate 'considerably variable by disorder type (ex. PVL 44-100%)' (p.2)",
-   "tags": []
-  },
-  {
-   "id": "OPMD-P012",
-   "u": "OPMD",
-   "src": "예상",
-   "p": "14",
-   "pr": "상",
-   "jb": [
-    "O06"
-   ],
-   "yrs": "2019",
-   "hot": false,
-   "basis": "기출 변형 · 교수 형식(나열 — 옛 기출 개수 꼴) — 26·25 강조 A~H 모두 체크(p.14) · 19 기출 8가지",
-   "kind": "FC",
-   "q": "Dysplastic epithelial cells의 특징(a~h)을 모두 쓰고, 같은 쪽 그림 라벨 중 a~h 목록에 없는 것을 쓰시오.",
-   "ans": "Dysplastic epithelial cells a~h — ① Enlarged nuclei and cells ② Large and prominent nucleoli ③ Increased nuclear to cytoplasmic ratio ④ Hyperchromatic nuclei ⑤ Pleomorphic nuclei and cells ⑥ Dyskeratosis ⑦ Increased mitotic activity ⑧ Abnormal mitotic figures (p.14)\n목록에 없는 그림 라벨 — Multinucleation (p.14)\n💬 26 필기 \"A~H까지 모든 항목을 잘 체크하셔야 합니다.\"(25년도에도 강조함)",
    "tags": []
   },
   {
@@ -16922,36 +13940,6 @@
    ]
   },
   {
-   "id": "INFX-C011",
-   "u": "INFX",
-   "kind": "FC",
-   "src": "단서",
-   "f": "정의",
-   "q": "HHV-3가 일으키는 질병과 재발 시 질병",
-   "ans": "Varicella(원발성 · 수두)\nHerpes zoster(재발성 · 대상포진)",
-   "why": "20년 단답 기출이다. HHV-3 = varicella-zoster virus이고 잠복 자리는 후척수 신경절(dorsal root ganglion).",
-   "p": "12",
-   "pr": "상",
-   "jb": [
-    "X03"
-   ],
-   "yrs": "2020",
-   "tags": [
-    "Varicella (chicken pox)"
-   ],
-   "hot": false,
-   "fig": [
-    {
-     "k": "c:INFX-13a",
-     "cap": "임상 · 수두(Varicella; chicken pox) (p.13)"
-    },
-    {
-     "k": "c:INFX-12a",
-     "cap": "도식 · 바리셀라-조스터 바이러스(VZV) — 수두 → 잠복 → 대상포진 (p.12)"
-    }
-   ]
-  },
-  {
    "id": "INFX-C012",
    "u": "INFX",
    "kind": "FC",
@@ -17442,34 +14430,6 @@
    ]
   },
   {
-   "id": "INFX-C030",
-   "u": "INFX",
-   "kind": "FC",
-   "src": "단서",
-   "f": "임상",
-   "q": "HHV-8 연관 · 반점 또는 결절 모양의 혈관종양 · HIV 양성 남성 환자의 10~20% · 구강은 경구개 & 연구개",
-   "ans": "카포시 육종(Kaposi sarcoma)",
-   "why": "HHV-8의 이름이 Kaposi sarcoma-associated herpesvirus다. 털백반증은 EBV.",
-   "p": "21",
-   "pr": "상",
-   "jb": [],
-   "yrs": "",
-   "tags": [
-    "Kaposi sarcoma"
-   ],
-   "hot": false,
-   "fig": [
-    {
-     "k": "c:INFX-21a",
-     "cap": "임상 · 카포시 육종(Kaposi sarcoma) (p.21)"
-    },
-    {
-     "k": "c:INFX-21b",
-     "cap": "조직 · 카포시 육종(Kaposi sarcoma) — 조직병리 소견 (p.21)"
-    }
-   ]
-  },
-  {
    "id": "INFX-C031",
    "u": "INFX",
    "kind": "FC",
@@ -17688,36 +14648,6 @@
    ]
   },
   {
-   "id": "INFX-C039",
-   "u": "INFX",
-   "kind": "FC",
-   "src": "단서",
-   "f": "임상",
-   "q": "구강점막 궤양과 경부림프절 종창 사진에서 감별해야 하는 감염(이 강의에 근거가 있는 셋)",
-   "ans": "매독 · 헤르페스 · 결핵",
-   "why": "20년 참고 기출이다. JB 답의 lymphoma · SCC는 이 강의자료에 근거 글이 없고 출제자 · 출처가 불분명하다고 적혀 있다.",
-   "p": "8·26·27",
-   "pr": "중",
-   "jb": [
-    "N04"
-   ],
-   "yrs": "2020",
-   "tags": [
-    "Tuberculosis"
-   ],
-   "hot": false,
-   "fig": [
-    {
-     "k": "c:INFX-26a",
-     "cap": "임상 · 결핵(Tuberculosis) — 구강병소 (p.26)"
-    },
-    {
-     "k": "c:INFX-26b",
-     "cap": "조직 · 결핵(Tuberculosis) — 조직병리 소견 (p.26)"
-    }
-   ]
-  },
-  {
    "id": "INFX-C040",
    "u": "INFX",
    "kind": "FC",
@@ -17780,36 +14710,6 @@
     {
      "k": "c:INFX-28a",
      "cap": "임상 · 삼기 매독(Tertiary syphilis) — 고무종(gumma) (p.28)"
-    }
-   ]
-  },
-  {
-   "id": "INFX-C043",
-   "u": "INFX",
-   "kind": "FC",
-   "src": "단서",
-   "f": "정의",
-   "q": "허친슨 전치(Hutchinson incisor)와 상실형 대구치(mulberry molar)에 해당하는 균",
-   "ans": "Treponema pallidum",
-   "why": "20년 고르기 기출이다. 선천 매독 허친슨 삼징후의 치아이상이며 26 수업이 시험에 많이 나온다고 했다.",
-   "p": "28",
-   "pr": "상",
-   "jb": [
-    "X01"
-   ],
-   "yrs": "2020",
-   "tags": [
-    "Congenital syphilis"
-   ],
-   "hot": false,
-   "fig": [
-    {
-     "k": "c:INFX-28b",
-     "cap": "임상 · 선천 매독(Congenital syphilis) — 허친슨 전치(Hutchinson incisor) (p.28)"
-    },
-    {
-     "k": "c:INFX-28c",
-     "cap": "임상 · 선천 매독(Congenital syphilis) — 상실형 대구치(mulberry molar) (p.28)"
     }
    ]
   },
@@ -18087,36 +14987,6 @@
    ]
   },
   {
-   "id": "INFX-C054",
-   "u": "INFX",
-   "kind": "FC",
-   "src": "단서",
-   "f": "검사",
-   "q": "glycogen과 candidal hyphae를 보는 염색법과 균사의 색",
-   "ans": "PAS(periodic acid-Schiff) — 균사가 자홍색(magenta)",
-   "why": "다른 강의 24년 단답 기출이다. 결핵균은 항산성 염색(Ziehl-Neelsen)에서 빨간색 간균.",
-   "p": "35",
-   "pr": "상",
-   "jb": [
-    "BX:B01"
-   ],
-   "yrs": "",
-   "tags": [
-    "Acute pseudomembranous candidiasis (Thrush)"
-   ],
-   "hot": false,
-   "fig": [
-    {
-     "k": "c:INFX-35a",
-     "cap": "조직 · 칸디다증(Candidiasis) — 조직병리 소견(H&E stain) (p.35)"
-    },
-    {
-     "k": "c:INFX-35b",
-     "cap": "조직 · 칸디다증(Candidiasis) — 조직병리 소견(PAS stain) (p.35)"
-    }
-   ]
-  },
-  {
    "id": "INFX-C055",
    "u": "INFX",
    "kind": "FC",
@@ -18143,26 +15013,6 @@
      "cap": "조직 · 칸디다증(Candidiasis) — 조직병리 소견(H&E stain) (p.35)"
     }
    ]
-  },
-  {
-   "id": "INFX-C056",
-   "u": "INFX",
-   "kind": "FC",
-   "src": "단서",
-   "f": "임상",
-   "q": "목 상부, 입 주위와 악골에 발생한 급성 심부 화농성 농양 — 삼출액에 작은 노란색 물질인 유황과립",
-   "ans": "Cervicofacial actinomycosis",
-   "why": "22 · 21 · 20 · 16년 옛 Inflammation of Jaw 강의 기출이다. 26 강의자료에는 분류표의 Actinomyces israelii → Actinomycosis 이름뿐이다.",
-   "p": "23",
-   "pr": "중",
-   "jb": [
-    "J06"
-   ],
-   "yrs": "2022·21·20·16",
-   "tags": [
-    "Cervicofacial actinomycosis"
-   ],
-   "hot": false
   },
   {
    "id": "INFX-C057",
@@ -18882,31 +15732,6 @@
    "hot": false
   },
   {
-   "id": "PIC-INFX-2d",
-   "u": "INFX",
-   "kind": "FC",
-   "src": "사진",
-   "f": "임상",
-   "q": "이 임상 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:INFX-2d"
-   ],
-   "ans": "**감염성(Infectious) 구강점막질환 — 예: 칸디다증(candidiasis)**\n볼 것: 구강점막질환 분류 6 중 Infectious (e.g., candidiasis) — 오늘은 감염성 질환을 다룸",
-   "why": "",
-   "fig": [
-    {
-     "k": "INFX-2",
-     "cap": "슬라이드 전체 (p.2)"
-    }
-   ],
-   "p": "2",
-   "pr": "중",
-   "jb": [],
-   "yrs": "",
-   "tags": [],
-   "hot": false
-  },
-  {
    "id": "PIC-INFX-8a",
    "u": "INFX",
    "kind": "FC",
@@ -19032,60 +15857,6 @@
    "pr": "중",
    "jb": [],
    "yrs": "",
-   "tags": [],
-   "hot": false
-  },
-  {
-   "id": "PIC-INFX-11a",
-   "u": "INFX",
-   "kind": "FC",
-   "src": "사진",
-   "f": "조직",
-   "q": "이 조직 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:INFX-11a"
-   ],
-   "ans": "**단순 헤르페스바이러스(Herpes simplex virus; HSV) 감염 — 조직병리 소견**\n볼 것: 상피 내에 수포(Vesicles; V)가 들어 있는 모습 — 세포가 용해되면서 상피조직 내 수포 발생\n🔑 1% · 어린아이 · 다발성 소포 → 다발성 궤양 · 각화 또는 비각화 · 2~10일(건강하면 2~4일)",
-   "why": "Acute primary herpetic gingivostomatitis 감별 — 헤르판지나 = 목젖 근처 연구개 / 수두 = 원발성 감염에서도 증상 · 구강 내 소수의 수포",
-   "fig": [
-    {
-     "k": "INFX-11",
-     "cap": "슬라이드 전체 (p.11)"
-    }
-   ],
-   "p": "11",
-   "pr": "상",
-   "jb": [
-    "N01"
-   ],
-   "yrs": "2024",
-   "tags": [],
-   "hot": false
-  },
-  {
-   "id": "PIC-INFX-11b",
-   "u": "INFX",
-   "kind": "FC",
-   "src": "사진",
-   "f": "조직",
-   "q": "헤르페스 조직 사진이다. B · M · 노란 화살표로 표시된 것은 각각 무엇인가?",
-   "pic": [
-    "c:INFX-11b"
-   ],
-   "ans": "B = 풍선확장 변성(Ballooning degeneration) · M = 다핵 상피거대세포(Multinucleated epithelial giant cells) · 노란 화살표 = 봉입체(inclusion bodies)\n🔑 1% · 어린아이 · 다발성 소포 → 다발성 궤양 · 각화 또는 비각화 · 2~10일(건강하면 2~4일)",
-   "why": "Acute primary herpetic gingivostomatitis 감별 — 헤르판지나 = 목젖 근처 연구개 / 수두 = 원발성 감염에서도 증상 · 구강 내 소수의 수포",
-   "fig": [
-    {
-     "k": "INFX-11",
-     "cap": "슬라이드 전체 (p.11)"
-    }
-   ],
-   "p": "11",
-   "pr": "상",
-   "jb": [
-    "N01"
-   ],
-   "yrs": "2024",
    "tags": [],
    "hot": false
   },
@@ -19310,31 +16081,6 @@
     "c:INFX-17c"
    ],
    "ans": "**수족구병(Hand-foot-and-mouth disease)**\n볼 것: 작은 수포 : 손\n🔑 1~5세 · 전염성 매우 강함 · 손 · 발바닥 · 구강(전방부) · 1~2주",
-   "why": "Hand-foot-and-mouth disease 감별 — 헤르판지나 = 학령기 소아 · 목젖 근처 연구개(구강 내 후방부) · 1주일 이내",
-   "fig": [
-    {
-     "k": "INFX-17",
-     "cap": "슬라이드 전체 (p.17)"
-    }
-   ],
-   "p": "17",
-   "pr": "중",
-   "jb": [],
-   "yrs": "",
-   "tags": [],
-   "hot": false
-  },
-  {
-   "id": "PIC-INFX-17d",
-   "u": "INFX",
-   "kind": "FC",
-   "src": "사진",
-   "f": "임상",
-   "q": "이 임상 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:INFX-17d"
-   ],
-   "ans": "**수족구병(Hand-foot-and-mouth disease)**\n볼 것: 작은 수포 : 발바닥\n🔑 1~5세 · 전염성 매우 강함 · 손 · 발바닥 · 구강(전방부) · 1~2주",
    "why": "Hand-foot-and-mouth disease 감별 — 헤르판지나 = 학령기 소아 · 목젖 근처 연구개(구강 내 후방부) · 1주일 이내",
    "fig": [
     {
@@ -19747,87 +16493,6 @@
    "hot": false
   },
   {
-   "id": "PIC-INFX-33a",
-   "u": "INFX",
-   "kind": "FC",
-   "src": "사진",
-   "f": "임상",
-   "q": "이 임상 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:INFX-33a"
-   ],
-   "ans": "**의치구내염(Denture stomatitis; denture sore mouth) — 위축성(홍반성) 칸디다증**\n볼 것: 잘 맞지 않는 상악 의치 하방에서 주로 발견 — 붉고 매끄러운 구강점막\n🔑 상악 의치 하방 · 잘 맞지 않는 의치 · 야간 의치사용",
-   "why": "",
-   "fig": [
-    {
-     "k": "INFX-33",
-     "cap": "슬라이드 전체 (p.33)"
-    }
-   ],
-   "p": "33",
-   "pr": "상",
-   "jb": [
-    "X02"
-   ],
-   "yrs": "2020",
-   "tags": [],
-   "hot": false
-  },
-  {
-   "id": "PIC-INFX-33b",
-   "u": "INFX",
-   "kind": "FC",
-   "src": "사진",
-   "f": "임상",
-   "q": "이 임상 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:INFX-33b"
-   ],
-   "ans": "**구석 입술염/구각염(Angular cheilitis) — 위축성(홍반성) 칸디다증**\n볼 것: 양쪽 입꼬리의 만성 감염으로 인한 열구 — 수직고경이 낮아진 환자에서 흔하게 발생\n🔑 양쪽 입꼬리 열구 · 수직고경 낮아진 환자",
-   "why": "Angular cheilitis 감별 — HIV 구강증상 그룹 1의 칸디다증 줄에도 구석 입술염",
-   "fig": [
-    {
-     "k": "INFX-33",
-     "cap": "슬라이드 전체 (p.33)"
-    }
-   ],
-   "p": "33",
-   "pr": "상",
-   "jb": [
-    "X02"
-   ],
-   "yrs": "2020",
-   "tags": [],
-   "hot": false
-  },
-  {
-   "id": "PIC-INFX-33c",
-   "u": "INFX",
-   "kind": "FC",
-   "src": "사진",
-   "f": "임상",
-   "q": "이 임상 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:INFX-33c"
-   ],
-   "ans": "**정중마름모꼴설염(Median rhomboid glossitis) — 위축성(홍반성) 칸디다증**\n볼 것: 혀 등쪽 정중부에 위치한 만성 칸디다증 — 치료하지 않으면 홍반성 결절로 증식\n🔑 혀 등쪽 정중부 · 홍반성 결절",
-   "why": "",
-   "fig": [
-    {
-     "k": "INFX-33",
-     "cap": "슬라이드 전체 (p.33)"
-    }
-   ],
-   "p": "33",
-   "pr": "상",
-   "jb": [
-    "X02"
-   ],
-   "yrs": "2020",
-   "tags": [],
-   "hot": false
-  },
-  {
    "id": "PIC-INFX-34a",
    "u": "INFX",
    "kind": "FC",
@@ -19893,8 +16558,7 @@
    "pic": [
     "c:INFX-35a"
    ],
-   "ans": "**칸디다증(Candidiasis) — 조직병리 소견(H&E stain)**\n볼 것: 다수의 균사(hyphae)가 부전각화층(parakeratin layer)에 침입 · 상피 하방 결합조직에 만성 염증세포(림프구와 형질세포) 침윤\n🔑 Thrush 아구창 · 쉽게 제거 · 하방 홍반성 점막 · PAS 자홍색",
-   "why": "Acute pseudomembranous candidiasis (Thrush) 감별 — 만성 증식성 = 백색 판 · 구진 · 생검 필요 / 털백반증 = 혀의 측면 변연부",
+   "ans": "**칸디다증(Candidiasis) — 조직병리 소견(H&E stain)**\n볼 것: 다수의 균사(hyphae)가 부전각화층(parakeratin layer)에 침입 · 상피 하방 결합조직에 만성 염증세포(림프구와 형질세포) 침윤",
    "fig": [
     {
      "k": "INFX-35",
@@ -19921,8 +16585,7 @@
    "pic": [
     "c:INFX-35b"
    ],
-   "ans": "**칸디다증(Candidiasis) — 조직병리 소견(PAS stain)**\n볼 것: PAS(periodic acid-Schiff) 염색 : 균사가 자홍색(magenta)으로 관찰됨\n🔑 Thrush 아구창 · 쉽게 제거 · 하방 홍반성 점막 · PAS 자홍색",
-   "why": "Acute pseudomembranous candidiasis (Thrush) 감별 — 만성 증식성 = 백색 판 · 구진 · 생검 필요 / 털백반증 = 혀의 측면 변연부",
+   "ans": "**칸디다증(Candidiasis) — 조직병리 소견(PAS stain)**\n볼 것: PAS(periodic acid-Schiff) 염색 : 균사가 자홍색(magenta)으로 관찰됨",
    "fig": [
     {
      "k": "INFX-35",
@@ -20222,52 +16885,6 @@
    "q": "1) 칸디다증의 조직병리 소견 2가지와, 균사를 자홍색(magenta)으로 보여 주는 염색을 쓰시오.\n2) 결핵에서 빨간색 간균을 보여 주는 염색과 그 다른 이름을 쓰시오.",
    "ans": "1) 다수의 균사(hyphae)가 부전각화층(parakeratin layer)에 침입 · 상피 하방 결합조직에 만성 염증세포(림프구와 형질세포) 침윤 · PAS(periodic acid-Schiff) 염색 (p.35)\n2) 항산성 염색(acid-fast stain) = Ziehl-Neelsen 염색 (p.26)",
    "tags": []
-  },
-  {
-   "id": "INFX-P013",
-   "u": "INFX",
-   "src": "예상",
-   "p": "8",
-   "pr": "중",
-   "jb": [
-    "N01"
-   ],
-   "yrs": "2024",
-   "hot": false,
-   "basis": "기출 변형 · 객관식(옳은 것 — 옛 이재일 24 꼴) — 직전 해 축 같은 쪽 다른 판(p.8)",
-   "kind": "MC",
-   "q": "급성 원발성 헤르페스 치은구내염(Acute primary herpetic gingivostomatitis)에 대해 옳은 것은?",
-   "a": 1,
-   "tags": [],
-   "opts": [
-    {
-     "t": "대부분의 HSV 일차감염은 급성증상을 보인다.",
-     "ok": false,
-     "e": "빈도 — 「급성증상을 보인다」가 틀림 · 대부분의 HSV 일차감염은 임상증상이 없음 · 일차 구강감염의 1% 정도에서 급성증상"
-    },
-    {
-     "t": "성인에서는 치은구내염보다는 인두편도염(pharyngotonsillitis) 형태로 나타난다.",
-     "ok": true,
-     "e": "연령 — 일차감염은 주로 어린아이 · 성인의 경우 치은구내염(gingivostomatitis)보다는 인두편도염(pharyngotonsillitis) 형태 (p.8)"
-    },
-    {
-     "t": "각화 점막에서만 관찰된다.",
-     "ok": false,
-     "e": "병소 자리 — 「각화 점막에서만」이 틀림 · 각화 또는 비각화 구강점막"
-    },
-    {
-     "t": "전신증상은 동반되지 않는다.",
-     "ok": false,
-     "e": "전신증상 — 「동반되지 않는다」가 틀림 · 발열, 림프절병증(lymphadenopathy), 근육통 등 · 2~10일"
-    },
-    {
-     "t": "단일 소포가 깊은 궤양으로 진행한다.",
-     "ok": false,
-     "e": "병소 — 「단일 소포 · 깊은 궤양」이 틀림 · 다발성 소포(vesicles) → 다발성 궤양"
-    }
-   ],
-   "tip": "",
-   "trap": ""
   },
   {
    "id": "INFX-P014",
@@ -20656,23 +17273,6 @@
    "kind": "FC",
    "q": "HIV 질환의 구강증상 분류에서 '그룹 1: 강한 연관 질환' 다섯 가지를 쓰고, 그중 칸디다증과 치주질환에 딸린 세부 형태를 각각 쓰시오.",
    "ans": "그룹 1 — ① 칸디다증 ② 털 백반증 ③ 카포시 육종 ④ 비호지킨 림프종 ⑤ 치주질환 (p.19)\n칸디다증 — 홍반성, 위막성, 구석 입술염\n치주질환 — 선상 치은홍반, 괴사성 치은염, 괴사성 치주염\n💬 26 필기 \"적어도 빨간 박스에 들어있는 내용은 알아야합니다.\"",
-   "tags": []
-  },
-  {
-   "id": "INFX-P032",
-   "u": "INFX",
-   "src": "예상",
-   "p": "1, 5, 8",
-   "pr": "상",
-   "jb": [
-    "N01"
-   ],
-   "yrs": "2024",
-   "hot": false,
-   "basis": "기출 변형 · 옛 교수 꼴(객관식 옳은 것 — 24 기출 꼴 그대로 · 정답 칸 옮김) — 직전 2년 축(24 헤르페스) · 26 강조(p.8)",
-   "kind": "FC",
-   "q": "급성 원발성 헤르페스 치은구내염(Primary herpetic Gingivostomatitis)에 대해 옳은 것은? 1) HSV-1이나 HSV-2에 의한 일차 구강감염의 1% 정도에서 병소와 급성증상을 보인다.\n2) 병변은 깊고 단일 궤양으로 나타나는 경우가 가장 흔하다.\n3) 발열, 림프절 종대 등의 전신증상은 동반되지 않는다.\n4) 면역억제 상태에서는 감염이 경미하여 자연 치유가 빠르게 이루어진다.\n5) 주로 소아에서 발생하며 성인에서는 거의 발생하지 않는다.",
-   "ans": "1) ○ · 발생 — 대부분의 HSV 일차감염은 임상증상이 없음 · 일차 구강감염의 1% 정도에서 급성증상 (p.8)\n2) × · 병소 — 보기의 「깊고 단일 궤양」이 틀림 → 다발성 소포(vesicles) → 다발성 궤양 (p.8)\n3) × · 전신증상 — 보기의 「동반되지 않는다」가 틀림 → 발열, 림프절병증(lymphadenopathy), 근육통 등 전신증상 동반 · 2~10일 정도 지속 (p.8)\n4) × · 면역억제 환자 — 보기의 「경미 · 빠른 자연 치유」가 틀림 → 26 자료에는 없음 · 25 기출 근거: 면역억제 환자에서는 더 심하고 장기적 (p.5)\n5) × · 발생 연령 — 보기의 「성인에서는 거의 발생하지 않는다」가 틀림 → 일차감염은 주로 어린아이 · 성인의 경우 치은구내염(gingivostomatitis)보다는 인두편도염(pharyngotonsillitis) 형태 (p.8) · 25 기출 근거: 일차감염은 주로 어린아이에서 나타나지만 성인에서도 간혹 나타난다 (p.1)",
    "tags": []
   },
   {
@@ -21786,24 +18386,6 @@
    ]
   },
   {
-   "id": "SOFT-C022",
-   "u": "SOFT",
-   "kind": "FC",
-   "src": "단서",
-   "f": "임상",
-   "q": "국소적 또는 미만성 증식성 출혈성 치은 병소의 감별진단 3개(24년 기출)",
-   "ans": "Wegener's Granulomatosis · Leukemia · Scurvy(Vit.C deficiency)",
-   "why": "JB 해설상 옛 강의노트의 hemorrhagic gingival enlargement는 이 셋뿐 — 화농성 육아종은 명확하게 출혈성이라 하기 어려워 답에서 뺐다(26 자료에는 세 질환 근거 없음).",
-   "p": "기출 참고",
-   "pr": "상",
-   "jb": [
-    "S01"
-   ],
-   "yrs": "2024",
-   "tags": [],
-   "hot": false
-  },
-  {
    "id": "SOFT-C023",
    "u": "SOFT",
    "kind": "FC",
@@ -21992,36 +18574,6 @@
     {
      "k": "c:SOFT-23a",
      "cap": "임상 · 신경초종(Schwannoma) (p.23)"
-    }
-   ]
-  },
-  {
-   "id": "SOFT-C030",
-   "u": "SOFT",
-   "kind": "FC",
-   "src": "단서",
-   "f": "임상",
-   "q": "혀에 호발하는 신경기원 종양 3가지(21·20 기출)",
-   "ans": "schwannoma(neurilemmoma) · solitary neurofibroma · granular cell tumor",
-   "why": "JB 해설: Granular cell tumor도 Schwann cell origin — 26 강의자료 근거는 schwannoma뿐이고 나머지 둘은 옛 자료 답.",
-   "p": "기출 참고",
-   "pr": "상",
-   "jb": [
-    "S03"
-   ],
-   "yrs": "2021·20",
-   "tags": [
-    "Schwannoma"
-   ],
-   "hot": true,
-   "fig": [
-    {
-     "k": "c:SOFT-23a",
-     "cap": "임상 · 신경초종(Schwannoma) (p.23)"
-    },
-    {
-     "k": "c:SOFT-23b",
-     "cap": "조직 · 신경초종(Schwannoma) (p.23)"
     }
    ]
   },
@@ -22222,26 +18774,6 @@
    ]
   },
   {
-   "id": "SOFT-C038",
-   "u": "SOFT",
-   "kind": "FC",
-   "src": "단서",
-   "f": "임상",
-   "q": "페니토인 · 니페디핀 · 사이클로스포린이 공통적으로 유발할 수 있는 구강질환(20년 기출)",
-   "ans": "치은비대(drug-induced gingival hyperplasia)",
-   "why": "JB 답 그대로 — 26 강의자료의 hyperplasia(자극성 섬유종)는 만성자극에 대한 과증식이라 약물과 무관한 자리.",
-   "p": "기출 참고",
-   "pr": "상",
-   "jb": [
-    "S05"
-   ],
-   "yrs": "2020",
-   "tags": [
-    "Drug-induced gingival hyperplasia"
-   ],
-   "hot": false
-  },
-  {
    "id": "SOFT-C039",
    "u": "SOFT",
    "kind": "FC",
@@ -22287,22 +18819,6 @@
    "ans": "편평세포암종 · 선양낭성암종",
    "why": "상피 기원 악성과 타액선 기원 악성 — 각각의 양성 짝은 편평 유두종 · 다형선종.",
    "p": "6·30",
-   "pr": "중",
-   "jb": [],
-   "yrs": "",
-   "tags": [],
-   "hot": false
-  },
-  {
-   "id": "SOFT-C042",
-   "u": "SOFT",
-   "kind": "FC",
-   "src": "단서",
-   "f": "정의",
-   "q": "구강점막을 이루는 조직 7",
-   "ans": "Epithelium · Fibrous connective tissue · Adipose tissue · Muscle tissue · Vascular tissue · Nerve tissue · Minor salivary glands",
-   "why": "강의의 틀 — 14병소를 이 조직 차례로 배치했다. Lamina propria = fibrous connective tissue · submucosa에 소타액선(필기).",
-   "p": "2",
    "pr": "중",
    "jb": [],
    "yrs": "",
@@ -22931,60 +19447,6 @@
    "hot": true
   },
   {
-   "id": "PIC-SOFT-9a",
-   "u": "SOFT",
-   "kind": "FC",
-   "src": "사진",
-   "f": "임상",
-   "q": "이 임상 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:SOFT-9a"
-   ],
-   "ans": "**주변성 골화 섬유종(Peripheral ossifying fibroma)**\n볼 것: 치은부위에 조직이 증식한 모양(필기) — 정상 색깔의 점막 표면 또는 궤양을 갖는 단단한 종창\n🔑 유골(osteoid) · 골소주 · 골막 또는 치주인대 · 단단한 종창",
-   "why": "Peripheral ossifying fibroma 감별 — 자극성 섬유종과 — 교원질뿐이면 섬유종, 유골·골소주가 보이면 골화 섬유종",
-   "fig": [
-    {
-     "k": "SOFT-9",
-     "cap": "슬라이드 전체 (p.9)"
-    }
-   ],
-   "p": "9",
-   "pr": "상",
-   "jb": [
-    "S02"
-   ],
-   "yrs": "2021·20·19·17",
-   "tags": [],
-   "hot": true
-  },
-  {
-   "id": "PIC-SOFT-9b",
-   "u": "SOFT",
-   "kind": "FC",
-   "src": "사진",
-   "f": "조직",
-   "q": "이 조직 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:SOFT-9b"
-   ],
-   "ans": "**주변성 골화 섬유종(Peripheral ossifying fibroma)**\n볼 것: B로 표시된 부위는 뼈조직 · OS로 표시된 부위는 osteoid(필기) — 교원질 성분의 결합조직 내에 유골(osteoid) 또는 골소주(bone trabeculae)\n🔑 유골(osteoid) · 골소주 · 골막 또는 치주인대 · 단단한 종창",
-   "why": "Peripheral ossifying fibroma 감별 — 자극성 섬유종과 — 교원질뿐이면 섬유종, 유골·골소주가 보이면 골화 섬유종",
-   "fig": [
-    {
-     "k": "SOFT-9",
-     "cap": "슬라이드 전체 (p.9)"
-    }
-   ],
-   "p": "9",
-   "pr": "상",
-   "jb": [
-    "S02"
-   ],
-   "yrs": "2021·20·19·17",
-   "tags": [],
-   "hot": true
-  },
-  {
    "id": "PIC-SOFT-11a",
    "u": "SOFT",
    "kind": "FC",
@@ -23496,56 +19958,6 @@
     }
    ],
    "p": "27",
-   "pr": "중",
-   "jb": [],
-   "yrs": "",
-   "tags": [],
-   "hot": false
-  },
-  {
-   "id": "PIC-SOFT-29a",
-   "u": "SOFT",
-   "kind": "FC",
-   "src": "사진",
-   "f": "임상",
-   "q": "이 임상 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:SOFT-29a"
-   ],
-   "ans": "**선양낭성암종(Adenoid cystic carcinoma)**\n🔑 신경 주위 침습(perineural invasion) · 체모양형(cribriform) · 스위스치즈/벌집 모양 · 과염색된 핵",
-   "why": "Adenoid cystic carcinoma 감별 — 다형선종과 — 같은 타액선 기원 · 스위스치즈 + 신경 주위 침습이면 선양낭성암종",
-   "fig": [
-    {
-     "k": "SOFT-29",
-     "cap": "슬라이드 전체 (p.29)"
-    }
-   ],
-   "p": "29",
-   "pr": "중",
-   "jb": [],
-   "yrs": "",
-   "tags": [],
-   "hot": false
-  },
-  {
-   "id": "PIC-SOFT-29b",
-   "u": "SOFT",
-   "kind": "FC",
-   "src": "사진",
-   "f": "조직",
-   "q": "이 조직 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:SOFT-29b"
-   ],
-   "ans": "**선양낭성암종(Adenoid cystic carcinoma)**\n볼 것: 구멍이 펑펑 뚫려있는데 이를 swiss cheese 형태라고 일컬음(필기) — 체모양형(cribriform): 다수의 미세낭 공간(스위스치즈/벌집 모양) · 과염색된 핵을 갖는 종양세포가 둥근 덩어리\n🔑 신경 주위 침습(perineural invasion) · 체모양형(cribriform) · 스위스치즈/벌집 모양 · 과염색된 핵",
-   "why": "Adenoid cystic carcinoma 감별 — 다형선종과 — 같은 타액선 기원 · 스위스치즈 + 신경 주위 침습이면 선양낭성암종",
-   "fig": [
-    {
-     "k": "SOFT-29",
-     "cap": "슬라이드 전체 (p.29)"
-    }
-   ],
-   "p": "29",
    "pr": "중",
    "jb": [],
    "yrs": "",
@@ -24673,36 +21085,6 @@
    "jbimg": "J03"
   },
   {
-   "id": "BNT-C001",
-   "u": "BNT",
-   "kind": "FC",
-   "src": "단서",
-   "f": "정의",
-   "q": "Mature compact or cancellous bone으로 구성된 종양",
-   "ans": "골종(Osteoma)",
-   "why": "26 p.4의 피질골(compact bone) 또는 해면골(cancellous bone)의 결절성 종양과 같은 말 — 여러 개면 Gardner syndrome.",
-   "p": "4",
-   "pr": "상",
-   "jb": [
-    "T08"
-   ],
-   "yrs": "2020·19·17",
-   "tags": [
-    "Osteoma"
-   ],
-   "hot": true,
-   "fig": [
-    {
-     "k": "c:BNT-3a",
-     "cap": "영상 · 골종(Osteoma) — 골막 골종(periosteal osteoma) (p.3)"
-    },
-    {
-     "k": "c:BNT-3b",
-     "cap": "조직 · 골종(Osteoma) — 골막 골종(periosteal osteoma) (p.3)"
-    }
-   ]
-  },
-  {
    "id": "BNT-C002",
    "u": "BNT",
    "kind": "FC",
@@ -24789,36 +21171,6 @@
    ]
   },
   {
-   "id": "BNT-C005",
-   "u": "BNT",
-   "kind": "FC",
-   "src": "단서",
-   "f": "임상",
-   "q": "Osteoma와 함께 나타나는 유전성 질환 — 매복치 · Polyp · APC 유전자 이상 · multiple osteoma of the jaw",
-   "ans": "Gardner syndrome",
-   "why": "다발성 골종 + 상염색체 우성(APC) + 미맹출치·과잉치 + 장내 용종의 묶음 — 5년 연속 나온 단답.",
-   "p": "6",
-   "pr": "상",
-   "jb": [
-    "T02"
-   ],
-   "yrs": "2022·21·20·19·18",
-   "tags": [
-    "Gardner syndrome"
-   ],
-   "hot": true,
-   "fig": [
-    {
-     "k": "c:BNT-6c",
-     "cap": "임상 · 가드너 증후군(Gardner syndrome) (p.6)"
-    },
-    {
-     "k": "c:BNT-5a",
-     "cap": "영상 · 가드너 증후군(Gardner syndrome) (p.5)"
-    }
-   ]
-  },
-  {
    "id": "BNT-C006",
    "u": "BNT",
    "kind": "FC",
@@ -24875,36 +21227,6 @@
     {
      "k": "c:BNT-5a",
      "cap": "영상 · 가드너 증후군(Gardner syndrome) (p.5)"
-    }
-   ]
-  },
-  {
-   "id": "BNT-C008",
-   "u": "BNT",
-   "kind": "FC",
-   "src": "단서",
-   "f": "정의",
-   "q": "골에서 가장 흔히 발생하는 악성종양",
-   "ans": "골육종(Osteosarcoma)",
-   "why": "26 p.8 가장 흔한 악성 골종양 — 22년 참고 기출(JB 답에 물음표). 연골을 만드는 악성 골종양은 연골육종.",
-   "p": "8",
-   "pr": "상",
-   "jb": [
-    "T10"
-   ],
-   "yrs": "2022",
-   "tags": [
-    "Osteosarcoma"
-   ],
-   "hot": false,
-   "fig": [
-    {
-     "k": "c:BNT-7a",
-     "cap": "영상 · 골육종(Osteosarcoma) (p.7)"
-    },
-    {
-     "k": "c:BNT-7b",
-     "cap": "조직 · 골육종(Osteosarcoma) (p.7)"
     }
    ]
   },
@@ -25261,34 +21583,6 @@
    ]
   },
   {
-   "id": "BNT-C022",
-   "u": "BNT",
-   "kind": "FC",
-   "src": "단서",
-   "f": "임상",
-   "q": "20대 이전에 발견 · 하악 > 상악 · 치아동요와 치은열구 자발적 출혈 · 다방성 방사선 투과상",
-   "ans": "골내 혈관기형(Intraosseous vascular malformation)",
-   "why": "정맥 또는 동정맥기형 — 치은열구 자발적 출혈이 고유 단서. 옛 기출 이름 Central hemangioma와 같은 골내 혈관 자리.",
-   "p": "16",
-   "pr": "상",
-   "jb": [],
-   "yrs": "",
-   "tags": [
-    "Intraosseous vascular malformation"
-   ],
-   "hot": false,
-   "fig": [
-    {
-     "k": "c:BNT-15a",
-     "cap": "영상 · 골내 혈관기형(Intraosseous vascular malformation) (p.15)"
-    },
-    {
-     "k": "c:BNT-15b",
-     "cap": "조직 · 골내 혈관기형(Intraosseous vascular malformation) (p.15)"
-    }
-   ]
-  },
-  {
    "id": "BNT-C023",
    "u": "BNT",
    "kind": "FC",
@@ -25315,26 +21609,6 @@
      "cap": "조직 · 골내 혈관기형(Intraosseous vascular malformation) (p.15)"
     }
    ]
-  },
-  {
-   "id": "BNT-C024",
-   "u": "BNT",
-   "kind": "FC",
-   "src": "단서",
-   "f": "정의",
-   "q": "Vascular neoplasm으로 어린 나이에 발생하며 성장과 함께 자라다가 성장이 멈추면 줄어드는 경향 · 성인의 증식성 병소와 구분",
-   "ans": "Central hemangioma",
-   "why": "25 이재일 자료의 benign vascular neoplasm within bone · children and teenagers — 26 강의자료에는 이 이름이 없고 골내 혈관기형(기형)이 같은 자리.",
-   "p": "기출 참고",
-   "pr": "상",
-   "jb": [
-    "T03"
-   ],
-   "yrs": "2022·20·19·16",
-   "tags": [
-    "Central hemangioma"
-   ],
-   "hot": true
   },
   {
    "id": "BNT-C025",
@@ -25521,26 +21795,6 @@
    "hot": false
   },
   {
-   "id": "BNT-C032",
-   "u": "BNT",
-   "kind": "FC",
-   "src": "단서",
-   "f": "임상",
-   "q": "비종양성으로 매끈한 표면을 가지며 Palatine과 하악 설측 부분에 호발",
-   "ans": "Exostosis and tori",
-   "why": "구개 정중선(Torus palatines)과 하악 설측(Torus mandibularis)을 함께 물어 묶음 이름으로 답 — 25 이재일 자료 주제.",
-   "p": "기출 참고",
-   "pr": "상",
-   "jb": [
-    "T01"
-   ],
-   "yrs": "2022·20·19",
-   "tags": [
-    "Exostoses and Tori"
-   ],
-   "hot": true
-  },
-  {
    "id": "BNT-C033",
    "u": "BNT",
    "kind": "FC",
@@ -25557,46 +21811,6 @@
    "yrs": "2025",
    "tags": [
     "Exostoses and Tori"
-   ],
-   "hot": false
-  },
-  {
-   "id": "BNT-C034",
-   "u": "BNT",
-   "kind": "FC",
-   "src": "단서",
-   "f": "임상",
-   "q": "밤에 심해지는 통증이 아스피린으로 사라짐 · 1cm 미만 방사선 불투과성 병소 · 중심에 radiopaque nidus",
-   "ans": "Osteoid osteoma",
-   "why": "nocturnal pain(PGE2)이 salicylate에 반응 — osteoblastoma와 조직이 같아 크기로 가른다(슬라이드 1cm 이하 · 필기 2cm).",
-   "p": "기출 참고",
-   "pr": "상",
-   "jb": [
-    "T13"
-   ],
-   "yrs": "2025",
-   "tags": [
-    "Osteoid osteoma"
-   ],
-   "hot": false
-  },
-  {
-   "id": "BNT-C035",
-   "u": "BNT",
-   "kind": "FC",
-   "src": "단서",
-   "f": "영상",
-   "q": "양쪽 하악에 대칭적으로 발생하는 유전질환 · 거대세포 관찰 · expansile, multilocular radiolucency",
-   "ans": "Cherubism",
-   "why": "조직은 isolated giant cell granuloma와 동일 — 이름이 Familial fibrous dysplasia여도 Fibrous dysplasia와 다른 병소.",
-   "p": "기출 참고",
-   "pr": "상",
-   "jb": [
-    "T04"
-   ],
-   "yrs": "2022",
-   "tags": [
-    "Cherubism"
    ],
    "hot": false
   },
@@ -25659,26 +21873,6 @@
     "Aneurysmal bone cyst"
    ],
    "hot": false
-  },
-  {
-   "id": "BNT-C039",
-   "u": "BNT",
-   "kind": "FC",
-   "src": "단서",
-   "f": "정의",
-   "q": "발육성 골성 병소로 섬유성 조직과 trabecular bone으로 대체되고 화생성 골증식을 보임",
-   "ans": "Fibrous dysplasia",
-   "why": "Developmental tumor-like lesion · 섬유성 간질 속 미성숙 골소주(metaplastic bone) — 22·20·19 단답.",
-   "p": "기출 참고",
-   "pr": "상",
-   "jb": [
-    "T05"
-   ],
-   "yrs": "2022·20·19",
-   "tags": [
-    "Fibrous dysplasia"
-   ],
-   "hot": true
   },
   {
    "id": "BNT-C040",
@@ -25782,27 +21976,6 @@
    "hot": false
   },
   {
-   "id": "BNT-C045",
-   "u": "BNT",
-   "kind": "FC",
-   "src": "단서",
-   "f": "임상",
-   "q": "치아의 동요도 · 발열 · 심한 구취 · 방사선상 불규칙한 투과상",
-   "ans": "악골 골수염(Osteomyelitis of the jaws)",
-   "why": "Spontaneously pain · Tooth motility · Fever · foetor ex ore — 치아치조 감염이나 외상에 이어 생긴다(골수염에서 시작이 아님).",
-   "p": "기출 참고",
-   "pr": "상",
-   "jb": [
-    "J09",
-    "J02"
-   ],
-   "yrs": "2025·24",
-   "tags": [
-    "Osteomyelitis of the jaws"
-   ],
-   "hot": false
-  },
-  {
    "id": "BNT-C046",
    "u": "BNT",
    "kind": "FC",
@@ -25817,46 +21990,6 @@
     "J01"
    ],
    "yrs": "2024",
-   "tags": [
-    "Ludwig's angina"
-   ],
-   "hot": false
-  },
-  {
-   "id": "BNT-C047",
-   "u": "BNT",
-   "kind": "FC",
-   "src": "단서",
-   "f": "정의",
-   "q": "독성 세균이 포함된 화농성 삼출액이 안면 및 구강 주위 근육 사이의 근막층을 침범한 급성 상태",
-   "ans": "봉와직염(Cellulitis)",
-   "why": "교과서 정의 문장 — 구강저 후방 · 기도 폐쇄 단서가 붙으면 Ludwig’s angina(21년엔 그 답도 나왔다는 복원).",
-   "p": "기출 참고",
-   "pr": "상",
-   "jb": [
-    "J05"
-   ],
-   "yrs": "2022·21·20·19",
-   "tags": [
-    "Cellulitis"
-   ],
-   "hot": true
-  },
-  {
-   "id": "BNT-C048",
-   "u": "BNT",
-   "kind": "FC",
-   "src": "단서",
-   "f": "임상",
-   "q": "하악 제3대구치 감염이 호흡곤란으로 이어질 때 가장 위험한 것",
-   "ans": "기도폐쇄",
-   "why": "Ludwig’s angina가 경부 근막 공간을 부풀림 — 25 필기는 기도 확보가 가장 중요하다고 적었다(JB도 복원·출처 애매).",
-   "p": "기출 참고",
-   "pr": "상",
-   "jb": [
-    "J10"
-   ],
-   "yrs": "2025",
    "tags": [
     "Ludwig's angina"
    ],
@@ -25882,26 +22015,6 @@
     "Focal sclerosing osteomyelitis (Condensing osteitis)"
    ],
    "hot": false
-  },
-  {
-   "id": "BNT-C050",
-   "u": "BNT",
-   "kind": "FC",
-   "src": "단서",
-   "f": "임상",
-   "q": "발치 후 혈병이 유지되지 못하고 탈락 · 통증을 동반",
-   "ans": "Alveolar osteitis(dry socket)",
-   "why": "하악 제3대구치에 가장 흔한 발치 합병증 — 이름이 닮은 condensing osteitis는 근단의 골 반응.",
-   "p": "기출 참고",
-   "pr": "상",
-   "jb": [
-    "J07"
-   ],
-   "yrs": "2019·16",
-   "tags": [
-    "Alveolar osteitis"
-   ],
-   "hot": true
   },
   {
    "id": "BNT-C051",
@@ -26604,34 +22717,6 @@
    "hot": true
   },
   {
-   "id": "PIC-BNT-4a",
-   "u": "BNT",
-   "kind": "FC",
-   "src": "사진",
-   "f": "영상",
-   "q": "이 방사선 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:BNT-4a"
-   ],
-   "ans": "**골막 골종(Periosteal osteoma)**\n볼 것: 턱뼈의 표면에 표재성으로 발생\n🔑 compact · cancellous bone · periosteal · endosteal · 결절성 종양 · 피질골에서 돌출",
-   "why": "Osteoma 감별 — 다발성이면 Gardner syndrome · Torus mandibularis(하악 설측 양측성)와는 단일 병소로 가름",
-   "fig": [
-    {
-     "k": "BNT-4",
-     "cap": "슬라이드 전체 (p.4)"
-    }
-   ],
-   "p": "4",
-   "pr": "상",
-   "jb": [
-    "T08",
-    "T12"
-   ],
-   "yrs": "2025·20·19·17",
-   "tags": [],
-   "hot": true
-  },
-  {
    "id": "PIC-BNT-4b",
    "u": "BNT",
    "kind": "FC",
@@ -26678,33 +22763,6 @@
     }
    ],
    "p": "5",
-   "pr": "상",
-   "jb": [
-    "T02"
-   ],
-   "yrs": "2022·21·20·19·18",
-   "tags": [],
-   "hot": true
-  },
-  {
-   "id": "PIC-BNT-6a",
-   "u": "BNT",
-   "kind": "FC",
-   "src": "사진",
-   "f": "영상",
-   "q": "이 방사선 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:BNT-6a"
-   ],
-   "ans": "**가드너 증후군(Gardner syndrome)**\n볼 것: 임상 소견: 다발성 골종 · 다수의 미맹출치, 과잉치 및 치아종\n🔑 APC · 다발성 골종 · 다발성 장내 용종 · 미맹출치 · 과잉치 · 치아종 · 상염색체 우성",
-   "why": "Gardner syndrome 감별 — 단일 골종과 — 한 부위가 아니면 국소 요인이 아닌 genetic factor(필기)",
-   "fig": [
-    {
-     "k": "BNT-6",
-     "cap": "슬라이드 전체 (p.6)"
-    }
-   ],
-   "p": "6",
    "pr": "상",
    "jb": [
     "T02"
@@ -26849,33 +22907,6 @@
    "hot": false
   },
   {
-   "id": "PIC-BNT-8b",
-   "u": "BNT",
-   "kind": "FC",
-   "src": "사진",
-   "f": "조직",
-   "q": "이 병소는? N · O · B로 표시된 조직은 각각 무엇인가?",
-   "pic": [
-    "c:BNT-8b"
-   ],
-   "ans": "Osteosarcoma(골육종) — N = (Normal)정상적인 뼈(sarcoma에 의해 어느정도 흡수된 것) · O = 비정상적인 유골 · B = 비정상적인 유골 내부에서 석회화된 것\n🔑 비정상적인 유골(osteoid) · 가장 흔한 악성 골종양 · 햇살 모양 골막반응 · pleomorphic",
-   "why": "Osteosarcoma 감별 — 연골육종과 — 유골을 만들면 골육종, 연골이면 연골육종 · 햇살 골막반응은 골내 혈관기형에도 간혹",
-   "fig": [
-    {
-     "k": "BNT-8",
-     "cap": "슬라이드 전체 (p.8)"
-    }
-   ],
-   "p": "8",
-   "pr": "상",
-   "jb": [
-    "T10"
-   ],
-   "yrs": "2022",
-   "tags": [],
-   "hot": false
-  },
-  {
    "id": "PIC-BNT-9a",
    "u": "BNT",
    "kind": "FC",
@@ -26944,81 +22975,6 @@
     }
    ],
    "p": "10",
-   "pr": "중",
-   "jb": [],
-   "yrs": "",
-   "tags": [],
-   "hot": false
-  },
-  {
-   "id": "PIC-BNT-10b",
-   "u": "BNT",
-   "kind": "FC",
-   "src": "사진",
-   "f": "조직",
-   "q": "이 조직 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:BNT-10b"
-   ],
-   "ans": "**버킷 림프종(Burkitt lymphoma)**\n볼 것: 밤하늘의 별(starry-sky) appearance: 판상으로 증식한 비정형 림프구(=sky) 사이에 세포질이 풍부하고 탐식한 세포 찌꺼기를 가진 대식세포(=stars)\n🔑 starry-sky appearance · EBV · MYC · CD20 · 어린이의 턱뼈",
-   "why": "Burkitt lymphoma 감별 — 다발성 골수종과 — 둘 다 B세포 계열 · 버킷은 starry-sky · EBV · MYC, 골수종은 형질세포 · punched-out",
-   "fig": [
-    {
-     "k": "BNT-10",
-     "cap": "슬라이드 전체 (p.10)"
-    }
-   ],
-   "p": "10",
-   "pr": "중",
-   "jb": [],
-   "yrs": "",
-   "tags": [],
-   "hot": false
-  },
-  {
-   "id": "PIC-BNT-11a",
-   "u": "BNT",
-   "kind": "FC",
-   "src": "사진",
-   "f": "영상",
-   "q": "이 방사선 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:BNT-11a"
-   ],
-   "ans": "**다발성 골수종(Multiple myeloma)**\n볼 것: 악골 내부에 크고 작은 구멍이 여러 개 뚫려있음\n🔑 punched-out appearance · 벤스-존스 단백 · 아밀로이드 침착 · 핵 편심 형질세포 · 단클론성 면역글로불린",
-   "why": "Multiple myeloma 감별 — 버킷 림프종과 — 형질세포 · punched-out · 벤스-존스면 골수종, starry-sky · EBV면 버킷",
-   "fig": [
-    {
-     "k": "BNT-11",
-     "cap": "슬라이드 전체 (p.11)"
-    }
-   ],
-   "p": "11",
-   "pr": "중",
-   "jb": [],
-   "yrs": "",
-   "tags": [],
-   "hot": false
-  },
-  {
-   "id": "PIC-BNT-11b",
-   "u": "BNT",
-   "kind": "FC",
-   "src": "사진",
-   "f": "조직",
-   "q": "이 조직 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:BNT-11b"
-   ],
-   "ans": "**다발성 골수종(Multiple myeloma)**\n볼 것: 핵이 한쪽으로 치우쳐져 있는 plasma cell · plasma cell들의 모양이 서로 제각각이니까 악성\n🔑 punched-out appearance · 벤스-존스 단백 · 아밀로이드 침착 · 핵 편심 형질세포 · 단클론성 면역글로불린",
-   "why": "Multiple myeloma 감별 — 버킷 림프종과 — 형질세포 · punched-out · 벤스-존스면 골수종, starry-sky · EBV면 버킷",
-   "fig": [
-    {
-     "k": "BNT-11",
-     "cap": "슬라이드 전체 (p.11)"
-    }
-   ],
-   "p": "11",
    "pr": "중",
    "jb": [],
    "yrs": "",
@@ -27178,33 +23134,6 @@
    "hot": true
   },
   {
-   "id": "PIC-BNT-15b",
-   "u": "BNT",
-   "kind": "FC",
-   "src": "사진",
-   "f": "조직",
-   "q": "이 조직 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:BNT-15b"
-   ],
-   "ans": "**골내 혈관기형(Intraosseous vascular malformation)**\n볼 것: 텅텅 비어있는 공간 → duct 혹은 혈관 관련\n🔑 치은열구 자발적 출혈 · 동정맥기형 출혈 주의 · sunburst periosteal reaction · 20대 이전 · 하악",
-   "why": "Intraosseous vascular malformation 감별 — 골육종과 — 골막반응만 보고 골육종이라 하면 안 됨 · 옛 기출 Central hemangioma(neoplasm)와는 이름·성격 낱말이 다름",
-   "fig": [
-    {
-     "k": "BNT-15",
-     "cap": "슬라이드 전체 (p.15)"
-    }
-   ],
-   "p": "15",
-   "pr": "상",
-   "jb": [
-    "T03"
-   ],
-   "yrs": "2022·20·19·16",
-   "tags": [],
-   "hot": true
-  },
-  {
    "id": "PIC-BNT-15c",
    "u": "BNT",
    "kind": "FC",
@@ -27223,33 +23152,6 @@
     }
    ],
    "p": "15",
-   "pr": "상",
-   "jb": [
-    "T03"
-   ],
-   "yrs": "2022·20·19·16",
-   "tags": [],
-   "hot": true
-  },
-  {
-   "id": "PIC-BNT-16a",
-   "u": "BNT",
-   "kind": "FC",
-   "src": "사진",
-   "f": "영상",
-   "q": "이 방사선 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:BNT-16a"
-   ],
-   "ans": "**골내 혈관기형(Intraosseous vascular malformation)**\n볼 것: 영상 소견: 다방성 방사선 투과상 · 간혹 골육종과 유사한 햇살모양의 골막반응(sunburst periosteal reaction)\n🔑 치은열구 자발적 출혈 · 동정맥기형 출혈 주의 · sunburst periosteal reaction · 20대 이전 · 하악",
-   "why": "Intraosseous vascular malformation 감별 — 골육종과 — 골막반응만 보고 골육종이라 하면 안 됨 · 옛 기출 Central hemangioma(neoplasm)와는 이름·성격 낱말이 다름",
-   "fig": [
-    {
-     "k": "BNT-16",
-     "cap": "슬라이드 전체 (p.16)"
-    }
-   ],
-   "p": "16",
    "pr": "상",
    "jb": [
     "T03"
@@ -27361,31 +23263,6 @@
    "hot": false
   },
   {
-   "id": "PIC-BNT-18b",
-   "u": "BNT",
-   "kind": "FC",
-   "src": "사진",
-   "f": "조직",
-   "q": "이 조직 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:BNT-18b"
-   ],
-   "ans": "**중심성 신경섬유종(Central neurofibroma)**\n볼 것: 섬유모세포와 유사한 방추형 세포가 불규칙하게 배열 · 핵: 물결 모양 또는 끝이 콤마(comma) 모양\n🔑 S-100 양성 · 콤마(comma) 모양 핵 · 하악관과 연결 · 신경 주위 섬유모세포",
-   "why": "Central neurofibroma 감별 — 중심성 점액표피양암종과 — 둘 다 Central · 하악이지만 방추형 세포 + S-100이면 신경섬유종",
-   "fig": [
-    {
-     "k": "BNT-18",
-     "cap": "슬라이드 전체 (p.18)"
-    }
-   ],
-   "p": "18",
-   "pr": "중",
-   "jb": [],
-   "yrs": "",
-   "tags": [],
-   "hot": false
-  },
-  {
    "id": "PIC-BNT-19a",
    "u": "BNT",
    "kind": "FC",
@@ -27454,56 +23331,6 @@
     }
    ],
    "p": "19",
-   "pr": "중",
-   "jb": [],
-   "yrs": "",
-   "tags": [],
-   "hot": false
-  },
-  {
-   "id": "PIC-BNT-20a",
-   "u": "BNT",
-   "kind": "FC",
-   "src": "사진",
-   "f": "조직",
-   "q": "이 조직 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:BNT-20a"
-   ],
-   "ans": "**중심성 점액표피양암종(Central mucoepidermoid carcinoma)**\n볼 것: 세 가지 세포: 점액세포(mucous cells) · 표피양세포(epidermoid cells) · 중간형세포(intermediate cells) — 낭성구조를 이루거나 덩어리(nests) 또는 판상(sheet)으로 배열\n🔑 점액세포 · 표피양세포 · 중간형세포 · 치성상피 기원 · 낭성구조 · 저등급(low-grade)",
-   "why": "Central mucoepidermoid carcinoma 감별 — 중심성 신경섬유종과 — 상피조직 + 낭성구조 + mucous cell이면 점액표피양암종 · 9병소 중 치성 관련은 이것 하나",
-   "fig": [
-    {
-     "k": "BNT-20",
-     "cap": "슬라이드 전체 (p.20)"
-    }
-   ],
-   "p": "20",
-   "pr": "중",
-   "jb": [],
-   "yrs": "",
-   "tags": [],
-   "hot": false
-  },
-  {
-   "id": "PIC-BNT-20b",
-   "u": "BNT",
-   "kind": "FC",
-   "src": "사진",
-   "f": "조직",
-   "q": "이 조직 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:BNT-20b"
-   ],
-   "ans": "**중심성 점액표피양암종(Central mucoepidermoid carcinoma)**\n볼 것: 세 가지 세포: 점액세포(mucous cells) · 표피양세포(epidermoid cells) · 중간형세포(intermediate cells) — 낭성구조를 이루거나 덩어리(nests) 또는 판상(sheet)으로 배열\n🔑 점액세포 · 표피양세포 · 중간형세포 · 치성상피 기원 · 낭성구조 · 저등급(low-grade)",
-   "why": "Central mucoepidermoid carcinoma 감별 — 중심성 신경섬유종과 — 상피조직 + 낭성구조 + mucous cell이면 점액표피양암종 · 9병소 중 치성 관련은 이것 하나",
-   "fig": [
-    {
-     "k": "BNT-20",
-     "cap": "슬라이드 전체 (p.20)"
-    }
-   ],
-   "p": "20",
    "pr": "중",
    "jb": [],
    "yrs": "",
@@ -27957,7 +23784,7 @@
      ]
     ]
    },
-   "q": "그림은 Osteosarcoma(골육종) 쪽의 조직 사진이다. N · O · B로 표시된 경조직이 각각 무엇인지 쓰고, 다른 육종과 구별되는 조직병리 소견을 쓰시오(①은 필기 가림).",
+   "q": "그림은 Osteosarcoma(골육종) 쪽의 조직 사진이다. N · O · B로 표시된 경조직이 각각 무엇인지 쓰고, 다른 육종과 구별되는 조직병리 소견(②)을 쓰시오(①은 필기 가림).",
    "ans": "N — (Normal)정상적인 뼈, sarcoma에 의해 어느정도 흡수된 것 (p.8)\nO — 비정상적인 유골 (p.8)\nB — 비정상적인 유골 내부에서 석회화된거 (p.8)\n다른 육종과의 감별점 — 종양조직 내에서 악성 결합조직세포에 의해 형성된 비정상적인 유골(osteoid) 또는 골조직이 관찰되어야 함 (p.8)",
    "tags": []
   },
@@ -28066,8 +23893,8 @@
      ]
     ]
    },
-   "q": "그림(Case 5)의 파노라마와 조직 사진을 보고 진단명을 쓰고, 이 병소의 영상 소견과 조직병리 소견을 하나씩 쓰시오.",
-   "ans": "Multiple myeloma(다발성 골수종) (p.12)\n영상 — 골 용해성 병소가 여러 뼈에서 발견 · 구멍 뚫린 형태(\"punched-out\" appearance)의 방사선 투과상 (p.12)\n조직 — 비정형 형질세포(핵 편심으로 위치)의 판상 증식 · 단클론성 면역글로불린 (p.12)\n가림 상자(필기) — ① (가림)",
+   "q": "그림(Case 5)의 파노라마와 조직 사진을 보고 진단명을 쓰고, 이 병소의 영상 소견과 조직병리 소견을 하나씩 쓰시오(①② = 필기 가림).",
+   "ans": "Multiple myeloma(다발성 골수종) (p.12)\n영상 — 골 용해성 병소가 여러 뼈에서 발견 · 구멍 뚫린 형태(\"punched-out\" appearance)의 방사선 투과상 (p.12)\n조직 — 비정형 형질세포(핵 편심으로 위치)의 판상 증식 · 단클론성 면역글로불린 (p.12)\n가림 ① 필기 — 악골 내부에 크고 작은 구멍이 여러 개 뚫려있음 · ② 필기 — 핵이 한쪽으로 치우쳐져 있는 plasma cell · plasma cell들의 모양이 서로 제각각이니까 악성 (p.11)",
    "tags": []
   },
   {
@@ -28429,50 +24256,6 @@
    "tags": []
   },
   {
-   "id": "BNT-P036",
-   "u": "BNT",
-   "src": "예상",
-   "p": "24, 25, 26, 27",
-   "pr": "상",
-   "jb": [],
-   "yrs": "",
-   "hot": false,
-   "basis": "새 문항 대비 · 교수 형식(객관식 옳은 것 — 기출 0 행) — 보관 — 25 전용 · 기출 무관(14 c⑤)",
-   "kind": "MC",
-   "q": "Central giant cell granuloma에 대한 설명으로 옳은 것은?",
-   "a": 1,
-   "tags": [],
-   "opts": [
-    {
-     "t": "neoplastic lesion으로 long bone epiphysis에 흔하다.",
-     "ok": false,
-     "e": "성격·부위 — 보기의 「neoplastic · long bone epiphysis」가 틀림 → non-neoplastic form · Long bone epiphysis는 Giant cell tumor (p.26) (p.28)"
-    },
-    {
-     "t": "대부분 30세 이전 여성에 호발하며(65%) 하악골이 70%이다.",
-     "ok": true,
-     "e": "Clinical & radiographic feature — 20~80세 · 대부분 30세 이전 여성에 호발(65%) · 하악골 - 70% (p.26)"
-    },
-    {
-     "t": "방사선 사진에서 특징적인 punched out radiolucency를 보인다.",
-     "ok": false,
-     "e": "방사선 — 보기의 「punched out radiolucency」는 Langerhans Cell Disease → Central giant cell granuloma = nonspecific radiographic findings (p.24) (p.26)"
-    },
-    {
-     "t": "조직에서 Birbeck granule과 S-100(+)를 보인다.",
-     "ok": false,
-     "e": "조직 — 보기의 「Birbeck granule · S-100」은 Langerhans Cell Disease → Multinucleated giant cell · Spindle-shaped mesenchymal cell · Hemorrhage (p.25) (p.27)"
-    },
-    {
-     "t": "curettage 후 재발이 50%이다.",
-     "ok": false,
-     "e": "재발 — 보기의 「50%」는 Aneurysmal bone cyst → Curettage · 15-20% recurrence (p.27) (p.35)"
-    }
-   ],
-   "tip": "",
-   "trap": ""
-  },
-  {
    "id": "BNT-P037",
    "u": "BNT",
    "src": "예상",
@@ -28504,50 +24287,6 @@
    "q": "빈칸을 채우시오. Periapical cemento-osseous dysplasia는 ( 1 ) teeth의 ( 2 ) tooth에 생기며, marked female predilection ( 3 ) · ( 4 )세에 호발한다. early lesion은 ( 5 )이고 end-stage는 ( 6 )이며, ( 7 ) 이하의 self-limiting growth를 보인다.",
    "ans": "(1) lower anterior\n(2) vital\n(3) 14:1\n(4) 30~50 (p.43)\n(5) radiolucent\n(6) radiopaque w/ radiolucent rim\n(7) 1cm (p.43)\n⚠ 함정: 슬라이드 14:1 vs JB 해설(20·19년 문항)의 4:1",
    "tags": []
-  },
-  {
-   "id": "BNT-P039",
-   "u": "BNT",
-   "src": "예상",
-   "p": "37, 50, 51",
-   "pr": "상",
-   "jb": [],
-   "yrs": "",
-   "hot": false,
-   "basis": "새 문항 대비 · 교수 형식(객관식 옳은 것 — 기출 0 행) — 보관 — 25 전용 · 기출 무관(14 c⑤)",
-   "kind": "MC",
-   "q": "Ossifying fibroma와 Juvenile Ossifying Fibroma에 대한 설명으로 옳은 것은?",
-   "a": 3,
-   "tags": [],
-   "opts": [
-    {
-     "t": "Ossifying fibroma는 ill-defined border의 developmental tumor-like lesion이다.",
-     "ok": false,
-     "e": "정의 — 보기의 「ill-defined · developmental tumor-like lesion」은 Fibrous dysplasia → well demarcated neoplasia of fibrous tissue containing bone & cementum-like calcifications (p.50) (p.37)"
-    },
-    {
-     "t": "Ossifying fibroma는 남성에서 5:1로 호발하고 maxilla가 90%이다.",
-     "ok": false,
-     "e": "성별·부위 — 보기의 「남성 · maxilla」가 틀림 → 여성(5:1) · mandible(90%) - molar-premolar (p.50)"
-    },
-    {
-     "t": "Ossifying fibroma는 encapsulated된 병소로 recurrence가 흔하다.",
-     "ok": false,
-     "e": "조직·치료 — 보기의 「encapsulated · recurrence가 흔함」이 틀림 → unencapsulated - demarcated · Surgical enucleation · rare recurrence (p.50)"
-    },
-    {
-     "t": "Juvenile Ossifying Fibroma는 15세 이하의 orbital, frontal bone & maxillary sinus에 rapid growth하며 recurrence가 30~58%이다.",
-     "ok": true,
-     "e": "Juvenile Ossifying Fibroma — 15세 이하 · orbital, frontal bone & maxillary sinus · rapid growth · recurrence - 30~58% (p.51)"
-    },
-    {
-     "t": "Juvenile Ossifying Fibroma는 크기와 상관없이 curettage만으로 치료한다.",
-     "ok": false,
-     "e": "Treatment — 보기의 「크기와 상관없이 curettage만」이 틀림 → curettage for small lesion · wide excision for rapidly growing lesion (p.51)"
-    }
-   ],
-   "tip": "",
-   "trap": ""
   },
   {
    "id": "BNT-P040",
@@ -29007,24 +24746,6 @@
    "tags": []
   },
   {
-   "id": "BNT-P054",
-   "u": "BNT",
-   "src": "예상",
-   "p": "20, 22",
-   "pr": "중",
-   "jb": [
-    "J05",
-    "J10"
-   ],
-   "yrs": "2025·22·21·20·19",
-   "hot": false,
-   "basis": "기출 변형 · 옛 교수 꼴(단답 — 설명 → 병소 이름 · 슬라이드 정의 판) · 26에서 빠짐 · JB 대비 — 26 강의자료 없음 · 옛 축 봉와직염 4회(22~19) 대표 + 직전 해(25) Ludwig 기도 축 이웃",
-   "kind": "FC",
-   "q": "병소 이름을 쓰시오. 근육 다발을 분리하는 근막층을 따라 광범위하게 확산된 화농성 삼출액에 의한 구강 및 안면부 연조직의 통증성 종창.",
-   "ans": "봉와직염(Cellulitis) (p.22)\n⚠ 함정: 구강저 후방 · 기도 폐쇄가 붙으면 루드비히 앙기나(Ludwig angina) (p.20)",
-   "tags": []
-  },
-  {
    "id": "BNT-P055",
    "u": "BNT",
    "src": "예상",
@@ -29086,52 +24807,6 @@
     }
    ],
    "tip": "처치 강조 — 삽관, 항생제 투여 등을 통해 우선적으로 기도를 확보하는 것이 가장 중요하다. (p.24)",
-   "trap": ""
-  },
-  {
-   "id": "BNT-P057",
-   "u": "BNT",
-   "src": "예상",
-   "p": "18, 26, 36",
-   "pr": "중",
-   "jb": [
-    "J02"
-   ],
-   "yrs": "2024",
-   "hot": false,
-   "basis": "새 문항 대비 · 교수 형식(객관식 옳은 것 — 급성 ↔ 만성 짝 쪽 · 정답 칸 옮김) — 보관 — 만성 골수염 문항의 정답 칸 옮긴 판(p.18·26) · 25 전용 — 26 자료에 없음",
-   "kind": "MC",
-   "q": "만성 골수염과 급성 골수염을 견준 설명으로 옳은 것은?",
-   "a": 1,
-   "tags": [],
-   "opts": [
-    {
-     "t": "급성 골수염의 CT에서는 신생골에 둘러싸인 부골(골구)이 특징이다.",
-     "ok": false,
-     "e": "골구 — 보기의 「급성 CT」가 틀림 → 신생골에 의해 둘러싸인 부골(골구)은 만성 골수염 조직 (p.26) · 급성 CT = moth eaten appearance (p.18)"
-    },
-    {
-     "t": "만성 골수염에서는 골파괴 병소 주위의 새로운 골형성으로 골밀도가 증가하여 나타난다.",
-     "ok": true,
-     "e": "만성 골수염 방사선(그림 3-43 B) — 골파괴 병소로 주위로 새로운 골형성이 있어 골밀도가 증가 (p.26)"
-    },
-    {
-     "t": "급성 골수염의 부골 주위에는 섬유화와 만성염증 세포만 보인다.",
-     "ok": false,
-     "e": "급성 조직 — 보기의 「섬유화와 만성염증 세포만」이 틀림 → 부골 주위로 호중구, 섬유소, 조직 잔사 염증성 삼출액과 유출된 적혈구 (p.18)"
-    },
-    {
-     "t": "만성 골수염의 잔존 골수강은 호중구와 섬유소가 혼재된 염증성 삼출액으로 채워진다.",
-     "ok": false,
-     "e": "만성 조직 — 보기의 「호중구와 섬유소 삼출액」이 틀림 → 잔존 골수강(M)은 섬유화와 만성염증 세포의 침윤 (p.26)"
-    },
-    {
-     "t": "급성 골수염은 무통성의 종창으로 나타난다.",
-     "ok": false,
-     "e": "급성 임상(그림 3-35) — 보기의 「무통성」이 틀림 → 우측 하악에서 동통성 종창 (p.18) · 무통성의 종창은 가레 골수염 (p.36)"
-    }
-   ],
-   "tip": "",
    "trap": ""
   },
   {
@@ -29210,70 +24885,6 @@
      "t": "치근단 근처 저강도 감염에 대한 반응으로 골밀도가 증가한 것이다.",
      "ok": false,
      "e": "개념 구별 — 보기의 「저강도 감염 · 골밀도 증가」는 Focal sclerosing osteomyelitis(Condensing Osteitis) (p.31) → Dry socket = The blood clot is lost before healing can take place (p.30)"
-    }
-   ],
-   "tip": "",
-   "trap": ""
-  },
-  {
-   "id": "BNT-P060",
-   "u": "BNT",
-   "src": "예상",
-   "p": "30, 31",
-   "pr": "하",
-   "jb": [
-    "J07"
-   ],
-   "yrs": "2019·16",
-   "hot": false,
-   "basis": "기출 변형 · 옛 교수 꼴(단답 — 설명 → 병소 이름 · 슬라이드 판) · 26에서 빠짐 · JB 대비 — 26 강의자료 없음(25 전용) · 옛 축 dry socket 19·16",
-   "kind": "FC",
-   "q": "병소 이름을 쓰시오. 발치 후 합병증으로 하악 제3대구치에서 가장 흔하며, 치유되기 전에 혈병이 소실되어 통증·악취·나쁜 맛을 보이고 신경 말단이 드러난다.",
-   "ans": "Alveolar osteitis(\"Dry socket\") (p.30)\n⚠ 함정: 이름이 비슷한 condensing osteitis(근단 골밀도 증가) (p.31)",
-   "tags": []
-  },
-  {
-   "id": "BNT-P061",
-   "u": "BNT",
-   "src": "예상",
-   "p": "31, 35",
-   "pr": "하",
-   "jb": [
-    "J04",
-    "J08"
-   ],
-   "yrs": "2024",
-   "hot": false,
-   "basis": "기출 변형 · 교수 형식(객관식 틀린 것 — 기출 꼴 그대로 선지 하나 바꿈) · 26에서 빠짐 · JB 대비 — 26 강의자료 없음(25 전용) · 옛 축 24년 9번(국소 경화성 골수염) 1회",
-   "kind": "MC",
-   "q": "Focal sclerosing osteomyelitis에 대한 설명 중 틀린 것은?",
-   "a": 2,
-   "tags": [],
-   "opts": [
-    {
-     "t": "저강도 감염에 의한 골반응으로 나타난다.",
-     "ok": true,
-     "e": "원인 — reaction to low-grade infection (p.31)"
-    },
-    {
-     "t": "주로 무증상이나 치수염과 관련된 통증이 있을 수 있다.",
-     "ok": true,
-     "e": "증상 — Generally asymptomatic · Pain - associated with pulpal inflammatory disease (p.31)"
-    },
-    {
-     "t": "대부분 맹출 중이거나 부분 매복된 하악 제3대구치의 치관 주위에서 발생한다.",
-     "ok": false,
-     "e": "위치 — 보기의 「맹출 중 · 부분 매복 하악 제3대구치 치관 주위」는 Pericoronitis (p.35) → near the apices of teeth (p.31)"
-    },
-    {
-     "t": "치료 후에도 잔존성 골경화증 형태로 남아있을 수 있다.",
-     "ok": true,
-     "e": "치료 — May remain as residual sclerosis · Treat offending tooth (p.31)"
-    },
-    {
-     "t": "염증에 대한 반응으로 골밀도가 증가한다.",
-     "ok": true,
-     "e": "소견 — Increased Bone Density in Response to Inflammation (p.31)"
     }
    ],
    "tip": "",
@@ -29977,25 +25588,6 @@
      "cap": "조직 · 보통 법랑모세포종(Ameloblastoma) — 여포형(follicular pattern) (p.4)"
     }
    ]
-  },
-  {
-   "id": "ODT-C007",
-   "u": "ODT",
-   "kind": "FC",
-   "src": "단서",
-   "f": "영상",
-   "q": "[파노라마] 다방성 방사선 투과상에서 감별진단 해야 할 병명 세 가지(24·22·21·19·17 기출)",
-   "ans": "Ameloblastoma · Odontogenic myxoma · Keratogenic Odontogenic Tumor(OKC)",
-   "why": "JB 해설 열쇠말 = multilocular + radiolucency — OKC는 이 강의자료가 아니라 낭 강의 몫이고, 단낭성은 다방성이면 안 돼 여기 들지 않는다.",
-   "p": "3·22",
-   "pr": "상",
-   "jb": [
-    "D01",
-    "D02"
-   ],
-   "yrs": "2024·22·21·19·17",
-   "tags": [],
-   "hot": true
   },
   {
    "id": "ODT-C008",
@@ -31001,62 +26593,6 @@
    ]
   },
   {
-   "id": "PIC-ODT-3a",
-   "u": "ODT",
-   "kind": "FC",
-   "src": "사진",
-   "f": "영상",
-   "q": "이 방사선 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:ODT-3a"
-   ],
-   "ans": "**보통 법랑모세포종(Ameloblastoma)**\n🔑 역극성(reverse polarization) · peripheral palisading · 성상세망 유사 세포 · 상피 섬(epithelial islands) · 망상형 = 그물망 · 얇은 끈",
-   "why": "Ameloblastoma (conventional) 감별 — 치성점액종 · OKC와 다방성 투과상 감별 셋 — 조직이 상피 섬 + 역극성이면 법랑모세포종",
-   "fig": [
-    {
-     "k": "ODT-3",
-     "cap": "슬라이드 전체 (p.3)"
-    }
-   ],
-   "p": "3",
-   "pr": "상",
-   "jb": [
-    "D01",
-    "D02"
-   ],
-   "yrs": "2024·22·21·19·17",
-   "tags": [],
-   "hot": true
-  },
-  {
-   "id": "PIC-ODT-4a",
-   "u": "ODT",
-   "kind": "FC",
-   "src": "사진",
-   "f": "조직",
-   "q": "이 조직 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:ODT-4a"
-   ],
-   "ans": "**보통 법랑모세포종(Ameloblastoma) — 여포형(follicular pattern)**\n볼 것: 상피세포들이 섬으로 배열(epithelial islands) · 섬의 바깥쪽: 역극성(reverse polarization)을 보이는 법랑모세포가 울타리 배열 · 섬의 내부: 성상세망(stellate reticulum)과 유사한 삼각형 모양의 세포들이 느슨하게 배열\n🔑 역극성(reverse polarization) · peripheral palisading · 성상세망 유사 세포 · 상피 섬(epithelial islands) · 망상형 = 그물망 · 얇은 끈",
-   "why": "Ameloblastoma (conventional) 감별 — 치성점액종 · OKC와 다방성 투과상 감별 셋 — 조직이 상피 섬 + 역극성이면 법랑모세포종",
-   "fig": [
-    {
-     "k": "ODT-4",
-     "cap": "슬라이드 전체 (p.4)"
-    }
-   ],
-   "p": "4",
-   "pr": "상",
-   "jb": [
-    "D01",
-    "D02"
-   ],
-   "yrs": "2024·22·21·19·17",
-   "tags": [],
-   "hot": true
-  },
-  {
    "id": "PIC-ODT-4b",
    "u": "ODT",
    "kind": "FC",
@@ -31093,34 +26629,6 @@
    "q": "이 조직 사진이 보여 주는 병소(소견)는?",
    "pic": [
     "c:ODT-5a"
-   ],
-   "ans": "**보통 법랑모세포종(Ameloblastoma) — 망상형(plexiform pattern)**\n볼 것: 그물망 모양의 상피증식 · 뚜렷한 역극성을 보이지 않음 · 연속된 얇은 끈 모양의 상피\n🔑 역극성(reverse polarization) · peripheral palisading · 성상세망 유사 세포 · 상피 섬(epithelial islands) · 망상형 = 그물망 · 얇은 끈",
-   "why": "Ameloblastoma (conventional) 감별 — 치성점액종 · OKC와 다방성 투과상 감별 셋 — 조직이 상피 섬 + 역극성이면 법랑모세포종",
-   "fig": [
-    {
-     "k": "ODT-5",
-     "cap": "슬라이드 전체 (p.5)"
-    }
-   ],
-   "p": "5",
-   "pr": "상",
-   "jb": [
-    "D01",
-    "D02"
-   ],
-   "yrs": "2024·22·21·19·17",
-   "tags": [],
-   "hot": true
-  },
-  {
-   "id": "PIC-ODT-5b",
-   "u": "ODT",
-   "kind": "FC",
-   "src": "사진",
-   "f": "조직",
-   "q": "이 조직 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:ODT-5b"
    ],
    "ans": "**보통 법랑모세포종(Ameloblastoma) — 망상형(plexiform pattern)**\n볼 것: 그물망 모양의 상피증식 · 뚜렷한 역극성을 보이지 않음 · 연속된 얇은 끈 모양의 상피\n🔑 역극성(reverse polarization) · peripheral palisading · 성상세망 유사 세포 · 상피 섬(epithelial islands) · 망상형 = 그물망 · 얇은 끈",
    "why": "Ameloblastoma (conventional) 감별 — 치성점액종 · OKC와 다방성 투과상 감별 셋 — 조직이 상피 섬 + 역극성이면 법랑모세포종",
@@ -31195,34 +26703,6 @@
    "hot": false
   },
   {
-   "id": "PIC-ODT-10a",
-   "u": "ODT",
-   "kind": "FC",
-   "src": "사진",
-   "f": "영상",
-   "q": "이 방사선 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:ODT-10a"
-   ],
-   "ans": "**선양 치성종양(Adenomatoid odontogenic tumor, AOT)**\n🔑 rosette-like structure · duct-like structure · 두꺼운 섬유성 피막 · snowflake appearance",
-   "why": "Adenomatoid odontogenic tumor (AOT) 감별 — CEOT · COC와 석회화 셋 — rosette·duct + 두꺼운 피막이면 AOT",
-   "fig": [
-    {
-     "k": "ODT-10",
-     "cap": "슬라이드 전체 (p.10)"
-    }
-   ],
-   "p": "10",
-   "pr": "상",
-   "jb": [
-    "D04",
-    "D03"
-   ],
-   "yrs": "2025·20",
-   "tags": [],
-   "hot": false
-  },
-  {
    "id": "PIC-ODT-11a",
    "u": "ODT",
    "kind": "FC",
@@ -31233,34 +26713,6 @@
     "c:ODT-11a"
    ],
    "ans": "**선양 치성종양(Adenomatoid odontogenic tumor, AOT)**\n볼 것: 상피세포 덩어리를 둘러싸는 두꺼운 섬유성 결합조직 피막\n🔑 rosette-like structure · duct-like structure · 두꺼운 섬유성 피막 · snowflake appearance",
-   "why": "Adenomatoid odontogenic tumor (AOT) 감별 — CEOT · COC와 석회화 셋 — rosette·duct + 두꺼운 피막이면 AOT",
-   "fig": [
-    {
-     "k": "ODT-11",
-     "cap": "슬라이드 전체 (p.11)"
-    }
-   ],
-   "p": "11",
-   "pr": "상",
-   "jb": [
-    "D04",
-    "D03"
-   ],
-   "yrs": "2025·20",
-   "tags": [],
-   "hot": false
-  },
-  {
-   "id": "PIC-ODT-11b",
-   "u": "ODT",
-   "kind": "FC",
-   "src": "사진",
-   "f": "조직",
-   "q": "이 조직 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:ODT-11b"
-   ],
-   "ans": "**선양 치성종양(Adenomatoid odontogenic tumor, AOT)**\n볼 것: 방추형(spindle-shaped) 상피세포가 장미송이 형태의 구조(rosette-like structures — 노란 화살표) 또는 둥근 도관 구조(tubular/duct-like structures)를 이룸 · rosette like structure가 중요\n🔑 rosette-like structure · duct-like structure · 두꺼운 섬유성 피막 · snowflake appearance",
    "why": "Adenomatoid odontogenic tumor (AOT) 감별 — CEOT · COC와 석회화 셋 — rosette·duct + 두꺼운 피막이면 AOT",
    "fig": [
     {
@@ -31468,60 +26920,6 @@
    "hot": false
   },
   {
-   "id": "PIC-ODT-18a",
-   "u": "ODT",
-   "kind": "FC",
-   "src": "사진",
-   "f": "영상",
-   "q": "이 방사선 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:ODT-18a"
-   ],
-   "ans": "**치아종(Odontoma) — 복합 치아종(compound odontoma)**\n볼 것: 복합 치아종: 다수의 작은 치아 모양의 구조물\n🔑 과오종(hamartoma) · 가장 흔한 치성종양 70% · 복합 = 치아 모양 · 전방부 · 복잡 = 불규칙 덩어리 · 구치부 · 맹출지연",
-   "why": "Odontoma 감별 — Ameloblastic fibro-odontoma와 — AFO는 복잡치아종 경조직에 법랑모세포 섬유종 연조직이 더해짐",
-   "fig": [
-    {
-     "k": "ODT-18",
-     "cap": "슬라이드 전체 (p.18)"
-    }
-   ],
-   "p": "18",
-   "pr": "상",
-   "jb": [
-    "D03"
-   ],
-   "yrs": "2020",
-   "tags": [],
-   "hot": false
-  },
-  {
-   "id": "PIC-ODT-18b",
-   "u": "ODT",
-   "kind": "FC",
-   "src": "사진",
-   "f": "영상",
-   "q": "이 방사선 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:ODT-18b"
-   ],
-   "ans": "**치아종(Odontoma) — 복잡 치아종(complex odontoma)**\n볼 것: 복잡 치아종: 방사선 불투과성 덩어리\n🔑 과오종(hamartoma) · 가장 흔한 치성종양 70% · 복합 = 치아 모양 · 전방부 · 복잡 = 불규칙 덩어리 · 구치부 · 맹출지연",
-   "why": "Odontoma 감별 — Ameloblastic fibro-odontoma와 — AFO는 복잡치아종 경조직에 법랑모세포 섬유종 연조직이 더해짐",
-   "fig": [
-    {
-     "k": "ODT-18",
-     "cap": "슬라이드 전체 (p.18)"
-    }
-   ],
-   "p": "18",
-   "pr": "상",
-   "jb": [
-    "D03"
-   ],
-   "yrs": "2020",
-   "tags": [],
-   "hot": false
-  },
-  {
    "id": "PIC-ODT-19a",
    "u": "ODT",
    "kind": "FC",
@@ -31594,33 +26992,6 @@
     }
    ],
    "p": "20",
-   "pr": "상",
-   "jb": [
-    "D03"
-   ],
-   "yrs": "2020",
-   "tags": [],
-   "hot": false
-  },
-  {
-   "id": "PIC-ODT-21a",
-   "u": "ODT",
-   "kind": "FC",
-   "src": "사진",
-   "f": "조직",
-   "q": "이 조직 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:ODT-21a"
-   ],
-   "ans": "**법랑모세포 섬유-치아종(Ameloblastic fibro-odontoma)**\n볼 것: 연조직: 법랑모세포 섬유종 소견 · 경조직: 복잡치아종 소견\n🔑 연조직 = 법랑모세포 섬유종 · 경조직 = 복잡치아종 · 이름으로 조직 유추",
-   "why": "Ameloblastic fibro-odontoma 감별 — Odontoma와 — 경조직은 같은 복잡치아종 꼴 · 연조직 성분(법랑모세포 섬유종)이 있으면 AFO",
-   "fig": [
-    {
-     "k": "ODT-21",
-     "cap": "슬라이드 전체 (p.21)"
-    }
-   ],
-   "p": "21",
    "pr": "상",
    "jb": [
     "D03"
@@ -32013,24 +27384,6 @@
    "kind": "FC",
    "q": "Calcifying odontogenic cyst(COC)에 대해 1) 흔한 유전자 돌연변이\n2) 영상 소견\n3) 핵이 소실된 호산성 상피세포의 이름과 관찰 부위를 쓰시오.",
    "ans": "1) β-catenin 유전자 돌연변이 흔함 — 낭성(cystic) 종양 (p.15)\n2) 경계가 좋은 방사선 투과상 내에 방사선 불투과성 반점 (p.15)\n3) 유령세포(ghost cells) — 성상세망 유사 부위에서 관찰 (p.15)\n💬 26 강조: Ghost cell 정도만 강조(p.15)",
-   "tags": []
-  },
-  {
-   "id": "ODT-P011",
-   "u": "ODT",
-   "src": "예상",
-   "p": "11, 12, 13, 15",
-   "pr": "상",
-   "jb": [
-    "D01",
-    "D02"
-   ],
-   "yrs": "2024·22·21·19·17",
-   "hot": true,
-   "basis": "새 문항 대비 · 단답(영상 → 감별 나열 — 옛 기출 꼴 그대로 · 영상 칸 바꿈) — 보관 — 답이 하나로 안 갈림(JB 해설 목록은 다섯) · 새 블록",
-   "kind": "FC",
-   "q": "방사선 투과상 안에 석회화(방사선 불투과성 물질)가 보이는 치성종양을 감별할 때 생각해야 할 병명 세 가지를 쓰고, 셋을 가르는 조직병리 소견을 하나씩 쓰시오.",
-   "ans": "1) Adenomatoid odontogenic tumor(AOT) — 영상: CEJ보다 더 하방으로 radiolucent lesion이 존재하고, Calcification을 의미하는 snowflake appearance (p.11)\nAOT 조직 — 방추형 상피세포가 장미송이 형태의 구조 또는 둥근 도관 구조를 이룸 (p.11)\n2) Calcifying epithelial odontogenic tumor(CEOT) — 영상: 파노라마 잘 보시면 Calcification이 되어있는 모습 (p.12)\nCEOT 조직 — 균일한 호산성 물질(아밀로이드): Congo red 염색에 양성 · 둥근 석회화 물질(Liesegang ring calcifications) (p.13)\n3) Calcifying odontogenic cyst(COC) — 영상: 경계가 좋은 방사선 투과상 내에 방사선 불투과성 반점 (p.15)\nCOC 조직 — 유령세포(ghost cells): 핵이 소실된 호산성 상피세포 (p.15)",
    "tags": []
   },
   {
@@ -32544,23 +27897,6 @@
    "tags": []
   },
   {
-   "id": "ODT-P032",
-   "u": "ODT",
-   "src": "예상",
-   "p": "7, 11, 19, 41",
-   "pr": "중",
-   "jb": [
-    "D04"
-   ],
-   "yrs": "2025",
-   "hot": false,
-   "basis": "새 문항 대비 · 단답(치료 · 재발 — 25 예후 축 옆 칸) — 보관 — 벽재형 재발 칸이 자료에 없음 · 새 블록",
-   "kind": "FC",
-   "q": "다음 치성종양의 치료(적출 방법)와 재발 특성을 각각 쓰시오. 1) Adenomatoid odontogenic tumor(AOT)\n2) 치아종(Odontoma)\n3) 벽재형(mural) 단낭성 법랑모세포종",
-   "ans": "AOT — 상피세포 덩어리를 둘러싸는 두꺼운 섬유성 결합조직 피막 (p.11) · 25 자료: It enucleates easily from the bone · almost no risk of recurrence (p.41)\nOdontoma — 치료: 쉽게 적출 · 재발 없음 (p.19)\n벽재형 단낭성 법랑모세포종 — 적출 후 변연절제술(강형 · 내강형 또는 망상형 = 적출) (p.7)\n⚠ 함정: OKC는 반대 — Cyst enucleation with peripheral ostectomy, long-term follow-up (d/t high recurrence rate) (p.11)",
-   "tags": []
-  },
-  {
    "id": "ODT-P033",
    "u": "ODT",
    "src": "예상",
@@ -32651,9 +27987,9 @@
    "kind": "FC",
    "src": "기출",
    "q": "파란색-검은색 병소 3개, 붉은 병소 4개를 쓰시오.",
-   "ans": "Blue-black: submucosal hemorrhagic lesion(petechiae, purpura, ecchymosis, hematoma) · Hydroxychloroquine\nBlue: varix or varicosity · Heavy metal poisoning(lead, silver, bismuth) · Minocycline · Hydroxychloroquine · Blue nevus\nRed: submucosal hemorrhagic lesion(petechiae, purpura, ecchymosis, hematoma)",
+   "ans": "Blue-black : submucosal hemorrhagic lesion(petechiae, purpura, ecchymosis, hematoma), Hydroxychloroquine\nBlue : vessel-related lesions(varix or varicosity) Heavy metal poisoning(lead, silver, bismuth), Extrinsic pigmentation(Minocycline, Hydroxychloroquine), Blue nevus\nRed : submucosal hemorrhagic lesion(petechiae, purpura, ecchymosis, hematoma)",
    "why": "JB 해설이 문제 자체가 애매하다고 한 문항이다. 출혈 병소가 red or purple to blue or blue-black으로 넓게 적혀 여러 색에 모두 해당하기 때문이라, 슬라이드의 색 표기를 그대로 붙여 답한다. 붉은 병소 4개는 p.6의 네 이름과 개수가 같고, p.5 필기로는 vessel-related도 빨간색 혹은 파란색이다.",
-   "key": "Blue-black: submucosal hemorrhagic lesion(petechiae, purpura, ecchymosis, hematoma) · Hydroxychloroquine / Blue: varix or varicosity · Heavy metal poisoning(lead, silver, bismuth) · Minocycline · Hydroxychloroquine · Blue nevus / Red: submucosal hemorrhagic lesion(petechiae, purpura, ecchymosis, hematoma)",
+   "key": "Blue-black : submucosal hemorrhagic lesion(petechiae, purpura, ecchymosis, hematoma), Hydroxychloroquine / Blue : vessel-related lesions(varix or varicosity) Heavy metal poisoning(lead, silver, bismuth), Extrinsic pigmentation(Minocycline, Hydroxychloroquine), Blue nevus / Red : submucosal hemorrhagic lesion(petechiae, purpura, ecchymosis, hematoma)",
    "yrs": "2022",
    "yl": [
     "2022"
@@ -32717,9 +28053,9 @@
    "kind": "FC",
    "src": "기출",
    "q": "구강 내 착색을 일으키는 약물에 대해 서술하시오.",
-   "ans": "Imatinib · minocycline · hydroxychloroquine(JB 답 표기 hydroxychlorquinine)",
+   "ans": "Imatinib, minocycline, hydroxychlorquinine\n(슬라이드 p.13 철자 = Hydroxychloroquine)",
    "why": "슬라이드 p.13 'discoloration due to systemic medication'에 나열된 약물 셋이 그대로 답이다. 서술하라고 했으니 약물마다 슬라이드의 색(blue gray · gray or blue black · dark brown)을 붙여 쓴다. 같은 쪽 아래 칸의 foreign material(amalgam tattoo or graphite)은 약물이 아니라 이물이다.",
-   "key": "Imatinib · minocycline · hydroxychloroquine(JB 답 표기 hydroxychlorquinine)",
+   "key": "Imatinib, minocycline, hydroxychlorquinine (슬라이드 철자 Hydroxychloroquine)",
    "yrs": "2025",
    "yl": [
     "2025"
@@ -32866,36 +28202,6 @@
    "yrs": "",
    "tags": [],
    "hot": false
-  },
-  {
-   "id": "PIG-C004",
-   "u": "PIG",
-   "kind": "FC",
-   "src": "단서",
-   "f": "정의",
-   "q": "melanoma의 ABCDE에서 E가 뜻하는 낱말",
-   "ans": "Evolving",
-   "why": "p.3 ABCDE 상자의 다섯째 낱말. 21·18·17년에 E만 물었지만 다섯 글자 뜻을 모두 설명하라고 나온 해도 있다(학습부 멘트).",
-   "p": "3",
-   "pr": "상",
-   "jb": [
-    "P05"
-   ],
-   "yrs": "2021·18·17",
-   "tags": [
-    "Malignant melanoma"
-   ],
-   "hot": true,
-   "fig": [
-    {
-     "k": "c:PIG-23b",
-     "cap": "임상 · Mucosal lentiginous melanoma (radial growth) (p.23)"
-    },
-    {
-     "k": "c:PIG-24b",
-     "cap": "조직 · Mucosal lentiginous melanoma (radial growth) (p.24)"
-    }
-   ]
   },
   {
    "id": "PIG-C005",
@@ -33272,24 +28578,6 @@
    ]
   },
   {
-   "id": "PIG-C018",
-   "u": "PIG",
-   "kind": "FC",
-   "src": "단서",
-   "f": "임상",
-   "q": "22년 '혀에 나타나는 Blue, Purple lesion 세 가지'의 이전 판 JB 답",
-   "ans": "Varices · Hemangioma · Vascular malformation",
-   "why": "최신 JB 답은 출혈 병소(petechiae, purpura, ecchymosis, hematoma)지만 p.6에 혀 글이 없다. 혀 근거가 필기에 있는 것은 이 셋(p.8 · p.10)이라 두 답을 모두 써 둔다.",
-   "p": "6-10",
-   "pr": "상",
-   "jb": [
-    "P04"
-   ],
-   "yrs": "2022",
-   "tags": [],
-   "hot": false
-  },
-  {
    "id": "PIG-C019",
    "u": "PIG",
    "kind": "FC",
@@ -33450,24 +28738,6 @@
      "cap": "임상 · Imatinib(글리벡) 착색 (p.14)"
     }
    ]
-  },
-  {
-   "id": "PIG-C026",
-   "u": "PIG",
-   "kind": "FC",
-   "src": "단서",
-   "f": "정의",
-   "q": "25년 '구강 내 착색을 일으키는 약물' 문항의 답 세 가지",
-   "ans": "Imatinib · Minocycline · Hydroxychloroquine",
-   "why": "슬라이드 p.13 'discoloration due to systemic medication'의 세 약물. 같은 쪽의 amalgam tattoo · graphite는 foreign material이라 약물 답이 아니다.",
-   "p": "13",
-   "pr": "상",
-   "jb": [
-    "P06"
-   ],
-   "yrs": "2025",
-   "tags": [],
-   "hot": false
   },
   {
    "id": "PIG-C027",
@@ -34202,64 +29472,6 @@
    ]
   },
   {
-   "id": "PIG-C054",
-   "u": "PIG",
-   "kind": "FC",
-   "src": "단서",
-   "f": "임상",
-   "q": "내인성 Localized 병소인데 색 때문에 22년 '파란색' 병소 답에 든 것",
-   "ans": "Blue nevus",
-   "why": "파랑 묶음의 나머지(varix · Heavy metal poisoning · Minocycline · Hydroxychloroquine)는 혈관·외인성이고, 이것만 melanin pigment가 깊이 있어 파란 병소다.",
-   "p": "22",
-   "pr": "중",
-   "jb": [
-    "P03"
-   ],
-   "yrs": "2022",
-   "tags": [
-    "Blue nevus"
-   ],
-   "hot": false,
-   "fig": [
-    {
-     "k": "c:PIG-22a",
-     "cap": "임상 · Blue nevus (p.22)"
-    },
-    {
-     "k": "c:PIG-22b",
-     "cap": "임상 · Blue nevus (p.22)"
-    }
-   ]
-  },
-  {
-   "id": "PIG-C055",
-   "u": "PIG",
-   "kind": "FC",
-   "src": "단서",
-   "f": "정의",
-   "q": "Malignant melanoma 슬라이드의 세 단계",
-   "ans": "melanoma in situ → mucosal lentiginous melanoma (radial growth) → melanoma with vertical growth",
-   "why": "p.23–24. basal layer에 머무는 단계(in situ · radial)에서 결합조직 침습(vertical)으로 간다 — Check points: ABCDE.",
-   "p": "23",
-   "pr": "상",
-   "jb": [],
-   "yrs": "",
-   "tags": [
-    "Malignant melanoma"
-   ],
-   "hot": false,
-   "fig": [
-    {
-     "k": "c:PIG-23b",
-     "cap": "임상 · Mucosal lentiginous melanoma (radial growth) (p.23)"
-    },
-    {
-     "k": "c:PIG-24b",
-     "cap": "조직 · Mucosal lentiginous melanoma (radial growth) (p.24)"
-    }
-   ]
-  },
-  {
    "id": "PIG-C056",
    "u": "PIG",
    "kind": "FC",
@@ -34587,62 +29799,6 @@
     {
      "k": "c:PIG-19d",
      "cap": "조직 · Oral melanotic macule (p.19)"
-    }
-   ]
-  },
-  {
-   "id": "PIG-C068",
-   "u": "PIG",
-   "kind": "FC",
-   "src": "단서",
-   "f": "임상",
-   "q": "Benign해 보여도 악성일 수 있는 대표로 필기가 든 단계",
-   "ans": "melanoma in situ",
-   "why": "필기 p.23: 아직 basal layer에만 있어 겉으로는 Benign해 보일 수 있다 — 그래서 benign이라 생각되어도 biopsy를 권한다.",
-   "p": "23",
-   "pr": "중",
-   "jb": [],
-   "yrs": "",
-   "tags": [
-    "Melanoma in situ"
-   ],
-   "hot": false,
-   "fig": [
-    {
-     "k": "c:PIG-23a",
-     "cap": "임상 · Melanoma in situ(Malignant melanoma) (p.23)"
-    },
-    {
-     "k": "c:PIG-24a",
-     "cap": "조직 · Melanoma in situ(Malignant melanoma) (p.24)"
-    }
-   ]
-  },
-  {
-   "id": "PIG-C069",
-   "u": "PIG",
-   "kind": "FC",
-   "src": "단서",
-   "f": "정의",
-   "q": "슬라이드가 mucosal lentiginous melanoma에 괄호로 붙인 성장 양상",
-   "ans": "radial growth",
-   "why": "p.23. basal 쪽을 따라 전반적으로 퍼지되 상피 아래로 내려가지 않은 단계 — 결합조직으로 내려가면 vertical growth다.",
-   "p": "23",
-   "pr": "중",
-   "jb": [],
-   "yrs": "",
-   "tags": [
-    "Mucosal lentiginous melanoma (radial growth)"
-   ],
-   "hot": false,
-   "fig": [
-    {
-     "k": "c:PIG-23b",
-     "cap": "임상 · Mucosal lentiginous melanoma (radial growth) (p.23)"
-    },
-    {
-     "k": "c:PIG-24b",
-     "cap": "조직 · Mucosal lentiginous melanoma (radial growth) (p.24)"
     }
    ]
   },
@@ -35772,60 +30928,6 @@
    "hot": true
   },
   {
-   "id": "PIC-PIG-13b",
-   "u": "PIG",
-   "kind": "FC",
-   "src": "사진",
-   "f": "임상",
-   "q": "이 임상 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:PIG-13b"
-   ],
-   "ans": "**외인성 착색 — 이물(Amalgam tattoo or graphite)**\n볼 것: foreign material (black/gray/brown) — 착색 부위 주변에 원인 물질(보철물 금속)이 있는지 살핌\n🔑 reticulin fibers · Encircling vascular channels · 은(ag) · foreign body reaction · 주변 보철물",
-   "why": "Amalgam tattoo 감별 — Graphite tattoo = 혈관 주변 reticulin fiber 착색 없음 / 육안 감별 = melanoma · Oral melanotic macule",
-   "fig": [
-    {
-     "k": "PIG-13",
-     "cap": "슬라이드 전체 (p.13)"
-    }
-   ],
-   "p": "13",
-   "pr": "상",
-   "jb": [
-    "P01"
-   ],
-   "yrs": "2025·24",
-   "tags": [],
-   "hot": true
-  },
-  {
-   "id": "PIC-PIG-13c",
-   "u": "PIG",
-   "kind": "FC",
-   "src": "사진",
-   "f": "임상",
-   "q": "이 임상 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:PIG-13c"
-   ],
-   "ans": "**외인성 착색 — 이물(Amalgam tattoo or graphite)**\n볼 것: foreign material (black/gray/brown) — 착색 부위 주변에 원인 물질(보철물 금속)이 있는지 살핌\n🔑 reticulin fibers · Encircling vascular channels · 은(ag) · foreign body reaction · 주변 보철물",
-   "why": "Amalgam tattoo 감별 — Graphite tattoo = 혈관 주변 reticulin fiber 착색 없음 / 육안 감별 = melanoma · Oral melanotic macule",
-   "fig": [
-    {
-     "k": "PIG-13",
-     "cap": "슬라이드 전체 (p.13)"
-    }
-   ],
-   "p": "13",
-   "pr": "상",
-   "jb": [
-    "P01"
-   ],
-   "yrs": "2025·24",
-   "tags": [],
-   "hot": true
-  },
-  {
    "id": "PIC-PIG-14a",
    "u": "PIG",
    "kind": "FC",
@@ -36237,33 +31339,6 @@
    "hot": false
   },
   {
-   "id": "PIC-PIG-20d",
-   "u": "PIG",
-   "kind": "FC",
-   "src": "사진",
-   "f": "조직",
-   "q": "이 조직 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:PIG-20d"
-   ],
-   "ans": "**후천성 모반(Acquired melanocytic nevus)**\n🔑 Nevus cell · Junctional → Compound → Intramucosal · 동글동글한 세포 · Intramucosal",
-   "why": "Acquired melanocytic nevus 감별 — Oral melanotic macule = granule만 증가 / Blue nevus = 깊은 곳 spindle 세포",
-   "fig": [
-    {
-     "k": "PIG-20",
-     "cap": "슬라이드 전체 (p.20)"
-    }
-   ],
-   "p": "20",
-   "pr": "상",
-   "jb": [
-    "P02"
-   ],
-   "yrs": "2022",
-   "tags": [],
-   "hot": false
-  },
-  {
    "id": "PIC-PIG-20e",
    "u": "PIG",
    "kind": "FC",
@@ -36372,33 +31447,6 @@
    "hot": false
   },
   {
-   "id": "PIC-PIG-21d",
-   "u": "PIG",
-   "kind": "FC",
-   "src": "사진",
-   "f": "조직",
-   "q": "이 조직 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:PIG-21d"
-   ],
-   "ans": "**Melanoacanthosis (Melanoacanthoma)**\n볼 것: 뾰족뾰족한 극세포층(spinous cell layer)까지 돌기가 잘 발달한 melanocyte가 다수\n🔑 rapidly increasing size · R/O melanoma · spinous layer의 melanocyte · 스스로 사라짐",
-   "why": "Melanoacanthosis (Melanoacanthoma) 감별 — melanoma = 악성 · basal layer 따라 증식 → 결합조직 침습 ↔ Melanoacanthosis = 스스로 사라짐",
-   "fig": [
-    {
-     "k": "PIG-21",
-     "cap": "슬라이드 전체 (p.21)"
-    }
-   ],
-   "p": "21",
-   "pr": "상",
-   "jb": [
-    "P02"
-   ],
-   "yrs": "2022",
-   "tags": [],
-   "hot": false
-  },
-  {
    "id": "PIC-PIG-22a",
    "u": "PIG",
    "kind": "FC",
@@ -36463,34 +31511,6 @@
    "q": "이 조직 사진이 보여 주는 병소(소견)는?",
    "pic": [
     "c:PIG-22c"
-   ],
-   "ans": "**Blue nevus**\n볼 것: 표면이 아니라 하방에 pigment — 길쭉길쭉한(spindle) 세포들이 깊은 부분에 존재\n🔑 spindle 세포 · 깊은 부분 · 약간 파란색 · 길쭉길쭉",
-   "why": "Blue nevus 감별 — 멜라노파지 = 동글동글 / varix = 정맥의 푸른색(혈관) ↔ Blue nevus = 깊은 melanin pigment",
-   "fig": [
-    {
-     "k": "PIG-22",
-     "cap": "슬라이드 전체 (p.22)"
-    }
-   ],
-   "p": "22",
-   "pr": "상",
-   "jb": [
-    "P02",
-    "P03"
-   ],
-   "yrs": "2022",
-   "tags": [],
-   "hot": false
-  },
-  {
-   "id": "PIC-PIG-22d",
-   "u": "PIG",
-   "kind": "FC",
-   "src": "사진",
-   "f": "조직",
-   "q": "이 조직 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:PIG-22d"
    ],
    "ans": "**Blue nevus**\n볼 것: 표면이 아니라 하방에 pigment — 길쭉길쭉한(spindle) 세포들이 깊은 부분에 존재\n🔑 spindle 세포 · 깊은 부분 · 약간 파란색 · 길쭉길쭉",
    "why": "Blue nevus 감별 — 멜라노파지 = 동글동글 / varix = 정맥의 푸른색(혈관) ↔ Blue nevus = 깊은 melanin pigment",
@@ -36733,33 +31753,6 @@
    "hot": true
   },
   {
-   "id": "PIC-PIG-30a",
-   "u": "PIG",
-   "kind": "FC",
-   "src": "사진",
-   "f": "조직",
-   "q": "이 조직 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:PIG-30a"
-   ],
-   "ans": "**아말감 타투(Amalgam tattoo with foreign body reaction)**\n볼 것: Lymphohistiocytic inflammatory infiltrate and foreign body reaction\n🔑 reticulin fibers · Encircling vascular channels · 은(ag) · foreign body reaction · 주변 보철물",
-   "why": "Amalgam tattoo 감별 — Graphite tattoo = 혈관 주변 reticulin fiber 착색 없음 / 육안 감별 = melanoma · Oral melanotic macule",
-   "fig": [
-    {
-     "k": "PIG-30",
-     "cap": "슬라이드 전체 (p.30)"
-    }
-   ],
-   "p": "30",
-   "pr": "상",
-   "jb": [
-    "P01"
-   ],
-   "yrs": "2025·24",
-   "tags": [],
-   "hot": true
-  },
-  {
    "id": "PIC-PIG-31a",
    "u": "PIG",
    "kind": "FC",
@@ -36785,78 +31778,6 @@
    "yrs": "2025·24",
    "tags": [],
    "hot": true
-  },
-  {
-   "id": "PIC-PIG-32a",
-   "u": "PIG",
-   "kind": "FC",
-   "src": "사진",
-   "f": "조직",
-   "q": "이 조직 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:PIG-32a"
-   ],
-   "ans": "**아말감 타투(Amalgam tattoo with foreign body reaction)**\n볼 것: Encircling vascular channels: reticulin fibers — 작은 덩어리들이 혈관 주변을 둘러쌈(노란 화살표) · 혈관 바깥 reticulin fiber를 따라 착색\n🔑 reticulin fibers · Encircling vascular channels · 은(ag) · foreign body reaction · 주변 보철물",
-   "why": "Amalgam tattoo 감별 — Graphite tattoo = 혈관 주변 reticulin fiber 착색 없음 / 육안 감별 = melanoma · Oral melanotic macule",
-   "fig": [
-    {
-     "k": "PIG-32",
-     "cap": "슬라이드 전체 (p.32)"
-    }
-   ],
-   "p": "32",
-   "pr": "상",
-   "jb": [
-    "P01"
-   ],
-   "yrs": "2025·24",
-   "tags": [],
-   "hot": true
-  },
-  {
-   "id": "PIC-PIG-33a",
-   "u": "PIG",
-   "kind": "FC",
-   "src": "사진",
-   "f": "조직",
-   "q": "이 조직 사진이 보여 주는 병소(소견)는?",
-   "pic": [
-    "c:PIG-33a"
-   ],
-   "ans": "**흑연 착색(Graphite tattoo)**\n볼 것: 까만 착색물질 주위로 염증세포 · 혈관 주변 reticulin fiber의 착색이 보이지는 않음\n🔑 reticulin fiber 착색 없음 · 까만 착색물질 주위 염증세포 · 흑연",
-   "why": "Graphite tattoo 감별 — Amalgam tattoo = 은이 reticulin fiber와 결합해 혈관 둘레를 따라 착색",
-   "fig": [
-    {
-     "k": "PIG-33",
-     "cap": "슬라이드 전체 (p.33)"
-    }
-   ],
-   "p": "33",
-   "pr": "상",
-   "jb": [
-    "P01"
-   ],
-   "yrs": "2025·24",
-   "tags": [],
-   "hot": true
-  },
-  {
-   "id": "PIG-P001",
-   "u": "PIG",
-   "src": "예상",
-   "p": "12, 14, 15",
-   "pr": "중",
-   "jb": [
-    "P06",
-    "P03"
-   ],
-   "yrs": "2025·22",
-   "hot": false,
-   "basis": "기출 변형 · 교수 형식(나열 — 다른 색 묶음) — 25 약물 문항 옆 칸 p.12 · 새 두 갈래 상이 덮음",
-   "kind": "FC",
-   "q": "검정·회색·갈색(black/gray/brown)으로 보이는 외인성 착색(Extrinsic pigmentation)의 원인을 두 갈래로 나누고, 각 갈래의 예를 쓰시오.",
-   "ans": "외인성 착색 2갈래 — ① discoloration: Systemic medication(Minocycline · Hydroxychloroquine · Imatinib) · Heavy metal poisoning(lead, silver, bismuth) (p.12) (p.14)\n② Foreign material: amalgam, graphite (p.12)\n⚠ 함정: Extrinsic = black/gray/brown vs Intrinsic = brown/black · increased melanin (p.15)",
-   "tags": []
   },
   {
    "id": "PIG-P002",

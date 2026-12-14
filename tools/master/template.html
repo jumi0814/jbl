@@ -63,6 +63,7 @@ button:disabled{cursor:default}
 .lessonHead p{margin:5px 0 0;font-size:14px;color:var(--sub)}
 .lessonmeta{font-size:11px;color:var(--sub);margin:0 0 7px}
 .card{background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:var(--radius);margin:0 0 13px;padding:20px;scroll-margin-top:135px}
+.lesson{content-visibility:auto;contain-intrinsic-size:auto 4000px}@media print{.lesson{content-visibility:visible}}
 .cardhead{display:flex;align-items:flex-start;gap:10px;justify-content:space-between}
 .cardtitle{font-weight:850;font-size:18px;line-height:1.48;letter-spacing:-.035em;margin:7px 0 2px}
 .label{font-size:11px;font-weight:700;color:var(--sub);border:1px solid var(--line);border-radius:20px;padding:2px 7px;display:inline-block;line-height:1.4}
@@ -306,6 +307,7 @@ const subj=()=>SMAP[sid], isDrill=()=>!!subj().drill&&cs.mode==='drill', isQuiz=
 function applyColor(){const c=subj().color,d=saved.theme==='dark';document.body.classList.toggle('dark',d);document.body.style.setProperty('--accent',d?c[2]:c[0]);document.body.style.setProperty('--tint',d?c[3]:c[1]);$('#theme').textContent=d?'☀ 밝게':'◐ 어둡게'}
 function setSubject(s){sid=s;saved.sid=s;cs.mode=(saved.cmode||{})[s]||(SMAP[s].drill&&SMAP[s].drill.first?'drill':'study');persist();cs.filter='all';cs.term='';cs.revealed.clear();cs.wrongOnly=false;render();window.scrollTo({top:0,behavior:'instant'})}
 function subjectButtons(){const h=SUBJ.map(s=>`<button data-sub="${s.id}" class="${s.id===sid?'active':''}" aria-pressed="${s.id===sid}"><b>${esc(s.name)}</b><span>${esc(s.type==='quiz'?s.tagline:s.prof)}</span></button>`).join('');$('#desktopSubjects').innerHTML=h;$('#mobileSubjects').innerHTML=h}
+function goEl(el){const go=()=>el.scrollIntoView({block:'start',behavior:'instant'});go();requestAnimationFrame(()=>requestAnimationFrame(go));setTimeout(go,150);setTimeout(go,400)}
 const PH=()=>matchMedia('(max-width:720px)').matches;let zfiltOpen=false;
 function render(){if(cs.mode==='drill'&&!subj().drill)cs.mode='study';document.body.dataset.sid=sid;document.body.dataset.view=isQuiz()?'quiz':'concept';applyColor();subjectButtons();if(isQuiz())zRender();else cRender()}
 
@@ -400,6 +402,7 @@ return `<div class="z-panel"><h2>출제 경향</h2><ul>${s.analysis.map(x=>`<li>
 function closeModal(){$('#modal').hidden=true;document.body.style.overflow='';$('#modalimg').removeAttribute('src');if(previousFocus)previousFocus.focus()}
 document.addEventListener('click',e=>{
 const r=e.target.closest('#ztables b.r');if(r&&$('#ztables').classList.contains('cloze')){r.classList.toggle('on');e.preventDefault();return}
+const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href').length>1){const el=document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));if(el){e.preventDefault();goEl(el);return}}
 const b=e.target.closest('button');if(!b)return;const d=b.dataset;
 if(d.sub){setSubject(d.sub);return}
 if(b.id==='theme'){saved.theme=saved.theme==='dark'?'light':'dark';applyColor();persist();return}
@@ -445,7 +448,7 @@ function zNavCounts(){const d=zd();$$('#nav [data-zunit]').forEach(b=>{const k=b
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='search'){cs.term=t.value.trim();cs.wrongOnly=false;cQuick();cOutput()}if(t.id==='zsearch'){zset({term:t.value,page:0});zListRender()}if(t.dataset&&t.dataset.zmy){zmy.set(t.dataset.zmy,t.value)}});
 document.addEventListener('change',e=>{const t=e.target;
 if(t.id==='filter'){cs.filter=t.value;cs.wrongOnly=false;cRefresh();return}
-if(t.id==='jump'){if(isQuiz()){zset({unit:t.value,page:0});zNav();zBody();return}let el=document.getElementById(t.value);if(!el&&t.value){cs.mode='study';cs.filter='all';cs.term='';cRender();el=document.getElementById(t.value)}if(el)el.scrollIntoView({behavior:'smooth'});return}
+if(t.id==='jump'){if(isQuiz()){zset({unit:t.value,page:0});zNav();zBody();return}let el=document.getElementById(t.value);if(!el&&t.value){cs.mode='study';cs.filter='all';cs.term='';cRender();el=document.getElementById(t.value)}if(el)goEl(el);return}
 const m={zpr:'pr',zst:'st',zorder:'order',zsize:'size',zcat:'cat',zft:'ft'}[t.id];if(m){zset({[m]:m==='size'?Number(t.value):t.value,page:0});if(m==='cat')zBody();else zListRender()}});
 $('#modal').addEventListener('click',e=>{if(e.target===$('#modal'))closeModal()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal').hidden){closeModal();return}
