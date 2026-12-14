@@ -1,6 +1,934 @@
 [
  {
   "sid": "OPATH",
+  "key": "BX",
+  "title": "Biopsy & Diagnostic Procedures",
+  "year": "2026",
+  "mins": 24,
+  "lead": "윤혜정 교수 26 자료(40쪽). 생검의 정의 → 생검 전 7가지 질문 · 적응증 · 금기증 → 생검 6종(절개 · 절제 · FNAB · Smear · Punch · Frozen) → 의뢰서 → 구강병리과의 육안검사 · 슬라이드 제작 · 염색 네 묶음 → 외부수탁검사 순. 기출 5문항은 생검 쉬운 부위(p.3) · 조직고정 문장(p.16 · 4년 연속) · 특수염색(p.32 · 2년 연속) · 면역형광 4(p.34)에서 나왔으니 이 네 쪽을 먼저, 26 강조(7번 의뢰서 작성 · charting)와 26에서 바뀐 수치(3-4 mm · 3-6mm)를 다음으로.",
+  "cards": [
+   {
+    "id": "BX-1",
+    "title": "생검의 정의와 유용성 3 — representative sample",
+    "p": "1–2",
+    "core": "Biopsy = 병소에서 representative sample을 채취(Collecting a representative sample from the lesion)해 histopathological examination과 definite diagnosis를 가능하게 하는 것. 유용성 3 = ① 진단 ② 치료 ③ 기록.",
+    "detail": "필기: 임상적으로 biopsy를 하는 이유는 병소의 정확한 진단 — 이 진단을 위해 시행하는 외과적 술식이 biopsy. 아무 조직이나 떼는 것이 아니라 해당 병소를 대변할 수 있는 representative sample을 채취한다. 진단만을 위한 것이 아니라 치료방법을 결정하고 이를 기록하기 위해 시행. 26 수업 강조(p.1 필기): 생검과정, 정말로 중요하기 때문에 병리과에서 별도로 수업.",
+    "table": [
+     [
+      "유용성",
+      "슬라이드 글",
+      "핵심어"
+     ],
+     [
+      "① 진단",
+      "to establish the histological characteristics of lesions, their differentiation, extent or spread",
+      "histological characteristics"
+     ],
+     [
+      "② 치료",
+      "to adopt an adequate treatment strategy",
+      "treatment strategy"
+     ],
+     [
+      "③ 기록",
+      "to document healing or relapse",
+      "healing or relapse"
+     ]
+    ],
+    "exam": [],
+    "fig": [],
+    "level": "26 강조",
+    "caution": "",
+    "why": "생검은 조직병리 검사로 확진하기 위한 외과적 술식이라, 떼어 낸 조각이 병소를 대변하지 못하면 진단이 틀어진다 — 그래서 정의의 중심 낱말이 representative sample이다.",
+    "mem": "정의 = representative sample → histopathological examination · definite diagnosis / 유용성 3 = 진단 · 치료 · 기록(healing or relapse)",
+    "trap": "유용성은 진단 하나가 아니라 셋 — 치료(adequate treatment strategy)와 기록(healing or relapse)까지. 정의의 빈칸은 representative sample · definite diagnosis."
+   },
+   {
+    "id": "BX-2",
+    "title": "생검 뒤 통증·부종 — 부위별 표와 1~7일 합병증 그래프",
+    "p": "3–4",
+    "core": "Camacho-Alonso · Lopez-Jornet 논문 표: 통증 중위값(생검 2 hours 뒤)은 최고 Floor of mouth 2.4 · 최저 Tongue 0.3, 부종 중위값은 최고 Lip 4.2 · Cheek mucosa · Gums · Palate는 0. 필기 결론 = buccal mucosa · gingiva는 통증·부종이 낮아 부담 없이 생검해 볼 만한 부위.",
+    "detail": "논문 = Study of pain and swelling after oral mucosal biopsy(University of Murcia, Spain) · Table 2 = median pain score(2 hours after biopsy) · Table 3 = median swelling score(peak swelling intensity). 필기: 가장 pain이 적다고 호소하는 곳은 tongue인데 swelling은 크게 나타남 → 능숙하지 않으면 부담. 26 새 쪽 p.4 Fig. 2 = Oral complications/symptoms post biopsy from days 1-7 (%) — 세로축은 합병증이 있는 환자 % · 항목 11(None · difficulty eating · bleeding from biopsy site · difficulty drinking · bruising from biopsy site · difficulty swallowing · swelling from biopsy site · difficulty speaking · foul taste from biopsy site · numbness or tingling · others) · Others(altered sensation on the biopsy site · avoiding activities and solid foods · having liquid foods post biopsy)는 all reversible.",
+    "table": [
+     [
+      "Site",
+      "통증 중위값(range)",
+      "부종 중위값(range)",
+      "읽는 법"
+     ],
+     [
+      "Lip",
+      "2.0 (0–8.5)",
+      "4.2 (0–10.0)",
+      "부종 최고"
+     ],
+     [
+      "Cheek mucosa",
+      "1.0 (0–5.0)",
+      "0 (0–6.9)",
+      "둘 다 낮음 — 기출 답"
+     ],
+     [
+      "Gums",
+      "1.0 (0–8.0)",
+      "0 (0–6.0)",
+      "둘 다 낮음 — 기출 답(슬라이드 노랑 형광)"
+     ],
+     [
+      "Palate",
+      "2.0 (0–8.2)",
+      "0 (0–2.0)",
+      "부종 0"
+     ],
+     [
+      "Tongue",
+      "0.3 (0–5.0)",
+      "3.0 (0–6.4)",
+      "통증 최저 · 부종 큼"
+     ],
+     [
+      "Floor of mouth",
+      "2.4 (0–4.3)",
+      "3.1 (0–3.7)",
+      "통증 최고"
+     ]
+    ],
+    "exam": [
+     [
+      "2025",
+      "B05",
+      "생검부위의 동통과 종창을 고려할 때 일반의가 생검하기 쉬운 생검부위 2가지는?",
+      "Buccal mucosa, gum",
+      "p.3 논문 표 옆 필기가 답이다 — buccal mucosa, gingiva는 biopsy 뒤 pain 및 swelling이 낮다고 조사되어 부담 없이 시행해 볼 만하다. tongue은 pain이 가장 적어도 swelling이 커서 답이 아니다. 26 자료 p.3에서 처음 낸 문제."
+     ]
+    ],
+    "fig": [
+     {
+      "id": "BX-3",
+      "hash": "14818217",
+      "cap": "p.3"
+     },
+     {
+      "id": "BX-4",
+      "hash": "6dbe05fe",
+      "cap": "p.4 · Biopsy 시행 후 합병증 및 증상을 나타내는 그래프"
+     }
+    ],
+    "level": "핵심",
+    "caution": "p.3 표는 26 캡처의 글자가 깨져 원고가 같은 슬라이드인 25 자료로 수치를 확인한 것(26 화면에서 안 보이는 p-value 칸은 비움). p.4 그래프의 막대 높이는 원고가 눈으로 읽은 값이라 수치로 외우지 않는다.",
+    "why": "쉬운 부위는 통증과 부종을 함께 봐야 정해진다 — 혀는 통증 점수가 가장 낮아도 부종 점수가 높아 능숙하지 않으면 부담스럽고, 협점막과 치은은 두 점수가 모두 낮다.",
+    "mem": "통증: 최고 Floor of mouth 2.4 · 최저 Tongue 0.3 / 부종: 최고 Lip 4.2 · Cheek mucosa · Gums · Palate = 0 / 쉬운 부위 = buccal mucosa · gum",
+    "trap": "통증만 물으면 가장 적은 곳은 tongue(필기), 동통과 종창을 함께 고려하면 buccal mucosa · gum. Fig. 2의 Others는 all reversible."
+   },
+   {
+    "id": "BX-3",
+    "title": "구강조직검사의 종류 4 · 생검의 종류 6 한눈에",
+    "p": "5, 14–22",
+    "core": "구강조직검사 4 = ① 절개 생검(incisional biopsy) ② 절제 생검(excisional biopsy) ③ 동결절편 검사(frozen section) ④ 세포진단검사(cytology). 세포진단검사 둘 = 흡인 생검(aspiration biopsy; FNAB · 22-23 gauge)과 탈락세포검사(exfoliative cytology; Smear).",
+    "detail": "필기: cytology는 비교적 접근하기 어려운 부위(흡인생검)와 간편하게 검사하기 위한 방식(exfoliative)으로 나뉜다. 강의 순서(p.14-22)는 여섯 = ① 절개생검 ② 절제생검 ③ Fine Needle Aspiration Biopsy(FNAB) ④ Smear Biopsy ⑤ Punch Biopsy ⑥ Frozen biopsy. 아래 표는 여섯을 같은 칸으로 견준 것 — 이름과 특징을 바꿔 묻는 꼴에 대비.",
+    "table": [
+     [
+      "생검",
+      "무엇",
+      "크기·기구",
+      "고정·염색",
+      "장점·한계"
+     ],
+     [
+      "1 절개생검",
+      "병소의 하연부를 포함하도록 깊게 · 병소와 주변 정상 조직을 함께 · 병소가 클 때 일부만",
+      "깊이 at least 3-4 mm · 길이 minimally 3-6mm · 수술칼",
+      "약 10배 이상의 10% 포르말린",
+      "전기수술기구는 조직 변형"
+     ],
+     [
+      "2 절제생검",
+      "entire lesion + small margin of normal tissue",
+      "small lesion(<1cm) · Elliptical incision",
+      "—",
+      "Both curative and diagnostic · presumed benign"
+     ],
+     [
+      "3 FNAB",
+      "흡인 생검 · extraoral soft tissue mass(경부 림프절 · 타액선 특히 이하선)",
+      "10mL disposable syringe · 23 gauge needle",
+      "95% ethyl alcohol fixation · Papanicolaou stains",
+      "more convenient · false-negative/ false-positive"
+     ],
+     [
+      "4 Smear Biopsy",
+      "탈락세포검사 · BRUSH BIOPSY",
+      "OralCDx Brush Biopsy Instrument",
+      "—",
+      "판정 4 · 신속 · 표층만이라 확진엔 부정확"
+     ],
+     [
+      "5 Punch Biopsy",
+      "circular blade → full thickness of the mucosa · Incisional biopsy에 속함",
+      "Tissue cylinders 2-8mm(4-5mm*)",
+      "—",
+      "Rapid, simple, safe, inexpensive · Reducing artifacts · anatomy에 따른 제한"
+     ],
+     [
+      "6 Frozen biopsy",
+      "동결표본(frozen slide) 제작 및 판독",
+      "—",
+      "HE staining으로 확인",
+      "safety margin 결정 · sarcoma엔 효과적이지 않음"
+     ]
+    ],
+    "exam": [],
+    "fig": [
+     {
+      "id": "BX-5",
+      "hash": "ef9241be",
+      "cap": "p.5"
+     }
+    ],
+    "level": "핵심",
+    "caution": "",
+    "why": "조직을 덩어리로 떼느냐(절개 · 절제), 얼려서 바로 보느냐(동결절편), 세포만 보느냐(세포진단검사)로 갈린다. 세포진단검사는 다시 접근하기 어려운 부위를 바늘로 빠는 흡인과 간편하게 긁는 탈락세포로 나뉜다.",
+    "mem": "조직검사 4 = 절개 · 절제 · 동결절편 · 세포진단 / 세포진단 2 = FNAB(22-23 gauge) · Smear / 강의 순서 6 = 절개 · 절제 · FNAB · Smear · Punch · Frozen",
+    "trap": "p.5 분류는 4가지인데 강의는 6가지로 다룬다 — Punch Biopsy는 분류 4에 따로 없고 필기상 Incisional biopsy에 속한다. gauge는 p.5 분류에 22-23, p.19 FNAB 쪽에 23."
+   },
+   {
+    "id": "BX-4",
+    "title": "생검 전 주의사항 — 7가지 질문 · 적응증 6 · 금기증 3",
+    "p": "6–10",
+    "core": "생검 전 일곱 가지를 묻는다: ① 생검의 적응증 ② 생검능력에 대한 고려 ③ 고정액 보유여부 ④ 생검의 종류 ⑤ 생검부위 결정 ⑥ 잔존병소의 가능성 ⑦ 의뢰서 작성. 적응증 6 · 금기증 3은 목록 그대로.",
+    "detail": "적응증 6: ① 특별한 이유 없이 3주 이상 지속되는 병소 ② 자극원을 제거하였는데도 회복되지 않는 염증성 병소 ③ 기능을 방해하는 병소 ④ 원인을 모르는 대부분의 백색 patch ⑤ 모든 적색 patch ⑥ 악성의 징후가 의심되는 병소. 금기증 3: ① 매우 깊은 곳에 위치한 병소 ② 복잡한 외과적 기술을 요하고 주변 구조물을 손상시킬 위험성이 높은 경우 ③ 과도한 출혈이 예상되는 병소(필기: 잘못 건드릴 수 있으니 외과로 보낸다). 필기: 기능을 방해하는 병소는 제거하는 동시에 진단 → excisional biopsy · 전암 병소의 대표적인 것 중 하나가 leukoplakia, erythroplakia. 26 수업 강조: 슬라이드 별표가 7번(의뢰서 작성)에 — 필기 '의뢰서를 꼼꼼하게 잘 써야해요'(25년도에도 강조함).",
+    "table": [
+     [
+      "질문(슬라이드)",
+      "고려할 것(괄호)",
+      "필기"
+     ],
+     [
+      "1. 생검을 필요로 하는 병소는?",
+      "생검의 적응증",
+      "임상소견 · 증상만으로 확진하는 경우도 있어 꼭 biopsy가 필요한가 고려"
+     ],
+     [
+      "2. 직접 할 것인가 의뢰할 것인가?",
+      "생검능력에 대한 고려",
+      "—"
+     ],
+     [
+      "3. 검체를 손상없이 의뢰할 수 있는가?",
+      "고정액 보유여부",
+      "고정액이 없으면 saline에 담가 의뢰"
+     ],
+     [
+      "4. 어떤 종류의 생검을 시행할 것인가?",
+      "생검의 종류",
+      "—"
+     ],
+     [
+      "5. 생검 병소는 악성종양을 배제해야 되는가?",
+      "생검부위 결정",
+      "부위에 따라 negative도 positive도 나올 수 있음 → representative area에서 채취"
+     ],
+     [
+      "6. 생검 시 조직의 방향이 중요한가?",
+      "잔존병소의 가능성",
+      "—"
+     ],
+     [
+      "7. 병리의가 알고 싶어하는 정보는 무엇일까?(별표)",
+      "의뢰서 작성",
+      "의뢰서를 꼼꼼하게"
+     ]
+    ],
+    "exam": [],
+    "fig": [
+     {
+      "id": "BX-7",
+      "hash": "bb68608b",
+      "cap": "p.7"
+     }
+    ],
+    "level": "26 강조",
+    "caution": "시험 예고 필기는 없다. p.8 간지 '적응증과 금기증' 옆의 '넘버링 낼 것 같다'는 학습부 사견이지 교수님 말씀이 아니다.",
+    "why": "일곱 질문은 생검의 순서를 따른다 — 할 병소인가(적응증) → 내가 할 수 있나 → 검체를 온전히 보낼 수 있나(고정액) → 어떤 생검으로 → 어디를 → 방향 표시가 필요한가(잔존병소) → 병리의에게 무엇을 알릴까(의뢰서).",
+    "mem": "7질문 = 적응증 · 생검능력 · 고정액 보유여부 · 생검의 종류 · 생검부위 결정 · 잔존병소의 가능성 · 의뢰서 작성 / 적응증 6 = 3주 이상 · 자극원 제거에도 · 기능 방해 · 대부분의 백색 patch · 모든 적색 patch · 악성 징후 / 금기증 3 = 깊은 곳 · 주변 구조물 손상 · 과도한 출혈",
+    "trap": "백색 patch는 '원인을 모르는 대부분의', 적색 patch는 '모든' — 수식어를 맞바꾼 보기. 6번 질문(조직의 방향)의 괄호는 잔존병소의 가능성, 5번(악성종양 배제)의 괄호는 생검부위 결정."
+   },
+   {
+    "id": "BX-5",
+    "title": "생검 기구 9 · Chalazion clamp · Miltex Skin Biopsy Forceps",
+    "p": "11–13",
+    "core": "기구 9 = Local anesthetics · Scalpel with No. 15 blade · Sharp-pointed scissors · Fine tissue forceps · Suture materials for traction or closure & Needle holder · Chalazion clamp · Sterile gauze and saline · Biopsy pot containing 10% formalin · Pathology form.",
+    "detail": "필기: biopsy를 너무 작게 하면 분석이 어려워 적합한 기구를 잘 써야 한다. Chalazion clamp = 평평하게 눌러 주는 용도 — 한쪽은 뚫려 있고 한쪽은 metal surface라 시야 확보가 쉬우면서 조직 고정이 편하다 · 주로 안검 시술에 많이 사용. 26 새 쪽 p.13 Miltex Skin Biopsy Forceps = 사진 6개(2.0 · 3.0 · 4.0 · 5.0 · 6.0 · 8.0 mm) · 필기 '초보자들도 쉽게 biopsy할 수 있도록 도움이 되는 기구'. p.12 사진에 Minor salivary gland lobules(화살표).",
+    "table": [
+     [
+      "기구",
+      "요점"
+     ],
+     [
+      "Scalpel with No. 15 blade",
+      "절개는 수술칼로(p.15)"
+     ],
+     [
+      "Chalazion clamp",
+      "평평하게 눌러 줌 · 한쪽 뚫림 + 한쪽 metal surface → 시야 확보 + 조직 고정 · 주로 안검 시술"
+     ],
+     [
+      "Biopsy pot containing 10% formalin",
+      "검체 고정 — 표본의 처치(p.16)와 같은 고정액"
+     ],
+     [
+      "Pathology form",
+      "의뢰서 — 7번 질문"
+     ],
+     [
+      "Miltex Skin Biopsy Forceps(26 새 쪽)",
+      "2.0 · 3.0 · 4.0 · 5.0 · 6.0 · 8.0 mm · 초보자도 쉽게"
+     ]
+    ],
+    "exam": [],
+    "fig": [
+     {
+      "id": "BX-12",
+      "hash": "2d565bc1",
+      "cap": "p.12 · Chalazion clamp 주로 안검 시술"
+     },
+     {
+      "id": "BX-13",
+      "hash": "8cc23374",
+      "cap": "p.13 · 초보자들도 쉽게 biopsy할 수 있도록 도움이 되는 기구"
+     }
+    ],
+    "level": "핵심",
+    "caution": "p.12 슬라이드 글자는 '1096 formalin'으로 깨져 보인다(원고 판독 = 10% formalin). p.13 칸 크기 글자도 흐려 필기 '왼쪽부터 2,3,4,5,6,8mm'로 확인한 값.",
+    "why": "너무 작게 떼면 분석이 어려우므로(필기) 알맞은 기구로 충분한 조직을 얻어야 한다. Chalazion clamp는 조직을 평평하게 눌러 고정하면서 뚫린 쪽으로 시야를 내어 준다 — 목록 끝의 Biopsy pot과 Pathology form은 뗀 뒤의 고정 · 의뢰서로 이어진다.",
+    "mem": "기구 9 중 고를 것 = No. 15 blade · Chalazion clamp · Biopsy pot containing 10% formalin · Pathology form / Miltex = 2 · 3 · 4 · 5 · 6 · 8 mm",
+    "trap": "Miltex Skin Biopsy Forceps 크기(2.0~8.0 mm)와 Punch Biopsy의 Tissue cylinders 2-8mm(4-5mm*)는 이웃 값 — 어느 쪽 숫자인지 가려 둔다."
+   },
+   {
+    "id": "BX-6",
+    "title": "절개생검 ①~③ — 마취 · 조직의 고정 · 절개",
+    "p": "14–15",
+    "core": "절개생검 7단계 = 마취 → 조직의 고정 → 절개 → 조직의 취급 → 변연부의 표시 → 표본의 처치 → 봉합. 절개는 수술칼로 타원형 · V자형, 병소의 깊이보다 다소 깊게 — Deep enough at least 3-4 mm(basement membrane과 underlying connective tissue 포함) · Length minimally 3-6mm(3 times that of the width).",
+    "detail": "1. 마취: 가능하면 전달마취, 절제해낼 부위에서 최소한 1㎝ 정도 떨어진 곳에 주입(필기: 병소 부위에 직접 마취하면 병소가 변형될 수 있음). 2. 조직의 고정: 조직을 적절히 고정하여야 정확하게 원하는 부위를 채취 가능. 3. 절개: 수술칼 사용(전기수술기구는 표본의 조직에 변형을 줄 수 있음) · 타원형으로 V자형을 이루면 봉합이 용이 · 병소의 하연부를 포함하도록 깊게(필기: 상피의 결합조직 방향으로의 증식 등을 확인하기 위함 · 상방의 상피뿐 아니라 하방의 connective tissue까지 같이 채취). 필기 — 절개생검의 가장 큰 특징 둘: 병소와 주변 정상 조직을 함께 채취해 서로 비교 가능 · 병소가 클 때 일부만 떼어냄. 26에서 바뀐 수치 = 깊이 3-4 mm · 길이 3-6mm.",
+    "table": [
+     [
+      "단계",
+      "슬라이드",
+      "이유·필기"
+     ],
+     [
+      "1 마취",
+      "가능하면 전달마취 · 최소한 1㎝ 떨어진 곳",
+      "병소에 직접 마취하면 병소 변형"
+     ],
+     [
+      "2 조직의 고정",
+      "적절히 고정하여야 정확하게 원하는 부위를 채취",
+      "(고정액 처치와 다른 항목)"
+     ],
+     [
+      "3 절개 — 도구",
+      "수술칼",
+      "전기수술기구는 표본 조직에 변형"
+     ],
+     [
+      "3 절개 — 모양",
+      "타원형 · V자형",
+      "봉합이 용이"
+     ],
+     [
+      "3 절개 — 깊이",
+      "at least 3-4 mm · basement membrane · underlying connective tissue 포함",
+      "상피의 결합조직 방향 증식 확인"
+     ],
+     [
+      "3 절개 — 길이",
+      "minimally 3-6mm · 3 times that of the width",
+      "—"
+     ]
+    ],
+    "exam": [],
+    "fig": [
+     {
+      "id": "BX-15",
+      "hash": "23549777",
+      "cap": "p.15"
+     }
+    ],
+    "level": "핵심",
+    "caution": "",
+    "why": "병리의는 상피가 결합조직 쪽으로 증식했는지를 봐야 하므로 basement membrane 아래 결합조직까지 들어 있어야 한다 — 그래서 병소의 깊이보다 다소 깊게 뜬다. 마취액이나 전기수술기구로 조직이 변형되면 판독이 흐려지므로 병소에서 떨어져 마취하고 칼로 자른다.",
+    "mem": "7단계 = 마취 · 조직의 고정 · 절개 · 조직의 취급 · 변연부의 표시 · 표본의 처치 · 봉합 / 마취 1㎝ 떨어져 · 깊이 3-4 mm · 길이 3-6mm(폭의 3 times) · 수술칼 · 타원형 V자",
+    "trap": "깊이 3-4 mm ↔ 길이 3-6mm 맞바꾸기 · 마취 거리 최소한 1㎝ ↔ 절제생검 small lesion(<1cm). '2. 조직의 고정'은 채취할 때 조직을 잡아 고정하는 것 — 기출 '조직고정 방법'의 답(10% 포르말린)은 '6. 표본의 처치'."
+   },
+   {
+    "id": "BX-7",
+    "title": "절개생검 ④~⑦ — 조직의 취급 · 변연부의 표시 · 표본의 처치(10% 포르말린)",
+    "p": "16, 19",
+    "core": "표본의 처치: 표본은 채취 즉시 혈액을 제거하고 표본의 약 10배 이상의 10% 포르말린에 완전히 잠기도록 한다(슬라이드 빨간 밑줄) — 20~23년 4년 연속 기출.",
+    "detail": "4. 조직의 취급: 조직겸자를 함부로 사용해 표본이 눌려서 손상되면 정확한 진단을 할 수 없으므로 주의. 5. 변연부의 표시: (필요시) 채취된 조직의 변연부에 봉합사로 병리의사가 조직의 위치를 파악할 수 있게 표시 — 잔존 병소가 존재한다면 차후 치료에 참고 가능. 6. 표본의 처치: 위 문장(26 슬라이드는 '혈액을 제거하고'가 들어간 글). 7. 봉합: 슬라이드엔 항목 제목만 있음. 고정액 짝: 일반 생검 조직 = 10% 포르말린(기구 p.12 Biopsy pot · 수탁검사 p.38도 10% 포르말린(포름알데히드)) / FNAB = 95% ethyl alcohol fixation(p.19) / 고정액이 없으면 saline에 담가 의뢰(p.7 필기) · 수탁검사는 본과로 연락하면 고정액 배송(p.38).",
+    "table": [
+     [
+      "경우",
+      "고정액·처치",
+      "쪽"
+     ],
+     [
+      "일반 생검 조직",
+      "채취 즉시 혈액 제거 → 표본의 약 10배 이상의 10% 포르말린에 완전히 잠기도록",
+      "p.16"
+     ],
+     [
+      "FNAB",
+      "95% ethyl alcohol fixation · Papanicolaou stains(포르말린에 고정하지 않음)",
+      "p.19"
+     ],
+     [
+      "고정액이 없을 때",
+      "saline에 담가 의뢰(필기)",
+      "p.7"
+     ],
+     [
+      "외부수탁검사",
+      "10% 포르말린(포름알데히드) 고정액에 바로 고정 · 고정액병에 환자 이름 · 나이 · 성별 표시 · 고정액 없으면 본과로 연락 → 배송",
+      "p.38"
+     ]
+    ],
+    "exam": [
+     [
+      "2023·22·21·20",
+      "B02",
+      "생검 후 조직고정 방법은?",
+      "표본의 약 10배 이상의 10% 포르말린에 완전히 잠기도록 한다",
+      "p.16 '6. 표본의 처치'의 빨간 밑줄 글 그대로 쓰는 문제로, 20~23년 4년 연속 나왔고 23년엔 객관식 칸에 실렸다(24년엔 빠짐). JB 옛 해설이 덧붙인 대로 FNAB만은 포르말린이 아니라 95% ethyl alcohol fixation이다."
+     ]
+    ],
+    "fig": [
+     {
+      "id": "BX-16",
+      "hash": "9d7409ec",
+      "cap": "p.16"
+     }
+    ],
+    "level": "반복 기출",
+    "caution": "25 자료의 같은 쪽은 '10% 중성 포르말린'이고 '혈액을 제거하고'가 없는 글이었다(JB lecture_check). 26 글과 JB 답은 '10% 포르말린'으로 같다.",
+    "why": "표본의 양보다 훨씬 많은(약 10배 이상) 고정액에 완전히 잠겨야 한다는 것이 문장의 뼈대다. 눌린 표본은 정확한 진단을 할 수 없고, 봉합사 표시는 병리의사가 조직의 위치를 알아 잔존 병소가 있을 때 차후 치료에 참고하게 한다.",
+    "mem": "채취 즉시 · 혈액 제거 · 약 10배 이상 · 10% 포르말린 · 완전히 잠기도록 / 조직 = 10% 포르말린 ↔ FNAB = 95% ethyl alcohol",
+    "trap": "숫자 둘(10배 · 10%)과 '채취 즉시' · '혈액을 제거하고'가 빈칸 · 보기 바꿈 지점. 변연부 표시의 도구는 봉합사, 목적은 조직의 위치 파악 · 잔존 병소."
+   },
+   {
+    "id": "BX-8",
+    "title": "절제생검 — entire lesion + small margin · 치료 겸 진단",
+    "p": "17–18",
+    "core": "Excisional biopsy = Removal of the entire lesion with a small margin of normal tissue — small lesion(<1cm) · presumed benign에 시행하고 Both curative and diagnostic(usually performed in GP).",
+    "detail": "Surgical Tip: Suture placed beneath the lesion · Elliptical incision(필기: 하방으로 깊이를 쐐기 모양으로 주어 제거). 필기: excisional biopsy는 incisional biopsy와 다르게 이 행위 자체가 치료가 될 수 있다. Small benign lesions 5 = ① Irritation fibroma ② Pyogenic granuloma ③ Mucocele ④ Squamous papilloma ⑤ Verruca vulgaris(필기: 전부 절제하면 치료되는 작은 크기의 양성병소). 적응증 3번(기능을 방해하는 병소)도 제거 겸 진단이라 excisional biopsy(p.9 필기).",
+    "table": [
+     [
+      "비교",
+      "절개생검(incisional)",
+      "절제생검(excisional)"
+     ],
+     [
+      "떼는 범위",
+      "병소가 클 때 일부만 · 주변 정상 조직과 함께",
+      "entire lesion + small margin of normal tissue"
+     ],
+     [
+      "대상",
+      "—",
+      "small lesion(<1cm) · presumed benign"
+     ],
+     [
+      "의미",
+      "병소와 정상 조직을 서로 비교",
+      "Both curative and diagnostic · 행위 자체가 치료"
+     ],
+     [
+      "절개",
+      "타원형 · V자형 · 병소의 깊이보다 다소 깊게",
+      "Elliptical incision · Suture placed beneath the lesion · 쐐기 모양"
+     ]
+    ],
+    "exam": [],
+    "fig": [
+     {
+      "id": "BX-17",
+      "hash": "809fb600",
+      "cap": "p.17 · 하방으로 깊이를 쐐기모양으로 주어 제거"
+     },
+     {
+      "id": "BX-18",
+      "hash": "f158b56e",
+      "cap": "p.18 · 전부 절제하면 치료되는 작은 크기의 양성병소"
+     }
+    ],
+    "level": "핵심",
+    "caution": "",
+    "why": "작고 양성으로 추정되는 병소는 통째로 떼면 진단과 치료가 한 번에 끝난다. 병소가 클 때 일부만 떼어 주변 정상 조직과 견주는 절개생검과 목적이 다르다.",
+    "mem": "절제 = entire lesion · small margin · <1cm · presumed benign · curative + diagnostic / 작은 양성 5 = Irritation fibroma · Pyogenic granuloma · Mucocele · Squamous papilloma · Verruca vulgaris",
+    "trap": "Both curative and diagnostic은 절제생검의 말 — 절개생검에 붙이면 틀린 보기. 크기 기준은 <1cm."
+   },
+   {
+    "id": "BX-9",
+    "title": "세포진단검사 — FNAB(95% ethyl alcohol) · Smear Biopsy(판정 4)",
+    "p": "19–20",
+    "core": "FNAB = 10mL disposable syringe with 23 gauge needle로 extraoral soft tissue mass(경부 림프절 · 타액선 특히 이하선)를 흡인 → 95% ethyl alcohol fixation · Papanicolaou stains. Smear Biopsy(Brush biopsy) 판정 4 = Negative · Atypical · Positive · Inadequate.",
+    "detail": "FNAB: more convenient하지만 false-negative/ false-positive(슬라이드 빨간 글). 필기: 주로 외과에서 진행 · 특히 타액선 쪽 biopsy에 많이 사용 · 특이한 점은 포르말린에 고정하지 않고 ethyl alcohol에 고정. Smear Biopsy: 그림 글 BRUSH BIOPSY — Complete Transepithelial Tissue Sample · OralCDx Brush Biopsy Instrument · SPECIMEN Superficial · Intermediate · Basal. 필기: 브러쉬에 힘을 줘서 점막을 긁어내는 방식 — 표층의 상피 · 점막 세포를 긁어냄 · (이론상) 교수님도 거의 본 적이 없고 너무 표층의 세포만 긁어 확진하기에는 정확하지 않음 · 신속하고 급하게 biopsy를 해야 할 때는 장점.",
+    "table": [
+     [
+      "Smear 판정",
+      "슬라이드 정의"
+     ],
+     [
+      "Negative",
+      "No epithelial abnormality"
+     ],
+     [
+      "Atypical",
+      "Abnormal epithelial changes of uncertain diagnostic significance"
+     ],
+     [
+      "Positive",
+      "Definitive cellular evidence of epithelial dysplasia or carcinoma"
+     ],
+     [
+      "Inadequate",
+      "Incomplete transepithelial biopsy specimen"
+     ]
+    ],
+    "exam": [],
+    "fig": [
+     {
+      "id": "BX-19",
+      "hash": "d9994127",
+      "cap": "p.19"
+     },
+     {
+      "id": "BX-20",
+      "hash": "45854d05",
+      "cap": "p.20"
+     }
+    ],
+    "level": "핵심",
+    "caution": "",
+    "why": "둘 다 조직 덩어리가 아니라 세포를 보는 검사다. FNAB는 입 밖 연조직 덩이(림프절 · 타액선)처럼 접근하기 어려운 곳을 바늘로 빨고, Smear는 점막을 솔로 긁어 간편하지만 표층 세포만 얻어 확진에는 부정확하다.",
+    "mem": "FNAB = 23 gauge · 경부 림프절 · 이하선 · 95% ethyl alcohol · Papanicolaou · false-negative/ false-positive / Smear 판정 = Negative · Atypical · Positive · Inadequate",
+    "trap": "고정액 짝 — 조직은 10% 포르말린, FNAB만 95% ethyl alcohol. Smear 판정은 이름과 정의 맞바꾸기: uncertain diagnostic significance = Atypical · dysplasia or carcinoma = Positive · Incomplete transepithelial = Inadequate."
+   },
+   {
+    "id": "BX-10",
+    "title": "Punch Biopsy · Frozen biopsy — 원통 시편과 수술 중 safety margin",
+    "p": "21–22",
+    "core": "Punch Biopsy = circular blade로 full thickness of the mucosa(epithelium + connective tissue)를 Tissue cylinders 2-8mm(4-5mm*)로 채취 — Rapid, simple, safe, inexpensive · Reducing artifacts. Frozen biopsy = 동결표본(frozen slide) 제작 및 판독.",
+    "detail": "Punch 한계: Some limitations depending on the anatomy(필기: 시행 부위에 수직으로 blade를 positioning해야 하므로 접근에 의한 제한). 필기: Incisional biopsy에 속하는 것 · 큰 힘을 주지 않아도 조직 손상 없이 채취가 쉬움 → 원통 모양의 시편. Frozen 필기: malignancy를 제거할 때 safety margin을 얼마나 주고 절제할지 결정하는 데 사용 · 주로 상피세포 기원의 악성종양 수술에 적합 · sarcoma 같은 연조직 기원 악성종양 수술에는 효과적이지 않음 · HE staining으로 확인.",
+    "table": [
+     [
+      "비교",
+      "Punch Biopsy",
+      "Frozen biopsy"
+     ],
+     [
+      "무엇",
+      "circular blade → 원통 시편 · full thickness of the mucosa",
+      "동결표본(frozen slide) 제작 및 판독"
+     ],
+     [
+      "수치",
+      "Tissue cylinders 2-8mm in diameter(4-5mm*)",
+      "—"
+     ],
+     [
+      "쓰임·장점",
+      "Rapid, simple, safe, inexpensive · Reducing artifacts than the traditional incisional biopsy",
+      "malignancy 제거 시 safety margin 결정(필기)"
+     ],
+     [
+      "한계",
+      "anatomy에 따른 제한 · 수직으로 대야 함",
+      "sarcoma 같은 연조직 기원 악성종양엔 효과적이지 않음(필기)"
+     ]
+    ],
+    "exam": [],
+    "fig": [
+     {
+      "id": "BX-21",
+      "hash": "1b5935a8",
+      "cap": "p.21"
+     },
+     {
+      "id": "BX-22",
+      "hash": "cd3eed39",
+      "cap": "p.22"
+     }
+    ],
+    "level": "핵심",
+    "caution": "Frozen biopsy 쪽 슬라이드 글은 '동결표본(frozen slide) 제작 및 판독' 한 줄뿐이고 safety margin · 적합한 종양 · HE staining은 모두 필기다.",
+    "why": "Punch는 원형 칼날을 수직으로 대면 큰 힘 없이 조직 손상 없이 점막 전층이 원통으로 나온다(필기) — 그래서 전통적 절개생검보다 artifacts가 적다. Frozen은 동결표본을 만들어 판독해 malignancy 수술에서 safety margin을 얼마나 줄지 정하게 해 준다(필기).",
+    "mem": "Punch = circular blade · full thickness · 2-8mm(4-5mm*) · Reducing artifacts · Incisional biopsy에 속함 / Frozen = 동결표본 · safety margin · 상피세포 기원 악성종양 · HE staining",
+    "trap": "artifact가 적은 것 = Punch(전통적 incisional biopsy와 견줌). p.5 분류 이름은 동결절편 검사(frozen section), p.22 제목은 Frozen biopsy — 같은 것."
+   },
+   {
+    "id": "BX-11",
+    "title": "생검 의뢰서 — 기재사항 8 · 감염성 질환 · 동반 정보 9",
+    "p": "23–25, 36",
+    "core": "의뢰서 기재사항 8 = ① 과거검사유무 ② 과거 검사 병리번호 ③ 채취부위 ④ 수술명 ⑤ 수술소견 ⑥ 병력 및 임상소견 ⑦ 임상진단 ⑧ 감염성 질환 이환 여부(HIV, TB, HBV, HCV · VDRL · CJD).",
+    "detail": "VDRL = Venereal Disease Research Laboratory test · CJD = Creutzfeldt-Jakob disease. Information to accompany oral biopsies 9 = ① Patient demographic data ② Previous biopsy number ③ The site of the biopsy ④ The radiographic findings ⑤ Description of the clinical appearance of the lesion and suspected diagnosis ⑥ The relationship of the lesion to restoration ⑦ A detailed drug history ⑧ Medical history ⑨ Smoking and alcohol consumption(6~8번은 슬라이드에서 다른 색). 26 수업 강조(p.25 필기): charting을 통해 이 항목들의 정보를 알 수 있음 → charting이 매우 중요 · 기록을 잘 해 두면 치과의사도 보호할 수 있고 진단 및 치료에도 도움. p.24 기재사항은 수업에서 '이런 내용을 써서 보내십쇼 (넘어감)'. p.36 작성 예 2장: 수술명 Incisional Bx. / Gingivectomy · 임상진단 Fibrous tissue due to chronic irritation · Malignancy, less likely / R/O drug induced gingival overgrowth · Candidiasis · Inflammatory gingiva.",
+    "table": [
+     [
+      "의뢰서 기재사항 8(p.24)",
+      "동반 정보 9(p.25)"
+     ],
+     [
+      "① 과거검사유무 ② 과거 검사 병리번호",
+      "② Previous biopsy number"
+     ],
+     [
+      "③ 채취부위",
+      "③ The site of the biopsy"
+     ],
+     [
+      "④ 수술명 ⑤ 수술소견",
+      "—"
+     ],
+     [
+      "⑥ 병력 및 임상소견",
+      "⑤ clinical appearance · ⑦ drug history · ⑧ Medical history · ⑨ Smoking and alcohol"
+     ],
+     [
+      "⑦ 임상진단",
+      "⑤ suspected diagnosis"
+     ],
+     [
+      "⑧ 감염성 질환 이환 여부(HIV, TB, HBV, HCV · VDRL · CJD)",
+      "—"
+     ],
+     [
+      "—",
+      "① Patient demographic data · ④ radiographic findings · ⑥ relationship to restoration"
+     ]
+    ],
+    "exam": [
+     [
+      "2019 다른 강의 기출 연계",
+      "REQ:Q01",
+      "의뢰서에 꼭 들어가야 하는 정보는?",
+      "최종진단에 필요한 필수 임상 정보 — 1. 채취부위 2. 수술명 3. 수술소견 4. 병력 및 임상소견 5. 임상진단",
+      "주 카드는 구강병리검사의뢰서 강의다. JB 해설에 실린 학습부 옛 답이 이 강의 p.24 기재사항 8가지(과거검사유무 · 과거 검사 병리번호 · 감염성 질환 이환 여부가 더해짐)와 p.25 영문 9가지 그대로라, 다섯 가지를 먼저 쓰고 8가지로 넓혀 외운다."
+     ]
+    ],
+    "fig": [
+     {
+      "id": "BX-24",
+      "hash": "18538430",
+      "cap": "p.24"
+     },
+     {
+      "id": "BX-25",
+      "hash": "375b306c",
+      "cap": "p.25"
+     }
+    ],
+    "level": "26 강조",
+    "caution": "표의 좌우 짝은 두 목록을 나란히 외우려고 뜻이 가까운 것끼리 놓은 것 — 슬라이드가 짝지은 것은 아니다. p.36 손글씨는 원고에서도 판독 불확실한 칸이 많아 수술명 · 임상진단만 실었다.",
+    "why": "병리의는 현미경 소견만으로 진단하지 않는다 — 어디서 어떤 수술로 뗐고 임상적으로 무엇을 의심하는지 알아야 한다. 그래서 7가지 질문의 별표가 7번(의뢰서 작성)이고, 그 정보는 평소 charting에서 나온다.",
+    "mem": "기재 8 = 과거검사유무 · 과거 병리번호 · 채취부위 · 수술명 · 수술소견 · 병력 및 임상소견 · 임상진단 · 감염성 질환 / 감염 = HIV · TB · HBV · HCV · VDRL · CJD / 동반 9 = demographic · previous biopsy number · site · radiographic · clinical appearance & suspected diagnosis · restoration · drug history · Medical history · Smoking and alcohol",
+    "trap": "19년 기출의 JB 답은 다섯(채취부위~임상진단)인데 이 강의 슬라이드는 여덟 — 앞의 둘(과거검사)과 끝의 하나(감염성 질환)가 더 있다. 감염성 질환 목록에서 VDRL · CJD가 빠지기 쉽다."
+   },
+   {
+    "id": "BX-12",
+    "title": "구강병리과에서 하는 일 — 육안검사 → 슬라이드 제작 → 판독",
+    "p": "26–30, 35",
+    "core": "구강병리과에서 하는 일 = (1) 육안검사(Gross examination) (2) 슬라이드 제작 (3) 판독. 슬라이드 제작 순서 = 수세 → 파라핀 포매 및 파라핀 블록 제작 → 조직 절편 제작 → 염색(H&E) → 봉입(Mounting).",
+    "detail": "육안관찰 기록: 사진촬영 · Gross finding 기술(윤곽, 표면특성, 색, 경도) · 조직 절편 처리(고정, 절제, 탈회). 필기: 모든 부위를 쪼개서 볼 수는 없으므로 가장 안 좋아 보이는 부위 혹은 critical한 부위를 선별해 슬라이드 제작에 착수 · Tissue processor로 수분을 날림 · 절편은 아직 파라핀이 묻어 있어 staining 전에 incubator에서 파라핀을 녹여 제거. (3) 판독(26에서 제목이 생긴 쪽) = 다인용 현미경 진단실 사진(필기 없음).",
+    "table": [
+     [
+      "단계",
+      "하는 일",
+      "필기"
+     ],
+     [
+      "(1) 육안검사",
+      "사진촬영 · Gross finding 기술(윤곽, 표면특성, 색, 경도) · 조직 절편 처리(고정, 절제, 탈회)",
+      "가장 안 좋아 보이는 · critical한 부위 선별"
+     ],
+     [
+      "(2) 수세 · 파라핀 포매 · 블록",
+      "수세 → 파라핀 포매 및 파라핀 블록 제작",
+      "Tissue processor로 수분을 날림"
+     ],
+     [
+      "(2) 조직 절편 제작",
+      "절편 기계 → 수조 → 슬라이드",
+      "파라핀을 incubator에서 녹여 제거한 뒤 staining"
+     ],
+     [
+      "(2) 염색 · 봉입",
+      "Hematoxylin & Eosin(H&E; HE stain) → 봉입(Mounting)",
+      "—"
+     ],
+     [
+      "(3) 판독",
+      "다인용 현미경 진단실",
+      "—"
+     ]
+    ],
+    "exam": [],
+    "fig": [
+     {
+      "id": "BX-27",
+      "hash": "2c3e05b0",
+      "cap": "p.27"
+     },
+     {
+      "id": "BX-28",
+      "hash": "df18dafb",
+      "cap": "p.28 · Tissue processor로 수분을 날림"
+     }
+    ],
+    "level": "핵심",
+    "caution": "",
+    "why": "모든 부위를 다 볼 수 없으니 육안검사에서 볼 부위를 먼저 고른다. 그 조직은 Tissue processor로 수분을 날려 파라핀 블록으로 만들고, 절편에는 아직 파라핀이 묻어 있어 staining을 하려면 incubator에서 다시 녹여 제거한다(필기).",
+    "mem": "하는 일 3 = 육안검사 · 슬라이드 제작 · 판독 / Gross finding = 윤곽 · 표면특성 · 색 · 경도 / 절편 처리 = 고정 · 절제 · 탈회 / 제작 = 수세 · 파라핀 포매·블록 · 절편 · 염색(H&E) · 봉입(Mounting)",
+    "trap": "Gross finding 기술 넷(윤곽, 표면특성, 색, 경도)과 조직 절편 처리 셋(고정, 절제, 탈회)을 섞은 보기. 봉입(Mounting)은 염색 뒤 마지막 단계."
+   },
+   {
+    "id": "BX-13",
+    "title": "기본염색 H&E · 특수염색 4 — PAS · Mucicarmine · GMS · AFB",
+    "p": "31–32",
+    "core": "특수염색 4 = Periodic acid-Schiff(PAS) · Mucicarmine · Gomori Methenamin Silver(GMS) · Acid-fast Bacillus(AFB). 필기의 보는 것: PAS = 당성분 · candida hyphae / Mucicarmine = Mucin 성분 / GMS = Fungus ball.",
+    "detail": "1. 기본염색 = Hematoxylin & Eosin(H&E) — p.32 사진 네 칸은 H&E(좌상) · PAS(우상) · Mucicarmine(좌하) · GMS(우하)이고 AFB 사진은 없다. 필기: PAS 염색법은 당성분을 잘 염색시키는 방식 → 당단백질이 풍부하게 존재하는 candida hyphae를 확인할 때 많이 쓴다. 같은 과목 감염성 구강점막질환 강의: Candidiasis는 PAS 염색에서 균사가 자홍색(magenta) · Tuberculosis는 항산성 염색(acid-fast stain)에서 빨간색 간균. 23 · 24년 2년 연속 이 쪽에서 꼴을 바꿔 출제.",
+    "table": [
+     [
+      "염색",
+      "26 자료(슬라이드 · 필기)",
+      "JB 답의 말",
+      "기출"
+     ],
+     [
+      "H&E",
+      "1. 기본염색 — 견주는 칸",
+      "—",
+      "—"
+     ],
+     [
+      "PAS(Periodic acid-Schiff)",
+      "당성분 · candida hyphae",
+      "glycogen, candidal hyphae · candidiasis 진단",
+      "2024 · 2023"
+     ],
+     [
+      "Mucicarmine",
+      "Mucin 성분이 포함되었는지",
+      "mucin 성분 확인",
+      "2024 · 2023"
+     ],
+     [
+      "GMS(Gomori Methenamin Silver)",
+      "Fungus ball 보기 좋은 방식",
+      "fungal hyphae",
+      "2023"
+     ],
+     [
+      "AFB(Acid-fast Bacillus)",
+      "슬라이드 제목에 이름만(사진 · 필기 없음)",
+      "결핵균 관찰",
+      "2023"
+     ]
+    ],
+    "exam": [
+     [
+      "2024",
+      "B01",
+      "1) glycogen, candidal hyphae 염색법은? 2) mucin 염색법은?",
+      "1) PAS(Periodic acid-Schiff) 2) mucicarmine",
+      "p.32 특수염색 네 가지 중 두 칸을 '보는 것 → 염색 이름'으로 물었다. 필기상 PAS는 당성분을 잘 염색해 candida hyphae 확인에, Mucicarmine은 Mucin 성분 확인에 쓴다 — 문제의 glycogen이라는 낱말은 자료 글에 없고 필기는 '당성분'이다."
+     ],
+     [
+      "2023",
+      "B03",
+      "특수염색 중 아는 것을 하나 적고, 특별히 무엇을 보고자 하는 염색법인지 쓰시오.",
+      "넷 중 하나: PAS 염색법(hyphae 관찰하여 candidiasis 진단) · Mucicarmine(mucin 성분 확인) · GMS(fungal hyphae 보기) · AFB(Acid-fast Bacillus — 결핵균 관찰)",
+      "24년과 같은 쪽을 '염색 이름 → 보는 것' 방향으로 낸 문제다. 26 자료에 보는 것까지 적힌 것은 PAS와 Mucicarmine이라 하나만 쓴다면 이 둘이 안전하다 — GMS는 필기가 Fungus ball이고, AFB의 결핵균은 이 강의 글에 없다."
+     ]
+    ],
+    "fig": [
+     {
+      "id": "BX-32",
+      "hash": "3d23423e",
+      "cap": "p.32"
+     }
+    ],
+    "level": "반복 기출",
+    "caution": "B03은 JB 답과 26 자료가 부분 일치(v = part): GMS는 JB 답 'fungal hyphae' ↔ 26 필기 'Fungus ball', AFB의 '결핵균'은 이 강의에 이름만 있고 근거는 감염성 구강점막질환 강의의 항산성 염색 쪽. B01의 'glycogen'도 자료 글에는 없는 낱말.",
+    "why": "기본염색(H&E) 칸과 나란히 놓고 특정 성분을 따로 드러내는 것이 특수염색이다 — candida hyphae는 당단백질이 풍부해 당성분을 염색하는 PAS에 잘 드러나고(필기), Mucin 성분은 Mucicarmine, Fungus ball은 GMS로 본다.",
+    "mem": "특수염색 4 = PAS · Mucicarmine · GMS · AFB / PAS = 당성분 · candida hyphae / Mucicarmine = Mucin / GMS = Fungus ball / AFB = Acid-fast Bacillus",
+    "trap": "PAS와 GMS는 둘 다 진균 쪽이라 맞바꾸기 쉽다 — candida hyphae · 당성분은 PAS, Fungus ball은 GMS. 특수염색 목록에 면역조직화학 표지자(Cytokeratin · Vimentin)나 H&E를 섞은 보기."
+   },
+   {
+    "id": "BX-14",
+    "title": "면역조직화학염색 — 표지자 6과 염색 네 묶음",
+    "p": "33",
+    "core": "3. 면역조직화학염색 표지자 = Cytokeratin · Vimentin · Smooth Muscle Actin(SMA) · Neuron Specific Enolase(NSE) · S-100 protein · p53 …… — 필기: 항원항체 반응으로 특정 protein이 검출되는지 확인하는 방식.",
+    "detail": "필기: 예전처럼 PCR을 돌리고 western blot gel을 내리지 않아도 되는 방식. 사진 = Cytokeratin 염색 조직. 염색 묶음은 넷 — 1 기본염색(H&E) · 2 특수염색 · 3 면역조직화학염색 · 4 면역형광. 수탁검사 누리집(p.38): 1차 현미경 검사로 진단이 어려운 경우 정확한 감별진단을 위해 면역조직화학 염색(immunohistochemical staining) 및 특수염색(special staining)을 추가.",
+    "table": [
+     [
+      "묶음",
+      "슬라이드에 적힌 것",
+      "쓰임(필기)"
+     ],
+     [
+      "1 기본염색",
+      "Hematoxylin & Eosin(H&E)",
+      "—"
+     ],
+     [
+      "2 특수염색",
+      "PAS · Mucicarmine · GMS · AFB",
+      "당성분 · candida hyphae / Mucin / Fungus ball"
+     ],
+     [
+      "3 면역조직화학염색",
+      "Cytokeratin · Vimentin · SMA · NSE · S-100 protein · p53",
+      "특정 protein 검출 — 항원항체 반응"
+     ],
+     [
+      "4 면역형광",
+      "Pemphigus · Pemphigoid · Chronic ulcerative stomatitis · Lichen planus",
+      "주로 자가면역질환류의 감별진단"
+     ]
+    ],
+    "exam": [],
+    "fig": [
+     {
+      "id": "BX-33",
+      "hash": "b828cba6",
+      "cap": "p.33"
+     }
+    ],
+    "level": "핵심",
+    "caution": "표지자마다 무엇을 가리키는지(어떤 세포 · 종양의 표지인지)는 이 강의 원고에 없다 — 이름 목록만 외운다.",
+    "why": "특수염색이 성분(당성분 · Mucin · Fungus ball)을 보는 염색이라면 면역조직화학은 항원항체 반응으로 특정 protein이 검출되는지 본다(필기). 그래서 목록이 염색 이름이 아니라 protein 이름이다.",
+    "mem": "면역조직화학 6 = Cytokeratin · Vimentin · SMA · NSE · S-100 protein · p53 / 원리 = 항원항체 반응 · 특정 protein",
+    "trap": "묶음 섞기 — 특수염색(PAS · Mucicarmine · GMS · AFB)과 면역조직화학 표지자(Cytokeratin · Vimentin …)를 한 목록에 넣고 아닌 것을 고르게 하는 꼴."
+   },
+   {
+    "id": "BX-15",
+    "title": "면역형광 — 감별 질환 4와 침착",
+    "p": "34",
+    "core": "4. Immunofluorescence(면역형광) 네 칸 = Pemphigus(Ig G/M & C3) · Pemphigoid(IgG & C3) · Chronic ulcerative stomatitis(IgG) · Lichen planus(Fibrinogen). 필기: 주로 자가면역질환류의 감별진단에 사용.",
+    "detail": "필기: Basement membrane을 파괴시키는 pemphigoid. 붙는 자리 · 모양은 이 강의엔 없고 같은 과목 면역매개점막질환 강의 슬라이드에 있다 — Pemphigus vulgaris = IgG가 극세포층에 어망 형태(fishnet pattern) · Mucous membrane pemphigoid = IgG와 C3가 기저막을 따라 매끈한 선상(smooth & linear pattern) · Chronic ulcerative stomatitis = 상피 기저층과 부기저층의 핵에 IgG · Lichen planus = 섬유소원(fibrinogen)이 기저막을 따라 침착하고 결합조직 방향으로 수직확장(shaggy pattern).",
+    "table": [
+     [
+      "질환",
+      "침착(p.34 괄호)",
+      "가르는 법",
+      "붙는 자리(면역매개점막질환 강의)"
+     ],
+     [
+      "Pemphigus",
+      "Ig G/M & C3",
+      "C3가 함께 · 괄호에 M이 있는 유일한 칸",
+      "극세포층 · fishnet pattern"
+     ],
+     [
+      "Pemphigoid",
+      "IgG & C3",
+      "C3가 함께",
+      "기저막을 따라 smooth & linear pattern"
+     ],
+     [
+      "Chronic ulcerative stomatitis",
+      "IgG",
+      "IgG만",
+      "기저층 · 부기저층의 핵"
+     ],
+     [
+      "Lichen planus",
+      "Fibrinogen",
+      "Fibrinogen은 이 칸뿐",
+      "기저막을 따라 shaggy pattern"
+     ]
+    ],
+    "exam": [
+     [
+      "2023",
+      "B04",
+      "면역형광염색법으로 감별해야 하는 질환 4가지",
+      "pemphigus, pemphigoid, chronic ulcerative stomatitis, lichen planus",
+      "p.34 면역형광 네 칸의 질환 이름을 그대로 나열하는 문제다. 필기대로 면역형광은 주로 자가면역질환류의 감별진단에 쓰며, 질환마다 괄호 속 침착(Ig G/M & C3 · IgG & C3 · IgG · Fibrinogen)이 달라 다음엔 침착 짝으로 바꿔 낼 수 있다."
+     ]
+    ],
+    "fig": [
+     {
+      "id": "BX-34",
+      "hash": "c8ef3a64",
+      "cap": "p.34"
+     }
+    ],
+    "level": "핵심",
+    "caution": "표의 마지막 열은 이 강의가 아니라 면역매개점막질환 강의 슬라이드 내용(비교표 원고의 연계 줄). 이 강의의 붙는 자리 필기는 pemphigoid(Basement membrane)뿐이다.",
+    "why": "면역형광은 주로 자가면역질환류의 감별진단에 쓴다(필기) — 질환마다 침착하는 것(Ig · C3 · Fibrinogen)이 달라 괄호 속 침착이 곧 감별 열쇠다. 필기는 pemphigoid를 Basement membrane을 파괴시키는 질환으로 적었다.",
+    "mem": "면역형광 4 = Pemphigus(Ig G/M & C3) · Pemphigoid(IgG & C3) · Chronic ulcerative stomatitis(IgG) · Lichen planus(Fibrinogen)",
+    "trap": "침착 짝 맞바꾸기 — Pemphigus만 Ig G/M & C3, Lichen planus만 Fibrinogen, Chronic ulcerative stomatitis는 IgG만(C3 없음)."
+   },
+   {
+    "id": "BX-16",
+    "title": "외부수탁검사 — 서울대학교치과병원 구강병리과 수탁 절차",
+    "p": "37–40",
+    "core": "수탁 절차 = 생체 조직 고정(10% 포르말린(포름알데히드) 고정액에 바로) → 의뢰서 작성 → 우편발송 → 수납 → 육안 검사 · 슬라이드 제작 · 현미경 검사에 2~7일 → 추가 검사(면역조직화학 염색 · 특수염색) → 최종 진단(보고서를 fax와 우편으로).",
+    "detail": "대상 = 전국의 치과 병원 · 의원(타 병원에서 의뢰된 생검조직도 원내 환자와 동일한 과정으로 진단). 필기: 서울대치과병원 병리과에 의뢰할 수 있음 · 치과병원 누리집에 있으니 나중에 많이 이용. 고정액병에 환자의 이름, 나이, 성별 등을 표시 · 고정액이 없으면 본과로 연락 → 배송. 의뢰서에는 병력, 임상 소견, 방사선학적 소견 등을 기술. 추가 검사가 필요하면 검사항목 및 검사료 안내를 fax로 통지. 수탁검사의뢰서(P-90) 본문 칸 = 수술명 · 수술소견 · 병력및임상소견 · 임상진단 · 감염성 질환 이환 여부(HIV · TB · HBV · HCV · VDRL · CJD · 기타).",
+    "table": [
+     [
+      "구분",
+      "상세설명"
+     ],
+     [
+      "생체 조직 고정",
+      "10% 포르말린(포름알데히드) 고정액에 바로 고정 · 고정액병에 환자의 이름, 나이, 성별 표시"
+     ],
+     [
+      "의뢰서 작성",
+      "수탁검사 의뢰서에 병력, 임상 소견, 방사선학적 소견 등 기술"
+     ],
+     [
+      "우편발송",
+      "고정액병을 의뢰서와 함께"
+     ],
+     [
+      "수납",
+      "수납이 확인된 후 검사가 진행"
+     ],
+     [
+      "소요",
+      "검체 도착 및 수납 완료 후 2~7일 가량"
+     ],
+     [
+      "추가 검사",
+      "1차 현미경 검사로 진단이 어려우면 면역조직화학 염색 · 특수염색"
+     ],
+     [
+      "최종 진단",
+      "수탁검사 보고서를 fax와 우편으로"
+     ]
+    ],
+    "exam": [],
+    "fig": [
+     {
+      "id": "BX-38",
+      "hash": "203901d3",
+      "cap": "p.38"
+     }
+    ],
+    "level": "핵심",
+    "caution": "누리집 화면은 앞 글자 일부가 가려져 원고에서도 판독 불확실한 칸이 있다(의뢰서 작성 · 우편발송 칸). 검사항목 칸의 paraffin block 개수 구분은 판독 불확실이라 싣지 않았다.",
+    "why": "의원에서 뗀 조직도 고정액에 담아 의뢰서와 함께 보내면 원내 환자와 같은 과정(육안 검사 → 슬라이드 제작 → 현미경 검사)을 거친다 — 앞에서 배운 고정 · 의뢰서 · 염색이 그대로 한 줄로 이어지는 쪽이다.",
+    "mem": "수탁 = 10% 포르말린 고정 → 의뢰서 → 우편 → 수납 → 2~7일 → 추가 검사(면역조직화학 · 특수염색) → 최종 진단(fax · 우편)",
+    "trap": "소요 2~7일은 검체 도착 및 수납 완료 뒤부터. 추가 검사 둘은 면역조직화학 염색과 특수염색(면역형광이 아님)."
+   }
+  ]
+ },
+ {
+  "sid": "OPATH",
   "key": "REQ",
   "title": "구강병리검사의뢰서 및 결과보고서",
   "year": "2026",
@@ -1336,6 +2264,878 @@
     "why": "이름만으로는 헷갈리는 유전성 병소들이어서, 한 질환의 기전이나 숫자를 다른 질환의 보기에 섞어 냈다(선암종 ↔ 흑색종 · keratin ↔ DNA repair ↔ telomere). 질환마다 유전자 · 기전 낱말 하나를 고정해 둔다.",
     "mem": "STK11 = Peutz-Jeghers / KRT6 · 16 · 17 = Pachyonychia / excision repair = Xeroderma pigmentosum / cobblestone · corps ronds = Darier / hypodontia(전체 무치증은 드묾) = 외배엽 형성이상",
     "trap": "Peutz-Jeghers의 2~3%는 선암종(흑색종 아님) · 문제 글 lift up · corps ronds는 슬라이드 표기 left up · corps rondo와 같은 것 · 외배엽 형성이상은 전체 무치증이 흔하지 않다."
+   }
+  ]
+ },
+ {
+  "sid": "OPATH",
+  "key": "OPMD",
+  "title": "Oral Potentially Malignant Disorder",
+  "year": "2026",
+  "mins": 22,
+  "lead": "윤혜정 교수님(26 자료)은 같은 문제를 거듭 낸다 — 'OPMD 정의 + 가장 빈번한 병소의 임상명·조직'이 20~25년 6년 연속, p.30 감별 빈칸이 19·20·21·24·25년. 먼저 WHO 정의 문장과 백반증 조직 두 낱말, DDx 표 여섯 칸을 원문 그대로 쓰게 만들고, 26 강조 목록(발암 위험 백반증 5 · 이형성 세포 a~h · PAS)은 수와 순서째, 수치는 이웃 값과 견주어 외운다.",
+  "cards": [
+   {
+    "title": "OPMD의 정의 — WHO 문장 · potentially malignant",
+    "p": "1-2",
+    "level": "반복 기출",
+    "core": "WHO 정의: a heterogeneous group of clinically defined conditions associated with a variable risk of progression to oral squamous cell carcinoma — 구강 편평세포암으로 진행할 위험이 제각각인 이질적인 임상 상태 묶음. potentially malignant = 암 발생 위험이 increased but not inevitable(높아졌지만 불가피하지는 않음).",
+    "detail": "수치: worldwide prevalence 4.5%(recent meta-analysis) · overall malignant transformation rate approximately 8% — considerably variable by disorder type(ex. PVL 44-100%). 표지 제목은 옛 'Oral Mucosal Lesions - White lesions'이고 필기에 제목이 Oral potentially malignant disorder로 바뀌었다고 적혀 있다. 26 수업은 이 쪽을 간단하게 읽고 넘어갔지만 20~25년 6년 연속 기출이다.",
+    "table": [
+     [
+      "항목",
+      "OPMD 전체(p.2)",
+      "Leukoplakia(p.4)"
+     ],
+     [
+      "worldwide prevalence",
+      "4.5%",
+      "4.1% (1.5-4.3%)"
+     ],
+     [
+      "malignant transformation rate",
+      "approximately 8% · 병소 종류에 따라 크게 다름",
+      "4-22% · epithelial dysplasia 동반 12%(p.8)"
+     ],
+     [
+      "기출 답 칸",
+      "① 정의(WHO 문장)",
+      "② 임상명 leukoplakia ③ 조직 hyperkeratosis, acanthosis"
+     ]
+    ],
+    "exam": [
+     [
+      "2025·24·23·22·21·20",
+      "O01",
+      "OPMD 정의를 서술하고 가장 빈번한 병소의 임상명과 조직병리학적 특징을 서술하시오.",
+      "정의: heterogeneous group of clinically defined conditions associated with a variable risk of progression to oral squamous cell carcinoma / 가장 빈번한 병소의 임상명: leukoplakia / 조직병리학적 특징: hyperkeratosis, acanthosis",
+      "세 칸이 p.2 WHO 정의 · p.4 most common OPMD · p.5 Hyperkeratosis and Acanthosis에 하나씩 걸린다. 22·21년에는 '정의와 가장 빈번한 질환 2개'로 묻다가 23년부터 조직 소견 칸이 붙었고, JB 해설은 조직학적 특징을 수업시간에 강조하신 부분이라고 적었다."
+     ]
+    ],
+    "why": "OPMD는 조직 진단명이 아니라 임상적으로 정의된(clinically defined) 상태들의 묶음이라, 병소 종류마다 암으로 갈 위험이 다르다(variable risk) — 그래서 전체 약 8%와 PVL 44-100%처럼 폭이 크다.",
+    "mem": "heterogeneous group · clinically defined · variable risk · oral squamous cell carcinoma / increased but not inevitable / 4.5% · 약 8%",
+    "trap": "OPMD 전체 4.5% · 약 8%와 Leukoplakia 4.1% · 4-22%를 맞바꾸는 보기 · 'inevitable(반드시 암이 됨)'로 바꾼 보기는 틀림.",
+    "fig": [
+     {
+      "id": "OPMD-2",
+      "hash": "29f0db5a",
+      "cap": "p.2 · Definition by the WHO · prevalence 4.5% · malignant transformation 약 8%"
+     }
+    ],
+    "caution": "",
+    "id": "OPMD-1"
+   },
+   {
+    "title": "OPMD의 종류 — BOX 10.3 10가지",
+    "p": "3",
+    "level": "핵심",
+    "core": "BOX 10.3 열 가지: ① Leukoplakia ② Proliferative verrucous leukoplakia ③ Erythroplakia ④ Erythroleukoplakia ⑤ Oral submucous fibrosis ⑥ Actinic cheilosis ⑦ Palatal lesions associated with reverse smoking ⑧ Smokeless tobacco keratosis ⑨ Oral lichenoid pathoses ⑩ Heritable conditions with cancer predisposition.",
+    "detail": "† oral lichenoid lesions = lichenoid features는 있으나 oral lichen planus의 전형적인 임상·조직 모양이 없는 병소. 필기: Oral submucous fibrosis는 우리나라에서 거의 잘 안 생김(씹는 담배를 많이 쓰는 동남아 등에서 호발). 출처는 WHO Collaborating Centre for Oral Cancer 합의 보고(Oral Dis 2021)와 WHO Classification of Head and Neck Tumours ed 5(2022).",
+    "table": [
+     [
+      "묶음",
+      "들어 있는 것"
+     ],
+     [
+      "백반증 계열 4(앞 넷)",
+      "Leukoplakia · Proliferative verrucous leukoplakia · Erythroplakia · Erythroleukoplakia"
+     ],
+     [
+      "그 밖 4(⑤~⑧)",
+      "Oral submucous fibrosis · Actinic cheilosis · Palatal lesions associated with reverse smoking · Smokeless tobacco keratosis"
+     ],
+     [
+      "⑨ Oral lichenoid pathoses 4",
+      "oral graft-vs-host disease · oral lupus erythematosus · oral lichen planus · oral lichenoid lesions"
+     ],
+     [
+      "⑩ Heritable conditions 7",
+      "Fanconi anemia · dyskeratosis congenita · xeroderma pigmentosum · Li Fraumeni syndrome · Bloom syndrome · ataxia telangiectasia · Cowden syndrome"
+     ]
+    ],
+    "exam": [
+     [
+      "2025·24·23·22·21·20",
+      "O01",
+      "(22·21년 꼴) OPMD의 정의와 가장 빈번한 질환을 쓰시오.",
+      "정의: a heterogeneous group of clinically defined conditions associated with a variable risk of progression to oral squamous cell carcinoma / 가장 빈번한 질환: Leukoplakia",
+      "지금 덱(p.4)의 most common OPMD는 Leukoplakia 하나다. 옛 자료 답에 있던 'Oral submucosal fibrosis and leukoplakia' 두 개는 이 덱에 없고, Oral submucous fibrosis는 BOX 10.3의 ⑤번 종류일 뿐이다."
+     ]
+    ],
+    "why": "편평태선(OLP)과 태선양 병소 · 이식편대 숙주병이 이 강의 뒤쪽 감별에 다시 나오는 까닭은, 이들이 BOX 10.3 ⑨ Oral lichenoid pathoses로 OPMD 목록 안에 들어 있기 때문이다.",
+    "mem": "Leuko · PVL · Erythro · Erythroleuko → submucous fibrosis · Actinic cheilosis · reverse smoking · Smokeless tobacco → lichenoid pathoses · Heritable",
+    "trap": "most common OPMD = Leukoplakia 하나 — Oral submucous fibrosis는 종류 ⑤일 뿐(우리나라에서 거의 안 생김).",
+    "caution": "옛 자료(220923) 답 'Most common OPMD: (1) Oral submucosal fibrosis and (2) leukoplakia'는 지금 덱에 없다 — 지금 답은 Leukoplakia.",
+    "fig": [
+     {
+      "id": "OPMD-3",
+      "hash": "0b129eb2",
+      "cap": "p.3 · BOX 10.3 Oral Potentially Malignant Disorders"
+     }
+    ],
+    "id": "OPMD-2"
+   },
+   {
+    "title": "백반증(Leukoplakia) — 배제 진단 · 가장 흔한 OPMD · 조직",
+    "p": "4-5",
+    "level": "반복 기출",
+    "core": "Leuko(white) + plakia(patch). 임상적으로도 병리학적으로도 다른 어떤 질환으로 규정할 수 없는 white patch or plaque = a diagnosis of exclusion(배제 진단). most common OPMD이고 조직은 Hyperkeratosis(A thickened keratin layer) + Acanthosis(A thickened spinous layer).",
+    "detail": "과거에는 precancerous or premalignant lesion이라 불렀다. 역학: worldwide prevalence 4.1%(1.5-4.3%) · malignant transformation rate 4-22% · Male predilection 60-80% of cases · older than 40 years(average age 60 — 암과 비슷). Hyperkeratosis는 hyperparakeratosis 또는 hyperorthokeratosis(슬라이드 철자 heperorthokeratosis). 필기: 특정한 이유 없이 구강 내에 생기는 백색병소를 일컫는 용어이며, 항상 다른 질환들을 전부 배제한 뒤에 쓸 수 있다.",
+    "table": [
+     [
+      "조직 소견",
+      "두꺼워지는 층",
+      "필기 풀이"
+     ],
+     [
+      "Hyperkeratosis",
+      "keratin layer(hyperparakeratosis 또는 hyperorthokeratosis)",
+      "표면에 keratin이 많이 침착되어 두꺼워짐"
+     ],
+     [
+      "Acanthosis",
+      "spinous layer(극세포층)",
+      "상피층 자체 — 상피의 spinous layer가 두꺼워짐"
+     ]
+    ],
+    "exam": [
+     [
+      "2025·24·23·22·21·20",
+      "O01",
+      "OPMD 가운데 가장 빈번한 병소의 임상명과 조직병리학적 특징은?",
+      "임상명: leukoplakia / 조직병리학적 특징: hyperkeratosis, acanthosis",
+      "p.4 'most common OPMD'와 p.5 제목 'Hyperkeratosis and Acanthosis'가 그대로 답이다. 조직 두 줄(A thickened keratin layer · A thickened spinous layer)까지 원문으로 쓸 수 있게 해 두면 꼴이 커져도 대응된다."
+     ]
+    ],
+    "why": "필기: 하얗게 보이는 까닭은 상피 하방 결합조직에 collagen이 많아지거나 상피가 두꺼워지기 때문 — 백반증은 각질층과 극세포층이 두꺼워진 쪽이다. 면역매개점막질환 강의도 하얗게 보이는 병소의 공통 조직 소견을 Hyperkeratosis · Acanthosis로 든다.",
+    "mem": "white patch · diagnosis of exclusion / 4.1% · 4-22% · 남 60-80% · 40세 이상(평균 60) / keratin layer ↑ = Hyperkeratosis · spinous layer ↑ = Acanthosis",
+    "trap": "조직 두 낱말의 층을 맞바꾸는 보기(Acanthosis = keratin layer ×) · 백반증은 남성에 많지만(60-80%) 발암 위험이 높은 쪽은 여성 · 비흡연자(p.11).",
+    "fig": [
+     {
+      "id": "OPMD-5",
+      "hash": "6d2c8d45",
+      "cap": "p.5 · Hyperkeratosis and Acanthosis — A thickened keratin layer · A thickened spinous layer"
+     }
+    ],
+    "caution": "",
+    "id": "OPMD-3"
+   },
+   {
+    "title": "백반증의 임상형 — homogeneous vs non-homogeneous(granular)",
+    "p": "6-7",
+    "level": "핵심",
+    "core": "임상형은 homogeneous leukoplakia와 non-homogeneous, granular leukoplakia 둘. 슬라이드의 non-homogeneous 병소(혀 측면)는 조직에서 이미 early invasive SCC였다.",
+    "detail": "필기: 임상 경험이 좀 있으면 딱 보고 병소의 수준을 가늠할 수 있다 · 병소의 양상이 다양한 경우 여러 군데를 biopsy해야 한다. nonhomogeneous type(erythroleukoplakia)은 발암 위험률이 높은 백반증 다섯 조건의 ⑤번(p.11)이다.",
+    "table": [
+     [
+      "임상형",
+      "슬라이드",
+      "뜻"
+     ],
+     [
+      "homogeneous leukoplakia",
+      "임상 사진 4장(p.6)",
+      "균질한 하얀 판"
+     ],
+     [
+      "non-homogeneous, granular leukoplakia",
+      "혀 측면 임상 사진 + 조직 early invasive SCC(p.7)",
+      "양상이 다양 → 여러 군데 biopsy · 발암 위험 조건 ⑤"
+     ]
+    ],
+    "why": "한 병소 안에서도 부위마다 조직이 다를 수 있어서, 양상이 고르지 않은 병소는 한 곳만 떼면 가장 나쁜 곳을 놓칠 수 있다 — 치료 흐름(p.31)의 'site of most severity'와 같은 말이다.",
+    "mem": "homogeneous ↔ non-homogeneous(granular) → early invasive SCC → 여러 군데 biopsy",
+    "trap": "발암 위험이 높은 쪽은 nonhomogeneous type — homogeneous로 바꾼 보기는 틀림.",
+    "fig": [
+     {
+      "id": "OPMD-6",
+      "hash": "1d59c818",
+      "cap": "p.6 · homogeneous leukoplakia"
+     },
+     {
+      "id": "OPMD-7",
+      "hash": "dd04e9de",
+      "cap": "p.7 · non-homogeneous, granular leukoplakia — early invasive SCC"
+     }
+    ],
+    "exam": [],
+    "caution": "",
+    "id": "OPMD-4"
+   },
+   {
+    "title": "백반증 악성 전환 — 고위험 부위 · 2-4년 · 상피이형성 동반 12%",
+    "p": "8-9",
+    "level": "핵심",
+    "core": "HIGH-RISK SITES: Floor > tongue > lip > palate > buccal > vestibule > retromolar(앞 셋이 빨간 상자). 보통 백반증이 처음 발생한 후 2-4년 내 악성 전환. epithelial dysplasia를 동반하면 악성 전환 가능성이 증가하고 rate = 12%(meta-analysis).",
+    "detail": "p.9는 같은 임상 백반증의 조직 두 갈래 — 1. Hyperkeratosis and acanthosis, clinically leukoplakia / 2. Epithelial dysplasia, moderate. 필기: Epithelial dysplasia도 mild · moderate · severe를 적어 주며 단계가 올라갈수록 malignant transformation 가능성이 높아진다 · 빨간 원 = 악성세포 · SCC는 basement membrane을 invasion해야 한다.",
+    "table": [
+     [
+      "무엇",
+      "값(p.8)",
+      "헷갈리는 이웃 값"
+     ],
+     [
+      "고위험 부위 순서",
+      "Floor > tongue > lip > palate > buccal > vestibule > retromolar",
+      "발암 위험 조건 ④ 구강저 및 혀 ventral(p.11)"
+     ],
+     [
+      "악성 전환 시기",
+      "처음 발생 후 2-4년 내",
+      "발암 위험 조건 ① 수 년 이상 지속된 병소(p.11)"
+     ],
+     [
+      "epithelial dysplasia 동반",
+      "malignant transformation rate 12%",
+      "Leukoplakia 전체 4-22% · OPMD 전체 약 8%"
+     ]
+    ],
+    "exam": [
+     [
+      "2020",
+      "O05",
+      "Malignancy disorder가 될 가능성이 높은 조건을 쓰시오.",
+      "Leukoplakia가 epithelial dysplasia를 동반한 경우 또는 1) 수 년 이상 지속된 병소 2) 여성 환자 3) 비흡연자 4) 구강저 및 혀 ventral에 발생한 병소 5) nonhomogeneous type",
+      "답의 첫 줄이 이 쪽(p.8) 'epithelial dysplasia 동반한 경우 악성 전환 가능성 증가'이고 1)~5)는 p.11 다섯 줄이다. JB는 복원이 완전치 않다고 적었으며, 같은 목록을 '특징 → 병소'로 거꾸로 물은 문항(O04)과 짝이다."
+     ]
+    ],
+    "why": "같은 '백반증'이라는 임상명 아래에 단순 과각화부터 이형성까지 들어 있어서, 위험은 어디에 생겼나(부위)와 조직에 이형성이 있나로 갈린다.",
+    "mem": "Floor > tongue > lip / 2-4년 / dysplasia 동반 12%",
+    "trap": "12%(dysplasia 동반) ↔ 4-22%(백반증 전체) ↔ 약 8%(OPMD 전체) 맞바꾸기 · 부위 순서의 맨 앞은 Floor.",
+    "caution": "O05는 JB가 '복원이 완전치는 않은 것 같습니다'라고 밝힌 문항 — 서술형이었다고만 전한다.",
+    "fig": [
+     {
+      "id": "OPMD-9",
+      "hash": "6b515476",
+      "cap": "p.9 · 1. Hyperkeratosis and acanthosis, clinically leukoplakia · 2. Epithelial dysplasia, moderate"
+     }
+    ],
+    "id": "OPMD-5"
+   },
+   {
+    "title": "상피이형성 등급과 상피내암 — mild · moderate · severe · CIS",
+    "p": "10",
+    "level": "핵심",
+    "core": "Epithelial dysplasia는 mild · moderate · severe 세 단계. Carcinoma in situ = entire thickness of dysplasia · but no invasion(이형성이 상피 전층을 채웠지만 침윤은 없음).",
+    "detail": "필기: 요즘은 Carcinoma in situ라는 용어 대신 severe epithelial dysplasia를 쓰는 추세(p.10) · Epithelial dysplasia, severe와 Carcinoma in situ(CIS)는 같은 용어(p.13) · SCC = 이미 basement membrane을 뚫고 tumor island가 생긴 모습(p.13). 치료는 p.31 흐름과 이어진다.",
+    "table": [
+     [
+      "조직 진단",
+      "슬라이드·필기",
+      "치료(p.31)"
+     ],
+     [
+      "Hyperkeratosis(· acanthosis)",
+      "A thickened keratin layer · A thickened spinous layer",
+      "Remove cause(금연)"
+     ],
+     [
+      "mild dysplasia",
+      "Epithelial dysplasia — mild",
+      "Excision at the discretion of the clinician — 바로 제거하기보다는 6개월마다 f/u"
+     ],
+     [
+      "moderate · severe dysplasia",
+      "단계가 올라갈수록 악성 전환 가능성 ↑ · severe = CIS와 같은 용어",
+      "Excise and observe"
+     ],
+     [
+      "Carcinoma in situ",
+      "entire thickness of dysplasia · no invasion",
+      "Excise and observe"
+     ],
+     [
+      "SCC",
+      "basement membrane을 뚫고 tumor island",
+      "Cancer surgery"
+     ]
+    ],
+    "why": "이형성 등급은 이형성이 상피 두께를 얼마나 채웠는지를 보는 것이고, 전층을 채워도 기저막을 넘지 않으면 아직 침윤암이 아니다 — 침윤(invasion)이 있는지가 CIS와 SCC를 가른다.",
+    "mem": "mild → moderate → severe(= CIS) → SCC / CIS = entire thickness · no invasion",
+    "trap": "'비정형 세포가 기저막 하방으로 침습'이면 CIS가 아니라 SCC — 23년 홍반증 객관식 보기 4)가 이 구별을 썼다.",
+    "fig": [
+     {
+      "id": "OPMD-10",
+      "hash": "aeded940",
+      "cap": "p.10 · Epithelial dysplasia mild · moderate · severe · Carcinoma in situ"
+     }
+    ],
+    "exam": [],
+    "caution": "",
+    "id": "OPMD-6"
+   },
+   {
+    "title": "발암 위험률이 높은 백반증 5가지",
+    "p": "11",
+    "level": "26 강조",
+    "core": "Leukoplakia 병소 중에서도 발암 위험률이 높은 경우: ① 수 년 이상 지속된 병소 ② 여성 환자 ③ 비흡연자 ④ 구강저 및 혀 ventral에서 발생한 병소 ⑤ nonhomogeneous type(erythroleukoplakia).",
+    "detail": "26 필기(p.11): '이 항목들은 잘 기억하셔야 겠죠? 라고 하셨슴다' — 다섯 줄 통째로. 여기에 p.8의 조건 하나(epithelial dysplasia 동반 → 악성 전환 가능성 증가)를 더하면 2020년 기출 답이 된다.",
+    "table": [
+     [
+      "조건(p.11)",
+      "이어지는 근거"
+     ],
+     [
+      "① 수 년 이상 지속된 병소",
+      "처음 발생 후 2-4년 내 악성 전환(p.8)과 구별"
+     ],
+     [
+      "② 여성 환자",
+      "백반증 자체는 Male predilection 60-80%(p.4) — 암이 남성에 호발하니 되레 여성의 이유 없는 백색병소가 더 위험(JB 해설)"
+     ],
+     [
+      "③ 비흡연자",
+      "같은 까닭 — 암이 흡연자에 호발(JB 해설)"
+     ],
+     [
+      "④ 구강저 및 혀 ventral",
+      "HIGH-RISK SITES Floor > tongue(p.8)와 같은 축"
+     ],
+     [
+      "⑤ nonhomogeneous type(erythroleukoplakia)",
+      "non-homogeneous, granular leukoplakia — 조직 early invasive SCC(p.7)"
+     ],
+     [
+      "+ epithelial dysplasia 동반(p.8)",
+      "malignant transformation rate 12%"
+     ]
+    ],
+    "exam": [
+     [
+      "2021·20",
+      "O04",
+      "다음 특징을 가지는 병소를 설명하시오: 수 년 이상 지속된 병소 · 여성 환자 · 비흡연자 · 구강저 및 혀 ventral에 발생한 병소 · nonhomogeneous type",
+      "Leukoplakia 병소 중에서도 발암 위험률이 높은 경우",
+      "p.11 슬라이드 제목이 그대로 답이다. JB 해설: 암이 남성과 흡연자에서 호발하기 때문에 되레 여성 환자와 비흡연자에서 이유 없는 백색병소가 생기면 발암 위험률이 더 높다."
+     ],
+     [
+      "2020",
+      "O05",
+      "Malignancy disorder가 될 가능성이 높은 조건을 쓰시오.",
+      "Leukoplakia가 epithelial dysplasia를 동반한 경우 또는 1) 수 년 이상 지속된 병소 2) 여성 환자 3) 비흡연자 4) 구강저 및 혀 ventral에 발생한 병소 5) nonhomogeneous type",
+      "O04와 같은 목록을 조건 나열로 거꾸로 물은 꼴이다. JB는 강조하신 'Leukoplakia 병소 중에서도 발암 위험률이 높은 경우'를 적는 문제였을 것으로 추정했고, p.8의 dysplasia 동반을 첫 줄에 더했다."
+     ]
+    ],
+    "why": "JB 해설: 암은 남성과 흡연자에서 호발한다. 그래서 흔한 위험 요인이 없는 쪽(여성 · 비흡연자)에 이유 없는 백색병소가 생기면 오히려 발암 위험률이 더 높다.",
+    "mem": "수 년 이상 · 여성 · 비흡연자 · 구강저/혀 ventral · nonhomogeneous (+ dysplasia 동반)",
+    "trap": "'남성 · 흡연자'로 바꾼 보기는 틀림 · homogeneous로 바꾼 보기도 틀림 · 같은 목록이 '특징 → 병소'와 '조건 나열' 양쪽으로 나왔다.",
+    "caution": "O05는 JB가 복원이 완전치 않다고 밝힌 문항. 슬라이드 철자는 nonhomogeneous(JB 표기 nonhomogenous).",
+    "fig": [
+     {
+      "id": "OPMD-11",
+      "hash": "6b19301b",
+      "cap": "p.11 · Leukoplakia 병소 중에서도 발암 위험률이 높은 경우"
+     }
+    ],
+    "id": "OPMD-7"
+   },
+   {
+    "title": "홍반증(Erythroplakia) — 붉은 판 · severe dysplasia · CIS · OSCC",
+    "p": "12-13",
+    "level": "핵심",
+    "core": "Erythroplakia = a red patch that cannot be characterized clinically or pathologically as any other definable lesion. 조직은 severe epithelial dysplasia · carcinoma in situ · OSCC. Prevalence 0.01-0.83% · greater risk for malignancy.",
+    "detail": "필기: 백색병소보다 훨씬 안 좋다고 보면 됨 → Cancer가 될 확률이 높다. p.13 조직 사진 세 장 = Epithelial dysplasia, severe · Carcinoma in situ(CIS) · SCC — 필기: severe와 CIS는 같은 용어 · SCC는 basement membrane을 뚫고 tumor island가 생긴 모습.",
+    "table": [
+     [
+      "병소",
+      "정의",
+      "prevalence",
+      "악성 전환",
+      "조직·특징"
+     ],
+     [
+      "Leukoplakia",
+      "white patch or plaque · a diagnosis of exclusion",
+      "4.1% (1.5-4.3%) · most common OPMD",
+      "4-22% · dysplasia 동반 12%",
+      "hyperkeratosis · acanthosis"
+     ],
+     [
+      "Erythroplakia",
+      "a red patch · any other definable lesion으로 규정 불가",
+      "0.01-0.83%",
+      "greater risk for malignancy(수치 없음)",
+      "severe epithelial dysplasia · carcinoma in situ · OSCC"
+     ],
+     [
+      "PVL",
+      "강력한 전암병소",
+      "—",
+      "up to 70%(p.15) · ex. 44-100%(p.2)",
+      "Extensive white plaque · irregular, rough surface"
+     ]
+    ],
+    "exam": [
+     [
+      "2023",
+      "O03",
+      "홍반증에 대한 설명으로 옳은 것은? ① 이유 없이 생긴 붉은 병소로 아직 암은 아니다 ② 구강저, 혀의 복면, 연구개에 호발한다 ③ 붉게 보이는 이유는 상피의 탈락, 즉 궤양 때문이다 ④ 비정형 세포가 기저막 하방으로 침습하는 경우도 있다 ⑤ 악성 전환 빈도는 proliferative verrucous leukoplakia보다 높다",
+      "②, ④",
+      "④는 p.12 조직 목록의 OSCC(기저막 하방으로 퍼진 암)로 맞고, ①은 이미 OSCC일 수 있어 틀리며, ⑤는 p.15 PVL 'up to 70%'에 견주어 틀린 것으로 본다. ②와 ③은 덱에 없고 JB 해설이 교과서 p.258-259로 판정했다(호발: 구강저, 혀의 측면, 복면, 연구개와 협점막 · 붉은 이유: 표층 각질 부족 · 얇은 상피 · 혈관 증가)."
+     ]
+    ],
+    "why": "조직이 처음부터 severe dysplasia · CIS · OSCC라서 '아직 암이 아닌 전 단계'로만 볼 수 없다 — 백반증보다 드물지만(0.01-0.83% 대 4.1%) 더 위험하다.",
+    "mem": "red patch / severe dysplasia · CIS · OSCC / 0.01-0.83% / greater risk",
+    "trap": "'아직 암은 아니다' × · '궤양 때문에 붉다' × · 'PVL보다 악성 전환이 높다' × · '백반증보다 흔하다' ×.",
+    "caution": "O03의 ②(호발 부위)와 ③(붉은 이유)은 26 · 25 자료 어디에도 없어 JB 해설의 교과서 인용에만 근거한다. 이전 JB 판의 답은 '1, (2)'였다가 '2, 4'로 바뀌었고, 홍반증의 악성 전환 수치는 덱에 없다(greater risk for malignancy만).",
+    "fig": [
+     {
+      "id": "OPMD-12",
+      "hash": "c3bd39b1",
+      "cap": "p.12 · Erythroplakia — a red patch"
+     },
+     {
+      "id": "OPMD-13",
+      "hash": "f6595c9b",
+      "cap": "p.13 · Epithelial dysplasia, severe · Carcinoma in situ (CIS) · SCC"
+     }
+    ],
+    "id": "OPMD-8"
+   },
+   {
+    "title": "이형성 상피세포의 특징 8가지(a~h)",
+    "p": "14",
+    "level": "26 강조",
+    "core": "Dysplastic epithelial cells a~h: ① Enlarged nuclei and cells ② Large and prominent nucleoli ③ Increased nuclear to cytoplasmic ratio ④ Hyperchromatic nuclei ⑤ Pleomorphic nuclei and cells ⑥ Dyskeratosis ⑦ Increased mitotic activity ⑧ Abnormal mitotic figures.",
+    "detail": "26 필기(p.14): 'A~H까지 모든 항목을 잘 체크하셔야 합니다'(25년도에도 강조함). 슬라이드 위 도식에는 라벨 일곱 개(Prominent nucleoli · Hyperchromasia · Nuclear pleomorphism · Altered N/C ratio · Increased mitosis · Abnormal mitosis · Multinucleation)가 따로 붙어 있다.",
+    "table": [
+     [
+      "a~h 목록",
+      "도식 라벨(낱말이 겹치는 것)"
+     ],
+     [
+      "a. Enlarged nuclei and cells",
+      "—"
+     ],
+     [
+      "b. Large and prominent nucleoli",
+      "Prominent nucleoli"
+     ],
+     [
+      "c. Increased nuclear to cytoplasmic ratio",
+      "Altered N/C ratio"
+     ],
+     [
+      "d. Hyperchromatic nuclei",
+      "Hyperchromasia"
+     ],
+     [
+      "e. Pleomorphic nuclei and cells",
+      "Nuclear pleomorphism"
+     ],
+     [
+      "f. Dyskeratosis",
+      "—"
+     ],
+     [
+      "g. Increased mitotic activity",
+      "Increased mitosis"
+     ],
+     [
+      "h. Abnormal mitotic figures",
+      "Abnormal mitosis"
+     ],
+     [
+      "(목록 밖)",
+      "Multinucleation"
+     ]
+    ],
+    "exam": [
+     [
+      "2019",
+      "O06",
+      "Epithelial dysplasia의 8가지 특징을 쓰시오.",
+      "1) Enlarged nuclei and cells 2) Large and prominent nucleoli 3) Increased nuclear to cytoplasmic ratio 4) Hyperchromatic nuclei 5) Pleomorphic nuclei and cells 6) Dyskeratosis 7) Increased mitotic activity 8) Abnormal mitotic figures",
+      "p.14 a~h 여덟 줄이 순서까지 그대로 답이다(JB의 'ration'은 슬라이드 ratio). 도식 라벨의 Multinucleation은 목록 밖이라 여덟에 넣으면 안 된다."
+     ]
+    ],
+    "why": "여덟 줄은 핵이 크고(①②③) 진하고 제각각이며(④⑤) 각화가 어긋나고(⑥) 분열이 많고 이상하다(⑦⑧)는 순서로 읽힌다 — 묶어서 외우면 순서가 남는다.",
+    "mem": "핵·세포 5: Enlarged · nucleoli · N/C ratio · Hyperchromatic · Pleomorphic / 각화·분열 3: Dyskeratosis · mitotic activity ↑ · Abnormal mitotic figures",
+    "trap": "Multinucleation은 도식 라벨에만 있고 a~h 목록에는 없다 — 목록과 라벨을 섞은 보기.",
+    "fig": [
+     {
+      "id": "OPMD-14",
+      "hash": "b087555e",
+      "cap": "p.14 · Dysplastic epithelial cells a~h · 도식 라벨"
+     }
+    ],
+    "caution": "",
+    "id": "OPMD-9"
+   },
+   {
+    "title": "PVL(Proliferative verrucous leukoplakia) — 강력한 전암병소",
+    "p": "15",
+    "level": "핵심",
+    "core": "강력한 전암병소. Verrucous carcinoma와 임상적 감별이 어렵기도 하다. Malignant potential : up to 70%(p.2에는 ex. PVL 44-100%).",
+    "detail": "Fig. 10.65: Extensive white plaque with an irregular, rough surface on the mandibular facial gingiva and alveolar mucosa. 필기: Verrucous = 표면이 뾰족뾰족 울퉁불퉁한 것 · PVL은 biopsy 해 보면 대부분이 epithelial dysplasia · 구강 내에서 보면 바로 biopsy 의뢰.",
+    "exam": [
+     [
+      "2023",
+      "O03",
+      "(홍반증 객관식의 보기 ⑤) 홍반증의 악성 전환 빈도는 proliferative verrucous leukoplakia보다 높다 — 옳은가?",
+      "옳지 않다(정답 ②, ④에 들지 않음)",
+      "판정 근거로 JB가 든 것이 p.15 'Malignant potential : up to 70%'다. 홍반증 쪽 수치는 덱에 없어서(greater risk for malignancy만) JB는 논문을 찾아 PVL이 더 높은 것으로 보았다고 적었다."
+     ]
+    ],
+    "why": "필기대로 생검하면 대부분 이미 epithelial dysplasia라서 '강력한' 전암병소다 — 그래서 넓고 표면이 거친 하얀 판을 보면 지켜보지 않고 바로 생검을 의뢰한다.",
+    "mem": "강력한 전암병소 · Verrucous carcinoma와 감별 · up to 70%(44-100%) · irregular, rough surface",
+    "trap": "up to 70%(p.15)와 44-100%(p.2) 두 수치가 다 PVL · '홍반증이 PVL보다 악성 전환이 높다'는 보기는 틀린 것으로 처리됐다.",
+    "caution": "Fig. 10.66 캡션 뒷부분은 수업 화면 사진에서 사람 머리에 가려 판독이 불확실하다(Large, thickened white plaque … 까지만).",
+    "fig": [
+     {
+      "id": "OPMD-15",
+      "hash": "4c0db172",
+      "cap": "p.15 · Proliferative Verrucous Leukoplakia — white plaque with an irregular, rough surface"
+     }
+    ],
+    "table": [],
+    "id": "OPMD-10"
+   },
+   {
+    "title": "감별진단 — 하얗게 보이는 병소 DDx 표",
+    "p": "16·30",
+    "level": "반복 기출",
+    "core": "임상적으로 하얗게 보이는 점막은 대개 조직학적으로 epithelial hyperplasia(hyperkeratosis and/or acanthosis)를 보인다. 여기에 덧붙는 단서 하나로 이름이 갈린다 — trauma/irritation · candida · reticulation과 band-like T cell · no evidence · cellular atypia.",
+    "detail": "p.16은 간지 'Differential diagnosis'이고 뒤로 (1) Frictional keratosis · (3) Chronic hyperplastic candidiasis · (4) Oral lichen planus를 다룬다(번호 (2) 없음). p.30 표는 26 수업에서 '페이지 자체는 읽으셨습니다'. 필기: epithelial hyperplasia = 상피의 benign 증식. 기출 2칸(leukoedema) · 5칸(white sponge nevus)은 이 덱에 없고 옛 구강점막질환(1) 자료에서 온 칸이다.",
+    "table": [
+     [
+      "+ 단서",
+      "→ 진단",
+      "확인 단서",
+      "기출 칸(O02)"
+     ],
+     [
+      "history of trauma/irritation",
+      "Frictional keratosis",
+      "Linea Alba · Alveolar ridge keratosis — No epithelial atypia",
+      "1칸"
+     ],
+     [
+      "candida infection",
+      "Hyperplastic candidiasis",
+      "PAS → keratin층의 candidal hyphae",
+      "3칸"
+     ],
+     [
+      "reticulation, band-like T cell infiltration",
+      "Lichen planus",
+      "OLP 조직 4",
+      "4칸"
+     ],
+     [
+      "no evidence for any other disease",
+      "Leukoplakia",
+      "a diagnosis of exclusion",
+      "아직 안 나온 행"
+     ],
+     [
+      "cellular atypia",
+      "epithelial dysplasia",
+      "Dysplastic epithelial cells a~h",
+      "6칸(25년에 더해짐)"
+     ],
+     [
+      "잡아당겼을 때 사라짐(덱 밖)",
+      "Leukoedema",
+      "당겨지면 주름이 소실",
+      "2칸"
+     ],
+     [
+      "Perinuclear condensation(덱 밖)",
+      "White sponge nevus",
+      "eosinophilic perinuclear condensation of tonofilament — pathognomonic",
+      "5칸"
+     ]
+    ],
+    "exam": [
+     [
+      "2025·24·21·20·19",
+      "O02",
+      "[빈칸] 임상적으로 하얗게 보이는 것은 epithelial hyperplasia(hyperkeratosis or acanthosis)를 나타낸다. History of trauma → (1) · 잡아당겼을 때 사라짐 → (2) · Candidal infection → (3) · Band like T cell infiltration → (4) · Perinuclear condensation → (5) · cellular atypia → (6)",
+      "1 frictional keratosis / 2 leukoedema / 3 Hyperplastic candidiasis / 4 Lichen planus / 5 White sponge nevus / 6 epithelial dysplasia",
+      "1 · 3 · 4 · 6칸은 p.30 DDx 표 그대로이고 2 · 5칸은 덱 밖(옛 구강점막질환(1))인데도 JB 해설대로 '강의 내용이 변경됐지만 그대로 출제'됐다. 6칸은 25년에 새로 붙은 칸이라, 표에서 아직 안 나온 행은 no evidence for any other disease → Leukoplakia 하나다."
+     ]
+    ],
+    "why": "하얗다는 것만으로는 상피가 두꺼워졌다(epithelial hyperplasia)는 것밖에 모른다. 그래서 원인(외상 · 칸디다)이나 조직 단서(band-like T cell · cellular atypia)가 있으면 그 이름을 붙이고, 아무 근거도 없을 때만 Leukoplakia가 남는다 — 배제 진단이라는 정의와 같은 구조다.",
+    "mem": "trauma → Frictional keratosis / candida → Hyperplastic candidiasis / reticulation · band-like T cell → Lichen planus / no evidence → Leukoplakia / cellular atypia → epithelial dysplasia",
+    "trap": "단서 ↔ 진단을 양쪽 방향으로 · 남은 행 no evidence → Leukoplakia · 덱 밖 두 칸(잡아당기면 사라짐 → leukoedema · Perinuclear condensation → white sponge nevus)도 그대로 나온다.",
+    "caution": "O02의 2 · 5칸 답(leukoedema · white sponge nevus)은 26 OPMD 덱에 없다 — 비교표 원고가 옛 구강점막질환(1) 자료 문구로 근거를 달았다. 19년에는 1~3칸만, 20년부터 5칸, 25년에 6칸이라고 전한다.",
+    "fig": [
+     {
+      "id": "OPMD-30",
+      "hash": "760fc69b",
+      "cap": "p.30 · DDx — 단서 → 진단"
+     }
+    ],
+    "id": "OPMD-11"
+   },
+   {
+    "title": "마찰 각화증(Frictional keratosis) — Linea Alba · Alveolar ridge keratosis",
+    "p": "17-18",
+    "level": "반복 기출",
+    "core": "DDx (1) Frictional keratosis = trauma/irritation 병력이 있는 각화. 1) Linea Alba(white line): hyperkeratosis · benign epithelial hyperplasia and keratinocyte edema. 2) Alveolar ridge keratosis: retromolar pad와 alveolar mucosa의 keratinized mucosa에 생기는 poorly demarcated white plaque · unilateral/bilateral · No epithelial atypia.",
+    "detail": "필기: 잘 모르면 로컬에서 무지성으로 leukoplakia라 하고 보내는데 그 대표적인 예가 Linea alba(교합면으로 인한 외상의 결과). Alveolar ridge keratosis는 Denture를 끼지 않고 씹는 부위(= 무치악)에 보통 생기고, epithelial dysplasia라고 볼 소견은 없이 과각화 정도만 있다.",
+    "table": [
+     [
+      "병소",
+      "부위·모양",
+      "조직",
+      "필기"
+     ],
+     [
+      "Linea Alba (white line)",
+      "—",
+      "hyperkeratosis · benign epithelial hyperplasia · keratinocyte edema",
+      "교합면으로 인한 외상의 결과"
+     ],
+     [
+      "Alveolar ridge keratosis",
+      "retromolar pad · alveolar mucosa의 keratinized mucosa · poorly demarcated white plaque · unilateral/bilateral",
+      "No epithelial atypia",
+      "Denture 없이 씹는 무치악 부위"
+     ]
+    ],
+    "exam": [
+     [
+      "2025·24·21·20·19",
+      "O02",
+      "[빈칸 1칸] 하얗게 보이는 병소 + History of trauma → ( )",
+      "frictional keratosis",
+      "p.30 '+ history of trauma/irritation → Frictional keratosis' 행이고, 그 실제 예가 이 카드의 Linea Alba와 Alveolar ridge keratosis다. 자극이라는 원인이 설명되므로 배제 진단인 leukoplakia라 부르지 않는다."
+     ]
+    ],
+    "why": "백반증은 '다른 어떤 병으로도 설명 안 될 때'만 쓰는 이름이다. 교합이나 저작 자극이라는 원인이 보이고 조직에 이형성(atypia)이 없으면 마찰 각화증이 먼저다.",
+    "mem": "Linea Alba = hyperkeratosis · keratinocyte edema / Alveolar ridge keratosis = poorly demarcated · retromolar pad · No epithelial atypia",
+    "trap": "Alveolar ridge keratosis의 경계는 poorly demarcated · 이형성은 없음(No epithelial atypia) — 'atypia 동반'으로 바꾼 보기는 틀림.",
+    "fig": [
+     {
+      "id": "OPMD-17",
+      "hash": "23c37624",
+      "cap": "p.17 · 1) Linea Alba (white line)"
+     },
+     {
+      "id": "OPMD-18",
+      "hash": "3e816a3b",
+      "cap": "p.18 · 2) Alveolar ridge keratosis — No epithelial atypia"
+     }
+    ],
+    "caution": "",
+    "id": "OPMD-12"
+   },
+   {
+    "title": "만성증식성 캔디다증 — PAS로 candidal hyphae · 남으면 재생검",
+    "p": "19-21",
+    "level": "26 강조",
+    "core": "임상적 형태만으로는 routine leukoplakia와 감별이 어렵다. 진단은 PAS special staining — 상피 keratin층에 침습한 candidal hyphae(2 µm in diameter)를 확인한다.",
+    "detail": "병인론은 논란: 기존 leukoplakia에 중첩된 candida 감염인가 vs candida가 유발한 과각화성 병소인가. 증례(p.21): Leukoplakia 임상 진단 하에 Bx. → candidal hyphae 관찰 → 만성증식성캔디다증 진단 → Antifungal Tx.(사진 2 weeks after antifungal tx.). 병소가 잔존하면 ① 다른 종류의 antifungal agent ② 주기적 follow-up(re-biopsy)으로 epithelial dysplasia 이행 여부 확인. 26 필기: p.20 '국시에 잘 나오는 내용' · p.21 '꼭 biopsy를 하라고 강조하는 의미에서 넣은 슬라이드'.",
+    "table": [
+     [
+      "단계",
+      "내용"
+     ],
+     [
+      "임상",
+      "routine leukoplakia와 감별 어려움"
+     ],
+     [
+      "진단",
+      "Bx. + PAS special staining → keratin층의 candidal hyphae(2 µm in diameter)"
+     ],
+     [
+      "치료",
+      "Antifungal Tx."
+     ],
+     [
+      "병소 잔존 시",
+      "① 다른 종류의 antifungal agent ② 주기적 follow-up(re-biopsy) → epithelial dysplasia 이행 확인"
+     ]
+    ],
+    "exam": [
+     [
+      "2025·24·21·20·19",
+      "O02",
+      "[빈칸 3칸] 하얗게 보이는 병소 + Candidal infection → ( )",
+      "Hyperplastic candidiasis",
+      "p.30 '+ candida infection → Hyperplastic candidiasis' 행이다. 칸디다가 있는지는 p.20의 PAS 염색으로 keratin층 균사를 보아 확인하므로, 겉모양이 같은 routine leukoplakia와는 생검에서 갈린다."
+     ]
+    ],
+    "why": "필기: 로컬에서 '일단 candida 아니야?' 하고 항진균 치료부터 하는 경향이 있는데, cancer였다면 치료가 너무 늦어진다. Candida가 cancer를 유발하는지도 연구가 정확히 되어 있지 않아 biopsy하는 것이 좋다 — 그래서 증례 슬라이드가 생검부터 보여 준다.",
+    "mem": "PAS → keratin층 candidal hyphae(2 µm) / Bx. → Antifungal Tx. / 잔존: 다른 antifungal · re-biopsy(dysplasia 이행 확인)",
+    "trap": "순서는 생검이 먼저(항진균제부터 ×) · 병소가 남으면 그냥 관찰이 아니라 약을 바꾸고 재생검.",
+    "fig": [
+     {
+      "id": "OPMD-20",
+      "hash": "2c362fce",
+      "cap": "p.20 · PAS special staining — candidal hyphae"
+     },
+     {
+      "id": "OPMD-21",
+      "hash": "2f945f37",
+      "cap": "p.21 · 증례 — Bx. → 만성증식성캔디다증 → Antifungal Tx."
+     }
+    ],
+    "caution": "",
+    "id": "OPMD-13"
+   },
+   {
+    "title": "편평태선(OLP) — Wickham's striae · 조직 4가지",
+    "p": "22-25",
+    "level": "반복 기출",
+    "core": "posterior buccal mucosa; bilaterally · Wickham's striae · immunologically mediated mucocutaneous disorder · Reticular OLP is much more common. 조직 4: ① hyperkeratosis ② saw-toothed appearance of the rete peg ③ intense, band-like infiltration of the T lymphocytes ④ hydropic degeneration of the basal cell layer.",
+    "detail": "p.24에는 Erosive OLP with peripheral hyperkeratosis 사진이 있다. 필기: 치은 혹은 tongue 부위에 flat, whitish lesion이 생기는 경우 leukoplakia가 아닐 가능성이 높음(= OLP).",
+    "table": [
+     [
+      "칸",
+      "Oral lichen planus"
+     ],
+     [
+      "본질",
+      "immunologically mediated mucocutaneous disorder"
+     ],
+     [
+      "부위",
+      "posterior buccal mucosa; bilaterally"
+     ],
+     [
+      "모양",
+      "Wickham's striae · Reticular OLP가 훨씬 흔함 · Erosive OLP with peripheral hyperkeratosis"
+     ],
+     [
+      "조직 4",
+      "hyperkeratosis · saw-toothed rete peg · band-like T lymphocytes · hydropic degeneration of the basal cell layer"
+     ]
+    ],
+    "exam": [
+     [
+      "2025·24·21·20·19",
+      "O02",
+      "[빈칸 4칸] 하얗게 보이는 병소 + Band like T cell infiltration → ( )",
+      "Lichen planus",
+      "p.25 조직 ③ 'intense, band-like infiltration of the T lymphocytes'가 단서로 쓰였고 p.30 표에는 reticulation이 함께 적혀 있다. 조직 네 가지를 통째로 외워 두면 다른 소견(saw-toothed rete peg · hydropic degeneration)으로 바꿔 물어도 답이 같다."
+     ]
+    ],
+    "why": "면역이 매개하는(immunologically mediated) 질환이라 조직의 주인공이 상피 바로 아래에 띠처럼 모인 T 림프구이고, 그 결과가 기저세포층의 hydropic degeneration이다 — 이형성(cellular atypia)이 단서인 epithelial dysplasia와 여기서 갈린다.",
+    "mem": "양측 posterior buccal mucosa · Wickham's striae · Reticular가 흔함 / hyperkeratosis · saw-toothed · band-like T · hydropic degeneration",
+    "trap": "band-like 침윤 세포는 T lymphocytes · 흔한 형은 Reticular(Erosive 아님) · 부위는 bilaterally.",
+    "fig": [
+     {
+      "id": "OPMD-22",
+      "hash": "61b82106",
+      "cap": "p.22 · OLP — posterior buccal mucosa; bilaterally · Wickham's striae"
+     },
+     {
+      "id": "OPMD-25",
+      "hash": "d53dacc0",
+      "cap": "p.25 · OLP의 조직학적 특징 4"
+     }
+    ],
+    "caution": "",
+    "id": "OPMD-14"
+   },
+   {
+    "title": "태선양 점막염 — 약물 · 아말감 · 금관 · GVHD",
+    "p": "26-29",
+    "level": "핵심",
+    "core": "OLP를 닮은 병소 넷(슬라이드 제목): Lichenoid drug reaction · Lichenoid amalgam eruption · Lichenoid mucositis near the gold crown · graft-versus-host disease(GVHD). 원인으로 갈린다.",
+    "detail": "태선양 약물반응(그림 8-14): 중심에 홍반성 부위가 있고 주변에 방사상 백색 선조가 관찰되는 협점막 병소. BOX 9-4 Medications Implicated in Lichenoid Eruptions에 약 목록이 실려 있다(다시 찍힌 글자라 몇 낱말이 깨짐). 필기: OLP랑 항상 같이 배우는 것 — 그냥 복습하라고 넣은 슬라이드 · 대표적인 원인 = 아말감 수복물 · Gold crown 주변에서도 생길 수 있음. GVHD는 BOX 10.3 ⑨ Oral lichenoid pathoses의 oral graft-vs-host disease와 같은 병소다.",
+    "table": [
+     [
+      "병소",
+      "원인·본질",
+      "임상(슬라이드)",
+      "조직"
+     ],
+     [
+      "Oral lichen planus",
+      "immunologically mediated mucocutaneous disorder",
+      "양측 posterior buccal mucosa · Wickham's striae",
+      "조직 4(band-like T lymphocytes 등)"
+     ],
+     [
+      "Lichenoid drug reaction",
+      "약물(BOX 9-4)",
+      "중심 홍반성 부위 + 주변 방사상 백색 선조 · 협점막",
+      "—"
+     ],
+     [
+      "Lichenoid amalgam eruption",
+      "아말감 수복물",
+      "임상 사진 4장",
+      "—"
+     ],
+     [
+      "Lichenoid mucositis near the gold crown",
+      "gold crown",
+      "임상 사진 1장",
+      "—"
+     ],
+     [
+      "graft-versus-host disease (GVHD)",
+      "BOX 10.3 ⑨에 포함",
+      "임상 사진 2장(양쪽 협점막)",
+      "—"
+     ]
+    ],
+    "why": "BOX 10.3의 정의대로 oral lichenoid lesions는 lichenoid features는 있지만 OLP의 전형적인 임상·조직 모양이 없는 병소다 — 닮았기 때문에 원인(약 · 수복물 · 이식)을 찾아 가른다.",
+    "mem": "drug · amalgam · gold crown · GVHD / 약물반응 = 중심 홍반 + 주변 방사상 백색 선조",
+    "trap": "BOX 9-4에는 Phenytoin만 있고 Nifedipine · Cyclosporine은 없다 — 치은비대를 묻는 다른 강의 기출(S05)의 약 묶음과 섞지 않는다.",
+    "caution": "이 카드에 직접 걸린 OPMD 기출은 없다. 같은 주제는 면역매개 점막질환 강의 기출 I02(24·23 — OLP와 비교되는 태선양 반응)에서 나왔다. BOX 9-4는 Methyldopa 아래 한 줄이 가려져 약 이름 하나를 판독하지 못했다.",
+    "fig": [
+     {
+      "id": "OPMD-26",
+      "hash": "366de7b6",
+      "cap": "p.26 · 그림 8-14 태선양 약물반응 · BOX 9-4"
+     }
+    ],
+    "exam": [],
+    "id": "OPMD-15"
+   },
+   {
+    "title": "치료 흐름 — Biopsy mandatory → 조직에 따라",
+    "p": "31",
+    "level": "핵심",
+    "core": "Idiopathic white patch → Biopsy mandatory(at the site of most severity). 조직이 Hyperkeratosis면 Remove cause(금연) · Dysplasia나 In situ Carcinoma면 Excise and observe · Squamous cell carcinoma면 Cancer surgery.",
+    "detail": "Dysplasia · In situ Carcinoma 뒤: Recurrence 10-35%(* verruciform: 83%) → Re-excise(with progressive clinical change) 또는 Observe. * Excision of mild dysplasias at the discretion of the clinician — 말풍선 '바로 제거하기보다는 6개월마다 f/u'. 필기: Idiopathic white patch 아래 '(leukoplakia)' · 양상이 다른 부위가 있다면 포함하여 biopsy · Dysplasia와 In situ Carcinoma는 주의해야 하는 단계 · 흡연과 관련된 hyperkeratosis라면 금연을 유도하여 원인 제거. 26 수업: '이 항목은 외과에서 잘 배우셨을 겁니다'.",
+    "table": [
+     [
+      "생검 결과",
+      "치료",
+      "덧붙는 것"
+     ],
+     [
+      "Hyperkeratosis",
+      "Remove cause",
+      "금연"
+     ],
+     [
+      "Dysplasia · In situ Carcinoma",
+      "Excise and observe",
+      "Recurrence 10-35%(verruciform 83%) → Re-excise 또는 Observe"
+     ],
+     [
+      "mild dysplasia",
+      "Excision at the discretion of the clinician",
+      "바로 제거하기보다는 6개월마다 f/u"
+     ],
+     [
+      "Squamous cell carcinoma",
+      "Cancer surgery",
+      "—"
+     ]
+    ],
+    "why": "이유 없는 하얀 판은 겉모양만으로 과각화인지 이형성인지 암인지 알 수 없다 — 그래서 생검이 필수이고, 가장 심해 보이는 곳을 떼어야 가장 나쁜 조직을 놓치지 않는다.",
+    "mem": "Biopsy mandatory(most severity) → Hyperkeratosis: Remove cause / Dysplasia · CIS: Excise and observe / SCC: Cancer surgery / 재발 10-35% · verruciform 83% · mild는 6개월 f/u",
+    "trap": "Dysplasia · In situ Carcinoma는 Cancer surgery가 아니라 Excise and observe · 재발 10-35%와 verruciform 83% 맞바꾸기.",
+    "fig": [
+     {
+      "id": "OPMD-31",
+      "hash": "1ae8a493",
+      "cap": "p.31 · 치료 흐름 — Idiopathic white patch → Biopsy mandatory"
+     }
+    ],
+    "exam": [],
+    "caution": "",
+    "id": "OPMD-16"
    }
   ]
  },
@@ -3487,6 +5287,845 @@
     "why": "점액종은 세포가 드문드문해 조직시편에 따라 세포가 잘 안 보이기도 하므로, 바탕이 myxoid하다는 점이 진단의 중심 — 교수가 가장 중요하다고 한 이유. 기출(D02)도 파노라마로 감별 셋을 떠올리게 한 뒤 조직 사진으로 하나를 고르게 했다.",
     "mem": "점액종 = gelatinous 절단면 · myxoid stroma · stellate/방추형 간엽세포 / 다방성 투과상 셋 = Ameloblastoma · Odontogenic myxoma · OKC",
     "trap": "같은 파노라마 문제도 해마다 꼬리가 달랐다(22·24 = 감별 셋 나열 ↔ 17·19·21 = 조직 사진 감별까지). 조직 사진 답은 사진에 따라 Odontogenic myxoma 또는 Ameloblastoma. 답 표기는 JB 답 Keratogenic ↔ JB 해설 Keratocystic으로 글자가 다르다."
+   }
+  ]
+ },
+ {
+  "sid": "OPATH",
+  "key": "PIG",
+  "title": "Pigmented lesions",
+  "year": "2025",
+  "mins": 20,
+  "lead": "25 자료 기준(26 자료 대기 — 26판 JB에는 '올해 시행되지 않은 강의'). 윤혜정 교수님은 색·부위별 병소 나열(22년 3문항 · 25년 Blue/purple/red)과 아말감 tattoo 증례(24·25년 — 빈칸 2 + 감별 3), 착색 약물 3(25년), ABCDE의 E(21·18·17년)를 냈다. 직전 2년 기출부터 잡고 → 색 지도로 색마다 병소 3~4개 → 멜라닌 병소 Diffuse 3 · Localized 5를 이름 그대로 → ABCDE와 6mm 순으로 본다.",
+  "cards": [
+   {
+    "title": "들어가기 — Case '입안의 점이 점점 커진다' · 강의 전체 색 지도",
+    "p": "1–2",
+    "level": "반복 기출",
+    "core": "착색 병소는 Benign한 경우가 많지만 악성과 구분해야 하고, 불안해하는 환자에게 설명해 줄 수 있어야 한다. 강의는 색 순서로 간다: 파랑·보라·빨강(혈액·혈관) → 검정·회색·갈색(외인성) → 갈색·검정(내인성 melanin) → 악성(Malignant melanoma) → Case 생검.",
+    "detail": "Case(필기): 상하악 무치악 환자가 약간 회색 검정색 빛이 점점 커지는 것 같다고 내원 · 파노라마에서 치조골에 특별한 변화 없음 · 단서로 아래쪽에 상당히 많은 보철물 → 점막 표면의 변색·착색을 의심하고 시작 · 결말 = 생검 → Final diagnosis: Amalgam tattoo with foreign body reaction(p.34). 원칙(필기): 어떤 연조직 병소든 무시하면 안 되고, 연조직 병소 하방에 골적 변화가 같이 있는지 꼭 파악한다.",
+    "table": [
+     [
+      "색(슬라이드 표기)",
+      "갈래",
+      "병소",
+      "쪽"
+     ],
+     [
+      "red or purple to blue or blue-black",
+      "혈액(출혈)",
+      "submucosal hemorrhagic lesion — petechiae · purpura · ecchymosis · hematoma",
+      "6"
+     ],
+     [
+      "정맥의 색인 푸른색(필기)",
+      "혈관(vessel-related)",
+      "varix or varicosity",
+      "8"
+     ],
+     [
+      "붉/푸르스름(필기)",
+      "혈관(vessel-related)",
+      "vascular malformation or hemangioma",
+      "10"
+     ],
+     [
+      "blue gray line @ marginal gingiva",
+      "외인성 discoloration",
+      "Heavy metal poisoning — lead · silver · bismuth",
+      "12"
+     ],
+     [
+      "blue gray",
+      "외인성 약물",
+      "Minocycline",
+      "13"
+     ],
+     [
+      "gray or blue black",
+      "외인성 약물",
+      "Hydroxychloroquine",
+      "13"
+     ],
+     [
+      "dark brown",
+      "외인성 약물",
+      "Imatinib",
+      "13"
+     ],
+     [
+      "black/gray/brown",
+      "외인성 이물",
+      "amalgam tattoo or graphite",
+      "13"
+     ],
+     [
+      "brown/black",
+      "내인성 — increased melanin",
+      "Diffuse 3 · Localized 5",
+      "15·17"
+     ],
+     [
+      "밝은/어두운 갈색(필기)",
+      "내인성 Localized",
+      "Oral melanotic macule",
+      "19"
+     ],
+     [
+      "약간 파란색(필기)",
+      "내인성 Localized",
+      "Blue nevus",
+      "22"
+     ],
+     [
+      "갈색·흑색 · 얼룩덜룩 · 튀어나옴(필기)",
+      "악성",
+      "Melanoma 의심 — Color variegation(ABCDE)",
+      "3·4"
+     ],
+     [
+      "(정상)",
+      "Racial pigmentation",
+      "most common on attached gingiva",
+      "4"
+     ]
+    ],
+    "fig": [
+     {
+      "id": "PIG-2",
+      "hash": "95ebfb47",
+      "cap": "p.2 · 회색 검정색 빛이 점점 커짐"
+     }
+    ],
+    "why": "골 변화가 없는데 주변에 보철물(금속)이 많다면 병소는 뼈가 아니라 점막 표면의 착색일 가능성이 크다. 그래서 처음부터 amalgam에 의한 foreign body 착색을 의심하고 있으면 진단이 쉬웠을 Case다(필기 p.34).",
+    "mem": "Case 단서 = 무치악 · 회색 검정빛 점이 커짐 · 치조골 변화 없음 · 아래쪽 보철물 다수 → 결말 Amalgam tattoo with foreign body reaction / 색 흐름 = 파랑·보라·빨강(혈액·혈관) → 검정·회색·갈색(외인성) → 갈색·검정(내인성) → 악성",
+    "trap": "윤혜정 교수는 '색 → 병소 n개'(22년 파란색-검은색 3 · 붉은 4 · 혀의 Blue·Purple 3 / 25년 Blue/purple/red 양성 병소)와 '약물 → 착색'(25년)처럼 표의 한 열을 주고 나머지를 쓰게 한다 — 색은 슬라이드 표기 그대로 쓴다.",
+    "id": "PIG-1",
+    "exam": [],
+    "caution": ""
+   },
+   {
+    "title": "착색 병소에서 볼 것 4 · melanoma의 ABCDE",
+    "p": "3",
+    "level": "반복 기출",
+    "core": "볼 것 4 → Benign vs Malignant: ① 색 Blue/Purple/Red/Black/Gray/Brown ② Flat/Raised ③ Solitary/Bilateral/Multifocal ④ Underlying bone involvement ? · ABCDE = Asymmetry · Border irregularity · Color variegation · Diameter greater than 6mm · Evolving.",
+    "detail": "필기: 먼저 색깔을 본다 · 조직의 증식이 동반되어 솟아 있으면(Raised) 색과 관련된 이상 소견으로 조직의 변화가 일어난 것 · 한 곳에만 또는 여러 곳에 · 하방의 골을 침범하는지 → 이런 양상으로 악성인지 양성인지 구분. 이 Case에 적용(필기): 점이 점점 커진다고 했으니 의심해 볼 필요(물론 양성 병소도 커지는 경우가 있음) · 사진상 크기가 그렇게 크지 않고 focal하며 심하게 얼룩덜룩하지 않고 균일 → 악성의 특징이 엄청 심해 보이지는 않음. 25 수업 강조(필기 p.3): 이전에 Melanoma의 특징을 ABCDE로 강조한 바 있다 — 기억하고 있다가 환자에게 잘 체크(ABCDE에 노란 형광) · p.23–24 Malignant melanoma 슬라이드에도 Check points: ABCDE.",
+    "table": [
+     [
+      "글자",
+      "슬라이드 낱말",
+      "Case 사진에 적용(필기)"
+     ],
+     [
+      "A",
+      "Asymmetry",
+      "—"
+     ],
+     [
+      "B",
+      "Border irregularity",
+      "—"
+     ],
+     [
+      "C",
+      "Color variegation",
+      "심하게 얼룩덜룩하지 않고 균일"
+     ],
+     [
+      "D",
+      "Diameter greater than 6mm",
+      "크기가 그렇게 크지 않고 focal"
+     ],
+     [
+      "E",
+      "Evolving",
+      "점점 커진다 → 의심(양성도 커질 수 있음)"
+     ]
+    ],
+    "exam": [
+     [
+      "2021·18·17",
+      "P05",
+      "melanoma의 ABCDE에서 E는 어떤 글자를 의미하는가?",
+      "evolving(Evolving)",
+      "슬라이드 p.3 ABCDE 상자의 다섯째 낱말이 Evolving이고 p.23–24 Malignant melanoma에도 Check points: ABCDE가 다시 나온다. 학습부 멘트로 다섯 글자 뜻을 모두 설명하라고 나온 해도 있어 E만이 아니라 A~E 전부와 6mm를 쓴다. 옛 '연조직 종창' 강의 칸 문항이 이 강의 p.3에 그대로 있다."
+     ]
+    ],
+    "fig": [
+     {
+      "id": "PIG-3",
+      "hash": "e9df283f",
+      "cap": "p.3"
+     }
+    ],
+    "caution": "JB 해설의 괄호 풀이(pencil eraser 등)는 이 강의 자료에 없다 — 슬라이드는 다섯 낱말뿐. JB 해설 철자 'Assymetry'는 슬라이드 철자 Asymmetry로 쓴다.",
+    "why": "색(얼룩덜룩) · 모양(솟음) · 분포 · 골 침범은 모두 '조직이 증식하고 퍼지는가'를 겉에서 읽는 항목이다. ABCDE는 그 가운데 melanoma에서 체크할 다섯 가지를 묶은 것이다.",
+    "mem": "볼 것 4 = 색 · Flat/Raised · Solitary/Bilateral/Multifocal · Underlying bone involvement / ABCDE = Asymmetry · Border irregularity · Color variegation · Diameter greater than 6mm · Evolving",
+    "trap": "E = Evolving(21·18·17 기출) · 수치는 D의 6mm 하나 · '커진다'만으로 악성은 아니다(양성 병소도 커지고, Melanoacanthosis는 빨리 커졌다가 스스로 사라진다).",
+    "id": "PIG-2"
+   },
+   {
+    "title": "정상 vs 병소 — Racial pigmentation",
+    "p": "4",
+    "level": "핵심",
+    "core": "Racial pigmentation: most common on attached gingiva — 균일하게 치은 쪽에 나타나면 정상 소견(필기).",
+    "detail": "필기: 정상인 경우에도 gingiva에 melanin pigment가 진한 사람이 있다 — Racial한 영향이 크고 개인별 편차도 크다 · 경험상 특히 상악, labial side에 많이 존재 · 환자가 의문을 가질 수 있으나 설명해 줄 수 있어야 한다. 병소를 의심할 때(필기): 붉고 푸르스름하게 솟아 있으면 하방의 혈관이 증식한 착색 병소일 가능성 · 갈색·흑색이고 얼룩덜룩하며 점막에서 튀어나와 있으면 Melanoma 의심.",
+    "table": [
+     [
+      "구분",
+      "모습",
+      "뜻"
+     ],
+     [
+      "정상(Racial pigmentation)",
+      "attached gingiva · 상악 labial side · 균일",
+      "정상 소견 — 설명해 주면 됨"
+     ],
+     [
+      "병소 의심 ①",
+      "붉고 푸르스름 + 솟음",
+      "하방 혈관이 증식한 착색 병소 가능성"
+     ],
+     [
+      "병소 의심 ②",
+      "갈색·흑색 + 얼룩덜룩 + 점막에서 튀어나옴",
+      "Melanoma 의심"
+     ]
+    ],
+    "fig": [
+     {
+      "id": "PIG-4",
+      "hash": "746d0ca4",
+      "cap": "p.4"
+     }
+    ],
+    "why": "정상 착색은 치은을 따라 고르게 깔리는 것이 특징이다. 반대로 솟음(조직 증식)과 얼룩덜룩함(색의 불균일)은 p.3의 Flat/Raised · Color variegation에 해당하는 병소의 신호다.",
+    "mem": "Racial pigmentation = attached gingiva · 상악 labial side · 균일 = 정상",
+    "trap": "같은 치은이라도 attached gingiva(Racial — 정상) · marginal gingiva(Heavy metal poisoning의 blue gray line) · 전방부 순측 치은(Smoker’s melanosis)을 구별한다.",
+    "id": "PIG-3",
+    "exam": [],
+    "caution": ""
+   },
+   {
+    "title": "양성 ① 파랑·보라·빨강 = 혈액·혈관 병소 — 색별 묶음(22·25 기출)",
+    "p": "5",
+    "level": "핵심",
+    "core": "Blue/purple/red → blood, vascular lesion: ① hemorrhage (hematoma) ② vessel-related (varix, vascular malformation, hemangioma..). 필기: 출혈은 RBC가 고여 보통 붉거나 심하면 검은색, 혈관 관련 병소는 빨간색 혹은 파란색.",
+    "detail": "강의 전체에서 파랑 계열로 모으면: varix or varicosity(정맥의 색인 푸른색) · Heavy metal poisoning(blue gray line @ marginal gingiva) · Minocycline(blue gray) · Hydroxychloroquine(gray or blue black) · Blue nevus(깊은 곳 pigment라 약간 파란색). 빨강부터 blue-black까지 걸치는 것은 submucosal hemorrhagic lesion(red or purple to blue or blue-black) 하나다. 혀에 대한 글은 필기에 있다: varix는 혀의 측방에 우둘투둘(p.8) · vascular malformation or hemangioma는 입술, 특히 혀에 많이 발생(p.10).",
+    "table": [
+     [
+      "물음의 색",
+      "쓸 병소(자료·JB 답)",
+      "근거 쪽"
+     ],
+     [
+      "Blue/purple/red 양성 병소(25년)",
+      "submucosal hemorrhagic lesion(petechiae · purpura · ecchymosis · hematoma) + vessel-related(varix or varicosity · vascular malformation or hemangioma)",
+      "5–11"
+     ],
+     [
+      "Blue-black(22년)",
+      "submucosal hemorrhagic lesion · Hydroxychloroquine",
+      "6 · 13"
+     ],
+     [
+      "Blue(22년)",
+      "varix or varicosity · Heavy metal poisoning(lead, silver, bismuth) · Minocycline · Hydroxychloroquine · Blue nevus",
+      "8 · 12 · 13 · 22"
+     ],
+     [
+      "Red(22년)",
+      "submucosal hemorrhagic lesion — petechiae · purpura · ecchymosis · hematoma",
+      "6"
+     ],
+     [
+      "혀의 Blue · Purple(22년)",
+      "최신 JB 답 = 출혈 병소 4 / 이전 판 답 = Varices · Hemangioma · Vascular malformation",
+      "6 · 8 · 10"
+     ]
+    ],
+    "exam": [
+     [
+      "2025",
+      "P07",
+      "Benign lesion 중 Blue/purple/red의 느낌이 나는 병소들을 아는 대로 쓰시오.",
+      "submucosal hemorrhagic lesion(petechiae, purpura, ecchymosis, hematoma) · vessel-related lesions(varix or varicosity, vascular malformation or hemangioma)",
+      "슬라이드 p.5의 한 줄(Blue/purple/red → blood, vascular lesion)을 두 갈래로 풀어 쓰는 문제다. 출혈 갈래는 p.6의 네 이름, 혈관 갈래는 p.8·10의 두 제목을 쓴다. 22년 색별 문항과 달리 Benign 전부를 색 셋 한꺼번에 물었고, 26판 JB에는 올해 시행되지 않은 강의라고 적혀 있다."
+     ],
+     [
+      "2022",
+      "P03",
+      "파란색-검은색 병소 3개, 붉은 병소 4개를 쓰시오.",
+      "Blue-black: submucosal hemorrhagic lesion(petechiae, purpura, ecchymosis, hematoma) · Hydroxychloroquine / Blue: varix or varicosity · Heavy metal poisoning(lead, silver, bismuth) · Minocycline · Hydroxychloroquine · Blue nevus / Red: submucosal hemorrhagic lesion(petechiae, purpura, ecchymosis, hematoma)",
+      "JB 해설이 문제 자체가 애매하다고 한 문항이다. 출혈 병소가 red or purple to blue or blue-black으로 넓게 적혀 여러 색에 모두 해당하기 때문이라, 슬라이드의 색 표기를 그대로 붙여 답한다. 붉은 병소 4개는 p.6의 네 이름과 개수가 같고, p.5 필기로는 vessel-related도 빨간색 혹은 파란색이다."
+     ],
+     [
+      "2022",
+      "P04",
+      "혀에 나타나는 Blue, Purple lesion 세 가지를 쓰시오.",
+      "최신 JB 답: red or purple to blue or blue-black인 sub/mucosal hemorrhagic lesion(petechiae, purpura, ecchymosis, hematoma) / 이전 판 JB 답: Varices, Hemangioma, Vascular malformation",
+      "최신 JB 해설은 강의에서 purple to blue로 적힌 병소가 출혈 병소뿐이라는 이유로 이것을 답으로 삼았지만 p.6에는 혀에 대한 글이 없다. 혀 근거가 필기에 있는 것은 이전 판 답 쪽(varix = 혀의 측방 · vascular malformation or hemangioma = 입술, 특히 혀)이라 두 답을 모두 써 둔다."
+     ]
+    ],
+    "fig": [
+     {
+      "id": "PIG-5",
+      "hash": "bd43732a",
+      "cap": "p.5"
+     }
+    ],
+    "caution": "P04는 강의와 부분 일치: 출혈 병소의 색은 일치하나 p.6에 '혀' 글은 없고(왼쪽 아래 사진이 혀의 검푸른 덩이 — 라벨 없음), 이전 판 답의 참고 자료는 이 강의 자료가 아니다. P03 · P04 모두 JB 해설이 '문제 자체가 애매'하다고 적은 문항.",
+    "why": "파랑·보라·빨강은 피의 색이다. 피가 혈관 밖으로 나와 고였거나(출혈), 혈관 자체가 늘어나거나 많아진 것(vessel-related)이라 두 갈래로 나뉜다.",
+    "mem": "Blue/purple/red = blood, vascular lesion → ① hemorrhage (hematoma) ② vessel-related (varix, vascular malformation, hemangioma..) / 파랑 5 = varix · Heavy metal · Minocycline · Hydroxychloroquine · Blue nevus",
+    "trap": "submucosal hemorrhagic lesion은 빨강에도 blue-black에도 쓸 수 있다 · Hydroxychloroquine은 Blue와 Blue-black 양쪽에 걸린다(gray or blue black) · Blue nevus는 혈관 병소가 아니라 내인성 Localized 병소인데 색 때문에 파랑 묶음에 든다.",
+    "id": "PIG-4"
+   },
+   {
+    "title": "출혈 vs varix vs 혈관 기형·혈관종 — 고인 피 · 늘어난 정맥 · 많아진 혈관",
+    "p": "6–11",
+    "level": "핵심",
+    "core": "1) submucosal hemorrhagic lesion (red or purple to blue or blue-black) → petechiae, purpura, ecchymosis, hematoma. 2) vessel-related lesions: varix or varicosity / vascular malformation or hemangioma. 필기로 가르면 출혈 = 결합조직에 RBC가 고임, varix = 정맥이 탄성을 잃고 늘어남, 혈관 기형·혈관종 = 혈관 자체가 많아짐.",
+    "detail": "출혈(필기): 크기에 따라 petechiae · purpura · ecchymosis로 구분하고, 연조직 안에 국소적으로 덩어리지면 hematoma · 조직학적으로 혈병과 유사하게 보이기도 함. varix(필기): 혈관이 늘어나면 혈액이 잘 정체되고 심하면 혈전 — 혈전이 생기면 단독으로 보이기도(입술 사진) · 만지면 단단한 느낌이 들 수도. 혈관 기형·혈관종(필기): 혈관의 양성 병소들 · 심각한 경우 혈관성 악성 종양일 수도 있으나 입술이나 혀에는 양성으로 접근하는 것이 맞음 · 비교적 단단한 느낌.",
+    "table": [
+     [
+      "병소",
+      "무엇이 문제(필기)",
+      "색",
+      "임상(필기)",
+      "조직(필기)"
+     ],
+     [
+      "submucosal hemorrhagic lesion",
+      "국소 출혈 → RBC가 고임",
+      "red or purple to blue or blue-black(슬라이드)",
+      "크기에 따라 petechiae · purpura · ecchymosis / 국소 덩어리 = hematoma",
+      "상피 하방 결합조직에 RBC · 혈액 가득 — 혈병과 유사"
+     ],
+     [
+      "varix or varicosity",
+      "노년층 · 혈관 긴장도·탄성 저하 → 확장 → 혈액 정체",
+      "정맥의 색인 푸른색",
+      "혀의 측방에 우둘투둘(하지 정맥류와 유사) · 만지면 단단할 수도 · 혈전이 생기면 단독으로 보이기도",
+      "결합조직 안에 늘어난 정맥 + RBC가 모여 혈전"
+     ],
+     [
+      "vascular malformation or hemangioma",
+      "혈관 자체가 많아짐(혈관의 양성 병소)",
+      "붉/푸르스름",
+      "입술, 특히 혀 · 비교적 단단 · 양성으로 접근",
+      "혈관 안에 가득한 RBC · 혈관의 수 증가"
+     ]
+    ],
+    "fig": [
+     {
+      "id": "PIG-6",
+      "hash": "a1c889d4",
+      "cap": "p.6 · 크기에 따라 petechiae purpura ecchymosis 구분"
+     },
+     {
+      "id": "PIG-8",
+      "hash": "25bb946d",
+      "cap": "p.8 · 혈전이 생기면 단독으로 보이기도 · 혀 측방은 하지 정맥류와 유사"
+     },
+     {
+      "id": "PIG-10",
+      "hash": "98581c0c",
+      "cap": "p.10 · 혈관의 수가 늘어나 있음"
+     }
+    ],
+    "why": "출혈은 혈관 밖 결합조직에 RBC가 고인 것이라 고인 양(크기)에 따라 이름이 바뀐다. varix는 나이 들어 탄성이 떨어진 정맥이 늘어나 피가 정체된 것이라 정맥 색 그대로 푸르고, 혈관 기형·혈관종은 늘어난 것이 아니라 혈관 수가 많아진 것이라 구조적으로 붉/푸르스름하다.",
+    "mem": "출혈 4 = petechiae · purpura · ecchymosis · hematoma(red or purple to blue or blue-black) / varix = 노년층 · 탄성 저하 · 푸른색 · 혀 측방 · 혈전 / vascular malformation · hemangioma = 혈관 수 증가 · 입술, 특히 혀",
+    "trap": "varix(늘어남)와 vascular malformation or hemangioma(많아짐)를 바꿔 쓰지 않는다 · 혈전은 varix 쪽 · 색 표기 red or purple to blue or blue-black은 출혈 병소에만 붙은 슬라이드 글이다.",
+    "id": "PIG-5",
+    "exam": [],
+    "caution": ""
+   },
+   {
+    "title": "양성 ② 외인성 착색(discoloration) — 약물 3 · 중금속",
+    "p": "12–14",
+    "level": "핵심",
+    "core": "Extrinsic pigmentation: black/gray/brown — discoloration(① Systemic medication ② Heavy metal poisoning)과 Foreign material(amalgam, graphite). 약물 3 = Minocycline(blue gray) · Hydroxychloroquine(gray or blue black) · Imatinib(dark brown). Heavy metal poisoning = lead, silver, bismuth(blue gray line @ marginal gingiva).",
+    "detail": "필기: 앞까지는 붉고/푸른 착색, 이제 까망/회색/갈색 착색 — 주로 내인성/외인성 착색에 의해 나타난다 · Discoloration은 대표적으로 약물, 중금속에 의해 피부·점막에 생긴다 · 납, 은, 비스무트는 치은의 마진의 형상을 따라 착색을 나타내는 경향. 기전(필기): 약물 자체가 멜라노사이트를 자극하기도 하지만, 조직 내 철 성분과 킬레이션을 잘 해서 치은에 푸르스름한 색을 띠게 되기도 한다 · 이 밖에 임신, 피임약 복용 시에도 Melanocyte 자극으로 착색.",
+    "table": [
+     [
+      "원인",
+      "색(슬라이드)",
+      "부위·풀이(필기)"
+     ],
+     [
+      "Minocycline",
+      "blue gray",
+      "파란색 치은 착색"
+     ],
+     [
+      "Hydroxychloroquine",
+      "gray or blue black",
+      "말라리아 치료제 → 현재는 자가면역질환 환자의 면역조절 · 특징적으로 입천장에 착색"
+     ],
+     [
+      "Imatinib",
+      "dark brown",
+      "글리벡 · 구개부의 dark brown 색 착색"
+     ],
+     [
+      "Heavy metal poisoning — lead, silver, bismuth",
+      "blue gray line @ marginal gingiva",
+      "치은의 마진 형상을 따라 착색"
+     ]
+    ],
+    "exam": [
+     [
+      "2025",
+      "P06",
+      "구강 내 착색을 일으키는 약물에 대해 서술하시오.",
+      "Imatinib · minocycline · hydroxychloroquine(JB 답 표기 hydroxychlorquinine)",
+      "슬라이드 p.13 'discoloration due to systemic medication'에 나열된 약물 셋이 그대로 답이다. 서술하라고 했으니 약물마다 슬라이드의 색(blue gray · gray or blue black · dark brown)을 붙여 쓴다. 같은 쪽 아래 칸의 foreign material(amalgam tattoo or graphite)은 약물이 아니라 이물이다."
+     ]
+    ],
+    "fig": [
+     {
+      "id": "PIG-12",
+      "hash": "1856aa1d",
+      "cap": "p.12"
+     },
+     {
+      "id": "PIG-14",
+      "hash": "0f6500fa",
+      "cap": "p.14"
+     }
+    ],
+    "caution": "필기는 Imatinib을 '류머티스 등 자가면역 질환 치료제(글리벡)'로 적었다 — 필기 표기라 26 자료가 오면 다시 확인할 칸. 시험 답으로는 슬라이드 글(약물 이름 + 색)이 기준.",
+    "why": "외인성 착색은 몸 밖에서 들어온 약물·중금속·이물이 물들인 것이다. 그래서 history를 명확히 파악하면 설명이 되고, 환자에게 가역적인 상황임을 알려 안심시킬 수 있다(필기 p.24 Summary).",
+    "mem": "약물 3 = Minocycline blue gray(치은) · Hydroxychloroquine gray or blue black(입천장) · Imatinib dark brown(구개부) / 중금속 = lead · silver · bismuth → blue gray line @ marginal gingiva / Extrinsic = black/gray/brown ↔ Intrinsic = brown/black",
+    "trap": "blue gray가 두 번 나온다: Minocycline은 blue gray, 중금속은 blue gray 'line' @ marginal gingiva · 입천장(Hydroxychloroquine — gray or blue black) ↔ 구개부(Imatinib — dark brown) · JB 답 철자 hydroxychlorquinine은 슬라이드 철자 Hydroxychloroquine으로.",
+    "id": "PIG-6"
+   },
+   {
+    "title": "외인성 착색 — Foreign material(amalgam tattoo · graphite)",
+    "p": "13–14",
+    "level": "핵심",
+    "core": "Extrinsic pigmentation: foreign material (black/gray/brown); amalgam tattoo or graphite — 물질 자체가 조직 안으로 들어가서 착색된 것(필기).",
+    "detail": "필기: 주변에 해당 물질이 존재해서 직접 조직 내로 스며든 경우 → 착색 부위 주변에 원인 물질이 무엇이 있는지 살펴봐야 한다 · 아말감 타투, 보철물의 금속에 의한 착색 등 · 보철물과 바로 붙어 있을 수도 있지만 멀리 떨어져 있을 수도 있다. 조직으로 두 이물을 가르는 법은 Case 카드(p.32–33): Amalgam tattoo는 혈관 둘레 reticulin fibers를 따라 착색, Graphite tattoo는 혈관 주변 reticulin fiber 착색이 보이지 않는다.",
+    "table": [
+     [
+      "외인성 착색",
+      "갈래",
+      "예(슬라이드)",
+      "색(슬라이드)"
+     ],
+     [
+      "discoloration",
+      "Systemic medication",
+      "Minocycline · Hydroxychloroquine · Imatinib",
+      "blue gray · gray or blue black · dark brown"
+     ],
+     [
+      "discoloration",
+      "Heavy metal poisoning",
+      "lead, silver, bismuth",
+      "blue gray line @ marginal gingiva"
+     ],
+     [
+      "Foreign material",
+      "물질 자체가 조직 안으로",
+      "amalgam tattoo or graphite",
+      "black/gray/brown"
+     ]
+    ],
+    "fig": [
+     {
+      "id": "PIG-13",
+      "hash": "8f3a4e0e",
+      "cap": "p.13 · 착색 부위 주변 원인 물질"
+     }
+    ],
+    "why": "discoloration은 약물·중금속이 몸을 돌아 물들이는 것이고, foreign material은 그 물질 자체가 조직에 박힌 것이다. 그래서 이물 착색은 병소 주변(보철물)을 보는 것이 진단의 시작이다.",
+    "mem": "Foreign material = amalgam tattoo or graphite(black/gray/brown) · 진단 단서 = 착색 부위 주변 원인 물질(붙어 있거나 멀리 떨어져 있을 수도)",
+    "trap": "25년 '착색을 일으키는 약물' 문항의 답에 amalgam · graphite를 넣지 않는다(같은 쪽이지만 이물 칸) · 보철물이 병소에서 멀리 떨어져 있어도 이물 착색일 수 있다.",
+    "id": "PIG-7",
+    "exam": [],
+    "caution": ""
+   },
+   {
+    "title": "양성 ③ 내인성 착색 = increased melanin — Diffuse 3 · Localized 5(22 기출)",
+    "p": "15–17",
+    "level": "핵심",
+    "core": "Intrinsic pigmentation (brown/black): increased melanin. Diffuse 3 = Smoking · Syndrome-related(Peutz-Jeghers syndrome) · Systemic(Addison disease). Localized 5 = post-inflammatory hypermelanosis · melanotic macule · melanoacathosis(p.17 슬라이드 철자 — p.21 제목은 Melanoacanthosis) · melanocytic nevus · blue nevus.",
+    "detail": "필기: 내인성 = 우리 신체 내부에서 색상을 만들어 내는 경우 · 대부분 멜라닌, 드물게 출혈과 연관되어 hemosiderin. Smoker’s melanosis: 담배의 자극이 멜라닌을 자극해 전반적으로 착색 · 흡연 시 free radical 발생 → 멜라닌이 흡착해 방어 → 보호 작용으로 melanin pigment 증가 · 흡연자는 전방부 순측 치은에 더 특징적. Peutz-Jeghers syndrome: 종양억제 유전자의 mutation · 장에 다발성 용종이 발생하고 암으로 쉽게 전환 · Melanocyte에 대한 자극도 증가. Addison disease: Hypoadrenocorticism(부신피질 기능 저하증) → ACTH 분비 증가 → MSH(멜라노사이트 자극 H)도 증가 → 착색.",
+    "table": [
+     [
+      "Diffuse pattern",
+      "슬라이드 단서",
+      "기전·부위(필기)"
+     ],
+     [
+      "Smoker’s melanosis(Smoking)",
+      "—",
+      "free radical 방어 → melanin pigment 증가 · 전방부 순측 치은"
+     ],
+     [
+      "Peutz-Jeghers syndrome(Syndrome-related)",
+      "STK11 mutation",
+      "종양억제 유전자 mutation · 장 다발성 용종 → 암으로 쉽게 전환 · Melanocyte 자극 증가"
+     ],
+     [
+      "Addison disease(Systemic)",
+      "ACTH & MSH ↑",
+      "Hypoadrenocorticism → ACTH 분비 증가 → MSH도 증가 → 착색"
+     ]
+    ],
+    "exam": [
+     [
+      "2022",
+      "P02",
+      "Oral melanocytic lesion을 3개 이상 적으시오.",
+      "Intrinsic pigmentation(increased melanin) 목록에서 3개 이상 — Diffuse: Smoking(Smoker’s melanosis) · Peutz-Jeghers syndrome · Addison disease / Localized: post-inflammatory hypermelanosis · melanotic macule · melanoacathosis · melanocytic nevus · blue nevus / + melanoma",
+      "JB 해설은 Oral melanocytic lesion을 melanocyte에 의한 착색으로 읽어 p.15·17의 내인성 착색 목록 여덟 개를 답으로 삼았다. Melanoma도 악성화된 melanocyte의 병소라 정답에 포함될 수 있다고 본다. 앞 판 JB의 답은 '?'였고 3개 이상이면 된다."
+     ]
+    ],
+    "fig": [
+     {
+      "id": "PIG-15",
+      "hash": "350b4f9c",
+      "cap": "p.15"
+     },
+     {
+      "id": "PIG-16",
+      "hash": "210f64a7",
+      "cap": "p.16"
+     },
+     {
+      "id": "PIG-17",
+      "hash": "b69350a1",
+      "cap": "p.17"
+     }
+    ],
+    "caution": "24년 다른 강의(면역매개점막질환 끝 묶음 · 옛 구강점막질환(1)) 기출 M03 = Peutz-Jeghers syndrome 설명으로 옳지 않은 것 → '2~3% 흑색종이 된다'(JB 해설: 환자의 2~3%에서는 선암종). 그 문항의 옳은 보기 'STK11 유전자 돌연변이'가 이 강의 p.16의 STK11 mutation이다.",
+    "why": "멜라닌이 늘어나는 이유가 온몸의 자극(흡연 · 유전자 · 호르몬)이면 전반적(Diffuse)으로, 한 자리의 사건(염증 · 점 · 모반)이면 국소적(Localized)으로 나타난다. Addison disease는 부신피질 기능이 떨어져 ACTH가 늘고 MSH도 함께 늘어 착색된다.",
+    "mem": "Diffuse 3 = Smoking · Peutz-Jeghers(STK11 mutation) · Addison(ACTH & MSH ↑) / Localized 5 = post-inflammatory hypermelanosis · melanotic macule · melanoacathosis · melanocytic nevus · blue nevus / + melanoma",
+    "trap": "색 표기 짝: Extrinsic = black/gray/brown, Intrinsic = brown/black · Peutz-Jeghers의 단서는 STK11 mutation, Addison의 단서는 ACTH & MSH ↑ — 서로 바꿔 내기 쉬운 짝.",
+    "id": "PIG-8"
+   },
+   {
+    "title": "Localized pattern 5 — 무엇이 늘었나 · 어디에 있나",
+    "p": "18–22",
+    "level": "핵심",
+    "core": "같은 갈색 반점도 조직에서 갈린다: 염증 뒤 착색(OLP) = 상피 아래 멜라닌 granule · melanotic macule = granule만 증가(melanocyte 수는 그대로) · melanocytic nevus = Nevus cell 증식 · Melanoacanthosis = spinous layer까지 melanocyte · Blue nevus = 깊은 곳 spindle 세포의 pigment.",
+    "detail": "Acquired melanocytic nevus 3 type(필기: 상피에서 하방으로 진행): Junctional nevus(상피를 따라) → Compound nevus(상피와 결합조직) → Intramucosal nevus(결합조직에만) · 보통 발견할 때는 Intramucosal type까지 진행한 경우가 많다 · 솟아 있기도 하고 flat하기도. Melanoacanthosis (Melanoacanthoma): 슬라이드 = rapidly increasing size of the lesion · R/O melanoma / 필기 = 악성처럼 점점 커지지만 악성은 아니고, 커졌다가 스스로 사라진다. Blue nevus(필기): 표면에 melanocyte 증식이 많은 것이 아니라 하방에 pigment · 멜라노파지처럼 동글동글한 세포가 아니라 길쭉길쭉한 spindle 세포.",
+    "table": [
+     [
+      "병소",
+      "임상(슬라이드·필기)",
+      "조직(필기)",
+      "가르는 한 마디"
+     ],
+     [
+      "Post-inflammatory pigmentation with OLP",
+      "염증 이후 착색 · 구강에선 OLP가 대표 · 염증 부위 인근에 까맣게",
+      "상피 아래 멜라닌 granule 많음 · 상피 안에 dendritic하고 pigment를 만드는 melanocyte",
+      "염증(OLP) 옆"
+     ],
+     [
+      "Oral melanotic macule",
+      "흔히 '점' · 밝은/어두운 갈색",
+      "멜라닌이 상피와 상피 하방 · granule 증가 · melanocyte 증식은 많지 않음",
+      "세포 수는 그대로"
+     ],
+     [
+      "Acquired melanocytic nevus",
+      "솟아 있기도 flat하기도",
+      "Nevus cell 증식(동글동글 · pigment) · Junctional → Compound → Intramucosal",
+      "melanocyte가 아니라 Nevus cell"
+     ],
+     [
+      "Melanoacanthosis (Melanoacanthoma)",
+      "rapidly increasing size · R/O melanoma · 스스로 사라짐",
+      "spinous layer 증가 + 돌기 발달한 melanocyte가 spinous layer까지",
+      "빨리 커지지만 악성 아님"
+     ],
+     [
+      "Blue nevus",
+      "약간 파란색",
+      "깊은 부분에 spindle한 세포의 pigment",
+      "깊어서 파랗다"
+     ]
+    ],
+    "fig": [
+     {
+      "id": "PIG-19",
+      "hash": "3a0f6b79",
+      "cap": "p.19 · 빨간색으로 염색된 것이 melanocyte"
+     },
+     {
+      "id": "PIG-20",
+      "hash": "ee5f8b2c",
+      "cap": "p.20"
+     },
+     {
+      "id": "PIG-21",
+      "hash": "3d4109dc",
+      "cap": "p.21 · 점점 커졌다가 알아서 사라진다"
+     }
+    ],
+    "why": "melanocyte는 원래 basal cell layer에 많다. 그 자리에서 granule만 늘면 macule, 다른 세포(Nevus cell)가 증식하면 nevus, melanocyte가 spinous layer까지 올라오면 Melanoacanthosis, pigment 세포가 깊이 있으면 색이 그대로 보이지 않아 Blue nevus가 된다.",
+    "mem": "macule = granule만 증가 / nevus = Nevus cell — Junctional(상피) → Compound(상피 + 결합조직) → Intramucosal(결합조직에만) / Melanoacanthosis = rapidly increasing size · R/O melanoma · spinous layer / Blue nevus = 깊은 spindle 세포",
+    "trap": "Oral melanotic macule은 24·25년 아말감 tattoo 감별진단의 JB 답 가운데 하나(P01) · 목록 이름은 post-inflammatory hypermelanosis(p.17), 슬라이드 제목은 Post-inflammatory pigmentation with OLP(p.18) · nevus는 발견할 때 보통 Intramucosal type · 목록 순서(③ melanoacathosis ④ melanocytic nevus)와 슬라이드 순서(p.20 nevus → p.21 Melanoacanthosis)가 다르다.",
+    "id": "PIG-9",
+    "exam": [],
+    "caution": ""
+   },
+   {
+    "title": "악성 — Malignant melanoma 3단계 · Check points: ABCDE",
+    "p": "23–24",
+    "level": "핵심",
+    "core": "Malignant melanoma 3 = ① melanoma in situ ② mucosal lentiginous melanoma (radial growth) ③ melanoma with vertical growth. Check points: ABCDE(슬라이드 노란 형광).",
+    "detail": "필기: Benign해 보여도 악성일 수 있다(대표적으로 Melanoma in situ) — 착색 병소도 감별해야 할 지점이 많다. Summary(필기 p.24): 항상 ABCDE를 기억하고, benign이라 생각되어도 이런 상황이 있을 수 있으니 환자에게 biopsy를 권할 것 · extrinsic한 요소라 의심되면 히스토리를 파악해 확실히 한 뒤 가역적인 상황임을 알려 안심시킬 것 · Intrinsic한 요소에 의한 경우 악성과의 감별이 꼭 필요.",
+    "table": [
+     [
+      "단계(슬라이드)",
+      "어디까지(필기)",
+      "세포·임상(필기)"
+     ],
+     [
+      "① melanoma in situ",
+      "아직 상피의 basal layer에만",
+      "basal layer를 따라 국소적 세포 증식 · 핵의 pleomorphism · 세포질의 clearing · 핵이 커지고 진해짐"
+     ],
+     [
+      "② mucosal lentiginous melanoma (radial growth)",
+      "basal 쪽을 따라 전반적 · 아직 상피 아래로 내려가지 않음",
+      "in situ보다 조금 더 광범위 · 색이 진한 것·연한 것·경계 모호 + palate 발생 → 당연히 biopsy"
+     ],
+     [
+      "③ melanoma with vertical growth",
+      "상피를 넘어 결합조직으로 침습",
+      "급격한 팽창 · 핵이 크고 polygonal·pleomorphic · 세포질에 melanin 다수 · 상방으로 종괴(mass)"
+     ]
+    ],
+    "fig": [
+     {
+      "id": "PIG-23",
+      "hash": "89a8edef",
+      "cap": "p.23"
+     },
+     {
+      "id": "PIG-24",
+      "hash": "ce8b2f22",
+      "cap": "p.24"
+     }
+    ],
+    "why": "악성 세포가 basal layer에 머무는 동안(in situ · radial growth)은 basal 쪽을 따라 퍼지고, 상피를 넘어 결합조직으로 들어가는 순간(vertical growth) 급격히 팽창해 위로 종괴를 만든다. 단계 이름이 곧 '어디까지 내려갔나'다.",
+    "mem": "in situ(basal layer에 국소) → mucosal lentiginous melanoma = radial growth(basal 따라 광범위) → vertical growth(결합조직 침습 · mass) / Summary = 항상 ABCDE · benign 같아도 biopsy · extrinsic은 history · Intrinsic은 악성 감별",
+    "trap": "radial growth까지는 아직 상피 아래로 내려가지 않은 단계다 · melanoma는 24·25년 아말감 tattoo 감별진단의 JB 답 가운데 하나(P01)이고 22년 Oral melanocytic lesion(P02) 답에도 더할 수 있다 · ABCDE 다섯 글자는 p.3(P05).",
+    "id": "PIG-10",
+    "exam": [],
+    "caution": ""
+   },
+   {
+    "title": "Case 생검 조직 — foreign body reaction · brown pigmentation",
+    "p": "25–31",
+    "level": "반복 기출",
+    "core": "생검 조직의 슬라이드 제목 둘: Lymphohistiocytic inflammatory infiltrate and foreign body reaction(p.30) · brown pigmentation and large particles with mild inflammation and fibrosis(p.31). 상피는 큰 변화가 없고, 결합조직에 이물(입자)과 그것을 둘러싼 giant cell이 있다(필기).",
+    "detail": "필기 순서: 저배율(p.26) — 노랗고 누르스름한 빛 + 국소적으로 염증세포가 모인 부분 · 상피 쪽은 큰 변화 없음(p.27–28) → 염증세포가 모인 곳 확대(p.29) — 핵을 여러 개 가진 세포들이 둘러싸고 가운데 흑갈색 느낌의 덩어리 → foreign body 의심 · foreign body를 giant cell이 둘러싸고 있는 것 → 혈관 주변에 작은 particle(p.30) → 노랗고 갈색빛이 많은 곳(p.31) — particle 비슷하게 뭉쳐 있고 주변 결합조직에 yellowish brown 착색, 염증도 약간 섞임.",
+    "table": [
+     [
+      "쪽",
+      "슬라이드 제목",
+      "필기"
+     ],
+     [
+      "26–28",
+      "Histopathologic examination after biopsy",
+      "노랗고 누르스름한 빛 · 국소 염증세포 모임 · 상피 쪽은 큰 변화 없음"
+     ],
+     [
+      "29",
+      "—",
+      "가운데 흑갈색 느낌의 덩어리 = foreign body · giant cell이 둘러쌈"
+     ],
+     [
+      "30",
+      "Lymphohistiocytic inflammatory infiltrate and foreign body reaction",
+      "혈관 주변에 작은 particle"
+     ],
+     [
+      "31",
+      "brown pigmentation and large particles with mild inflammation and fibrosis",
+      "결합조직에 yellowish brown 착색 · 염증 약간"
+     ]
+    ],
+    "fig": [
+     {
+      "id": "PIG-29",
+      "hash": "ac046193",
+      "cap": "p.29 · foreign body를 giant cell이 둘러싸고 있는 것"
+     },
+     {
+      "id": "PIG-31",
+      "hash": "289c3e2e",
+      "cap": "p.31 · 결합조직 안 yellowish brown 착색"
+     }
+    ],
+    "caution": "24·25년 기출(P01) 첫 빈칸의 JB 답은 '검은색'이지만, 자료에서 입자 색을 적은 글은 '흑갈색 느낌의 덩어리'(필기 p.29)와 'brown pigmentation'(슬라이드 p.31)뿐이다 — '까만 착색물질'은 흑연 쪽 필기(p.33).",
+    "why": "상피가 멀쩡한데 결합조직에 흑갈색 덩어리가 있고 그 둘레를 핵이 여러 개인 giant cell과 염증세포가 둘러싼다면 밖에서 들어온 이물에 대한 반응(foreign body reaction)이다. 조직에 오래 존재하면 섬유조직에의 착색도 생긴다(필기 p.34).",
+    "mem": "p.30 Lymphohistiocytic inflammatory infiltrate and foreign body reaction → p.31 brown pigmentation and large particles with mild inflammation and fibrosis → p.32 Encircling vascular channels: reticulin fibers",
+    "trap": "색 빈칸: JB 답 '검은색' ↔ 자료 글 '흑갈색' · 'brown' — 함께 적어 두면 둘 다 덮는다 · 상피가 아니라 결합조직의 소견이다.",
+    "id": "PIG-11",
+    "exam": []
+   },
+   {
+    "title": "최종 진단 — Amalgam tattoo vs Graphite tattoo(24·25 기출)",
+    "p": "32–34",
+    "level": "반복 기출",
+    "core": "Final diagnosis: Amalgam tattoo with foreign body reaction. 아말감의 근거 = Encircling vascular channels: reticulin fibers — 은(ag)은 혈관 주변의 reticulin fiber와 잘 결합해, 혈관 바깥을 따라 돌돌 말린 것처럼 모인 파티클이 보이면 아말감 타투가 거의 확실(필기). Cf. Graphite tattoo는 혈관 주변 reticulin fiber의 착색이 보이지 않는다.",
+    "detail": "필기: 작은 덩어리들이 혈관 주변을 둘러싸고 혈관 바깥 reticulin fiber를 따라 착색 · reticulin fiber와 잘 결합하는 성질을 가진 것은 대표적으로 은이고 아말감에는 은 성분이 있다 · 조직에 오래 존재하면 섬유조직에의 착색도 발생. Graphite tattoo(필기): 까만 착색물질 주위로 염증세포들이 존재. Case 교훈(필기): 첫 사진으로 돌아가면 하방에 다수의 보철물·금속 → 처음부터 amalgam에 의한 foreign body 착색을 의심했다면 진단이 쉬웠을 것.",
+    "table": [
+     [
+      "구분",
+      "Amalgam tattoo",
+      "Cf. Graphite tattoo"
+     ],
+     [
+      "혈관 주변",
+      "Encircling vascular channels: reticulin fibers — 혈관 바깥 reticulin fiber를 따라 착색",
+      "혈관 주변 reticulin fiber의 착색이 보이지 않음"
+     ],
+     [
+      "착색물질 주위",
+      "Lymphohistiocytic inflammatory infiltrate and foreign body reaction(p.30)",
+      "까만 착색물질 주위로 염증세포"
+     ],
+     [
+      "이유(필기)",
+      "은(ag)이 reticulin fiber와 잘 결합 · 아말감에는 은 성분",
+      "—"
+     ],
+     [
+      "24·25년 감별진단(JB 답)",
+      "Graphite tattoo · melanoma · Oral melanotic macule",
+      "—"
+     ]
+    ],
+    "exam": [
+     [
+      "2025·24",
+      "P01",
+      "구강 내 0.5cm 검은색 반점이 아말감 tattoo로 진단되었다. (1) 조직병리학적으로 아말감 입자가 섬유 조직에 ( )색으로 존재하고 혈관 주변에도 모여 있는데 이는 ( )에 affinity가 있어서다. (2) 감별진단을 3개 이상 적으시오.",
+      "(1) 검은색 · Reticulin fiber (2) Graphite tattoo · melanoma · Oral melanotic macule",
+      "둘째 빈칸은 슬라이드 p.32 'Encircling vascular channels: reticulin fibers'와 필기(은이 reticulin fiber와 잘 결합)가 근거다. 첫 빈칸 '검은색'은 JB 답이고 자료의 색 글은 흑갈색 덩어리(p.29) · brown pigmentation(p.31)이라 '검은색(흑갈색)'처럼 함께 적는다. 감별은 JB 해설대로 육안상 비슷해 보이는 병소(Graphite p.33 · melanoma p.23 · Oral melanotic macule p.19)를 쓰며, 24년에 처음 나와 25년에 다시 나왔다."
+     ]
+    ],
+    "fig": [
+     {
+      "id": "PIG-32",
+      "hash": "73a318fa",
+      "cap": "p.32 · 혈관 바깥 reticulin fiber를 따라 착색"
+     },
+     {
+      "id": "PIG-33",
+      "hash": "6887eb9c",
+      "cap": "p.33 · 혈관 주변 reticulin fiber의 착색이 보이지는 않는다"
+     }
+    ],
+    "caution": "P01은 강의와 부분 일치: 둘째 빈칸(Reticulin fiber) · 감별 셋은 자료와 일치하나, 첫 빈칸 '검은색'이라는 글은 자료에 없다(흑갈색 · brown). 26판 JB에는 '올해 시행되지 않은 강의'로 실렸다.",
+    "why": "아말감에는 은 성분이 있고 은은 혈관 주변의 reticulin fiber와 잘 결합한다. 그래서 입자가 혈관을 둘러싸듯 배열되고, 그런 성질이 없는 흑연은 혈관 둘레 착색 없이 염증세포만 주위에 모인다.",
+    "mem": "Amalgam = Encircling vascular channels: reticulin fibers(은) / Graphite = reticulin fiber 착색 없음 · 까만 물질 주위 염증세포 / 감별 3 = Graphite tattoo · melanoma · Oral melanotic macule",
+    "trap": "affinity 빈칸은 혈관이 아니라 Reticulin fiber · 최종 진단명은 Amalgam tattoo 'with foreign body reaction'까지 · 감별의 Graphite tattoo는 조직에서 갈리고 melanoma · Oral melanotic macule은 육안상 비슷한 병소다.",
+    "id": "PIG-12"
+   },
+   {
+    "title": "부위 지도 — 부위 → 병소 · 색(변형 대비)",
+    "p": "4–23",
+    "level": "핵심",
+    "core": "색 문항의 변형은 부위 문항이다(22년 '혀에 나타나는 …'). 부위 글은 대부분 필기이고 슬라이드 글은 attached gingiva(p.4) · marginal gingiva(p.12) · OLP(p.18)뿐이다.",
+    "detail": "치은 셋: attached gingiva = Racial pigmentation(정상) / marginal gingiva = Heavy metal poisoning의 blue gray line / 전방부 순측 치은 = Smoker’s melanosis. 입천장 셋: 입천장 = Hydroxychloroquine(gray or blue black) / 구개부 = Imatinib(dark brown) / palate = mucosal lentiginous melanoma(색이 진한 것·연한 것·경계 모호 → 당연히 biopsy). 혀: submucosal hemorrhagic lesion(p.6·7 사진 — 라벨 없음) · varix(혀의 측방) · vascular malformation or hemangioma(입술, 특히 혀).",
+    "table": [
+     [
+      "부위",
+      "병소",
+      "색·단서",
+      "쪽"
+     ],
+     [
+      "attached gingiva · 상악 labial side",
+      "Racial pigmentation(정상)",
+      "균일하게 치은 쪽",
+      "4"
+     ],
+     [
+      "혀(사진)",
+      "submucosal hemorrhagic lesion",
+      "red or purple to blue or blue-black · 혀의 검푸른 덩이 사진(라벨 없음)",
+      "6"
+     ],
+     [
+      "혀의 측방",
+      "varix or varicosity",
+      "정맥의 색인 푸른색 · 우둘투둘(하지 정맥류와 유사)",
+      "8"
+     ],
+     [
+      "입술, 특히 혀",
+      "vascular malformation or hemangioma",
+      "붉/푸르스름 · 양성으로 접근",
+      "10"
+     ],
+     [
+      "marginal gingiva",
+      "Heavy metal poisoning — lead, silver, bismuth",
+      "blue gray line",
+      "12"
+     ],
+     [
+      "치은",
+      "Minocycline",
+      "blue gray · 파란색 치은 착색",
+      "13"
+     ],
+     [
+      "입천장",
+      "Hydroxychloroquine",
+      "gray or blue black",
+      "13"
+     ],
+     [
+      "구개부",
+      "Imatinib",
+      "dark brown",
+      "13"
+     ],
+     [
+      "착색 부위 주변 원인 물질",
+      "amalgam tattoo or graphite",
+      "black/gray/brown · 보철물과 붙어 있거나 멀리",
+      "13"
+     ],
+     [
+      "전방부 순측 치은",
+      "Smoker’s melanosis",
+      "Diffuse — Smoking",
+      "16"
+     ],
+     [
+      "염증 부위 인근",
+      "post-inflammatory hypermelanosis",
+      "OLP · 까맣게 착색",
+      "18"
+     ],
+     [
+      "palate",
+      "mucosal lentiginous melanoma (radial growth)",
+      "색 진함·연함·경계 모호 → biopsy",
+      "23"
+     ]
+    ],
+    "why": "같은 색이라도 자리로 원인이 갈린다. 치은의 마진을 따르는 선이면 중금속, 치은에 고르게 깔리면 정상(Racial), 입천장이면 약물이거나 melanoma라 history와 biopsy가 필요하다.",
+    "mem": "치은 = attached(Racial) · marginal(Heavy metal line) · 전방부 순측(Smoker’s) · 치은(Minocycline) / 입천장 = Hydroxychloroquine · 구개부 = Imatinib · palate = melanoma / 혀 = 출혈 병소 · varix(측방) · vascular malformation or hemangioma",
+    "trap": "입천장(Hydroxychloroquine — gray or blue black) ↔ 구개부(Imatinib — dark brown) ↔ palate(melanoma → biopsy)는 필기 표기가 다를 뿐 가까운 자리라 색으로 가른다.",
+    "id": "PIG-13",
+    "exam": [],
+    "fig": [],
+    "caution": ""
    }
   ]
  }

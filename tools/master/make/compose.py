@@ -13,7 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(os.path.dirname(HERE), 'data')
 L = lambda p, d=None: json.load(open(B + p, encoding='utf-8')) if os.path.exists(B + p) else d
 
-CONCEPT = {'OPATH': ['REQ', 'IMM', 'INFX', 'SOFT', 'BNT', 'ODT'], 'HINS': ['HSYS', 'INS', 'MED', 'BLAW', 'PRAC']}
+CONCEPT = {'OPATH': ['BX', 'REQ', 'IMM', 'OPMD', 'INFX', 'SOFT', 'BNT', 'ODT', 'PIG'], 'HINS': ['HSYS', 'INS', 'MED', 'BLAW', 'PRAC']}
 UNITS = [
     dict(k='BLD', name='혈액관리법', short='혈액', lec='혈액·응급·마약 강의 p.1~10'),
     dict(k='EMG', name='응급의료에 관한 법률', short='응급', lec='혈액·응급·마약 강의 p.11~28'),
@@ -186,7 +186,140 @@ def concept():
         json.dump(out, open(os.path.join(DATA, sid + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
 
+# ── 병리 총정리: 감별·문제 풀이 자료(data/OPATH_drill.json) ─────────────────
+OP = [('BX', '생검', '윤혜정'), ('REQ', '의뢰서', '오규영'), ('IMM', '면역매개', '오규영'), ('OPMD', 'OPMD', '윤혜정'),
+      ('INFX', '감염', '오규영'), ('SOFT', '종창', '오규영'), ('BNT', '비치성 종양', '오규영'), ('ODT', '치성종양', '오규영'),
+      ('PIG', '색소', '윤혜정')]
+CIRC = '①②③④⑤⑥⑦⑧⑨⑩'
+
+
+def bold(s):
+    """원고 강조 표지 → 화면 굵은 글씨(**…**)."""
+    s = s or ''
+    for _ in range(3):
+        s = re.sub(r'\{r:([^{}]*)\}', r'**\1**', s)
+        s = re.sub(r'\{[a-z]+:([^{}]*)\}', r'\1', s)
+    return s.strip()
+
+
+def plain(s):
+    return re.sub(r'\*\*(.+?)\*\*', r'\1', bold(s))
+
+
+def yexp(label):
+    """'2025·24·23 전임' → (['2025','2024','2023'], 덧말)"""
+    m = re.match(r'^([\d·]+)\s*(.*)$', label.strip())
+    if not m:
+        return [], label
+    ys = []
+    for y in m.group(1).split('·'):
+        if y:
+            ys.append(y if len(y) == 4 else '20' + y)
+    return ys, m.group(2).strip()
+
+
+def ylab(ys):
+    ys = sorted({(y if len(y) == 4 else '20' + y) for y in ys}, reverse=True)
+    return '·'.join([ys[0]] + [y[2:] for y in ys[1:]]) if ys else ''
+
+
+def opath_drill():
+    units, items, xt = [], [], []
+    lect = json.load(open(os.path.join(DATA, 'OPATH.json'), encoding='utf-8'))
+    LT = {l['key']: l for l in lect}
+    pred = L('in/pred_OPATH.json', {})
+    sys.path.insert(0, HERE)
+    import extract as X
+    stat = {}
+    for k, short, prof in OP:
+        l = LT[k]
+        units.append(dict(k=k, name=l['title'], short=short, prof=prof, lec=f"{prof} 교수님 · {l['year']} 강의자료"))
+        JB = {j['id']: j for j in L(f'in/jb_OPATH_{k}.json', [])}
+
+        def jbinfo(ids):
+            ys = [y for b in ids or [] if b in JB for y in JB[b]['years']]
+            return ylab(ys), max([JB[b]['n'] for b in ids or [] if b in JB] or [0])
+        # ① 실전 기출(개념 카드의 기출 회독과 같은 문항 — 뒤집는 카드)
+        seen = {}
+        nj = 0
+        for c in l['cards']:
+            for e in c['exam']:
+                ys, extra = yexp(e[0])
+                seen[e[1]] = seen.get(e[1], 0) + 1
+                iid = f"{k}-J{e[1]}" + ('' if seen[e[1]] == 1 else 'abcdefgh'[seen[e[1]] - 1])
+                items.append(dict(id=iid, u=k, kind='FC', src='기출', q=e[2], ans=e[3].replace(' / ', '\n'), why=e[4],
+                                  key=e[3], yrs=e[0], yl=ys, n=len(ys), pr='상' if ys and ys[0] >= '2024' else '중',
+                                  tags=[x for x in [extra] if x] + [c['title']], hot=len(ys) >= 2, card=c['id']))
+                nj += 1
+        # ② 단서 → 답 · ③ 병소 → 특징
+        les = L(f'out/les_{k}.json', dict(lesions=[], clues=[]))
+        LN = {x['id']: x for x in les['lesions']}
+        for c in les['clues']:
+            yrs, n = jbinfo(c.get('jb'))
+            nm = LN.get(c.get('les'), {}).get('name', '')
+            items.append(dict(id=c['id'], u=k, kind='FC', src='단서', f=c['f'], q=bold(c['q']), ans=bold(c['a']).replace(' / ', '\n'),
+                              why=bold(c.get('why', '')), p=str(c.get('p', '')), pr=c.get('pr', '중'), jb=c.get('jb', []), yrs=yrs,
+                              tags=[plain(nm)] if nm else [], hot=c.get('pr') == '상' and n >= 1))
+        F = [('def', '정의·원인'), ('clin', '임상'), ('radio', '영상'), ('histo', '조직'), ('tx', '치료·예후')]
+        groups = {}
+        for x in les['lesions']:
+            groups.setdefault(x['group'], []).append(x)
+            if x.get('look') == ['절차·검사']:
+                continue
+            body = [f"{t}: {bold(x[f])}" for f, t in F if (x.get(f) or '').strip()]
+            if len(body) < 2:
+                continue
+            nm = x['name'] + (f" ({x['ko']})" if x.get('ko') else '')
+            items.append(dict(id=x['id'], u=k, kind='FC', src='병소', q=f"{nm}\n— 정의 · 임상 · 영상 · 조직 · 치료를 말해 보세요.",
+                              ans='\n'.join(body) + ('\n🔑 ' + ' · '.join(plain(y) for y in x['key']) if x.get('key') else ''),
+                              why=('감별 — ' + bold(x['ddx'])) if x.get('ddx') else '', p=str(x.get('p', '')),
+                              pr='상' if x.get('jb') else '중', jb=x.get('jb', []), yrs=x.get('yrs', ''),
+                              tags=[x['group']] + (['옛 기출(26 자료 밖)'] if x.get('old') else []), hot=bool(x.get('jb')) and not x.get('old')))
+        # 병소 한눈표: 묶음마다 표 하나
+        for g, xs in groups.items():
+            cols = [(f, t) for f, t in F if any((x.get(f) or '').strip() for x in xs)]
+            head = ['병소'] + [t for _, t in cols] + ['감별 · 기출']
+            rows = []
+            for x in xs:
+                nm = x['name'] + (f" / {x['ko']}" if x.get('ko') else '')
+                tail = ' / '.join(y for y in [x.get('ddx', ''), ('⭐ 기출 ' + x['yrs']) if x.get('yrs') else ''] if y)
+                rows.append([nm] + [x.get(f, '') for f, _ in cols] + [tail])
+            xt.append(dict(title=g, sub=l['title'], cats=['les'], units=[k], head=head, rows=rows))
+        # ④ 예상문제(원고 pred.txt)
+        npf = npm = 0
+        for p in pred.get(k, []):
+            yrs, n = jbinfo(p['b'])
+            style = X.split_opts(p['Q'])[2]
+            pg = sorted({int(x) for x in re.findall(r'\[p\.(\d+)', p['A'])})
+            base = dict(id=p['id'], u=k, src='예상', p=', '.join(map(str, pg[:4])), pr=p['pr'], jb=p['b'], yrs=yrs,
+                        hot=p['pr'] == '상' and n >= 1, basis=(p['t'] + ' — ' + p['why']).strip(' —'))
+            if p['kind'] == 'MC' and style == 'c' and p['parsed'] and all(o is not None for o in p['ok']) and sum(p['ok']) in (1, len(p['ok']) - 1):
+                extras = p.get('extra', [])
+                trap = ' / '.join(re.sub(r'^⚠\s*(?:함정\s*[:：]?)?\s*', '', x) for x in extras if x.startswith('⚠'))
+                tip = ' / '.join(x for x in extras if not x.startswith('⚠'))
+                items.append(dict(base, kind='MC', q=p['stem'], a=p['a'], tags=[],
+                                  opts=[dict(t=o, ok=p['ok'][i], e=ptxt(p['expl'][i] or '')) for i, o in enumerate(p['opts'])],
+                                  tip=ptxt(tip), trap=ptxt(trap)))
+                npm += 1
+            else:
+                q = re.sub(r'\s+(?=[2-9]\)\s)', '\n', p['Q']) if re.search(r'(?:^|\s)1\)\s', p['Q']) else p['Q']
+                q = re.sub(r'\s+(?=[②-⑩])', '\n', q)
+                items.append(dict(base, kind='FC', q=q, ans=ptxt(p['A']).replace(' / ', '\n'), tags=[]))
+                npf += 1
+        stat[k] = (nj, len(les['clues']), len(les['lesions']), npf, npm)
+    ddx = L('out/ddx.json', [])
+    for t in ddx:
+        xt.insert(ddx.index(t), dict(title=t['title'], sub=t.get('sub', ''), cats=['ddx'], units=t['lecs'], head=t['head'],
+                                     rows=[r['c'] if isinstance(r, dict) else r for r in t['rows']], note=t.get('note', []) if isinstance(t.get('note', []), list) else [t['note']], sum=True))
+    tables = dict(file='tools/opath/tables.txt', keys={k: [k] for k, _, _ in OP}, cat='lec')
+    json.dump(dict(units=units, items=items, tables=tables, xtables=xt), open(os.path.join(DATA, 'OPATH_drill.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    for k, v in stat.items():
+        print(f'  {k}: 기출 {v[0]} · 단서 {v[1]} · 병소 {v[2]} · 예상 서술 {v[3]} · 예상 객관식 {v[4]}')
+    print('  병리 총정리 문항', len(items), '· 통합 감별표', len(ddx), '· 한눈표', len(xt) - len(ddx))
+
+
 if __name__ == '__main__':
     os.makedirs(DATA, exist_ok=True)
     concept()
     han()
+    opath_drill()

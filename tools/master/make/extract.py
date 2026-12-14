@@ -1,7 +1,7 @@
 # JB 카드·예상문제를 팩에서 뽑아 강의별 JSON으로(에이전트 입력·기계 변환 초안)
 import json,re,sys,collections
 from bs4 import BeautifulSoup
-OUT='/tmp/claude-0/s/812313908734/scratchpad/ml/in/'
+OUT=(__import__('sys').argv[1].rstrip('/')+'/in/') if len(__import__('sys').argv)>1 else 'in/'
 CIRC='①②③④⑤⑥⑦⑧⑨⑩'
 def pack(sid):
     raw=open(f'docs/packs/{sid}.js',encoding='utf-8').read()
@@ -124,3 +124,5 @@ if __name__=='__main__':
     for k,v in P.items():
         json.dump(v,open(OUT+f'pred_{k}.json','w'),ensure_ascii=False,indent=1)
         print(k,len(v),'MC parsed',sum(1 for x in v if x.get('parsed')),'MC unparsed',sum(1 for x in v if x['kind']=='MC' and not x['parsed']),'nonMC',sum(1 for x in v if x['kind']=='NONMC'))
+    PO,_=preds('OPATH',['BX','REQ','IMM','OPMD','INFX','SOFT','BNT','ODT','PIG'])   # 병리 총정리 예상문제
+    json.dump(PO,open(OUT+'pred_OPATH.json','w'),ensure_ascii=False,indent=1)

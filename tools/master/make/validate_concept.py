@@ -43,6 +43,15 @@ for c in new.get('cards', []):
         of = [(f['id'], f['hash'], f.get('ratio'), f.get('style')) for f in oc[i]['fig']]
         nf = [(f['id'], f['hash'], f.get('ratio'), f.get('style')) for f in c.get('fig') or []]
         if of != nf: E(f'{i}: fig가 바뀜(그림은 그대로 둘 것)')
+    elif not oc:   # 새로 짓는 강의: id = <KEY>-1 … · 그림은 in/fig_<KEY>.json에 있는 쪽만
+        if not re.match(r'^' + K + r'-\d+$', i): E(f'{i}: 카드 id는 {K}-1 꼴')
+        FG = {(f['id'], f['hash']) for f in json.load(open(B + f'in/fig_{K}.json'))}
+        for f in c.get('fig') or []:
+            if (f.get('id'), f.get('hash')) not in FG: E(f"{i}: 그림 {f.get('id')}.{f.get('hash')}가 목록에 없음")
+            if not f.get('cap'): E(f"{i}: 그림 cap 없음")
+            if f.get('ratio') or f.get('style'): E(f"{i}: 그림 ratio·style은 쓰지 않음(쪽 전체)")
+        for f in ('why', 'mem'):
+            if not c.get(f) and c.get('level') != '과거 기출': W(f'{i}: {f} 없음')
     else:
         if not re.match(r'^' + K + r'-N\d+$', i): E(f'{i}: 새 카드 id는 {K}-N1 꼴')
         if c.get('fig'): E(f'{i}: 새 카드 fig는 []')

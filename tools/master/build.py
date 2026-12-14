@@ -92,6 +92,8 @@ def build_tables(q):
     for t in ts:
         cats, units = table_cats(t, over)
         units = units or spec['keys'][t['k']]
+        if spec.get('cat'):
+            cats = [spec['cat']]
         n = len(t['head'])
         rows = [(r + [''] * n)[:n] if len(r) != n else r for r in t['rows']]
         title, _, sub = t['title'].partition(' — ')
@@ -99,8 +101,13 @@ def build_tables(q):
                         head=[mark(x) for x in t['head']],
                         rows=[[mark(x) for x in r] for r in rows],
                         note='<br>'.join(mark(x, br=False) for x in t['note'])))
+    for t in q.get('xtables', []):   # 자료에 바로 든 표(통합 감별표 · 병소 한눈표)
+        out.append(dict(title=t['title'], sub=t.get('sub', ''), cats=t['cats'], units=t['units'], sum=bool(t.get('sum')),
+                        head=[mark(x) for x in t['head']], rows=[[mark(x) for x in r] for r in t['rows']],
+                        note='<br>'.join(mark(x, br=False) for x in t.get('note', []))))
     order = [u['k'] for u in q.get('units', [])]   # 단원 순서대로(그 안에서는 전체정리표 먼저 · 원고 순서)
-    out.sort(key=lambda t: (min([order.index(u) for u in t['units'] if u in order] or [99]), not t['sum']))
+    out.sort(key=lambda t: (0, 0, 0) if t['cats'][0] == 'ddx' else   # 통합 감별표는 쓴 순서 그대로
+             (1, min([order.index(u) for u in t['units'] if u in order] or [99]), not t['sum']))
     return out
 
 
@@ -122,14 +129,17 @@ def build_quiz(sid, s):
         it['pn'] = pnum(it.get('p'))
         it['o'] = i
         it.setdefault('tags', [])
-        if it['kind'] == 'MC':
+        if it['kind'] == 'FC':
+            if not (it.get('ans') or '').strip():
+                errs.append(f"{sid}: {it['id']} 답 없음")
+        elif it['kind'] == 'MC':
             if it.get('a') is None and it.get('src') == '기출':
                 pass   # JB에 답이 복원되지 않은 기출 — 보여 주되 채점하지 않음
             elif not (isinstance(it.get('a'), int) and 0 <= it['a'] < len(it['opts'])):
                 errs.append(f"{sid}: {it['id']} 정답 번호")
         elif not isinstance(it.get('a'), bool):
             errs.append(f"{sid}: {it['id']} OX 정답")
-    years = sorted({y for it in items if it.get('src') == '기출' for y in (it.get('yrs') or '').split('·') if y}, reverse=True)
+    years = sorted({y for it in items if it.get('src') == '기출' for y in (it.get('yl') or (it.get('yrs') or '').split('·')) if y}, reverse=True)
     JBY.clear()
     JBY.update({it['id'].split('-J', 1)[1]: it.get('yrs', '') for it in items if it.get('src') == '기출' and '-J' in it['id']})
     return dict(units=q['units'], items=items, tables=build_tables(q), years=years), errs
@@ -181,6 +191,10 @@ def main():
         data['subjects'].append(pub)
         if s['type'] == 'concept':
             data['concept'][s['id']], e = build_concept(s['id'], s, img)
+            if s.get('drill'):
+                data['quiz'][s['id']], e2 = build_quiz(s['id'], s['drill'])
+                e += e2
+                pub['drill'] = {k: v for k, v in s['drill'].items() if k != 'data'}
         else:
             data['quiz'][s['id']], e = build_quiz(s['id'], s)
         errs += e
