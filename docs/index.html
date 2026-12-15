@@ -2787,7 +2787,7 @@ function toastErr(it){const w=$('#toasterr');if(!w)return;if(it.id){const o=docu
 /* build4가 docs/packs에 있는 팩 목록으로 바꿔 넣음 — 없는 팩은 불러오지 않음(404 방지) · null이면 전부 시도 */
 const READY=["OMS2", "CONS4", "IMPL4", "ANAT4", "HINS", "GERI4", "PHARM4", "RAD", "OPATH", "ESTH4"];
 /* 판 — HUB_BUILD(허브 코드 지문)는 모든 팩의 p.build와 같아야 함. PV = 팩 내용 지문(?v= 캐시 무효화 · F5) */
-const HUB_BUILD="4ee79937",PV={"OMS2": "e6cb94e2", "CONS4": "0a0c9eab", "IMPL4": "bf198be7", "ANAT4": "a656fc9e", "HINS": "fa83c143", "GERI4": "2f77a012", "PHARM4": "02c82a0a", "RAD": "e36cf391", "OPATH": "0573a265", "ESTH4": "60f1aa01"},PSZ={"OMS2": 4.5, "CONS4": 4.6, "IMPL4": 4.5, "ANAT4": 2.9, "HINS": 11.1, "GERI4": 4.2, "PHARM4": 8.3, "RAD": 9.9, "OPATH": 8.5, "ESTH4": 5.5};   /* PSZ = 팩 크기(MB, 첫 방문 진행 표시) */let STALE=false;
+const HUB_BUILD="4ee79937",PV={"OMS2": "21440599", "CONS4": "12ff30ed", "IMPL4": "366be0fb", "ANAT4": "1b8e5e8d", "HINS": "fa83c143", "GERI4": "b3f4420c", "PHARM4": "8f9599b9", "RAD": "65f8e8a2", "OPATH": "0573a265", "ESTH4": "927ec97a"},PSZ={"OMS2": 5.5, "CONS4": 5.4, "IMPL4": 5.4, "ANAT4": 3.2, "HINS": 11.1, "GERI4": 5.1, "PHARM4": 9.9, "RAD": 11.9, "OPATH": 8.5, "ESTH4": 6.7};   /* PSZ = 팩 크기(MB, 첫 방문 진행 표시) */let STALE=false;
 const SUBJECTS=QC.subjects;   /* ux3 G3 셋째 값 = 짧은 이름(메뉴·홈 표·달력) */
 const PACKS={},IMGS={},imgWait={},LOADED={},IMGCH={},IMGNET={},IMGUSE=[];   /* 11-11 W3 IMGCH 묶음 → 그 묶음이 넣은 키 · IMGNET 네트워크로 받은 묶음(다시 받을 수 있는 것만 비움) · IMGUSE 최근에 쓴 강의 묶음(앞이 최근) */let CUR={s:null,d:null,t:null},MK={ok:{},ng:{},bm:{}};
 /* 채점 기록 mk.<S> = {ok:{id:1}, ng:{…}, bm:{…}} — 옛 형식({ok,ng}만)·깨진 값도 안전하게 */

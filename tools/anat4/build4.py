@@ -452,7 +452,7 @@ def _groups(s):
         if prev == 0 and d > 0: a = i
         if prev > 0 and d == 0 and a is not None: out.append((a, i)); a = None
         prev = d
-    return out
+    return [g for g in out if s[g[0]] != '{']   # 12-15 표시 묶음({n:…}·{r:…})은 괄호 묶음으로 펼치지 않음 — '{' 와 'n:…'이 갈려 ✍가 사라지고 끝 '}'가 글자로 남던 것(KX 긴 K·M 줄)
 def _lbl(x):
     m = re.match(r'^([^:：()"“”/]{2,40}[:：])\s+(.+)$', x)
     return f'<b class="lbl">{lecparse.inline(m.group(1), ctx)}</b> {lecparse.inline(m.group(2), ctx)}' if m else None

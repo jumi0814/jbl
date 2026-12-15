@@ -328,9 +328,10 @@ def segments(s, min_len=14):
         parts = [p.strip() for p in split_top(s, ' → ')]
         if len(parts) >= 5: return ['→'] + parts
     return None
+_MKTOK = re.compile(r'\{(?:r|n|u|e|k|jb):|\}')
 def _rebalance(parts, hl0=False):
     """조각마다 ==…== 과 {r:…} 짝을 맞춤 — 형광이 걸친 조각은 조각 전체를 형광으로"""
-    out = []; hl = hl0; rs = 0; bd = False
+    out = []; hl = hl0; rs = []; bd = False
     for p in parts:
         if p == '→': out.append(p); continue
         n = p.count('=='); piece_hl = hl or n > 0
@@ -341,9 +342,15 @@ def _rebalance(parts, hl0=False):
         if was_bd and nb % 2 == 1: q = '**' + q                  # 앞 조각에서 열린 굵게를 이 조각에서 닫음
         elif not was_bd and nb % 2 == 1: q = q + '**'           # 이 조각에서 열고 다음 조각으로 넘어감
         elif was_bd and nb == 0: q = '**' + q + '**'            # 조각 전체가 굵게 안
-        q = ('{r:' * rs) + q
-        rs = max(0, q.count('{r:') - q.count('}'))
-        q = q + ('}' * rs)
+        q = ''.join(rs) + q                                     # 12-15 {r:}뿐 아니라 {n:}·{u:}·{e:}도 — 조각을 넘는 표시는 조각마다 닫고 다음 조각에서 다시 엶(끝 '}'가 글자로 남던 것)
+        st = []
+        for m_ in _MKTOK.finditer(q):
+            if m_.group(0) == '}':
+                if st: st.pop()
+            else: st.append(m_.group(0))
+        rs = list(st)
+        while st and q.rstrip().endswith(st[-1]): q = q.rstrip()[:-len(st[-1])].rstrip(); st.pop()   # 조각 끝이 막 연 표시뿐이면(내용 없음) 그 표시는 떼고 다음 조각에서 엶
+        q = q + ('}' * len(st))
         if piece_hl and q:                                      # 형광으로 감쌀 때 기출·인용 버튼 표시는 밖으로(짝이 끊기지 않게)
             toks = ' '.join(CITE.findall(q)); core = CITE.sub('', q).strip()
             q = ('==' + core + '==' if core else '') + (' ' + toks if toks else '')
