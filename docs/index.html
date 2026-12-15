@@ -3,7 +3,7 @@
 <title>JBL 허브 · 3학년 4쿼터</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="JBL 허브"><meta name="theme-color" content="#FFFFFF"><link rel="apple-touch-icon" href="icon-192.png">
 <script>window.__RK_LOADED=true;/* 예전 HUB로 열어도 도구가 이중으로 뜨지 않게 함 — 이 파일은 도구를 내장 */
-window.__JBLQ=[];window.JBLHUB={build:"20da4dae",register:function(p){__JBLQ.push(['p',p]);},images:function(i,o,c){__JBLQ.push(['i',i,o,c]);},legacy:function(i,o){__JBLQ.push(['l',i,o]);}};</script>
+window.__JBLQ=[];window.JBLHUB={build:"4ee79937",register:function(p){__JBLQ.push(['p',p]);},images:function(i,o,c){__JBLQ.push(['i',i,o,c]);},legacy:function(i,o){__JBLQ.push(['l',i,o]);}};</script>
 
 <style>
 :root{--paper:#F4F1ED;--card:#FFFFFF;--ink:#1A1815;--sub:#706C65;--line:#E0DCD7;--hero1:#0F4B4A;--hero2:var(--hero1);--acc:#0F5C5A;--accbg:#F1EEEA;--accb:#D8D4CE;--acct:#393734;
@@ -1931,7 +1931,7 @@ details.ab.more .amg{margin:2px 0 0}details.ab.more .amg+.amg{margin-top:10px;pa
 details.ab.more .amgh{font-size:12px;font-weight:800;letter-spacing:.03em;color:var(--sub);margin:0 0 3px}
 details.ab.more .amg>ul{margin:2px 0;padding-left:20px}details.ab.more .amg>ul>li{margin:5px 0}
 /* 12-15 해설 디벨롭: 변형 대비 줄 머리(소절 머리와 같은 말)는 숨김 · 묻는 꼴 굵게 · 요점·주변부의 근거 줄은 강의 이름을 첫 줄에만(쪽 칩은 줄마다) */
-.amg-v .vdup{display:none}.amg-v .vq{font-weight:700}.amg-v .kp{padding-left:14px;text-indent:-14px}.amg-v .kp::before{content:"▸";display:inline-block;width:14px;text-indent:0;color:#9A958C;font-size:11px}
+.amg-v .vdup{display:none}.amg-v .vq{font-weight:700}.amg-v .kp{padding-left:16px!important;text-indent:-14px!important}.amg-v .kp>*{text-indent:0}.amg-v .kp::before{content:"▸";display:inline-block;width:14px;text-indent:0;color:#9A958C;font-size:11px}
 .ab.key1 li+li .cites.cz .czk,.ab.more li+li .cites.cz .czk,.ab.more .amg+.amg .cites.cz .czk{display:none}
 details.ab.more .amg-n>ul>li::marker{color:#9484C9}details.ab.more .amg-v>ul>li::marker{color:#B3261E}
 
@@ -2787,7 +2787,7 @@ function toastErr(it){const w=$('#toasterr');if(!w)return;if(it.id){const o=docu
 /* build4가 docs/packs에 있는 팩 목록으로 바꿔 넣음 — 없는 팩은 불러오지 않음(404 방지) · null이면 전부 시도 */
 const READY=["OMS2", "CONS4", "IMPL4", "ANAT4", "HINS", "GERI4", "PHARM4", "RAD", "OPATH", "ESTH4"];
 /* 판 — HUB_BUILD(허브 코드 지문)는 모든 팩의 p.build와 같아야 함. PV = 팩 내용 지문(?v= 캐시 무효화 · F5) */
-const HUB_BUILD="20da4dae",PV={"OMS2": "787dda5c", "CONS4": "21ede815", "IMPL4": "9c9c7c1e", "ANAT4": "8d16771c", "HINS": "affb1ce1", "GERI4": "dae7402a", "PHARM4": "84e792f1", "RAD": "7224b7f7", "OPATH": "af5821bb", "ESTH4": "6a9a33d9"},PSZ={"OMS2": 4.5, "CONS4": 4.6, "IMPL4": 4.5, "ANAT4": 2.9, "HINS": 10.9, "GERI4": 4.2, "PHARM4": 8.3, "RAD": 9.9, "OPATH": 8.5, "ESTH4": 5.5};   /* PSZ = 팩 크기(MB, 첫 방문 진행 표시) */let STALE=false;
+const HUB_BUILD="4ee79937",PV={"OMS2": "cd54811b", "CONS4": "4d0de55c", "IMPL4": "05a05978", "ANAT4": "a7cc9a00", "HINS": "fa83c143", "GERI4": "d6f0c39d", "PHARM4": "890ec7b3", "RAD": "07744a7f", "OPATH": "1c104dfe", "ESTH4": "9d85941f"},PSZ={"OMS2": 4.5, "CONS4": 4.6, "IMPL4": 4.5, "ANAT4": 2.9, "HINS": 11.1, "GERI4": 4.2, "PHARM4": 8.3, "RAD": 9.9, "OPATH": 8.5, "ESTH4": 5.5};   /* PSZ = 팩 크기(MB, 첫 방문 진행 표시) */let STALE=false;
 const SUBJECTS=QC.subjects;   /* ux3 G3 셋째 값 = 짧은 이름(메뉴·홈 표·달력) */
 const PACKS={},IMGS={},imgWait={},LOADED={},IMGCH={},IMGNET={},IMGUSE=[];   /* 11-11 W3 IMGCH 묶음 → 그 묶음이 넣은 키 · IMGNET 네트워크로 받은 묶음(다시 받을 수 있는 것만 비움) · IMGUSE 최근에 쓴 강의 묶음(앞이 최근) */let CUR={s:null,d:null,t:null},MK={ok:{},ng:{},bm:{}};
 /* 채점 기록 mk.<S> = {ok:{id:1}, ng:{…}, bm:{…}} — 옛 형식({ok,ng}만)·깨진 값도 안전하게 */
