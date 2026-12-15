@@ -739,7 +739,7 @@ def mgroups(M):
     return ''.join(f'<div class="amg amg-{k}"><div class="amgh noann">{t}</div>' + (vq_html if k == 'v' else (lambda z: z))(bul_ul([y for x in G[k] for y in aitem_lis(x, 'M')])) + '</div>' for k, t in used)
 def vq_html(h):
     """12-15 변형 대비 줄(화면만 · 글자 그대로): 소절 머리가 이미 '🔁 변형 대비·함정'이라 줄 머리 '변형 대비:'는 숨김(.vdup) · '묻는 꼴 → 답' 조각은 묻는 꼴을 굵게(.vq)"""
-    h = h.replace('<div class="klead">변형 대비:</div>', '<div class="klead vdup">변형 대비:</div>').replace('<b class="lbl">변형 대비:</b>', '<b class="lbl vdup">변형 대비:</b>')
+    h = h.replace('<div class="klead">변형 대비:</div>', '<div class="klead vdup">변형 대비:</div>').replace('<div class="klead">변형 대비</div>', '<div class="klead vdup">변형 대비</div>').replace('<b class="lbl">변형 대비:</b>', '<b class="lbl vdup">변형 대비:</b>')   # 짧은 줄은 머리 '변형 대비'(콜론 없음) + 점 목록으로 나옴 — 그 꼴도
     def one(m):
         body = m.group(2); i = body.find(' → ')
         if i <= 0: return m.group(0)
@@ -747,6 +747,7 @@ def vq_html(h):
         if pre.count('<span') != pre.count('</span>') or '<div' in pre or '<button' in pre or len(re.sub(r'<[^>]+>', '', pre)) > 70: return m.group(0)
         return m.group(1) + '<span class="vq">' + pre + '</span>' + body[i:]
     h = re.sub(r'(<div class="kp">)(.*?)(?=</div>)', one, h, flags=re.S)
+    h = re.sub(r'(<li>)((?:(?!<li|<ul|</li>).)*?)(?=</li>)', one, h, flags=re.S)   # 점 목록(ul.klist > li) 꼴의 조각도 묻는 꼴 굵게
     h = re.sub(r'(<b class="lbl vdup">변형 대비:</b> )(.*?)(?=<div class="cites|</li>)', one, h, flags=re.S)
     return h
 ANS_REFONLY = re.compile(r'\(?\s*(?:해설|해답|아래|위)?\s*(?:참조|참고)\s*\)?\s*\.?')
