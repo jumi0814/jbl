@@ -31,6 +31,7 @@ def arts(t):
         mj = re.search(r'<div class="ab jbans[^"]*"[^>]*>', an); j = mj.start() if mj else -1; k2 = an.find('<div class="ab ', j + 10) if j >= 0 else -1; an = an[j:k2] if j >= 0 and k2 > j else (an[j:] if j >= 0 else '')   # 12-11 답 칸 가운데 **JB 답 상자(.ab.jbans)** 만 견줌 — 해설(🎯·🔎)·📖 정리본 블록은 원고가 바뀌면 달라지는 것이 정상(영상 X04: 26 새 강의 카드에 이어지며 📖 블록이 더해져 거짓 ✗)
         tx = lambda h: re.sub(r'\s+', '', html.unescape(re.sub(r'<[^>]+>', '', h)))
         q = re.sub(r'<div class="qhead">.*?</div>', '', q, count=1, flags=re.S)   # 유형 배지(머리)는 이번에 바뀜 — 문제 글만
+        q = re.sub(r'<div class="acts">.*$', '', q, count=1, flags=re.S)   # 12-15 단추 줄(답 보기·해설 더 — 단추 글이 바뀌면 문제 글이 달라진 것으로 보여 비교 대상이 0이 됨)은 빼고 문제 글만
         out[('pc' if 'class="pc' in a[:60] else 'qc') + ':' + m.group(1)] = (tx(q), tx(an), re.search(r'data-fmt="(\w*)"', a))
     return out
 sh = {}; same = tot = 0; diff = []
