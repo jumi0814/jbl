@@ -6,7 +6,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import jblpaths 
 a = sys.argv[1:]
 def opt(n, d):
     return a[a.index(n) + 1] if n in a else d
-SKIP = set(x for x in opt('--skip', '').split(',') if x); CAP = float(opt('--cap', '27')); BIG = float(opt('--big', '34'))
+SKIP = set(x for x in opt('--skip', '').split(',') if x); CAP = float(opt('--cap', '28')); BIG = float(opt('--big', '34'))
 units = []
 for SID in J.sids():
     f = os.path.join(J.ROOT, 'work', SID, 'kx', 'units.json')
@@ -17,7 +17,7 @@ for SID in J.sids():
         if r['w'] > BIG:
             ids = re.findall(r'^- (\S+) \|', open(os.path.join(J.ROOT, 'work', SID, 'kx', r['k'] + '_jobs.md'), encoding='utf-8').read(), flags=re.M)
             h = (len(ids) + 1) // 2
-            units.append({'sid': SID, 'keys': [r['k']], 'w': r['w'], 'chunks': [f"앞 토막 — JB 문항 {ids[0]}~{ids[h - 1]}({h}문항 · jobs.md 차례) + 예상문제 목록의 앞 절반(뒤 토막 담당이 나머지를 이어서 함 — 같은 파일)", f"뒤 토막 — JB 문항 {ids[h]}~{ids[-1]}({len(ids) - h}문항) + 예상문제 목록의 뒤 절반(앞 토막이 쓴 글은 그대로 두고 꼴을 맞춤)"]})
+            units.append({'sid': SID, 'keys': [r['k']], 'w': r['w'], 'chunks': [f"앞 토막 — JB 문항 {ids[0]}~{ids[h - 1]}({h}문항 · jobs.md 차례) + 예상문제는 '물려받는 기출'이 내 토막 문항인 것만(뒤 토막 기출을 물려받는 예상은 보고에 'aid → 기출 id'로 넘김 · '물려받는 기출: 없음'은 뒤 토막 몫 — 같은 파일)", f"뒤 토막 — JB 문항 {ids[h]}~{ids[-1]}({len(ids) - h}문항) + 예상문제는 '물려받는 기출'이 내 토막 문항인 것과 '없음' 전부 + 앞 토막이 넘긴 예상이 내 핵심 정리와 맞는지(앞 토막이 쓴 글은 그대로 두고 꼴을 맞춤)"]})
             continue
         for b_ in bins:
             if b_['w'] + r['w'] <= CAP: b_['keys'].append(r['k']); b_['w'] = round(b_['w'] + r['w'], 1); break

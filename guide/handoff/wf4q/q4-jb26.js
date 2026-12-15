@@ -116,7 +116,7 @@ ${sub(s)} J 담당(새 JB 판 통합) — guide/handoff/JB26_BRIEF.md 1~8을 JB2
 먼저: guide/handoff/trend4q/${s.sid}_R_JB.md(이 과목 JB를 처음 넣을 때 보고 — 판 구조·id 꼴·parse 방식) · guide/과목노트_${s.sid}.md · tools/${s.dir}/parse_*.py·assemble.py·subject.py · work/${s.sid}/jb26/base/lects.txt(자리 표시 강의) · work/${s.sid}/jb26/M_prep.md.
 26판은 전 쪽을 그림(work/jb/${s.sid}_2026/N.jpeg)으로 직접 보고 글(N.txt)과 맞춤 — 글층이 표·그림·기호를 잃는 쪽이 많음.
 쓸 것: tools/${s.dir}/{parse_*.py, assemble.py, subject.py, annot.txt, tables.txt, lec_*.txt(자리 표시 강의 제외), jb_lock.json(build4가 씀)} · 보고 work/${s.sid}/jb26/R_JB26.md(JB26_BRIEF '보고' 꼴 + '자리 표시 강의 몫' 표 + '그림 문항 표' + '앞면 바뀐 카드(답 바뀜·문제 꼴 바뀜) 표' + '사용자 확인').
-끝 검사(직접): JB26_BRIEF 8 전부 + JB26_4Q_BRIEF 2·3·6 — 기존 판 블록 동일 ✓ · LEDGER 미연결 0 · '새로 잠금 k' = 새 문항 수 · lock_errors 0 · check_years 새 0 · check_eyears 0 · check_lec ✗0 · check_breaks_jb 새 0 · link_audit ✗0 · check_yearprof 0 · check_25only 0 · 앞면 바뀐 카드 annot 손질.`, `J:${s.sid}`, 'J')
+끝 검사(직접): kx_check <SID> --tools --all --nobase ✗0(새 문항 K·M = KX_BRIEF 2절 꼴) · JB26_BRIEF 8 전부 + JB26_4Q_BRIEF 2·3·6 — 기존 판 블록 동일 ✓ · LEDGER 미연결 0 · '새로 잠금 k' = 새 문항 수 · lock_errors 0 · check_years 새 0 · check_eyears 0 · check_lec ✗0 · check_breaks_jb 새 0 · link_audit ✗0 · check_yearprof 0 · check_25only 0 · 앞면 바뀐 카드 annot 손질.`, `J:${s.sid}`, 'J')
   await check(s, 'J', 'J')
 
   await worker(s, `${HW}

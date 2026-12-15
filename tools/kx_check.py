@@ -1,12 +1,12 @@
 """해설 디벨롭(KX — guide/handoff/KX_BRIEF.md) 검사: annot K·M 새 기준 · A·N·머리 줄 불변 · 예상 해설 블록(pexp).
-  .venv/bin/python tools/kx_check.py <SID> [KEY…] [--tools] [--all]
+  .venv/bin/python tools/kx_check.py <SID> [KEY…] [--tools] [--all] [--nobase]
   annot는 work/<SID>/parts/annot_<KEY>.txt가 있으면 그것(담당이 고치는 조각), --tools면 tools/<sid>/annot.txt.
   KEY를 안 주면 KX를 마친 강의만(K에 '핵심 정리:' 줄이 하나라도 있는 강의) · --all = 모든 강의.
 ✗ = 고쳐야 함 · △ = 까닭이 맞으면 둠."""
 import os, sys, re, html
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import jblpaths as J
 args = [a for a in sys.argv[1:] if not a.startswith('--')]; SID = args[0].upper(); sid = SID.lower(); KEYS = [a.upper() for a in args[1:]]
-USE_TOOLS = '--tools' in sys.argv; ALL = '--all' in sys.argv
+USE_TOOLS = '--tools' in sys.argv; ALL = '--all' in sys.argv; NOBASE = '--nobase' in sys.argv   # --nobase = 기준본(annot_before)과 견주지 않음 — KX 회차 밖(새 강의·새 JB 판·full_check)
 ROOT = J.ROOT; KX = os.path.join(ROOT, 'work', SID, 'kx'); PARTS = os.path.join(ROOT, 'work', SID, 'parts')
 def blocks(t):
     out = []; cur = None
@@ -26,7 +26,7 @@ for b in tools_blocks: bykey.setdefault(attr(b['head'], 'lec').split(':')[0], []
 keys = KEYS or sorted(k for k in bykey if k)
 before = {}
 bp = os.path.join(KX, 'annot_before.txt')
-if os.path.exists(bp): before = {b['id']: b for b in blocks(open(bp, encoding='utf-8').read())}
+if os.path.exists(bp) and not NOBASE: before = {b['id']: b for b in blocks(open(bp, encoding='utf-8').read())}
 P = None
 try: P = J._load_js(os.path.join(ROOT, 'docs', 'packs', SID + '.js'))
 except Exception: pass
@@ -69,6 +69,7 @@ for k in keys:
         for l in K + M:
             n = len(plain(l))
             if n > 520: X(f"{b['id']}: {l[:22]}… {n}자(한 줄 450자 안 — 520 넘음)")
+            elif n > 470: W(f"{b['id']}: {l[:22]}… {n}자(450자 안팎이 기준 — 줄이거나 '같은 단원' 줄로)")
             if re.search(r'[★☆]', l): X(f"{b['id']}: ★·☆")
         for l in core:
             pl = plain(l)

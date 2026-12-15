@@ -35,7 +35,7 @@ for L in P['lect']:
             m = re.search(r'<div class="qtext[^"]*">(.*?)</div>\s*(?:<details class="srcd"|<div class="acts")', q, flags=re.S); sh = txt(m.group(1))[:110] if m else ''
         nk = sum(1 for l in b['lines'] if l.startswith('K:')); nm = sum(1 for l in b['lines'] if l.startswith('M:'))
         out.append(f"- {b['id']} | v={attr(b, 'v')} | lec={attr(b, 'lec')} | 지금 K {nk}줄 · M {nm}줄 | {sh}")
-    out += ['', f'## 예상문제 {len(pr)}(활성 — 문제·답은 tools/{sid}/pred.txt · 고치지 않음)', '물려받는 기출 = b= 중 이 강의 문항의 첫 번째(빌드가 그 기출의 핵심 정리·변형 대비를 예상 카드에 붙임) · "없음"이면 pexp 블록을 써야 붙음', '']
+    out += ['', f'## 예상문제 {len(pr)}(활성 — 문제·답은 tools/{sid}/pred.txt · 고치지 않음)', '물려받는 기출 = b= 중 이 강의 문항의 첫 번째(빌드는 그중 K에 "핵심 정리:" 줄이 있는 첫 문항의 핵심 정리·변형 대비를 예상 카드에 붙임 — 맨 앞 기출에 핵심 정리를 못 쓰면 그다음 기출로 넘어감) · "없음"이면 pexp 블록을 써야 붙음', '']
     nob = 0
     for x in pr:
         inh = next((b_ for b_ in (x.get('b') or []) if b_ in jbof.get(k, []) and b_ in annot_ids), '')
