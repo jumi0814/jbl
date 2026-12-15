@@ -909,7 +909,7 @@ def qcard(q, idx):
 
 # ---- 주석(A/M/N) 안의 인용 쪽도 이미지 대상에 포함
 for q in Q:
-    for x in [y if isinstance(y, str) else y[2] for y in q['A']] + q['M'] + q['N']:
+    for x in [y if isinstance(y, str) else y[2] for y in q['A']] + q['M'] + q['N'] + list(q.get('K') or []):   # 12-15 K(요점)만 인용한 쪽도 그림 대상(KX 핵심 정리 줄 — verify '그림 파일 목록에 없음')
         for m in re.finditer(r'data-k="([A-Z0-9]+)" data-p="(\d+)"', x): ctx['cited'].add((m.group(1), int(m.group(2))))
 
 def bullet(kind, text):
