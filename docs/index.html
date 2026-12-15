@@ -3,7 +3,7 @@
 <title>JBL 허브 · 3학년 4쿼터</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="JBL 허브"><meta name="theme-color" content="#FFFFFF"><link rel="apple-touch-icon" href="icon-192.png">
 <script>window.__RK_LOADED=true;/* 예전 HUB로 열어도 도구가 이중으로 뜨지 않게 함 — 이 파일은 도구를 내장 */
-window.__JBLQ=[];window.JBLHUB={build:"c1a800e2",register:function(p){__JBLQ.push(['p',p]);},images:function(i,o,c){__JBLQ.push(['i',i,o,c]);},legacy:function(i,o){__JBLQ.push(['l',i,o]);}};</script>
+window.__JBLQ=[];window.JBLHUB={build:"20da4dae",register:function(p){__JBLQ.push(['p',p]);},images:function(i,o,c){__JBLQ.push(['i',i,o,c]);},legacy:function(i,o){__JBLQ.push(['l',i,o]);}};</script>
 
 <style>
 :root{--paper:#F4F1ED;--card:#FFFFFF;--ink:#1A1815;--sub:#706C65;--line:#E0DCD7;--hero1:#0F4B4A;--hero2:var(--hero1);--acc:#0F5C5A;--accbg:#F1EEEA;--accb:#D8D4CE;--acct:#393734;
@@ -862,7 +862,7 @@ body.jbone .qc.pvh.mk-ok,body.jbone .qc.pvh.mk-ng{box-shadow:0 1px 2px rgba(60,4
 .qc:not(.open) .deepb{display:none}.deepb .d2{display:none}.qc.deep .deepb .d1{display:none}.qc.deep .deepb .d2{display:inline}.deepb small{color:var(--sub);font-weight:500}
 .qc.deep .a1k{display:none}
 .qc.open:not(.deep) .jbans:not(.excore) .exw,.qc.open:not(.deep) .jbans:not(.excore) .exmore{display:none}
-.qc.open:not(.deep) .ans>details.ab.chk,.qc.open:not(.deep) .ans>details.ab.more,.qc.open:not(.deep) .ans>section.ab.chk,.qc.open:not(.deep) .ans>details.oth,.qc.open:not(.deep) .ans>.acts2{display:none}
+.qc.open:not(.deep) .ans>details.ab.chk,.qc.open:not(.deep) .ans>section.ab.chk,.qc.open:not(.deep) .ans>details.oth,.qc.open:not(.deep) .ans>.acts2{display:none}
 .qc.deep .jbans .exw.clamp{max-height:none}.qc.deep .jbans .exw.clamp::after,.qc.deep .jbans .exmore{display:none}
 details.ab.chk>h5,details.ab.more>h5{display:none}
 details.ab.chk>summary,details.ab.more>summary{cursor:pointer;list-style:none;font-size:11.5px;letter-spacing:.07em;color:var(--sub);font-weight:800;margin-bottom:4px;min-height:24px;display:flex;align-items:center;gap:6px}
@@ -1930,6 +1930,9 @@ details.ab.chk .note{margin-top:6px}details.ab.chk .note.yr{font-size:13px;color
 details.ab.more .amg{margin:2px 0 0}details.ab.more .amg+.amg{margin-top:10px;padding-top:8px;border-top:1px solid var(--line2,#E9E5DF)}
 details.ab.more .amgh{font-size:12px;font-weight:800;letter-spacing:.03em;color:var(--sub);margin:0 0 3px}
 details.ab.more .amg>ul{margin:2px 0;padding-left:20px}details.ab.more .amg>ul>li{margin:5px 0}
+/* 12-15 해설 디벨롭: 변형 대비 줄 머리(소절 머리와 같은 말)는 숨김 · 묻는 꼴 굵게 · 요점·주변부의 근거 줄은 강의 이름을 첫 줄에만(쪽 칩은 줄마다) */
+.amg-v .vdup{display:none}.amg-v .vq{font-weight:700}.amg-v .kp{padding-left:14px;text-indent:-14px}.amg-v .kp::before{content:"▸";display:inline-block;width:14px;text-indent:0;color:#9A958C;font-size:11px}
+.ab.key1 li+li .cites.cz .czk,.ab.more li+li .cites.cz .czk,.ab.more .amg+.amg .cites.cz .czk{display:none}
 details.ab.more .amg-n>ul>li::marker{color:#9484C9}details.ab.more .amg-v>ul>li::marker{color:#B3261E}
 
 /* 10-05 사용자 '숫자를 일괄적으로 동그라미 1로 넘버링을 하고 적절한 들여쓰기도 없으니' — 하위 항목(원고 '  - ' → .li.l2)·머리말 아래 안쪽 번호 목록 들여쓰기 */
@@ -2736,7 +2739,7 @@ details.lhfold>summary .arw{margin-left:4px}details.lhfold .lhr.off .lhn{text-de
 <tr><th>🗂 정리표</th><td>맨 위 <b>📋 전체정리표</b> = 강의 전체를 의미 축으로 한 표(처음엔 첫 표가 펼쳐져 있음 · 칩으로 다른 표 · 접으면 강의마다 기억 · 아이패드 세로에서 화면보다 넓은 표는 카드형 — 항목 → ⭐ 시험 → 나머지 열, 칸마다 열 이름) · 아래 카드별 표: 보기 <b>[요약]</b>(기본 — 세부는 소제목마다 시험 핵심어 한 줄, ‘세부 ▸’로 그 자리 펼침 · ⚡ 암기는 전부) · <b>[자세히]</b>(세부 전부) · 주제 [모든 주제][기출 나온 주제][2회↑만] · 묶음(①②…) · ⭐ 시험 칸 = 연도 칩 + 문제(2줄) + → 답(3줄 — 답은 늘 보임, 누르면 펼침 · 4문항부터 ‘+n문항 ▸’) · ‘—’ = 해당 없음 · 주제 칸 연도 칩 = 기출로 · 왼쪽 굵은 선 = 2회↑, 얇은 선 = 1회, 회색 번호 = 미출제 · <b>J/K</b> 다음/이전 행(왼쪽 메뉴 카드 목차도 그 행으로) · 아이패드 세로는 카드형(세부는 ‘세부 n줄 ▸’) · 좁은 칸의 영어는 ‘(’ 앞·‘→’·‘/’ 뒤에서 줄이 바뀌고, 칸보다 긴 낱말만 하이픈(-)으로 나눔</td></tr>
 <tr><th>👁 열 가리기</th><td>정리표·비교표·기출 한눈표의 열 머리 👁 = 그 열을 덮개로 가리고 떠올리기(저장형 빈칸이 아니라 보기 상태 — 표시는 그대로) · 칸을 누르면 그 칸만 열리고 다시 누르면 닫힘 · 표 위 [가린 열 n개 — 모두 열기] · 가린 열은 새로고침 뒤에도 유지(연 칸은 다시 가려짐) · 아이패드 세로 카드형은 칸 이름 칩(⚡ 암기 👁·⭐ 시험 👁…)을 누르면 그 칸을 모든 주제에서 가림 — 잘못 눌렀으면 알림의 [되돌리기] · 가린 칸은 내용 높이를 차지하지 않음(한 화면에 여러 문항)</td></tr>
 <tr><th>📊 비교표 · 📝 한눈표</th><td><b>과목 비교표</b>: 강의별로 묶음 · 위 목차 칩(강의 → 표 제목 → 그 표로) · [기출 연결 표만] · 표 제목 옆 ‘기출 n’ · 넓은 표만 가로 스크롤(첫 열 고정), 나머지는 머리행이 위에 붙음 · <b>기출 한눈표</b>: 위 막대 = 강의 칩(n문항) · 2회↑만 · ✗ 틀린 것만 · 안 푼 것만 · [답 가리기](기억) · 행 왼쪽 점 = 채점(초록 맞음·빨강 틀림·회색 안 푼 것)과 ✓ ✗ ★(JB 문제와 같은 기록) · 문제 본문 ‘…▸’ 펼침 · 📖 카드 · <b>J/K</b> 다음/이전 문항(예상문제도 J/K)</td></tr>
-<tr><th>JB 답 두 단계</th><td>[답 보기]·Space 한 번 = <b>1단계</b>: JB 답 핵심(‘답:’ 줄) + <b>정답 보기</b>(답이 보기 번호뿐이면 문제의 그 보기 줄이 초록으로 — ‘✓ 정답’, 부정 발문(틀린 것을 고르시오)이면 ‘✓ 정답 · 틀린 설명’ — 초록은 늘 ‘이 문제의 정답’ — 답 아래 ‘정답 보기 2) …’ 한 줄) + 대조 첫 항목의 ‘정답 …’ 한 줄 + 📖 ⚡ 첫 줄 · <b>[해설 더 ▾]</b>·Space 한 번 더 = <b>2단계</b>: 해설 전체·🔎 강의자료 대조·🧭 주변부·다른 판본(대조·주변부는 머리를 눌러 접고 펼 수 있음) · 한 번 더 = 닫기 · [해설 더 ▾]/[해설 접기 ▴]를 누르면 그 선호를 기억(다음부터 열 때 바로 2단계) · 카드 앞면은 연도·짤/탈·교수·📖 + 문제만 — 출처 줄·연도 표기 근거·관련 문항은 답 끝 ‘출처·연도 근거’ ▸ · 대조 칩(✓ 대조·부분 일치 등)도 답을 연 뒤에</td></tr>
+<tr><th>JB 답 두 단계</th><td>[답 보기]·Space 한 번 = <b>1단계</b>: JB 답 핵심(‘답:’ 줄) + <b>정답 보기</b>(답이 보기 번호뿐이면 문제의 그 보기 줄이 초록으로 — ‘✓ 정답’, 부정 발문(틀린 것을 고르시오)이면 ‘✓ 정답 · 틀린 설명’ — 초록은 늘 ‘이 문제의 정답’ — 답 아래 ‘정답 보기 2) …’ 한 줄) + 🎯 요점 + 🧭 주변부 확장(변형 대비) + 📖 ⚡ 첫 줄 · <b>[해설 더 ▾]</b>·Space 한 번 더 = <b>2단계</b>: 해설 전체·🔎 강의자료 대조·다른 판본(대조·주변부는 머리를 눌러 접고 펼 수 있음) · 한 번 더 = 닫기 · [해설 더 ▾]/[해설 접기 ▴]를 누르면 그 선호를 기억(다음부터 열 때 바로 2단계) · 카드 앞면은 연도·짤/탈·교수·📖 + 문제만 — 출처 줄·연도 표기 근거·관련 문항은 답 끝 ‘출처·연도 근거’ ▸ · 대조 칩(✓ 대조·부분 일치 등)도 답을 연 뒤에</td></tr>
 <tr><th>JB 목록 키보드</th><td>목록에서도 화면 위 30% 선에 걸친 카드가 <b>지금 카드</b>(왼쪽 옅은 선) — <b>J/K</b> 다음/이전 문항을 막대 아래로 · <b>Space</b> 그 카드 답(1단계 → 2단계 → 닫기) · <b>O/X</b> 맞음/틀림(다시 누르면 해제) · <b>S</b> ★ · 맨 위에서처럼 지금 카드가 없으면 첫 J·Space·O·X·S = 선 아래 첫 문항 · 카드 머리 회색 칩 ‘12/157’ = 지금 보이는 순서의 순번(JB 원래 번호는 제목에 그대로) · 스크롤해서 막대가 위에 붙으면 오른쪽 <b>지금 23/157</b> — 누르고 번호를 넣으면 그 문항으로 · 필터 버튼의 숫자 = 지금 교수·강의·연도 범위에서 안 푼 것·틀린 것·★ 개수</td></tr>
 <tr><th>압축 목록·인쇄</th><td>필터 막대 둘째 줄 <b>⋯</b> — <b>☰ 압축 목록 보기</b>(문제 한 줄 + 답 한 줄 + 출제 연도 · 누르면 그 카드 펼침, 머리를 누르면 다시 한 줄 · 선호 기억) · <b>🖨 압축 인쇄</b>(문제·보기 + JB 답 핵심·정답 보기, 두 단 — 대조·주변부 빼고) · <b>🖨 시험지</b>(답 없이 두 단) — 모두 지금 필터·순서 그대로 · 일반 인쇄(⌘P)는 해설·대조·주변부까지 잘리지 않게</td></tr>
 <tr><th>한 장씩 풀기</th><td>아래 풀이 막대 [◀][답 보기][✗ 틀림][✓ 맞음][★][▶] + 🖍 ▣(형광펜·빈칸) · 키 ←/→(Enter = 다음), Space 답(1단계 → 2단계 → 닫기), O 맞음 · X 틀림(누르면 그 상태로 — 해제는 카드의 버튼), <b>S ★</b>, H 형광펜 · B 빈칸 · 손가락 좌우 스와이프로 넘기기(<b>애플펜슬로 가로로 그어도 넘어가지 않음</b> — 펜슬은 칠하기 전용) · <b>카드를 위로 쓸기 = 답 보기</b> · ‘자동 넘김’이 켜져 있으면 <b>✓는 0.25초 뒤 다음 문제, ✗는 답을 펼치고 머묾</b>(‘틀려도 넘김’을 켜면 ✗도 넘김) · 한 장씩 동안 위 막대는 한 줄(글자를 줄여 ‘안 푼 63’·‘🔁 5’ · 아이패드 세로는 교수·연도·정렬을 필터 ▾ 안으로 — 고른 값은 막대에 남음 · 오른쪽 ‘회차 68 고정 ↻’ = 확인 뒤 지금 필터로 새 회차 · <b>[한 장씩 끝]</b>)·hero 숨김·도구 막대는 ✎ 하나(누르면 이 탭 동안 펼침 · ✎ 자리는 비워 둠) · <b>답을 열기 전에는 지난 채점(✗ 채움·‘✗2’ 칩)을 숨김</b> — 떠올린 뒤 답을 열면 보임(필터 ▾ 안 ‘답을 열기 전엔 이전 채점 숨기기’로 끄기) · ‘미복원’ 문항(문제가 복원되지 않음)은 회차·안 푼 것에서 빠짐 · 한 장씩을 켜면 ‘답 모두 펼치기’는 꺼짐 · 마지막 다음은 회차 요약([이번 회차 틀린 것 n 다시][전체 틀린 것 n][안 푼 것 n][처음부터]) · 카드 머리의 ‘✗2 ✓1’은 최근 채점 기록</td></tr>
@@ -2784,7 +2787,7 @@ function toastErr(it){const w=$('#toasterr');if(!w)return;if(it.id){const o=docu
 /* build4가 docs/packs에 있는 팩 목록으로 바꿔 넣음 — 없는 팩은 불러오지 않음(404 방지) · null이면 전부 시도 */
 const READY=["OMS2", "CONS4", "IMPL4", "ANAT4", "HINS", "GERI4", "PHARM4", "RAD", "OPATH", "ESTH4"];
 /* 판 — HUB_BUILD(허브 코드 지문)는 모든 팩의 p.build와 같아야 함. PV = 팩 내용 지문(?v= 캐시 무효화 · F5) */
-const HUB_BUILD="c1a800e2",PV={"OMS2": "c0c8e385", "CONS4": "64d630cd", "IMPL4": "4ea976b6", "ANAT4": "67742dbb", "HINS": "58bad9a1", "GERI4": "bb182785", "PHARM4": "486bad09", "RAD": "5402b5fb", "OPATH": "89774803", "ESTH4": "f8791d0f"},PSZ={"OMS2": 4.5, "CONS4": 4.6, "IMPL4": 4.5, "ANAT4": 2.9, "HINS": 10.9, "GERI4": 4.2, "PHARM4": 8.3, "RAD": 9.9, "OPATH": 8.5, "ESTH4": 5.5};   /* PSZ = 팩 크기(MB, 첫 방문 진행 표시) */let STALE=false;
+const HUB_BUILD="20da4dae",PV={"OMS2": "787dda5c", "CONS4": "21ede815", "IMPL4": "9c9c7c1e", "ANAT4": "8d16771c", "HINS": "affb1ce1", "GERI4": "dae7402a", "PHARM4": "84e792f1", "RAD": "7224b7f7", "OPATH": "af5821bb", "ESTH4": "6a9a33d9"},PSZ={"OMS2": 4.5, "CONS4": 4.6, "IMPL4": 4.5, "ANAT4": 2.9, "HINS": 10.9, "GERI4": 4.2, "PHARM4": 8.3, "RAD": 9.9, "OPATH": 8.5, "ESTH4": 5.5};   /* PSZ = 팩 크기(MB, 첫 방문 진행 표시) */let STALE=false;
 const SUBJECTS=QC.subjects;   /* ux3 G3 셋째 값 = 짧은 이름(메뉴·홈 표·달력) */
 const PACKS={},IMGS={},imgWait={},LOADED={},IMGCH={},IMGNET={},IMGUSE=[];   /* 11-11 W3 IMGCH 묶음 → 그 묶음이 넣은 키 · IMGNET 네트워크로 받은 묶음(다시 받을 수 있는 것만 비움) · IMGUSE 최근에 쓴 강의 묶음(앞이 최근) */let CUR={s:null,d:null,t:null},MK={ok:{},ng:{},bm:{}};
 /* 채점 기록 mk.<S> = {ok:{id:1}, ng:{…}, bm:{…}} — 옛 형식({ok,ng}만)·깨진 값도 안전하게 */
@@ -6212,7 +6215,7 @@ addEventListener('storage',e=>{if(e.key===NS+'mk.'+CUR.s&&VIEW==='doc'&&CUR.d===
    F02 답 두 단계: .open = 1단계(JB 답 핵심·정답 보기·대조 첫 항목의 '정답 …' 한 줄·📖 ⚡ 첫 줄) · .open.deep = 2단계(해설 전체·🔎 대조·🧭 주변부·다른 판본)
        카드 [답 보기] = 열기/닫기(LS jbdeep=1이면 열 때 바로 2단계) · [해설 더 ▾] = 2단계 토글(선호를 jbdeep에 저장) · Space(한 장씩·목록의 지금 카드) = 1단계 → 2단계 → 닫기 */
 function qDeep(c,on){if(!c)return;c.classList.toggle('deep',!!on);if(on)$$('details.ab.chk,details.ab.more',c).forEach(d=>d.open=true);}
-function qOpen(c){if(!c)return;c.classList.add('open');if(c.classList.contains('pvh')){c.classList.remove('pvh');(JB.pvOk=JB.pvOk||new Set()).add(c.dataset.id);if(JB.one)JB.bar();}if(c.classList.contains('qc'))qDeep(c,!!LS.get('jbdeep',0));}
+function qOpen(c){if(!c)return;c.classList.add('open');c.querySelectorAll('details.ab.more').forEach(d=>{if(!d.dataset.mo){d.dataset.mo='1';d.open=true;}});/* 12-15 주변부 확장 = 답 보기(1단계)부터 펼친 채 — 사용자가 접으면 그 카드에선 그대로 */if(c.classList.contains('pvh')){c.classList.remove('pvh');(JB.pvOk=JB.pvOk||new Set()).add(c.dataset.id);if(JB.one)JB.bar();}if(c.classList.contains('qc'))qDeep(c,!!LS.get('jbdeep',0));}
 function qClose(c){if(c)c.classList.remove('open','deep');}
 function qStep(c){if(!c)return;const ac=c.querySelector('.acts:not(.acts2)');if(ac&&!qStep.in){qStep.in=1;try{keepAt(ac,()=>qStep(c));}finally{qStep.in=0;}return;}if(!c.classList.contains('open'))qOpen(c);else if(c.classList.contains('qc')&&!c.classList.contains('deep')&&c.querySelector('[data-deep]'))qDeep(c,true);else qClose(c);togLabel(c);}
 /* F06 필터 범위(교수·강의·연도·짤탈·등급·횟수·대조 — '안 푼 것' 같은 내 기록 필터와 검색어는 뺀 것) · 버튼 개수 '안 푼 것 153' */

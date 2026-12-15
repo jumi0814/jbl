@@ -719,7 +719,7 @@ def note_html(x):
     if not cites: return struct_item(x)
     body = re.sub(r'\s+([.,·)])', r'\1', re.sub(r'\s{2,}', ' ', CITE_BTN.sub(' ', x))).strip()
     return struct_item(body) + cite_row(cites)
-MKIND = (('s', '📄 같은·인접 슬라이드'), ('n', '✍ 필기'), ('v', '🔁 변형 대비·함정'), ('e', '📌 그 밖'))
+MKIND = (('v', '🔁 변형 대비·함정'), ('s', '📄 같은·인접 슬라이드'), ('n', '✍ 필기'), ('e', '📌 그 밖'))   # 12-15 변형 대비를 맨 위로(사용자 '주변부 탈대비 문제도 실질적으로')
 def _mkind(lab):
     if '필기' in lab: return 'n'
     if re.search(r'변형|함정|주의|혼동|헷갈|비교|구별', lab): return 'v'
@@ -736,7 +736,19 @@ def mgroups(M):
         G[k].append(x); prev = k
     used = [(k, t) for k, t in MKIND if G[k]]
     if len(used) == 1 and used[0][0] == 'e': return bul_ul([y for x in G['e'] for y in aitem_lis(x, 'M')])
-    return ''.join(f'<div class="amg amg-{k}"><div class="amgh noann">{t}</div>' + bul_ul([y for x in G[k] for y in aitem_lis(x, 'M')]) + '</div>' for k, t in used)
+    return ''.join(f'<div class="amg amg-{k}"><div class="amgh noann">{t}</div>' + (vq_html if k == 'v' else (lambda z: z))(bul_ul([y for x in G[k] for y in aitem_lis(x, 'M')])) + '</div>' for k, t in used)
+def vq_html(h):
+    """12-15 변형 대비 줄(화면만 · 글자 그대로): 소절 머리가 이미 '🔁 변형 대비·함정'이라 줄 머리 '변형 대비:'는 숨김(.vdup) · '묻는 꼴 → 답' 조각은 묻는 꼴을 굵게(.vq)"""
+    h = h.replace('<div class="klead">변형 대비:</div>', '<div class="klead vdup">변형 대비:</div>').replace('<b class="lbl">변형 대비:</b>', '<b class="lbl vdup">변형 대비:</b>')
+    def one(m):
+        body = m.group(2); i = body.find(' → ')
+        if i <= 0: return m.group(0)
+        pre = body[:i]
+        if pre.count('<span') != pre.count('</span>') or '<div' in pre or '<button' in pre or len(re.sub(r'<[^>]+>', '', pre)) > 70: return m.group(0)
+        return m.group(1) + '<span class="vq">' + pre + '</span>' + body[i:]
+    h = re.sub(r'(<div class="kp">)(.*?)(?=</div>)', one, h, flags=re.S)
+    h = re.sub(r'(<b class="lbl vdup">변형 대비:</b> )(.*?)(?=<div class="cites|</li>)', one, h, flags=re.S)
+    return h
 ANS_REFONLY = re.compile(r'\(?\s*(?:해설|해답|아래|위)?\s*(?:참조|참고)\s*\)?\s*\.?')
 def ans_head(q):
     """JB 답 핵심 줄(참고·해설 앞) — (줄 목록, 라벨 뗀 핵심 글)"""
@@ -848,7 +860,7 @@ def qcard(q, idx):
     h.append(f'<details class="srcd"><summary class="noann">출처·연도 근거</summary>{"".join(sd)}</details>')
     jbb = ''.join(f'<button class="btn sm" data-jb="{q["ed"]}-{p}">JB 원본 {p}쪽</button>' for p in range(q['pg'], q['pg2'] + 1))
     deep = bool(q['A'] or q['M'] or q['N'] or q['other'] or 'class="exw' in at_h or q['tier'] == 'C')
-    h.append(f'<div class="acts"><button class="btn pri" data-tog="1">답 보기</button>{"<button class=\"btn deepb noann\" data-deep=\"1\"><span class=\"d1\">해설 더 ▾ <small>대조·주변부</small></span><span class=\"d2\">해설 접기 ▴</span></button>" if deep else ""}<button class="btn mk ok" data-mk="ok">✓ 맞음</button><button class="btn mk ng" data-mk="ng">✗ 틀림</button><button class="btn mk bm" data-mk="bm">★</button>{jbb}</div>')
+    h.append(f'<div class="acts"><button class="btn pri" data-tog="1">답 보기</button>{"<button class=\"btn deepb noann\" data-deep=\"1\"><span class=\"d1\">해설 더 ▾ <small>대조·해설 전체</small></span><span class=\"d2\">해설 접기 ▴</span></button>" if deep else ""}<button class="btn mk ok" data-mk="ok">✓ 맞음</button><button class="btn mk ng" data-mk="ng">✗ 틀림</button><button class="btn mk bm" data-mk="bm">★</button>{jbb}</div>')
     ansh = reflow.render(at, ans=True) if at.strip() else "<div class=ln>(JB에 답 표기가 따로 없음 — 위 원문 참조)</div>"
     if pick_ln:
         ansh, n_ = re.subn(r'(<div class="ln lab lab-a ans0">.*?</div>)', lambda m_: m_.group(1) + pick_ln, ansh, count=1)
@@ -859,7 +871,7 @@ def qcard(q, idx):
     excore = not core_ or bool(ANS_REFONLY.fullmatch(core_))
     a = ['<div class="ans">', f'<section class="ab jbans{" excore" if excore else ""}"><h5>JB 답안 <small>글자는 원문 그대로 · 줄바꿈만 정리</small></h5><div class="lines">{ansh}</div>{exbtn}{figa}</section>', pans_h]
     if q.get('K'):   # 10-05 사용자 'jb 문제들만 봐도 진짜 이해하고 암기할 수 있게' — annot 'K:' = 🎯 요점(왜 이 답인지·외울 축 — 강의자료 근거) · 1단계(답·해설)부터 보임
-        a.append('<section class="ab key1"><h5 class="noann">🎯 요점 <small>왜 이 답인지 · 외울 것</small></h5>' + bul_ul([y for x in q['K'] for y in aitem_lis(x, 'M')]) + '</section>')
+        a.append('<section class="ab key1"><h5 class="noann">🎯 요점 <small>왜 이 답인지 · 핵심 정리</small></h5>' + bul_ul([y for x in q['K'] for y in aitem_lis(x, 'M')]) + '</section>')
     a1 = ''
     if q['A'] and not q.get('auto'):
         pl = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', CITE_BTN.sub('', q['A'][0])))).strip()
@@ -879,8 +891,8 @@ def qcard(q, idx):
         same = f' 같은 문제의 다른 수록본은 {go(q["same"], esc(QMAP[q["same"]]["short"]))}에서 강의자료와 대조했습니다.' if q.get('same') else ''
         a.append(f'<section class="ab chk v-na"><h5>🔎 강의자료 대조</h5><div class="small">받은 25·26년도 강의자료에는 이 교수님 파트에 대응하는 강의가 없어 대조하지 않았습니다(JB 원문만 수록).{same}</div></section>')
     if q['M']:
-        hd_ = '🧭 주변부 확장 <small>같은·인접 슬라이드 — 변형 출제 대비</small>'
-        a.append(f'<details class="ab more"><summary class="noann">{hd_}</summary><h5>{hd_}</h5>{mgroups(q["M"])}</details>')
+        hd_ = '🧭 주변부 확장 <small>변형 출제 대비 — 이렇게 바꿔 낼 수 있다</small>'
+        a.append(f'<details class="ab more" open><summary class="noann">{hd_}</summary><h5>{hd_}</h5>{mgroups(q["M"])}</details>')   # 12-15 사용자 '해설 펼치기 했을때 주변부 확장까지 함께' — 1단계부터 보이고 펼친 채(shell: .qc.open:not(.deep)에서 숨기지 않음)
     if q['id'] in Q2CARD:
         k, j = Q2CARD[q['id']]; c_ = [L_ for L_ in LEC if L_['k'] == k][0]['cards'][j]
         keys_ = [v for t, v in c_['body'] if t == 'K']; key_ = keys_[0] if keys_ else ''   # 10-23 QA — 카드의 🔑 줄이 둘 이상(26 줄 '= 26:' 등)이면 📖 상자에도 다
@@ -1716,6 +1728,46 @@ for i_, x_ in enumerate(preds):
     if x_.get('lc'):
         _h = x_['html']; _i = _h.find('<div class="qhead">'); _j = _h.find('</div>', _i)
         if _i >= 0 and _j > 0: x_['html'] = _h[:_j] + f'<button class="chip lec plc noann" data-golec="{x_["lc"]}" title="이 예상문제가 나온 정리본 카드로 — ↩ 돌아가기로 다시 여기">📖 정리본</button>' + _h[_j:]
+# 12-15 사용자 'jb 및 예상문제 해설 … 이걸 보고서도 강의내용을 숙지 이해 변형 대비' — 예상문제 카드에도 🎯 핵심 정리 · 🧭 변형 대비
+#   ① tools/<sid>/pexp_<KEY>.txt 블록 '@<aid> [| u=<기출 id>|u=0]' + 'K:'·'M:' 줄(annot K·M과 같은 문법) = 그 예상문제 것
+#   ② 블록이 없거나 K·M이 비면 관련 기출(u= 또는 b= 중 같은 강의의 첫 문항)의 '핵심 정리' K 줄('정답:' 줄 빼고)과 M '변형 대비' 줄을 물려받음 — 그 기출 K에 '핵심 정리:' 줄(새 꼴)이 있을 때만 · u=0이면 붙이지 않음
+PEX = {}
+import glob as _glob
+for _f in sorted(_glob.glob(os.path.join(DIR, 'pexp_*.txt'))):
+    _cur = None
+    for _ln in open(_f, encoding='utf-8'):
+        _ln = _ln.rstrip('\n')
+        if _ln.startswith('@'):
+            _pp = [x_.strip() for x_ in _ln[1:].split('|')]; _cur = {'u': '', 'K': [], 'M': []}; PEX[_pp[0]] = _cur
+            for x_ in _pp[1:]:
+                _k, _, _v = x_.partition('=')
+                if _k == 'u': _cur['u'] = _v.strip()
+        elif _cur is not None and len(_ln) > 2 and _ln[1] == ':' and _ln[0] in 'KM': _cur[_ln[0]].append(A.cite_html(_ln[2:].strip()))
+def _klab(x):
+    pl = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', CITE_BTN.sub('', x)))).strip()
+    m = re.match(r'^([^:]{1,40}?)[:：]\s', pl)
+    return m.group(1).strip() if m else ''
+def _is_ans(x): return bool(re.match(r'^(정답|답의 뼈대|답|JB 답)', _klab(x)))
+def _has_core(q): return any(_klab(x).startswith('핵심 정리') for x in (q.get('K') or []))
+PEXN = [0, 0, 0]
+for x_ in preds:
+    e_ = PEX.get(x_['aid']) or {}; K_ = M_ = None; src_ = None
+    if not (e_.get('K') or e_.get('M')) and (PEX.get(e_.get('u') or '') or {}).get('K'): e_ = PEX[e_['u']]   # u=<다른 예상문제 aid> — 같은 단원 예상이 여럿이면 한 블록에 쓰고 나머지는 가리킴
+    if e_.get('K') or e_.get('M'): K_, M_ = e_.get('K') or [], e_.get('M') or []; PEXN[0] += 1
+    elif e_.get('u') != '0':
+        c_ = [e_['u']] if e_.get('u') in QMAP else [b_ for b_ in (x_.get('b') or []) if (QMAP[b_].get('lk') == x_['k'] and _has_core(QMAP[b_]))][:1]
+        if c_ and _has_core(QMAP[c_[0]]):
+            src_ = QMAP[c_[0]]; K_ = [k for k in src_['K'] if not _is_ans(k)]; M_ = [m for m in src_['M'] if _mkind(_klab(m)) == 'v']; PEXN[1] += 1
+    if not (K_ or M_): PEXN[2] += (0 if x_.get('x') else 1); continue
+    for y_ in (K_ or []) + (M_ or []):
+        for m_ in re.finditer(r'data-k="([A-Z0-9]+)" data-p="(\d+)"', y_): ctx['cited'].add((m_.group(1), int(m_.group(2))))
+    _sm = (f' <small>관련 기출 {"·".join("%02d" % y for y in src_["yrs"][:4])}{"년" if src_["yrs"] else ""}과 같은 단원</small>' if src_ else '')
+    add_ = ''
+    if K_: add_ += f'<section class="ab key1 pkx"><h5 class="noann">🎯 핵심 정리{_sm}</h5>' + bul_ul([y for k in K_ for y in aitem_lis(k, 'M')]) + '</section>'
+    if M_: add_ += '<details class="ab more pkx" open><summary class="noann">🧭 변형 대비 <small>이렇게 바꿔 낼 수 있다</small></summary><h5>🧭 변형 대비</h5><div class="amg amg-v">' + vq_html(bul_ul([y for m in M_ for y in aitem_lis(m, 'M')])) + '</div></details>'
+    _h = x_['html']; _i = _h.rfind('</div></article>')
+    if _i > 0: x_['html'] = _h[:_i] + add_ + _h[_i:]
+print(f'예상문제 해설(핵심 정리·변형 대비): 자기 블록 {PEXN[0]} · 관련 기출에서 {PEXN[1]} · 없음(활성) {PEXN[2]} · pexp 블록 {len(PEX)}' + (f' · ✗ 없는 aid {[a_ for a_ in PEX if a_ not in {y_["aid"] for y_ in preds}][:5]}' if any(a_ not in {y_["aid"] for y_ in preds} for a_ in PEX) else ''))
 _gbn = [0, 0, 0]
 for L_ in lect:
     cur_ = [i for i in L_['jb'] if (QMAP[i].get('crops') or {}).get('q')]
