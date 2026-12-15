@@ -36,7 +36,12 @@ def work(sid, *p):
     return os.path.join(d, *p)
 def _load_js(path):
     t = open(path, encoding='utf-8').read()
-    return json.loads(t[t.index('{'):t.rindex('}') + 1])
+    P = json.loads(t[t.index('{'):t.rindex('}') + 1])
+    if isinstance(P, dict) and P.get('kx') and isinstance(P.get('preds'), list):   # 12-15 예상 해설 블록(pack.kx — 같은 블록은 팩에 한 번만)을 카드 html에 끼워 넣음(허브 register와 같은 일 — 도구는 늘 다 채운 html을 봄)
+        import re as _re
+        for x in P['preds']:
+            if isinstance(x, dict) and 'pkxr' in (x.get('html') or ''): x['html'] = _re.sub(r'<i class="pkxr" data-kx="([^"]+)"></i>', lambda m: P['kx'].get(m.group(1), ''), x['html'])
+    return P
 # ---- 11-10 그림 파일 방식(W3) — tools/quarters.json 분기 "img": "files"(4Q)인 과목은 그림을 묶음(<SID>.img.<강의>.js, base64) 대신 파일 하나씩:
 #   <docs>/packs/img/<SID>/<강의키>-<쪽>.<h8>.webp(강의 쪽) · <docs>/packs/img/<SID>/jb<판>-<쪽>.<h8>.jpg(JB 원본 쪽) — h8 = 그 파일 바이트 md5 앞 8자(주소가 내용을 따라 바뀜 → ?v= 없음)
 #   팩의 목록 imgf = {'lec': {'<강의키>-<쪽>': h8}, 'jb': {'<판>-<쪽>': h8}} · 키가 없는 분기(3Q)는 묶음 방식 그대로(이 함수들은 빈 값·None을 돌려줌)

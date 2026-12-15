@@ -1749,7 +1749,7 @@ def _klab(x):
     return m.group(1).strip() if m else ''
 def _is_ans(x): return bool(re.match(r'^(정답|답의 뼈대|답|JB 답)', _klab(x)))
 def _has_core(q): return any(_klab(x).startswith('핵심 정리') for x in (q.get('K') or []))
-PEXN = [0, 0, 0]
+PEXN = [0, 0, 0]; KXMAP = {}   # 12-15 같은 해설 블록은 팩에 한 번만(pack.kx) — 예상 카드엔 자리 표시 <i class="pkxr" data-kx>(허브 register·jblpaths._load_js가 끼워 넣음 · HINS 팩 13.2MB → 12MB대)
 for x_ in preds:
     e_ = PEX.get(x_['aid']) or {}; K_ = M_ = None; src_ = None
     if not (e_.get('K') or e_.get('M')) and (PEX.get(e_.get('u') or '') or {}).get('K'): e_ = PEX[e_['u']]   # u=<다른 예상문제 aid> — 같은 단원 예상이 여럿이면 한 블록에 쓰고 나머지는 가리킴
@@ -1766,7 +1766,7 @@ for x_ in preds:
     if K_: add_ += f'<section class="ab key1 pkx"><h5 class="noann">🎯 핵심 정리{_sm}</h5>' + bul_ul([y for k in K_ for y in aitem_lis(k, 'M')]) + '</section>'
     if M_: add_ += '<details class="ab more pkx" open><summary class="noann">🧭 변형 대비 <small>이렇게 바꿔 낼 수 있다</small></summary><h5>🧭 변형 대비</h5><div class="amg amg-v">' + vq_html(bul_ul([y for m in M_ for y in aitem_lis(m, 'M')])) + '</div></details>'
     _h = x_['html']; _i = _h.rfind('</div></article>')
-    if _i > 0: x_['html'] = _h[:_i] + add_ + _h[_i:]
+    if _i > 0: x_['html'] = _h[:_i] + f'<i class="pkxr" data-kx="{KXMAP.setdefault(add_, "k%d" % len(KXMAP))}"></i>' + _h[_i:]
 print(f'예상문제 해설(핵심 정리·변형 대비): 자기 블록 {PEXN[0]} · 관련 기출에서 {PEXN[1]} · 없음(활성) {PEXN[2]} · pexp 블록 {len(PEX)}' + (f' · ✗ 없는 aid {[a_ for a_ in PEX if a_ not in {y_["aid"] for y_ in preds}][:5]}' if any(a_ not in {y_["aid"] for y_ in preds} for a_ in PEX) else ''))
 _gbn = [0, 0, 0]
 for L_ in lect:
@@ -1966,7 +1966,7 @@ HINTS = []
 for L in LEC:
     hs = [x for n in L['notes'] for x in split_note(n) if HINT_RE.search(x)]
     if hs: HINTS.append({'k': L['k'], 't': L['title'], 'h': lecparse.inline(' '.join(hs), ctx)})
-pack = {'id': SID, 'title': TITLE, 'hints': HINTS, 'en': EN, 'color': COLOR, 'profs': PROFS, 'built': S.BUILT, 'stats': {'cards': len(Q), 'main': sum(1 for q in Q if q['tier'] != 'C'), 'ref': sum(1 for q in Q if q['tier'] == 'C'), 'rep': sum(1 for q in Q if q['tier'] != 'C' and len(q['yrs']) >= 2)}, 'refids': [q['id'] for q in Q if q['tier'] == 'C'],
+pack = {'kx': {v_: k_ for k_, v_ in KXMAP.items()}, 'id': SID, 'title': TITLE, 'hints': HINTS, 'en': EN, 'color': COLOR, 'profs': PROFS, 'built': S.BUILT, 'stats': {'cards': len(Q), 'main': sum(1 for q in Q if q['tier'] != 'C'), 'ref': sum(1 for q in Q if q['tier'] == 'C'), 'rep': sum(1 for q in Q if q['tier'] != 'C' and len(q['yrs']) >= 2)}, 'refids': [q['id'] for q in Q if q['tier'] == 'C'],
         'tiers': TIERS, 'top': top, 'trends': trends_html, 'guide': guide, 'pstrat': PSTRAT, 'finnote': getattr(S, 'FINAL_NOTE', {}), 'imgalias': getattr(S, 'IMG_ALIAS', {}), 'lecname': LECNAME, 'cards': {q['id']: _lblfix(qcard(q, i)) for i, q in enumerate(Q)}, 'order': [q['id'] for q in Q], 'preds': preds, 'tables': TBL, 'lect': lect, 'jbprofs': profs, 'jbyears': sorted({y for q in Q for y in q['yrs']}, reverse=True), 'tcount': nt, 'sumall': ''.join(sumall), 'ledger': ledger}
 if STUB: pack['stub'] = True   # 11-10 빈 과목 표시 — 허브 isStub(p)가 읽음(시작하기·이어서·과목 바꾸기·바로 가기가 대기 강의·빈 화면으로 가지 않게) · 실제 강의·JB가 들어오면 키 자체가 없음
 # 10-16 JB 카드 → 관련 예상문제 칩 '예상 n ▸'(그 기출을 b=로 건 활성 예상 · 누르면 그 강의 예상 탭의 첫 문제로 — 사용자 '과목별 기출 및 예상문제에는 반영이 안된 것 같거든')

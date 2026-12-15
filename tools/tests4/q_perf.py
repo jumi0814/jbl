@@ -6,7 +6,8 @@
 import json, time
 from qsite import *
 from playwright.sync_api import sync_playwright
-BUD = {'index': 1.6e6, 'pack': 6.0e6, 'img': 9.5e6, 'imgfile': 400e3, 'textpack': 12e6, 'textgz': 2.4e6}   # 11-27 그림 파일 방식(4Q) 팩 = 글만 — 원래 크기 ≤ 10MB · 전송(gzip) ≤ 2MB(HINS 13강의 법령 글 8.3MB → 전송 1.3MB · 여는 시간 예산은 아래 그대로) · 12-08 26판 JB 통합(판 사본·새 문항 — HINS 10.3MB·RAD 전송 2.01MB)으로 12MB·2.4MB(여는 시간 측정은 그대로 통과 — 더 늘면 '다른 판본' 사본을 늦게 싣는 쪽을 먼저 검토)
+BUD = {'index': 1.6e6, 'pack': 6.0e6, 'img': 9.5e6, 'imgfile': 400e3, 'textpack': 12.5e6, 'textgz': 2.5e6}   # 12-15 해설 디벨롭(KX — 요점·주변부가 단원 정리로 길어지고 예상 카드에도 해설) — 같은 예상 해설 블록은 팩에 한 번만(pack.kx) 싣고도 HINS 12.2MB·RAD 전송 2.40MB → 12.5MB·2.5MB(여는 시간 측정은 그대로 통과 — 더 늘면 '다른 판본' 사본을 늦게 싣는 쪽을 먼저)
+# 옛 기준:   # 11-27 그림 파일 방식(4Q) 팩 = 글만 — 원래 크기 ≤ 10MB · 전송(gzip) ≤ 2MB(HINS 13강의 법령 글 8.3MB → 전송 1.3MB · 여는 시간 예산은 아래 그대로) · 12-08 26판 JB 통합(판 사본·새 문항 — HINS 10.3MB·RAD 전송 2.01MB)으로 12MB·2.4MB(여는 시간 측정은 그대로 통과 — 더 늘면 '다른 판본' 사본을 늦게 싣는 쪽을 먼저 검토)
 BASE = os.path.join(HERE, 'perf_base.json'); base0 = json.load(open(BASE, encoding='utf-8')) if os.path.exists(BASE) else {}
 rel = build(); base = serve(); got = {}
 for q, r in rel.items():
