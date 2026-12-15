@@ -1,0 +1,399 @@
+{
+ "model": "opus",
+ "units": [
+  {
+   "sid": "OMS2",
+   "keys": [
+    "OSA",
+    "RHN"
+   ]
+  },
+  {
+   "sid": "OMS2",
+   "keys": [
+    "SOFT",
+    "BONE",
+    "LOAD"
+   ]
+  },
+  {
+   "sid": "OMS2",
+   "keys": [
+    "MMA",
+    "TE",
+    "CMP"
+   ]
+  },
+  {
+   "sid": "OMS2",
+   "keys": [
+    "AES",
+    "FG"
+   ]
+  },
+  {
+   "sid": "CONS4",
+   "keys": [
+    "SFA",
+    "EMS"
+   ]
+  },
+  {
+   "sid": "CONS4",
+   "keys": [
+    "IRR",
+    "SFB"
+   ]
+  },
+  {
+   "sid": "CONS4",
+   "keys": [
+    "REP",
+    "VPT",
+    "TEMS"
+   ]
+  },
+  {
+   "sid": "IMPL4",
+   "keys": [
+    "EDEN",
+    "PROG"
+   ]
+  },
+  {
+   "sid": "IMPL4",
+   "keys": [
+    "SOFT",
+    "PAST"
+   ]
+  },
+  {
+   "sid": "IMPL4",
+   "keys": [
+    "AUG"
+   ]
+  },
+  {
+   "sid": "IMPL4",
+   "keys": [
+    "COMP",
+    "PERI"
+   ]
+  },
+  {
+   "sid": "ANAT4",
+   "keys": [
+    "HN"
+   ]
+  },
+  {
+   "sid": "ANAT4",
+   "keys": [
+    "MH",
+    "UL",
+    "SPL"
+   ]
+  },
+  {
+   "sid": "HINS",
+   "keys": [
+    "MED"
+   ],
+   "chunks": [
+    "앞 토막 — JB 문항 M01~M21(21문항 · jobs.md 차례) + 예상문제 목록의 앞 절반(뒤 토막 담당이 나머지를 이어서 함 — 같은 파일)",
+    "뒤 토막 — JB 문항 M22~M42(21문항) + 예상문제 목록의 뒤 절반(앞 토막이 쓴 글은 그대로 두고 꼴을 맞춤)"
+   ]
+  },
+  {
+   "sid": "HINS",
+   "keys": [
+    "BEM"
+   ],
+   "chunks": [
+    "앞 토막 — JB 문항 B01~B15(15문항 · jobs.md 차례) + 예상문제 목록의 앞 절반(뒤 토막 담당이 나머지를 이어서 함 — 같은 파일)",
+    "뒤 토막 — JB 문항 B16~B30(15문항) + 예상문제 목록의 뒤 절반(앞 토막이 쓴 글은 그대로 두고 꼴을 맞춤)"
+   ]
+  },
+  {
+   "sid": "HINS",
+   "keys": [
+    "INS"
+   ]
+  },
+  {
+   "sid": "HINS",
+   "keys": [
+    "HSYS",
+    "OHL"
+   ]
+  },
+  {
+   "sid": "HINS",
+   "keys": [
+    "INF",
+    "PRAC"
+   ]
+  },
+  {
+   "sid": "HINS",
+   "keys": [
+    "NHI",
+    "EXT"
+   ]
+  },
+  {
+   "sid": "HINS",
+   "keys": [
+    "AIDS",
+    "HOS"
+   ]
+  },
+  {
+   "sid": "HINS",
+   "keys": [
+    "QUA"
+   ]
+  },
+  {
+   "sid": "GERI4",
+   "keys": [
+    "PER"
+   ]
+  },
+  {
+   "sid": "GERI4",
+   "keys": [
+    "BIO",
+    "ARA"
+   ]
+  },
+  {
+   "sid": "GERI4",
+   "keys": [
+    "SYS"
+   ]
+  },
+  {
+   "sid": "GERI4",
+   "keys": [
+    "PRO",
+    "DEN"
+   ]
+  },
+  {
+   "sid": "GERI4",
+   "keys": [
+    "HARD"
+   ]
+  },
+  {
+   "sid": "PHARM4",
+   "keys": [
+    "SED"
+   ],
+   "chunks": [
+    "앞 토막 — JB 문항 SD01~SD19(19문항 · jobs.md 차례) + 예상문제 목록의 앞 절반(뒤 토막 담당이 나머지를 이어서 함 — 같은 파일)",
+    "뒤 토막 — JB 문항 SD20~SD38(19문항) + 예상문제 목록의 뒤 절반(앞 토막이 쓴 글은 그대로 두고 꼴을 맞춤)"
+   ]
+  },
+  {
+   "sid": "PHARM4",
+   "keys": [
+    "DS"
+   ],
+   "chunks": [
+    "앞 토막 — JB 문항 DS01~DS18(18문항 · jobs.md 차례) + 예상문제 목록의 앞 절반(뒤 토막 담당이 나머지를 이어서 함 — 같은 파일)",
+    "뒤 토막 — JB 문항 DS19~DS36(18문항) + 예상문제 목록의 뒤 절반(앞 토막이 쓴 글은 그대로 두고 꼴을 맞춤)"
+   ]
+  },
+  {
+   "sid": "PHARM4",
+   "keys": [
+    "LA"
+   ],
+   "chunks": [
+    "앞 토막 — JB 문항 LA01~LA13(13문항 · jobs.md 차례) + 예상문제 목록의 앞 절반(뒤 토막 담당이 나머지를 이어서 함 — 같은 파일)",
+    "뒤 토막 — JB 문항 LA14~LA25(12문항) + 예상문제 목록의 뒤 절반(앞 토막이 쓴 글은 그대로 두고 꼴을 맞춤)"
+   ]
+  },
+  {
+   "sid": "PHARM4",
+   "keys": [
+    "HOR"
+   ]
+  },
+  {
+   "sid": "PHARM4",
+   "keys": [
+    "DI"
+   ]
+  },
+  {
+   "sid": "PHARM4",
+   "keys": [
+    "ANX"
+   ]
+  },
+  {
+   "sid": "PHARM4",
+   "keys": [
+    "GER"
+   ]
+  },
+  {
+   "sid": "PHARM4",
+   "keys": [
+    "XE"
+   ]
+  },
+  {
+   "sid": "PHARM4",
+   "keys": [
+    "PGX"
+   ]
+  },
+  {
+   "sid": "RAD",
+   "keys": [
+    "PER"
+   ]
+  },
+  {
+   "sid": "RAD",
+   "keys": [
+    "TRL"
+   ]
+  },
+  {
+   "sid": "RAD",
+   "keys": [
+    "PTL",
+    "FRAC"
+   ]
+  },
+  {
+   "sid": "RAD",
+   "keys": [
+    "MIX",
+    "LAW",
+    "HD3",
+    "TDI"
+   ]
+  },
+  {
+   "sid": "RAD",
+   "keys": [
+    "IMP"
+   ]
+  },
+  {
+   "sid": "RAD",
+   "keys": [
+    "JUS"
+   ]
+  },
+  {
+   "sid": "RAD",
+   "keys": [
+    "GAI",
+    "HN1"
+   ]
+  },
+  {
+   "sid": "RAD",
+   "keys": [
+    "DL",
+    "CTMR"
+   ]
+  },
+  {
+   "sid": "RAD",
+   "keys": [
+    "PTO",
+    "HN2"
+   ]
+  },
+  {
+   "sid": "OPATH",
+   "keys": [
+    "BNT"
+   ],
+   "chunks": [
+    "앞 토막 — JB 문항 T01~J04(14문항 · jobs.md 차례) + 예상문제 목록의 앞 절반(뒤 토막 담당이 나머지를 이어서 함 — 같은 파일)",
+    "뒤 토막 — JB 문항 J05~T18(13문항) + 예상문제 목록의 뒤 절반(앞 토막이 쓴 글은 그대로 두고 꼴을 맞춤)"
+   ]
+  },
+  {
+   "sid": "OPATH",
+   "keys": [
+    "IMM"
+   ]
+  },
+  {
+   "sid": "OPATH",
+   "keys": [
+    "BX",
+    "CYS"
+   ]
+  },
+  {
+   "sid": "OPATH",
+   "keys": [
+    "INFX",
+    "SOFT",
+    "REQ"
+   ]
+  },
+  {
+   "sid": "OPATH",
+   "keys": [
+    "PIG",
+    "TRF",
+    "OPMD"
+   ]
+  },
+  {
+   "sid": "OPATH",
+   "keys": [
+    "ODT",
+    "GCL",
+    "CHEM",
+    "HEMA"
+   ]
+  },
+  {
+   "sid": "ESTH4",
+   "keys": [
+    "PER"
+   ]
+  },
+  {
+   "sid": "ESTH4",
+   "keys": [
+    "CER"
+   ]
+  },
+  {
+   "sid": "ESTH4",
+   "keys": [
+    "RPD",
+    "DIG"
+   ]
+  },
+  {
+   "sid": "ESTH4",
+   "keys": [
+    "RBR",
+    "MCP",
+    "SMI"
+   ]
+  },
+  {
+   "sid": "ESTH4",
+   "keys": [
+    "LAM",
+    "CAD"
+   ]
+  }
+ ]
+}
