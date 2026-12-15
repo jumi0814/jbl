@@ -821,3 +821,5 @@ M: ⚡ 암기 줄({r:} 포함)
 - 렌더러: `_groups`가 표시 묶음(`{n:…}` 등)을 괄호 묶음으로 보지 않음 · lecparse `_rebalance`가 `{r:}`뿐 아니라 `{n:}`·`{u:}`·`{e:}`·`{k:}`도 조각마다 닫고 다시 엶(긴 K·M 줄에서 끝 '}' 누출 — scan_render가 잡음).
 - 도구: `tools/kx_prep.py`·`kx_units.py`·`kx_check.py`·`kx_finish.sh`·`kx_stat.py`(진행 보기 — RUNS에 그때 run id) · 워크플로 `guide/handoff/wf4q/q4-kx.js` · 회귀 `tools/tests4/q_kx.py` · 기준 `guide/handoff/KX_BRIEF.md`.
 
+- **팩 크기(12-15)**: 예상 카드의 해설 블록(🎯 핵심 정리 + 🧭 변형 대비 HTML)은 같은 것이 여러 카드에 붙으므로 팩에 한 번만 — `pack.kx = {k<n>: html}` + 카드 html 끝의 자리 표시 `<i class="pkxr" data-kx="k<n>"></i>` → 허브 `JBLHUB.register`가 팩을 받을 때, 도구는 `jblpaths._load_js`가 읽을 때 끼워 넣음(그 뒤로는 늘 다 채운 html). 팩 파일 글자를 직접 읽는 도구는 `pkxr` 자리 표시를 볼 수 있음. q_perf 기준 = 글 팩 12.5MB · 전송 2.5MB.
+- K(요점)만 인용한 쪽도 그림 대상(build4 `ctx['cited']`에 q['K']) · `tools/kx_check.py --nobase`(기준본 비교 끔 — KX 회차 밖·full_check) · check_abbr는 `pexp_*.txt`도 · full_check `== kx_check` 줄(4Q만 · △ = 정보).
