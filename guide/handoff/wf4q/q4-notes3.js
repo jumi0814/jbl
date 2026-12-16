@@ -42,7 +42,7 @@ async function main(s, step, tag, extra, ph) {
   const r = await must(agent(`${HM}
 과목 ${s.sid}(tools/${s.dir}/ · ${s.ko}). 단계 '${step}'. 보고 파일 work/${s.sid}/main/M_${tag}.md. 이번 묶음 강의 = ${s.lecs.map(L => L.key).concat(s.nomat || []).join(' ')}(나머지 강의는 자리 표시 그대로 — split·merge는 과목 전체라 상관없음 · 강의별 표는 이번 묶음 강의만).
 ${extra || ''}`, { label: `main:${s.sid}:${tag}`, phase: ph, model: 'sonnet', schema: MS }), `main ${s.sid} ${tag}`)
-  if (!r.ok) throw new Error(`main ${s.sid} ${tag} 막힘: ${r.summary.slice(0, 400)}`)
+  if (!r.ok) throw new Error(`main ${s.sid} ${tag} 막힘(검사 ✗로 막힌 결과는 저장돼 resume해도 되풀이됨 — 메인이 고친 뒤 남은 단계만 새 SAVED 묶음으로): ${r.summary.slice(0, 400)}`)
   return r
 }
 const branch = (s, L) => L.br === '교' ? `(교과서) 강의자료 = 교과서(LECMAP ${L.key} 폴더 = 교과서 쪽 그림 · #LEC 4번째 칸 '교과서' · PAGE_LABEL·R_JB 2절 'PDF 쪽 = 책 쪽 + n' 대응표) — 이 강의는 JB 문제 뱅크 문항을 직접 가짐: 뱅크 문항마다 JB [참고] 쪽 + 교과서 해당 절을 직접 읽고 카드(교과서 순서·주제 단위 · 문항이 묻는 구조·경계·내용물·가지·지배신경 표는 RULES 5 비교표) · 쪽 칩 = PDF 쪽 · @UPD·{u:}·{e:}·25 임시본 머리 없음(SKILL D '참고 강의'·RULES 13 10-17 ESTH BOOK 꼴 참고 — 단 XREF가 아니라 문항을 직접 가짐) · 교과서 글은 원문 그대로(자체 지식 0) · F 단계가 없음 — 처음부터 RULES 6·3·4·7·9·10·5 최종형 + @TIP`
@@ -135,7 +135,7 @@ ${focus}
   if (fk.length) {
     await all(fk.map(k => () => agent(`${H}
 
-과목 ${s.sid} 강의 ${k} — QA 고침. QA 보고 work/review_final2/QA_${s.sid}.md의 '${k}' 항목(낱말·사실·빠진 내용·구조)을 자료 쪽 이미지·JB 원본으로 하나씩 확인하고 맞는 것만 고침(아니면 보고에 까닭 — 억지로 고치지 않음). 파일 = tools/${s.dir}/lec_${k}.txt + work/${s.sid}/parts/{annot,tables,pred}_${k}.txt(QA가 직접 고친 것 위에 · 기준본 diff는 QA가 저장한 것 — 다시 --save 하지 않음). 규칙 = RULES 최종형 · 4Q 끝내기 전 검사.
+과목 ${s.sid} 강의 ${k} — QA 고침. QA 보고 work/review_final2/QA_${s.sid}.md의 '${k}' 항목(낱말·사실·빠진 내용·구조)을 자료 쪽 이미지·JB 원본으로 하나씩 확인하고 맞는 것만 고침(아니면 보고에 까닭 — 억지로 고치지 않음). 파일 = tools/${s.dir}/lec_${k}.txt + work/${s.sid}/parts/{annot,tables,pred}_${k}.txt(QA가 직접 고친 것 위에 · 기준본 diff는 QA가 저장한 것 — 다시 --save 하지 않음). 규칙 = RULES 최종형 · 4Q 끝내기 전 검사. **pred 조각의 Q: 글자를 한 글자라도 바꾸면 그 블록 머리에 oid=<옛 aid>(work/${s.sid}/pred26/pred_before.md의 그 블록 aid)를 붙임 — 조각 검사(pred_check --file)는 사라진 문항을 보지 않아 끝 검사에서 막힘 · 그림빵 덮개(m=)를 더하거나 빼면 Q의 칸 번호·A의 (가림) 줄도 같이 · 보고에 oid 붙인 문항을 적음.**
 보고 work/review_final2/QAFIX_${s.sid}_${k}.md(항목마다 고침/안 고침·까닭).${NEWQ(s) ? EFF : ''}`, O({ label: `QAfix:${tag(k)}`, phase: 'QA' }))), `QA 고침 ${s.sid}`)
   }
   const fin = await main(s, 'merge', 'final', `이번 회차 보고 = work/review_final2/QA_${s.sid}.md${fk.length ? ' · ' + fk.map(k => `work/review_final2/QAFIX_${s.sid}_${k}.md`).join(' · ') : ''} → HANDOFF 파일 work/${s.sid}/main/HANDOFF_after.md(남은 것 — 메인이 배포 전에 봄). 마지막 단계라 split(5번)은 하지 않아도 됨.`, 'QA')

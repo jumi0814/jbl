@@ -140,6 +140,7 @@ SAVED.S = { steps: [
     { sid: 'OMS2', dir: 'oms2', ko: '구강악안면외과학2', groups: [['TE']], note: 'TE = 26 정리본 방금 끝(12-14 · 박주영 261207 — 25와 같은 덱 + 26 필기) · 기존 예상 블록(2)은 유지/개선(oid=)/보관(x=1) · 26 필기 강조 자리 반영 · 박주영 꼴은 guide/prof/박주영.md·TREND_OMS2(SOFT·BONE 예상이 같은 교수 선례) · 형식 분류에 단답형 없음·답 줄 글머리 규칙 · 다른 강의 블록은 건드리지 않음' + PR1209 },
   ] } },
 ] }
+// (주의 — 베끼지 말 것) 아래 T의 PRAC note ③ '25 필기를 남김'은 RULES 14 a와 부딪혀 검토가 지웠음(규칙이 이김) — 같은 덱 26 + 26 필기만 든 PDF의 note에는 '25 필기는 14 a대로 지움'이라고 씀(SKILL B 2c-1)
 SAVED.T = { steps: [   // 12-16 사용자 '26 자료 업로드한거 마찬가지로' — HINS PRAC 26(261216 송영하 건강보험과 치과진료의 실제 5쪽 = 25와 같은 슬라이드 + 26 필기) → 25 임시본을 26으로 갱신 → 예상
   { label: 'HINS 정리본(26 PRAC 갱신)', kind: 'notes3', args: { subjects: [
     { sid: 'HINS', dir: 'hins', ko: '의료전달체계와 건강보험', v2: true, nomat: [], nomat_written: true, lecs: [
@@ -163,7 +164,7 @@ for (const st of ARGS.steps) {
   const r = await workflow({ scriptPath: BASE + REF[st.kind] }, MODEL ? { ...st.args, model: MODEL } : st.args)
   const bad = Array.isArray(r) && r.some(x => x == null)
   out.push({ label: st.label, done: !bad })
-  if (bad) throw new Error(`${st.label}: 하위 run 일부 실패(한도·오류) — 이 queue를 같은 args로 resume`)
+  if (bad) throw new Error(`${st.label}: 하위 run 일부 실패(한도·오류) — 이 queue를 같은 args로 resume(검사 ✗로 막힌 단계는 resume해도 되풀이 — 고친 뒤 남은 단계만 새 SAVED 묶음)`)
   log(`끝: ${st.label}`)
 }
 return out
