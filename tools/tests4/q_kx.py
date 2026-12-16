@@ -1,5 +1,5 @@
 """12-15 해설 디벨롭(사용자 "해설 펼치기 했을때 주변부 확장까지 함께 … 해설 더를 안 클릭해도 요점 파트와 마찬가지로 항상")
-① JB 카드 답 보기(1단계) = 🎯 요점 + 🧭 주변부 확장이 보이고 펼쳐져 있음 · 🔎 대조는 숨김 ② 해설 더 = 대조 보임 · 주변부 그대로
+① JB 카드 답 보기(1단계) = 🎯 요점 + 🧭 주변부 확장이 보이고 펼쳐져 있음 · 🔎 대조는 숨김 ② 해설 더(12-16부터 해설 더더) = 대조 보임 · 주변부 그대로
 ③ 주변부를 접으면 그 카드에선 접힌 채(답을 닫았다 열어도) ④ 변형 대비 소절이 맨 위 · 묻는 꼴(.vq)이 있으면 굵게 · 줄 머리 '변형 대비:'(.vdup)는 숨김
 ⑤ 예상 카드 답 보기 = 핵심 정리·변형 대비(.pkx)가 보임(붙은 과목이 있을 때) ⑥ 가로 넘침·콘솔 오류 0 (1280 · 393)"""
 import json
@@ -32,8 +32,10 @@ with sync_playwright() as p:
             ok((not r['key']) or all(a for a, b in r['key']), f"{vw} ① 요점 보임 {r['key']}")
             ok(r['ov'] <= 1, f"{vw} ⑥ 가로 넘침 {r['ov']}")
             if hasvq: ok('amg-v' in r['first'] and r['vdup'] and r['vqw'] >= 600, f"{vw} ④ 변형 대비 맨 위·묻는 꼴 굵게·줄 머리 숨김 {r['first']} {r['vdup']} {r['vqw']}")
-            c.locator('[data-deep]').first.click(); pg.wait_for_timeout(500); r = pg.evaluate(ST, cid)
-            ok(r['deep'] and all(a for a, b in r['chk']) and all(a and b for a, b in r['more']), f"{vw} ② 해설 더 = 대조 보임 · 주변부 그대로 {r['chk']} {r['more']}")
+            for _ in range(2):   # 12-16 세 단계 — 대조는 3단계(해설 더더)
+                c.locator('[data-deep]').first.click(); pg.wait_for_timeout(500); r = pg.evaluate(ST, cid)
+                if all(a for a, b in r['chk']): break
+            ok(r['deep'] and all(a for a, b in r['chk']) and all(a and b for a, b in r['more']), f"{vw} ② 해설 더(더) = 대조 보임 · 주변부 그대로 {r['chk']} {r['more']}")
             c.locator('[data-deep]').first.click(); pg.wait_for_timeout(300)
             c.locator('details.ab.more > summary').first.click(); pg.wait_for_timeout(300)
             c.locator('.acts:not(.acts2) [data-tog]').first.click(); pg.wait_for_timeout(300); c.locator('.acts:not(.acts2) [data-tog]').first.click(); pg.wait_for_timeout(400); r = pg.evaluate(ST, cid)
