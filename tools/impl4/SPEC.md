@@ -823,3 +823,6 @@ M: ⚡ 암기 줄({r:} 포함)
 
 - **팩 크기(12-15)**: 예상 카드의 해설 블록(🎯 핵심 정리 + 🧭 변형 대비 HTML)은 같은 것이 여러 카드에 붙으므로 팩에 한 번만 — `pack.kx = {k<n>: html}` + 카드 html 끝의 자리 표시 `<i class="pkxr" data-kx="k<n>"></i>` → 허브 `JBLHUB.register`가 팩을 받을 때, 도구는 `jblpaths._load_js`가 읽을 때 끼워 넣음(그 뒤로는 늘 다 채운 html). 팩 파일 글자를 직접 읽는 도구는 `pkxr` 자리 표시를 볼 수 있음. q_perf 기준 = 글 팩 12.5MB · 전송 2.5MB.
 - K(요점)만 인용한 쪽도 그림 대상(build4 `ctx['cited']`에 q['K']) · `tools/kx_check.py --nobase`(기준본 비교 끔 — KX 회차 밖·full_check) · check_abbr는 `pexp_*.txt`도 · full_check `== kx_check` 줄(4Q만 · △ = 정보).
+
+## 12-16 넘버링 인쇄 줄바꿈
+- 원인: num.js `pTidy`의 `querySelectorAll('br+br+br')` — CSS 형제 고르개는 사이 글 마디를 건너뛰어 `가<br>나<br>다<br>라`의 셋째 br부터 모두 지움(인쇄·쪽 나눔 보기·Word 저장에서 줄이 이어짐). 고침: `pbr`(바로 앞 형제가 BR — 빈 글 마디만 건너뜀)로 정말 붙은 셋째 br부터만 뺌 · PCSS `.np-t`에 `white-space:pre-wrap`(문제 글 `\n`). 저장 글 불변. 회귀 `tools/tests4/q_numprint.py` ⑤(줄 꼴 11가지 · 화면 = 쪽 나눔 보기 = print 매체 = Word document.xml 줄 수).
