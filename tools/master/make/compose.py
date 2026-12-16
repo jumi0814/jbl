@@ -294,6 +294,30 @@ def apply_review(sid, items):
     return out
 
 
+LESFIX_F = os.path.join(HERE, 'review', 'fix_les.json')
+LESFIX = json.load(open(LESFIX_F, encoding='utf-8')) if os.path.exists(LESFIX_F) else []
+
+
+def lesfix(xs):
+    """병소 한눈표 고침(12-16 사진 퀴즈 검토 — opq_enrich.py와 같은 파일): set = 칸 바꿈 · add = 칸 끝에 더함."""
+    X = {x['id']: x for x in xs}
+    for e in LESFIX:
+        x, f = X.get(e.get('les')), e.get('field')
+        if not x or not f:
+            continue
+        if f == 'key':
+            if e.get('set') is not None:
+                x['key'] = e['set'] if isinstance(e['set'], list) else [e['set']]
+            if e.get('add'):
+                x['key'] = (x.get('key') or []) + ([e['add']] if isinstance(e['add'], str) else e['add'])
+        else:
+            if e.get('set') is not None:
+                x[f] = e['set']
+            if e.get('add'):
+                x[f] = ((x.get(f) or '').rstrip() + ' · ' + e['add']).strip(' ·')
+
+
+
 PICFIX = {
     'ODT-10a': dict(see=''),   # p.11 필기는 "방사선사진은 없지만 …"으로 시작 — 이 CT를 가리킨 말이 아님
     'INFX-27a': dict(name='매독(Syphilis) — 슬라이드에서 이기 매독 · 점막반(mucous patch) 글 옆에 놓인 사진'),   # 사진 캡션 없음 — 위치로만 이음
@@ -305,6 +329,7 @@ def load_pics(k):
     for p in ps:
         p.update(PICFIX.get(p['id'], {}))
         p.update(PICREV.get(p['id'], {}))
+        p.update({e['field']: e['set'] for e in LESFIX if e.get('pic') == p['id'] and e.get('set') is not None})
     return [p for p in ps if not p.get('drop')]   # drop = 사진이 아니거나 잘못 자른 조각(검토자)
 
 
@@ -376,6 +401,7 @@ def opath_drill():
                 nj += 1
         # ② 단서 → 답 · ③ 병소 → 특징
         les = L(f'out/les_{k}.json', dict(lesions=[], clues=[]))
+        lesfix(les['lesions'])
         LN = {x['id']: x for x in les['lesions']}
         # 기출 답 옆: 그 문항이 묻는 병소의 강의 사진(병소 한눈표의 jb 연결로)
         for it in items:

@@ -21,6 +21,24 @@ for k in KEYS:
         LES[x['id']] = dict(x, k=k)
     for c in d['clues']:
         CLUES.setdefault(c.get('les'), []).append(c)
+# 병소 한눈표 고침(12-16 검토 — 병리 총정리 compose.py도 같은 파일을 읽음): {"les","field","set"|"add"} · {"les","clue"}
+HERE = os.path.dirname(os.path.abspath(__file__))
+LESFIX = json.load(open(os.path.join(HERE, 'review', 'fix_les.json'), encoding='utf-8')) if os.path.exists(os.path.join(HERE, 'review', 'fix_les.json')) else []
+for e in LESFIX:
+    x = LES.get(e.get('les'))
+    if not x or not e.get('field'):
+        continue
+    f = e['field']
+    if f == 'key':
+        if e.get('set') is not None:
+            x['key'] = e['set'] if isinstance(e['set'], list) else [e['set']]
+        if e.get('add'):
+            x['key'] = (x.get('key') or []) + ([e['add']] if isinstance(e['add'], str) else e['add'])
+    else:
+        if e.get('set') is not None:
+            x[f] = e['set']
+        if e.get('add'):
+            x[f] = ((x.get(f) or '').rstrip() + ' · ' + e['add']).strip(' ·')
 JB = {}
 for f in os.listdir(B + 'in'):
     m = re.fullmatch(r'jb_OPATH_(\w+)\.json', f)
@@ -39,6 +57,7 @@ for k in KEYS:
     for p in L(f'out/pic_{k}.json')['pics']:
         p.update(PICFIX.get(p['id'], {}))
         p.update(PREV.get(p['id'], {}))
+        p.update({e['field']: e['set'] for e in LESFIX if e.get('pic') == p['id'] and e.get('set') is not None})
         PICS.setdefault((k, p['page']), []).append(p)
 
 PDF = {'면역매개점막질환': 'IMM', '감염성 구강점막질환': 'INFX', '구강점막의 종창성 병소': 'SOFT', '비치성 악골종양': 'BNT', 'odontogenic tumor': 'ODT'}
@@ -225,6 +244,9 @@ for i in NOPIC:
     x = LES[i]
     cs = sorted(CLUES.get(i, []), key=lambda c: ({'상': 0, '중': 1}.get(c.get('pr'), 2), c['f'] != '정의'))
     cs = [c for c in cs if x['name'].split(' (')[0].split(' —')[0].lower() not in c['q'].lower()][:2]
+    cf = [e['clue'] for e in LESFIX if e.get('les') == i and e.get('clue')]
+    if cf:
+        cs = [dict(q=c) for c in cf[-1]]
     if not cs:
         continue
     n += 1
