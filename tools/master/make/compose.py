@@ -314,7 +314,10 @@ def lesfix(xs):
             if e.get('set') is not None:
                 x[f] = e['set']
             if e.get('add'):
-                x[f] = ((x.get(f) or '').rstrip() + ' · ' + e['add']).strip(' ·')
+                if isinstance(e['add'], list):
+                    x[f] = list(x.get(f) or []) + [b for b in e['add'] if b not in (x.get(f) or [])]
+                else:
+                    x[f] = ((x.get(f) or '').rstrip() + ' · ' + e['add']).strip(' ·')
 
 
 
@@ -419,7 +422,7 @@ def opath_drill():
             ps = LP.get(c.get('les'), [])
             if ps:
                 items[-1]['fig'] = figs(pick_pics(ps, 2, FTYPE.get(c['f'], ())))
-        F0 = [('def', '정의·원인'), ('clin', '임상'), ('radio', '영상'), ('histo', '조직'), ('tx', '치료·예후')]
+        F0 = [('def', '정의·원인'), ('kw', '키워드'), ('clin', '임상'), ('radio', '영상'), ('histo', '조직'), ('dx', '진단'), ('tx', '치료·예후')]
         FP = [('def', '무엇'), ('clin', '언제·적응'), ('radio', '영상'), ('histo', '방법·수치'), ('tx', '주의')]   # 절차·검사 항목
         isp = lambda x: x.get('look') == ['절차·검사']
         groups = {}
@@ -427,11 +430,11 @@ def opath_drill():
             groups.setdefault(x['group'], []).append(x)
             F = FP if isp(x) else F0
             body = [f"{t}: {bold(x[f])}" for f, t in F if (x.get(f) or '').strip()]
-            if len(body) < 2:
+            if len(body) < 2 and not (x.get('kw') or x.get('dx') or (x.get('def') and x.get('ddx'))):
                 continue
             nm = x['name'] + (f" ({x['ko']})" if x.get('ko') else '')
             items.append(dict(id=x['id'], u=k, kind='FC', src='병소', q=f"{nm}\n— " + ('무엇 · 언제 · 방법·수치 · 주의' if isp(x) else '정의 · 임상 · 영상 · 조직 · 치료') + '를 말해 보세요.',
-                              ans='\n'.join(body) + ('\n🔑 ' + ' · '.join(plain(y) for y in x['key']) if x.get('key') else ''),
+                              ans='\n'.join(body) + (f"\n💬 26 강조: {bold(x['emph'])}" if x.get('emph') else '') + (f"\n⚠ {bold(x['trap'])}" if x.get('trap') else '') + ('\n🔑 ' + ' · '.join(plain(y) for y in x['key']) if x.get('key') else ''),
                               why=('감별 — ' + bold(x['ddx'])) if x.get('ddx') else '', p=str(x.get('p', '')),
                               pr='상' if x.get('jb') else '중', jb=x.get('jb', []), yrs=x.get('yrs', ''),
                               tags=[x['group']] + (['옛 기출(26 자료 밖)'] if x.get('old') else []), hot=jbinfo(x.get('jb'))[1] >= 2 and not x.get('old')))

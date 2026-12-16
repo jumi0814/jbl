@@ -1,0 +1,338 @@
+[
+{
+"les": "INFX-L20",
+"field": "def",
+"add": "원인: {r:항생제 장기 복용} · {r:전신 스테로이드 사용} · {r:HIV 감염} · 항암치료 · 만성 구강건조증 · 쇼그렌 증후군 · 당뇨병 · {r:야간 의치사용}",
+"why": "칸디다증 원인 빨간 키워드 누락(lec_INFX l.494)"
+},
+{
+"les": "INFX-L21",
+"field": "def",
+"add": "원인: {r:항생제 장기 복용} · {r:전신 스테로이드 사용} · {r:HIV 감염} · 항암치료 · 만성 구강건조증 · 쇼그렌 증후군 · 당뇨병 · {r:야간 의치사용}",
+"why": "같음"
+},
+{
+"les": "INFX-L01",
+"field": "histo",
+"add": "HSV 감염 공통(원발·재발) · VZV(수두·대상포진)도 조직은 HSV와 동일 · 풍선확장 변성 = 상피세포에 {r:수분이 축적} → 팽창 · {r:공포화} / 봉입체 = {r:호산성} / 다핵 = 세포 {r:융합} · 점막 수포는 쉽게 파열 → {r:미란성 병소}",
+"why": "p.11 HSV 조직 공통·뜻(lec_INFX l.171-179·238)"
+},
+{
+"les": "INFX-L01",
+"field": "emph",
+"set": "\"이 친구는 발생위치가 중요\"(p.8 필기) — 각화 또는 비각화 구강점막",
+"why": "lec_INFX l.134"
+},
+{
+"pic": "IMM-26a",
+"field": "see",
+"set": "도식 NORMAL · EROSION · ULCER(MUCOSA · SUBMUCOSA · MUSCLE 층) — cf. 미란 vs 궤양(필기 p.16: 둘 다 상피 연속성 상실 · 궤양이 더 심함)",
+"why": "p.26 필기는 종양수반 천포창 줄 — 미란·궤양 필기는 p.16"
+},
+{
+"pic": "IMM-21a",
+"field": "see",
+"set": "림프구 + 형질세포(plasma cells) 침윤 · 상피 하방 + 심부(주로 혈관 주위 perivascular) 결합조직 침윤 (필기 p.22: 형질세포는 lymphocyte에 비해 핵이 한쪽으로 치우침)",
+"why": "p.21엔 필기 없음 — p.22 필기"
+},
+{
+"pic": "IMM-21b",
+"field": "see",
+"set": "림프구 + 형질세포(plasma cells) 침윤 · 상피 하방 + 심부(주로 혈관 주위 perivascular) 결합조직 침윤 (필기 p.22: 형질세포는 lymphocyte에 비해 핵이 한쪽으로 치우침)",
+"why": "같음"
+},
+{
+"les": "IMM-L05",
+"field": "dx",
+"set": "pathergy 검사 = 피하에 {r:식염수} 주사 → 비정상적인 강한 염증반응(핀 또는 주삿바늘 → 홍반 또는 농포) · 24~48시간에 판독",
+"why": "진단 기준 검사 — 조직 칸이 아님(lec_IMM l.140-152)"
+},
+{
+"les": "IMM-L05",
+"field": "histo",
+"set": "",
+"why": "같음"
+},
+{
+"les": "IMM-L18",
+"field": "kw",
+"set": "{r:antinuclear antibodies (ANAs)} · {r:butterfly rash}",
+"why": "슬라이드 키워드 나열 — 조직 칸이 아님(lec_IMM l.498)"
+},
+{
+"les": "IMM-L18",
+"field": "histo",
+"set": "",
+"why": "같음"
+},
+{
+"les": "IMM-L18",
+"field": "clin",
+"set": "",
+"why": "같음"
+},
+{
+"les": "IMM-L19",
+"field": "kw",
+"set": "{r:collagen deposition} · {r:microstomia}",
+"why": "슬라이드 키워드"
+},
+{
+"les": "IMM-L19",
+"field": "histo",
+"set": "",
+"why": "같음"
+},
+{
+"les": "IMM-L19",
+"field": "clin",
+"set": "",
+"why": "같음"
+},
+{
+"les": "IMM-L20",
+"field": "def",
+"set": "{r:IgE-mediated} hypersensitivity (Type I; allergy)",
+"why": "기전 — 조직 칸이 아님(lec_IMM l.501)"
+},
+{
+"les": "IMM-L20",
+"field": "histo",
+"set": "",
+"why": "같음"
+},
+{
+"les": "IMM-L21",
+"field": "kw",
+"set": "{r:granulomatous inflammation} · gastrointestinal tract (ileum, colon)",
+"why": "슬라이드 키워드"
+},
+{
+"les": "IMM-L21",
+"field": "histo",
+"set": "",
+"why": "같음"
+},
+{
+"les": "IMM-L21",
+"field": "clin",
+"set": "",
+"why": "같음"
+},
+{
+"les": "IMM-L22",
+"field": "kw",
+"set": "{r:systemic vasculitis} · {r:strawberry gingivitis}",
+"why": "슬라이드 키워드"
+},
+{
+"les": "IMM-L22",
+"field": "def",
+"set": "",
+"why": "같음"
+},
+{
+"les": "IMM-L22",
+"field": "clin",
+"set": "",
+"why": "같음"
+},
+{
+"les": "IMM-L11",
+"field": "trap",
+"set": "이 기출(I05)의 답 = 26판 Epidermolysis bullosa acquisita(제7형 교원질) · 25판까지 답은 점막 유천포창 — \"기저막 아래 결합조직\" 낱말이 둘 다에 닮음",
+"why": "lec_IMM l.311"
+},
+{
+"les": "INFX-L19",
+"field": "emph",
+"set": "\"시험에 많이 나오는 내용은 선천 매독의 허친슨 삼징후\"(p.28 필기)",
+"why": "감별 칸이 아님(lec_INFX l.452)"
+},
+{
+"les": "INFX-L19",
+"field": "ddx",
+"set": "삼기 = 고무종(gumma) 육아종성 염증 / 이기 = 점막반",
+"why": "감별"
+},
+{
+"les": "IMM-L09",
+"field": "histo",
+"add": "정상 두께 상피 + {r:정상적인 상피돌기(rete peg)} / 면역형광 = 진단에 {r:가장 유용한 수단} · {r:초기 단계 혹은 병소 주위 조직}에서 진단 가능",
+"why": "lec_IMM l.285·290"
+},
+{
+"les": "IMM-L06",
+"field": "clin",
+"add": "피부와 구강 동시 {r:40%} · 피부에만 {r:35%} · 구강에만 {r:25%} · 피부 병소는 {r:2년 이내} 사라짐 ↔ 구강병소 만성경과",
+"why": "lec_IMM l.168-169"
+},
+{
+"les": "IMM-L06",
+"field": "histo",
+"add": "시바트 소체(Civatte body) = (난)원형의 무정형 호산성 구조(= 괴사된 상피세포 성분)",
+"why": "lec_IMM l.199"
+},
+{
+"les": "IMM-L11",
+"field": "tx",
+"add": "천포창보다 공격성이 낮음(필기)",
+"why": "lec_IMM l.318-319"
+},
+{
+"les": "IMM-L07",
+"field": "jb",
+"add": [
+"BX:B04",
+"OPMD:O02"
+],
+"why": "면역형광 감별 4 · 편평태선 기출 연결"
+},
+{
+"les": "IMM-L09",
+"field": "jb",
+"add": [
+"BX:B04"
+],
+"why": "면역형광 감별 4"
+},
+{
+"les": "IMM-L11",
+"field": "jb",
+"add": [
+"BX:B04"
+],
+"why": "면역형광 감별 4"
+},
+{
+"les": "IMM-L15",
+"field": "def",
+"add": "상자 8-2 유발요인: 감염 = {r:단순 헤르페스} · 마이코플라스마성 폐렴 / 약물 = {r:설파제} · 페니실린 등 / 위장관 = {r:크론병} · 궤양성 대장염 / 기타 = 악성종양 · 방사선 치료 · 예방접종",
+"why": "lec_IMM l.412-416·441"
+},
+{
+"les": "IMM-L15",
+"field": "emph",
+"set": "\"입술에 있는 출혈성 가피를 강조하심\"(p.37 필기)",
+"why": "lec_IMM l.430"
+},
+{
+"les": "IMM-L16",
+"field": "emph",
+"set": "\"가장 중요한 것: 매일 병소의 크기 모양이 변한다는 거임\"(p.39 필기 · 25년도에도 강조함)",
+"why": "lec_IMM l.460"
+},
+{
+"les": "IMM-L04",
+"field": "ddx",
+"add": "⚠ 헤르페스가 촉발인자인 것은 다형홍반(25·24 오규영 기출) — 헤르페스모양 아프타는 헤르페스로 오진할 수 있는 것",
+"why": "lec_IMM l.126"
+},
+{
+"les": "INFX-L11",
+"field": "emph",
+"set": "\"적어도 빨간 박스에 들어있는 내용은 알아야합니다\"(p.19 필기) — 그룹 1(강한 연관) 다섯",
+"why": "lec_INFX l.307"
+},
+{
+"les": "SOFT-L08",
+"field": "emph",
+"set": "\"혈관이 많이 증식했다는게 가장 중요합니다\"",
+"why": "lec_SOFT l.199"
+},
+{
+"les": "SOFT-L14",
+"field": "emph",
+"set": "\"Perineural invasion이 중요한 특징입니다\"",
+"why": "lec_SOFT l.308"
+},
+{
+"les": "SOFT-L13",
+"field": "def",
+"add": "가장 흔한 타액선 종양 중 하나(필기)",
+"why": "lec_SOFT l.285"
+},
+{
+"les": "BNT-L03",
+"field": "emph",
+"set": "\"얘들이 생성하는 물질이 뼈를 닮았다. 악성이니까 pleomorphic하다. 정도만 기억\"",
+"why": "lec_BNT l.124"
+},
+{
+"les": "BNT-L03",
+"field": "histo",
+"add": "다른 육종과의 감별점 = {r:악성 결합조직세포}에 의해 형성된 비정상적인 유골(osteoid) 또는 골조직",
+"why": "lec_BNT l.121"
+},
+{
+"les": "BNT-L09",
+"field": "def",
+"add": "Central = 보통 연조직에 발생하는 병소가 드물게 악골 내에 발생(필기)",
+"why": "lec_BNT l.254"
+},
+{
+"les": "BNT-L09",
+"field": "histo",
+"add": "대부분 {r:저등급(low-grade)}: {r:점액세포}와 {r:낭성구조} 우세",
+"why": "lec_BNT l.258"
+},
+{
+"pic": "BNT-3a",
+"field": "see",
+"set": "하악하연 표면에서 발생하는 mass → 경화된 피질골 = periosteal osteoma(필기)",
+"why": "Case 1 결론(lec_BNT l.67)"
+},
+{
+"les": "ODT-L01",
+"field": "histo",
+"add": "여포형 = 치아발생 {r:초기}와 유사",
+"why": "lec_ODT l.49"
+},
+{
+"les": "ODT-L01",
+"field": "emph",
+"set": "\"Reverse polarity가 가장 중요 · peripheral palisading도 중요\"(p.4 필기 · 25년도에도 강조함)",
+"why": "lec_ODT l.53"
+},
+{
+"les": "ODT-L02",
+"field": "radio",
+"add": "JB 해설 영상 묶음 \"Unilocular radiolucency: Unicystic ameloblastoma, AF, Central odontogenic fibroma, Squamous odontogenic tumor\"",
+"why": "annot.txt l.815"
+},
+{
+"les": "ODT-L03",
+"field": "emph",
+"set": "\"rosette like structure가 중요 · 그 내부 calcification = snowflake appearance\"(25년도에도 강조함)",
+"why": "lec_ODT l.113"
+},
+{
+"les": "ODT-L05",
+"field": "emph",
+"set": "\"Ghost cell 정도만 강조\"",
+"why": "lec_ODT l.155"
+},
+{
+"les": "ODT-L05",
+"field": "histo",
+"add": "유령세포는 {r:성상세망 유사 부위}에서 관찰",
+"why": "lec_ODT l.153"
+},
+{
+"les": "INFX-L11",
+"clue": [
+"역전사효소로 바이러스 RNA에서 DNA 가닥을 만들어 숙주의 핵 유전체에 삽입하는 바이러스 무리",
+"그중 CD4 수용체를 갖는 보조 T림프구에 친화성 · CD4 림프구 200개/μl 이하가 되면 진단명이 바뀜",
+"구강증상 강한 연관 다섯 = 칸디다증 · 털 백반증 · 카포시 육종 · 비호지킨 림프종 · 치주질환"
+],
+"why": "첫 단서가 이름(HIV)을 드러냄"
+},
+{
+"les": "IMM-L13",
+"clue": [
+"자가면역질환이 아니고 선천적인 상피부착 구조의 결함으로 소아에서 발생(같은 이름의 후천형은 제7형 교원질 자가항체 · 성인)",
+"외상이나 마찰로 생기고 구강 내 수포와 손 · 팔 · 다리 병소가 유아기에 생기는 병"
+],
+"why": "EBS·JEB·DEB가 병명 약어를 드러냄"
+}
+]

@@ -39,7 +39,17 @@ for e in LESFIX:
         if e.get('set') is not None:
             x[f] = e['set']
         if e.get('add'):
-            x[f] = ((x.get(f) or '').rstrip() + ' · ' + e['add']).strip(' ·')
+            if isinstance(e['add'], list):
+                x[f] = list(x.get(f) or []) + [b for b in e['add'] if b not in (x.get(f) or [])]
+            else:
+                x[f] = ((x.get(f) or '').rstrip() + ' · ' + e['add']).strip(' ·')
+# 사진 p.35 = 칸디다증 조직 공통(형태 구분 없음) — 한 형태에 붙이지 않게 따로 묶음(검토 12-16)
+_t = LES['INFX-L20']
+LES['INFX-X01'] = dict(id='INFX-X01', k='INFX', name='Candidiasis', ko='칸디다증 — 조직(세 임상 형태 공통)',
+                       key=['부전각화층에 균사 침입', 'PAS 자홍색', '기회감염'],
+                       **{'def': 'Candida albicans — 공생체가 숙주 면역 저하 시 기회감염 · 진균의 기회감염 중 {r:가장 먼저 & 가장 흔하게} · Superficial infection · 원인: {r:항생제 장기 복용} · {r:전신 스테로이드 사용} · {r:HIV 감염} · 항암치료 · 만성 구강건조증 · 쇼그렌 증후군 · 당뇨병 · {r:야간 의치사용}',
+                          'clin': '임상 형태 3: 급성 위막성(Thrush) · 위축성(홍반성) · 만성 증식성(칸디다 백반증)',
+                          'histo': _t['histo'], 'ddx': '', 'jb': ['X02']})
 JB = {}
 for f in os.listdir(B + 'in'):
     m = re.fullmatch(r'jb_OPATH_(\w+)\.json', f)
@@ -66,11 +76,11 @@ PDF = {'면역매개점막질환': 'IMM', '감염성 구강점막질환': 'INFX'
 QMAP = {
     'Q01': ['INFX-L13'], 'Q02': ['INFX-L15'], 'Q03': ['IMM-L09', 'IMM-L10'], 'Q04': ['INFX-L12'], 'Q05': ['SOFT-L14'], 'Q06': ['SOFT-L02'],
     'Q07': ['INFX-L06', 'INFX-L07'], 'Q08': ['ODT-L04'], 'Q09': ['BNT-L01'], 'Q10': ['IMM-L12'], 'Q11': ['SOFT-L09'], 'Q12': ['INFX-L05'],
-    'Q13': ['SOFT-L11'], 'Q14': ['INFX-L20'], 'Q15': ['INFX-L04'], 'Q16': ['INFX-L09', 'INFX-L10'], 'Q17': ['SOFT-L05'], 'Q18': ['SOFT-L10'],
+    'Q13': ['SOFT-L11'], 'Q14': ['INFX-X01'], 'Q15': ['INFX-L04'], 'Q16': ['INFX-L09', 'INFX-L10'], 'Q17': ['SOFT-L05'], 'Q18': ['SOFT-L10'],
     'Q19': ['INFX-L21', 'INFX-L22', 'INFX-L23', 'INFX-L24'], 'Q20': ['INFX-L08'], 'Q21': ['IMM-L15'], 'Q22': ['BNT-L05'], 'Q23': ['SOFT-L08'],
     'Q24': ['BNT-L03'], 'Q25': ['IMM-L06'], 'Q26': ['INFX-L25'], 'Q27': ['INFX-L14'], 'Q28': ['ODT-L01'], 'Q29': ['IMM-L07'], 'Q30': ['ODT-L02'],
     'Q31': ['BNT-L09'], 'Q32': ['BNT-L04'], 'Q33': ['IMM-L14'], 'Q34': ['IMM-L02', 'IMM-L01'], 'Q35': ['ODT-L05'], 'Q36': ['INFX-L20'],
-    'Q37': ['SOFT-L13'], 'Q38': ['INFX-L16', 'INFX-L17'], 'Q39': ['BNT-L07'], 'Q40': ['IMM-L16'], 'Q41': ['SOFT-L04'], 'Q42': ['BNT-L08'],
+    'Q37': ['SOFT-L13'], 'Q38': ['INFX-L17', 'INFX-L16'], 'Q39': ['BNT-L07'], 'Q40': ['IMM-L16'], 'Q41': ['SOFT-L04'], 'Q42': ['BNT-L08'],
     'Q43': ['SOFT-L07'], 'Q44': ['SOFT-L01'], 'Q45': ['ODT-L03'], 'Q46': ['IMM-L17'], 'Q47': ['BNT-L06'], 'Q48': ['ODT-L07'], 'Q49': ['IMM-L04'],
     'Q50': ['INFX-L18', 'INFX-L19'], 'Q51': ['SOFT-L06'], 'Q52': ['IMM-L06', 'IMM-L07'], 'Q53': ['SOFT-L03'], 'Q54': ['ODT-L01'], 'Q55': ['SOFT-L12'],
     'Q56': ['IMM-L08'], 'Q57': ['ODT-L06'], 'Q58': ['IMM-L11'], 'Q59': ['ODT-L08'], 'Q60': ['INFX-L02', 'INFX-L03'], 'Q61': ['INFX-L01'],
@@ -84,13 +94,24 @@ H3FIX = {
     'Q38': '매독 Syphilis — 이기 매독 점막반(mucous patch)',
     'Q41': '주변성골화섬유종 Peripheral ossifying fibroma',
     'Q50': '매독 Syphilis — 삼기 매독 고무종(gumma) · 선천 매독(허친슨 전치 · 상실형 대구치 mulberry molar)',
-    'Q52': '편평태선 Lichen planus — 직접 면역형광(DIF)',
+    'Q52': '편평태선 Lichen planus — 면역형광(섬유소원 shaggy pattern)',
     'Q55': '괴사성타액선화생 Necrotizing sialometaplasia',
-    'Q60': '재발성 단순포진 Recurrent herpes simplex infection — 구내 · 구순',
-    'Q61': '단순포진 바이러스 HSV — 조직 소견',
+    'Q60': '재발성 단순 헤르페스 감염 Recurrent herpes simplex infection — 구순 · 구내',
+    'Q61': '단순 헤르페스바이러스 HSV — 조직 소견',
+    'Q25': '편평태선 Lichen planus — 망상형(reticular) · 조직',
+    'Q29': '편평태선 Lichen planus — 미란형(erosive) · 조직',
+    'Q57': '치아종 Odontoma — 복잡(complex) · 복합(compound)',
+}
+ORIGFIX = {   # (받은 줄, 바꿀 줄) — 받은 강조 문구가 틀린 말로 읽히는 곳만(검토 12-16)
+    'Q10': [('<li>유전성</li>', '<li>cf. 유전성 수포성 표피박리증 = 자가면역 아님 · 소아(EBA와 반대)</li>')],
+    'Q34': [('<li>베체트 증후군</li>', '<li>(연관 전신질환) 베체트 증후군</li>')],
+    'Q49': [('<li>베체트 증후군</li>', '<li>(연관 전신질환) 베체트 증후군</li>')],
+    'Q63': [('<li>베체트 증후군</li>', '<li>(연관 전신질환) 베체트 증후군</li>')],
+    'Q24': [('<li>직세포에 의해 형성된 비정상적인 유골(osteoid) 또는</li><li>골조직이 관찰되어야 함</li>',
+             '<li>다른 육종과의 감별점: 악성 결합조직세포에 의해 형성된 비정상적인 유골(osteoid) 또는 골조직이 관찰되어야 함</li>')],
 }
 FOCUS = {'Q14': 'histo', 'Q61': 'histo', 'Q52': 'histo', 'Q54': 'histo'}
-FIELDS = [('def', '정의·원인'), ('clin', '임상'), ('radio', '영상'), ('histo', '조직'), ('tx', '치료·예후')]
+FIELDS = [('def', '정의·원인'), ('kw', '키워드(슬라이드)'), ('clin', '임상'), ('radio', '영상'), ('histo', '조직'), ('dx', '진단'), ('tx', '치료·예후')]
 
 
 def esc(s):
@@ -182,9 +203,13 @@ def les_block(x, focus=None, head=True, short=False):
         rows = rows[:2]
     if rows:
         h.append('<table class="kx-t">' + ''.join(f'<tr><th>{t}</th><td>{mk(v)}</td></tr>' for t, v in rows) + '</table>')
+    if x.get('emph'):
+        h.append(f'<div class="kx-em">💬 26 강조 · {mk(x["emph"])}</div>')
     if x.get('ddx'):
         h.append(f'<div class="kx-dd">↔ 감별 · {mk(x["ddx"])}</div>')
     h.append(jb_block(x))
+    if x.get('trap'):
+        h.append(f'<div class="kx-dd kx-trap">⚠ {mk(x["trap"])}</div>')
     return ''.join(h)
 
 
@@ -241,6 +266,8 @@ for a in arts:
     m = re.search(r'(<details><summary>정답 확인</summary><h3>.*?</h3>)(<ul>(.*?)</ul>)(<small>.*?</small></details>)', a, re.S)
     assert m, qid
     orig = m.group(3).strip()
+    for o, n_ in ORIGFIX.get(qid, []):
+        orig = orig.replace(o, n_)
     origb = (f'<details class="kx-orig"><summary>슬라이드 강조 문구 (받은 자동 추출 원본)</summary><ul>{orig}</ul></details>') if orig else ''
     h3 = m.group(1)
     if qid in H3FIX:
@@ -302,6 +329,8 @@ CSS = '''<style id="kx-css">
 .kx-t td{padding:4px 0;border-bottom:1px solid #f1f5f9}
 .kx-t b,.kx-dd b{color:#b91c1c}
 .kx-dd{background:#f8fafc;border-left:3px solid #94a3b8;padding:4px 10px;margin:6px 0;font-size:14px}
+.kx-em{background:#f5f3ff;border-left:3px solid #7c3aed;padding:4px 10px;margin:6px 0;font-size:14px;color:#4c1d95}
+.kx-trap{border-left-color:#d97706;background:#fffbeb}
 .kx-h{font-weight:800;font-size:13.5px;color:#334155;margin:8px 0 2px}
 .kx-see ul,.kx-jb ul,.kx-clue ul{margin:2px 0 4px;padding-left:20px}
 .kx-see li,.kx-jb li{margin:3px 0}
