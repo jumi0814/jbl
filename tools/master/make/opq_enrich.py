@@ -9,7 +9,8 @@
   받은 '강조 문구(자동 추출)'는 접는 칸에 그대로 남긴다.
 - 사진이 없는 26 자료 병소는 단서 → 이름 문항으로 끝에 더한다(Q65~). 26 자료 밖 옛 기출 병소는 맨 끝 참고 목록.
 """
-import html, json, os, re, sys, unicodedata
+import base64, html, io, json, os, re, sys, unicodedata
+from PIL import Image
 
 SRC, B, OUT = sys.argv[1], sys.argv[2].rstrip('/') + '/', sys.argv[3]
 L = lambda p, d=None: json.load(open(B + p, encoding='utf-8')) if os.path.exists(B + p) else d
@@ -207,11 +208,26 @@ arts_html, tail = body[:end], body[end:]
 arts = re.findall(r'<article>.*?</article>', arts_html, re.S)
 assert len(arts) == 64, len(arts)
 
+def junk(b64):
+    """받은 파일에 섞인 '필기 펜 선' 조각(검은 바탕에 선 한 줄 · 작음) — 사진이 아님."""
+    im = Image.open(io.BytesIO(base64.b64decode(b64))).convert('L')
+    if max(im.size) > 300:
+        return False
+    g = im.resize((60, 60))
+    px = g.tobytes()
+    return sum(p < 25 for p in px) / len(px) > 0.85
+
+
+njunk = 0
 used = set()
 new_arts = []
 jbq = 0
 for a in arts:
     qid = re.search(r'<h2>(.*?)</h2>', a).group(1)
+    for im in re.findall(r'<img src="data:image/[a-z]+;base64,([A-Za-z0-9+/=]+)">', a):
+        if junk(im):
+            a = re.sub(r'<img src="data:image/[a-z]+;base64,' + re.escape(im) + r'">', '', a, count=1)
+            njunk += 1
     sm = re.search(r'<small>(.*?)</small>', a).group(1)
     k = next(v for n, v in PDF.items() if n in sm)
     pages = [int(x) for x in re.findall(r'\d+', sm.split('|')[1].split('/')[0])]
@@ -332,4 +348,4 @@ checks = ["['h3','.kx','small']", 'function jbOnly', "jb:jbOnly", "k==='j'", 'id
 miss = [c for c in checks if c not in out]
 assert not miss, miss
 open(OUT, 'w', encoding='utf-8').write(out)
-print(f'사진 문항 64 (기출 병소 {jbq}) · 사진 없는 병소 문항 {len(extra)} (Q65~Q{n:02d}) · 옛 기출 참고 {len(old)} → {OUT} {os.path.getsize(OUT) / 1e6:.1f} MB')
+print(f'펜 선 조각 뺌 {njunk} · 사진 문항 64 (기출 병소 {jbq}) · 사진 없는 병소 문항 {len(extra)} (Q65~Q{n:02d}) · 옛 기출 참고 {len(old)} → {OUT} {os.path.getsize(OUT) / 1e6:.1f} MB')
