@@ -150,6 +150,9 @@ SAVED.T = { steps: [   // 12-16 사용자 '26 자료 업로드한거 마찬가�
     { sid: 'HINS', dir: 'hins', ko: '의료전달체계와 건강보험', groups: [['PRAC']], note: 'PRAC = 26 필기 더함(슬라이드 같음 · 25 임시본 → 26 · 12-16) — 기존 예상 블록(21)은 유지/개선(oid=)/보관(x=1) · 26 필기 강조 자리 반영(p.5 청구의 핵심 "(짤)" · p.4 자율시정 통보 35% · p.3 초진 30일·근관 세척 5회 등 — 순위 다시) · 송영하 꼴은 guide/prof/송영하.md·TREND_HINS · 12-13 시험장 대비 검수 보고 guide/handoff/exam1213/HINS_X_PRAC.md·HINS_XR_PRAC.md(그때 더한 예상·그림빵은 유지) · 형식 분류에 단답형 없음·답 줄 글머리 규칙(RULES 11절 12-10 줄) · **예상 카드 해설(12-15 KX): b=는 단원이 같은 기출을 맨 앞에 · 새·개선 문항마다 보고에 pexp 판정(가/다/라) 한 칸 · Q를 고칠 땐 oid(tools/hins/pexp_PRAC.txt 블록 머리 aid가 살아 있게)** · 다른 강의 블록은 건드리지 않음' + PR1209 },
   ] } },
 ] }
+SAVED.U = { steps: [   // 12-16 — T의 정리본 단계는 끝남(최종 검사에서 pred_check ✗1 → 메인이 oid=로 고침) · 남은 예상 단계만(T를 이어 돌리면 저장된 실패가 그대로 되풀이됨)
+  { ...SAVED.T.steps[1], args: { subjects: SAVED.T.steps[1].args.subjects.map(s => ({ ...s, note: s.note + ' · **12-16 메인: 슬라이드 그림 PRACS:1~19 = 26 판(슬라이드 틀 안만 자른 그림 904×509 — 25 필기 상자 없음) · 그림빵 f=PRACS:n의 m= 좌표는 이 자른 그림 기준(tools/figmask.py HINS PRACS <n>로 확인) · 기존 그림빵(f=PRACS:4)은 메인이 새 좌표로 옮김(덮개 6개 · oid 붙임) · 정리본 검토(C1)가 RULES 14 a로 25 필기 줄을 지웠으니 예상의 why·해설에 \'25 필기\'만 근거인 문항은 26 필기·슬라이드·기출 근거로 다시 판정(근거가 25 필기뿐이면 x=1 또는 근거 고침)**' })) } },
+] }
 const AK = typeof args === 'string' ? args.replace(/[^A-Za-z0-9:\-]/g, '').split(':') : null   // 글자가 따옴표째('"A"') 올 수 있음
 const ARGS = AK ? SAVED[AK[0]] : args
 const MODEL = AK ? (AK[1] || null) : (args && args.model) || null
