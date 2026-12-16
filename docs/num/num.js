@@ -2542,7 +2542,7 @@ const PCSS = `@page{size:A4;margin:12mm 12mm 14mm}
 #nm-print h2.np-k{break-before:page;page-break-before:always;margin-top:0}
 #nm-print .np-i{padding:2.2mm 0 2.6mm;border-bottom:.4pt solid #B5B1AA;break-inside:avoid;page-break-inside:avoid}
 #nm-print .np-q{display:flex;gap:2mm;align-items:baseline;font-weight:700;font-size:10.5pt;break-after:avoid}
-#nm-print .np-q .np-n{flex:none;min-width:7mm}#nm-print .np-q .np-t{flex:1;min-width:0}#nm-print .np-q .np-g{flex:none;font-size:8pt;font-weight:500;color:#393734;white-space:nowrap}#nm-print .np-q .np-g b{font-weight:800;color:#1A1815}
+#nm-print .np-q .np-n{flex:none;min-width:7mm}#nm-print .np-q .np-t{flex:1;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere}#nm-print .np-q .np-g{flex:none;font-size:8pt;font-weight:500;color:#393734;white-space:nowrap}#nm-print .np-q .np-g b{font-weight:800;color:#1A1815}
 #nm-print .np-b{display:grid;grid-template-columns:1fr 1.1fr;border:.6pt solid #89857F;margin:1.4mm 0 0 9mm}
 #nm-print .np-b.np-v,#nm-print .np-b.np-1{grid-template-columns:1fr}
 #nm-print .np-b section{padding:1.1mm 2.2mm 1.5mm;min-width:0}
@@ -2561,7 +2561,9 @@ function pTidy(h) {
     const f = el.firstChild, l = el.lastChild; if (f && f.nodeType === 3) f.data = f.data.replace(/^[\r\n]+/, ''); if (l && l.nodeType === 3) l.data = l.data.replace(/[\s\u00a0]+$/, ''); };
   edge(R);
   let prev = false; for (const c of [...R.childNodes]) { const e = c.nodeType === 1 && /^(P|DIV)$/.test(c.tagName) && emp(c); if (e && prev) c.remove(); prev = e; }   /* 빈 문단 여럿 → 하나 */
-  R.querySelectorAll('br+br+br').forEach(b => b.remove());
+  /* 12-16 사용자 '인쇄 형식으로 넘버링 추출할 때 내 기존 넘버링의 줄바꿈이 깨지면서 다 이어지게끔' — 옛 'br+br+br' 고르개는 CSS라 사이의 글을 건너뛰어 '가<br>나<br>다<br>라'의 셋째 br부터 모두 지웠음 → 정말 붙은(사이에 글 없는) 셋째 br부터만 뺌 */
+  const pbr = n => { let s = n.previousSibling; while (s && s.nodeType === 3 && !s.data) s = s.previousSibling; return s && s.nodeType === 1 && s.tagName === 'BR' ? s : null; };
+  [...R.querySelectorAll('br')].forEach(b => { const a = pbr(b); if (a && pbr(a)) b.remove(); });
   const w = document.createElement('div'); w.appendChild(R); return w.innerHTML.replace(/\n{3,}/g, '\n\n');
 }
 function printHTML(L, o, lab) {
