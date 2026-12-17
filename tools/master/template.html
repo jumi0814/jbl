@@ -275,9 +275,13 @@ body[data-view=quiz] .mobileNav{display:none}.toolbar{position:static}.modes.m4{
 #backTop{width:38px;height:38px;bottom:14px;right:12px;font-size:16px;opacity:.88}#backTop.hide{opacity:0;pointer-events:none}
 .z-body.hasfig{display:block}.z-side{position:static;padding-top:10px}.z-pics.n3{grid-template-columns:repeat(2,minmax(0,1fr))}.z-cz{font-size:14.5px}.z-tabs{padding:8px;gap:6px}.z-tabs button{padding:7px 9px;font-size:12px}.z-q{padding:14px 13px}.z-q h3{font-size:15.5px}.z-controls select{flex:1;min-width:96px;font-size:12px}.z-ans{font-size:13.5px}.z-body{padding:4px 11px 11px}.z-panel{padding:13px}.z-tbl table{font-size:12px}.z-tbl table.wide{min-width:680px}.z-bar .z-count{width:100%;margin:0}}
 @media print{body{background:white;color:black}.top,.sidebar,.toolbar,.mobileSubjects,.mobileNav,.markrow,.quiztools,#backTop,.modal,.revealbtn,.qa button,.z-tabs,.z-units,.z-controls,.z-bar,.z-pager,.z-star,.z-reveal,.z-seg{display:none!important}.layout{display:block;padding:0}.hero,.card,.quick,.notice{box-shadow:none;border:1px solid #bbb}.card{break-inside:avoid;page-break-inside:avoid}.lesson{margin-bottom:20px}.answer[hidden]{display:block!important}.figgrid{grid-template-columns:repeat(3,1fr)}.hero{padding:18px}.figure{break-inside:avoid}.z-tbl{break-inside:avoid}}
+#sideTog{display:inline-flex;align-items:center;justify-content:center;width:36px;height:34px;margin-right:10px;padding:0;font-size:17px;line-height:1}
+body.noside .layout{grid-template-columns:minmax(0,1fr);max-width:1180px}
+body.noside .sidebar{display:none}
+@media(max-width:720px){#sideTog{display:none}}
 </style></head><body>
 <noscript><div class="nojs">이 HTML은 과목 전환과 문제 풀이에 JavaScript가 필요합니다. 브라우저에서 열어 주세요.</div></noscript>
-<header class="top"><div class="topinner"><div class="logo"><span class="logomark">ML</span><div><div class="brand">Master Lecture</div><div class="small">__SUBTITLE__</div></div></div><div class="topactions"><button id="theme" aria-label="화면 테마 전환">◐ 테마</button><button id="print" aria-label="현재 화면 인쇄">인쇄</button></div></div></header>
+<header class="top"><div class="topinner"><div class="logo"><button id="sideTog" aria-label="왼쪽 메뉴 접기·펼치기" title="왼쪽 메뉴 접기·펼치기 ( [ 키 )">☰</button><span class="logomark">ML</span><div><div class="brand">Master Lecture</div><div class="small">__SUBTITLE__</div></div></div><div class="topactions"><button id="theme" aria-label="화면 테마 전환">◐ 테마</button><button id="print" aria-label="현재 화면 인쇄">인쇄</button></div></div></header>
 <div class="layout"><aside class="sidebar"><div class="sidepanel"><div class="eyebrow">학습 과목</div><div id="desktopSubjects" class="subjectBtns"></div><div class="progressbar"><div id="bar" style="width:0"></div></div><div id="progText" class="small mono"></div></div><div class="sidepanel"><div class="eyebrow" id="navTitle">강의 목차</div><nav class="navlist" id="nav"></nav></div><div class="sidepanel"><div class="eyebrow">학습 방법</div><p class="small" id="howto"></p><p class="small">기록은 이 브라우저에 저장됩니다. 시크릿 모드·파일 미리 보기 앱에서는 저장이 제한될 수 있습니다.</p><button id="reset" class="quiet small">이 과목 학습 기록 초기화</button></div></aside>
 <main class="main"><div class="mobileSubjects" id="mobileSubjects"></div><div class="mobileNav"><select id="jump" aria-label="바로 가기"></select></div><div id="view"></div><footer class="footer"><b>출처 기준</b><p>__FOOTNOTE__</p><p>빌드 __BUILD__</p></footer></main></div>
 <button id="backTop" class="hide" aria-label="맨 위로">↑</button><div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="강의 원본 슬라이드" hidden><div class="modalinner"><div class="modalhead"><b id="modalcap"></b><button id="modalclose">닫기 ✕</button></div><img id="modalimg" alt="강의자료 원본 슬라이드"></div></div>
@@ -461,4 +465,12 @@ if(zshow.has(q.id))return;let pick=null;if(q.kind==='OX'){if(k==='o'||k==='1')pi
 if(pick!==null){const btn=document.querySelector(`[data-zid="${CSS.escape(q.id)}"][data-zpick="${pick}"]`);if(btn)btn.click()}});
 cs.mode=(saved.cmode||{})[sid]||(SMAP[sid].drill&&SMAP[sid].drill.first?'drill':'study');render();
 addEventListener('scroll',()=>{const b=document.getElementById('backTop');if(b)b.classList.toggle('hide',scrollY<innerHeight*.9)},{passive:true});
+
+// 12-17 왼쪽 메뉴 접기·펼치기(기억함 · [ 키)
+(function(){const K='ml.noside',b=document.getElementById('sideTog');
+  const set=v=>{document.body.classList.toggle('noside',v);if(b){b.setAttribute('aria-pressed',v?'true':'false');b.textContent=v?'☰':'⟨'}try{localStorage.setItem(K,v?'1':'')}catch(e){}};
+  let v=false;try{v=localStorage.getItem(K)==='1'}catch(e){}set(v);
+  b&&b.addEventListener('click',()=>set(!document.body.classList.contains('noside')));
+  document.addEventListener('keydown',e=>{if(e.key==='['&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/INPUT|TEXTAREA|SELECT/.test((e.target.tagName||''))&&!e.target.isContentEditable){set(!document.body.classList.contains('noside'))}});
+})();
 </script></body></html>

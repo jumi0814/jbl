@@ -598,5 +598,6 @@ if __name__ == '__main__':
     han()
     opath_drill()
     hins_drill()
+    import trim26; trim26.run()   # 12-17 26 범위만
     for sid, nd, ns, nn, miss in REVLOG:
         print(f'  최종 검토 {sid}: 뺌 {nd} · 고침 {ns} · 기록 {nn}' + (f' · 없는 id {miss}' if miss else ''))

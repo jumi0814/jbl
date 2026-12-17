@@ -52,17 +52,36 @@ def parse_tables(path, keys):
             meta = dict(p.split('=', 1) for p in parts[1:] if '=' in p)
             cur = dict(title=parts[0], k=meta.get('k', ''), sum=meta.get('sum') == '1',
                        src=re.findall(r'\[\[\w+:([\d\-]+)\]\]', meta.get('src', '')), head=[], rows=[], note=[])
-            if cur['k'] in keys:
+            decks = set(re.findall(r'\[\[(\w+):', meta.get('src', '')))
+            old25 = '📜' in parts[0] or (decks and cur['k'] not in decks)   # 12-17 25 덱만 근거인 표 = 26 범위 밖
+            if cur['k'] in keys and not old25:
                 out.append(cur)
         elif cur is None:
             continue
         elif ln.startswith('H:'):
             cur['head'] = [x.strip() for x in ln[2:].split(' | ')]
         elif ln.startswith('R:'):
-            cur['rows'].append([x.strip() for x in ln[2:].split(' | ')])
+            cur['rows'].append([unold(x.strip(), cur['k']) for x in ln[2:].split(' | ')])
         elif ln.startswith('N:'):
-            cur['note'].append(ln[2:].strip())
+            if '📜' not in ln:   # 25 기출 근거 안내 줄은 26 범위 밖
+                cur['note'].append(ln[2:].strip())
     return out
+
+
+TRIM = os.path.join(HERE, 'make', 'review', 'trim26.json')
+OLDJB = {j for v in (json.load(open(TRIM, encoding='utf-8')).values() if os.path.exists(TRIM) else []) for j in v['oldjb']}
+
+
+def unold(s, k):
+    """표 칸의 '📜 {jb:…}' 묶음 중 26 범위 밖 기출(trim26 OLDJB)만인 것을 뺀다."""
+    def sub(m):
+        ids = re.findall(r'\{jb:([^{}]+)\}', m.group(0))
+        left = [i for i in ids if (i if ':' in i else k + ':' + i) not in OLDJB]
+        if len(left) == len(ids):
+            return m.group(0)
+        return (' · 📜 ' + ' '.join('{jb:' + i + '}' for i in left)) if left else ''
+    t = re.sub(r'\s*·?\s*📜\s*(?:\{jb:[^{}]+\}[\s,·]*)+(?:\([^()]*\))?', sub, s)
+    return s if t == s else (t.strip(' ·/') or '—')
 
 
 CAT_RULES = [
