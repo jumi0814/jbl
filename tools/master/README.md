@@ -123,3 +123,5 @@ python3 tools/master/build.py --check  # 자료 검사만
 - 원문 — "(예시 다섯 줄 — 헤르페스 병소 → 풍선변성 + 상피세포 다핵화 + 호산성 봉입체 / 구강 편평태선 → … / Pemphigus vulgaris -> … / Mucous membrane pemphigoid -> … / Epidermolysis bullosa acquisita -> …) 이런 느낌의 내용 다 반영되게끔! 출쳐 연도 이런거 표시 안해도 되니까 심플하고 너가 최적으로 잘 구조화해서 다시 정리해줘"
 - 12-17 3판: 핵심어 보강 — 병소 한눈표의 핵심 칩·빨간 낱말과 표 글을 맞대 빠진 원어를 넣음(EM target lesion = 표적 · 과녁병소 · 황소 눈(bull's eye) · 치은 침범 거의 없음, PV 40~60세 · 정상 rete peg · 면역형광 초기 · 병소 주위 조직, Paraneoplastic pemphigus · Hereditary EB · Lichenoid drug reaction · 전신질환 구강 소견(SLE ANAs · butterfly rash 등) · Herpetic whitlow 새 줄, 대상포진 T3~L3 · V1-3 · 포진후 신경통, HIV CD4 200 · 역전사효소, Scarlet fever 베타 용혈성 연쇄상구균 · 발적독소, 매독 Treponema pallidum, Linea alba keratinocyte edema, COC β-catenin, 착색 약물 이름 풀이 등) · 91줄 · 디자인 = 구역마다 옅은 색(제목 띠 · 소제목 · 질환 이름) · 줄 넘김은 안으로 들여 씀 · 2쪽 그대로.
 - 원문 — "bull's eye 이런 핵심 키워드가 빠진게 몇군데 보이는데 너가 최적으로 판단해가면서 핵심 키워드 용어 안 빠지게 검토 개선해주고, 가독성과 디자인 고려해서 조금만 더 최적으로 개선해줘!"
+- 12-17 3판 고침: 색 단순화 — 구역 색 · 소제목 띠 · 줄 경계선 없앰 · 구역 제목 = 남색 글자 + 밑줄 하나 · 질환 이름 = 검정 굵게 · 빨강은 핵심어만 · 줄 사이 여백으로 구분 · 2쪽 그대로.
+- 원문 — "너무 좋은데 살짝 색깔 디자인 가독성이 오히려 너무 떨어져서 표 경계나 색깔을 살짝만 더 단순화해서 너가 가장 최적으로 판단해서 다시 개선해서 보내줘!"

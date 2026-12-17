@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""병리 시험 직전 최종 정리(12-17 v3 — 핵심어 보강 · 구역 색 · v2 — 사용자 예시 꼴: '질환 → 특징 / 특징 / …' · 연도·출처 표시 없음).
+"""병리 시험 직전 최종 정리(12-17 v3 — 핵심어 보강 · 색 단순화 · v2 — 사용자 예시 꼴: '질환 → 특징 / 특징 / …' · 연도·출처 표시 없음).
 병리 총정리 9강(윤혜정 · 오규영 26 자료 · 착색만 25 자료) — 병소 한눈표(fix_les 반영)·JB 답의 슬라이드 원어만.
 python3 tools/master/make/final_sheet.py → work/master/병리_시험직전_최종정리표.html (PDF는 playwright로 인쇄)
 표기: *낱말* = 굵은 빨강 핵심어
@@ -173,29 +173,20 @@ def build():
 body{{margin:0;font:8.1pt/1.37 -apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;color:#1f2733;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .wrap{{max-width:1400px;margin:0 auto;padding:12px}}
 @media print{{.wrap{{padding:0;max-width:none}}}}
-h1{{font-size:11.5pt;margin:0 0 4px;display:flex;align-items:baseline;gap:8px;border-bottom:2px solid #0f2a44;padding-bottom:2px}}
+h1{{font-size:11.5pt;margin:0 0 4px;display:flex;align-items:baseline;gap:8px;padding-bottom:1px}}
 h1 small{{font-weight:500;font-size:7.4pt;color:#64748b}}
 h1 small b{{color:#b3261e}}
-.cols{{column-count:3;column-gap:13px;column-rule:1px solid #e2e8f0}}
+.cols{{column-count:3;column-gap:13px;column-rule:1px solid #edf0f3}}
 @media screen and (max-width:1000px){{.cols{{column-count:2}}}}
 @media screen and (max-width:640px){{.cols{{column-count:1}}body{{font-size:10pt}}}}
-section{{margin:0 0 5px;--c:#0f2a44;--t:#eef2f7}}
-section:nth-child(8n+1){{--c:#334155;--t:#f1f5f9}}
-section:nth-child(8n+2){{--c:#7c2d6b;--t:#faf0f7}}
-section:nth-child(8n+3){{--c:#9a3412;--t:#fdf3ec}}
-section:nth-child(8n+4){{--c:#0f5f4a;--t:#ecf7f3}}
-section:nth-child(8n+5){{--c:#1d4e89;--t:#eef4fb}}
-section:nth-child(8n+6){{--c:#5b4a1e;--t:#f8f4e8}}
-section:nth-child(8n+7){{--c:#4338ca;--t:#f0f0fd}}
-section:nth-child(8n+8){{--c:#3f3f46;--t:#f4f4f5}}
-h2{{font-size:9.4pt;margin:0 0 1px;padding:1.5px 6px;background:var(--c);color:#fff;border-radius:3px;break-after:avoid;letter-spacing:.2px}}
-h3{{font-size:8pt;margin:3px 0 0;padding:0 5px;color:var(--c);background:var(--t);border-left:3px solid var(--c);break-after:avoid;font-weight:800}}
+section{{margin:0 0 6px}}
+h2{{font-size:9.4pt;margin:0 0 2px;padding:1px 0 1px;color:#0f2a44;border-bottom:1.5px solid #0f2a44;break-after:avoid;letter-spacing:.2px}}
+h3{{font-size:8.2pt;margin:4px 0 1px;color:#334155;font-weight:700;break-after:avoid}}
 ul{{margin:0;padding:0;list-style:none}}
-li{{padding:1px 0 1.3px 9px;text-indent:-9px;border-bottom:1px solid #eef1f5;break-inside:avoid}}
-li:last-child{{border-bottom:0}}
-.d{{font-weight:800;color:var(--c)}}
-.ar{{color:#94a3b8;font-weight:700}}
-.sl{{color:#c3ccd8;margin:0 1px}}
+li{{padding:1px 0 2.4px 9px;text-indent:-9px;break-inside:avoid}}
+.d{{font-weight:800;color:#111827}}
+.ar{{color:#9ca3af}}
+.sl{{color:#d1d5db;margin:0 1px}}
 li b{{color:#b3261e;font-weight:700}}
 </style></head><body><div class="wrap">
 <h1>구강병리 시험 직전 최종 정리 <small>윤혜정 · 오규영 · 질환 → 특징 / 특징 · <b>빨간 글씨</b> = 핵심어</small></h1>
