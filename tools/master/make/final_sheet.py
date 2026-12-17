@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""병리 시험 직전 최종 정리(12-17 v3 — 핵심어 보강 · 색 단순화 · v2 — 사용자 예시 꼴: '질환 → 특징 / 특징 / …' · 연도·출처 표시 없음).
+"""병리 시험 직전 최종 정리(12-17 v3 — 핵심어 보강 · 남색 한 가지 · 옅은 줄 경계 · v2 — 사용자 예시 꼴: '질환 → 특징 / 특징 / …' · 연도·출처 표시 없음).
 병리 총정리 9강(윤혜정 · 오규영 26 자료 · 착색만 25 자료) — 병소 한눈표(fix_les 반영)·JB 답의 슬라이드 원어만.
 python3 tools/master/make/final_sheet.py → work/master/병리_시험직전_최종정리표.html (PDF는 playwright로 인쇄)
 표기: *낱말* = 굵은 빨강 핵심어
@@ -173,18 +173,19 @@ def build():
 body{{margin:0;font:8.1pt/1.37 -apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;color:#1f2733;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .wrap{{max-width:1400px;margin:0 auto;padding:12px}}
 @media print{{.wrap{{padding:0;max-width:none}}}}
-h1{{font-size:11.5pt;margin:0 0 4px;display:flex;align-items:baseline;gap:8px;padding-bottom:1px}}
+h1{{font-size:11.5pt;margin:0 0 4px;display:flex;align-items:baseline;gap:8px;border-bottom:2px solid #1e3a5f;padding-bottom:2px}}
 h1 small{{font-weight:500;font-size:7.4pt;color:#64748b}}
 h1 small b{{color:#b3261e}}
-.cols{{column-count:3;column-gap:13px;column-rule:1px solid #edf0f3}}
+.cols{{column-count:3;column-gap:13px;column-rule:1px solid #e2e8f0}}
 @media screen and (max-width:1000px){{.cols{{column-count:2}}}}
 @media screen and (max-width:640px){{.cols{{column-count:1}}body{{font-size:10pt}}}}
 section{{margin:0 0 6px}}
-h2{{font-size:9.4pt;margin:0 0 2px;padding:1px 0 1px;color:#0f2a44;border-bottom:1.5px solid #0f2a44;break-after:avoid;letter-spacing:.2px}}
-h3{{font-size:8.2pt;margin:4px 0 1px;color:#334155;font-weight:700;break-after:avoid}}
+h2{{font-size:9.4pt;margin:0 0 1px;padding:1.5px 6px;background:#1e3a5f;color:#fff;border-radius:3px;break-after:avoid;letter-spacing:.2px}}
+h3{{font-size:8.1pt;margin:3px 0 0;padding:0 5px;color:#1e3a5f;background:#eef2f7;border-left:3px solid #1e3a5f;font-weight:800;break-after:avoid}}
 ul{{margin:0;padding:0;list-style:none}}
-li{{padding:1px 0 2.4px 9px;text-indent:-9px;break-inside:avoid}}
-.d{{font-weight:800;color:#111827}}
+li{{padding:1.2px 0 1.8px 9px;text-indent:-9px;border-bottom:1px solid #e9edf2;break-inside:avoid}}
+li:last-child{{border-bottom:0}}
+.d{{font-weight:800;color:#1e3a5f}}
 .ar{{color:#9ca3af}}
 .sl{{color:#d1d5db;margin:0 1px}}
 li b{{color:#b3261e;font-weight:700}}
