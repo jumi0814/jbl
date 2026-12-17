@@ -349,8 +349,7 @@ details.kx-oldi{border-top:1px solid #f1f5f9;padding:6px 0}
 details.kx-oldi summary{font-weight:700;color:#334155}
 body.qz-focus #kx-old{display:none}
 @media (max-width:700px){body{padding:10px}article{padding:16px 14px}.kx{font-size:14.5px}.kx-t th{font-size:12px;padding-right:6px}
- body.qz-focus article{padding:14px 12px}
- #qz-bar{padding:6px 8px 8px}#qz-bar .row{gap:4px}#qz-bar button{padding:5px 7px;font-size:13px}#qz-pos{min-width:54px}#qz-stat{display:none}}
+ body.qz-focus article{padding:14px 12px}}
 </style>'''
 out = head + ''.join(new_arts) + ''.join(extra) + oldh + tail
 # 사진 크기·순서 화면은 받은 그대로. 손본 곳: 별표 모음 창이 새 정답 칸을 보이게 · ⭐ 기출만 돌기(J)
@@ -373,7 +372,19 @@ out = out.replace('<p>사진을 보고 질환명과 강조 특징을 적은 뒤 
 out = out.replace('</style><h1>', '</style>' + CSS + '<h1>', 1)
 if 'name="viewport"' not in out:   # 받은 파일엔 없어 휴대폰이 PC 폭(980px)으로 줄여 보였음
     out = out.replace('<meta charset=utf-8>', '<meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1">', 1)
-checks = ["['h3','.kx','small']", 'function jbOnly', "jb:jbOnly", "k==='j'", 'id="kx-css"', 'data-a="jb"', "st.jb&&o.length", 'st.jb){const w']
+# 아래 막대(12-17): 컴퓨터 한 줄 · 휴대폰 얇은 두 줄 + 기기 동기화(☁ — Netlify 사이트에서)
+bar = open(os.path.join(HERE, 'opq_bar.html'), encoding='utf-8').read()
+out, nb = re.subn(r'<div id="qz-bar">.*?</div></div>\n(?=<div id="qz-lb">)', lambda m: bar, out, count=1, flags=re.S)
+assert nb == 1, 'bar'
+SAVE = "const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};"
+assert SAVE in out
+out = out.replace(SAVE, "const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}if(window.__qzSaved)window.__qzSaved()};\n"
+                  "window.__qz={st:()=>st,paint:()=>paint(),toast:t=>toast(t),renderSP:()=>renderSP()};", 1)
+sync = open(os.path.join(HERE, 'opq_sync.js'), encoding='utf-8').read()
+i = out.rindex('</script>') + len('</script>')
+out = out[:i] + '\n<script>\n' + sync + '</script>' + out[i:]
+out = out.replace('<tr><td>R</td>', '<tr><td>☁</td><td>기기 동기화 — 사이트 주소로 열었을 때, 컴퓨터·휴대폰에 같은 코드를 넣으면 앎·애매·모름·별표가 함께 저장</td></tr>\n<tr><td>R</td>')
+checks = ["window.__qz=", "__qzSaved()", 'id="qz-sync"', "['h3','.kx','small']", 'function jbOnly', "jb:jbOnly", "k==='j'", 'id="kx-css"', 'data-a="jb"', "st.jb&&o.length", 'st.jb){const w']
 miss = [c for c in checks if c not in out]
 assert not miss, miss
 open(OUT, 'w', encoding='utf-8').write(out)
