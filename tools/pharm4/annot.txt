@@ -1232,15 +1232,16 @@ A: 일치 — 정답 요지 "potentiation": p.12 증강작용(Potentiation) 0 + 
 A: 보강 — 이전 자료 "Potentiation: Penicillin + β-lactamase inhibitors · Site of cleavage by bacterial penicillinase". [[DI5:6]]
 M: 변형 대비: 0 + 1 > 1의 이름은? → Potentiation(증강작용) / 클라불란산을 '자살 기질'이라 부르는 까닭은? → 베타락탐분해효소에 비가역적으로 결합해 자신을 희생 / 치과 감염에 아목시실린–클라불란산 복합제를 쓰는 근거는? → 베타락탐분해효소를 생산하는 균에도 아목시실린이 다시 듣게 됨 / 클라불란산과 같은 계열 약은? → 술박탐·타조박탐·아비박탐 / 약물상호작용 이름 10개(고르기 꼴 보기)는? → 결과 축 Additive effect·Synergism·Potentiation · 길항 Chemical·Physiological·Pharmacodynamic·Pharmacokinetic antagonism · 기전 축 Pharmaceutical·Pharmacokinetic·Pharmacodynamic interaction. [[DI:12]] [[DI:9]]
 N: 25·21년 같은 쌍(25 = 26판 2025년 칸 2번 · 괄호 (25) · 공통 보기 10개 / 21 = 24판 2021년 칸 4번 'Penicillin + beta-lactamase inhibitor 상호작용') · JB 앞면 = 26판(front=26 — 25년 글) · 21년 글은 '이전 출제 꼴' — 답 같음.
-@PG04 | v=ok | lec=PGX:27 | rel=PG10 | front=26
-K: 정답: 1), 2) — simvastatin 근병증 위험 = {r:CYP3A4 억제제(erythromycin) 병용} · {r:SLCO1B1 variant allele carriers} · 24판 답은 '?'(객관식 선지 미복원) · 25판 선지는 학습부가 구성(복원 미흡). [[PGX:27]]
-K: 핵심 정리: Simvastatin 근병증과 SLCO1B1 수송체 / SLCO1B1 = OATP1B1(간세포의 유기음이온 수송체 — 혈액의 약을 간으로 들여 청소) → 변이면 statin 간 섭취↓ → 혈중 농도↑ / Simvastatin = HMG-CoA reductase 억제제 · 주로 {r:CYP3A4}·CYP2C6 대사 → erythromycin·clarithromycin 같은 CYP3A4 억제제(azithromycin은 아님) 병용 시 농도↑ / 근골격 유해반응 = 경미한 근육통 ~ {r:횡문근융해} / FDA 표 = 521 TC·521 CC(중간·저기능 수송체) → 전신 농도·근병증 위험↑ · 80 mg에서 더 큼 / CPIC = SLCO1B1 변이 보유자에 저용량 또는 다른 statin. [[PGX:26]] [[PGX:27]]
-K: 같이 외울 것: genomewide study(N Engl J Med 2008 · simvastatin 80 mg) = 12번 염색체 SLCO1B1 · rs4149056(exon 6 · Val174Ala · 521 T→C) / 근병증 odds ratio = C 대립유전자당 4.3 · {r:521 CC} 17.4(TT 대비) / 1년 근병증 = CC 15.25% · TT 0.34%. [[PGX:28]]
-K: ⚠ 함정: macrolide라도 {r:azithromycin}은 CYP3A4 억제로 simvastatin 농도를 올리는 쪽에 들지 않음(erythromycin·clarithromycin만). [[PGX:27]]
-A: 일치 — 정답 요지 "1), 2)": p.27 "Simvastatin is primarily metabolized via CYP3A4 and CYP2C6 → {r:CYP3A4 inhibitors such as erythromycin and clarithromycin} (but not azithromycin) may increase the plasma concentration of statins" · "The CPIC guidelines recommend lower simvastatin doses or use of an alternative statin in {r:SLCO1B1 variant allele carriers}." [[PGX:27]]
-A: 보강 — p.28 genomewide study "521 CC homozygotes"에서 근병증 1년 위험 {r:15.25%}(TT 0.34%) · C 대립유전자당 odds ratio 4.3 · CC 17.4. [[PGX:28]]
-M: 변형 대비: 근병증 위험을 올리지 않는 macrolide는? → azithromycin / SLCO1B1이 만드는 단백은? → OATP1B1(간 섭취 수송체) / 근병증 위험이 가장 큰 유전형은? → 521 CC(1년 15.25%) / FDA 표에서 위험이 더 큰 용량은? → 80 mg / CPIC 권고는? → 저용량 또는 다른 statin / 가장 심한 근골격 유해반응은? → 횡문근융해(rhabdomyolysis). [[PGX:27]] [[PGX:28]]
-N: 25·24년 출제(짤 — 25판 칸 5번 (25,24) · 24판 선지 미복원) · JB 앞면 = 26판 2025년 칸 5번(front=26 — 2025 글).
+@PG04 | v=part | lec=PGX:22 | rel=PG10 | front=26
+K: 정답: 1), 2) — simvastatin myopathy 위험 = 1) erythromycin 같은 CYP3A4 억제제 병용(simvastatin은 주로 CYP3A4로 대사 → 혈장 농도↑ — 25 자료 근거) · 2) {r:SLCO1B1 variant allele carriers}(간 섭취↓ → 혈중 statin↑ — 26 근거) · 24판은 선지 미복원 · 25판 선지는 학습부가 구성. [[PGX:22]] [[PGX5:27]]
+K: 핵심 정리: Statin과 SLCO1B1 / SLCO1B1 → {r:OATP1B1}(간세포 · 혈액 → 간으로 옮겨 청소) · Table 7-3 SLCO1B1 = statins·methotrexate·ACE inhibitors → statin plasma levels·myopathy / Statin = 경구 HMG-CoA reductase inhibitor · 근골격 유해반응 mild myalgia ~ {r:rhabdomyolysis} · SAMS → 순응도↓ / CPIC 2012 simvastatin–SLCO1B1 → 2022 all statins + CYP2C9·ABCG2 / N Engl J Med 2008(simvastatin 80 mg) = rs4149056 521 CC에서 1년 myopathy {r:15.25%}(TT 0.34%). [[PGX:21]] [[PGX:22]] [[PGX:23]]
+K: 같이 외울 것: CPIC 2022 SAMS 위험 — SLCO1B1 poor function = Simvastatin 20–40 mg·Simvastatin 10 mg·Lovastatin·Atorvastatin 40–80 mg·Rosuvastatin 40 mg·Pitavastatin 2–4 mg는 High · Rosuvastatin 20 mg·Rosuvastatin 5–10 mg·Atorvastatin 10–20 mg·Pitavastatin 1 mg·Pravastatin 10–20·40 mg·Fluvastatin 20–40 mg는 Low / Black 상자 = reduced dose or alternative statin. [[PGX:24]]
+K: ⚠ 함정: macrolide라도 {r:azithromycin}은 CYP3A4 억제로 statin 농도를 올리는 쪽에 들지 않음(erythromycin·clarithromycin만 — 25 자료) / 26 덱엔 simvastatin 대사 효소·erythromycin 줄이 없음. [[PGX5:27]]
+A: 부분 일치 — 정답 요지 "1), 2)": 2) ○ p.21 Table 7-3 "Organic anion transporter ({r:SLCO1B1}) — Statins … — Statin plasma levels, myopathy" · p.22 "In 2012, CPIC published a gene-based prescribing guideline for simvastatin based on SLCO1B1 genotype" · p.23 521 CC myopathy. [[PGX:21]] [[PGX:22]] [[PGX:23]]
+A: 보강 — 1) ○ 25 자료 "Simvastatin is primarily metabolized via CYP3A4 and CYP2C6 → {r:CYP3A4 inhibitors such as erythromycin and clarithromycin} (but not azithromycin) may increase the plasma concentration of statins, increasing the risk of adverse reactions" · 26 덱엔 없음(26 p.8 Table 7-3 CYP3A4 줄의 Macrolides·lovastatin까지). [[PGX5:27]] [[PGX:8]]
+M: 변형 대비: SLCO1B1이 만드는 단백은? → OATP1B1(간 섭취 수송체) / myopathy 위험이 가장 큰 rs4149056 유전형은? → 521 CC(1년 15.25%) / myopathy와 연관된 SNP가 있는 염색체는? → chromosome 12 / CPIC가 2022년에 더한 것은? → all statins + CYP2C9·ABCG2 권고 / SLCO1B1 poor function에서 SAMS 위험이 낮은 high-intensity statin은? → Rosuvastatin 20 mg / 가장 심한 근골격 유해반응은? → rhabdomyolysis / statin 농도를 올리지 않는 macrolide는? → azithromycin(25 자료). [[PGX:22]] [[PGX:23]] [[PGX:24]] [[PGX5:27]]
+M: 같은 단원(p.23): myopathy와 강하게 연관된 SNP는 chromosome 12의 SLCO1B1 intron 11 rs4363657이고, exon 6의 rs4149056(Val174Ala)과 거의 완전한 linkage disequilibrium이며, odds ratio는 C allele 한 copy당 4.3 · 521 CC 17.4다. [[PGX:23]]
+N: 25·24년 출제(짤 — 26판 2025년 칸 5번 괄호 (25,24) · 25판 2024년 칸 4번은 선지 미복원) · JB 앞면 = 26판 2025년 칸 5번(front=26 — 2025 글) · JB 참고 251211 p.27,28 = 26 자료 p.22(바뀐 쪽 — simvastatin 대사 줄 빠짐)·p.23.
 @DS32 | v=ok | lec=DS:16 | rel=DS02,DS07,DS12
 K: 정답: 4) Bis-biguanide는 소독, 가글에 사용되며, 전자가 후자보다 높은 농도 — 술전·손 소독 {r:4%} > Mouthwash {r:0.12%} · 나머지 넷은 제제마다 한 문장 뒤집기. [[DS:16]]
 K: 핵심 정리: Bis-biguanides(Chlorhexidine) Clinical Uses 5와 농도 / Preoperative preparation for surgery({r:4%}) / Hand wash and scrubbing(4%) / Tx. of superficial infection and aphthous ulcer(1%) / Preservative to ophthalmic products / Mouthwash({r:0.12%}) / Preparations = Chlorhexidine gluconate — Skin(surgical scrub): Hibitane·Hibiclens·Dyna-Hex · Mouthwash: PerioGard·Peridex · Alexidine. [[DS:16]]
@@ -1399,69 +1400,74 @@ K: ⚠ 함정: 파괴하는 것 = 정세관 상피 vs 손상하지 않는 것 = 
 A: 일치 — 정답 요지 "목화씨": p.46 Male contraceptives "Gossypol: 목화씨 종자에서 유래한 독성물질로 정세관 상피를 파괴하나 고환의 내분비작용을 손상하지는 않는다. 과거 중국에서 남성피임제로 사용되었음. … {r:Hypokalemia}가 주요 유해작용". [[HOR:46]]
 M: 변형 대비: 목화씨 유래 남성피임제 이름은? → gossypol / 과거 어디서 썼나? → 중국 / 파괴하는 조직은? → 정세관 상피 / 투약 중단 후 회복은? → 2년 후 정상 / 주요 유해작용은? → Hypokalemia(일시적 마비). [[HOR:46]]
 N: 25년 새 문항(26판 2025년 칸 8번 · 괄호 (25)) — 8-1번 = {jb:SX05}(24,23,22 '목화씨 유래의 독성 물질은?' → gossypol)의 거꾸로 묻기 · 부작용 꼴은 {jb:SX21}.
-@PG10 | v=ok | lec=PGX:11 | rel=PG01,PG08 | front=26
-K: 정답: 1) Warfarin — Table 7-3에서 CYP2C9가 대사하는 약 = tolbutamide·{r:warfarin}·phenytoin·NSAIDs, 영향받는 반응 = "Anticoagulant effect of warfarin" · 나머지 보기는 다른 효소(Lidocaine = 같은 표 CYP3A4 행 · Tramadol = CYP2D6 · Diazepam = CYP2C19·CYP3A4). [[PGX:11]]
-K: 핵심 정리: Table 7-3 대사 효소별 약물과 영향받는 반응 / {r:CYP2C9} = tolbutamide · warfarin · phenytoin · NSAIDs → warfarin 항응고 효과 / CYP2C19 = omeprazole · phenytoin · clopidogrel 등 → omeprazole 궤양 반응 · clopidogrel 후 심혈관 사건 / CYP2D6 = β 차단제 · 항우울제 · codeine · tamoxifen 등 → codeine 효능 등 / CYP3A4/3A5/3A7 = macrolides · tacrolimus · midazolam · lidocaine 등 → tacrolimus 면역억제 효능 / Dihydropyrimidine dehydrogenase = fluorouracil · capecitabine → 5-FU 독성. [[PGX:11]]
-K: ⚠ 함정: 같은 네 약(Warfarin·Lidocaine·Tramadol·Diazepam)으로 효소만 바꿔 묻는 꼴 — CYP2C9 PM → {r:Warfarin} / CYP2D6 PM(치료효과 감소) → Tramadol / CYP2C19 → Diazepam. [[PGX:11]] [[PGX:19]] [[PGX:24]]
-A: 일치 — 정답 요지 "1)": p.11 Table 7-3 "CYP2C9 — Tolbutamide, warfarin, phenytoin, nonsteroidal anti-inflammatory — Anticoagulant effect of warfarin". [[PGX:11]]
-M: 변형 대비: CYP2D6 PM에서 치료효과가 감소하는 약(같은 보기)? → Tramadol(전구약물) / CYP2C19가 대사하는 약(같은 보기)? → Diazepam(CYP3A4와 함께) / CYP2C9가 대사하는 치료역 좁은 약 둘은? → warfarin · phenytoin / CYP2C9 활성이 낮을 때 ibuprofen은? → 저용량(GI 출혈 위험) / CYP3A4 행에 있는 국소마취제는? → lidocaine / 5-FU 독성과 관련된 효소는? → Dihydropyrimidine dehydrogenase. [[PGX:11]] [[PGX:23]] [[PGX:25]]
-N: 25년 새 문항(26판 2025년 칸 1번 · 괄호 (25) · JB 표시 '(짤의 변형)' · 참고 251211 p.11) · 26 자료 오면 쪽 다시 확인.
-@PG11 | v=ok | lec=PGX:45 | rel=PG02
-K: 정답: 3) HLA-A 있는 사람 — "{r:HLA-A*31:01} allele … more strongly associated with {r:DRESS} and maculopapular exanthema" · 보기 CYP2C9·CYP2D6·VKOR는 carbamazepine 과민반응과 무관. [[PGX:45]]
-K: 핵심 정리: Carbamazepine 과민반응과 HLA / 약 = Tegretol · 뇌전증·양극성 장애·{r:삼차신경통} · bone marrow 독성도 있음 / 과민반응 = 환자의 ~10% · 주로 피부 · 경미(반점구진 발진)~생명 위협(SJS·TEN·DRESS) · SJS/TEN의 90%+가 치료 첫 몇 달 / {r:HLA-B*15:02} = carbamazepine 유발 SJS/TEN과 강하게 연관 · 동남아 흔함(홍콩·태국·말레이시아 >15% · 한국·일본 1% 미만) / {r:HLA-A*31:01} = SJS/TEN 위험 인자이기도 하나 DRESS·반점구진 발진에 더 강함 · 일본 >15% · 한국 ~10% / CPIC = 둘 중 하나 보유 시 carbamazepine·oxcarbazepine 대신 다른 항경련제. [[PGX:43]] [[PGX:45]]
-K: 같이 외울 것: SJS/TEN 침범 체표면적 = <10% SJS · 10~30% overlapping · >30% TEN · 80%+가 약물 원인(CD8+ 세포독성 림프구·Fas-Fas ligand 경로) / FDA(2018) 라벨 = HLA-B*15:02 양성이면 이득이 위험을 분명히 넘지 않는 한 사용 금지 · HLA-A*31:01 양성이면 이득·위험을 저울질. [[PGX:44]] [[PGX:46]]
-K: ⚠ 함정: 짝 맞바꾸기 — SJS/TEN ↔ {r:HLA-B*15:02} · DRESS ↔ HLA-A*31:01 / 한국인에 흔한 쪽은 HLA-A*31:01(~10%) · HLA-B*15:02는 1% 미만. [[PGX:45]]
-A: 일치 — 정답 요지 "3)": p.45 "HLA-A*31:01 allele may also be a risk factor for SJS/TEN but is more strongly associated with DRESS and maculopapular exanthema." [[PGX:45]]
-M: 변형 대비: carbamazepine 유발 SJS와 관련 있는 유전자는? → HLA-B*15:02 / 한국인 약 10%가 가진 HLA는? → HLA-A*31:01 / 과민반응 빈도는? → 환자의 ~10%(주로 피부) / SJS와 TEN을 가르는 체표면적은? → 10% 미만 SJS · 30% 초과 TEN(그 사이 overlapping) / FDA 라벨상 HLA-B*15:02 양성이면? → 이득이 분명히 크지 않으면 사용 금지 / 치과에서 carbamazepine을 쓰는 질환은? → 삼차신경통. [[PGX:43]] [[PGX:44]] [[PGX:46]]
-N: 25년 새 문항(26판 2025년 칸 2번 · 괄호 (25) · 참고 251211 p.45).
-@PG12 | v=ok | lec=PGX:20 | rel=PG01,PG07
-K: 정답: 3) 고혈압 — 유해반응 주의 환자(천식·COPD·소화성 궤양·위장관/요로 폐색 · CYP2D6 PM)에 고혈압만 없음 · 보기 기관지 협착·장관폐색·위소화 장애·CYP2D6 저해는 목록 쪽. [[PGX:20]]
-K: 핵심 정리: Cevimeline과 CYP2D6 / 약 = {r:M1·M3} 무스카린 작용제({n:M1에 좀 더 선택적}) · 쇼그렌 증후군의 구강건조 증상 치료 · 30 mg 하루 3번 식전 30분 / 대사 = {r:CYP2D6}·CYP3A3·CYP3A4 / CYP2D6 PM = 혈중 농도↑ → 유해반응 위험↑({n:예 기관지 수축}) → 주의해서 사용 / 유해반응 위험이 큰 환자 4 = {r:천식}(asthma) · COPD · 소화성 궤양(peptic ulcer) · 위장관 또는 요로 폐색(GI or urinary tract obstructions). [[PGX:20]]
-K: ⚠ 함정: 목록에 없는 질환 = {r:고혈압} — 주의 대상은 호흡기(천식·COPD)·소화기(소화성 궤양·위장관 폐색)·요로 폐색과 CYP2D6 PM. [[PGX:20]]
-A: 일치 — 정답 요지 "3)": p.20 "Should be used with caution in CYP2D6 PM as they may be at a higher risk of adverse events" · "Patients with increased risk of adverse responses include those with {r:asthma, COPD, peptic ulcer, and GI or urinary tract obstructions}." [[PGX:20]]
-M: 변형 대비: cevimeline의 수용체 작용은? → M1·M3 작용제 / 적응증은? → 쇼그렌 증후군 구강건조 / 용법은? → 30 mg 하루 3번 식전 30분 / 대사 효소는? → CYP2D6·CYP3A3·CYP3A4 / 유해반응 위험이 큰 표현형은? → CYP2D6 PM / FDA 바이오마커 표의 진료과·유전자는? → Dental · CYP2D6. [[PGX:20]] [[PGX:6]]
-N: 25년 새 문항(26판 2025년 칸 4번 · 괄호 (25) · 참고 251211 p.20).
-@PG13 | v=ok | lec=PGX:39 | rel=PG05
-K: 정답: 5) NADH-methemoglobin reductase 감소 — Table 3-5 benzocaine·prilocaine → methemoglobinemia 행 · 보기 cholinesterase는 ester 마취제 독성 행, CYP2D6는 이 표에 없음. [[PGX:39]]
-K: 핵심 정리: Table 3-5 치과 약물의 특이체질 반응 6행(유전 이상 → 약물 → 반응) / ① {r:NADH-methemoglobin reductase} 결핍 → benzocaine·prilocaine → methemoglobinemia / ② G6PD 결핍 → aspirin·primaquine·sulfonamides → 용혈성 빈혈 / ③ 비정상 heme 합성 → barbiturates·sulfonamides → porphyria / ④ 혈장 cholinesterase 활성 낮음 → procaine 등 ester 국소마취제 → 국소마취제 독성 / ⑤ 근육 칼슘 항상성 변화 → 휘발성 흡입마취제·succinylcholine → {r:악성 고열} / ⑥ QT 연장 → cisapride·일부 항정신병약·항부정맥약 → torsades de pointes. [[PGX:39]]
-K: 같이 외울 것: lidocaine·prilocaine(ORAQIX FDA 라벨) = {r:G6PD 결핍}·선천/특발성 methemoglobinemia면 약물 유발 methemoglobinemia에 더 취약 / G6PD 부족 → NADPH 부족 → methemoglobin 환원 경로가 잘 안 돎. [[PGX:40]] [[PGX:42]]
-A: 일치 — 정답 요지 "5)": p.39 Table 3-5 Idiosyncratic Reactions "NADH-methemoglobin reductase deficiency · Benzocaine, prilocaine · Methemoglobinemia" · "Low plasma cholinesterase activity · Procaine and other ester local anesthetics · Local anesthetic toxicity". [[PGX:39]]
-M: 변형 대비: lidocaine 유발 methemoglobinemia와 연관된 효소 결핍은? → G6PD / ester 국소마취제 독성의 유전 이상은? → 혈장 cholinesterase 활성 낮음 / G6PD 결핍 + aspirin·sulfonamides는? → 용혈성 빈혈 / succinylcholine·휘발성 흡입마취제의 특이체질 반응은? → 악성 고열(근육 칼슘 항상성 변화) / barbiturates로 porphyria가 생기는 이상은? → 비정상 heme 합성 / prilocaine과 같은 행의 약은? → benzocaine. [[PGX:39]] [[PGX:40]]
-N: 25년 새 문항(26판 2025년 칸 6번 · 괄호 (25) · 참고 251211 p.39) — 24년 {jb:PG05}(lidocaine → G6PD 추정)와 같은 표.
-@GR15 | v=ok | lec=GER:10 | rel=GR07,GR11
-K: 정답: 4) Isoproterenol — 표에서 Decreased인 약(β-아드레날린 수용체 발현 감소 → 작용제 치료 효능 감소) · 1) Codeine · 3) Ibuprofen · 5) Diphenhydramine는 이 표에 없고 2) Diazepam(Benzodiazepines)은 Increased. [[GER:10]]
-K: 핵심 정리: 노인의 약력학적(PD) 감수성 변화 표(p.10 — 8행) / 감수성 증가(Increased) 5 = ① Barbiturates ② {r:Benzodiazepines} ③ Morphine ④ Pentazocine ⑤ Anticoagulants — 벤조다이아제핀계를 포함한 중추신경계 억제 약물에 대한 감수성 증가 / 감수성 감소(Decreased) 3 = ① {r:Isoproterenol} ② Tolbutamide ③ Furosemide — β-아드레날린 수용체 발현 감소 → β-아드레날린 수용체 작용제의 치료 효능 감소 / 항상성 유지 기전 약화 = Baroreceptor sensitivity 감소 → 항고혈압약 복용 환자에서 {r:기립성 저혈압} 빈도 증가. [[GER:10]]
-K: ⚠ 함정: 같은 표에서 방향만 맞바꿈 — Diazepam(Benzodiazepines)·Morphine = 노인에서 감수성 증가 vs Isoproterenol·Tolbutamide·Furosemide = 감소 / Propranolol·Codeine·Ibuprofen·Diphenhydramine은 이 표에 없음. [[GER:10]]
-A: 일치 — 정답 요지 "4)": p.10 "수용체 발현 감소에 따른 약물 감수성 감소 — β-아드레날린 수용체 발현 감소 → 노인에서 β-아드레날린 수용체 작용제의 치료 효능 감소" · 표 "Isoproterenol Decreased"(Tolbutamide·Furosemide도 Decreased · Barbiturates·Benzodiazepines·Morphine·Pentazocine·Anticoagulants Increased). [[GER:10]]
-M: 변형 대비: 노인에서 감수성이 떨어지는 약은? → Isoproterenol · Tolbutamide · Furosemide / 감수성이 증가하는 약은? → Barbiturates · Benzodiazepines · Morphine · Pentazocine · Anticoagulants / β 작용제 효능이 줄어드는 까닭은? → β-아드레날린 수용체 발현 감소 / 항고혈압약 복용 노인에서 빈도가 느는 것은? → 기립성 저혈압(Baroreceptor sensitivity 감소) / CNS depressant 시작 용량은? → 일반 성인 용량의 {r:1/3~1/2}. [[GER:10]] [[GER:12]]
-M: 25 필기(p.10): "알아야 할 것: CNS depressant의 약물 sensitivity가 증가한다! 일반 성인 용량의 1/3 내지는 1/2 로 치료를 시작할 것!" [[GER:10]]
+@PG10 | v=ok | lec=PGX:8 | rel=PG01,PG08 | front=26
+K: 정답: 1) Warfarin — Table 7-3에서 CYP2C9가 대사하는 약 = tolbutamide·{r:warfarin}·phenytoin·NSAIDs(영향받는 반응 = "Anticoagulant effect of warfarin") / 나머지 보기는 다른 효소: Lidocaine = CYP3A4 줄 · Tramadol = CYP2D6 · Diazepam = CYP2C19·CYP3A4(25 자료). [[PGX:8]] [[PGX5:22]]
+K: 핵심 정리: Table 7-3 대사 효소 5줄(약물 → 영향받는 반응) / {r:CYP2C9} = tolbutamide·warfarin·phenytoin·NSAIDs → anticoagulant effect of warfarin / CYP2C19 = omeprazole·clopidogrel 등 → peptic ulcer response·cardiovascular events / CYP2D6 = β blockers·antidepressants·codeine·tamoxifen 등 → codeine efficacy 등 / CYP3A4/3A5/3A7 = macrolides·tacrolimus·midazolam·lidocaine 등 → tacrolimus 효능 / Dihydropyrimidine dehydrogenase = fluorouracil·capecitabine → 5-Fluorouracil toxicity. [[PGX:8]]
+K: 같이 외울 것: CYP2C9*2·*3 → warfarin bleeding risk↑·lower initial dose / CYP2C9는 약의 약 15% 대사(NSAIDs · warfarin · phenytoin). [[PGX:27]] [[PGX:19]]
+K: ⚠ 함정: 같은 네 약(Warfarin·Lidocaine·Tramadol·Diazepam)으로 효소만 바꿔 묻는 꼴 — CYP2C9 PM → {r:Warfarin} / CYP2D6 PM(치료효과 감소) → Tramadol({jb:PG01}). [[PGX:8]] [[PGX:17]]
+A: 일치 — 정답 요지 "1)": p.8 Table 7-3 "CYP2C9 — Tolbutamide, {r:warfarin}, phenytoin, nonsteroidal anti-inflammatory — Anticoagulant effect of warfarin". [[PGX:8]]
+M: 변형 대비: CYP2D6 PM에서 치료효과가 감소하는 약(같은 보기)? → Tramadol(전구약물) / CYP2C9가 대사하는 치료역 좁은 약 둘은? → warfarin·phenytoin / CYP2C9 활성이 낮을 때 ibuprofen은? → lower dose(PM은 가장 낮은 시작 용량의 25–50%) / Table 7-3 CYP3A4 줄의 국소마취제는? → lidocaine / clopidogrel 후 심혈관 사건과 연관된 효소는? → CYP2C19 / 5-Fluorouracil 독성과 연관된 효소는? → Dihydropyrimidine dehydrogenase. [[PGX:8]] [[PGX:19]] [[PGX:20]]
+N: 25년 새 문항(26판 2025년 칸 1번 · 괄호 (25) · JB 표시 '(짤의 변형)' · 참고 251211 p.11 = 26 자료 p.8).
+@PG11 | v=ok | lec=PGX:38 | rel=PG02
+K: 정답: 3) HLA-A 있는 사람 — "{r:HLA-A*31:01} allele … more strongly associated with {r:DRESS} and maculopapular exanthema" · 4) HLA-B는 SJS/TEN 쪽 · CYP2C9·CYP2D6·VKOR는 carbamazepine 과민반응과 무관. [[PGX:38]]
+K: 핵심 정리: Carbamazepine 과민반응과 HLA / 약 = Tegretol · epilepsy·bipolar disorder·{r:trigeminal neuralgia} / 과민반응 = 최대 10% · 대개 피부 · MPE ~ SJS·TEN·DRESS / {r:HLA-B*15:02} = SJS/TEN 강한 연관 · Southeast Asia(Hong Kong·Thailand·Malaysia >15%) · 한국·일본 <1% / {r:HLA-A*31:01} = SJS/TEN 위험 인자이기도 하나 DRESS·MPE에 더 강함 · 일본 >15% · 한국·Han Chinese ~10% / CPIC = 둘 중 하나면 alternative anticonvulsant. [[PGX:37]] [[PGX:38]]
+K: 같이 외울 것: CPIC 권고(2018) — B*15:02 음성 + A*31:01 양성 = Greater risk of SJS/TEN, DRESS, and MPE → carbamazepine-naïve이고 대체 약이 있으면 do not use / 대체 약이 없으면 모니터링을 늘려 쓰고 피부 이상반응이 처음 보이면 중단(Optional). [[PGX:39]]
+K: ⚠ 함정: 짝 맞바꾸기 — DRESS ↔ {r:HLA-A*31:01} · SJS/TEN ↔ HLA-B*15:02({jb:PG02}) / 한국인에 흔한 쪽은 HLA-A*31:01(~10%). [[PGX:38]]
+A: 일치 — 정답 요지 "3)": p.38 "{r:HLA-A*31:01} allele may also be a risk factor for SJS/TEN but is more strongly associated with {r:DRESS} and maculopapular exanthema." [[PGX:38]]
+M: 변형 대비: carbamazepine 유발 SJS와 관련 있는 유전자는? → HLA-B*15:02 / 한국인 약 10%가 가진 HLA는? → HLA-A*31:01 / 생명을 위협하는 carbamazepine 과민반응 셋은? → SJS · TEN · DRESS / 가벼운 과민반응은? → maculopapular exanthema(MPE) / HLA-A*31:01 양성인데 대체 약이 없으면(CPIC)? → 모니터링을 늘려 쓰고 피부 이상반응이 보이면 중단 / 치과에서 carbamazepine을 쓰는 통증은? → trigeminal neuralgia. [[PGX:37]] [[PGX:38]] [[PGX:39]]
+N: 25년 새 문항(26판 2025년 칸 2번 · 괄호 (25) · 참고 251211 p.45 = 26 자료 p.38).
+@PG12 | v=ok | lec=PGX:18 | rel=PG01,PG07
+K: 정답: 3) 고혈압 — 유해반응 위험 환자(asthma·COPD·peptic ulcer·GI or urinary tract obstructions)와 CYP2D6 PM 가운데 고혈압만 없음 · 보기 기관지 협착·장관폐색·위소화 장애·CYP2D6 저해는 목록 쪽. [[PGX:18]]
+K: 핵심 정리: Cevimeline과 CYP2D6 / 약 = {r:M1·M3 agonist} · Sjögren syndrome 구강건조 증상 치료 · 30 mg 하루 3번 식전 30분 / 대사 = {r:CYP2D6}·CYP3A3·CYP3A4 / CYP2D6 PM = {n:농도가 높게 유지} → 유해반응 위험↑ → caution(FDA: May result in higher adverse reaction risk. Use with caution.) / 유해반응 위험이 큰 환자 4 = {r:asthma} · COPD · peptic ulcer · GI or urinary tract obstructions. [[PGX:18]]
+K: ⚠ 함정: 목록에 없는 질환 = {r:고혈압} — 주의 대상은 호흡기(asthma·COPD) · 소화기(peptic ulcer·GI obstruction) · 요로 폐색과 CYP2D6 PM(효소 저해도 같은 꼴). [[PGX:18]]
+A: 일치 — 정답 요지 "3)": p.18 "Should be used with caution in CYP2D6 PM as they may be at a higher risk of adverse events" · "Patients with increased risk of adverse responses include those with {r:asthma, COPD, peptic ulcer, and GI or urinary tract obstructions}." [[PGX:18]]
+M: 변형 대비: cevimeline의 수용체 작용은? → M1·M3 agonist / 적응증은? → Sjögren syndrome 구강건조 / 용법은? → 30 mg 하루 3번 식전 30분 / 대사 효소는? → CYP2D6·CYP3A3·CYP3A4 / 유해반응 위험이 큰 표현형은? → CYP2D6 PM({n:농도가 높게 유지}) / 같은 CYP2D6로 활성화되는 전구약물 둘은? → codeine·tramadol. [[PGX:13]] [[PGX:16]] [[PGX:18]]
+N: 25년 새 문항(26판 2025년 칸 4번 · 괄호 (25) · 참고 251211 p.20 = 26 자료 p.18).
+@PG13 | v=ok | lec=PGX:33 | rel=PG05
+K: 정답: 5) NADH-methemoglobin reductase 감소 — Table 3-5 benzocaine·prilocaine → methemoglobinemia 행 · 보기 cholinesterase는 ester 국소마취제 독성 행, CYP2D6는 이 표에 없음. [[PGX:33]]
+K: 핵심 정리: Table 3-5 특이체질 반응 6행(유전 이상 → 약물 → 반응) / ① {r:NADH-metHb reductase} 결핍 → benzocaine·prilocaine → methemoglobinemia / ② G6PD 결핍 → aspirin·primaquine·sulfonamides → hemolytic anemia / ③ heme 합성 이상 → barbiturates·sulfonamides → porphyria / ④ plasma cholinesterase↓ → ester 국소마취제 → 국소마취제 독성 / ⑤ muscle calcium 항상성 변화 → 흡입마취제·succinylcholine → {r:malignant hyperthermia} / ⑥ QT 연장 → cisapride·일부 항정신병·항부정맥약 → torsades de pointes. [[PGX:31]] [[PGX:33]]
+K: 같이 외울 것: lidocaine·prilocaine(ORAQIX FDA 라벨) = {r:G6PD deficiency}·congenital/idiopathic methemoglobinemia면 약물 유발 Met-Hb에 더 취약 / methemoglobin을 되돌리는 효소 = NADH-metHb reductase(Embden Meyerhof) · NADPH-metHb reductase(Pentose Phosphate · G6PD). [[PGX:34]] [[PGX:36]]
+A: 일치 — 정답 요지 "5)": p.33 Table 3-5 "{r:NADH-methemoglobin reductase deficiency} — Benzocaine, prilocaine — Methemoglobinemia" · "Low plasma cholinesterase activity — Procaine and other ester local anesthetics — Local anesthetic toxicity". [[PGX:33]]
+M: 변형 대비: lidocaine 유발 methemoglobinemia와 연관된 효소 결핍(ORAQIX)은? → G6PD / ester 국소마취제 독성의 유전 이상은? → low plasma cholinesterase activity / G6PD 결핍 + aspirin·sulfonamides는? → hemolytic anemia / succinylcholine·volatile inhalation anesthetics의 특이체질 반응은? → malignant hyperthermia / barbiturates로 porphyria가 생기는 이상은? → abnormal heme synthesis / prilocaine과 같은 행의 약은? → benzocaine. [[PGX:31]] [[PGX:33]] [[PGX:34]]
+N: 25년 새 문항(26판 2025년 칸 6번 · 괄호 (25) · 참고 251211 p.39 = 26 자료 p.33) — 24년 {jb:PG05}(lidocaine → G6PD 추정)와 같은 단원 다른 효소.
+@GR15 | v=part | lec=GER:8 | rel=GR07,GR11
+K: 정답: 4) Isoproterenol — 노인은 β-아드레날린 수용체 발현이 줄어 β-아드레날린 수용체 작용 약물의 치료 효능이 감소한다(감수성이 떨어지는 쪽). [[GER:8]]
+K: 핵심 정리: 노인의 약력학적(PD) 특성 4 / ① 감수성에 대한 연령의 효과는 약물·반응에 따라 다양 / ② 수용체 발현 감소 → 감수성 감소(β-아드레날린 수용체 → β 작용 약물 효능 {r:감소}) / ③ 벤조다이아제핀계 포함 중추신경계 억제 약물 → 감수성 {r:증가} / ④ 항상성 유지 기전 약화(Baroreceptor sensitivity 감소 → 항고혈압약 복용 환자 기립성 저혈압 빈도 증가). [[GER:8]]
+K: 구별: 감수성 감소 = β 작용 약물(Isoproterenol) / 감수성 증가 = CNS 억제 약물(Diazepam 등 벤조다이아제핀계). [[GER:8]]
+K: ⚠ 함정: 2) Diazepam은 '떨어지는' 약이 아니라 감수성이 증가하는 약. [[GER:8]]
+A: 부분 일치 — 정답 요지 "4)": p.8 "수용체 발현 감소에 따른 약물 감수성 감소 — 예) β-아드레날린 수용체 발현 감소 → 노인에서 {r:β-아드레날린 수용체 작용 약물의 치료 효능 감소}"(26 자료엔 Isoproterenol 이름 없음) / 25 자료 감수성 표 "Isoproterenol Decreased · Tolbutamide Decreased · Furosemide Decreased". [[GER:8]] [[GER5:10]]
+A: 일치 — 2) Diazepam ×: p.8 "벤조다이아제핀계 약물을 포함하여 중추신경계를 억제하는 약물에 대한 감수성은 {r:증가}". [[GER:8]]
+M: 변형 대비: 노인에서 감수성이 증가하는 약물군은? → 벤조다이아제핀계 포함 중추신경계 억제 약물 / β 작용 약물 효능이 줄어드는 까닭은? → β-아드레날린 수용체 발현 감소 / 항고혈압약 복용 노인에서 빈도가 느는 것은? → 기립성 저혈압(Baroreceptor sensitivity 감소) / 진정효과 감수성 증가로 용량을 줄일 약은? → 마약성진통제 · 항불안제 · 진정수면제 · 전신마취제. [[GER:8]] [[GER:10]]
+M: 같은 단원(p.10): 노인은 진정효과에 대한 감수성이 증가하므로 마약성진통제, 항불안제, 진정수면제, 전신마취제 등의 용량 감소가 필요하다. [[GER:10]]
 N: 25년 새 문항(26판 2025년 칸 2번 · 괄호 (25) · 참고 251218 p.10) — 감수성 증가 쪽은 {jb:GR07}·{jb:GR11}.
-@GR16 | v=part | lec=GER:24 | rel=GR15
-K: 정답: 해설 참고(선지 미복원) — 임신 중 활성이 늘지 않는(감소) 효소 = {r:CYP2C19 · CYP1A2 · NAT2}. [[GER:24]]
-K: 핵심 정리: Pregnancy-induced enzyme-specific changes(p.24 — 효소 → 기질) / 증가(Increased) 5 = CYP3A4(Glyburide·nifedipine·indinavir) · CYP2D6(Metoprolol·dextromethorphan·paroxetine 등) · CYP2C9({r:NSAIDs}·phenytoin 등) · UGT1A4(Lamotrigine) · UGT1A1/9({r:Acetaminophen}) / 감소(Decreased) 3 = {r:CYP2C19}(Glyburide·citalopram·diazepam·omeprazole·pantoprazole·propranolol) · CYP1A2(Theophylline·clozapine·olanzapine·ondansetron·cyclobenzaprine) · NAT2(Caffeine). [[GER:24]]
-K: 같이 외울 것: 임부 약동학(p.21-23) — 흡수 = gastric emptying 지연 → 흡수율 감소 가능 / 분포 = total body water 증가(~50%) · 저알부민혈증 / 대사 = 효소 종류에 따라 증가 혹은 감소 · hepatic extraction ratio 높은 약은 청소율 큰 변화 없음 / 배설 = renal blood flow·GFR 증가(~50%) → 신배설 약 청소율 증가. [[GER:21]] [[GER:23]]
-K: ⚠ 함정: Increased 효소의 기질은 임신 중 대사가 빨라져 약효가 덜함 — {n:NSAID(CYP2C9) · acetaminophen(glucuronide conjugation)} / diazepam·propranolol(CYP2C19)·caffeine(NAT2)은 감소 효소 쪽. [[GER:24]]
-A: 부분 일치 — 정답 요지 "해설 참고": p.24 "Pregnancy-induced enzyme-specific changes" — CYP3A4 Increased · CYP2D6 Increased · CYP2C9 Increased · CYP2C19 Decreased · CYP1A2 Decreased · UGT1A4 Increased · UGT1A1/9 Increased · NAT2 Decreased. [[GER:24]]
-A: 보강 — p.23 "임부의 약물 대사능은 약물 대사효소의 종류에 따라 활성이 증가 혹은 감소". [[GER:23]]
-M: 변형 대비: 임신 중 활성이 감소하는 효소는? → CYP2C19 · CYP1A2 · NAT2 / NSAIDs를 대사하는 효소와 변화는? → CYP2C9 · Increased / Acetaminophen의 효소는? → UGT1A1/9(Increased) / Caffeine의 효소는? → NAT2(Decreased) / Lamotrigine의 효소는? → UGT1A4(Increased) / 임신 중 신배설 약의 청소율은? → 증가(GFR ~50% 증가 — 노인은 반대로 감소). [[GER:24]] [[GER:23]]
-N: 25년 새 문항(26판 2025년 칸 3번 · 괄호 (25) · '(객관식, 선지 미복원)') · ⚠ 26판 참고 'p.10'은 노인 약력학 쪽 — 효소 표는 p.24(26판 해설 그림과 같은 표).
-@GR17 | v=ok | lec=GER:38 | rel=GR13,GR18
-K: 정답: acetaminophen, amoxicillin, clotrimazole, nitrous oxide — 표의 '임부금기' 칸이 빈 약(p.39·41·42·43) · 나머지 8개(lidocaine·epinephrine·ibuprofen·codeine·azithromycin(E)·acyclovir·prednisone·diazepam)는 2등급. [[GER:39]] [[GER:41]] [[GER:42]] [[GER:43]]
-K: 핵심 정리: 임신·수유 약물 표의 임부금기 칸(p.38-43 · 2021.08.31 고시기준) — 2등급이 적힌 약 vs 빈칸 / {r:빈칸}(2등급 아님) 11 = Prilocaine·Etidocaine(국소마취) · {r:Acetaminophen}(진통) · Aminopenicillin·Augmentin · Cephalosporins(1,2세대) · Metronidazole(항균) · Nystatin·Clotrimazole·Miconazole(topical 항진균) · Nitrous oxide(진정) / {r:2등급} = 국소마취 3 · NSAIDs 7(Acetaminophen 뺀 전부) · Opioids 전부 · 항균 4 · 항진균·항바이러스 3 · 스테로이드·진정 2(이름은 다음 줄). [[GER:38]] [[GER:39]] [[GER:40]] [[GER:41]] [[GER:42]] [[GER:43]]
-K: 같이 외울 것: 2등급 약 — 국소마취 Lidocaine·Mepivacaine·Epinephrine / NSAIDs Aspirin·Ibuprofen·Flurbiprofen·Diflunisal·Etodolac·Mefenamic acid·Naproxen / Opioids Codeine·Hydrocodone·Oxycodone·Pentazocine·Tramadol / 항균 Erythromycin·Azithromycin(2등급 (E))·Tetracyclines·Clindamycin / 항진균·항바이러스 Ketoconazole(systemic)·Acyclovir·Valaciclovir / 스테로이드·진정 Prednisone·Diazepam. [[GER:38]] [[GER:39]] [[GER:40]] [[GER:41]] [[GER:42]] [[GER:43]]
-K: 구별: 국내 임부금기 1등급 = 위험성 명확 · 의학적으로 불가피한 경우 외 반드시 피함 · 대개 미국/호주 X · 부득이하면 사유 제시 후 처방·조제 / 2등급 = 유익성이 위험성보다 높으면 신중 투여 · 대개 C, D · 부득이하면 환자 동의 후 처방·조제. [[GER:33]]
-K: ⚠ 함정: FDA B인데 2등급 = Lidocaine · Ibuprofen·Flurbiprofen · Erythromycin·Azithromycin · Clindamycin · Acyclovir·Valaciclovir / FDA D인데 빈칸 = Nitrous oxide — FDA 글자로 국내 등급을 짐작하면 틀림. [[GER:38]] [[GER:39]] [[GER:41]] [[GER:42]] [[GER:43]]
-A: 일치 — p.38 Lidocaine 2등급 · Epinephrine 2등급 / p.39 Acetaminophen 임부 금기 칸 빈칸 · Ibuprofen 2등급 / p.40 Codeine 2등급. [[GER:38]] [[GER:39]] [[GER:40]]
-A: 일치 — p.41 Aminopenicillin, Augmentin 빈칸 · Erythromycin Azithromycin "2등급 (E)" / p.42 Clotrimazole (topical) 빈칸 · Acyclovir 2등급 / p.43 Prednisone 2등급 · Diazepam 2등급 · Nitrous oxide 빈칸. [[GER:41]] [[GER:42]] [[GER:43]]
-M: 변형 대비: 2등급이 아닌 국소마취제는? → Prilocaine · Etidocaine / 2등급인 항생제는? → Erythromycin·Azithromycin(E) · Tetracyclines · Clindamycin / 임신·수유 모두 Avoid인 항생제는? → Tetracyclines(FDA D) / topical 항진균의 임부금기는? → 빈칸(Nystatin · Clotrimazole · Miconazole) / 1등급은 대개 미국/호주의 어느 등급? → X(2등급은 C, D) / 2등급 약이 꼭 필요하면? → 환자에게 동의를 구하고 처방·조제. [[GER:38]] [[GER:41]] [[GER:42]] [[GER:33]]
+@GR16 | v=part | lec=GER:20 | rel=GR15
+K: 정답: 해설 참고(선지 미복원) — 임신 중 활성이 '늘지 않는' 효소 = Decreased 행 {r:CYP2C19 · CYP1A2 · NAT2}. [[GER:20]]
+K: 핵심 정리: Pregnancy-induced enzyme-specific changes 8행 / Increased 5 = CYP3A4(Glyburide · nifedipine · indinavir) · CYP2D6(Metoprolol · paroxetine 등) · CYP2C9(Glyburide · NSAIDs · phenytoin · fluoxetine) · UGT1A4(Lamotrigine) · UGT1A1/9(Acetaminophen) / Decreased 3 = CYP2C19(Glyburide · citalopram · diazepam · omeprazole · pantoprazole · propranolol) · CYP1A2(Theophylline · clozapine · olanzapine · ondansetron · cyclobenzaprine · Caffeine) · NAT2(Caffeine). [[GER:20]]
+K: 같이 외울 것: 임부의 약물 대사능은 약물 대사효소의 종류에 따라 활성이 증가 혹은 감소 · Hepatic extraction ratio가 높은 약물은 청소율 큰 변화 없음 · 간효소 활성 변화는 개인 간 편차가 큼. [[GER:19]]
+K: ⚠ 함정: Acetaminophen(UGT1A1/9)·NSAIDs(CYP2C9)는 Increased — 동일 용량에서 효과가 덜 날 수 있음. [[GER:20]]
+A: 부분 일치 — 정답 요지 "해설 참고": p.20 "Pregnancy-induced enzyme-specific changes" — CYP3A4 Increased · CYP2D6 Increased · CYP2C9 Increased · CYP2C19 {r:Decreased} · CYP1A2 {r:Decreased} · UGT1A4 Increased · UGT1A1/9 Increased · NAT2 {r:Decreased}. [[GER:20]]
+A: 보강 — p.19 "임부의 약물 대사능은 {r:약물 대사효소의 종류에 따라 활성이 증가 혹은 감소}". [[GER:19]]
+M: 변형 대비: 임신 중 활성이 감소하는 효소는? → CYP2C19 · CYP1A2 · NAT2 / NSAIDs를 대사하는 효소와 변화는? → CYP2C9 · Increased / Acetaminophen의 효소는? → UGT1A1/9 · Increased / Caffeine의 효소는? → CYP1A2 · NAT2(Decreased) / Lamotrigine의 효소는? → UGT1A4 · Increased / 임신 중 신장 배설 약물의 청소율은? → 증가(renal blood flow · GFR ~50% 증가 · 용량 증량이 요구되기도). [[GER:20]] [[GER:19]]
+M: 같은 단원(p.19): 임신 중 간효소 활성 변화는 임신 진행 단계 · 유전적 다형성 · 호르몬 농도의 개인별 차이로 다른 약동학적 변화보다 개인 간 편차가 크다. [[GER:19]]
+N: 25년 새 문항(26판 2025년 칸 3번 · 괄호 (25) · '(객관식, 선지 미복원)') · ⚠ 26판 참고 'p.10'은 옛 자료(251218)의 노인 약력학 쪽 번호 — 효소 표는 이 자료 p.20(26판 해설 그림과 같은 표).
+@GR17 | v=ok | lec=GER:33 | rel=GR13,GR18
+K: 정답: acetaminophen, amoxicillin, clotrimazole, nitrous oxide — 표의 '임부금기*' 칸이 빈 약이다. [[GER:33]] [[GER:35]] [[GER:36]] [[GER:37]]
+K: 핵심 정리: 치과치료 시 임부-수유부 약물 표의 임부금기 칸(2026.07.21 고시) / 2등급 = Lidocaine · Epinephrine / Aspirin · Ibuprofen · Naproxen / Codeine · Oxycodone · Tramadol / Azithromycin · Doxycycline · Clindamycin / Acyclovir/Valaciclovir(V) / Prednisone · Diazepam / Benzydamine · Povidone Iodine / 빈칸 = Acetaminophen · Amoxicillin · Cephalosporins(1,2세대) · Metronidazole · Nystatin · Clotrimazole · Nitrous oxide · Chlorhexidine. [[GER:32]] [[GER:33]] [[GER:34]] [[GER:35]] [[GER:36]] [[GER:37]] [[GER:38]]
+K: 같이 외울 것: 1등급 = 위험성이 명확 → 불가피한 경우 외 반드시 피함(부득이하면 사유 제시) / 2등급 = 위험성이 높을 것으로 예상 → 유익성이 크면 신중 투여(부득이하면 환자 동의). [[GER:25]]
+K: ⚠ 함정: 빈칸이라도 Metronidazole은 임신 3개월 이내 투여하지 말 것 · Amoxicillin/Clavulanic acid는 신생아 괴사성 장염 보고 — '2등급 아님'과 '안전함'은 다름. [[GER:35]]
+A: 일치 — 빈칸(정답): p.33 Acetaminophen · p.35 Amoxicillin · p.36 Clotrimazole (topical) · p.37 Nitrous oxide 임부금기 칸 비어 있음. [[GER:33]] [[GER:35]] [[GER:36]] [[GER:37]]
+A: 일치 — 2등급(오답): p.32 Lidocaine · Epinephrine "{r:2등급}" / p.33 Ibuprofen "2등급" / p.34 Codeine "2등급" / p.35 Azithromycin "2등급" / p.36 Acyclovir/Valaciclovir "2등급 (V)" / p.37 Prednisone · Diazepam "2등급". [[GER:32]] [[GER:33]] [[GER:34]] [[GER:35]] [[GER:36]] [[GER:37]]
+M: 변형 대비: 2등급인 항균제는? → Azithromycin · Doxycycline · Clindamycin / 2등급인 살균소독제는? → Benzydamine · Povidone Iodine(Chlorhexidine은 빈칸) / 2등급인 opioid는? → Codeine · Oxycodone · Tramadol / 국소 항진균제의 임부금기 칸은? → 빈칸(Nystatin · Clotrimazole) / 2등급 약이 꼭 필요하면? → 환자에게 동의를 구하고 처방·조제 / 1등급 약이 꼭 필요하면? → 해당 사유를 제시하고 처방·조제. [[GER:32]] [[GER:35]] [[GER:38]] [[GER:25]]
+M: 같은 단원(p.37): Nitrous oxide는 임부금기 칸이 비어 있고 US FDA 기준 2nd and 3rd trimesters에 30분 미만, 산소 50% 넘게 확보해 쓴다. [[GER:37]]
 N: 25년 새 문항(26판 2025년 칸 4번 · 괄호 (25) · 보기 12개 · 참고 251218 p.38-43) — 21년 {jb:GR13}(보기 7개 · 답 Acetaminophen)과 같은 표·다른 보기라 별개.
-@GR18 | v=ok | lec=GER:43 | rel=GR03,GR17
-K: 정답: prednisone, diazepam — p.43 표 Risk 칸에 구개열 글이 있는 약은 이 둘뿐(Prednisone "{r:구순구개열}의 위험 등의 증가" · Diazepam "Possible risk for {r:oral clefts} with prolonged exposure"). [[GER:43]]
-K: 핵심 정리: 임신 중 구개열(cleft) 위험이 적힌 약(두 표) / p.30 Table 3-6 {r:Cleft palate} = Anticancer drugs(1st) · {r:Cortisone}(1st) · {r:Diazepam}(1st — 호흡억제는 Term) / p.43 임신·수유 표 = {r:Prednisone}(C · 2등급 · Avoid — 신생아 부신부전증 · 동물실험 기형발생 · 태아 성장지체 · 구순구개열 위험 증가 · 태아 뇌성장·발달 영향) · Diazepam(D/X · 2등급 · Avoid — Possible risk for oral clefts with prolonged exposure · neural tube defect · floppy infant syndrome) / {n:Glucocorticoids를 1st trimester에 주면 cleft가 생길 수 있음}. [[GER:30]] [[GER:43]]
-K: 구별: 같은 Table 3-6의 다른 기형 = Thalidomide Phocomelia · Tetracyclines tooth discoloration·micromelia·syndactyly · Chloramphenicol Gray syndrome — 구개열 아님 / p.43 Nitrous oxide = 구개열 글 없음. [[GER:30]] [[GER:43]]
-K: ⚠ 함정: 구개열 약을 '모두' 고르면 Diazepam도 — 호흡억제·floppy infant만 떠올리면 빠뜨림. [[GER:43]]
-A: 일치 — 정답 요지 "prednisone, diazepam": p.43 Prednisone "동물실험에서 기형발생 작용이 보고되어 있으며 태아의 성장지체, 구순구개열의 위험 등의 증가" · Diazepam "Possible risk for oral clefts with prolonged exposure; neural tube defect; floppy infant syndrome". [[GER:43]]
-M: 변형 대비: 구개열 위험 약을 모두 고르면? → prednisone · diazepam(p.43 표) · Table 3-6이면 Cortisone · Anticancer drugs도 / 분만 직전 diazepam의 태아 영향은? → 호흡억제(Term) / Prednisone 투여 모체의 신생아 문제는? → 부신부전증 / 분만 중 diazepam 정맥 주입 시는? → sleeping baby / 같은 쪽 Nitrous oxide의 사용 조건은? → 2nd·3rd trimester · 30분 미만 · 산소 >50% 확보(임부금기 빈칸). [[GER:30]] [[GER:43]]
+@GR18 | v=ok | lec=GER:37 | rel=GR03,GR17
+K: 정답: prednisone, diazepam — prednisone은 동물실험에서 구순구개열 위험 증가, diazepam은 Table 3-6에서 Cleft palate. [[GER:37]] [[GER:27]]
+K: 핵심 정리: 구개열(Cleft palate)이 적힌 약 / p.27 Table 3-6 = Anticancer drugs(1ST) · Cortisone(1ST) · Diazepam(1ST · TERM — respiratory depression도) / p.37 표 = Prednisone(2등급 · 동물실험 기형발생 → 태아 성장지체 · 구순구개열 · 뇌성장·발달 영향) · Diazepam(2등급 · 기형발생 · 신생아 포유곤란 · 근긴장저하 · 졸음 · 황달). [[GER:27]] [[GER:37]]
+K: 같이 외울 것: Prednisone 투여 모체의 신생아 = 부신부전증 / Diazepam 분만 중 정맥 주입 = sleeping baby · 분만 전 연용 = 신생아 금단증상. [[GER:37]]
+K: ⚠ 함정: 한 개만 묻는 '동물실험 … 구순구개열' 꼴({jb:GR03})의 답은 Prednisone 하나. [[GER:37]]
+A: 일치 — 정답 요지 "prednisone, diazepam": p.37 Prednisone "동물실험에서 기형발생 작용이 보고되어 있으며 태아의 성장지체, {r:구순구개열}의 위험 등의 증가" · Diazepam "기형발생 및 신생아 포유곤란, 근긴장저하, 졸음, 황달 증가 보고". [[GER:37]]
+A: 보강 — p.27 Table 3-6 "Cortisone | {r:Cleft palate} | 1ST" · "Diazepam | {r:Cleft palate}, respiratory depression | 1ST · TERM" / JB 해설의 diazepam "Possible risk for oral clefts with prolonged exposure" 글은 25 자료 표. [[GER:27]] [[GER5:43]]
+M: 변형 대비: Table 3-6에서 구개열이 적힌 약은? → Anticancer drugs · Cortisone · Diazepam / 분만 직전 diazepam의 태아 영향은? → 호흡 억제(TERM) / Prednisone 투여 모체의 신생아 문제는? → 부신부전증 / 분만 중 diazepam 정맥 주입 시는? → sleeping baby / Nitrous oxide 사용 조건은? → 2nd and 3rd trimesters · 30분 미만 · 산소 >50%. [[GER:27]] [[GER:37]]
 N: 25년 새 문항(26판 2025년 칸 5번 · 괄호 (25) · '(보기 많음 – 4번 문제와 같은 보기일 가능성)') · 5-1번 = {jb:GR03}(24,23,22 동물실험 구순구개열 → Prednisone) — 26판이 나눠 적어 별개.
 @DI02 | v=ok | lec=DI:35
 K: 정답: Summation (pharmacodynamic Interaction) — 디아제팜·졸피뎀은 같은 수용체(GABAA)에서 {r:같은 방향}으로 작용 → 효과가 합쳐짐(중추억제의 중복). [[DI:35]]
@@ -1600,195 +1606,196 @@ A: 일치 — ③ "Diazepam + Cimetidine": p.30 "디아제팜 — CYP2C19 + CYP3
 A: 보강 — 이전 자료 표 '2023년 시험문제' "아래 Drug A와 Drug B을 같이 복용했을 때 Drug A에 나타나는 약물상호작용 효과를 간단히 기술하시오." — Diazepam·Cimetidine / Warfarin·Barbiturate / Warfarin·Tetracycline / Aspirin·Sodium bicarbonate. [[DI5:67]]
 M: 변형 대비: Aspirin + Sodium bicarbonate의 Drug A 효과는? → 소변 알칼리화 → 아스피린 재흡수 감소·배설 증가 / 메트포르민 + 시메티딘은? → OCT2 경쟁 → 메트포르민 상승 → 젖산산증 / 디곡신 + 클래리스로마이신은? → 신장 P-당단백 억제 → 디곡신 중독 / 미다졸람 + 아졸계는? → CYP3A4 억제 → 과도한 진정·호흡억제 / 독시사이클린 + 우유는? → 킬레이트 → 흡수 감소·치료 실패 / 다섯 자리 중 빈도가 가장 높은 곳은? → 대사(주로 간 CYP450). [[DI:31]] [[DI:32]] [[DI:41]] [[DI:18]]
 N: 21년 6번(괄호 없음 · '그림 문항 — 표 미복원') · 해설 "위 형식의 표는 올해 수업자료 8, 12, 18, 22, 25페이지" = 221124 백정화 자료 쪽.
-@PG01 | v=ok | lec=PGX:19 | rel=PG07,PG10
-K: 정답: 3) Tramadol — 다섯 보기 중 CYP2D6가 활성 대사체로 바꿔야 듣는 {r:전구약물}은 tramadol뿐이라 PM이면 진통 효과 감소(Warfarin·Lidocaine·Diazepam·Carbamazepine은 CYP2D6 전구약물이 아님). [[PGX:19]]
-K: 핵심 정리: CYP2D6 전구약물 2가지와 표현형별 권고(FDA codeine · CPIC tramadol 2021) / Codeine → CYP2D6(demethylation) → {r:morphine}(morphine에 methyl기 하나 붙은 구조) / Tramadol → CYP2D6 → {r:O-desmethyltramadol}(tramadol보다 최대 6배 강한 진통) / PM = 활성 대사체 생성 거의 없음 → 진통 부족 → 사용 피함 / IM = 표준 용량 · 무반응이면 대체 opioid / NM = 표준 용량 / UM = 활성 대사체 과다 → 독성(호흡억제) → 사용 피함. [[PGX:15]] [[PGX:17]] [[PGX:19]]
-K: 구별: 대체 약 — codeine을 피할 때 = non-{r:tramadol} opioid / tramadol을 피할 때 = non-codeine opioid(둘 다 CYP2D6로 활성화되어 서로 대체하지 않음). [[PGX:17]] [[PGX:19]]
-A: 일치 — 정답 요지 "3)": p.19 CPIC "CYP2D6 PM: {r:Avoid tramadol} use because of possibility of diminished analgesia. If opioid use is warranted, consider a {r:non-codeine} option." [[PGX:19]]
-A: 보강 — p.18 "CYP2D6 converts tramadol to the active metabolite {r:O-desmethyltramadol}, up to 6 times more potent" · PM이면 활성 대사체 생성 부족. [[PGX:18]]
-M: 변형 대비: CYP2D6 PM에서 codeine은? → Avoid codeine(진통 부족 · non-tramadol opioid) / CYP2D6 UM에 표준 용량 codeine을 주면? → morphine 과다 → 호흡억제(사용 금지) / 효소를 CYP2C9로 바꾸면(같은 보기)? → Warfarin / tramadol의 활성 대사체는? → O-desmethyltramadol(최대 6배 강함) / tramadol의 작용은? → 중추성 MOR 작용제 + NE·5-HT 재흡수 약한 억제 / codeine UM 증례(N Engl J Med 2004)의 혈장 morphine은? → 80 μg/L(정상 1-4). [[PGX:11]] [[PGX:16]] [[PGX:18]]
-N: 24·23·22·21년 출제(짤 — 24·23판 괄호 (24,23,22)) · JB 앞면 = 26판 2024년 칸 1번(가장 최신 판) · 21년 글은 소문자 표기만 다름.
-@PG02 | v=ok | lec=PGX:45 | rel=PG11
-K: 정답: 1) HLA-B*15:02 — carbamazepine 유발 {r:SJS/TEN}과 강하게 연관(동남아 흔함) · 보기 CYP2C9·CYP2C19·G6PD·SLCO1B1은 carbamazepine 과민반응과 무관. [[PGX:45]]
-K: 핵심 정리: Carbamazepine 과민반응과 HLA / 약 = Tegretol · 뇌전증·양극성 장애·{r:삼차신경통} · bone marrow 독성도 있음 / 과민반응 = 환자의 ~10% · 주로 피부 · 경미(반점구진 발진)~생명 위협(SJS·TEN·DRESS) · SJS/TEN의 90%+가 치료 첫 몇 달 / {r:HLA-B*15:02} = carbamazepine 유발 SJS/TEN과 강하게 연관 · 동남아 흔함(홍콩·태국·말레이시아 >15% · 한국·일본 1% 미만) / {r:HLA-A*31:01} = SJS/TEN 위험 인자이기도 하나 DRESS·반점구진 발진에 더 강함 · 일본 >15% · 한국 ~10% / CPIC = 둘 중 하나 보유 시 carbamazepine·oxcarbazepine 대신 다른 항경련제. [[PGX:43]] [[PGX:45]]
-K: 같이 외울 것: SJS/TEN 침범 체표면적 = <10% SJS · 10~30% overlapping · >30% TEN · 80%+가 약물 원인(CD8+ 세포독성 림프구·Fas-Fas ligand 경로) / FDA(2018) 라벨 = HLA-B*15:02 양성이면 이득이 위험을 분명히 넘지 않는 한 사용 금지 · HLA-A*31:01 양성이면 이득·위험을 저울질. [[PGX:44]] [[PGX:46]]
-K: ⚠ 함정: 짝 맞바꾸기 — SJS/TEN ↔ {r:HLA-B*15:02} · DRESS ↔ HLA-A*31:01 / 한국인에 흔한 쪽은 HLA-A*31:01(~10%) · HLA-B*15:02는 1% 미만. [[PGX:45]]
-A: 일치 — 정답 요지 "1)": p.45 "The {r:HLA-B*15:02} allele is strongly associated with carbamazepine-induced SJS/TEN in populations where this allele is most common, such as in Southeast Asia." [[PGX:45]]
-A: 보강 — 보기 CYP2C9·2C19·G6PD·SLCO1B1은 carbamazepine 과민반응과 무관 · HLA-B*15:02 빈도 한국·일본 1% 미만. [[PGX:45]]
-M: 변형 대비: carbamazepine 유발 DRESS와 더 강하게 연관된 것은? → HLA-A*31:01 / HLA-B*15:02가 흔한 지역은? → 동남아(홍콩·태국·말레이시아 >15%) / 체표면적 30% 초과는? → TEN(10% 미만 SJS · 그 사이 overlapping) / SJS/TEN의 약물 원인 비율은? → 80% 이상 / HLA 보유자에 CPIC 권고는? → carbamazepine·oxcarbazepine 대신 다른 항경련제 / carbamazepine의 다른 독성은? → bone marrow 독성. [[PGX:43]] [[PGX:44]] [[PGX:45]]
-N: 24·23·22년 출제(짤) · 괄호 (24,23)이나 24판 2023 칸엔 SJS 없고 22 칸에 있음 → 배지 24·23·22 · JB 앞면 = 26판 2024년 칸 2번.
-@PG03 | v=ok | lec=PGX:25 | rel=PG10
-K: 정답: 4) CYP2C9 — ibuprofen 등 NSAID를 대사하는 효소 · 활성이 낮으면 {r:GI 출혈} 위험↑ → CPIC 저용량 · 보기 CYP3A4·2D6·2C19·2E1은 NSAID 대사 효소가 아님. [[PGX:25]]
-K: 핵심 정리: NSAIDs와 CYP2C9 / CYP2C9 = 약물의 약 15% 대사 — NSAIDs와 치료역 좁은 warfarin·phenytoin 포함 / 흔한 변이 = {r:*2·*3}(비동의 SNP → 효소 기능 감소) · 보유 ~30% White · ~6% Black · {r:6~8% Asian} / 활성 감소 → 반감기 긴 NSAID에서 GI 출혈 등 유해반응↑ — celecoxib · flurbiprofen · ibuprofen · meloxicam · piroxicam / CPIC = {r:저용량}으로 시작하거나 대체 약. [[PGX:25]]
-K: 같이 외울 것: CYP2C9 PM 유전형 = 무기능·감소 대립유전자 조합(예 *2/*3) / Table 7-3 CYP2C9 = tolbutamide · warfarin · phenytoin · NSAIDs → warfarin 항응고 효과 / FDA 바이오마커 표에서 박스 친 CYP2C9 약 = celecoxib · flurbiprofen(Rheumatology). [[PGX:12]] [[PGX:11]] [[PGX:7]]
-A: 일치 — 정답 요지 "4)": p.25 "Decreased CYP2C9 activity may increase the risk for GI bleeding and other adverse events particularly for NSAIDs with a longer half-life, such as celecoxib, flurbiprofen, {r:ibuprofen}, meloxicam, and piroxicam" · "The CPIC recommends initiating a {r:lower dose}." [[PGX:25]]
-M: 변형 대비: CYP2C9 PM이면 영향받는 약(warfarin·lidocaine·tramadol·diazepam 중)? → Warfarin / CYP2C9 변이 보유 비율(아시아인)은? → 6~8% / 활성 감소로 커지는 유해반응은? → GI 출혈({n:속 쓰림}) / 위험이 큰 NSAID의 공통점은? → 반감기가 긺 / 흔한 기능 감소 대립유전자는? → *2·*3 / CYP2C9 PM 유전형의 예는? → *2/*3. [[PGX:11]] [[PGX:25]] [[PGX:12]]
-N: 25·24년 출제(짤 — 25판 칸 3번 (25)) · JB 앞면 = 26판 2025년 칸 3번.
-@PG05 | v=part | lec=PGX:40 | rel=PG13
-K: 정답: G6PD (추정 — 24판 선지 미복원) — ORAQIX 라벨상 {r:G6PD 결핍}이면 lidocaine 유발 methemoglobinemia에 더 취약. [[PGX:40]]
-K: 핵심 정리: Lidocaine·prilocaine과 methemoglobinemia / 둘 다 {r:amide형} 국소마취제 · 심각한 부작용에 methemoglobinemia / 기전 = 대사체(carboxylesterase → CYP2E1 경유)가 산화제로 작용 → hemoglobin(Fe2+) 산화 → {r:methemoglobin(Fe3+)} / 정상 = NADH-metHb reductase·NADPH-metHb reductase로 다시 환원할 능력이 충분 / G6PD 결핍 = NADPH 부족 → 환원 경로가 잘 안 돎 / 더 취약한 환자(ORAQIX — lidocaine·prilocaine 치주 겔 FDA 라벨) = G6PD 결핍 · 선천성 또는 특발성 methemoglobinemia. [[PGX:40]] [[PGX:41]] [[PGX:42]]
-K: 구별: Table 3-5 — benzocaine·prilocaine의 methemoglobinemia = {r:NADH-methemoglobin reductase} 결핍 행 / G6PD 결핍 행 = aspirin·primaquine·sulfonamides → 용혈성 빈혈({n:G6PD가 부족하면 methemoglobinemia도 나타날 수 있음}) / FDA 바이오마커 표 Lidocaine and prilocaine = G6PD. [[PGX:39]] [[PGX:8]]
-A: 부분 일치 — 정답 요지 "G6PD": p.40 ORAQIX 라벨 "patients with {r:G6PD deficiency} or congenital or idiopathic methemoglobinemia are more susceptible to drug-induced methemoglobinemia" · 선지 미복원이라 25판 해설도 'G6PD로 추정'. [[PGX:40]]
-M: 변형 대비: prilocaine methemoglobinemia가 더 심한 상태(Table 3-5)는? → NADH-methemoglobin reductase 결핍 / lidocaine·prilocaine의 계열은? → amide형 국소마취제 / methemoglobin의 철은? → Fe3+(정상 hemoglobin은 Fe2+) / G6PD 결핍이 methemoglobin 환원을 막는 까닭은? → NADPH 부족 / ORAQIX 라벨의 고위험군은? → G6PD 결핍 · 선천성 또는 특발성 methemoglobinemia. [[PGX:39]] [[PGX:40]] [[PGX:42]]
-N: 24년 출제(탈 · 객관식 선지 미복원) · JB 앞면 = 26판 2024년 칸 5번.
-@PG06 | v=ok | lec=PGX:23 | rel=PG01
-K: 정답: 2) CYP2C19 — 동아시아인 CYP2C19 PM 약 {r:13~15%}(p.13 표 15%) · CYP2D6 PM은 동아시아 1%로 적음. [[PGX:23]]
-K: 핵심 정리: CYP2D6·CYP2C19 표현형의 민족별 분포(East Asian · Black · White 순) / CYP2D6 PM = 1% · 2% · {r:6%} / CYP2D6 UM = 1% · 2~3% · 2% / CYP2C19 PM = {r:15%} · 4% · 2% / CYP2C19 IM = 50% · 30% · 25% / CYP2C19 RM·UM = <5% · 45% · 40% / diazepam 자료 = CYP2C19 PM 3~5% Caucasians · 13~15% East Asians · 57% Oceanians / 결과 = 동아시아인은 CYP2C19가 대사하는 약물의 효과가 더 크게 나타날 수 있음(활성약물인 경우). [[PGX:13]] [[PGX:23]]
-K: 같이 외울 것: 표현형 = PM(무기능 대립유전자 둘 — 효소 거의 없음 · 예 CYP2C19*2/*2) · IM · NM(정상 둘 · *1/*1) · RM(정상+증가 · *1/*17) · UM(증가 둘 *17/*17 또는 정상 다수 복제) / diazepam = CYP3A4·CYP2C19 대사 → CYP2C19 PM이거나 CYP3A·CYP2C19 억제 약물(FDA 라벨: cimetidine·ketoconazole·fluvoxamine·fluoxetine·omeprazole) 병용 시 진정 증가·연장. [[PGX:12]] [[PGX:22]] [[PGX:23]]
-K: ⚠ 함정: Asian 6~8%는 CYP2C9 *2·*3 보유 비율(NSAID 쪽) — 동아시아 CYP2C19 PM은 13~15%(표 15%)로 따로 외움. [[PGX:25]] [[PGX:23]]
-A: 일치 — 정답 요지 "2)": p.23 "approximately ... {r:13-15% East Asians} ... reduced or absent CYP2C19 (PM)" · p.13 표 동아시아 CYP2C19 PM {r:15%}. [[PGX:23]]
-A: 보강 — p.13 표: CYP2D6 PM은 East Asian 1% · Black 2% · White 6%로 적고, CYP2C19 PM이 동아시아에 많음. [[PGX:13]]
-M: 변형 대비: 한국인에 PM이 적은 효소는? → CYP2D6(동아시아 1%) / CYP2C19 PM이 절반을 넘는 집단은? → Oceanians(57%) / CYP2D6 PM 비율이 가장 높은 집단(표)은? → White(6%) / CYP2C19 PM에서 diazepam은? → 청소율↓ → 진정 증가·연장 / diazepam을 대사하는 효소 둘은? → CYP3A4 · CYP2C19 / CYP2C19에 영향을 미쳐 함께 고려할 약(필기)은? → cimetidine. [[PGX:13]] [[PGX:23]] [[PGX:24]]
-N: 23년 출제(탈) · JB 앞면 = 26판 2023년 칸 1번 · JB 해설 쪽 24판 p.20 → 25 자료 p.23,25.
-@PG07 | v=ok | lec=PGX:17 | rel=PG01,PG12
-K: 정답: Avoid codeine — CYP2D6 PM은 codeine을 morphine으로 거의 바꾸지 못해 {r:진통 부족} → codeine을 피하고, opioid가 필요하면 non-tramadol 계열. [[PGX:17]]
-K: 핵심 정리: CYP2D6 전구약물 2가지와 표현형별 권고(FDA codeine · CPIC tramadol 2021) / Codeine → CYP2D6(demethylation) → {r:morphine}(morphine에 methyl기 하나 붙은 구조) / Tramadol → CYP2D6 → {r:O-desmethyltramadol}(tramadol보다 최대 6배 강한 진통) / PM = 활성 대사체 생성 거의 없음 → 진통 부족 → 사용 피함 / IM = 표준 용량 · 무반응이면 대체 opioid / NM = 표준 용량 / UM = 활성 대사체 과다 → 독성(호흡억제) → 사용 피함. [[PGX:15]] [[PGX:17]] [[PGX:19]]
-K: 구별: 대체 약 — codeine을 피할 때 = non-{r:tramadol} opioid / tramadol을 피할 때 = non-codeine opioid(둘 다 CYP2D6로 활성화되어 서로 대체하지 않음). [[PGX:17]] [[PGX:19]]
-A: 일치 — 정답 요지 "Avoid codeine": p.17 FDA "CYP2D6 PM: {r:Avoid codeine} use because of possibility of diminished analgesia. If opioid use is warranted, consider a {r:non-tramadol} option." [[PGX:17]]
-M: 변형 대비: CYP2D6 PM에 tramadol을 쓰면? → 진통 효과 감소(Avoid tramadol · non-codeine option) / CYP2D6 UM의 codeine 권고는? → Avoid codeine(독성 위험 · non-tramadol opioid) / CYP2D6 IM의 codeine 권고는? → 표준 용량 · 무반응이면 non-tramadol opioid / codeine이 효과를 내려면? → CYP2D6가 morphine으로 바꿔 mu opioid receptor에 작용 / 기침 억제로 codeine 25 mg tid를 받은 62세의 혼수 원인은? → CYP2D6 UM → 혈장 morphine 80 μg/L(정상 1-4). [[PGX:15]] [[PGX:16]] [[PGX:19]]
-N: 23년 출제(탈 · 단답) · JB 앞면 = 26판 2023년 칸 2번.
-@PG08 | v=part | lec=PGX:9
-K: 정답: protein C (PROC) 또는 protein S (PROS1) — FDA 바이오마커 표 Warfarin 행 4개 중 투여 초기 pro-coagulant state와 관련된 유전자 · 피부 괴사 기전(thrombophilic history·heparin 미병용)은 JB 해설에만 있고 25 덱엔 유전자 이름만(v=part). [[PGX:9]]
-K: 핵심 정리: Warfarin 약물유전학 / FDA 바이오마커(Hematology) 4 = {r:CYP2C9} · {r:VKORC1} · PROS1 · PROC / CYP2C9 = S-warfarin(R-warfarin보다 3~5배 강함) 대사 · *2·*3이면 출혈 위험↑·초기 저용량(PK) / VKORC1 = warfarin의 표적(vitamin K epoxide reductase) · G-1639A면 발현↓ → Caucasian·Asian에서 저용량(PD) / PROS1·PROC = protein S·protein C 유전자 · 이상 시 투여 초기 pro-coagulant state / 기전 = VKORC1 억제 → 비타민 K 재생 차단 → 응고인자 II·VII·IX·X 활성화(Gla 생성)↓ / 치료역이 매우 좁음 → 라벨에 유전형별 초기 용량표. [[PGX:9]] [[PGX:31]] [[PGX:32]] [[PGX:33]]
-K: ⚠ 함정: VKORC1 = 표적(PD) vs CYP2C9 = 대사 효소(PK) — 둘 다 변이면 '저용량'이라 자리를 맞바꾼 보기에 걸림 / R-warfarin은 CYP2C19·CYP1A2·CYP3A4가 대사. [[PGX:32]] [[PGX:33]]
-A: 부분 일치 — 정답 요지 "protein C/S": p.9 Table 1 Warfarin(Hematology) 바이오마커 = CYP2C9, VKORC1, {r:PROS1}, {r:PROC} · 피부 괴사와의 연관 설명은 JB 해설(221201 백정화 p.46)에만. [[PGX:9]]
-M: 변형 대비: warfarin의 표적 유전자는? → VKORC1 / S-warfarin 대사 효소는? → CYP2C9 / VKORC1:G-1639A의 결과는? → 효소 발현↓ → 저용량(아시안에 흔함) / warfarin이 활성화를 막는 응고인자는? → II·VII·IX·X / VKORC1이 적게 만들어지면 용량은? → {n:거의 1/10} / warfarin은 치료역이 넓은가? → 아님(매우 좁아 유전 변이 영향이 큼). [[PGX:31]] [[PGX:32]] [[PGX:33]]
-M: 25 필기(p.9): "{n:PROS1·PROC는 protein S·protein C를 incoding하는 유전자 · warfarin 투여 초기 pro-coagulant state와 관련 · therapeutic index가 매우 좁은 약물}". [[PGX:9]]
-N: 22년 출제(탈 · 단답 · 괄호 없음) · JB 앞면 = 24판 2022년 칸 3번(25판에 없음).
-@PG09 | v=part | lec=PGX:30
-K: 정답: 3) sevoflurane — RYR1(ryanodine receptor)은 general anesthetics의 {r:악성 고열}과 연관 · JB 해설: 'RYR1을 매개로 만든 약물'이 아니라 sevoflurane의 malignant hyperthermia와 관련(복원이 정확하지 않은 듯 — v=part). [[PGX:30]]
-K: 핵심 정리: Table 7-3 PD 변이 — 표적·수용체 7행(유전자 → 약물 → 영향받는 반응) / Estrogen receptor α → 에스트로겐 호르몬 대체요법 → HDL 콜레스테롤 / 5-HTT → 항우울제 → 항우울 반응 등 / 5-HT2A → 항정신병약 → clozapine 반응·지연성 운동이상 / HMG-CoA reductase → pravastatin → 혈청 콜레스테롤 감소 / {r:VKORC1} → warfarin → 항응고·출혈 위험 / CRHR1 → glucocorticoids → 기관지 확장·골감소 / {r:RYR1} → general anesthetics → {r:malignant hyperthermia}. [[PGX:30]]
-K: 같이 외울 것: Table 3-5 근육 칼슘 항상성 변화 → 휘발성 흡입마취제·succinylcholine → 악성 고열 / FDA 바이오마커 표 Sevoflurane(Anesthesiology) = RYR1 / PD 변이는 잘 알려진 사례가 많지 않고 그나마 warfarin. [[PGX:39]] [[PGX:9]] [[PGX:29]]
-A: 부분 일치 — 정답 요지 "3)": p.30 Table 7-3 "Ryanodine receptor ({r:RYR1}) — General anesthetics — {r:Malignant hyperthermia}" · 보기 diazepam·cevimeline·erythromycin·lidocaine prilocaine 중 흡입마취제는 sevoflurane. [[PGX:30]]
-M: 변형 대비: sevoflurane의 FDA 바이오마커는? → RYR1 / warfarin의 표적 유전자는? → VKORC1(항응고·출혈 위험) / pravastatin의 표적은? → HMG-CoA reductase / 악성 고열을 일으키는 Table 3-5 약 둘은? → 휘발성 흡입마취제 · succinylcholine / lidocaine·prilocaine의 바이오마커는? → G6PD / cevimeline의 바이오마커는? → CYP2D6. [[PGX:30]] [[PGX:39]] [[PGX:9]]
-N: 22년 출제(탈 · 괄호 없음) · JB 앞면 = 24판 2022년 칸 4번.
-@GR01 | v=ok | lec=GER:17 | rel=GR08,GR09
-K: 정답: 해설 참고(선지 2)·4) 복원 미비 — 정답 번호 미상) — 자료와 맞는 짝 = 2) Diazepam(운동실조·안절부절함·초조·신경과민·과진정·고용량 심한 졸림) · 4) Diphenhydramine(항콜린작용·배출시간 지연·수면제 내성 증가) / 1) codeine = 설사 ✗ · 3) metronidazole = 기립성 저혈압 ✗ · 5) dexamethasone = compromised renal ✗. [[GER:16]] [[GER:17]]
-K: 핵심 정리: 노인에서 주의가 필요한 약물 ↔ 유해반응(p.16 Table 53-3 7행 · p.17-18 표 11행) / Table 53-3 = Clindamycin {r:Diarrhea and colitis} · Metronidazole 독성 혈중농도(>70세) · Cephalosporins 응고 장애·출혈 · NSAIDs Compromised renal·GI function · Opioid analgesics 반감기 증가·호흡억제 · Glucocorticoids Muscle wasting·osteoporosis · Benzodiazepines Impaired memory·psychomotor 저하 / p.17-18 표 = 항콜린작용 높음 4계열 · {r:기립성 저혈압}(알파차단제·삼환계 항우울제) · 칼슘통로차단제 · 벤조다이아제핀·Zolpidem · 에스트로겐·혈당강하제 · NSAIDs·근이완제. [[GER:16]] [[GER:17]] [[GER:18]]
-K: 같이 외울 것: 항콜린작용 높음 = 1세대 항히스타민제(Hydroxyzine·{r:Diphenhydramine}·Chlorpheniramine) · 진경제 · 3급 아민 삼환계 항우울제 · 골격근이완제 / 벤조다이아제핀(Diazepam·Triazolam) = 운동실조·안절부절함·초조·신경과민·과진정·고용량 심한 졸림 / Zolpidem = 섬망·낙상·골절 / Nifedipine(속방) = 저혈압·심근허혈 / 에스트로겐 = 발암가능성 / Insulin·Sulfonylureas = 저혈당 / 비선택적 NSAIDs = 위장관 출혈·소화성 궤양. [[GER:17]] [[GER:18]]
-K: ⚠ 함정: Opioid(codeine) = 반감기 증가·호흡억제(설사·colitis는 Clindamycin) / compromised renal = NSAIDs(Glucocorticoids는 muscle wasting·osteoporosis) / Metronidazole = 독성 혈중농도(기립성 저혈압은 알파차단제·삼환계 항우울제). [[GER:16]] [[GER:17]]
-A: 일치 — 2) ○: p.17 표 벤조다이아제핀(중추신경계) Diazepam · Triazolam "{r:운동실조, 안절부절함, 초조, 신경과민, 과진정}, 고용량 복용 시 심한 졸림". [[GER:17]]
-A: 일치 — 4) ○: p.17 표 1세대 항히스타민제(항콜린약) Hydroxyzine · Diphenhydramine · Chlorpheniramine "{r:항콜린작용}(혼돈, 입마름, 변비 등) 높음 / 노화에 따른 배출시간 지연 / 수면제로 사용 시 내성 증가". [[GER:17]]
-A: 일치 — 3) ×: p.17 알파차단제(Doxazosin · Prazosin · Terazosin) "기립성 저혈압 위험 증가" · 3급 아민 삼환계 항우울제(Amitriptyline · Imipramine) "기립성 저혈압 유발" — Metronidazole은 p.16 Table 53-3 "Toxic plasma concentrations (those older than 70 years)"(JB 25판 해설의 '자료에 없음'과 다름). [[GER:16]] [[GER:17]]
-A: 일치 — 1) ×: p.16 Table 53-3 Opioid analgesics "Increased plasma half-life, respiratory depression"(Codeine 행 따로 없음 · 변비는 자료에 없음) / 설사 = Clindamycin "Diarrhea and colitis". [[GER:16]]
-A: 일치 — 5) ×: p.16 Glucocorticoids "Muscle wasting and osteoporosis with long-term therapy" · "Compromised renal and gastrointestinal function" = NSAIDs. [[GER:16]]
-M: 변형 대비: 설사·colitis 위험이 큰 약은? → Clindamycin / 출혈 위험이 커지는 항생제는? → Cephalosporins(Cefoprazone · cefamandol · cefotetan 등) / Zolpidem의 주의점은? → BDZ와 유사한 이상사례(섬망·낙상·골절) · 장기간 사용을 피할 것(> 90days) / 저혈당 위험 약은? → Insulin · Sulfonylureas / 근이완제를 노인에서 쓰기 어려운 까닭은? → 항콜린 부작용 / Benzodiazepines의 노인 위험은? → Impaired memory · psychomotor performance 저하(섬망·unsteady gate). [[GER:16]] [[GER:17]] [[GER:18]]
+@PG01 | v=ok | lec=PGX:17 | rel=PG07,PG10
+K: 정답: 3) Tramadol — 다섯 보기 중 CYP2D6가 활성 대사체로 바꿔야 듣는 {r:전구약물}은 tramadol뿐이라 PM이면 O-desmethyltramadol이 거의 안 생겨 진통 효과가 줄어듦 / 나머지 보기: Warfarin = CYP2C9·VKORC1 · Lidocaine = CYP3A4 · Diazepam = CYP2C19·CYP3A4(25 자료) · Carbamazepine = HLA. [[PGX:17]] [[PGX5:22]]
+K: 핵심 정리: CYP2D6 전구약물 둘과 CPIC 표현형별 권고(2021) / Codeine → CYP2D6 → {r:morphine} / Tramadol → CYP2D6 → {r:O-desmethyltramadol}(tramadol보다 최대 6배 강한 진통) / UM = 활성 대사체 과다 → toxicity(호흡억제) → Avoid / NM = label dosing / IM = label dosing · 무반응이면 대체 opioid / PM = 활성 대사체 생성 크게↓ → diminished analgesia → Avoid. [[PGX:13]] [[PGX:15]] [[PGX:16]] [[PGX:17]]
+K: 구별: 대체 opioid — codeine을 피할 때 = {r:non-tramadol} / tramadol을 피할 때 = {r:non-codeine}(둘 다 CYP2D6로 활성화되어 서로 대체하지 않음). [[PGX:15]] [[PGX:17]]
+K: ⚠ 함정: 같은 다섯 보기로 효소만 CYP2C9로 바꾸면 답은 Warfarin({jb:PG10}) · PM이라고 늘 효과가 주는 것은 아님 — 활성약물(omeprazole)은 PM에서 축적·부작용. [[PGX:8]] [[PGX:10]]
+A: 일치 — 정답 요지 "3)": p.17 CPIC tramadol(2021) "PM: Absent enzyme activity; Greatly reduced O-desmethyltramadol formation, leading to diminished analgesia — {r:Avoid tramadol} use because of possibility of diminished analgesia. If opioid use is warranted, consider a {r:non-codeine} option." [[PGX:17]]
+A: 보강 — p.16 "The CYP2D6 enzyme converts tramadol to the active metabolite, {r:O-desmethyltramadol}, which is up to 6 times more potent than tramadol in producing analgesia." [[PGX:16]]
+M: 변형 대비: CYP2D6 PM에서 codeine은? → Avoid codeine(진통 부족 · non-tramadol option) / CYP2D6 UM에 표준 용량 codeine을 주면? → morphine 과다 → 호흡억제(Avoid · non-tramadol opioid) / tramadol의 활성 대사체는? → O-desmethyltramadol(최대 6배 강함) / tramadol의 작용은? → 중추성 MOR agonist + NE·5-HT 재흡수 약한 억제 / CYP2C9 PM에서 영향받는 약(같은 보기)? → Warfarin / codeine UM 증례의 혈장 morphine은? → 80 μg/L(정상 1-4). [[PGX:14]] [[PGX:15]] [[PGX:16]]
+M: 같은 단원(p.10): Prodrug(codeine)은 PM에서 poor efficacy·전구약물 축적, UM에서 good efficacy·rapid effect이고, 대사로 불활성화되는 active drug(omeprazole)은 그 반대다. [[PGX:10]]
+N: 24·23·22·21년 출제(짤 — 26판·25판 2024년 칸 1번 괄호 (24,23,22) · 24판 2023년·2022년 칸 1번 · 24·23판 2021년 칸 1번) · JB 앞면 = 26판 2024년 칸 1번(가장 최신 판) · 21년 글은 소문자 표기만 다름 · JB 참고 251211 p.19 = 26 자료 p.17.
+@PG02 | v=ok | lec=PGX:38 | rel=PG11
+K: 정답: 1) HLA-B*15:02 — carbamazepine 유발 {r:SJS/TEN}과 강하게 연관된 HLA 대립유전자(이 대립유전자가 흔한 Southeast Asia) · 보기 CYP2C9·CYP2C19·G6PD·SLCO1B1은 carbamazepine 과민반응과 무관. [[PGX:38]]
+K: 핵심 정리: Carbamazepine 과민반응과 HLA / 약 = Tegretol · epilepsy·bipolar disorder·{r:trigeminal neuralgia} / 과민반응 = 환자의 최대 10% · 대개 피부 · 가벼운 MPE ~ 생명 위협 SJS·TEN·DRESS · SJS/TEN의 90% 넘게가 치료 첫 몇 달 / {r:HLA-B*15:02} = SJS/TEN과 강한 연관 · 빈도 >15% Hong Kong·Thailand·Malaysia · 한국·일본 <1% / {r:HLA-A*31:01} = SJS/TEN 위험 인자이기도 하나 DRESS·MPE에 더 강함 · 한국·Han Chinese ~10% · 일본 >15% / CPIC = 둘 중 하나면 carbamazepine·oxcarbazepine 말고 alternative anticonvulsant. [[PGX:37]] [[PGX:38]]
+K: 같이 외울 것: CPIC 유전형별 권고(2018) = 둘 다 음성 → standard dosing / B*15:02 양성(A*31:01 무관) + carbamazepine-naïve → do not use / A*31:01 양성 + naïve → 대체 약이 있으면 do not use(없으면 모니터링을 늘려 사용) / 3개월 넘게 문제 없이 썼으면 cautiously consider / HLA-B*15:02는 carbamazepine SJS/TEN에 100% negative predictive value. [[PGX:39]] [[PGX:40]]
+K: ⚠ 함정: 짝 맞바꾸기 — SJS/TEN ↔ {r:HLA-B*15:02} · DRESS ↔ HLA-A*31:01({jb:PG11}) / 한국인에 흔한 쪽은 HLA-A*31:01(~10%) · HLA-B*15:02는 1% 미만. [[PGX:38]]
+A: 일치 — 정답 요지 "1)": p.38 "The {r:HLA-B*15:02} allele is strongly associated with carbamazepine-induced SJS/TEN in populations where this allele is most common, such as in Southeast Asia." [[PGX:38]]
+A: 보강 — 보기 2) CYP2C9 ×(NSAID·warfarin 대사) · 3) CYP2C19 ×(omeprazole·clopidogrel) · 4) G6PD ×(용혈·Met-Hb) · 5) SLCO1B1 ×(statin 수송체) — p.38 위험 대립유전자는 HLA뿐. [[PGX:38]] [[PGX:8]] [[PGX:21]]
+M: 변형 대비: carbamazepine 유발 DRESS와 더 강하게 연관된 것은? → HLA-A*31:01 / HLA-B*15:02가 흔한 지역은? → Southeast Asia(Hong Kong·Thailand·Malaysia >15%) / 한국인의 HLA-B*15:02 빈도는? → 1% 미만 / 과민반응 빈도·부위는? → 최대 10% · 대개 피부 / SJS/TEN이 생기는 시기는? → 90% 넘게 치료 첫 몇 달 / HLA 보유자에 CPIC 권고는? → carbamazepine·oxcarbazepine 대신 alternative anticonvulsant. [[PGX:37]] [[PGX:38]]
+N: 24·23·22년 출제(짤) · 괄호 (24,23)이나 24판 2023 칸엔 SJS 없고 22 칸에 있음 → 배지 24·23·22 · JB 앞면 = 26판 2024년 칸 2번 · JB 참고 쪽 = 26 자료 p.38.
+@PG03 | v=ok | lec=PGX:19 | rel=PG10
+K: 정답: 4) CYP2C9 — ibuprofen 등 NSAID를 대사하는 효소 · 활성이 낮으면 {r:GI bleeding} 위험↑ → CPIC 저용량 시작 · 보기 CYP3A4·2D6·2C19·2E1은 NSAID 대사 효소가 아님. [[PGX:19]]
+K: 핵심 정리: NSAIDs와 CYP2C9 / CYP2C9 = 약의 약 15% 대사 — NSAIDs와 치료역 좁은 warfarin·phenytoin / 흔한 대립유전자 = {r:*2·*3}(nonsynonymous SNP → 기능 감소) · 보유 White ~30% · Black ~6% · {r:Asian 6~8%} / 활성 감소 → 반감기 긴 NSAID(celecoxib·flurbiprofen·ibuprofen·meloxicam·piroxicam)에서 GI bleeding 등 유해반응↑ / CPIC = lower dose로 시작하거나 alternative therapy. [[PGX:19]]
+K: 같이 외울 것: CPIC Table 2(celecoxib·flurbiprofen·lornoxicam·ibuprofen) = NM → recommended starting dose / IM(AS 1) → {r:lowest} recommended starting dose · 신중히 증량 / PM → {r:25–50% of the lowest} starting dose · steady-state 전 증량 금지 / PM 대체 = aspirin·ketorolac·{r:naproxen}·sulindac(CYP2C9로 주로 대사되지 않음). [[PGX:20]]
+K: ⚠ 함정: Asian 6~8% = CYP2C9 *2·*3 보유 비율 — 동아시아 CYP2C19 PM 15%({jb:PG06})와 섞지 않음 / ibuprofen은 CYP2C8도 대사(CYP2C9*2가 CYP2C8*3과 linkage disequilibrium). [[PGX:19]] [[PGX:20]] [[PGX:11]]
+A: 일치 — 정답 요지 "4)": p.19 "Decreased {r:CYP2C9} activity may increase the risk for GI bleeding and other adverse events particularly for NSAIDs with a longer half-life, such as celecoxib, flurbiprofen, ibuprofen, meloxicam, and piroxicam" · "The CPIC recommends initiating a {r:lower dose} of these drugs or choosing alternative therapy." [[PGX:19]]
+A: 보강 — p.20 CPIC Table 2 ibuprofen: IM "Initiate therapy with lowest recommended starting dose" · PM "Initiate therapy with 25–50% of the lowest recommended starting dose". [[PGX:20]]
+M: 변형 대비: CYP2C9 PM에서 영향받는 약(warfarin·lidocaine·tramadol·diazepam 중)? → Warfarin / CYP2C9 PM의 NSAID 시작 용량(CPIC)은? → 가장 낮은 시작 용량의 25–50% / CYP2C9 PM의 대체 약은? → aspirin·ketorolac·naproxen·sulindac / 활성 감소로 커지는 유해반응은? → GI bleeding / 흔한 기능 감소 대립유전자는? → *2·*3 / CYP2C9가 대사하는 치료역 좁은 약 둘은? → warfarin·phenytoin. [[PGX:8]] [[PGX:19]] [[PGX:20]]
+N: 25·24년 출제(짤 — 26판 2025년 칸 3번 괄호 (25) · 25판 2024년 칸 3번) · JB 앞면 = 26판 2025년 칸 3번 · JB 참고 251211 p.26(25 덱 NSAID 쪽은 p.25) = 26 자료 p.19.
+@PG05 | v=part | lec=PGX:34 | rel=PG13
+K: 정답: G6PD (추정 — 24년 문항 선지 미복원) — ORAQIX FDA 라벨상 {r:G6PD deficiency}면 lidocaine·prilocaine 유발 methemoglobinemia에 더 취약. [[PGX:34]]
+K: 핵심 정리: Lidocaine·prilocaine과 methemoglobinemia / 둘 다 {r:amide-type} 국소마취제 · 심각한 부작용에 methemoglobinemia / 기전 = prilocaine → CES1A·CES2 → o-toluidine → CYP2E1 → hydroxy 대사체 · lidocaine → CES1A → 2,6-xylidine → CYP2E1 → hydroxy 대사체 → 적혈구 Hb({r:Fe2+}) 산화 → Met-Hb({r:Fe3+}) / 되돌리는 효소 = NADH-metHb reductase(Embden Meyerhof) · NADPH-metHb reductase(Pentose Phosphate — G6PD가 NADPH 공급) / 더 취약한 환자(ORAQIX) = G6PD deficiency · congenital 또는 idiopathic methemoglobinemia. [[PGX:34]] [[PGX:35]] [[PGX:36]]
+K: 구별: Table 3-5로 물으면 benzocaine·prilocaine의 methemoglobinemia = {r:NADH-methemoglobin reductase deficiency} 행({jb:PG13}) / G6PD deficiency 행 = aspirin·primaquine·sulfonamides → hemolytic anemia. [[PGX:33]]
+A: 부분 일치 — 정답 요지 "G6PD (추정)": p.34 ORAQIX(lidocaine and prilocaine periodontal gel) 라벨 "patients with {r:G6PD deficiency} or congenital or idiopathic methemoglobinemia are more susceptible to drug-induced methemoglobinemia" · 선지 미복원이라 25판 해설도 'G6PD로 추정'. [[PGX:34]]
+M: 변형 대비: prilocaine Met-Hb가 더 심한 상태(Table 3-5)는? → NADH-methemoglobin reductase 결핍 / lidocaine·prilocaine의 계열은? → amide-type 국소마취제 / methemoglobin의 철은? → Fe3+(hemoglobin Fe2+) / prilocaine을 o-toluidine으로 바꾸는 효소는? → carboxylesterase(CES1A·CES2) / hydroxy 대사체를 만드는 CYP는? → CYP2E1 / G6PD가 methemoglobin 환원에 필요한 까닭은? → NADPH-metHb reductase에 NADPH 공급. [[PGX:33]] [[PGX:35]] [[PGX:36]]
+N: 24년 출제(탈 · 객관식 선지 미복원) · JB 앞면 = 26판 2024년 칸 5번 · JB 참고 쪽 = 26 자료 p.34.
+@PG06 | v=ok | lec=PGX:11 | rel=PG01
+K: 정답: 2) CYP2C19 — 동아시아인(East Asian) {r:CYP2C19 PM 15%}(White 2% · Black 4%) · CYP2D6 PM은 East Asian 1%로 적음. [[PGX:11]]
+K: 핵심 정리: CYP2D6·CYP2C19 표현형의 인종별 분포(White · Black · East Asian 차례) / CYP2D6 PM = {r:6%} · 2% · 1% / CYP2D6 IM = 1–31% · 1–26% · 4–20% / CYP2D6 NM = 2–34% · 4–28% · 1–33% / CYP2D6 UM = 2% · 2–3% · 1% / CYP2C19 PM = 2% · 4% · {r:15%} / CYP2C19 IM = 25% · 30% · 50% / CYP2C19 NM = 33% · 21% · 30–35% / CYP2C19 RM or UM = 40% · 45% · <5%. [[PGX:11]]
+K: 같이 외울 것: 표현형 = PM(no-function 둘 — CYP2C19*2/*2) · IM(정상 + no/decreased — *1/*2) · NM(정상 둘 — *1/*1) · RM(정상 + increased — *1/*17) · UM(increased 둘 *17/*17 · 여러 복제) / 인종별 PGx 그림(2026) = EAS 열 노랑 칸 ABCG2·CYP2C19·SLCO1B1·VKORC1 · {n:VKORC1은 african보다 east asian 빈도가 많이 높음}. [[PGX:9]] [[PGX:6]] [[PGX:12]]
+K: ⚠ 함정: Asian 6~8%는 CYP2C9 *2·*3 보유 비율(NSAID 쪽 {jb:PG03}) — 동아시아 CYP2C19 PM은 15%로 따로 외움. [[PGX:19]] [[PGX:11]]
+A: 일치 — 정답 요지 "2)": p.11 CYP2D6 and CYP2C19 Phenotypes and Their Prevalence Across Populations — CYP2C19 PM East Asian {r:15%}(White 2% · Black 4%) · CYP2D6 PM East Asian 1%. [[PGX:11]]
+M: 변형 대비: 한국인에 PM이 적은 효소는? → CYP2D6(East Asian 1%) / CYP2D6 PM이 가장 많은 집단은? → White(6%) / East Asian에서 CYP2C19 IM은? → 50% / CYP2C19 RM·UM이 많은 집단은? → White 40% · Black 45%(East Asian <5%) / CYP2C19 PM의 대립유전자 예는? → *2/*2 / 동아시아에서 빈도가 많이 높은 표적 유전자(필기)는? → VKORC1. [[PGX:6]] [[PGX:9]] [[PGX:11]]
+N: 23년 출제(탈) · JB 앞면 = 26판 2023년 칸 1번 · JB 해설의 '동아시아인의 13-15%'는 25 자료 diazepam 쪽(26엔 없음) — 26 근거 = p.11 표 15%.
+@PG07 | v=ok | lec=PGX:15 | rel=PG01,PG12
+K: 정답: Avoid codeine — CYP2D6 PM은 codeine을 morphine으로 거의 바꾸지 못해 {r:diminished analgesia} → CPIC은 codeine을 피하고 opioid가 필요하면 non-tramadol option. [[PGX:15]]
+K: 핵심 정리: CYP2D6 전구약물 둘과 CPIC 표현형별 권고(2021) / Codeine → CYP2D6 → {r:morphine} / Tramadol → CYP2D6 → {r:O-desmethyltramadol}(최대 6배 강함) / UM = 활성 대사체 과다 → toxicity(호흡억제) → Avoid / NM = label dosing / IM = label dosing · 무반응이면 대체 opioid / PM = 활성 대사체 생성 크게↓ → 진통 부족 → Avoid. [[PGX:13]] [[PGX:15]] [[PGX:17]]
+K: 구별: 대체 opioid — codeine을 피할 때 = {r:non-tramadol} / tramadol을 피할 때 = non-codeine(둘 다 CYP2D6로 활성화). [[PGX:15]] [[PGX:17]]
+K: ⚠ 함정: UM도 'Avoid codeine'이지만 까닭이 반대 — PM = 진통 부족 · UM = serious toxicity(N Engl J Med 2004 증례 morphine 80 μg/L). [[PGX:14]] [[PGX:15]]
+A: 일치 — 정답 요지 "Avoid codeine": p.15 CPIC codeine(2021) "PM: Absent enzyme activity; Greatly reduced morphine formation following codeine administration, leading to insufficient pain relief — {r:Avoid codeine use} because of possibility of diminished analgesia. If opioid use is warranted, consider a {r:non-tramadol} option." [[PGX:15]]
+M: 변형 대비: CYP2D6 PM에 tramadol을 쓰면? → 진통 효과 감소(Avoid tramadol · non-codeine option) / CYP2D6 UM의 codeine 권고는? → Avoid codeine(serious toxicity · non-tramadol opioid) / CYP2D6 IM의 codeine 권고는? → label dosing · 무반응이면 non-tramadol opioid / codeine이 진통 효과를 내려면? → CYP2D6가 morphine으로 바꿔야 함 / 기침에 codeine 25 mg tid를 받은 62세 폐렴 환자의 혼수 원인은? → CYP2D6 UM → 혈장 morphine 80 μg/L(정상 1-4). [[PGX:13]] [[PGX:14]] [[PGX:17]]
+N: 23년 출제(탈 · 서술) · JB 앞면 = 26판 2023년 칸 2번 · 25 자료 p.17은 FDA 권고(2019) — 26 p.15는 CPIC codeine 권고(2021)로 바뀌었고 PM 줄 글은 같음.
+@PG08 | v=part | lec=PGX:29
+K: 정답: protein C (PROC) 또는 protein S (PROS1) — 25 자료 FDA 바이오마커 표의 Warfarin 행(CYP2C9·VKORC1·PROS1·PROC) 넷 중 응고 억제 단백 유전자 · 피부 괴사 기전 글은 25·26 자료 모두 없음(v=part). [[PGX5:9]]
+K: 핵심 정리: Warfarin 약물유전학(26) / CYP2C9(PK) = S-warfarin(R보다 3–5배 강함) 대사 · {r:*2·*3} → bleeding risk↑·초기 저용량 / VKORC1(PD) = warfarin의 표적(vitamin K epoxide reductase) · {r:G-1639A} → 발현↓ → Caucasian·Asian에서 lower dose / 기전 = VKORC1 억제 → 환원형 vitamin K↓ → 응고인자 II·VII·IX·X의 Gla 생성↓ / FDA 라벨 용량표 = VKORC1 GG·CYP2C9 *1/*1 5–7 mg/day ~ AA·*3/*3 0.5–2 mg/day / CPIC 2017 = CYP2C9 · VKORC1 · CYP4F2 · CYP2C rs12777823. [[PGX:27]] [[PGX:28]] [[PGX:29]]
+K: ⚠ 함정: VKORC1 = 표적(PD) vs CYP2C9 = 대사 효소(PK) — 둘 다 변이면 '저용량'이라 자리를 맞바꾼 보기에 걸림 / CYP4F2 = vitamin K를 순환에서 빼는 간 vitamin K oxidase. [[PGX:28]] [[PGX:29]]
+A: 부분 일치 — 정답 요지 "protein C (PROC) or protein S (PROS1)": 25 자료 FDA Table 1 "Warfarin | Hematology | CYP2C9, VKORC1, {r:PROS1}, {r:PROC}" · 피부 괴사와의 연관 설명은 JB 해설(221201 백정화 p.46)에만 · 26 덱의 warfarin 유전자는 CYP2C9·VKORC1(·CYP4F2·CYP2C rs12777823). [[PGX5:9]] [[PGX:29]]
+M: 변형 대비: warfarin의 표적 유전자는? → VKORC1 / S-warfarin 대사 효소는? → CYP2C9 / VKORC1:G-1639A의 결과는? → vitamin K epoxide reductase 발현↓ → lower dose / warfarin이 Gla 생성을 막는 응고인자는? → II·VII·IX·X / VKORC1 AA·CYP2C9 *3/*3의 초기 용량은? → 0.5–2 mg/day / CPIC 2017 warfarin 용량에 들어간 유전자 넷은? → CYP2C9·VKORC1·CYP4F2·CYP2C rs12777823. [[PGX:27]] [[PGX:28]] [[PGX:29]]
+N: 22년 출제(탈 · 서술 · 괄호 없음) · JB 앞면 = 25판 2022년 칸 2번(가장 최신 판 — 26판엔 2022 칸 없음 · 24·23판은 칸 3번) · 근거 표(FDA Table 1)는 26 덱에서 빠짐 → 원고 📜 줄 [[PGX5:9]].
+@PG09 | v=part | lec=PGX:26
+K: 정답: 3) sevoflurane — {r:RYR1}(ryanodine receptor)은 general anesthetics의 {r:malignant hyperthermia}와 연관 · 보기 중 흡입마취제는 sevoflurane뿐 · JB 해설: 'RYR1을 매개로 만든 약물'이 아니라 sevoflurane의 malignant hyperthermia와 관련(복원이 정확하지 않은 듯 — v=part). [[PGX:26]]
+K: 핵심 정리: Table 7-3 표적·수용체 7행(유전자 → 약물 → 반응) / Estrogen receptor α → 호르몬 대체요법 → high-density lipoprotein cholesterol / 5-HTT → antidepressants → 항우울 반응 / 5-HT2A → antipsychotics → clozapine 반응·tardive dyskinesia / HMG-CoA reductase → pravastatin → 콜레스테롤 감소 / {r:VKORC1} → warfarin → 항응고·출혈 위험 / CRHR1 → glucocorticoids → bronchodilation·osteopenia / {r:RYR1} → general anesthetics → {r:malignant hyperthermia}. [[PGX:26]]
+K: 같이 외울 것: Table 3-5 altered muscle calcium homeostasis → volatile inhalation anesthetics·succinylcholine → malignant hyperthermia / 인종별 PGx 그림의 RYR1·CACNA1S 범례 MHS = malignant hyperthermia susceptibility / sevoflurane–RYR1 짝은 25 자료 FDA 표(Anesthesiology). [[PGX:31]] [[PGX:6]] [[PGX5:9]]
+A: 부분 일치 — 정답 요지 "3)": p.26 Table 7-3 "Ryanodine receptor ({r:RYR1}) — General anesthetics — {r:Malignant hyperthermia}" · 보기 diazepam·cevimeline·erythromycin·lidocaine prilocaine 중 general anesthetic은 sevoflurane · 이름 짝 'Sevoflurane | Anesthesiology | RYR1'은 25 자료. [[PGX:26]] [[PGX5:9]]
+M: 변형 대비: warfarin의 표적 유전자(Table 7-3)는? → VKORC1(anticoagulant effect·bleeding risk) / pravastatin의 표적은? → HMG-CoA reductase / malignant hyperthermia를 부르는 Table 3-5 약 둘은? → volatile inhalation anesthetics·succinylcholine / 그 유전 이상은? → altered muscle calcium homeostasis / glucocorticoids와 짝인 수용체는? → CRHR1(bronchodilation·osteopenia) / MHS의 뜻은? → malignant hyperthermia susceptibility. [[PGX:6]] [[PGX:26]] [[PGX:31]]
+N: 22년 출제(탈 · 괄호 없음) · JB 앞면 = 25판 2022년 칸 3번(가장 최신 판 — 26판엔 2022 칸 없음 · 24·23판은 칸 4번) · 26 근거 = p.26(general anesthetics) · 약 이름 sevoflurane은 25 자료 FDA 표 → 원고 📜 줄 [[PGX5:9]].
+@GR01 | v=ok | lec=GER:12 | rel=GR08,GR09
+K: 정답: 해설 참고(선지 2)·4) 복원 미비 — 정답 번호 미상) — 자료와 맞는 짝 = 2) Diazepam(운동실조·안절부절함·초조·신경과민·과진정·고용량 심한 졸림) · 4) Diphenhydramine(항콜린작용·배출시간 지연·수면제 내성 증가). [[GER:12]]
+K: 핵심 정리: 노인에서 독성 위험이 커지는 치과 약물(Table 53-3 7행) / Clindamycin = {r:Diarrhea and colitis} · Metronidazole = Toxic plasma concentrations(>70세) · Cephalosporins = 응고 장애·출혈 · NSAIDs = Compromised renal·GI function(GI bleeding, peptic ulcer / hypertensive effect) · Opioid analgesics = 반감기 증가·호흡억제 · Glucocorticoids = Muscle wasting·osteoporosis · Benzodiazepines = Impaired memory·psychomotor 저하(Cognitive impairment, delirium, unsteady gate). [[GER:11]]
+K: 같이 외울 것: 주의가 필요한 약물 표 / 항콜린작용 높음 = 1세대 항히스타민제(Hydroxyzine·{r:Diphenhydramine}·Chlorpheniramine) · 진경제 · 3급 아민 삼환계 항우울제 · 골격근이완제 / 기립성 저혈압 = 알파차단제 · 삼환계 항우울제 / 벤조다이아제핀(Diazepam·Triazolam) = 운동실조 등 + 약물이상사례(섬망·낙상·골절) / Nifedipine(서방형 아님) = 저혈압·심근허혈 / 에스트로겐 = 발암가능성 / Insulin·Sulfonylureas = 저혈당 / 비선택적 NSAIDs = 위장관 출혈·소화성 궤양. [[GER:12]] [[GER:13]]
+K: ⚠ 함정: Opioid(codeine) = 반감기 증가·호흡억제(설사·colitis는 Clindamycin) / compromised renal = NSAIDs(Glucocorticoids는 muscle wasting·osteoporosis) / Metronidazole = 독성 혈중농도(기립성 저혈압은 알파차단제·삼환계 항우울제). [[GER:11]] [[GER:12]]
+A: 일치 — 2) ○: p.12 표 중추신경계 벤조다이아제핀 Diazepam · Triazolam "{r:운동실조, 안절부절함, 초조, 신경과민, 과진정}, 고용량 복용 시 심한 졸림 / 약물이상사례 위험(섬망, 낙상, 골절 등)". [[GER:12]]
+A: 일치 — 4) ○: p.12 표 H1 길항제 1세대 항히스타민제 Hydroxyzine · Diphenhydramine · Chlorpheniramine "{r:항콜린작용}(혼돈, 입마름, 변비 등) 높음, 노화에 따른 배출시간 지연, 수면제로 사용 시 내성 증가". [[GER:12]]
+A: 일치 — 3) ×: p.12 알파차단제(Doxazosin · Prazosin · Terazosin) "기립성 저혈압 위험 증가" · 3급 아민 삼환계 항우울제(Amitriptyline · Imipramine) "기립성 저혈압 유발" — Metronidazole은 p.11 Table 53-3 "Toxic plasma concentrations (those older than 70 years)"(JB 25판 해설의 '자료에 없음'과 다름). [[GER:11]] [[GER:12]]
+A: 일치 — 1) ×: p.11 Table 53-3 Opioid analgesics "Increased plasma half-life, respiratory depression"(Codeine 행 따로 없음 · 변비는 자료에 없음) / 설사 = Clindamycin "Diarrhea and colitis". [[GER:11]]
+A: 일치 — 5) ×: p.11 Glucocorticoids "Muscle wasting and osteoporosis with long-term therapy" · "Compromised renal and gastrointestinal function" = NSAIDs. [[GER:11]]
+M: 변형 대비: 설사·colitis 위험이 큰 약은? → Clindamycin / 출혈 문제가 커지는 항생제는? → Cephalosporins / 70세 넘으면 독성 혈중농도가 문제인 약은? → Metronidazole / 저혈당 위험 약은? → Insulin · Sulfonylureas / 근이완제를 노인에서 쓰기 어려운 까닭은? → 항콜린 부작용 / 벤조다이아제핀의 약물이상사례는? → 섬망 · 낙상 · 골절. [[GER:11]] [[GER:12]] [[GER:13]]
 N: 24년 1번(괄호 (24)) · JB 앞면 = 26판 2024년 칸 1번(가장 최신 판 · 답 '해설 참고') · 이전 출제 꼴 = 25판 2024년 칸 1번(답 '?') — 답 아래 📜 이전 답.
-@GR02 | v=part | lec=GER:36 | rel=GR12
-K: 정답: 2) Patent ductus arteriosus — JB 해설이 고른 답(자료 밖 근거: 흡연–cleft 연구는 많고 PDA는 연구가 일관되지 않음) · p.36 흡연 칸에는 1) 조산 · 3) 영아 돌발 사망 증후군 · 4) 발육저하만 있고 2)·5)는 둘 다 없음. [[GER:36]]
-K: 핵심 정리: 임신 중 흡연과 음주가 태아에게 미치는 영향(p.36) / 위험한 투여 시기 = 둘 다 {r:임신 기간 전부} / 직접·간접 흡연 = ① 자궁 내 발육저하 ② 조산 ③ 산후합병증 증가 ④ {r:영아 돌발사망 증후군} / 술 = ① {r:태아 알코올 증후군}(안면기형, 발육장애) ② 신경계 발달 장애. [[GER:36]]
-K: 구별: Patent ductus arteriosus는 {n:필기에서 임신 후반 ibuprofen 등 NSAIDs 쪽}(표 글 = 임신 말기 NSAIDs → 동맥관 조기 폐쇄 · p.26·39) / Cleft palate는 Table 3-6 Anticancer drugs·Cortisone·Diazepam(p.30) — 흡연 칸에 없음. [[GER:39]] [[GER:30]]
-A: 일치 — 1) 조산 · 3) 영아 돌발 사망 증후군 · 4) 발육저하 ×(영향 맞음): p.36 "직접·간접 흡연(Smoking) | 임신 기간 전부 | {r:자궁 내 발육저하, 조산, 산후합병증 증가, 영아 돌발사망 증후군}". [[GER:36]]
-A: 부분 일치 — 2) Patent ductus arteriosus · 5) Cleft: p.36 표에 둘 다 없음(JB 답 2)는 JB 해설의 외부 연구 근거). [[GER:36]]
-M: 변형 대비: 흡연의 영향이 아닌 것은? → 태아 알코올 증후군 · 신경계 발달 장애(음주 칸) / 음주의 영향이 아닌 것은? → 영아 돌발사망 증후군 · 조산(흡연 칸) / 흡연·음주가 위험한 시기는? → 임신 기간 전부 / 태아 알코올 증후군의 모습은? → 안면기형 · 발육장애 / 임신 말기 NSAIDs 장기 사용의 태아 영향은? → 동맥관 조기 폐쇄 · 폐동맥 고혈압(p.26). [[GER:36]] [[GER:26]]
+@GR02 | v=part | lec=GER:39 | rel=GR12
+K: 정답: 2) Patent ductus arteriosus — 조산·영아돌연사증후군·발육저하는 흡연 칸에 있고 PDA는 없다(JB 해설은 cleft와 비교한 연구 근거로 고름). [[GER:39]]
+K: 핵심 정리: 임신 중 흡연(임신 기간 전부)이 임부·태아·신생아에게 미치는 영향 / ① 자궁외 임신과 유산 위험 / ② 조기양막파열 · 융모양막염 · 전치태반 · 태반조기박리 · 임신고혈압 / ③ 태아의 자궁 내 발육저하 · 조산 · 사산 / ④ 심장기형 · 위장관기형 · 복벽개열증 · 항문폐쇄증 · 잠복고환과 연관 / ⑤ 영아돌연사증후군 위험 / ⑥ 자녀의 성장 이후 신장질환 · 고혈압 · 심장기능저하 · 호흡기 감염 · 천식 · 당뇨병 · 비만 · 인지 및 행동장애. [[GER:39]]
+K: 구별: 음주(임신 기간 전부) = 태아 알코올 스펙트럼 장애(안면 기형 · 중추신경계 이상 · 성장발육 제한) · 신경행동발달 이상 · 심장·골격·신장 선천 기형 · 사산·유아사망. [[GER:39]]
+K: ⚠ 함정: 26 흡연 칸엔 '심장기형'이 새로 있음 — PDA·cleft 글자는 없으니 JB 답 그대로. [[GER:39]]
+A: 일치 — 1) 조산 · 3) 영아 돌발 사망 증후군 · 4) 발육저하 ×(영향 맞음): p.39 "직접·간접 흡연(Smoking) | 임신 기간 전부 | 태아의 {r:자궁 내 발육저하, 조산}, 사산 · {r:영아돌연사증후군} 위험". [[GER:39]]
+A: 부분 일치 — 2) Patent ductus arteriosus · 5) Cleft: p.39 표에 둘 다 글자가 없음(JB 답 2)는 JB 해설의 외부 연구 근거). [[GER:39]]
+M: 변형 대비: 흡연의 영향이 아닌 것은? → 태아 알코올 스펙트럼 장애 · 신경행동발달 이상(음주 칸) / 음주의 영향이 아닌 것은? → 영아돌연사증후군 · 자궁외 임신(흡연 칸) / 흡연·음주가 위험한 시기는? → 임신 기간 전부 / 태아 알코올 스펙트럼 장애의 모습은? → 안면 기형 · 중추신경계 이상 · 성장발육 제한 / 임신 말기 NSAIDs 장기 사용의 태아 영향은? → 동맥관 조기 폐쇄 · 폐동맥 고혈압. [[GER:39]] [[GER:22]]
 N: 24년 2번(괄호 (24)) · JB 앞면 = 26판 2024년 칸 2번 · 같은 표를 21년 {jb:GR12} 4)·5)가 보기로 씀.
-@GR03 | v=ok | lec=GER:43 | rel=GR18
-K: 정답: Prednisone — p.43 표 Risk 칸 "동물실험에서 기형발생 작용이 보고되어 있으며 태아의 성장지체, {r:구순구개열}의 위험 등의 증가". [[GER:43]]
-K: 핵심 정리: 임신 중 구개열(cleft) 위험이 적힌 약(두 표) / p.30 Table 3-6 {r:Cleft palate} = Anticancer drugs(1st) · {r:Cortisone}(1st) · {r:Diazepam}(1st — 호흡억제는 Term) / p.43 임신·수유 표 = {r:Prednisone}(C · 2등급 · Avoid — 신생아 부신부전증 · 동물실험 기형발생 · 태아 성장지체 · 구순구개열 위험 증가 · 태아 뇌성장·발달 영향) · Diazepam(D/X · 2등급 · Avoid — Possible risk for oral clefts with prolonged exposure · neural tube defect · floppy infant syndrome) / {n:Glucocorticoids를 1st trimester에 주면 cleft가 생길 수 있음}. [[GER:30]] [[GER:43]]
-K: 구별: 같은 Table 3-6의 다른 기형 = Thalidomide Phocomelia · Tetracyclines tooth discoloration·micromelia·syndactyly · Chloramphenicol Gray syndrome — 구개열 아님 / p.43 Nitrous oxide = 구개열 글 없음. [[GER:30]] [[GER:43]]
-K: ⚠ 함정: 구개열 약을 '모두' 고르면 Diazepam도 — 호흡억제·floppy infant만 떠올리면 빠뜨림. [[GER:43]]
-A: 일치 — 정답 요지 "Prednisone": p.43 Prednisone "임신 중에 글루코코르티코이드를 투여한 모체에서 태어난 신생아의 경우 부신부전증을 일으킬 수 있음. 동물실험에서 기형발생 작용이 보고되어 있으며 태아의 성장지체, {r:구순구개열}의 위험 등의 증가, 태아의 뇌성장 및 발달에도 영향을 줄 수 있음". [[GER:43]]
-A: 보강 — p.30 Table 3-6 "Cortisone | {r:Cleft palate} | 1st" · "Diazepam | Cleft palate, respiratory depression | 1st · Term"(필기 "Glucocorticoids를 1st trimester에 주면 cleft가 생길 수 있고"). [[GER:30]]
-M: 변형 대비: 구개열 위험 약을 모두 고르면? → prednisone · diazepam(p.43 표) · Table 3-6이면 Cortisone · Anticancer drugs도 / 분만 직전 diazepam의 태아 영향은? → 호흡억제(Term) / Prednisone 투여 모체의 신생아 문제는? → 부신부전증 / 분만 중 diazepam 정맥 주입 시는? → sleeping baby / 같은 쪽 Nitrous oxide의 사용 조건은? → 2nd·3rd trimester · 30분 미만 · 산소 >50% 확보(임부금기 빈칸). [[GER:30]] [[GER:43]]
+@GR03 | v=ok | lec=GER:37 | rel=GR18
+K: 정답: Prednisone — 표에 '동물실험에서 기형발생 작용 … 구순구개열의 위험 등의 증가'가 적힌 약. [[GER:37]]
+K: 핵심 정리: Prednisone(2등급) 임부-수유부 정보 3 / ① 글루코코르티코이드를 투여한 모체에서 태어난 신생아 = {r:부신부전증} / ② 동물실험 기형발생 → 태아의 성장지체 · {r:구순구개열} 위험 증가 · 뇌성장·발달 영향 / ③ 모유로 이행 → 투여 중 수유 중단. [[GER:37]]
+K: 같이 외울 것: Table 3-6 Cleft palate = Cortisone(1ST) · Diazepam(1ST · TERM) · Anticancer drugs(1ST). [[GER:27]]
+K: ⚠ 함정: '모두 고르기' 꼴({jb:GR18})은 diazepam까지 답. [[GER:37]]
+A: 일치 — 정답 요지 "Prednisone": p.37 Prednisone "임신 중에 글루코코르티코이드를 투여한 모체에서 태어난 신생아의 경우 부신부전증을 일으킬 수 있음 / 동물실험에서 기형발생 작용이 보고되어 있으며 태아의 성장지체, {r:구순구개열}의 위험 등의 증가, 태아의 뇌성장 및 발달에도 영향을 줄 수 있음". [[GER:37]]
+A: 보강 — p.27 Table 3-6 "Cortisone | {r:Cleft palate} | 1ST" · "Diazepam | Cleft palate, respiratory depression | 1ST · TERM" · 26 필기 "cortisone : 1st trimester에 기형유발 위험". [[GER:27]]
+M: 변형 대비: 구개열 위험 약을 모두 고르면? → prednisone · diazepam(Table 3-6이면 Cortisone · Anticancer drugs도) / Prednisone 투여 모체의 신생아 문제는? → 부신부전증 / Cortisone이 가장 위험한 시기는? → 1st trimester / 분만 중 diazepam 정맥 주입 시는? → sleeping baby / 같은 표 Nitrous oxide의 사용 조건은? → 2nd and 3rd trimesters · 30분 미만 · 산소 >50%. [[GER:27]] [[GER:37]]
 N: 24·23·22·21년 같은 문제(24,23,22 괄호 · 21년 5번) · JB 앞면 = 26판 2025년 칸 5-1번(가장 최신 판) · 이전 판 답 같음 — 답 아래 📜 이전 답 · 같은 해 5번 = {jb:GR18}(별개).
-@GR04 | v=ok | lec=GER:39 | rel=GR13,GR17
-K: 정답: acetaminophen — p.39 표 FDA B · 임부금기 칸 빈칸 · 수유 Yes · {n:가장 안전하고 임신/수유 중에 모두 사용 가능} · 다른 약은 출혈 시간 연장·항응고 작용·자궁 수축 억제(분만시간 연장·지연). [[GER:39]]
-K: 핵심 정리: 임신·수유 중 진통제(p.39-40) / Acetaminophen = B · 임부금기 {r:빈칸} · 수유 Yes / Aspirin = C/D3 · 2등급 · avoid in {r:3rd trimester} · 수유 Avoid / Ibuprofen·Flurbiprofen = B · 2등급 · avoid in 2nd half · 수유 Yes / Diflunisal·Etodolac·Mefenamic acid = C/D3 · 2등급 · Use with caution · 수유 No / Naproxen = B/D3 · 2등급 · avoid in 2nd half · 수유 Yes / 임신 3기 프로스타글란딘 합성 저해제 → {r:동맥관 조기 폐쇄}·폐고혈압 · 양수과소증 · 출혈 시간 연장 · 분만 연장·지연 / Opioids = 모두 2등급(Codeine C/D* 등) · 신생아 호흡억제·금단증상. [[GER:39]] [[GER:40]]
-K: 같이 외울 것: D3 = 3rd trimester에 투여하면 D · D* = 장기간·고용량이면 D / 표 아래 주 = Ibuprofen·Flurbiprofen·Diflunisal·Etodolac·Mefenamic acid·Naproxen 모두 임부 안전성 미확립 · 임신 말기 투여 시 태아 {r:동맥관조기폐쇄} 가능성 · Aspirin = 태자의 동맥관 수축 보고 / 마약성 진통제 = 조산이 예상되면 사용 금기. [[GER:39]] [[GER:40]]
-K: ⚠ 함정: FDA B인 Ibuprofen·Flurbiprofen과 B/D3인 Naproxen도 임부금기 2등급 · 임신 후반 피함 — 'B = 안전'으로 고르면 틀림. [[GER:39]]
-A: 일치 — 정답 요지 "acetaminophen": p.39 "Acetaminophen | B | (임부금기 빈칸) | Breast-feeding Yes" · 필기 "통증 조절을 위한 약제들을 보면 아세트아미노펜이 가장 안전하고, 임신/수유 중에 모두 사용 가능하다". [[GER:39]]
-A: 일치 — JB 해설 "다른 약물들은 출혈 시간 연장, 항응고 작용, 자궁 수축 억제로 인한 분만시간 연장/지연": p.39 "임신 말기에는 산모와 아이에서 {r:출혈 시간 연장, 항응고 작용(저용량), 자궁 수축이 억제되어 분만시간 연장 또는 지연} 가능". [[GER:39]]
-M: 변형 대비: 임신·수유 모두 쓸 수 있는 진통제는? → Acetaminophen / 3rd trimester에 피하는 NSAID는? → Aspirin(Ibuprofen·Naproxen은 2nd half) / 수유 중 No인 NSAID는? → Diflunisal · Etodolac · Mefenamic acid(Aspirin은 Avoid) / 임신 말기 NSAIDs의 태아 위험은? → 동맥관 조기 폐쇄 · 폐고혈압 · 양수과소증 / 마약성 진통제의 신생아 위험은? → 호흡억제 · 마약 의존성·금단증상. [[GER:39]] [[GER:40]]
+@GR04 | v=ok | lec=GER:33 | rel=GR13,GR17
+K: 정답: acetaminophen — NSAIDs 표에서 임부금기 칸이 빈 유일한 진통제이고 임신 중 더 적절한 진통제로 소개된다. [[GER:33]] [[GER:31]]
+K: 핵심 정리: 임신 중 진통제 / Acetaminophen = 임부금기 빈칸 · "Acetaminophen is considered a more appropriate analgesic during pregnancy" / Aspirin · Ibuprofen · Naproxen = 2등급 · 착상 시기 유산 증가 · 임신 20주 이후 양수과소증 · 동맥관 조기폐쇄 · 신생아 고혈압 · 임신 말기 난산 · 분만지연 · 수유부 투여하지 않음 / Codeine · Oxycodone · Tramadol = 2등급 · 임신 말기 고용량 신생아 호흡억제 · 장기 투여 금단증상 · 분만 시 투여하지 말 것. [[GER:31]] [[GER:33]] [[GER:34]]
+K: 같이 외울 것: NSAIDs = early pregnancy(miscarriage · malformations) · 3rd trimester(premature closure of the fetal ductus arteriosus · oligohydramnios)에 쓰지 않음 · 모체 이득 > 태아 위험일 때만. [[GER:31]]
+K: ⚠ 함정: 임신 말기에 opioid도 안전하지 않음 — 분만 시 투여하지 말 것. [[GER:34]]
+A: 일치 — 정답 요지 "acetaminophen": p.33 "Acetaminophen | (임부금기 빈칸) | (빈칸)" · 26 필기 "acetaminophen : 임신, 수유 중에도 안전하게 쓸 수 있는 약입니다." / p.31 "{r:Acetaminophen is considered a more appropriate analgesic during pregnancy}". [[GER:33]] [[GER:31]]
+A: 일치 — JB 해설 "다른 약물들은 출혈시간 연장, 항응고 작용, 자궁수축 억제로 인한 분만시간 연장/지연": p.33 NSAIDs "임신 말기 투여시 동물실험에서 {r:난산발생빈도 증가, 분만지연}, 태아 생존율 감소 보고" · "임신 20주 이후 사용 시 … 양수과소증과 태아의 동맥관 조기폐쇄" / 출혈시간 연장·항응고 작용 글은 25 자료 표. [[GER:33]] [[GER5:39]]
+M: 변형 대비: 임신·수유 중 안전하게 쓰는 진통제는? → Acetaminophen / NSAIDs를 쓰지 말아야 할 시기는? → early pregnancy · 3rd trimester / 임신 20주 이후 NSAIDs의 태아 위험은? → 신장손상 → 양수과소증 · 동맥관 조기폐쇄 · 신생아 고혈압 / 수유부에 NSAIDs를 쓰지 않는 까닭은? → 모유 이행 → 신생아 Prostaglandin 합성 억제 / Opioid를 분만 직전 쓰면? → 신생아 호흡억제. [[GER:31]] [[GER:33]] [[GER:34]]
 N: 24·23·22년 같은 문제(괄호 (24,22) · 23년은 보기 12개 · '태아에게 안전하고' 덧붙음) · JB 앞면 = 26판 2024년 칸 4번(가장 최신 판 · 해설 새로 씀) · 이전 판 답 '아세트아미노펜' — 답 아래 📜 이전 답.
 @GR05 | v=ok | lec=GER:4 | rel=GR10
-K: 정답: 2) 체지방비율 — Body fat/body weight ↑↑ · 1) 간혈류량 ↓↓ · 3) 혈장량 ↓ · 4) 사구체여과율 ↓↓ · 5) 혈중 알부민 농도 ↓. [[GER:4]]
-K: 핵심 정리: Table 48-1 70세 노인 vs 30세 성인의 생리 기능·조직 분포(p.4 — 20행) / 증가 3 = ① {r:Body fat/body weight ↑↑} ② Diastolic blood pressure ↑ ③ Peripheral resistance ↑↑ / 나머지 17은 모두 감소 — ↓↓↓(50% 이상) 2 = {r:Renal plasma flow} · Oxygen uptake during exercise / ↓↓(25~49%) 6 = Brain weight · Cardiac output · Total kidney glomeruli · Glomerular filtration rate · Hepatic blood flow · Pulmonary vital capacity / ↓(15~24%) 9 = 다음 줄. [[GER:4]]
-K: 같이 외울 것: ↓(15~24%) 9 = Lean body weight · Brain blood flow · Nerve conduction velocity · Basal metabolic rate · Total body water · Hepatic weight · Hepatic weight/body weight · Plasma volume · Plasma albumin concentration / ↑ = 25%까지 · ↑↑ = 25% 넘음. [[GER:4]]
-K: ⚠ 함정: Gastric emptying은 표에 없음 — p.6 흡수의 '위장 배출시간 지연'(늘어나는 지표 아님) / 제지방체중(Lean body weight)은 ↓ — 체지방 비율(↑↑)과 맞바꾸는 말 / 혈압은 이완기(Diastolic)만 ↑. [[GER:4]] [[GER:6]]
+K: 정답: 2) 체지방비율 — Table 48-1에서 Body fat/body weight만 ↑↑, 나머지 보기는 모두 ↓. [[GER:4]]
+K: 핵심 정리: Table 48-1(70세 vs 30세) / ↑ 3 = Body fat/body weight ↑↑ · Diastolic blood pressure ↑ · Peripheral resistance ↑↑ / ↓ = Lean body weight · Brain weight · Brain blood flow · Nerve conduction velocity · Cardiac output · Total kidney glomeruli · GFR · Renal plasma flow(↓↓↓) · Hepatic blood flow · Hepatic weight · Hepatic weight/body weight. [[GER:4]]
+K: 같이 외울 것: 나머지 ↓ = Pulmonary vital capacity · Oxygen uptake during exercise(↓↓↓) · Basal metabolic rate · Plasma volume · Total body water · Plasma albumin concentration / 화살표 = ↓ 15~24% · ↓↓ 25~49% · ↓↓↓ 50% 이상 · ↑ 25%까지 · ↑↑ 25% 넘음. [[GER:4]]
+K: ⚠ 함정: 혈장량·혈중 알부민 농도도 노인에서 감소(분홍 상자). [[GER:4]]
 A: 일치 — 2) ○: p.4 표 "Body fat/body weight {r:↑↑}"(↑↑ = increase greater than 25%). [[GER:4]]
 A: 일치 — 1) 간혈류량 · 3) 혈장량 · 4) 사구체여과율 · 5) 혈중 알부민 농도 ×: p.4 "Hepatic blood flow ↓↓ · Plasma volume ↓ · Glomerular filtration rate ↓↓ · Plasma albumin concentration ↓". [[GER:4]]
-M: 변형 대비: 노인에서 증가하는 지표는? → 체지방 비율 · 이완기 혈압 · 말초 저항 / 50% 이상 줄어드는(↓↓↓) 것은? → Renal plasma flow · Oxygen uptake during exercise / 체지방 증가가 약에 주는 영향은? → 지용성 약 지방 격리 증가 · Vd 증가(diazepam) / 알부민 감소의 영향은? → 알부민 결합 약의 효과·상호작용 증가(warfarin 유해반응↑) / 만 85세 creatinine clearance는? → 만 25세의 {r:50% 정도}. [[GER:4]] [[GER:5]] [[GER:7]] [[GER:9]]
+M: 변형 대비: 노인에서 증가하는 지표는? → 체지방비율 · 이완기 혈압 · 말초 저항 / 50% 이상 줄어드는(↓↓↓) 것은? → Renal plasma flow · Oxygen uptake during exercise / 체지방 증가·체수분 감소가 약에 주는 영향은? → 지용성 약물 분포용적 증가 · 수용성 약물 분포용적 감소 / 알부민 감소의 영향은? → 단백질 결합 약물 비율 감소(warfarin 유해반응 증가). [[GER:4]] [[GER:6]]
+M: 같은 단원(p.6): 지방조직에 축적되는 지용성 약물은 노인에서 조직내 잔류기간이 증가한다. [[GER:6]]
 N: 25·23년 같은 문제(괄호 (25,23)) · JB 앞면 = 26판 2025년 칸 1번(가장 최신 판 · 해설 그림) · 21년 {jb:GR10}은 보기가 다름(별개).
-@GR06 | v=ok | lec=GER:19
-K: 정답: 노인(특히 인지장애)에게 항콜린 유해작용은 {r:potentially hazardous} — 유해작용 = 급성 뇌병증(섬망·혼돈) · 낙상 · 요저류 · 변비 · 기존 인지·기능·행동 결손 악화(특히 치매). [[GER:19]]
-K: 핵심 정리: 항콜린 약물의 노인 유해작용(p.19) / 위험한 이유 3 = ① {r:polypharmacy}가 흔함 ② 흔한 약 대부분이 약한 항콜린 활성 ③ {r:central cholinergic hypofunction}(노화)·dysfunction(치매) → cholinergic blockade에 극도로 민감 / 유해작용 5 = ① {r:acute encephalopathy}(delirium, confusional state) ② falls ③ urinary retention ④ constipation ⑤ 기존 cognitive·functional·behavioral deficits의 악화(특히 dementia) / over-the-counter 약 다수도 항콜린 작용 — Diphenhydramine(수면제로도 씀) → confusion · cognitive dysfunction. [[GER:19]]
-K: 같이 외울 것: 항콜린작용 높은 약(p.17-18 노랑) = 1세대 항히스타민제(Hydroxyzine·Diphenhydramine·Chlorpheniramine) · 진경제(Belladonna alkaloids·Dicyclomine) · 3급 아민 삼환계 항우울제(Amitriptyline·Imipramine) · 골격근이완제(Cyclobenzaprine·Methocarbamol). [[GER:17]] [[GER:18]]
-A: 일치 — 정답 요지 "Drug-related anticholinergic adverse effects are potentially hazardous to elderly patients, especially those with cognitive impairment": p.19 첫 줄 "{r:Drug-related anticholinergic adverse effects are potentially hazardous to elderly patients, especially those with cognitive impairment}". [[GER:19]]
-A: 일치 — 정답 요지 "acute encephalopathy(delirium, confusional state), falls, urinary retention, constipation and exacerbation and decompensation of underlying cognitive, functional and behavioral deficits": p.19 "Adverse effects from anticholinergic drugs in the elderly may include: {r:acute encephalopathy} (delirium, confusional state), {r:falls}, {r:urinary retention}, {r:constipation}, and exacerbation and decompensation of underlying cognitive, functional, and behavioral deficits (particularly in patients with dementia)". [[GER:19]]
-A: 보강 — p.19 "Additive anticholinergic effects … because: ① polypharmacy is a common practice ② many common drugs possess at least a small measure of anticholinergic activity ③ the elderly, and especially cognitively impaired, are exquisitely sensitive to cholinergic blockade due to central cholinergic hypofunction" · Diphenhydramine = 항콜린 작용 + 수면제로도 사용 → 혼돈·인지 저하. [[GER:19]]
-M: 변형 대비: 항콜린 유해작용을 4가지 이상 쓰면? → acute encephalopathy(delirium) · falls · urinary retention · constipation · 인지·기능·행동 결손 악화 / 노인이 차단에 민감한 기전은? → central cholinergic hypofunction(치매는 dysfunction) / 항콜린 성질이 있으면서 수면제로 쓰이는 항히스타민은? → Diphenhydramine / 항콜린 효과가 겹치는 까닭은? → polypharmacy · 흔한 약 대부분에 약한 항콜린 활성 / 처방약 말고도 항콜린 작용이 있는 것은? → many over-the-counter medications. [[GER:19]]
+@GR06 | v=ok | lec=GER:14
+K: 정답: 항콜린 유해작용은 노인, 특히 인지장애 노인에게 잠재적으로 위험하다 — 유해작용 = acute encephalopathy(delirium, confusional state) · falls · urinary retention · constipation · 인지·기능·행동 결손의 악화. [[GER:14]]
+K: 핵심 정리: Additive anticholinergic effects가 위험한 이유 3 / ① polypharmacy is a common practice in the geriatric population / ② many common drugs possess at least a small measure of anticholinergic activity / ③ the elderly, and especially cognitively impaired, are exquisitely sensitive to cholinergic blockade(central cholinergic hypofunction · dysfunction in aging and dementia). [[GER:14]]
+K: 같이 외울 것: many over-the-counter medications = 항콜린 작용 · Diphenhydramine = 항콜린 성질 항히스타민제 · hypnotic으로도 씀 → confusion · cognitive dysfunction. [[GER:14]]
+A: 일치 — 정답 요지 "Drug-related anticholinergic adverse effects are potentially hazardous to elderly patients, especially those with cognitive impairment": p.14 첫 줄 "{r:Drug-related anticholinergic adverse effects are potentially hazardous to elderly patients, especially those with cognitive impairment}". [[GER:14]]
+A: 일치 — 정답 요지 "acute encephalopathy(delirium, confusional state), falls, urinary retention, constipation and exacerbation and decompensation of underlying cognitive, functional and behavioral deficits": p.14 "Adverse effects from anticholinergic drugs in the elderly may include: {r:acute encephalopathy} (delirium, confusional state), falls, urinary retention, constipation, and exacerbation and decompensation of underlying cognitive, functional, and behavioral deficits (particularly in patients with dementia)". [[GER:14]]
+A: 보강 — p.14 "Additive anticholinergic effects … because: ① polypharmacy is a common practice ② many common drugs possess at least a small measure of anticholinergic activity ③ the elderly, and especially cognitively impaired, are exquisitely sensitive to cholinergic blockade due to central cholinergic hypofunction and dysfunction in aging and dementia, respectively". [[GER:14]]
+M: 변형 대비: 항콜린 유해작용을 4가지 이상 쓰면? → acute encephalopathy(delirium) · falls · urinary retention · constipation · 인지·기능·행동 결손 악화 / 노인이 차단에 민감한 기전은? → central cholinergic hypofunction(치매는 dysfunction) / 항콜린 성질이 있으면서 수면제로 쓰이는 항히스타민은? → Diphenhydramine / 항콜린 부작용으로 노인에서 쓰기 어려운 약은? → 대부분의 근이완제(Cyclobenzaprine · Methocarbamol). [[GER:14]] [[GER:13]]
+M: 같은 단원(p.12): 항콜린작용이 높은 약은 1세대 항히스타민제 · 진경제 · 3급 아민 삼환계 항우울제이고, 삼환계 항우울제는 기립성 저혈압도 유발한다. [[GER:12]]
 N: 25·23년 같은 문제(괄호 (25,23)) · JB 앞면 = 26판 2025년 칸 6번(가장 최신 판) · 이전 출제 꼴 = 25판 2023년 칸 2번(문장 짧음) — 답 같음.
-@GR07 | v=ok | lec=GER:10 | rel=GR11,GR15
-K: 정답: 5) diazepam — Benzodiazepines = 노인에서 감수성 Increased(CNS 억제제) · 1) isoproterenol · 2) tolbutamide · 3) furosemide = Decreased · 4) propranolol은 표에 없음. [[GER:10]]
-K: 핵심 정리: 노인의 약력학적(PD) 감수성 변화 표(p.10 — 8행) / 감수성 증가(Increased) 5 = ① Barbiturates ② {r:Benzodiazepines} ③ Morphine ④ Pentazocine ⑤ Anticoagulants — 벤조다이아제핀계를 포함한 중추신경계 억제 약물에 대한 감수성 증가 / 감수성 감소(Decreased) 3 = ① {r:Isoproterenol} ② Tolbutamide ③ Furosemide — β-아드레날린 수용체 발현 감소 → β-아드레날린 수용체 작용제의 치료 효능 감소 / 항상성 유지 기전 약화 = Baroreceptor sensitivity 감소 → 항고혈압약 복용 환자에서 {r:기립성 저혈압} 빈도 증가. [[GER:10]]
-K: ⚠ 함정: 같은 표에서 방향만 맞바꿈 — Diazepam(Benzodiazepines)·Morphine = 노인에서 감수성 증가 vs Isoproterenol·Tolbutamide·Furosemide = 감소 / Propranolol·Codeine·Ibuprofen·Diphenhydramine은 이 표에 없음. [[GER:10]]
-A: 일치 — 5) ○: p.10 표 "{r:Benzodiazepines | Increased}" · "노인에서 벤조다이아제핀계를 포함한 중추신경계 억제 약물에 대한 감수성 증가". [[GER:10]]
-A: 일치 — 1)·2)·3) ×: p.10 표 "Isoproterenol | Decreased · Tolbutamide | Decreased · Furosemide | Decreased". 4) propranolol: p.10 표에 없음. [[GER:10]]
-M: 변형 대비: 노인에서 감수성이 떨어지는 약은? → Isoproterenol · Tolbutamide · Furosemide / 감수성이 증가하는 약은? → Barbiturates · Benzodiazepines · Morphine · Pentazocine · Anticoagulants / β 작용제 효능이 줄어드는 까닭은? → β-아드레날린 수용체 발현 감소 / 항고혈압약 복용 노인에서 빈도가 느는 것은? → 기립성 저혈압(Baroreceptor sensitivity 감소) / CNS depressant 시작 용량은? → 일반 성인 용량의 {r:1/3~1/2}. [[GER:10]] [[GER:12]]
-M: 25 필기(p.10): "알아야 할 것: CNS depressant의 약물 sensitivity가 증가한다! 일반 성인 용량의 1/3 내지는 1/2 로 치료를 시작할 것!" [[GER:10]]
+@GR07 | v=ok | lec=GER:8 | rel=GR11,GR15
+K: 정답: 5) diazepam — 벤조다이아제핀계를 포함한 중추신경계 억제 약물은 노인에서 감수성이 증가한다. [[GER:8]]
+K: 핵심 정리: 노인의 약력학적(PD) 특성 / 감수성 감소 = 수용체 발현 감소(β-아드레날린 수용체 → β 작용 약물 효능 감소) / 감수성 증가 = 벤조다이아제핀계 포함 중추신경계 억제 약물 / 항상성 유지 기전 약화 = Baroreceptor sensitivity 감소 → 기립성 저혈압 빈도 증가. [[GER:8]]
+K: 같이 외울 것: 노인은 진정효과에 대한 감수성이 증가 → 마약성진통제 · 항불안제 · 진정수면제 · 전신마취제 용량 감소. [[GER:10]]
+K: ⚠ 함정: 1) Isoproterenol은 감수성이 떨어지는 쪽({jb:GR15}). [[GER:8]]
+A: 일치 — 5) ○: p.8 "{r:벤조다이아제핀계} 약물을 포함하여 중추신경계를 억제하는 약물에 대한 감수성은 증가". [[GER:8]]
+A: 부분 일치 — 1)·2)·3) ×: 26 자료 p.8엔 약 이름 없음 · 25 자료 감수성 표 "Isoproterenol | Decreased · Tolbutamide | Decreased · Furosemide | Decreased" / 4) propranolol: 표에 없음. [[GER:8]] [[GER5:10]]
+M: 변형 대비: 노인에서 감수성이 떨어지는 약물군은? → β-아드레날린 수용체 작용 약물 / 감수성이 증가하는 약물군은? → 벤조다이아제핀계 포함 중추신경계 억제 약물 / 항고혈압약 복용 노인에서 빈도가 느는 것은? → 기립성 저혈압 / β 작용 약물 효능이 줄어드는 까닭은? → β-아드레날린 수용체 발현 감소 / 혈당 항상성 약화의 결과는? → {n:인슐린 등의 작용 약화 → hyperglycemia 위험}. [[GER:8]]
 N: 22년 1번(복원답안 5) · 해설 '복원 미비') · JB 앞면 = 가장 최신 판 사본 — 답 5)(복원답안).
-@GR08 | v=part | lec=GER:17 | rel=GR01,GR09
-K: 정답: 해설 참고(복원 미비 — 보기·번호 미상) — 노인에서 유해작용이 증가하는 약물 ↔ 유해작용 짝은 p.16 Table 53-3 · p.17-18 표에서 판정. [[GER:16]] [[GER:17]] [[GER:18]]
-K: 핵심 정리: 노인에서 주의가 필요한 약물 ↔ 유해반응(p.16 Table 53-3 7행 · p.17-18 표 11행) / Table 53-3 = Clindamycin {r:Diarrhea and colitis} · Metronidazole 독성 혈중농도(>70세) · Cephalosporins 응고 장애·출혈 · NSAIDs Compromised renal·GI function · Opioid analgesics 반감기 증가·호흡억제 · Glucocorticoids Muscle wasting·osteoporosis · Benzodiazepines Impaired memory·psychomotor 저하 / p.17-18 표 = 항콜린작용 높음 4계열 · {r:기립성 저혈압}(알파차단제·삼환계 항우울제) · 칼슘통로차단제 · 벤조다이아제핀·Zolpidem · 에스트로겐·혈당강하제 · NSAIDs·근이완제. [[GER:16]] [[GER:17]] [[GER:18]]
-K: 같이 외울 것: 항콜린작용 높음 = 1세대 항히스타민제(Hydroxyzine·{r:Diphenhydramine}·Chlorpheniramine) · 진경제 · 3급 아민 삼환계 항우울제 · 골격근이완제 / 벤조다이아제핀(Diazepam·Triazolam) = 운동실조·안절부절함·초조·신경과민·과진정·고용량 심한 졸림 / Zolpidem = 섬망·낙상·골절 / Nifedipine(속방) = 저혈압·심근허혈 / 에스트로겐 = 발암가능성 / Insulin·Sulfonylureas = 저혈당 / 비선택적 NSAIDs = 위장관 출혈·소화성 궤양. [[GER:17]] [[GER:18]]
-K: ⚠ 함정: Opioid(codeine) = 반감기 증가·호흡억제(설사·colitis는 Clindamycin) / compromised renal = NSAIDs(Glucocorticoids는 muscle wasting·osteoporosis) / Metronidazole = 독성 혈중농도(기립성 저혈압은 알파차단제·삼환계 항우울제). [[GER:16]] [[GER:17]]
-A: 부분 일치 — 정답 요지 "해설 참고": 보기가 복원되지 않아 번호 판정 불가 — JB 해설 그림이 가리키는 p.17-18 표의 약물–주의사항 짝으로 대조. [[GER:17]] [[GER:18]]
-A: 보강 — p.16 Table 53-3 "Clindamycin | {r:Diarrhea and colitis} · NSAIDs | Compromised renal and gastrointestinal function · Opioid analgesics | Increased plasma half-life, respiratory depression · Glucocorticoids | Muscle wasting and osteoporosis · Benzodiazepines | Impaired memory and decrements in psychomotor performance". [[GER:16]]
-A: 보강 — p.17-18 "알파차단제 · 삼환계 항우울제 = 기립성 저혈압 · Zolpidem = 섬망·낙상·골절 · Insulin · Sulfonylureas = 저혈당 위험 증가 · 에스트로겐 = 발암가능성 · 근이완제 = 항콜린 부작용". [[GER:17]] [[GER:18]]
-M: 변형 대비: 설사·colitis 위험이 큰 약은? → Clindamycin / 출혈 위험이 커지는 항생제는? → Cephalosporins(Cefoprazone · cefamandol · cefotetan 등) / Zolpidem의 주의점은? → BDZ와 유사한 이상사례(섬망·낙상·골절) · 장기간 사용을 피할 것(> 90days) / 저혈당 위험 약은? → Insulin · Sulfonylureas / 근이완제를 노인에서 쓰기 어려운 까닭은? → 항콜린 부작용 / Benzodiazepines의 노인 위험은? → Impaired memory · psychomotor performance 저하(섬망·unsteady gate). [[GER:16]] [[GER:17]] [[GER:18]]
+@GR08 | v=part | lec=GER:12 | rel=GR01,GR09
+K: 정답: 해설참고(복원 미비) — 노인에서 유해작용이 증가하는 약물–유해작용 짝은 Table 53-3과 '노인에서 주의가 필요한 약물의 예' 표 두 장에서 고른다. [[GER:11]] [[GER:12]] [[GER:13]]
+K: 핵심 정리: 노인에서 주의가 필요한 약물의 예 / 1세대 항히스타민제 = 항콜린작용 · 배출시간 지연 · 수면제 내성 / 진경제 = 항콜린작용 · 효과 불확실 / 알파차단제 = 기립성 저혈압 / Nifedipine(서방형 아님) = 저혈압 · 심근허혈 / 3급 아민 삼환계 항우울제 = 항콜린작용 · 기립성 저혈압 / 벤조다이아제핀 = 운동실조 · 과진정 · 섬망 · 낙상 · 골절 / 에스트로겐 = 발암가능성 / 혈당강하제 = 저혈당 / 비선택적 NSAIDs = 위장관 출혈 · 소화성 궤양 / 골격근이완제 = 항콜린 부작용. [[GER:12]] [[GER:13]]
+K: 같이 외울 것: Table 53-3 = Clindamycin 설사·colitis · Metronidazole 독성 혈중농도 · Cephalosporins 출혈 · NSAIDs 신장·위장관 · Opioid 호흡억제 · Glucocorticoids 골다공증 · Benzodiazepines 기억·정신운동 저하. [[GER:11]]
+A: 부분 일치 — 정답 요지 "해설참고": 보기가 복원되지 않아 번호 판정 불가 — JB 해설 그림이 가리키는 '노인에서 주의가 필요한 약물의 예' 표 두 장의 약물–주의사항 짝으로 대조. [[GER:12]] [[GER:13]]
+A: 보강 — p.11 Table 53-3 "Clindamycin | {r:Diarrhea and colitis} · NSAIDs | Compromised renal and gastrointestinal function · Opioid analgesics | Increased plasma half-life, respiratory depression · Glucocorticoids | Muscle wasting and osteoporosis · Benzodiazepines | Impaired memory and decrements in psychomotor performance". [[GER:11]]
+A: 보강 — p.12-13 "알파차단제 · 삼환계 항우울제 = 기립성 저혈압 · 벤조다이아제핀 = 약물이상사례 위험(섬망, 낙상, 골절 등) · Insulin · Sulfonylureas = 저혈당 위험 증가 · 에스트로겐 = 발암가능성 · 근이완제 = 항콜린 부작용". [[GER:12]] [[GER:13]]
+M: 변형 대비: 노인에서 저혈당 위험이 커지는 약은? → Insulin · Sulfonylureas / 기립성 저혈압 위험 약은? → 알파차단제(Doxazosin · Prazosin · Terazosin) · 3급 아민 삼환계 항우울제 / 노인에서 섬망·낙상·골절 위험이 있는 약은? → 벤조다이아제핀(Diazepam · Triazolam) / NSAIDs 고위험환자군은? → >75세 · 부신피질스테로이드 · 항응고제 · 항혈소판제 투여환자. [[GER:12]] [[GER:13]]
 N: 22년 2번(답 해설참고 · 복원 미비 · 해설 그림 2장) — 25판 해설의 같은 문항.
-@GR09 | v=ok | lec=GER:18 | rel=GR01,GR08
-K: 정답: {r:위장관 출혈, 소화성 궤양 위험 증가} — 노인에서 비선택적 NSAIDs(Aspirin > 325 mg/d · Ibuprofen · Mefenamic acid)의 주의사항 칸 그대로. [[GER:18]]
-K: 핵심 정리: 노인에서 NSAIDs 주의(p.18 · p.16) / 비선택적 비스테로이드성 항염제 = Aspirin > 325 mg/d · {r:Ibuprofen} · Mefenamic acid → {r:위장관 출혈, 소화성 궤양 위험 증가} / 고위험환자군 = {r:>75세} · 경구 또는 비경구 부신피질스테로이드 · 항응고제 · 항혈소판제제 투여환자 / Table 53-3 NSAIDs = Compromised renal and gastrointestinal function → GI bleeding · peptic ulcer 위험 증가 · hypertensive effect({n:NSAID의 속쓰림 증상이 노인에서 더 크고, 오래 처방하면 kidney 부작용으로 혈압을 높일 수 있음}). [[GER:18]] [[GER:16]]
-K: 같이 외울 것: 같은 표(p.18) 다른 행 — 에스트로겐제제 = 발암가능성(유방암, 자궁내막) 증가 · 심장·인지보호효과 부족 / Insulin·Sulfonylureas = 저혈당 위험 증가 / 골격근이완제(Cyclobenzaprine·Methocarbamol) = 항콜린 부작용으로 사용 곤란. [[GER:18]]
-K: ⚠ 함정: renal·GI = NSAIDs vs Glucocorticoids = muscle wasting·osteoporosis — renal·GI를 스테로이드에 붙이면 틀림. [[GER:16]]
-A: 일치 — 정답 요지 "위장관 출혈, 소화성 궤양 위험 증가": p.18 비선택적 비스테로이드성 항염제(통증) Aspirin > 325 mg/d · {r:Ibuprofen} · Mefenamic acid "{r:위장관 출혈, 소화성 궤양 위험 증가} / 고위험환자군: >75세 · 경구 또는 비경구 부신피질스테로이드 · 항응고제 · 항혈소판제제 투여환자". [[GER:18]]
-A: 보강 — p.16 Table 53-3 "NSAIDs | Compromised renal and gastrointestinal function" · 필기 "NSAID = 속쓰림·혈압(kidney)". [[GER:16]]
-M: 변형 대비: NSAIDs 고위험환자군은? → >75세 · 경구 또는 비경구 부신피질스테로이드 · 항응고제 · 항혈소판제제 투여환자 / 주의 대상 aspirin 용량은? → > 325 mg/d / 오래 쓴 NSAID의 신장 쪽 문제는? → 혈압 상승(hypertensive effect) / 임신 3기 NSAIDs(프로스타글란딘 합성 저해제)의 문제는? → 동맥관 조기 폐쇄 · 폐고혈압 · 분만시간 연장(p.39) / 혈당강하제의 노인 위험은? → 저혈당. [[GER:18]] [[GER:16]] [[GER:39]]
+@GR09 | v=ok | lec=GER:13 | rel=GR01,GR08
+K: 정답: 위장관 출혈, 소화성 궤양 위험 증가 — 비선택적 NSAIDs(Aspirin > 325 mg/d · Ibuprofen)의 주의사항 칸 그대로. [[GER:13]]
+K: 핵심 정리: 노인 NSAIDs 주의 / 주의사항 = 위장관 출혈 · 소화성 궤양 위험 증가 / 고위험환자군 = >75세 · 경구 또는 비경구 부신피질스테로이드 · 항응고제 · 항혈소판제 투여환자 / Table 53-3 NSAIDs = Compromised renal and gastrointestinal function(→ GI bleeding, peptic ulcer / hypertensive effect). [[GER:13]] [[GER:11]]
+K: 같이 외울 것: 같은 표 통증 관련 약물 = 골격근이완제(Cyclobenzaprine · Methocarbamol) → 항콜린 부작용으로 사용 곤란. [[GER:13]]
+A: 일치 — 정답 요지 "위장관 출혈, 소화성 궤양 위험 증가": p.13 통증 관련 약물 비선택적 비스테로이드성 항염제 Aspirin > 325 mg/d · {r:Ibuprofen} "{r:위장관 출혈, 소화성 궤양 위험 증가} (고위험환자군: >75세, 경구 또는 비경구 부신피질스테로이드, 항응고제, 항혈소판제 투여환자)". [[GER:13]]
+A: 보강 — p.11 Table 53-3 "NSAIDs | Compromised renal and gastrointestinal function" → "GI bleeding, peptic ulcer / hypertensive effect". [[GER:11]]
+M: 변형 대비: NSAIDs 고위험환자군은? → >75세 · 부신피질스테로이드 · 항응고제 · 항혈소판제 투여환자 / 주의 대상 aspirin 용량은? → > 325 mg/d / NSAIDs의 신장 쪽 문제는? → Compromised renal function · hypertensive effect / 임신 20주 이후 NSAIDs의 문제는? → 양수과소증 · 동맥관 조기폐쇄 · 신생아 고혈압 / 혈당강하제의 노인 위험은? → 저혈당. [[GER:13]] [[GER:11]] [[GER:33]]
 N: 22년 3번 · JB 앞면 = 가장 최신 판 사본 — 답 같음.
 @GR10 | v=ok | lec=GER:4 | rel=GR05
-K: 정답: 3) 체지방비율 — Body fat/body weight ↑↑ · 1) 간혈류량 ↓↓ · 2) 사구체여과율 ↓↓ · 4) Gastric emptying은 표에 없음(p.6 '위장 배출시간 지연' — 늘어나는 지표 아님). [[GER:4]] [[GER:6]]
-K: 핵심 정리: Table 48-1 70세 노인 vs 30세 성인의 생리 기능·조직 분포(p.4 — 20행) / 증가 3 = ① {r:Body fat/body weight ↑↑} ② Diastolic blood pressure ↑ ③ Peripheral resistance ↑↑ / 나머지 17은 모두 감소 — ↓↓↓(50% 이상) 2 = {r:Renal plasma flow} · Oxygen uptake during exercise / ↓↓(25~49%) 6 = Brain weight · Cardiac output · Total kidney glomeruli · Glomerular filtration rate · Hepatic blood flow · Pulmonary vital capacity / ↓(15~24%) 9 = 다음 줄. [[GER:4]]
-K: 같이 외울 것: ↓(15~24%) 9 = Lean body weight · Brain blood flow · Nerve conduction velocity · Basal metabolic rate · Total body water · Hepatic weight · Hepatic weight/body weight · Plasma volume · Plasma albumin concentration / ↑ = 25%까지 · ↑↑ = 25% 넘음. [[GER:4]]
-K: ⚠ 함정: Gastric emptying은 노화로 '지연'(p.6 흡수) / 제지방체중(Lean body weight)은 ↓ — 체지방 비율(↑↑)과 맞바꾸는 말 / 혈압은 이완기(Diastolic)만 ↑. [[GER:4]] [[GER:6]]
+K: 정답: 3 체지방비율 — Table 48-1에서 늘어나는 것은 Body fat/body weight(↑↑)이고 간혈류량·사구체여과율은 ↓↓. [[GER:4]]
+K: 핵심 정리: Table 48-1 ↑ 3 = Body fat/body weight ↑↑ · Diastolic blood pressure ↑ · Peripheral resistance ↑↑ / 분홍 상자 ↓ = Cardiac output · Total kidney glomeruli · GFR · Renal plasma flow · Hepatic blood flow · Hepatic weight · Plasma volume · Plasma albumin concentration. [[GER:4]]
+K: ⚠ 함정: Gastric emptying은 Table 48-1의 행이 아님 — 노인 흡수 쪽 글은 '위장 배출시간 지연'. [[GER:5]]
 A: 일치 — 3) ○: p.4 "Body fat/body weight {r:↑↑}" · 1) "Hepatic blood flow ↓↓" ×, 2) "Glomerular filtration rate ↓↓" ×. [[GER:4]]
-A: 보강 — 4) Gastric emptying: JB 해설은 '강의자료에서 찾을 수 없었다'지만 p.6 흡수 "위내 pH 상승, 위장관 운동성 변화로 인한 {r:위장 배출시간 지연}" — 늘어나는 지표가 아님 ×. [[GER:6]]
-M: 변형 대비: 노인에서 증가하는 지표는? → 체지방 비율 · 이완기 혈압 · 말초 저항 / 50% 이상 줄어드는(↓↓↓) 것은? → Renal plasma flow · Oxygen uptake during exercise / 체지방 증가가 약에 주는 영향은? → 지용성 약 지방 격리 증가 · Vd 증가(diazepam) / 알부민 감소의 영향은? → 알부민 결합 약의 효과·상호작용 증가(warfarin 유해반응↑) / 만 85세 creatinine clearance는? → 만 25세의 {r:50% 정도}. [[GER:4]] [[GER:5]] [[GER:7]] [[GER:9]]
+A: 보강 — 4) Gastric emptying: JB 해설은 '강의자료에서 찾을 수 없었다'지만 p.5 흡수 "위내 pH 상승, 위장관 운동성 변화로 인한 {r:위장 배출시간 지연}" — 늘어나는 지표가 아님 ×. [[GER:5]]
+M: 변형 대비: 노인에서 증가하는 지표는? → 체지방비율 · 이완기 혈압 · 말초 저항 / 50% 이상 줄어드는(↓↓↓) 것은? → Renal plasma flow · Oxygen uptake during exercise / 노인 흡수 변화는? → 위내 pH 상승 · 위장 배출시간 지연 · 소화기관 혈류감소 · 흡수면적 감소 · 능동수송 변화 / 능동 수송으로 흡수되는 약물의 생체이용률은? → 감소 가능. [[GER:4]] [[GER:5]]
 N: 21년 1번 · JB 앞면 = 가장 최신 판 사본(21년 칸).
-@GR11 | v=ok | lec=GER:10 | rel=GR07,GR15
-K: 정답: Barbiturates, Benzodiazepines, Morphine, Pentazocine, Anticoagulants — 표의 Increased 5행 그대로(보기 미복원). [[GER:10]]
-K: 핵심 정리: 노인의 약력학적(PD) 감수성 변화 표(p.10 — 8행) / 감수성 증가(Increased) 5 = ① Barbiturates ② {r:Benzodiazepines} ③ Morphine ④ Pentazocine ⑤ Anticoagulants — 벤조다이아제핀계를 포함한 중추신경계 억제 약물에 대한 감수성 증가 / 감수성 감소(Decreased) 3 = ① {r:Isoproterenol} ② Tolbutamide ③ Furosemide — β-아드레날린 수용체 발현 감소 → β-아드레날린 수용체 작용제의 치료 효능 감소 / 항상성 유지 기전 약화 = Baroreceptor sensitivity 감소 → 항고혈압약 복용 환자에서 {r:기립성 저혈압} 빈도 증가. [[GER:10]]
-K: ⚠ 함정: 같은 표에서 방향만 맞바꿈 — Diazepam(Benzodiazepines)·Morphine = 노인에서 감수성 증가 vs Isoproterenol·Tolbutamide·Furosemide = 감소 / Propranolol·Codeine·Ibuprofen·Diphenhydramine은 이 표에 없음. [[GER:10]]
-A: 일치 — 정답 요지 "Barbiturates, Benzodiazepines, Morphine, Pentazocine, Anticoagulants": p.10 표 "Barbiturates · Benzodiazepines · Morphine · Pentazocine · Anticoagulants | {r:Increased}". [[GER:10]]
-M: 변형 대비: 노인에서 감수성이 떨어지는 약은? → Isoproterenol · Tolbutamide · Furosemide / 감수성이 증가하는 약은? → Barbiturates · Benzodiazepines · Morphine · Pentazocine · Anticoagulants / β 작용제 효능이 줄어드는 까닭은? → β-아드레날린 수용체 발현 감소 / 항고혈압약 복용 노인에서 빈도가 느는 것은? → 기립성 저혈압(Baroreceptor sensitivity 감소) / CNS depressant 시작 용량은? → 일반 성인 용량의 {r:1/3~1/2}. [[GER:10]] [[GER:12]]
-M: 25 필기(p.10): "알아야 할 것: CNS depressant의 약물 sensitivity가 증가한다! 일반 성인 용량의 1/3 내지는 1/2 로 치료를 시작할 것!" [[GER:10]]
-N: 21년 2번('보기 미복원') · JB 앞면 = 가장 최신 판 사본.
-@GR12 | v=part | lec=GER:26 | rel=GR02
-K: 정답: 3) ACE inhibitor — 임신 중 ACE-I 투여 → 태아 {r:비가역적 콩팥 손상}(보기의 '임신 전시기'는 자료에 시기 표현 없음) · 1) Warfarin = Coumarin Hemorrhage, death(시기 표시 없음) · 2) 회색아기 증후군 = Chloramphenicol(Term) · 4)·5) 흡연·음주 영향이 서로 바뀜. [[GER:26]] [[GER:30]] [[GER:36]]
-K: 핵심 정리: 약물의 태아위험도 3(p.26) / 1. 선천성 이상(출생 전부터 영구적·비가역적) — 해부학적 기형 · 기능적 장애(임신 중 {r:ACE-I} → 태아 비가역적 콩팥 손상) · 출생 후 발달 장애(임신 말기 NSAIDs 장기 사용 → 동맥관 조기 폐쇄·폐동맥 고혈압) · 성장 후 불임·악성종양(여성태아 {r:diethylstilbestrol} 노출 → 가임기 질암 위험 증가) / 2. 가역적 독성 — 산모의 장기간 opioid analgesics → 신생아 {r:금단증후군} / 3. 태아 발육저하 · 분만 시 난산위험 · 난산으로 인한 신생아 위험. [[GER:26]]
-K: 같이 외울 것: Table 3-6 짝(p.30) = Chloramphenicol Gray syndrome·death(Term) · Coumarin anticoagulants Hemorrhage·death(표시 없음 = 임신 내내 비슷) · Thalidomide Phocomelia(1st) · Diazepam Cleft palate(1st)·호흡억제(Term) · Tetracyclines 뼈 성장 억제·tooth discoloration / p.36 흡연 = 영아 돌발사망 증후군 · 음주 = 태아 알코올 증후군·신경계 발달 장애(둘 다 임신 기간 전부). [[GER:30]] [[GER:36]]
-K: ⚠ 함정: Warfarin 시기별 기형 · Sulfisoxazole 핵황달은 25 자료에 없음(JB 해설만) — 자료 기준 회색아기 증후군 = Chloramphenicol(Term). [[GER:30]]
-A: 부분 일치 — 3) ○: p.26 "세포수준 또는 장기수준의 기능적 장애: 예) 임신 중 {r:ACE-I} 투여로 태아에서 {r:비가역적 콩팥 손상}" — 보기의 '임신 전시기'는 자료에 시기 표현 없음. [[GER:26]]
-A: 일치 — 4)·5) ×: p.36 "직접·간접 흡연 | 임신 기간 전부 | …{r:영아 돌발사망 증후군}" · "술 | 임신 기간 전부 | 태아 알코올 증후군(안면기형, 발육장애) 및 {r:신경계 발달 장애}". [[GER:36]]
-A: 일치 — 1) ×: p.30 Table 3-6 "Coumarin anticoagulants | Hemorrhage, death"(시기 표시 없음 — *no indication mark = approximately evenly toxic throughout pregnancy) / 2) ×: "Chloramphenicol | {r:Gray syndrome}, death | TERM"(Sulfisoxazole는 자료에 없음). [[GER:30]]
-M: 변형 대비: 회색아기 증후군을 일으키는 약과 시기는? → Chloramphenicol · Term / 태아 비가역적 콩팥 손상을 일으키는 약은? → ACE-I / 성장 후 질암 위험을 높이는 약은? → diethylstilbestrol(여성태아 노출) / 신생아 금단증후군은 어느 위험도? → 가역적 독성(산모 장기 opioid) / 표시 없는 약의 독성 시기는? → 임신 기간 내내 비슷(Coumarin 등). [[GER:26]] [[GER:30]]
-N: 21년 3번 · JB 해설 Warfarin 시기별 기형·Sulfisoxazole 핵황달은 25 자료에 없음.
-@GR13 | v=part | lec=GER:39 | rel=GR17,GR04
-K: 정답: Acetaminophen — p.39 표 임부금기 칸 {r:빈칸} · 보기 중 Ketoconazole · Lidocaine · Epinephrine · Codeine = 2등급 / Amoxicillin(Aminopenicillin·Augmentin)·Nitrous oxide도 25 표에선 빈칸이지만 JB 답은 하나. [[GER:39]] [[GER:41]] [[GER:43]]
-K: 핵심 정리: 임신·수유 약물 표의 임부금기 칸(p.38-43 · 2021.08.31 고시기준) — 2등급이 적힌 약 vs 빈칸 / {r:빈칸}(2등급 아님) 11 = Prilocaine·Etidocaine(국소마취) · {r:Acetaminophen}(진통) · Aminopenicillin·Augmentin · Cephalosporins(1,2세대) · Metronidazole(항균) · Nystatin·Clotrimazole·Miconazole(topical 항진균) · Nitrous oxide(진정) / {r:2등급} = 국소마취 3 · NSAIDs 7(Acetaminophen 뺀 전부) · Opioids 전부 · 항균 4 · 항진균·항바이러스 3 · 스테로이드·진정 2(이름은 다음 줄). [[GER:38]] [[GER:39]] [[GER:40]] [[GER:41]] [[GER:42]] [[GER:43]]
-K: 같이 외울 것: 2등급 약 — 국소마취 Lidocaine·Mepivacaine·Epinephrine / NSAIDs Aspirin·Ibuprofen·Flurbiprofen·Diflunisal·Etodolac·Mefenamic acid·Naproxen / Opioids Codeine·Hydrocodone·Oxycodone·Pentazocine·Tramadol / 항균 Erythromycin·Azithromycin(2등급 (E))·Tetracyclines·Clindamycin / 항진균·항바이러스 Ketoconazole(systemic)·Acyclovir·Valaciclovir / 스테로이드·진정 Prednisone·Diazepam. [[GER:38]] [[GER:39]] [[GER:40]] [[GER:41]] [[GER:42]] [[GER:43]]
-K: 구별: 국내 임부금기 1등급 = 위험성 명확 · 의학적으로 불가피한 경우 외 반드시 피함 · 대개 미국/호주 X · 부득이하면 사유 제시 후 처방·조제 / 2등급 = 유익성이 위험성보다 높으면 신중 투여 · 대개 C, D · 부득이하면 환자 동의 후 처방·조제. [[GER:33]]
-K: ⚠ 함정: FDA B인데 2등급 = Lidocaine · Ibuprofen·Flurbiprofen · Erythromycin·Azithromycin · Clindamycin · Acyclovir·Valaciclovir / FDA D인데 빈칸 = Nitrous oxide — FDA 글자로 국내 등급을 짐작하면 틀림. [[GER:38]] [[GER:39]] [[GER:41]] [[GER:42]] [[GER:43]]
-A: 일치 — 정답 요지 "Acetaminophen": p.39 "Acetaminophen | B | (임부금기 빈칸)". [[GER:39]]
-A: 일치 — 2등급인 보기: p.38 Lidocaine "2등급" · Epinephrine "2등급" / p.40 Codeine "2등급" / p.42 Ketoconazole (systemic) "2등급". [[GER:38]] [[GER:40]] [[GER:42]]
-A: 보강 — ⚠ Amoxicillin · Nitrous oxide: p.41 "Aminopenicillin, Augmentin | B | (빈칸)" · p.43 "Nitrous oxide | D | (빈칸)" — 이 자료 표로는 이 둘도 2등급이 아님. [[GER:41]] [[GER:43]]
-M: 변형 대비: 2등급이 아닌 국소마취제는? → Prilocaine · Etidocaine / 2등급인 항생제는? → Erythromycin·Azithromycin(E) · Tetracyclines · Clindamycin / 임신·수유 모두 Avoid인 항생제는? → Tetracyclines(FDA D) / topical 항진균의 임부금기는? → 빈칸(Nystatin · Clotrimazole · Miconazole) / 1등급은 대개 미국/호주의 어느 등급? → X(2등급은 C, D) / 2등급 약이 꼭 필요하면? → 환자에게 동의를 구하고 처방·조제. [[GER:38]] [[GER:41]] [[GER:42]] [[GER:33]]
+@GR11 | v=part | lec=GER:8 | rel=GR07,GR15
+K: 정답: Barbiturates, Benzodiazepines, Morphine, Pentazocine, Anticoagulants — 노인에서 감수성이 증가하는 약(25 자료 감수성 표의 Increased 5행). [[GER5:10]]
+K: 핵심 정리: 노인 감수성 / 26 자료 = 벤조다이아제핀계 포함 중추신경계 억제 약물 감수성 증가 · 수용체 발현 감소(β-아드레날린 수용체) → 감수성 감소 · 항상성 약화 → 기립성 저혈압 / 25 자료 표 = Increased(Barbiturates · Benzodiazepines · Morphine · Pentazocine · Anticoagulants) · Decreased(Isoproterenol · Tolbutamide · Furosemide). [[GER:8]] [[GER5:10]]
+K: 같이 외울 것: 진정효과 감수성 증가 → 마약성진통제 · 항불안제 · 진정수면제 · 전신마취제 용량 감소. [[GER:10]]
+A: 부분 일치 — 정답 요지 "Barbiturates, Benzodiazepines, Morphine, Pentazocine, Anticoagulants": 26 자료 p.8 "벤조다이아제핀계 약물을 포함하여 {r:중추신경계를 억제하는 약물}에 대한 감수성은 증가"(26 자료엔 표 없음) / 25 자료 감수성 표 "Barbiturates · Benzodiazepines · Morphine · Pentazocine · Anticoagulants | Increased". [[GER:8]] [[GER5:10]]
+M: 변형 대비: 노인에서 감수성이 증가하는 약물군은? → 벤조다이아제핀계 포함 중추신경계 억제 약물 / 감수성이 떨어지는 약은? → β-아드레날린 수용체 작용 약물(Isoproterenol — {jb:GR15}) / 진정효과 감수성 증가로 용량을 줄일 약은? → 마약성진통제 · 항불안제 · 진정수면제 · 전신마취제 / 항고혈압약 복용 노인에서 기립성 저혈압이 잦은 까닭은? → Baroreceptor sensitivity 감소(항상성 유지 기전의 약화). [[GER:8]] [[GER:10]]
+N: 21년 2번('보기 미복원') · JB 앞면 = 가장 최신 판 사본 · 답의 표(Drugs/Direction of change)는 26 자료 p.8에서 빠짐 — 원고 📜 줄.
+@GR12 | v=part | lec=GER:22 | rel=GR02
+K: 정답: 3) ACE inhibitor: 임신 전시기, 신장 발달 장애 — 임신 중 ACE-I 투여로 태아에서 비가역적 콩팥 손상(선천성 이상 중 기능적 장애). [[GER:22]]
+K: 핵심 정리: 약물의 태아위험도 / 1. 선천성 이상(영구적·비가역적) = ① 해부학적 기형 ② 기능적 장애(ACE-I → 비가역적 콩팥 손상) ③ 출생 후 발달 장애(임신 말기 NSAIDs 장기 → 동맥관 조기 폐쇄 · 폐동맥 고혈압) ④ 성장 후 불임·악성종양(diethylstilbestrol → 여성생식기 질암) / 2. 가역적 독성(산모 장기 opioid → 신생아 금단증후군) / 3. 태아 발육저하 · 난산위험. [[GER:22]]
+K: 구별: Table 3-6 = Coumarin anticoagulants Hemorrhage, death(표시 없음 = 임신 내내 비슷) · Chloramphenicol Gray syndrome(TERM) / 흡연 = 영아돌연사증후군 · 음주 = 태아 알코올 스펙트럼 장애·신경행동발달 이상. [[GER:27]] [[GER:39]]
+K: ⚠ 함정: 4)·5)는 흡연과 음주의 영향이 서로 바뀐 보기 · 26 흡연 칸엔 '자녀의 인지 및 행동장애'가 새로 있음. [[GER:39]]
+A: 부분 일치 — 3) ○: p.22 "세포수준 또는 장기수준의 기능적 장애: 예) 임신 중 {r:ACE-I} 투여로 태아에서 {r:비가역적 콩팥 손상}" — 보기의 '임신 전시기'는 자료에 시기 표현 없음. [[GER:22]]
+A: 일치 — 4)·5) ×: p.39 흡연 = "{r:영아돌연사증후군} 위험" · 음주 = "{r:태아 알코올 스펙트럼 장애}: 안면 기형, 중추신경계 이상, 성장발육 제한 · 중추신경계 이상으로 인한 신경행동발달 이상" — 두 칸 모두 '임신 기간 전부'. [[GER:39]]
+A: 일치 — 1) ×: p.27 Table 3-6 "Coumarin anticoagulants | Hemorrhage, death"(시기 표시 없음 — "*Coumarins and other drugs with no indication mark are approximately evenly toxic throughout pregnancy") / 2) ×: "Chloramphenicol | {r:Gray syndrome}, death | TERM"(Sulfisoxazole는 자료에 없음). [[GER:27]]
+M: 변형 대비: 회색아기 증후군을 일으키는 약과 시기는? → Chloramphenicol · TERM / 태아 비가역적 콩팥 손상을 일으키는 약은? → ACE-I / 성장 후 질암 위험을 높이는 약은? → diethylstilbestrol(여성태아 노출) / 신생아 금단증후군은 어느 위험도? → 가역적 독성(산모 장기 opioid) / 표시 없는 약의 독성 시기는? → 임신 기간 내내 비슷(Coumarin 등). [[GER:22]] [[GER:27]]
+N: 21년 3번 · JB 해설 Warfarin 시기별 기형·Sulfisoxazole 핵황달은 자료에 없음.
+@GR13 | v=part | lec=GER:33 | rel=GR17,GR04
+K: 정답: Acetaminophen — NSAIDs 표에서 임부금기 칸이 비어 있다. [[GER:33]]
+K: 핵심 정리: 보기 7개의 임부금기 칸 / 2등급 = Lidocaine · Epinephrine(국소마취제와 혈관수축제) · Codeine(Opioids) / 빈칸 = Acetaminophen · Amoxicillin · Nitrous oxide / Ketoconazole = 26 표에 없음. [[GER:32]] [[GER:33]] [[GER:34]] [[GER:35]] [[GER:37]]
+K: 같이 외울 것: 2등급 = 위험성이 높을 것으로 예상되지만 치료적 유익성이 더 높으면 신중하게 투여 가능 · 부득이하면 환자에게 동의를 구하고 처방·조제. [[GER:25]]
+K: ⚠ 함정: Amoxicillin · Nitrous oxide도 표의 임부금기 칸이 비어 있음 — JB 답은 Acetaminophen 하나. [[GER:35]] [[GER:37]]
+A: 일치 — 정답 요지 "Acetaminophen": p.33 "Acetaminophen | (임부금기 빈칸)". [[GER:33]]
+A: 일치 — 2등급인 보기: p.32 Lidocaine "{r:2등급}" · Epinephrine "2등급" / p.34 Codeine "2등급" / Ketoconazole은 26 표에 없음 — 25 자료 표 "Ketoconazole (systemic) | 2등급". [[GER:32]] [[GER:34]] [[GER5:42]]
+A: 보강 — ⚠ Amoxicillin · Nitrous oxide: p.35 "Amoxicillin | (빈칸)" · p.37 "Nitrous oxide | (빈칸)" — 이 자료 표로는 이 둘도 2등급이 아님 · 26 필기 "amoxicillin : 임부금기 지정되어있지는 않지만 … clavulanate가 부작용이 있습니다". [[GER:35]] [[GER:37]]
+M: 변형 대비: 2등급이 아닌 진통제는? → Acetaminophen / 2등급인 국소마취제·혈관수축제는? → Lidocaine · Epinephrine / 2등급인 항균제는? → Azithromycin · Doxycycline · Clindamycin / 국소 항진균제의 임부금기 칸은? → 빈칸(Nystatin · Clotrimazole) / 1등급 약이 꼭 필요하면? → 해당 사유를 제시하고 처방·조제. [[GER:32]] [[GER:33]] [[GER:35]] [[GER:36]] [[GER:25]]
 N: 21년 4번(보기 7개 · 답 Acetaminophen) · 25년 {jb:GR17}과 별개.
 @GR14 | v=ok | lec=GER:3
-K: 정답: ① 만성 퇴행성 질환의 유병률 증가 ② 의약품의 투여 증가 ③ 간과 신장 등의 생리기능 저하 + a?(JB 답도 4번째를 정하지 못함) → 4가지는 ②를 '동시 투약하는 처방의약품 종류의 증가' · '일반의약품, 한약 등 통계상 확인이 어려운 의약품 사용'으로 나눠 채움. [[GER:3]]
-K: 핵심 정리: 노인 환자의 특성 3(p.3) / ① 노령화에 따른 {r:만성 퇴행성 질환의 유병률 증가} — 우리나라 노인의 89.2%가 각종 만성 질환 · 82.0%가 의사처방약을 3개월 이상 복용 / ② {r:의약품의 투여 증가} — 동시 투약하는 처방의약품 종류의 증가 · 일반의약품, 한약 등 통계상 확인이 어려운 의약품 사용 / ③ 노화로 {r:간과 신장 등의 생리기능 저하} — 저하 정도는 개인차가 큼 / 결론 = "노인에서 약물유해반응, 약물 상호작용 가능성이 높음". [[GER:3]]
-K: 같이 외울 것: 노인의 정의 — WHO = 60세 이상(통계 기준 · 생물학적 연령기준은 따로 정의 안 함) / NIH = 65~79세 '노인(adult, aged)' · 80세 이상 'aged, 80 and over' / 국내 의·약학 = {r:65세 이상}인 성인. [[GER:2]]
-A: 일치 — 정답 요지 "만성 퇴행성 질환의 유병률 증가, 의약품의 투여 증가, 간과 신장 등의 생리기능 저하": p.3 "① 노령화에 따른 {r:만성 퇴행성 질환의 유병률 증가} ② {r:의약품의 투여 증가} ③ 노화로 인해 {r:간과 신장 등의 생리기능이 저하}" → 결론 "노인에서 약물유해반응, 약물 상호작용 가능성이 높음". [[GER:3]]
-A: 보강 — p.3 ① 89.2%가 만성 질환 · 82.0%가 처방약 3개월 이상 / ② 동시 투약하는 처방의약품 종류의 증가 · 일반의약품·한약 등 통계상 확인이 어려운 의약품 사용 / ③ 개인차가 큼. [[GER:3]]
-M: 변형 대비: 노인에서 유해반응·상호작용이 느는 큰 까닭 3은? → 만성 퇴행성 질환 유병률 증가 · 의약품 투여 증가 · 간과 신장 생리기능 저하 / 만성 질환에 시달리는 노인 비율은? → 89.2%(처방약 3개월 이상 82.0%) / 국내에서 노인은? → 65세 이상인 성인 / WHO 통계 기준은? → 60세 이상 / 노인의 복약 순응이 떨어지는 원인은? → 다약제 · 시력·청력 감소 · 기억력 감소 · 경제적 곤란 · 자기 무시(p.11). [[GER:2]] [[GER:3]] [[GER:11]]
+K: 정답: 만성 퇴행성 질환의 유병률 증가, 의약품의 투여 증가, 간과 신장 등의 생리기능 저하 + a? — 넷째로 '약물 투약 순응도 감소'(또는 의약품 투여 증가를 둘로 나눔). [[GER:3]]
+K: 핵심 정리: 노인 환자의 특성 4 → 결론 "노인에서 약물유해반응, 약물 상호작용 가능성이 높음" / ① 노령화에 따른 만성 퇴행성 질환의 유병률 증가 / ② 의약품의 투여 증가(동시 투약하는 처방의약품 종류의 증가 · 일반의약품, 한약 등 통계상 확인이 어려운 의약품 사용) / ③ 간과 신장 기능, 항상성 유지 능력 등의 저하, 면역노화 등 생리기능 변화(개인차가 큼) / ④ 약물 투약 순응도 감소. [[GER:3]]
+K: 같이 외울 것: 투약 순응도 감소 원인 = 다약제 투약(복잡성·유해반응 증가) · 시력·청력 감소로 인한 이해 부족 · 기억력 감소 · 경제적 곤란 · 자기 무시 → 단순화된 투약 계획 · 저렴한 약. [[GER:9]]
+A: 일치 — 정답 요지 "만성 퇴행성 질환의 유병률 증가, 의약품의 투여 증가, 간과 신장 등의 생리기능 저하": p.3 "노령화에 따른 {r:만성 퇴행성 질환의 유병률 증가} · {r:의약품의 투여 증가} · 노화로 간과 신장 기능, 항상성 유지 능력 등의 저하, 면역노화 등 생리기능의 변화가 나타나고 그 변화 정도는 개인차가 큼". [[GER:3]]
+A: 보강 — p.3 넷째 항목 "{r:약물 투약 순응도 감소}"(26 자료 새 항목) / ② 아래 "동시 투약하는 처방의약품 종류의 증가 · 일반의약품, 한약 등 통계상 확인이 어려운 의약품 사용도 많을 것으로 예상". [[GER:3]]
+M: 변형 대비: 노인에서 유해반응·상호작용이 느는 까닭 4는? → 만성 퇴행성 질환 유병률 증가 · 의약품 투여 증가 · 간과 신장 기능·항상성 유지 능력 저하·면역노화 · 약물 투약 순응도 감소 / 국내에서 노인은? → 65세 이상인 성인 / WHO 통계 기준은? → 60세 이상 / NIH의 '노인(adult, aged)'은? → 65세부터 79세 / 노인의 복약 순응이 떨어지는 원인은? → 다약제 · 시력·청력 감소 · 기억력 감소 · 경제적 곤란 · 자기 무시. [[GER:2]] [[GER:3]] [[GER:9]]
 N: 21년 6번(넘버링형 · 'a?' 미완) · JB 앞면 = 가장 최신 판 사본.
