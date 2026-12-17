@@ -175,4 +175,4 @@
   - 연결 끝(matx SRC · LECMAP·IMG_ALIAS · work/<SID>/lec 링크 · #LEC 줄) · 기준본(upd26/<KEY>_before.txt · pre_apply · tbl before · text_diff · pred_dump · kx_prep)
   - 워크플로: `guide/handoff/wf4q/q4-queue2.js` args 'V:opus'(GERI4) · 'W:opus'(IMPL4) · 'X:opus'(PHARM4) — 정리본 → 예상. run id는 아래에 덧붙임.
   - 다음: 세 묶음 끝 → HANDOFF_after·예상 보고·QA 보고 모으기 → q4-kx(강의 5개 — 새 예상 해설 · PGX·GER는 25 필기 정리 note) → merge·빌드·과목 검사 → lib_pr(넘버링 자료 ↔ 예상) → 문서(확인목록 X절 · 과목노트 · prof) → full_check + 폰 훑기 → main → 실사이트 → 스킬 반영 → 예약 끔.
-
+  - run id(12-17 띄움): V(GERI4) = wf_a9239f85-a29 · W(IMPL4) = wf_3779c6a7-06b · X(PHARM4) = wf_5c47b914-a0b — 한도·오류로 멈추면 같은 scriptPath + 같은 args + resumeFromRunId(검사 ✗로 막힌 단계는 되풀이되니 고친 뒤 남은 단계만 새 SAVED).
