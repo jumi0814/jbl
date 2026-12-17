@@ -170,3 +170,9 @@
 - **재개 메모 41차(12-16)**: ① 넘버링 인쇄 줄바꿈 수정 = main d403d3ac 배포·실사이트 확인 끝(작업 브랜치에도 합침) ② HINS PRAC 26 = 정리본(q4-queue2 T — wf_31ac97e7-340) → 메인 고침(슬라이드 그림 26 판 · 그림빵 좌표·oid) → 예상(U — wf_6e237848-18f · 21 → 25) → 해설(q4-kx — wf_1e0c56e2-139) → merge_parts·빌드·과목 검사 ✗0 → 문서(확인목록 W · 과목노트 · prof · 로컬에서_할_일) → full_check + 폰 훑기 → main 배포 → 스킬 반영 → 예약(trig_01VXPvwHGX14f8kYvfGo7TtL) 끄기.
 - **41차 끝(12-16)**: main = 7bf1c9e2(HINS PRAC 26 · full_check PASS 45 / FAIL 0 · 폰 훑기 PASS 1577 · 실사이트 1280·393 확인) + 스킬·문서 커밋 · 넘버링 인쇄 줄바꿈 = d403d3ac(먼저 배포) · 재개 예약 끔 · 남은 것 = 확인목록 W절 '정해 주실 것' 2건 + 앞 절들.
 - **42차(12-16)**: JB 답 세 단계(답 보기 = JB 답·해설·요점·주변부 · 해설 더 = + 정리본 핵심·암기 · 해설 더더 = + 강의자료 대조 — 내용 불변) · shell qLv·qSet · 회귀 q_jbstage · full_check PASS 46 / FAIL 0 · main 07d74788 · 실사이트 확인.
+- **43차(12-17 — 사용자 '4큐 자료 추가로 올렸어')**: cloud-materials 2e90fc8e = 새 26 자료 5개 → 강의 5개. 갱신 전 main = f3d7528f.
+  - GERI4 HARD(유연지 261210 45쪽 = 25와 같은 파일 + p.1 26 학습부 안내 'ETL 강의 · 25년도 필기 참고' — 누적본 · 다·갱신·경미) · GERI4 OSC(김성민 261217 '(탈 예고 반영)' 1쪽 = 25 안내 쪽 + 26 학습부 상자 2 — 자리 표시 → 새로 · 가 + OSC5) · IMPL4 SURG(설양조 261215 98쪽 = 같은 덱 + 26 필기(붉은 글씨) 44쪽 · 누적 필기 — 자리 표시 → 새로 · 가 + SURG5) · PHARM4 PGX(백정화 261210 40쪽 ↔ 25 46쪽 — 슬라이드 많이 바뀜 · 26 필기만 → 다 = 전면)·GER(261217 40쪽 ↔ 25 43쪽 — 같음)
+  - 연결 끝(matx SRC · LECMAP·IMG_ALIAS · work/<SID>/lec 링크 · #LEC 줄) · 기준본(upd26/<KEY>_before.txt · pre_apply · tbl before · text_diff · pred_dump · kx_prep)
+  - 워크플로: `guide/handoff/wf4q/q4-queue2.js` args 'V:opus'(GERI4) · 'W:opus'(IMPL4) · 'X:opus'(PHARM4) — 정리본 → 예상. run id는 아래에 덧붙임.
+  - 다음: 세 묶음 끝 → HANDOFF_after·예상 보고·QA 보고 모으기 → q4-kx(강의 5개 — 새 예상 해설 · PGX·GER는 25 필기 정리 note) → merge·빌드·과목 검사 → lib_pr(넘버링 자료 ↔ 예상) → 문서(확인목록 X절 · 과목노트 · prof) → full_check + 폰 훑기 → main → 실사이트 → 스킬 반영 → 예약 끔.
+
