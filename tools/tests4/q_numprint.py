@@ -3,7 +3,10 @@
 ② 사이드바 '인쇄 쪽 나눔 보기' 토글: 켜면 A4 쪽들 · 설정(글씨·여백·강의마다 새 쪽)을 바꾸면 쪽 수가 바뀜 · 다시 누르면 꺼짐
 ③ JB 그림 자리표가 든 곳을 복사하면 클립보드 HTML의 그림 src가 비지 않음(data:) ④ 콘솔 오류 0 · 폰 393 쪽 나눔 보기 가로 넘침 0
 ⑤ 12-16 사용자 "인쇄 형식으로 넘버링 추출할 때 내 기존 넘버링의 줄바꿈이 깨지면서 다 이어지게끔 프린트되는 치명적 오류" — 줄 꼴마다(div·br·맨글 \\n·p·목록·JB div.ln·굵게 사이 br·빈 줄·p 안 \\n·div 안 br)
-   화면 편집기 줄 수 = 쪽 나눔 보기 줄 수 = 인쇄(print 매체 렌더) 줄 수(글 조각 줄 상자의 top이 다른 수) · 문제 글의 \\n 줄도 · Word 저장(document.xml)도 칸마다 4줄"""
+   화면 편집기 줄 수 = 쪽 나눔 보기 줄 수 = 인쇄(print 매체 렌더) 줄 수(글 조각 줄 상자의 top이 다른 수) · 문제 글의 \\n 줄도 · Word 저장(document.xml)도 칸마다 4줄
+⑥ 12-19 사용자 "넘버링 문제 프린트할 때 기존의 문제나 해설의 줄바꿈 형식이 깨지는" (2차) — 실제 가져오기 길로 만든 항목(JB 카드 '✎ 넘버링' · 예상 카드 '✎ 넘버링'(답 = <li><p>①…</p><p>②…</p></li>) ·
+   넘버링 자료 불러오기) + 붙여 넣기 꼴(ChatGPT·웹 목록 <li> 안 HTML 줄바꿈 · li 안 \\n) — 줄 폭을 아주 넓혀 '진짜 줄바꿈'만 셈:
+   화면 = 쪽 나눔 보기 = 인쇄(글 줄 수 + 칸 높이/줄 높이 = 빈 줄까지) = Word(글 줄 — 옛: 글머리 줄 안 문단이면 '•'만 한 줄·글은 다음 줄)"""
 import json, io, re, zipfile
 from qsite import *
 from playwright.sync_api import sync_playwright
@@ -80,6 +83,61 @@ with sync_playwright() as p:
     qs = [l for l in wlines(xml) if '줄' in l]
     ok(all(any(l.endswith('줄' + k) or ('줄' + k + ' ') in l for l in qs) for k, _ in LC) and sum(1 for l in qs if l == '둘째줄' or l.startswith('둘째줄')) >= len(LC), f"⑤ Word 문제 글 \\n 줄 나뉨 {qs[:6]}")
     pg.evaluate("([NS,C])=>{C.forEach(([id])=>localStorage.removeItem(NS+'num.i.IMPL4.u:z'+id))}", [NS, LC])
+    # ⑥ 12-19 실제 가져오기 길 — JB·예상 '✎ 넘버링' · 넘버링 자료 · 붙여 넣기 꼴
+    SJ = 'GERI4'
+    pg.goto(U + '#/_num/' + SJ); pg.wait_for_timeout(3500)
+    pg.evaluate("([NS,SJ])=>{for(const k of Object.keys(localStorage))if(k.startsWith(NS+'num.i.'+SJ+'.')||k===NS+'num.idx.'+SJ)localStorage.removeItem(k)}", [NS, SJ])
+    pick = pg.evaluate(r"""(sj)=>{const L=window.JBLNUM._jbList(sj),bad=x=>/<img|<table/.test(x.q+x.a);
+      return {jb:L.filter(x=>x.t==='jb'&&!bad(x)&&(x.a.match(/<p>/g)||[]).length>=3).slice(0,2).map(x=>x.id),pr:L.filter(x=>x.t==='pred'&&!bad(x)&&/<li>\s*<p>/.test(x.a)).slice(0,2).map(x=>[x.id,x.lec])}}""", SJ)
+    for aid in pick['jb']:
+        pg.goto(U + f'#/{SJ}/_jb'); pg.wait_for_timeout(2500)
+        pg.evaluate("(aid)=>[...document.querySelectorAll('#stage article.qc')].find(x=>x.dataset.aid===aid).querySelector('.nmgo').click()", aid); pg.wait_for_timeout(2500)
+    for aid, lec in pick['pr']:
+        pg.goto(U + f'#/{SJ}/{lec}/pred'); pg.wait_for_timeout(2500)
+        pg.evaluate("(aid)=>[...document.querySelectorAll('#stage article.pc')].find(x=>x.dataset.aid===aid).querySelector('.nmgo').click()", aid); pg.wait_for_timeout(2500)
+    pg.goto(U + '#/_num/' + SJ); pg.wait_for_timeout(3000)
+    lid = pg.evaluate("(sj)=>((window.JBLNUM_LIB||[]).find(m=>m.sid===sj)||{}).id||''", SJ)
+    if not lid: pg.evaluate("()=>new Promise(r=>{const s=document.createElement('script');s.src=__h.base+'num/lib.js';s.onload=r;s.onerror=r;document.head.appendChild(s)})"); lid = pg.evaluate("(sj)=>((window.JBLNUM_LIB||[]).find(m=>m.sid===sj)||{}).id||''", SJ)
+    if lid:
+        pg.click('#numv .nm-si[data-act=lib]'); pg.wait_for_selector('#numv .nm-ov [data-lf]', timeout=10000)
+        pg.click(f'#numv .nm-ov [data-lf="{lid}"] [data-lopen].nm-btn'); pg.wait_for_selector('#numv .nm-ov [data-lpb=go]', timeout=10000); pg.wait_for_timeout(400)
+        pg.click('#numv .nm-ov [data-lpb=go]'); pg.wait_for_timeout(2500)
+    PS = [('cg', '<p>가가</p><p> </p><ul> <li> <p>나나</p> </li> <li> <p>다다</p> </li> </ul><p> </p><p>라라</p>'), ('linl', '<ul>\n<li>가가\n나나</li>\n<li>다다</li>\n</ul><p>라라</p>'),
+          ('lip', '<ul><li><p>① 가가</p><p>② 나나</p></li><li>다다</li></ul>'), ('nest', '<ul><li><ul><li>가가</li><li>나나</li></ul></li><li>다다</li></ul>'), ('pend', '<p>가가<br></p><p>나나\n</p><p><br></p><p>다다</p>')]
+    pg.evaluate("""([NS,SJ,C])=>{const t=Date.now();C.forEach(([id,h],i)=>localStorage.setItem(NS+'num.i.'+SJ+'.u:y'+id,JSON.stringify({id:'u:y'+id,k:'user',lec:'',q:'붙여'+id,a:h,st:h,note:'',tags:[],yrs:[],src:[{t:'user',s:SJ,lab:'직접'}],o:9000+i,c:t,u:t})));}""", [NS, SJ, PS])
+    pg.reload(); pg.wait_for_timeout(3500)
+    kinds = pg.evaluate("()=>{const o={};for(const it of JBLNUM._S.items)if(!it.del){const t=it.kind;o[t]=(o[t]||0)+1}return o}")
+    ok(kinds.get('jb', 0) >= 1 and kinds.get('pred', 0) >= 1 and (kinds.get('word', 0) >= 1 or not lid), f"⑥ 실제 가져오기 길로 넣음 {kinds} · 자료 {lid}")
+    WIDE = "#numv .nm-c{width:9000px!important;max-width:none!important;flex:none!important}#numv .nm-body{grid-template-columns:9000px 9000px!important}#numv .nm-q{flex:none!important;width:9100px!important}#nm-print,#nm-pv .nm-pvdoc{width:30000px!important}#nm-print .np-b,#nm-pv .np-b{grid-template-columns:9000px 9000px!important}#nm-print .np-t,#nm-pv .np-t{flex:none!important;width:9000px!important}"
+    MS = "el=>{if(!el||el.querySelector('.nm-ph')&&!el.textContent.replace(el.querySelector('.nm-ph').textContent,'').trim())return null;const T=new Set();const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(!n.data.trim()||n.parentElement.closest('.nm-qt'))continue;const r=document.createRange();r.selectNodeContents(n);for(const x of r.getClientRects())if(x.width>0)T.add(Math.round(x.top));}const lh=parseFloat(getComputedStyle(el).lineHeight);return [T.size,el.querySelector('img,table')?-1:Math.round(el.getBoundingClientRect().height/lh)]}"
+    pg.add_style_tag(content=WIDE); pg.wait_for_timeout(300)
+    scr6 = pg.evaluate("(MS)=>{const f=eval(MS);return [...document.querySelectorAll('#numv .nm-it')].map(a=>[a.querySelector('.nm-c[data-f=q]'),a.querySelector('.nm-c[data-f=a]'),a.querySelector('.nm-c[data-f=st]')].map(f).filter(Boolean))}", MS)
+    def cmp6(lab, got):
+        bad = [(i, a, b) for i, (a, b) in enumerate(zip(scr6, got)) if a != b]
+        ok(len(got) == len(scr6) >= 8 and not bad, f"⑥ {lab} = 화면(글 줄·빈 줄) {len(scr6)}문제 · 어긋남 {bad[:3]}")
+    pg.click('#numv .nm-si[data-act=pview]'); pg.wait_for_selector('#nm-pv .nm-pvp', timeout=15000); pg.wait_for_timeout(800)
+    cmp6('쪽 나눔 보기', pg.evaluate("(MS)=>{const f=eval(MS);return [...document.querySelectorAll('#nm-pv .np-i')].map(a=>[a.querySelector('.np-t')].concat([...a.querySelectorAll('.np-c')]).map(f).filter(Boolean))}", MS))
+    pg.click('#numv .nm-si[data-act=pview]'); pg.wait_for_timeout(300)
+    pg.evaluate("()=>{window.__pr=0;window.print=()=>{window.__pr++}}")
+    pg.click('#numv .nm-si[data-act=print]'); pg.wait_for_selector('[data-po=go]'); pg.select_option('[data-po=what]', 'qas'); pg.click('[data-po=go]'); pg.wait_for_function("()=>window.__pr>0", timeout=15000)
+    pg.emulate_media(media='print')
+    cmp6('인쇄(print 매체)', pg.evaluate("(MS)=>{const f=eval(MS);return [...document.querySelectorAll('#nm-print .np-i')].map(a=>[a.querySelector('.np-t')].concat([...a.querySelectorAll('.np-c')]).map(f).filter(Boolean))}", MS))
+    pg.emulate_media(media='screen'); pg.evaluate("()=>{document.body.classList.remove('nm-printing');const a=document.getElementById('nm-print'),b=document.getElementById('nm-pcss');a&&a.remove();b&&b.remove()}")
+    pg.click('#numv .nm-si[data-act=print]'); pg.wait_for_selector('[data-po=docx]'); pg.select_option('[data-po=what]', 'qas')
+    with pg.expect_download(timeout=60000) as dl: pg.click('[data-po=docx]')
+    xml = zipfile.ZipFile(io.BytesIO(open(dl.value.path(), 'rb').read())).read('word/document.xml').decode('utf-8')
+    body = xml[xml.index('<w:body>') + 8:xml.rindex('<w:sectPr')]
+    parts = re.split(r'(?=<w:p>(?:<w:pPr>(?:(?!</w:pPr>).)*</w:pPr>)?<w:r><w:rPr><w:b/></w:rPr><w:t xml:space="preserve">\d+\. </w:t></w:r>)', body)[1:]
+    def dlines(seg):
+        bx = re.search(r'<w:tbl><w:tblPr><w:tblW w:w="\d+" w:type="dxa"/><w:tblInd w:w="300"', seg); q, b = (seg[:bx.start()], seg[bx.start():]) if bx else (seg, '')
+        cells = re.findall(r'<w:tc>.*?</w:tc>(?=<w:tc>|</w:tr>)', b)
+        return [len(wlines(q))] + [len(wlines(c)) for c in cells if wlines(c)]
+    dx6 = [dlines(x) for x in parts]
+    badw = [(i, [v[0] for v in a], b) for i, (a, b) in enumerate(zip(scr6, dx6)) if not any(v[1] == -1 for v in a) and [v[0] for v in a] != b]
+    ok(len(dx6) == len(scr6) and not badw, f"⑥ Word 저장 글 줄 = 화면 {len(dx6)}문제 · 어긋남 {badw[:3]}")
+    ok(not re.search(r'<w:t xml:space="preserve">• </w:t></w:r></w:p>', body), "⑥ Word 글머리 '•'만 든 줄 없음(<li><p>① …)")
+    pg.evaluate("([NS,SJ])=>{for(const k of Object.keys(localStorage))if(k.startsWith(NS+'num.i.'+SJ+'.')||k===NS+'num.idx.'+SJ)localStorage.removeItem(k)}", [NS, SJ])
+    pg.goto(U + '#/_num/IMPL4'); pg.wait_for_timeout(3000)
     # ④ 폰
     pg.set_viewport_size({'width': 393, 'height': 852}); pg.evaluate("()=>{const b=document.querySelector('#numv [data-act=pview]');b&&b.click()}"); pg.wait_for_timeout(2500)
     ov = pg.evaluate("()=>{const d=document.getElementById('nm-pv');if(!d)return 'none';const W=innerWidth;return [...d.querySelectorAll('.nm-pvt *')].filter(e=>e.getBoundingClientRect().right>W+1).length}")

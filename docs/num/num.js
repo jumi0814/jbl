@@ -2550,7 +2550,7 @@ const PCSS = `@page{size:A4;margin:12mm 12mm 14mm}
 #nm-print .np-l{font-size:7.5pt;font-weight:700;color:#706C65;margin:0 0 .5mm}
 #nm-print .np-c{white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}#nm-print .np-c>:last-child{margin-bottom:0}
 #nm-print p{margin:0}#nm-print table{border-collapse:collapse;margin:1mm 0;font-size:9pt;max-width:100%}#nm-print td,#nm-print th{border:.5pt solid #89857F;padding:.6mm 1.4mm;vertical-align:top}
-#nm-print img{max-width:100%;height:auto}#nm-print ul,#nm-print ol{margin:.5mm 0;padding-left:5mm;white-space:normal}#nm-print li{white-space:pre-wrap}`;
+#nm-print img{max-width:100%;height:auto}#nm-print ul,#nm-print ol{margin:.5mm 0;padding-left:5mm;white-space:normal}#nm-print li,#nm-print table{white-space:normal}#nm-print li:has(>ul:first-child,>ol:first-child){list-style:none}`;   /* 12-19 글머리·표 칸 = 화면 편집기처럼 white-space:normal(옛 pre-wrap — <li> 안 HTML 줄바꿈·띄어쓰기가 인쇄에서만 빈 줄로) · 안쪽 목록만 든 줄은 기호 없음 */
 /* 12-13 사용자 '넘버링 안의 내용이 몇줄 안되더라도 프린트할 땐 그 줄보다 훨씬 큰 크기로 … 내용에 맞춰서' — 인쇄 칸 글 다듬기: 앞뒤 빈 문단·줄바꿈·공백 줄 빼고 · 빈 줄은 이어서 한 줄까지(칸 안 글은 pre-wrap이라 HTML 소스 줄바꿈도 빈 줄로 보임) */
 const pEmpty = h => { const x = String(h || ''); return !/<(img|table|hr)\b/i.test(x) && !x.replace(/<[^>]+>/g, '').replace(/&nbsp;|&#160;|[\s\u00a0\u200b]/g, ''); };
 function pTidy(h) {
@@ -2601,18 +2601,23 @@ const DX = {
     return String(t).split('\n').map((x, i) => (i ? '<w:r><w:br/></w:r>' : '') + (x ? `<w:r>${p ? `<w:rPr>${p}</w:rPr>` : ''}<w:t xml:space="preserve">${DX.esc(x)}</w:t></w:r>` : '')).join(''); },
   para: (runs, pp) => `<w:p>${pp ? `<w:pPr>${pp}</w:pPr>` : ''}${runs}</w:p>`
 };
-function dxConv(root, st0, maxEmu, IMG) {   /* DOM → w:p·w:tbl 목록(블록) */
-  const out = []; let runs = '';
-  const flush = () => { if (runs) out.push(DX.para(runs, '<w:spacing w:after="40"/>')); runs = ''; };
+function dxConv(root, st0, maxEmu, IMG, nw0) {   /* DOM → w:p·w:tbl 목록(블록) */
+  const out = []; let runs = '', hold = null;
+  /* 12-19 사용자 '넘버링 문제 프린트할 때 기존의 문제나 해설의 줄바꿈 형식이 깨지는' — Word 저장을 화면 줄과 같게: ① 글머리 줄 안의 문단(<li><p>…)은 기호와 같은 줄(옛: '•'만 한 줄 · 글은 다음 줄) ② 글머리·표 칸 안 줄바꿈 글자는 화면처럼 빈칸(white-space:normal) ③ 문단 끝 줄바꿈 하나는 빈 줄을 만들지 않음(HTML처럼) */
+  const BR = '<w:r><w:br/></w:r>';
+  const flush = (soft) => { if (soft && runs === hold) return; if (runs) { let r = runs; if (r.endsWith(BR)) r = r.slice(0, -BR.length); out.push(DX.para(r, '<w:spacing w:after="40"/>')); } runs = ''; hold = null; };
   const BLK = /^(P|DIV|H[1-6]|SECTION|ARTICLE|HEADER|BLOCKQUOTE|PRE|FIGURE|FIGCAPTION)$/;
-  const walk = (n, s, ind) => {
-    if (n.nodeType === 3) { if (n.data) runs += DX.run(n.data, s); return; }
+  const walk = (n, s, ind, nw) => {
+    if (n.nodeType === 3) { let x = n.data; if (nw) { x = x.replace(/[ \t\r\n]+/g, ' '); if (x === ' ' && (!runs || runs === hold)) return; } if (x) runs += DX.run(x, s); return; }
     if (n.nodeType !== 1) return;
     const t = n.tagName, cs = n.getAttribute('style') || '';
     if (t === 'BR') { runs += '<w:r><w:br/></w:r>'; return; }
     if (t === 'IMG') { const g = IMG.get(n); if (g) { const k = Math.min(1, maxEmu / g.cx); runs += `<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${Math.round(g.cx * k)}" cy="${Math.round(g.cy * k)}"/><wp:docPr id="${g.n}" name="그림 ${g.n}"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${g.n}" name="image${g.n}.jpeg"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rIdI${g.n}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${Math.round(g.cx * k)}" cy="${Math.round(g.cy * k)}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`; } else runs += DX.run('[그림]', Object.assign({}, s, { c: '888888' })); return; }
     if (t === 'TABLE') { flush(); out.push(dxTable(n, s, maxEmu, IMG)); return; }
-    if (t === 'UL' || t === 'OL') { flush(); let k = 0; for (const li of n.children) { if (li.tagName !== 'LI') continue; k++; runs += DX.run('  '.repeat(ind) + (t === 'OL' ? k + '. ' : '• '), s); for (const c of li.childNodes) { if (c.nodeType === 1 && (c.tagName === 'UL' || c.tagName === 'OL')) { flush(); walk(c, s, ind + 1); } else walk(c, s, ind); } flush(); } return; }
+    if (t === 'UL' || t === 'OL') { flush(); let k = 0; for (const li of n.children) { if (li.tagName !== 'LI') continue; k++;
+      const f1 = [...li.childNodes].find(c => !(c.nodeType === 3 && !c.data.trim()) && c.nodeType !== 8), nest = f1 && f1.nodeType === 1 && (f1.tagName === 'UL' || f1.tagName === 'OL');   /* 안쪽 목록만 든 줄 = 화면처럼 기호 없음 */
+      if (!nest) { runs += DX.run('  '.repeat(ind) + (t === 'OL' ? k + '. ' : '• '), s); hold = runs; }
+      for (const c of li.childNodes) { if (c.nodeType === 1 && (c.tagName === 'UL' || c.tagName === 'OL')) { flush(); walk(c, s, ind + 1, true); } else walk(c, s, ind, true); } flush(); } return; }
     if (t === 'STYLE' || t === 'SCRIPT' || t === 'BUTTON') return;
     const s2 = Object.assign({}, s);
     if (t === 'B' || t === 'STRONG' || /^H[1-6]$/.test(t) || /font-weight\s*:\s*(bold|[6-9]00)/i.test(cs)) s2.b = true;
@@ -2624,17 +2629,17 @@ function dxConv(root, st0, maxEmu, IMG) {   /* DOM → w:p·w:tbl 목록(블록)
     const mc = /(?:^|;)\s*color\s*:\s*([^;]+)/i.exec(cs), fc = t === 'FONT' && n.getAttribute('color'), mb = /background(?:-color)?\s*:\s*([^;]+)/i.exec(cs);
     if (mc || fc) { const h = DX.hex(mc ? mc[1] : fc); if (h) s2.c = h; }
     if (mb) { const h = DX.hex(mb[1].split(/\s+/)[0]); if (h && h !== 'FFFFFF') s2.hl = h; }
-    const blk = BLK.test(t); if (blk) flush();
-    for (const c of n.childNodes) walk(c, s2, ind);
+    const blk = BLK.test(t); if (blk) flush(true);
+    for (const c of n.childNodes) walk(c, s2, ind, nw);
     if (blk) flush();
   };
-  for (const c of root.childNodes) walk(c, st0, 0);
+  for (const c of root.childNodes) walk(c, st0, 0, !!nw0);
   flush(); return out;
 }
 function dxTable(tb, s, maxEmu, IMG) {   /* HTML 표 → w:tbl(칸 합치기 colspan 유지 · 같은 너비) */
   const rows = [...tb.querySelectorAll(':scope > tr, :scope > thead > tr, :scope > tbody > tr, :scope > tfoot > tr')];
   const nc = Math.max(1, ...rows.map(r => [...r.children].reduce((a, c) => a + (+c.getAttribute('colspan') || 1), 0))), tw = Math.round(maxEmu / 635), cw = Math.floor(tw / nc);
-  const body = rows.map(r => '<w:tr>' + [...r.children].map(c => { const sp = +c.getAttribute('colspan') || 1, b = dxConv(c, Object.assign({}, s, c.tagName === 'TH' ? { b: true } : {}), Math.round(maxEmu * sp / nc) - 90000, IMG); return `<w:tc><w:tcPr><w:tcW w:w="${cw * sp}" w:type="dxa"/>${sp > 1 ? `<w:gridSpan w:val="${sp}"/>` : ''}</w:tcPr>${b.join('')}${!b.length || /<\/w:tbl>$/.test(b[b.length - 1]) ? '<w:p/>' : ''}</w:tc>`; }).join('') + '</w:tr>').join('');
+  const body = rows.map(r => '<w:tr>' + [...r.children].map(c => { const sp = +c.getAttribute('colspan') || 1, b = dxConv(c, Object.assign({}, s, c.tagName === 'TH' ? { b: true } : {}), Math.round(maxEmu * sp / nc) - 90000, IMG, true); return `<w:tc><w:tcPr><w:tcW w:w="${cw * sp}" w:type="dxa"/>${sp > 1 ? `<w:gridSpan w:val="${sp}"/>` : ''}</w:tcPr>${b.join('')}${!b.length || /<\/w:tbl>$/.test(b[b.length - 1]) ? '<w:p/>' : ''}</w:tc>`; }).join('') + '</w:tr>').join('');
   const bd = ['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map(x => `<w:${x} w:val="single" w:sz="4" w:space="0" w:color="888888"/>`).join('');
   return `<w:tbl><w:tblPr><w:tblW w:w="${cw * nc}" w:type="dxa"/><w:tblBorders>${bd}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${Array.from({ length: nc }, () => `<w:gridCol w:w="${cw}"/>`).join('')}</w:tblGrid>${body}</w:tbl>`;
 }
