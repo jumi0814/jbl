@@ -184,3 +184,4 @@
   - ③ 넘버링 인쇄 줄바꿈 2차: Opus 담당(worktree — 끝나면 커밋 해시 보고) → 메인이 따로 full_check·배포·실사이트 확인 → 브랜치에 합침.
   - 끝 = full_check + 폰 훑기 → main → 실사이트 → 문서(확인목록 Y절) → 스킬 → 예약 끔.
 
+  - **44차 재개 메모(12-19 09:45 UTC)**: 워크플로 넷 모두 끝(퀴즈 585문항 `docs/quiz/rad26.html` · BIO 예상 전면 + KX · 넘버링 2차 43eb6432 합침) · 브랜치 HEAD 80978f25(문서·스킬·확인목록 Y절 포함 · 스킬 자기점검 반영) · **배포 A 검사 중** = worktree /home/user/jbl-deploy44a(dbe9ab63 = 넘버링 2차 · 로그 scratchpad fc44a.log·crawl44a.log) → 통과하면 `5c379d6d`(dbe9ab63 + 퀴즈 파일만)를 main에(ancestor 확인) → 실사이트 넘버링 인쇄·`quiz/rad26.html` 확인 → **배포 B** = 새 worktree(HEAD)로 full_check + 폰 훑기 → main → 실사이트 GERI4 BIO 예상 확인 → 끝 보고 → 예약 끔. scratchpad가 지워졌으면 HEAD로 full_check 한 번에(A·B 합쳐).
