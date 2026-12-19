@@ -834,3 +834,10 @@ M: ⚡ 암기 줄({r:} 포함)
 - 고른 단계 기억 = LS `jbdeep` = 단계 − 1(옛 1 = 2단계로 읽음) · 펼친 답 되살림 `op` = id + '+' × (단계 − 1) · 찾기·표시로 답 안 글에 가면 `qNeed`가 그 글이 보이는 단계까지
 - 회귀 `tools/tests4/q_jbstage.py`(q_kx ②는 대조를 3단계에서 봄) · 예상 카드(.pc)는 그대로
 - 3Q 보관 사이트(docs/3q — frozen)는 옛 두 단계 그대로 · 3Q 스테이징 회귀(tools/tests ux2_jbq·ux_u14·ux_arrow·ux4f_C 등)는 두 단계를 가정 — 3Q를 다시 빌드할 일이 생기면 그 검사들을 세 단계로 고침
+
+## 12-19 넘버링 인쇄 줄바꿈(2차)
+- 사용자 '넘버링 문제 프린트할 때 기존의 문제나 해설의 줄바꿈 형식이 깨지는' — 12-16(pTidy br) 뒤에도 남은 것. 잰 것: 10과목 JB·예상·넘버링 자료 문항 전부(줄 폭을 아주 넓혀 진짜 줄바꿈만 · 칸 높이/줄 높이로 빈 줄까지) + 직접 입력·붙여 넣기 17꼴 — 화면 편집기 = 쪽 나눔 보기 = 인쇄(print 매체) = Word.
+- 인쇄 PCSS: `#nm-print li,#nm-print table{white-space:normal}` + `li:has(>ul:first-child,>ol:first-child){list-style:none}` — 화면 `#numv .nm-c li/table`과 같게(옛 `li{pre-wrap}` = `<li> <p>…</p> </li>` 꼴(ChatGPT·웹 목록 붙여 넣기)에 인쇄에서만 빈 줄 · li 안 `\n`이 인쇄에서만 줄바꿈). 쪽 나눔 보기(pvCss)는 PCSS에서 만들어 같이 바뀜.
+- Word `dxConv(root, st, emu, IMG, nw)`: 글머리 기호를 `hold`로 잡아 두고 li 안 첫 블록(p) 앞에서는 줄을 끊지 않음(옛: '•'만 한 줄) · 안쪽 목록만 든 li는 기호 없음 · li·표 칸(`dxTable` → nw=true) 안 글은 공백 덩어리 → 빈칸 하나(화면 normal) · 문단 끝 `<w:br/>` 하나는 뗌(HTML처럼 끝 줄바꿈은 빈 줄이 아님 · `<p><br></p>` = 빈 문단 한 줄).
+- 저장된 글·편집기 화면은 안 바꿈. 회귀 `tools/tests4/q_numprint.py` ⑥(GERI4 — JB 카드·예상 카드 '✎ 넘버링' · 넘버링 자료 불러오기 · 붙여 넣기 꼴 5 → 화면 = 쪽 나눔 보기 = 인쇄 = Word · '•'만 든 Word 줄 0).
+- 남은 것(인쇄 아님): 붙여 넣기 `sanitize(…, {paste})`가 HTML 안 `\n`을 빈칸으로 바꿔 `<pre>`·`white-space:pre-wrap` 글(편집기 다른 칸의 Shift+Enter 줄 등)을 복사해 붙이면 저장 때부터 한 줄 — 화면도 한 줄이라 인쇄와는 같음.
