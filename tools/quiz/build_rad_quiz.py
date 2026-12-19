@@ -16,7 +16,16 @@ SECM = {
 }
 SHORT = {'HNA': 'CT 정상구조물(25)', 'HN1': '영상해부 1', 'HN2': '영상해부 2', 'PTL': '치아주위 투과', 'PTO': '치아주위 불투과',
          'PER': '치주', 'TRL': '무관 투과', 'MIX': '혼합·불투과', 'CTMR': 'CT·MRI', 'IMP': '임플란트', 'JB': 'JB 기출'}
-ORDER = ['HNA', 'HN1', 'HN2', 'CTMR', 'PTL', 'PTO', 'PER', 'TRL', 'MIX', 'IMP']
+SHORT.update({'HC1': '증례 25-1', 'HC2': '증례 25-2', 'HC3': '증례 25-3', 'HD1': '증례 25-4', 'HD2': '증례 25-5', 'HD3': '증례 25-6',
+              'TRL5': '무관 투과(25)', 'MIX5': '혼합·불투과(25)', 'PTL5': '치아주위(25)', 'CTMR5': 'CT·MRI(25)', 'FRAC': '프랙탈', 'DL': '딥러닝', 'JUS': '정당화'})
+ORDER = ['HNA', 'HN1', 'HN2', 'HC1', 'HC2', 'HC3', 'HD1', 'HD2', 'HD3', 'CTMR', 'CTMR5', 'PTL', 'PTL5', 'PTO', 'PER', 'TRL', 'TRL5', 'MIX', 'MIX5', 'IMP', 'FRAC']
+# 묶음마다 다르게 쓴 grp 이름을 하나로(같은 구조물·병소의 사진을 이어서 풀게) — 왼쪽 = 고른 뒤(소문자·붙임표 → 빈칸) 이름
+GALIAS = {'fd': 'fibrous dysplasia', 'mn canal': 'mandibular canal', 'mn foramen': 'mandibular foramen', 'cof': 'central odontogenic fibroma',
+          'scm': 'sternocleidomastoid', 'npc': 'nasopalatine canal', 'fcod': 'cod', 'fod': 'cod', 'temporal': 'temporalis'}
+def gnorm(g):
+    g = re.sub(r'\s+', ' ', g.lower().replace('-', ' ').replace('_', ' ')).strip()
+    g = re.sub(r'\s+(m|m\.|muscle)$', '', g)
+    return GALIAS.get(g, g)
 def txt(h):
     h = re.sub(r'<img[^>]*>', '', h); h = re.sub(r'</div>\s*<div', '</div> / <div', h)
     return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', h))).strip(' /')
@@ -46,11 +55,12 @@ def main():
     for it in items:
         for j in it.get('jbq') or []:
             if j not in JB: bad.append(f"{it['_unit']} {it['id']}: 없는 JB 카드 {j}")
+    for it in items: it['grp'] = gnorm(it.get('grp') or '')
     for b in bad: print('✗', b)
     print(f'문항 {len(items)} · ✗ {len(bad)}')
     if a.check or bad: sys.exit(1 if bad else 0)
     lecname = pack['lecname']; Q = []; tot = 0
-    key = lambda it: (ORDER.index(it.get('lec')) if it.get('lec') in ORDER else 99, it.get('page') or (it.get('jb') or {}).get('page', 0), it['id'])
+    key = lambda it: ('ABC'.index(it['sec']) if it['sec'] == 'C' else 0, 99 if it.get('jb') else ORDER.index(it.get('lec')) if it.get('lec') in ORDER else 98, it.get('page') or (it.get('jb') or {}).get('page', 0), it['id'])
     for it in sorted(items, key=key):
         im = Z.crop_img(SID, it, S, a.maxw); buf = io.BytesIO(); im.save(buf, 'JPEG', quality=a.q, optimize=True); tot += buf.tell()
         c = it['crop']; cw = c[2] - c[0]; ch = c[3] - c[1]; masks = []
@@ -59,8 +69,8 @@ def main():
             masks.append([round((x0 - c[0]) / cw * 100, 2), round((y0 - c[1]) / ch * 100, 2), round((x1 - x0) / cw * 100, 2), round((y1 - y0) / ch * 100, 2)])
         marks = [{'n': k['n'], 'x': round((k['x'] - c[0]) / cw * 100, 2), 'y': round((k['y'] - c[1]) / ch * 100, 2)} for k in it.get('marks') or []]
         jq = [j for j in it.get('jbq') or []]; ys = sorted({y for j in jq for y in JB[j]['yl']}, reverse=True)
-        lec = it.get('lec') or 'JB'
-        if it.get('jb'): src = f"JB {it['jb']['ed']}판 그림" + (f" · {lecname.get(lec, lec)}" if lec in lecname else '')
+        lec = 'JB' if it.get('jb') else (it.get('lec') or 'JB')
+        if it.get('jb'): src = f"JB {str(it['jb']['ed'])[-2:]}판 {it['jb']['page']}쪽 그림" 
         else: src = f"{lecname.get(lec, lec)} p.{it['page']}"
         Q.append({'id': it['id'], 'sec': it['sec'], 'lec': lec, 'pr': it['pr'], 'yrs': '·'.join(ys), 'grp': it['grp'], 'q': it['q'], 'cs': it.get('cs', ''),
                   'a': it['a'], 'img': 'data:image/jpeg;base64,' + base64.b64encode(buf.getvalue()).decode(), 'masks': masks, 'marks': marks,
@@ -72,11 +82,12 @@ def main():
             for j in it.get('jbq') or []: used.setdefault(j, []).append(it['grp'])
     tab = []
     for j, c in JB.items():
-        if j in used or (c['lec'] in ('HN1', 'HN2', 'HNA') and c['a'] and len(c['a']) <= 60):
+        if c['a'] and (j in used or (c['lec'] in ('HN1', 'HN2', 'HNA') and len(c['a']) <= 60)):
             g = used.get(j); grp = max(set(g), key=g.count) if g else ''
             tab.append({'a': cut(c['a'], 80), 'q': cut(c['q'], 70), 'yrs': c['yl'], 'grp': grp, '_k': (-len(c['yl']), -int(c['yl'][0]) if c['yl'] else 0, j)})
     tab.sort(key=lambda r: r['_k']); [r.pop('_k') for r in tab]
     lk = [k for k in ORDER if any(q['lec'] == k for q in Q)] + sorted({q['lec'] for q in Q} - set(ORDER))
+    lecname = dict(lecname, JB='JB 기출 문제에 실린 사진')
     META = {'sec': {k: v for k, v in SECM.items() if any(q['sec'] == k for q in Q)},
             'lec': [{'k': k, 't': lecname.get(k, k), 's': SHORT.get(k, k)} for k in lk], 'jbtab': tab}
     T = open(os.path.join(HERE, 'rad_template.html'), encoding='utf-8').read()
