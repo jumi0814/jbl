@@ -9,12 +9,16 @@ def subject(sid):
 def src_path(sid, it, S=None):
     if it.get('jb'):
         return os.path.join(ROOT, 'work', 'jb', f"{sid}_{it['jb']['ed']}", f"{it['jb']['page']}.jpeg")
+    if it.get('src'):   # 12-19 퀴즈 전용 쪽 그림(등록표 = tools/quiz/<sid>/_src.json — 사이트 강의로 등록되지 않은 파일: 예 'CT 정상구조물 게시용')
+        m = json.load(open(os.path.join(ROOT, 'tools', 'quiz', sid.lower(), '_src.json'), encoding='utf-8'))[it['src']]
+        return os.path.join(ROOT, m['dir'], f"{it['page']}.jpg")
     S = S or subject(sid); d = S.LECMAP[it['lec']][0]
     return os.path.join(ROOT, 'work', sid, 'lec', d, f"{it['page']}.jpg")
 def load_items(sid, units=None):
     d = os.path.join(ROOT, 'tools', 'quiz', sid.lower()); out = []
     for f in sorted(glob.glob(os.path.join(d, '*.json'))):
         u = os.path.basename(f)[:-5]
+        if u.startswith('_'): continue
         if units and u not in units: continue
         for it in json.load(open(f, encoding='utf-8')): it['_unit'] = u; out.append(it)
     return out

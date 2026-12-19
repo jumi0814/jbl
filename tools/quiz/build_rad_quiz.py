@@ -14,7 +14,7 @@ SECM = {
     'B': {'t': '병소·증례 판독', 's': '병소·증례', 'd': '공지 2번 "교수님들이 보여준 케이스" — 26 강의 증례 사진에서 impression·소견·감별'},
     'C': {'t': 'JB 기출 사진', 's': '기출 사진', 'd': '과거 땡시에 실제로 나온 사진·그 답 — 같은 사진이 다시 나오는 꼴 대비'},
 }
-SHORT = {'HNA': 'CT 정상구조물(25)', 'HN1': '영상해부 1', 'HN2': '영상해부 2', 'PTL': '치아주위 투과', 'PTO': '치아주위 불투과',
+SHORT = {'HNA': 'CT 정상구조물', 'HN1': '영상해부 1', 'HN2': '영상해부 2', 'PTL': '치아주위 투과', 'PTO': '치아주위 불투과',
          'PER': '치주', 'TRL': '무관 투과', 'MIX': '혼합·불투과', 'CTMR': 'CT·MRI', 'IMP': '임플란트', 'JB': 'JB 기출'}
 SHORT.update({'HC1': '증례 25-1', 'HC2': '증례 25-2', 'HC3': '증례 25-3', 'HD1': '증례 25-4', 'HD2': '증례 25-5', 'HD3': '증례 25-6',
               'TRL5': '무관 투과(25)', 'MIX5': '혼합·불투과(25)', 'PTL5': '치아주위(25)', 'CTMR5': 'CT·MRI(25)', 'FRAC': '프랙탈', 'DL': '딥러닝', 'JUS': '정당화'})
@@ -60,6 +60,7 @@ def main():
     print(f'문항 {len(items)} · ✗ {len(bad)}')
     if a.check or bad: sys.exit(1 if bad else 0)
     lecname = pack['lecname']; Q = []; tot = 0
+    qs = os.path.join(HERE, SID.lower(), '_src.json'); QSRC = json.load(open(qs, encoding='utf-8')) if os.path.exists(qs) else {}
     key = lambda it: ('ABC'.index(it['sec']) if it['sec'] == 'C' else 0, 99 if it.get('jb') else ORDER.index(it.get('lec')) if it.get('lec') in ORDER else 98, it.get('page') or (it.get('jb') or {}).get('page', 0), it['id'])
     for it in sorted(items, key=key):
         im = Z.crop_img(SID, it, S, a.maxw); buf = io.BytesIO(); im.save(buf, 'JPEG', quality=a.q, optimize=True); tot += buf.tell()
@@ -71,6 +72,7 @@ def main():
         jq = [j for j in it.get('jbq') or []]; ys = sorted({y for j in jq for y in JB[j]['yl']}, reverse=True)
         lec = 'JB' if it.get('jb') else (it.get('lec') or 'JB')
         if it.get('jb'): src = f"JB {str(it['jb']['ed'])[-2:]}판 {it['jb']['page']}쪽 그림" 
+        elif it.get('src'): src = f"{QSRC[it['src']]['name']} p.{it['page']}"
         else: src = f"{lecname.get(lec, lec)} p.{it['page']}"
         Q.append({'id': it['id'], 'sec': it['sec'], 'lec': lec, 'pr': it['pr'], 'yrs': '·'.join(ys), 'grp': it['grp'], 'q': it['q'], 'cs': it.get('cs', ''),
                   'a': it['a'], 'img': 'data:image/jpeg;base64,' + base64.b64encode(buf.getvalue()).decode(), 'masks': masks, 'marks': marks,
