@@ -1,4 +1,4 @@
-"""11-11 W5 저장 공간·형광펜 — ① 다른 쿼터 기록이 큰 상태(D3 — 저장 공간 창·허브 홈 경고의 '다른 쿼터(○쿼터) 기록 n MB — ○Q 허브에서 정리하기' 글·링크 · 누르면 그 허브 + 공간 정리 창)
+"""11-11 W5 저장 공간·형광펜 — ① (12-21 고침 — 실제로 잰 경고 · 공간 정리 [보관·비우기]·되돌리기·다른 페이지 기록 지우기) 다른 쿼터 기록이 큰 상태(D3 — 저장 공간 창·허브 홈 경고의 '다른 쿼터(○쿼터) 기록 n MB — ○Q 허브에서 정리하기' 글·링크 · 누르면 그 허브 + 공간 정리 창)
 ② 밀린 쓰기(저장 실패 대기열)는 15일 뒤에도 남음(옛: 14일 넘으면 버림) · 띠에 밀린 개수·가장 오래된 날 ③ 다른 쿼터 백업 파일을 넣으면 안내(D4)
 ④ 형광펜 위치 찾기(B1 — 블록 글이 바뀌었고 후보가 하나뿐이면 문맥이 맞을 때만 · 12자 이상은 그대로) ⑤ ★ 카드 수 = 지금 있는 카드만 · 원고 갱신 이관이 ★ 카드 북마크·회독 수도(B3).
 4Q 뿌리와 3q/ 허브 둘 다(qsite — 한 주소 = 저장 한도를 같이 씀) · 과목·카드는 등록표·__h.PACKS에서 찾음(id를 박지 않음)."""
@@ -28,22 +28,45 @@ with sync_playwright() as p:
         def boot(u, ms=1500): pg.goto('about:blank'); pg.goto(u); pg.wait_for_timeout(ms)
         boot(U + '#/'); pg.evaluate("localStorage.clear();sessionStorage.clear()")
 
-        # ---- ① 다른 쿼터 기록이 큼(한도 100만 자로 재 둠 · 다른 쿼터 80만 자)
-        pg.evaluate("([N,NO])=>{localStorage.setItem(N+'lscap','1000000');localStorage.setItem(NO+'ann.BIG',JSON.stringify('가'.repeat(100)+'x'.repeat(800000)));}", [N, NO])
+        # ---- ① 12-21 다른 쿼터 기록이 이 주소 한도를 거의 다 씀(실제로 채움 — 경고는 이 브라우저에 실제로 써 보아 잰 값 80%↑일 때만)
+        #      → 경고 단추 = 공간 정리 절 · [보관하고 비우기](파일 받기 + 기기 저장소 보관 → 이 브라우저에서 비움) → 되돌리기 · 같은 주소 다른 페이지 기록(퀴즈) 지우기
+        #      (11-11 D3의 '○Q 허브에서 정리하기' 링크는 그 허브도 다른 쿼터 기록을 지울 수 없어 사용자 12-21 '정리도 안 돼' → 이 단추로 바꿈)
+        pg.on('dialog', lambda d: d.accept())
+        pg.evaluate("([NO])=>{localStorage.setItem(NO+'ann.BIG',JSON.stringify('가'.repeat(100)+'x'.repeat(4500000)));localStorage.setItem(NO+'mk.X','{}');localStorage.setItem('radq26.v1',JSON.stringify({m:'x'.repeat(30000)}));}", [NO])
         boot(U + '#/')
-        w = pg.evaluate("(e=>e?[e.textContent,(e.querySelector('a')||{}).href||'']:['',''])(document.querySelector('#storewarn .storewarn'))")
-        ok(f'다른 쿼터({ko}) 기록' in w[0] and f'{sh} 허브에서 정리하기' in w[0] and w[1] == UO.replace('index.html', '') + '#/_clean', f'{q} ① 허브 홈 경고 {w[0][:90]!r} → {w[1]}')
-        pg.evaluate("document.querySelector('#storewarn [data-openrst]').click()"); pg.wait_for_timeout(1500)
-        t = pg.evaluate("(e=>e?[e.textContent,e.querySelector('a').getAttribute('href')]:['',''])(document.querySelector('#rpop .oqline'))")
-        ok(re.search(rf'다른 쿼터\({ko}\) 기록 [\d.]+(MB|KB) — {sh} 허브에서 정리하기', t[0] or '') is not None and t[1].endswith('#/_clean'), f'{q} ① 저장 공간 창 {t[0]!r} ({t[1]})')
-        pg.screenshot(path=os.path.join(ROOT, 'work', '_tmp', f'q_store_oq_{q}.png'))
-        pg.evaluate("document.querySelector('#rpop .oqline a').click()")
-        try: pg.wait_for_function("location.hash==='#/'&&!!((document.querySelector('#rpop.on #rclean')||{}).open)", timeout=12000)   # 11-13 고정 2.5초 대기 → 조건 대기(전체 검사 묶음 안에서 한 번 늦어 거짓 실패)
+        try: pg.wait_for_selector('#storewarn .storewarn', timeout=20000)
         except Exception: pass
-        pg.wait_for_timeout(300)
-        there = pg.evaluate("[location.href,!!((document.querySelector('#rpop.on #rclean')||{}).open)]")
-        ok(there[0].startswith(UO.replace('index.html', '')) and there[0].endswith('#/') and there[1], f'{q} ① 링크 → {ko} 허브 + 공간 정리 창 열림 {there}')
-        boot(U + '#/'); pg.evaluate("([N,NO])=>{localStorage.removeItem(NO+'ann.BIG');localStorage.removeItem(N+'lscap');}", [N, NO])
+        w = pg.evaluate("(e=>e?e.textContent:'')(document.querySelector('#storewarn .storewarn'))")
+        ok(f'다른 쿼터({ko}) 보관 기록' in w and '공간 정리 열기' in w, f'{q} ① 허브 홈 경고(실제로 잰 값) {w[:110]!r}')
+        pg.evaluate("document.querySelector('#storewarn [data-openrst]').click()")
+        try: pg.wait_for_function("!!((document.querySelector('#rpop.on #rclean')||{}).open)&&!!document.querySelector('#oqrow [data-clean=oqpark]')", timeout=12000)
+        except Exception: pass
+        t = pg.evaluate("[(document.querySelector('#rpop .oqline')||{}).textContent||'',(document.querySelector('#oqrow')||{}).textContent||'',(document.querySelector('#othrows')||{}).textContent||'',(document.querySelector('#rstu')||{}).textContent||'']")
+        ok(f'다른 쿼터({ko}) 기록' in t[0] and '공간 정리' in t[0], f'{q} ① 저장 공간 창 다른 쿼터 줄 {t[0]!r}')
+        ok('보관' in t[1] and '자리 비우기' in t[1], f'{q} ① 공간 정리 [보관·비우기] 단추 {t[1][:80]!r}')
+        ok('영상 땡시 사진 퀴즈 기록' in t[2], f'{q} ① 같은 주소 다른 페이지 기록 줄 {t[2][:80]!r}')
+        ok('거의 참' in t[3], f'{q} ① 저장 공간 줄 = 실제로 잰 값 {t[3]!r}')
+        pg.screenshot(path=os.path.join(ROOT, 'work', '_tmp', f'q_store_oq_{q}.png'))
+        with pg.expect_download(timeout=15000) as dli:
+            pg.evaluate("document.querySelector('#oqrow [data-clean=oqpark]').click()")
+        fn = dli.value.suggested_filename
+        ok(f'{sh}_보관기록_' in fn, f'{q} ① 보관 전에 파일 받음 {fn}')
+        try: pg.wait_for_function("NO=>localStorage.getItem(NO+'ann.BIG')==null", arg=NO, timeout=15000)
+        except Exception: pass
+        st = pg.evaluate("NO=>[localStorage.getItem(NO+'ann.BIG')==null,localStorage.getItem(NO+'mk.X')==null]", NO)
+        ok(all(st), f'{q} ① 보관 뒤 이 브라우저에서 비움 {st}')
+        try: pg.wait_for_function("/보관 중/.test((document.querySelector('#oqrow')||{}).textContent||'')", timeout=12000)
+        except Exception: pass
+        ok(pg.evaluate("/보관 중/.test((document.querySelector('#oqrow')||{}).textContent||'')"), f'{q} ① 공간 정리 창 = 보관 중 · 되돌리기')
+        pg.evaluate("document.querySelector('#oqrow [data-clean=oqback]').click()")
+        try: pg.wait_for_function("NO=>(localStorage.getItem(NO+'ann.BIG')||'').length>4500000", arg=NO, timeout=15000)
+        except Exception: pass
+        ok(pg.evaluate("NO=>(localStorage.getItem(NO+'ann.BIG')||'').length>4500000&&localStorage.getItem(NO+'mk.X')==='{}'", NO), f'{q} ① 되돌리기 = 원래 글자 그대로')
+        try: pg.wait_for_selector('#othrows [data-clean]', timeout=12000)
+        except Exception: pass
+        pg.evaluate("document.querySelector('#othrows [data-clean]').click()"); pg.wait_for_timeout(800)
+        ok(pg.evaluate("localStorage.getItem('radq26.v1')==null"), f'{q} ① 다른 페이지 기록 지우기')
+        boot(U + '#/'); pg.evaluate("([N,NO])=>{localStorage.removeItem(NO+'ann.BIG');localStorage.removeItem(NO+'mk.X');}", [N, NO])
 
         # ---- ② 밀린 쓰기: 15일 전에 밀린 줄이 다시 열어도 남음(자리 없음 → 띠에 개수·가장 오래된 날 · 자리 생기면 저장)
         OLD = 15 * 86400000
