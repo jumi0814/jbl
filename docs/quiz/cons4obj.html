@@ -95,7 +95,9 @@ function save(){if(!OK)return;try{localStorage.setItem(SK,JSON.stringify(ST));}c
 const $=s=>document.querySelector(s),EH=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const PROFS=[...new Set(Q.map(q=>q.prof))];
 let cur=null,pick=new Set(),tab='q';
-function pool(){let L=Q.filter(q=>ST.f.p==='all'||q.prof===ST.f.p);
+let POOL=null;
+function pool(){return POOL||(POOL=calcPool());}   /* 거르기를 고른 때의 목록 그대로 — 푸는 동안 줄지 않음(안 푼 것·틀린 것에서 한 문제씩 건너뛰던 것) */
+function calcPool(){let L=Q.filter(q=>ST.f.p==='all'||q.prof===ST.f.p);
  if(ST.f.o==='hot')L=L.filter(q=>q.hot>=3);else if(ST.f.o==='wrong')L=L.filter(q=>ST.a[q.id]&&!ST.a[q.id].c);else if(ST.f.o==='star')L=L.filter(q=>ST.star[q.id]);else if(ST.f.o==='new')L=L.filter(q=>!ST.a[q.id]);
  if(ST.f.mix){const k=(ST.ord||[]);const pos=new Map(k.map((id,i)=>[id,i]));L.sort((a,b)=>(pos.has(a.id)?pos.get(a.id):1e9)-(pos.has(b.id)?pos.get(b.id):1e9));}
  return L;}
@@ -105,7 +107,7 @@ function chips(){const P=[['all','전체']].concat(PROFS.map(p=>[p,p+' 교수'])
  $('#fopt').innerHTML=O.map(([k,l])=>`<button class="chip${(k==='mix'?ST.f.mix:ST.f.o===k)?' on':''}" data-o="${k}">${l}</button>`).join('');}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-p],[data-o]');if(!b)return;
  if(b.dataset.p){ST.f.p=b.dataset.p;}else if(b.dataset.o==='mix'){ST.f.mix=ST.f.mix?0:1;if(ST.f.mix){const ids=Q.map(q=>q.id);for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]];}ST.ord=ids;}}else ST.f.o=b.dataset.o;
- ST.i=0;save();chips();render();b.blur();});
+ ST.i=0;POOL=null;save();chips();render();b.blur();});
 function render(){const L=pool();updProg();
  if(!L.length){cur=null;$('#qbox').innerHTML='<div class="card empty">이 조건에 맞는 문제가 없어요</div>';btns();return;}
  if(ST.i>=L.length)ST.i=L.length-1;if(ST.i<0)ST.i=0;cur=L[ST.i];pick=new Set();const q=cur,rec=ST.a[q.id];
@@ -146,10 +148,11 @@ function sumView(){const by={};Q.forEach(q=>{(by[q.prof]=by[q.prof]||{});(by[q.p
 function listView(){const L=Q.slice();const w=L.filter(q=>ST.a[q.id]&&!ST.a[q.id].c).length,s=L.filter(q=>ST.star[q.id]).length;
  $('#v-list').innerHTML=`<div class="card list"><div class="small">틀린 것 ${w} · ☆ 별표 ${s} — 줄을 누르면 그 문제로 · <button class="chip" id="reset">기록 지우기</button></div>`+L.map(q=>{const r=ST.a[q.id];return `<div class="row" data-go="${q.id}"><span class="st">${r?(r.c?'<span style="color:var(--ok)">○</span>':'<span style="color:var(--no)">✕</span>'):'·'}</span><div><div>${EH(q.stem)}</div><div class="small">${EH(q.prof)} · ${EH(META.lec[q.lec]||q.lec)}${ST.star[q.id]?' · ★':''}${q.hot>=3?' · ★★★':''}</div></div></div>`;}).join('')+'</div>';
  const rs=$('#reset');if(rs)rs.onclick=e=>{e.stopPropagation();if(rs.dataset.k){ST.a={};ST.star={};save();listView();updProg();}else{rs.dataset.k=1;rs.textContent='한 번 더 누르면 지워요';}};}
-document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;const id=g.dataset.go;ST.f={p:'all',o:'all',mix:0};const L=pool();ST.i=Math.max(0,L.findIndex(q=>q.id===id));save();show('q');chips();render();scrollTo(0,0);});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;const id=g.dataset.go;ST.f={p:'all',o:'all',mix:0};POOL=null;const L=pool();ST.i=Math.max(0,L.findIndex(q=>q.id===id));save();show('q');chips();render();scrollTo(0,0);});
 function show(t){tab=t;document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('#v-q').hidden=t!=='q';$('#v-sum').hidden=t!=='sum';$('#v-list').hidden=t!=='list';$('#act').style.display=t==='q'?'':'none';
  if(t==='sum')sumView();if(t==='list')listView();try{history.replaceState(null,'','#'+t);}catch(e){}}
 $('#tabs').onclick=e=>{const b=e.target.closest('button');if(b){b.blur();show(b.dataset.t);scrollTo(0,0);}};
+if(ST.f.o!=='all'&&ST.f.o!=='hot')ST.i=0;   /* 다시 열면 줄어든 목록의 처음부터 */
 chips();render();show(['q','sum','list'].includes(location.hash.slice(1))?location.hash.slice(1):'q');
 window.__cq={Q,ST,choose,reveal,go,show,pool};
 </script>
