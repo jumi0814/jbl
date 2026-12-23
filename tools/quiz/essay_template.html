@@ -30,6 +30,9 @@ main{max-width:1040px;margin:0 auto;padding:14px 16px 80px}
 .topb .g{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
 .topb a{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px;text-decoration:none;color:var(--ink);font-size:14px;padding:4px 0;border-top:1px solid var(--line);align-items:baseline}
 .topb a b{color:var(--gold);font-size:13px}.topb a span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--sub)}.topb a em{font-style:normal;font-weight:700;color:var(--ans);max-width:230px;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.quick h2{font-size:20px;margin:26px 0 2px}.qw{columns:2;column-gap:14px;margin-top:10px}.qg{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px 6px;margin:0 0 12px;break-inside:auto;box-decoration-break:clone;-webkit-box-decoration-break:clone}.qg h3{font-size:15px;margin:0 0 4px;break-after:avoid}
+.qr{display:grid;grid-template-columns:minmax(0,34%) minmax(0,1fr);gap:10px;border-top:1px solid var(--line);padding:5px 0;font-size:14px;break-inside:avoid;line-height:1.5}.qr .k{color:var(--ans)}.qr p b{color:var(--ink)}
+.yy{font-size:11px;color:var(--gold);text-decoration:none;font-weight:600;white-space:nowrap;margin-left:3px}.yy.yn{background:var(--goldbg);border-radius:4px;padding:0 3px;font-weight:700}
 .sec h2{font-size:20px;margin:30px 0 2px;display:flex;gap:9px;align-items:center}
 .sec h2 i{font-style:normal;background:var(--pri);color:var(--bg);width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font-size:15px;flex:none}
 .sd{color:var(--sub);font-size:14px;margin:0 0 6px}
@@ -59,13 +62,14 @@ mark{background:var(--mk);color:var(--mki);border-radius:3px;padding:0 2px;font-
 .more{margin:8px 0 2px 30px;background:var(--soft);border-radius:10px;padding:8px 12px;font-size:14px;color:var(--sub)}.more h5{margin:4px 0 2px;font-size:13px;color:var(--ink)}
 .pics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding-bottom:10px}
 .prow{display:contents}.pics .it{border:1px solid var(--line);border-radius:12px;padding:0 0 10px;overflow:hidden;display:flex;flex-direction:column}
+.long .pic{margin:6px 0 4px 30px}.long .pic img{max-width:min(100%,430px);height:auto;border-radius:8px;border:1px solid var(--line);cursor:zoom-in}
 .pics .pic{background:#111;display:flex;height:190px;gap:2px}.pics .pic img{flex:1;min-width:0;width:100%;height:100%;object-fit:contain;cursor:zoom-in}
 .pics .q{padding:8px 12px 0 8px;font-size:14px;color:var(--sub)}.pics .a{padding:2px 12px 0 38px;font-size:16px}.pics .m{margin:4px 12px 0 38px}.pics .ft{margin:auto 10px 0 12px;padding-top:6px;gap:5px}.pics .more{margin:8px 10px 0}
 @media (min-width:761px){.rows .it{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);column-gap:22px}.rows .it{grid-template-rows:auto 1fr}.rows .q{grid-row:1/3;grid-column:1}.rows .a{padding-left:0}.rows .m{grid-column:2;margin-left:0}.rows .ft{grid-column:1/3}.rows .more{grid-column:1/3}}
-@media (max-width:760px){.topb .g{grid-template-columns:1fr}.topb a em{max-width:46vw}.pics{grid-template-columns:1fr}.pics .pic{height:210px}.grp{padding:12px 13px 4px}.bar .pg{display:none}html{scroll-padding-top:96px}}
+@media (max-width:760px){.qw{columns:1}.qr{grid-template-columns:minmax(0,38%) minmax(0,1fr)}.tb table{font-size:12.5px}.tb th,.tb td{padding:4px 5px;min-width:0}.tb tbody th{position:sticky;left:0;background:var(--card)}.topb .g{grid-template-columns:1fr}.topb a em{max-width:46vw}.pics{grid-template-columns:1fr}.pics .pic{height:210px}.grp{padding:12px 13px 4px}.bar .pg{display:none}html{scroll-padding-top:96px}}
 body.hid .it:not(.open) .a{position:relative;cursor:pointer}body.hid .it:not(.open) .a>*{visibility:hidden}body.hid .it:not(.open) .a::after{content:"눌러서 답 보기";position:absolute;inset:0 0 0 30px;background:var(--soft);border-radius:8px;color:var(--mute);font-size:13px;font-weight:500;display:flex;align-items:center;padding-left:10px;min-height:24px}
 body.hid .rows .it:not(.open) .a::after{left:0}body.hid .pics .it:not(.open) .a::after{inset:0 12px 0 38px}
-body.hid .it:not(.open) .m,body.hid .topb em,body.hid .tb{visibility:hidden}body.hid .tb{display:none}
+body.hid .qr:not(.open) .k{color:transparent;background:var(--soft);border-radius:6px;cursor:pointer}body.hid .it:not(.open) .m,body.hid .topb em,body.hid .tb{visibility:hidden}body.hid .tb{display:none}
 .it.off,.grp.off,.sec.off{display:none!important}
 .fold{font-size:14px;color:var(--sub);margin:26px 0 0}.fold summary{cursor:pointer;font-weight:600}.fold li{margin:3px 0}
 #zoom{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;place-items:center;z-index:9;cursor:zoom-out}#zoom.on{display:grid}#zoom img{width:min(100vw,900px);max-height:96vh;object-fit:contain}
@@ -78,7 +82,8 @@ body.hid .it:not(.open) .m,body.hid .topb em,body.hid .tb{visibility:hidden}body
  .grp{border:0;border-radius:0;padding:0;margin:8pt 0 0}.grp h3{font-size:11pt;background:#efede9;padding:3pt 6pt;border-radius:3pt;margin:0 0 2pt;break-after:avoid}
  .it{padding:4.5pt 0;break-inside:avoid}.it.known>*{opacity:1!important}
  .q{font-size:9.4pt;gap:5pt}.no{font-size:8pt;min-width:14pt}.a{padding-left:19pt}.long .a{font-size:10.2pt;margin-top:2pt}.calc{font-size:9.6pt}.m{font-size:8.8pt;margin:2pt 0 0 19pt;padding-left:5pt;border-left-width:2pt}.ft{margin:2pt 0 0 19pt;font-size:7.8pt}.y{font-size:7.8pt;padding:0 3pt}
- .set,table,.tb figcaption{font-size:8.8pt}th,td{padding:2.5pt 5pt}.tb,.set{break-inside:avoid;margin:3pt 0}.tb,.set{break-after:avoid}.a .ref{font-size:8.2pt}
+ .quick{break-after:page}.quick h2{font-size:13pt;margin:4pt 0 0}.quick .sd{margin:0}.qw{columns:2;column-gap:10pt;margin-top:3pt}.qg{border:0;padding:0;margin:0 0 5pt}.qg h3{font-size:9.4pt;background:#efede9;padding:1.5pt 5pt;border-radius:3pt;margin:0}.qr{grid-template-columns:minmax(0,31%) minmax(0,1fr);font-size:8.3pt;line-height:1.32;padding:2pt 0;gap:5pt}.yy{font-size:6.8pt}.long .pic{margin:2pt 0 2pt 19pt}.long .pic img{max-height:96pt;width:auto}
+ .set,table,.tb figcaption{font-size:8.8pt}th,td{padding:2.5pt 5pt}.tb,.set{break-inside:avoid;margin:3pt 0}.set{break-after:avoid}.a .ref{font-size:8.2pt}
  .rows .it{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 94pt;grid-template-rows:auto 1fr;column-gap:10pt}.rows .q{grid-row:1/3;grid-column:1}.rows .a{padding-left:0;grid-column:2}.rows .m{grid-column:2;margin-left:0}.rows .ft{grid-column:3;grid-row:1/3;margin:0;flex-direction:row;align-content:flex-start;justify-content:flex-end}.rows .ft .pr{display:none}
  .pics{display:block;padding:0}.prow{display:grid;grid-template-columns:repeat(3,1fr);gap:6pt;padding:4pt 0 0;break-inside:avoid}.pics .it{border-radius:5pt;padding:0 0 4pt}.pics .pic{height:92pt}.pics .q{padding:3pt 5pt 0 3pt;font-size:8.4pt}.pics .a{padding:1pt 5pt 0 22pt;font-size:9.8pt}.pics .m{margin:1pt 5pt 0 22pt;font-size:8pt}.pics .ft{margin:auto 5pt 0 22pt;padding-top:2pt}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -93,8 +98,9 @@ body.hid .it:not(.open) .m,body.hid .topb em,body.hid .tb{visibility:hidden}body
 <div class="chips" id="chips"><button type="button" class="chip on" data-f="all">전체</button><button type="button" class="chip" data-f="y2025">2025년</button><button type="button" class="chip" data-f="y2024">2024년</button><button type="button" class="chip" data-f="n2">2회 이상</button><button type="button" class="chip" data-f="un">안 외운 것</button></div>
 <div class="topb" id="top"><h2>4회 이상 나온 문제 {{NTOP}}개</h2><div class="g">{{TOP}}</div></div>
 <p class="empty" id="empty">해당하는 문제가 없어요.</p>
+<section class="quick" id="s0"><h2>마지막 5분 — 단서만 보고 답 떠올리기</h2><p class="sd">아래 문제들을 답끼리 한 줄로 줄인 것이에요. 작은 숫자는 나온 해(누르면 그 문제로 이동).</p><div class="qw">{{QUICK}}</div></section>
 {{BODY}}
-<details class="fold"><summary>빠진 문제는 없나요?</summary><p>JB {{NALL}}문항 가운데 서술형·단답형·빈칸·나열과 '보기에서 낱말을 고르는' 문제 {{N}}개를 실었어요. 나머지 {{NOBJ}}개는 번호로 고르는 객관식·T/F라 뺐고, 아래 {{NSKIP}}개는 분류가 애매해 까닭을 적어 둡니다.</p><ul>{{SKIP}}</ul></details>
+<details class="fold"><summary>빠진 문제는 없나요?</summary><p>JB {{NALL}}문항 가운데 서술형·단답형·빈칸·나열과 '보기에서 낱말을 고르는' 문제 {{N}}개를 실었어요. 나머지 {{NOBJ}}개는 번호로 고르는 객관식·T/F라 뺐고, 아래 {{NSKIP}}개는 분류가 애매해 까닭을 적어 둡니다. JB 원문의 단답형·서술형·땡시 칸과 문항 하나하나 맞춰 봤어요. {{NOTE}}</p><ul>{{SKIP}}</ul></details>
 </main>
 <div id="zoom" role="dialog" aria-label="사진 크게 보기"><img alt=""></div>
 <script>
@@ -109,18 +115,19 @@ function ok(i){var y=i.dataset.y.split(',');return F==='all'||(F[0]==='y'&&y.ind
 function filt(f){F=f;if(f==='un')POOL=its.filter(function(i){return!S[i.id]}).map(function(i){return i.id});
  var c=0;its.forEach(function(i){var o=ok(i);i.classList.toggle('off',!o);c+=o});
  $('.grp').forEach(function(g){g.classList.toggle('off',!g.querySelector('.it:not(.off)'))});$('.sec').forEach(function(g){g.classList.toggle('off',!g.querySelector('.it:not(.off)'))});
- $('.chip').forEach(function(b){b.classList.toggle('on',b.dataset.f===f)});document.getElementById('top').style.display=f==='all'?'':'none';document.getElementById('empty').classList.toggle('on',!c);spy()}
+ $('.chip').forEach(function(b){b.classList.toggle('on',b.dataset.f===f)});document.getElementById('top').style.display=document.getElementById('s0').style.display=f==='all'?'':'none';document.getElementById('empty').classList.toggle('on',!c);spy()}
 document.addEventListener('click',function(e){var t=e.target,c;
  if(c=t.closest('.chip'))return filt(c.dataset.f);
  if(c=t.closest('.ck')){var i=c.closest('.it');if(S[i.id])delete S[i.id];else S[i.id]=1;save();paint(i);prog();return}
  if(c=t.closest('.mb')){var m=c.closest('.it').querySelector('.more');m.hidden=!m.hidden;c.textContent=m.hidden?'해설':'해설 접기';return}
- if(t.closest('#hide')){var h=B.classList.toggle('hid');its.forEach(function(i){i.classList.remove('open')});var b=document.getElementById('hide');b.classList.toggle('on',h);b.setAttribute('aria-pressed',h);b.textContent=h?'답 보이기':'답 가리기';return}
+ if(t.closest('#hide')){var h=B.classList.toggle('hid');$('.open').forEach(function(i){i.classList.remove('open')});var b=document.getElementById('hide');b.classList.toggle('on',h);b.setAttribute('aria-pressed',h);b.textContent=h?'답 보이기':'답 가리기';return}
  if(t.closest('.pic img')){var z=document.getElementById('zoom');z.firstChild.src=t.src;z.classList.add('on');return}
  if(t.closest('#zoom')){document.getElementById('zoom').classList.remove('on');return}
- if((c=t.closest('.topb a, nav a'))&&F!=='all')filt('all');
+ if((c=t.closest('.topb a, nav a, .yy'))&&F!=='all')filt('all');
+ if(B.classList.contains('hid')&&(c=t.closest('.qr .k'))){c.parentNode.classList.toggle('open');return}
  if(B.classList.contains('hid')&&(c=t.closest('.a')))c.closest('.it').classList.toggle('open')});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')document.getElementById('zoom').classList.remove('on')});
-var na=$('nav a'),se=$('.sec'),last;
+var na=$('nav a'),se=$('.quick,.sec'),last;
 function spy(){var c=null;se.forEach(function(s){if(!s.classList.contains('off')&&s.getBoundingClientRect().top<140)c=s.id});if(c===last)return;last=c;na.forEach(function(a){var o=a.getAttribute('href')==='#'+c;a.classList.toggle('on',o);if(o){var n=a.parentNode;n.scrollLeft=a.offsetLeft-n.offsetLeft-60}})}
 addEventListener('scroll',spy,{passive:true});spy();
 })();

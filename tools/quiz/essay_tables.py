@@ -9,7 +9,7 @@ TABLES={
   ['소아','4.4 mg/kg','—'],
   ['epinephrine 기준','건강 <b>0.2 mg</b> · 심혈관계질환 <b>0.04 mg</b>','—']],
   '계산 순서 = 체중 × mg/kg → 상한과 비교 → <b>÷ 36 mg</b>(2% 1.8 mL 한 앰플). epinephrine은 1:100,000이면 앰플당 <b>0.018 mg</b>, 1:200,000이면 <b>0.009 mg</b>'),
-'sed':T(['','Midazolam','Propofol','Ketamine','Dexmedetomidine'],[
+'sed':T(['','Midazolam','Propofol','Ketamine','Dexmede<wbr>tomidine'],[
   ['진통',X,X,O,O],
   ['가역제','<b>flumazenil</b>',X,X,X],
   ['경구 투여',O,X,X,X],

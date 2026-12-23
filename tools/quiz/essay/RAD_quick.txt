@@ -1,0 +1,51 @@
+## 원칙 · 검사 고르기
+방호 3원칙 | 정당화·최적화·선량제한 — 의료방사선(환자)엔 **선량제한 ✗** {J06}
+정당화 3단계 | 일반적 → 특정 상황에서의 범용적 → 개별 환자 {J01} · 정당성 = benefit > risk {J02}
+DRL · ALARA | 3사분위 값 75% {J03} · 합리적으로 최소화 {J05}
+MDCT | 발치 다음날 종창·개구제한(파노라마와 함께) {X01} · 발치 뒤 혀 불편감 + 하악관 정상 {X02}
+CBCT | 임플란트 뒤 감각이상 {I14} · 골 평가에 유리 {C03}
+치근단 · 평행촬영 | 임플란트 recall — 해상도 + fixture 톱니모양 {I13} · I&D 뒤 {K11}
+MRI | 원판 변위 {C05} · 하악과두 탈구 {C06} · 경계 불명확 악성 의심 {C07} · 쓰임 = TMJ, nerve evaluation, MR sialography {C02}
+CBCT vs MDCT+조영제 | osteolysis ↔ 연조직 병소·조직 대조도 {C04} · 둘 중 MDCT = 연조직 보이는 쪽 {C01}
+포터블 권고 | 방어앞치마 + 이동형 방어 칸막이 {W07}
+신고 기한 | 설치 3 · 중지 3 · 재사용 3 · 양도·폐기·이전 45일 {W09}
+## DSR · Fractal · AI · 3차원
+DSR | geometric → **contrast registration** · 3~4쌍 · **least squares method** {D01,D05}
+maximize / minimize | cross correlation·mutual information / sum of squares of differences {D04,D03,D02}
+Fractal | self-similarity, scale invariance, recursiveness {F02} · high surface area {F01} · 표면적 최대 {F04} · FD = 기울기 1.375 {F05}
+U-net | pooling에서 잃은 것 → skip connection {L01} · vanishing gradient 완화 {L02}
+3차원영상 | Filtering, Registration, Segmentation {V02} · 강도로 voxel 나눔 = Classification {V01} · artifact-free, high resolution {V03}
+## 치주
+경도 / 중증 | 치조정 피질골 변연 불규칙 {P19} / 광범위한 수평·수직 골파괴 {P23}
+전신질환 | 당뇨병 = 치주질환 ↑ {P05} · 부갑상선기능항진증 = 치조백선 소실 + 뿌염 {P27}
+구내촬영 | 치주낭 깊이만 못 봄 {P21}
+## 정상 구조물
+masseter m. | 하악지 바깥 {H04}
+medial pterygoid m. | 하악지 안쪽 {H05} · 부은 근육 둘 = masseter + medial pterygoid {H08,H21,H20}
+lateral pterygoid m. | coronoid와 condyle 사이 {H06}
+temporal m. | zygomatic arch 안쪽 {H09}
+침샘 | submandibular gland {H01} · parotid gland {H11}
+구강저 | mylohyoid m. {H02} · geniohyoid m. {H03}
+구멍 · 틈 | pterygopalatine fossa {H07} · pterygomaxillary fissure {H12} · foramen ovale {H14} · greater palatine foramen(ACC perineural invasion) {X03}
+mastoid process | + sunray appearance = osteosarcoma {X04}
+혈관 | internal jugular v. {H10} · 조영제 {H15} · gas = inflammation {H17}
+## 투과성 병소
+dentigerous cyst | 치관을 둘러쌈 {K25,K02}
+periapical cyst | 상악동저를 밂 {K10,K13} · 치조백선과 이어짐 {K18}
+simple bone cyst | 치조백선 정상 · scalloped · 치근 변위 없음 {K26,K06,R14}
+Stafne bone defect | 하악관 아래 · 변화 없음 · 하악 내면 오목 {R05,R08,R16,R01}
+nasopalatine duct cyst | 상악 전방 · 관을 둥글게 확장 {R02,R20,R01}
+OKC | scalloped 다방성 · **협설 팽창 없음** {R21,R15}
+ameloblastoma | 다방성 + **치근흡수** {K07,R17,K22,H18,H16}
+malignancy | 경계 불명확·골파괴 {K04,R19} · 하악관 소실·골막반응 {R09} · lateral pterygoid 기원 {H22}
+양성 vs 악성 | **치근흡수 여부** {R10,R11}
+그 밖 | T1·T2 TMJ = aneurysmal bone cyst {R07} · 떠낸 듯한 부유치 = LCH {R13} · 하악관 확대 + 부골 = osteomyelitis or schwannoma {R04} · 미성숙 치아 = 치조백선 소실 유무 {K12} · 감별 부위 = 좌측 하악지 {R03}
+치아 판독 | #37 distal caries, #38 follicular space 확장 {K17} · #74(d), 75(d) caries {K01} · #35 periapical rarefaction, #34·35 dens evaginatus {K20}
+## 불투과성 · 혼합성 병소
+florid COD | 상하악 동시 광범위 {M02}
+fibrous dysplasia | ground glass 팽융 {M07} · 상악동 뿌옇게, 파괴 ✗ {M11}
+COF · POD | cemento-ossifying fibroma {K15} · 안 없어지는 균일 불투과 = POD or osteosclerosis {K14}
+sialolith | 연조직 석회화 · 두 사진에서 이동 {K03,K09}
+phlebolith | 동심원 {M01}
+tonsillolith | 하악지에 겹침 {M03}
+그 밖 | 전체가 하얌 = osteopetrosis {M04} · stylohyoid = eagle syndrome {M08} · lymph node calcification {M09} · 양측 과두 앞 = osteochondromatosis {M05} · 동심원(답 불확실) = chondromatosis?/ameloblastoma {M06} · osteoma {K08} · 하악 전치부 = torus mandibularis? {K19}

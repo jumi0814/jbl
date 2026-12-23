@@ -1,6 +1,6 @@
 """시험 직전 서술형·단답형 모음(JBL과 별개 한 파일) — PHARM4 · RAD (사용자 12-23)
  .venv/bin/python tools/quiz/build_essay.py [SID…] [--pdf]
- 배치·외우기 줄 = tools/quiz/essay/<SID>.txt (문법: '# 키 | 제목 | 설명' · '## 묶음' · '@표이름' ·
+ 배치·외우기 줄 = tools/quiz/essay/<SID>.txt (마지막 5분 = <SID>_quick.txt · 문법: '# 키 | 제목 | 설명' · '## 묶음' · '@표이름' ·
    'ID [h][p] | 칠할 낱말; … | 외우기 한 줄' (h = JB 해설도 펼쳐 보임 · p = 사진 카드) · '! ID | 뺀 까닭')
  문제·답·출제연도·사진 = docs/packs/<SID>.js 카드에서 그대로(손으로 옮기지 않음) — 검사 ✗ 0이어야 저장
  출력 docs/quiz/<이름>.html · --pdf → docs/quiz/<이름>.pdf"""
@@ -9,6 +9,7 @@ from pathlib import Path
 R=Path(__file__).resolve().parents[2]; sys.path.insert(0,str(R/'tools'))
 import jblpaths as J
 from PIL import Image
+NOTE={'RAD':'2024년 시험의 9·12·15·23·26·28·29·30번은 JB에도 "미복원"이라고만 적혀 있어 실을 내용이 없어요.','PHARM4':''}
 OUT={'PHARM4':('pharm_essay','임상치과약물치료학 서술·단답','약물치료학'),'RAD':('rad_essay','영상치의학 서술·단답','영상치의학')}
 E=html.escape
 def txt(h):
@@ -99,7 +100,7 @@ def build(S):
         for gi,g in enumerate(s['g']):
             ph=[x for x in g['it'] if 'p' in x[1]]; ot=[x for x in g['it'] if 'p' not in x[1]]
             h.append(f'<div class="grp"><h3>{E(g["t"])}</h3>'+(TABLES[g['x']] if g['x'] else '')+('<p class="set">보기(22년 1~10번 공통): Phenobarbital, amphetamine / Warfarin, carbamazepine / Warfarin, chloral hydrate / Lidocaine, propranolol / Heparin, warfarin / Tetracycline, antacids</p>' if g['t'].startswith('약물 상호작용 — 조합') else ''))
-            for kind,L in(('pics',ph),('rows',ot)):
+            for kind,L in((('rows',g['it']),) if s['k']=='A' else (('pics',ph),('rows',ot))):
                 if not L: continue
                 h.append(f'<div class="{kind if s["k"]!="A" else "long"}">')
                 pk=kind=='pics' and s['k']!='A'
@@ -134,17 +135,33 @@ def build(S):
                 h.append('</div></div>' if pk else '</div>')
             h.append('</div>')
         h.append('</section>'); body.append(''.join(h)); s['n']=sum(len(g['it']) for g in s['g'])
+    # 마지막 5분(단서 → 답) — essay/<SID>_quick.txt: '답 | 단서 {ID,ID} · …' · 연도는 카드에서 자동
+    offk={s['k'] for s in secs if '범위 밖' in s['t'] or s['t'].startswith('답이 남아')}; need={r['id'] for r,_,k,_ in allit if k not in offk}; seen=set(); qh=[]; op=False
+    for ln in (R/f'tools/quiz/essay/{S}_quick.txt').read_text(encoding='utf-8').split('\n'):
+        if not ln.strip(): continue
+        if ln.startswith('## '): qh.append(('</div>' if op else '')+f'<div class="qg"><h3>{E(ln[3:])}</h3>'); op=True; continue
+        k,c=[x.strip() for x in ln.split('|',1)]
+        def yy(m):
+            I=m.group(1).split(','); Y=set()
+            for i in I:
+                if i not in need: ERR.append('5분: 없는 id '+i); continue
+                seen.add(i); Y|=set(D[i]['y'])
+            Y=sorted(Y,reverse=True); return f'<a class="yy{" yn" if Y and Y[0] in("2025","2024") else ""}" href="#{I[0]}">'+'·'.join(y[2:] for y in Y[:3])+('+' if len(Y)>3 else '')+'</a>'
+        qh.append(f'<div class="qr"><b class="k">{E(k)}</b><p>{re.sub(r"\s*{([A-Z0-9,]+)}",yy,md(c))}</p></div>')
+    qh.append('</div>')
+    if need-seen: ERR.append('5분 요약에 빠진 문항 '+' '.join(sorted(need-seen)))
+    quick=''.join(qh)
     # 자주 나온 문제(4번 이상 · 범위 밖·미복원 제외)
     off={s['k'] for s in secs if '범위 밖' in s['t'] or s['t'].startswith('답이 남아')}
     top=sorted([x for x in allit if len(x[0]['y'])>=4 and x[2] not in off],key=lambda x:(-len(x[0]['y']),-int(x[0]['y'][0])))
     short1=lambda t,m:(' '.join(t.split())[:m]+('…' if len(' '.join(t.split()))>m else ''))
     tp=''.join(f'<a href="#{r["id"]}"><b>{len(r["y"])}회</b><span>{E(short1(qclean(r["q"]),46))}</span><em>{E(short1(a,40))}</em></a>' for r,_,_,a in top)
     skiph=''.join(f'<li>{E(short1(qclean(D[i]["q"]),70))} — {E(w)}</li>' for i,w in skip.items())
-    nav=''.join(f'<a href="#s{s["k"]}">{s["k"]} <span>{E(re.split(" — | · ",s["t"].replace("사진 단답 — ",""))[0])}</span> <i>{s["n"]}</i></a>' for s in secs)
+    nav='<a href="#s0">5분 요약</a>'+''.join(f'<a href="#s{s["k"]}">{s["k"]} <span>{E(re.split(" — | · ",s["t"].replace("사진 단답 — ",""))[0])}</span> <i>{s["n"]}</i></a>' for s in secs)
     T=(R/'tools/quiz/essay_template.html').read_text(encoding='utf-8')
     years=sorted({y for r,*_ in allit for y in r['y']})
     out=T
-    for k,v in dict(TITLE=title,SHORT=short,NAME=name,NAV=nav,BODY=''.join(body),TOP=tp,NTOP=str(len(top)),N=str(n),SKIP=skiph,NSKIP=str(len(skip)),NOBJ=str(len(D)-n-len(skip)),NALL=str(len(D)),Y0=years[0],Y1=years[-1]).items(): out=out.replace('{{'+k+'}}',v)
+    for k,v in dict(NOTE=NOTE[S],QUICK=quick,TITLE=title,SHORT=short,NAME=name,NAV=nav,BODY=''.join(body),TOP=tp,NTOP=str(len(top)),N=str(n),SKIP=skiph,NSKIP=str(len(skip)),NOBJ=str(len(D)-n-len(skip)),NALL=str(len(D)),Y0=years[0],Y1=years[-1]).items(): out=out.replace('{{'+k+'}}',v)
     if '{{' in out: ERR.append('틀에 남은 칸 '+re.search(r'\{\{\w+',out).group(0))
     for e in ERR: print('✗',e)
     print(S,'문항',n,'| 뺌',len(skip),'| 객관식·T/F',len(D)-n-len(skip),'| 전체',len(D),'| 자주',len(top),'| ✗',len(ERR),'|',round(len(out)/1e6,2),'MB')
